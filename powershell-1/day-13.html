@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 13: Variables and strings · PowerShell Academy</title>
+<meta name="description" content="Day 13: Variables and strings">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-13.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html" class="current" aria-current="page"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 13</div>
+<h1 id="day-13-variables-and-strings">Day 13: Variables and strings</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-13.html">Start the Day 13 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> store values in variables and build clear text from them.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 20 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="variables">Variables</h3>
+<p>A <strong>variable</strong> is a named box that holds a value. Variable names start with <code>$</code>.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$server</span> <span class="p">=</span> <span class="s1">'LAB-WEB01'</span>
+<span class="nv">$days</span>   <span class="p">=</span> <span class="n">30</span>
+<span class="nv">$today</span>  <span class="p">=</span> <span class="nb">Get-Date</span>
+<span class="nv">$svc</span>    <span class="p">=</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span>     <span class="c"># a whole object fits in a variable too</span>
+</code></pre></div>
+<p>Use the variable anywhere you'd use the value:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span> <span class="n">-ComputerName</span> <span class="nv">$server</span>
+<span class="nv">$today</span><span class="p">.</span><span class="n">AddDays</span><span class="p">(</span><span class="nv">$days</span><span class="p">)</span>
+<span class="nv">$svc</span><span class="p">.</span><span class="n">Status</span>
+</code></pre></div>
+<p>Name variables for what they hold. <code>$cutoffDate</code> beats <code>$x</code>. Variables last until you close the window (or the script ends).</p>
+<h3 id="types">Types</h3>
+<p>Every value has a <strong>type</strong>. <code>GetType()</code> tells you which:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="s1">'LAB-WEB01'</span><span class="p">.</span><span class="n">GetType</span><span class="p">().</span><span class="n">Name</span>    <span class="c"># String</span>
+<span class="p">(</span><span class="n">30</span><span class="p">).</span><span class="n">GetType</span><span class="p">().</span><span class="n">Name</span>           <span class="c"># Int32 (a whole number)</span>
+<span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">GetType</span><span class="p">().</span><span class="n">Name</span>     <span class="c"># DateTime</span>
+</code></pre></div>
+<p>You can force a type by putting it in square brackets:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="no">[int]</span><span class="nv">$days</span> <span class="p">=</span> <span class="s1">'30'</span>      <span class="c"># the text '30' becomes the number 30</span>
+<span class="no">[datetime]</span><span class="s1">'2026-12-31'</span> <span class="c"># text becomes a date</span>
+</code></pre></div>
+<p>This matters with CSV files, where everything comes back as text (remember Day 10).</p>
+<h3 id="single-and-double-quotes">Single and double quotes</h3>
+<p>This trips up everyone once:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$name</span> <span class="p">=</span> <span class="s1">'LAB-WEB01'</span>
+<span class="s1">'Server: $name'</span>     <span class="c"># Server: $name       (single quotes: exactly as typed)</span>
+<span class="s2">"Server: $name"</span>     <span class="c"># Server: LAB-WEB01   (double quotes: variables are filled in)</span>
+</code></pre></div>
+<p>Use single quotes unless you want variables filled in. It avoids surprises.</p>
+<p>Inside double quotes, a simple variable works, but a <strong>property</strong> needs <code>$( )</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="s2">"Status: $svc.Status"</span>       <span class="c"># Status: System.ServiceProcess.ServiceController.Status  (wrong)</span>
+<span class="s2">"Status: </span><span class="p">$(</span><span class="nv">$svc</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span><span class="s2">"</span>    <span class="c"># Status: Running                                         (right)</span>
+</code></pre></div>
+<h3 id="special-characters">Special characters</h3>
+<p>The backtick <code>`</code> is PowerShell's escape character inside double quotes: <code>`n</code> is a new line, <code>`t</code> is a tab.</p>
+<h3 id="here-strings">Here-strings</h3>
+<p>For several lines of text, use a <strong>here-string</strong>. <code>@"</code> and <code>"@</code> must each be on their own line:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$note</span> <span class="p">=</span> <span class="sh">@"</span>
+<span class="sh">Task:    Disk check</span>
+<span class="sh">Server:  $server</span>
+<span class="sh">Date:    </span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd'</span><span class="p">)</span>
+<span class="sh">"@</span>
+</code></pre></div>
+<h3 id="the-format-operator">The format operator</h3>
+<p><code>-f</code> fills numbered slots, with optional formatting:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="s1">'{0} has {1:N1} GB free'</span> <span class="o">-f</span> <span class="nv">$server</span><span class="p">,</span> <span class="n">12</span><span class="p">.</span><span class="n">3456</span>     <span class="c"># LAB-WEB01 has 12.3 GB free</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Three ways to build the same text, all common:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="s2">"Server $server has $freeGB GB free"</span>                 <span class="c"># variables inside double quotes</span>
+<span class="s1">'Server {0} has {1} GB free'</span> <span class="o">-f</span> <span class="nv">$server</span><span class="p">,</span> <span class="nv">$freeGB</span>     <span class="c"># the format operator</span>
+<span class="s1">'Server '</span> <span class="p">+</span> <span class="nv">$server</span> <span class="p">+</span> <span class="s1">' has '</span> <span class="p">+</span> <span class="nv">$freeGB</span> <span class="p">+</span> <span class="s1">' GB free'</span>  <span class="c"># joining with +</span>
+</code></pre></div>
+<p>The first is easiest to read. The second is best when you need number formatting. The third works but gets messy fast.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$server</span> <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span>
+<span class="s2">"This is $server"</span>
+<span class="s1">'This is $server'</span>
+<span class="nv">$os</span> <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">Win32_OperatingSystem</span>
+<span class="s2">"OS: </span><span class="p">$(</span><span class="nv">$os</span><span class="p">.</span><span class="n">Caption</span><span class="p">)</span><span class="s2">, build </span><span class="p">$(</span><span class="nv">$os</span><span class="p">.</span><span class="n">BuildNumber</span><span class="p">)</span><span class="s2">"</span>
+<span class="s1">'{0:N2} GB of RAM'</span> <span class="o">-f</span> <span class="p">(</span><span class="nv">$os</span><span class="p">.</span><span class="n">TotalVisibleMemorySize</span> <span class="p">/</span> <span class="n">1MB</span><span class="p">)</span>
+</code></pre></div>
+<p><code>TotalVisibleMemorySize</code> is in kilobytes, so dividing by <code>1MB</code> (1,048,576) gives gigabytes.</p>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 13 example: build a report header and a short summary from variables.</span>
+<span class="cm">#&gt;</span>
+
+<span class="c"># --- Collect facts into variables ---------------------------------------</span>
+<span class="nv">$server</span>   <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span>
+<span class="nv">$runDate</span>  <span class="p">=</span> <span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd HH:mm'</span>
+<span class="nv">$os</span>       <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_OperatingSystem</span>
+<span class="nv">$disk</span>     <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_LogicalDisk</span> <span class="n">-Filter</span> <span class="s2">"DeviceID='C:'"</span>
+
+<span class="c"># Work out free space as a percentage. [math]::Round(value, decimals).</span>
+<span class="nv">$freeGB</span>   <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$disk</span><span class="p">.</span><span class="n">FreeSpace</span> <span class="p">/</span> <span class="n">1GB</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span>
+<span class="nv">$sizeGB</span>   <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$disk</span><span class="p">.</span><span class="n">Size</span> <span class="p">/</span> <span class="n">1GB</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span>
+<span class="nv">$freePct</span>  <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">((</span><span class="nv">$disk</span><span class="p">.</span><span class="n">FreeSpace</span> <span class="p">/</span> <span class="nv">$disk</span><span class="p">.</span><span class="n">Size</span><span class="p">)</span> <span class="p">*</span> <span class="n">100</span><span class="p">,</span> <span class="n">0</span><span class="p">)</span>
+
+<span class="c"># --- A one-line header with the format operator -------------------------</span>
+<span class="s1">'{0} | {1} | C: {2} GB free of {3} GB ({4}%)'</span> <span class="o">-f</span> <span class="nv">$server</span><span class="p">,</span> <span class="nv">$runDate</span><span class="p">,</span> <span class="nv">$freeGB</span><span class="p">,</span> <span class="nv">$sizeGB</span><span class="p">,</span> <span class="nv">$freePct</span>
+
+<span class="c"># --- A summary block with a here-string --------------------------------</span>
+<span class="c"># Double-quoted here-string, so the variables are filled in.</span>
+<span class="c"># $( ) is needed for the property $os.Caption.</span>
+<span class="nv">$summary</span> <span class="p">=</span> <span class="sh">@"</span>
+<span class="sh">Disk check for $server</span>
+<span class="sh">Run at:  $runDate</span>
+<span class="sh">OS:      </span><span class="p">$(</span><span class="nv">$os</span><span class="p">.</span><span class="n">Caption</span><span class="p">)</span>
+<span class="sh">C:       $freeGB GB free of $sizeGB GB ($freePct%)</span>
+<span class="sh">"@</span>
+
+<span class="c"># Show it, and save it to a text file.</span>
+<span class="nv">$summary</span>
+<span class="nv">$summary</span> <span class="p">|</span> <span class="nb">Out-File</span> <span class="n">-FilePath</span> <span class="s2">"C:\Lab\Reports\disk-check_$server.txt"</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-13.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Store your lab server's name in <code>$server</code> and print <code>"Checking $server"</code> with double quotes, then single quotes.</li>
+<li>Get the Spooler service into <code>$svc</code> and print its status inside a sentence. Get it wrong first (without <code>$( )</code>), then right.</li>
+<li>Make <code>[int]$a = '5'</code> and <code>$b = '5'</code>. What's <code>$a + 1</code>? What's <code>$b + 1</code>? Why?</li>
+<li>Run the example script and open the text file it saves in <code>C:\Lab\Reports</code>.</li>
+<li>Change the example to also report how long the server has been up (Day 1 showed how).</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between <code>'$name'</code> and <code>"$name"</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Single quotes print exactly <code>$name</code>. Double quotes fill in the variable's value.</p>
+</details>
+</li>
+<li>
+<p>Why does <code>"Status: $svc.Status"</code> print the wrong thing?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Only <code>$svc</code> is filled in, then <code>.Status</code> is printed as text. Use <code>"Status: $($svc.Status)"</code>.</p>
+</details>
+</li>
+<li>
+<p>Why is <code>$b + 1</code> equal to <code>51</code> when <code>$b = '5'</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>$b</code> is text, so <code>+</code> joins text: "5" and "1" make "51". <code>[int]</code> turns it into a number first.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-1/day-13-example.ps1" download>Download this lesson&rsquo;s example script (day-13-example.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-12.html"><small>&larr; Previous</small>Day 12: Files and folders</a><a class="next" href="day-14.html"><small>Next &rarr;</small>Day 14: Arrays and hashtables</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

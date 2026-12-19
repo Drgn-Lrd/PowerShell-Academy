@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 19: Working with remote computers · PowerShell Academy</title>
+<meta name="description" content="Day 19: Working with remote computers">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-19.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html" class="current" aria-current="page"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 19</div>
+<h1 id="day-19-working-with-remote-computers">Day 19: Working with remote computers</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-19.html">Start the Day 19 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> run commands on other servers from your own window, and report exactly which servers answered and which didn't.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="powershell-remoting">PowerShell remoting</h3>
+<p>PowerShell talks to other Windows machines through <strong>WinRM</strong> (Windows Remote Management). On Windows Server 2022 it's turned on by default for domain and private networks. Test it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Test-WSMan</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span>
+</code></pre></div>
+<p>A reply with version details means remoting works. An error means it doesn't (yet), or the name is wrong, or a firewall is in the way.</p>
+<p>If it's off on a lab server, an administrator can turn it on there with <code>Enable-PSRemoting</code>. On real servers, that's a change for whoever owns server configuration, through your normal change process.</p>
+<h3 id="three-ways-to-work-remotely">Three ways to work remotely</h3>
+<p><strong>1. One machine, interactively: <code>Enter-PSSession</code></strong></p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Enter-PSSession</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span>
+<span class="p">[</span><span class="n">LAB-WEB02</span><span class="p">]:</span> <span class="nb">PS </span><span class="n">C</span><span class="p">:\&gt;</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span>
+<span class="p">[</span><span class="n">LAB-WEB02</span><span class="p">]:</span> <span class="nb">PS </span><span class="n">C</span><span class="p">:\&gt;</span> <span class="nb">Exit-PSSession</span>
+</code></pre></div>
+<p>The prompt shows which machine you're on. It's like Remote Desktop for the command line.</p>
+<p><strong>2. Many machines at once: <code>Invoke-Command</code></strong></p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The script block runs <strong>on each server</strong>, at the same time (up to 32 at once by default). Every result comes back with a <code>PSComputerName</code> property saying where it came from.</p>
+<p><strong>3. Reusable connections: <code>New-PSSession</code></strong></p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$sessions</span> <span class="p">=</span> <span class="nb">New-PSSession</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span>
+<span class="nb">Invoke-Command</span> <span class="n">-Session</span> <span class="nv">$sessions</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-Date</span> <span class="p">}</span>
+<span class="nb">Invoke-Command</span> <span class="n">-Session</span> <span class="nv">$sessions</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nv">$env:COMPUTERNAME</span> <span class="p">}</span>
+<span class="nb">Remove-PSSession</span> <span class="n">-Session</span> <span class="nv">$sessions</span>
+</code></pre></div>
+<p>Connecting takes time. Sessions let you connect once and run several commands. Always clean up with <code>Remove-PSSession</code>.</p>
+<h3 id="variables-dont-travel-by-themselves">Variables don't travel by themselves</h3>
+<p>The script block runs on the other machine, where your local variables don't exist. Use <code>$using:</code> to send a value along:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$name</span> <span class="p">=</span> <span class="s1">'W3SVC'</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="nv">$using</span><span class="p">:</span><span class="n">name</span> <span class="p">}</span>
+</code></pre></div>
+<h3 id="who-answered">Who answered?</h3>
+<p>When a server can't be reached, <code>Invoke-Command</code> shows a red error and carries on with the rest. For a report, compare the names that answered with the full list:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$answered</span> <span class="p">=</span> <span class="nv">$results</span><span class="p">.</span><span class="n">PSComputerName</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span>
+<span class="nv">$missing</span>  <span class="p">=</span> <span class="nv">$servers</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="n">-notin</span> <span class="nv">$answered</span> <span class="p">}</span>
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Results only contain servers that answered, so a dead server quietly vanishes from the output. Always compare against the full list. The <code>$missing</code> list is what tells you the job isn't finished.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Inside a domain, remoting uses Kerberos, which proves who both sides are and encrypts the traffic. Don't add servers to <code>TrustedHosts</code>, especially not <code>*</code>, to get around a connection problem. That weakens how your machine checks who it's talking to. Fix the cause (name, DNS, firewall, rights) instead.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Test-WSMan</span> <span class="n">-ComputerName</span> <span class="nv">$env:COMPUTERNAME</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$env:COMPUTERNAME</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-Date</span><span class="p">;</span> <span class="nv">$env:COMPUTERNAME</span> <span class="p">}</span>
+</code></pre></div>
+<p>Remoting to your own machine needs an elevated window by default. It's a handy way to practice if you only have one lab server.</p>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 19 example: run one read-only check on every server in the list,</span>
+<span class="cm">    and report exactly which servers answered.</span>
+
+<span class="cm">    The check: OS name and last boot time.</span>
+<span class="cm">#&gt;</span>
+
+<span class="c"># --- The exact names to check -------------------------------------------</span>
+<span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="s1">'C:\Lab\servers.txt'</span> <span class="p">|</span>
+    <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-ne</span> <span class="s1">''</span> <span class="p">}</span>
+
+<span class="c"># --- Run the check everywhere at once ------------------------------------</span>
+<span class="c"># -ErrorAction SilentlyContinue: don't fill the screen with red for dead servers.</span>
+<span class="c"># -ErrorVariable remoteErrors: keep those errors so we can report them.</span>
+<span class="nv">$results</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-ErrorVariable</span> <span class="n">remoteErrors</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="c"># Everything in here runs ON the remote server.</span>
+    <span class="nv">$os</span> <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_OperatingSystem</span>
+    <span class="no">[PSCustomObject]</span><span class="p">@{</span>
+        <span class="n">OS</span>       <span class="p">=</span> <span class="nv">$os</span><span class="p">.</span><span class="n">Caption</span>
+        <span class="n">LastBoot</span> <span class="p">=</span> <span class="nv">$os</span><span class="p">.</span><span class="n">LastBootUpTime</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># --- Who answered, and who didn't? --------------------------------------</span>
+<span class="nv">$answered</span> <span class="p">=</span> <span class="nv">$results</span><span class="p">.</span><span class="n">PSComputerName</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span>
+<span class="nv">$missing</span>  <span class="p">=</span> <span class="nv">$servers</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="n">-notin</span> <span class="nv">$answered</span> <span class="p">}</span>
+
+<span class="c"># --- Report ---------------------------------------------------------------</span>
+<span class="nv">$results</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">OS</span><span class="p">,</span> <span class="n">LastBoot</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">PSComputerName</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+
+<span class="nb">Write-Output</span> <span class="s2">"Answered: </span><span class="p">$(</span><span class="nv">$answered</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> of </span><span class="p">$(</span><span class="nv">$servers</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$missing</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Write-Warning</span> <span class="p">(</span><span class="s2">"Did not answer: "</span> <span class="p">+</span> <span class="p">(</span><span class="nv">$missing</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">))</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-19.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run <code>Test-WSMan</code> against each name in your server list. Which ones work?</li>
+<li>Use <code>Enter-PSSession</code> to connect to one lab server, run <code>hostname</code> and <code>Get-Service W3SVC</code>, then <code>Exit-PSSession</code>.</li>
+<li>Run the example script. <code>LAB-FAKE99</code> should appear under "Did not answer".</li>
+<li>Change the script block to also return how many services are stopped on each server.</li>
+<li>Use <code>$using:</code> to pass a service name into the script block instead of writing it inside.</li>
+<li>Look at <code>$remoteErrors[0]</code>. Can you find the reason the fake server failed?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between <code>Enter-PSSession</code> and <code>Invoke-Command</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>Enter-PSSession</code> gives you an interactive prompt on one machine. <code>Invoke-Command</code> runs a script block on many machines at once and brings results back.</p>
+</details>
+</li>
+<li>
+<p>Why doesn't a local variable work inside a remote script block, and how do you fix it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The block runs on the other machine, where your variable doesn't exist. Use <code>$using:variableName</code>.</p>
+</details>
+</li>
+<li>
+<p>How do you find which servers didn't answer?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Compare the full server list with the <code>PSComputerName</code> values that came back.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-1/day-19-example.ps1" download>Download this lesson&rsquo;s example script (day-19-example.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-18.html"><small>&larr; Previous</small>Day 18: Reading someone else&#x27;s script</a><a class="next" href="day-20.html"><small>Next &rarr;</small>Day 20: Capstone: server inventory</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

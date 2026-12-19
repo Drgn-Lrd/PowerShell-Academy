@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5: Reading command syntax · PowerShell Academy</title>
+<meta name="description" content="Day 5: Reading command syntax">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-05.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html" class="current" aria-current="page"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 5</div>
+<h1 id="day-5-reading-command-syntax">Day 5: Reading command syntax</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-05.html">Start the Day 5 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> read a command's syntax block and know what it will do before you press Enter.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<p>Run <code>Get-Help Stop-Service</code> and look at the <strong>SYNTAX</strong> section. You'll see something like this (shortened):</p>
+<div class="language-text highlight"><pre><span></span><code>Stop-Service [-InputObject] &lt;ServiceController[]&gt; [-Force] [-NoWait] [-PassThru] [-Confirm] [-WhatIf] [&lt;CommonParameters&gt;]
+
+Stop-Service [-Name] &lt;String[]&gt; [-Force] [-NoWait] [-PassThru] [-Confirm] [-WhatIf] [&lt;CommonParameters&gt;]
+</code></pre></div>
+<h3 id="how-to-read-it">How to read it</h3>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>It means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two or more blocks</td>
+<td><strong>Parameter sets.</strong> Different ways to use the command. You pick one block.</td>
+</tr>
+<tr>
+<td><code>-Name &lt;String[]&gt;</code></td>
+<td>A parameter that takes a value. <code>&lt;String&gt;</code> is the type; <code>[]</code> means you can give more than one, separated by commas.</td>
+</tr>
+<tr>
+<td><code>[-Name] &lt;String[]&gt;</code></td>
+<td>The parameter <strong>name</strong> is optional. You can type <code>Stop-Service Spooler</code> instead of <code>Stop-Service -Name Spooler</code>. This is a <strong>positional</strong> parameter.</td>
+</tr>
+<tr>
+<td><code>[-Name &lt;String[]&gt;]</code></td>
+<td>The whole thing is in brackets, so the parameter is optional.</td>
+</tr>
+<tr>
+<td><code>-Name &lt;String[]&gt;</code> with no brackets at all</td>
+<td>The parameter is <strong>mandatory</strong>. PowerShell will ask for it if you leave it out.</td>
+</tr>
+<tr>
+<td><code>[-Force]</code></td>
+<td>A <strong>switch</strong>. No value; it's either on (typed) or off (not typed).</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>In scripts, always type parameter names, even when they're positional. <code>Stop-Service -Name Spooler</code> is clearer than <code>Stop-Service Spooler</code>.</p>
+</div>
+<h3 id="common-parameters">Common parameters</h3>
+<p><code>[&lt;CommonParameters&gt;]</code> means the command also accepts a standard set that works everywhere, including:</p>
+<ul>
+<li><code>-Verbose</code>: show extra detail about what it's doing.</li>
+<li><code>-ErrorAction</code>: what to do when something goes wrong (Month 2).</li>
+</ul>
+<h3 id="your-two-safety-nets">Your two safety nets</h3>
+<p>Commands that change things usually support two more:</p>
+<ul>
+<li><strong><code>-WhatIf</code></strong>: describe what <em>would</em> happen, and do nothing.</li>
+<li><strong><code>-Confirm</code></strong>: ask "Are you sure?" before each change.</li>
+</ul>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Stop-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span> <span class="n">-WhatIf</span>
+<span class="c"># What if: Performing the operation "Stop-Service" on target "Print Spooler (Spooler)".</span>
+</code></pre></div>
+<p>Make <code>-WhatIf</code> a habit. Run it first, read the output, then run the real command.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p><code>-WhatIf</code> is only as good as the command's support for it. Old programs like <code>robocopy.exe</code> don't understand it at all. Robocopy has its own preview switch, <code>/L</code>, which lists what it would copy without copying.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Help</span> <span class="nb">Get-ChildItem</span>          <span class="c"># how many parameter sets?</span>
+<span class="nb">Get-Help</span> <span class="nb">Remove-Item</span> <span class="n">-Parameter</span> <span class="n">Recurse</span>
+
+<span class="c"># Safe previews</span>
+<span class="nb">Stop-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span> <span class="n">-WhatIf</span>
+<span class="nb">Remove-Item</span> <span class="n">-Path</span> <span class="s1">'C:\Lab\Logs\*'</span> <span class="n">-WhatIf</span>
+<span class="nb">New-Item</span> <span class="n">-Path</span> <span class="s1">'C:\Lab\test.txt'</span> <span class="n">-ItemType</span> <span class="n">File</span> <span class="n">-WhatIf</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 5 example: delete old log files, safely.</span>
+
+<span class="cm">    By default this only SHOWS what it would delete (using -WhatIf).</span>
+<span class="cm">    To really delete, change $previewOnly to $false.</span>
+<span class="cm">#&gt;</span>
+
+<span class="c"># The folder to clean, and how old (in days) a file must be to go.</span>
+<span class="nv">$logFolder</span>   <span class="p">=</span> <span class="s1">'C:\Lab\Logs'</span>
+<span class="nv">$olderThan</span>   <span class="p">=</span> <span class="n">30</span>
+
+<span class="c"># Safety switch. $true = preview only. $false = really delete.</span>
+<span class="nv">$previewOnly</span> <span class="p">=</span> <span class="nv">$true</span>
+
+<span class="c"># Work out the cutoff date: today minus 30 days.</span>
+<span class="nv">$cutoff</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="nv">$olderThan</span><span class="p">)</span>
+
+<span class="c"># Find .log files in the folder whose last change was before the cutoff.</span>
+<span class="c">#   -Path    where to look</span>
+<span class="c">#   -Filter  only names ending in .log</span>
+<span class="c">#   -File    files only, not folders</span>
+<span class="nv">$oldFiles</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$logFolder</span> <span class="n">-Filter</span> <span class="s1">'*.log'</span> <span class="o">-File</span> <span class="p">|</span>
+    <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastWriteTime</span> <span class="o">-lt</span> <span class="nv">$cutoff</span> <span class="p">}</span>
+
+<span class="nb">Write-Output</span> <span class="s2">"Found </span><span class="p">$(</span><span class="nv">$oldFiles</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> log files older than $olderThan days in $logFolder."</span>
+
+<span class="c"># Pass the files to Remove-Item.</span>
+<span class="c"># -WhatIf:$previewOnly turns the preview on or off from one variable.</span>
+<span class="nv">$oldFiles</span> <span class="p">|</span> <span class="nb">Remove-Item</span> <span class="n">-WhatIf</span><span class="p">:</span><span class="nv">$previewOnly</span>
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Cleaning old logs by hand means sorting by date in File Explorer and selecting files with the mouse, one folder, one server at a time. This script does the same job the same way every time, and it previews first.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-05.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run <code>Get-Help Get-Service</code> and count the parameter sets. Which parameter makes each one different?</li>
+<li>For each command below, predict in writing what it will do. Then run it with <code>-WhatIf</code> and compare.
+    <div class="language-powershell highlight"><pre><span></span><code><span class="nb">Stop-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span><span class="p">,</span> <span class="n">W32Time</span>
+<span class="nb">Remove-Item</span> <span class="n">-Path</span> <span class="s1">'C:\Lab\Logs'</span> <span class="n">-Recurse</span>
+<span class="nb">Restart-Computer</span>
+</code></pre></div></li>
+<li>Make some fake old logs and try the example script:
+    <div class="language-powershell highlight"><pre><span></span><code><span class="n">1</span><span class="p">..</span><span class="n">5</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="nv">$file</span> <span class="p">=</span> <span class="nb">New-Item</span> <span class="n">-Path</span> <span class="s2">"C:\Lab\Logs\old$_.log"</span> <span class="n">-ItemType</span> <span class="n">File</span> <span class="n">-Force</span>
+    <span class="nv">$file</span><span class="p">.</span><span class="n">LastWriteTime</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="n">45</span><span class="p">)</span>    <span class="c"># pretend it's 45 days old</span>
+<span class="p">}</span>
+<span class="nb">New-Item</span> <span class="n">-Path</span> <span class="s1">'C:\Lab\Logs\new.log'</span> <span class="n">-ItemType</span> <span class="n">File</span> <span class="n">-Force</span>
+</code></pre></div>
+    Run the script with <code>$previewOnly = $true</code>. Check that only the five old files are listed. Then set it to <code>$false</code>, run it again, and confirm <code>new.log</code> is still there.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>In <code>[-Name] &lt;String[]&gt;</code>, what do the brackets around <code>-Name</code> mean, and what does <code>[]</code> after String mean?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The parameter name is optional (it's positional), and you can pass more than one value.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>-WhatIf</code> and <code>-Confirm</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>-WhatIf</code> describes the change and does nothing. <code>-Confirm</code> asks before each change and does it if you say yes.</p>
+</details>
+</li>
+<li>
+<p>Does <code>-WhatIf</code> work on <code>robocopy.exe</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No. It's an old-style program, not a cmdlet. Use robocopy's own <code>/L</code> switch to preview.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-1/day-05-example.ps1" download>Download this lesson&rsquo;s example script (day-05-example.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-04.html"><small>&larr; Previous</small>Day 4: Get-Help is your best friend</a><a class="next" href="day-06.html"><small>Next &rarr;</small>Day 6: The pipeline passes objects, not text</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

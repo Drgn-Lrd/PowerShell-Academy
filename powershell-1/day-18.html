@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 18: Reading someone else&#x27;s script · PowerShell Academy</title>
+<meta name="description" content="Day 18: Reading someone else&#x27;s script">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-18.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html" class="current" aria-current="page"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 18</div>
+<h1 id="day-18-reading-someone-elses-script">Day 18: Reading someone else's script</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-18.html">Start the Day 18 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> read an unfamiliar script and say exactly what it would change before you ever run it.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<p>Sooner or later someone hands you a script, or you find one on a share, and says "just run this". Before you do, read it. You're the one responsible for what it does on your servers.</p>
+<h3 id="a-five-step-read">A five-step read</h3>
+<ol>
+<li><strong>Read the help block and comments.</strong> What does the author <em>say</em> it does? (Then check that it really does that.)</li>
+<li><strong>Find the inputs.</strong> Look for a <code>param()</code> block, variables set at the top, files it reads (<code>Get-Content</code>, <code>Import-Csv</code>), and server lists.</li>
+<li><strong>Find every change.</strong> Search for verbs that change things: <code>Set-</code>, <code>Remove-</code>, <code>Stop-</code>, <code>Restart-</code>, <code>New-</code>, <code>Copy-</code>, <code>Move-</code>, <code>Rename-</code>, <code>Clear-</code>, <code>Disable-</code>, plus programs like <code>robocopy</code>, <code>net</code>, <code>sc.exe</code> and <code>reg</code>. These are the lines that matter.</li>
+<li><strong>Find the safety checks.</strong> Does it use <code>-WhatIf</code>, ask for confirmation, check paths with <code>Test-Path</code>, or stop on errors? Or does it just charge ahead?</li>
+<li><strong>Find the outputs.</strong> What does it write, log or report, and where?</li>
+</ol>
+<p>You can do step 3 with PowerShell itself:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="p">.\</span><span class="n">SomeScript</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Pattern</span> <span class="s1">'\b(Set|Remove|Stop|Restart|New|Copy|Move|Rename|Clear|Disable)-'</span>
+</code></pre></div>
+<p><code>Select-String</code> searches files for text, like <code>findstr</code> or <code>grep</code>, and shows the line numbers.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Be extra careful with scripts that download things (<code>Invoke-WebRequest</code>, <code>Invoke-RestMethod</code>, <code>Start-BitsTransfer</code>), run text as code (<code>Invoke-Expression</code> or <code>iex</code>), or contain long blocks of scrambled-looking text (often encoded commands). If you can't explain a line, don't run it. Ask.</p>
+</div>
+<h3 id="recognizing-other-styles">Recognizing other styles</h3>
+<p>The hardest part of reading other people's scripts is that everyone writes differently. These pairs do the same job. Most are the same command spelled differently (aliases, positional parameters, <code>$PSItem</code>). A few, like <code>.Where()</code> and the <code>-f</code> operator, are genuinely different ways to get the same result. You don't have to write any of them, but you need to recognize them:</p>
+<table>
+<thead>
+<tr>
+<th>You might see</th>
+<th>It means the same as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gci</code>, <code>ls</code>, <code>dir</code></td>
+<td><code>Get-ChildItem</code></td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td><code>Where-Object</code></td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td><code>ForEach-Object</code></td>
+</tr>
+<tr>
+<td><code>select</code>, <code>sort</code>, <code>ft</code>, <code>fl</code></td>
+<td><code>Select-Object</code>, <code>Sort-Object</code>, <code>Format-Table</code>, <code>Format-List</code></td>
+</tr>
+<tr>
+<td><code>Get-Service Spooler</code></td>
+<td><code>Get-Service -Name Spooler</code> (positional parameter)</td>
+</tr>
+<tr>
+<td><code>$PSItem</code></td>
+<td><code>$_</code></td>
+</tr>
+<tr>
+<td><code>Where-Object Status -eq 'Running'</code></td>
+<td><code>Where-Object { $_.Status -eq 'Running' }</code></td>
+</tr>
+<tr>
+<td><code>(Get-Service).Where({ $_.Status -eq 'Running' })</code></td>
+<td><code>Get-Service \| Where-Object { $_.Status -eq 'Running' }</code></td>
+</tr>
+<tr>
+<td><code>$list.ForEach({ $_ })</code></td>
+<td><code>$list \| ForEach-Object { $_ }</code></td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td><code>-not</code></td>
+</tr>
+<tr>
+<td><code>(Get-Service Spooler).Status</code></td>
+<td><code>Get-Service Spooler \| Select-Object -ExpandProperty Status</code></td>
+</tr>
+<tr>
+<td><code>"Name: $($svc.Name)"</code></td>
+<td><code>'Name: {0}' -f $svc.Name</code></td>
+</tr>
+<tr>
+<td><code>$x -match '^LAB-'</code></td>
+<td><code>$x -like 'LAB-*'</code> (here, anyway: <code>-match</code> uses regular expressions and can do far more)</td>
+</tr>
+<tr>
+<td>A value alone on a line</td>
+<td><code>Write-Output</code> that value</td>
+</tr>
+</tbody>
+</table>
+<p>When a line looks strange, try <code>Get-Alias</code> on any short word, and <code>Get-Help</code> on any command.</p>
+<h3 id="reading-order-isnt-top-to-bottom">Reading order isn't top to bottom</h3>
+<p>Scripts often define helper pieces first and do the real work at the bottom. Find where the action starts (usually after the settings and any function definitions), then follow it.</p>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\*.</span><span class="n">ps1</span> <span class="n">-Pattern</span> <span class="s1">'Remove-'</span>
+<span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Get-CertState</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Pattern</span> <span class="s1">'foreach'</span>
+</code></pre></div>
+<h2 id="example-script-a-guided-read">Example script: a guided read</h2>
+<p>Here's a work-style script with heavy comments. Read it with the five steps in mind. The margin notes marked <code>&gt;&gt;</code> are a reviewer's notes, the kind you'll write in the lab.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Clears old IIS log files on a list of web servers.</span>
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    For each server in the list, deletes IIS log files older than the</span>
+<span class="cm">    retention period from the default IIS log folder, over the admin share.</span>
+<span class="cm">    Runs in preview mode unless -Apply is used.</span>
+<span class="cm">#&gt;</span>
+<span class="c"># &gt;&gt; STEP 1: Says it deletes old IIS logs. Preview by default. Good sign.</span>
+
+<span class="k">param</span><span class="p">(</span>
+    <span class="c"># File with exact server names, one per line.</span>
+    <span class="no">[string]</span><span class="nv">$ServerList</span> <span class="p">=</span> <span class="s1">'C:\Lab\servers.txt'</span><span class="p">,</span>
+
+    <span class="c"># Keep this many days of logs.</span>
+    <span class="no">[int]</span><span class="nv">$RetentionDays</span> <span class="p">=</span> <span class="n">30</span><span class="p">,</span>
+
+    <span class="c"># Without this switch, nothing is deleted.</span>
+    <span class="no">[switch]</span><span class="nv">$Apply</span>
+<span class="p">)</span>
+<span class="c"># &gt;&gt; STEP 2: Inputs are a server list file, a number of days, and a switch.</span>
+<span class="c">#    Note the default list path. On a real server, check what's in that file!</span>
+
+<span class="nv">$cutoff</span>  <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="nv">$RetentionDays</span><span class="p">)</span>
+<span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$ServerList</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="o">-ne</span> <span class="s1">''</span> <span class="p">}</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span>
+
+    <span class="c"># The default IIS log location, reached through the C$ admin share.</span>
+    <span class="nv">$logPath</span> <span class="p">=</span> <span class="s2">"\\$server\C$\inetpub\logs\LogFiles"</span>
+
+    <span class="c"># Skip servers where the folder can't be reached, and say so.</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$logPath</span><span class="p">))</span> <span class="p">{</span>
+        <span class="nb">Write-Warning</span> <span class="s2">"$server : can't reach $logPath, skipped"</span>
+        <span class="k">continue</span>
+    <span class="p">}</span>
+    <span class="c"># &gt;&gt; STEP 4: Checks the path first, warns and skips. Good.</span>
+
+    <span class="c"># Find .log files older than the cutoff, in every site's subfolder.</span>
+    <span class="nv">$old</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$logPath</span> <span class="n">-Filter</span> <span class="s1">'*.log'</span> <span class="o">-File</span> <span class="n">-Recurse</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastWriteTime</span> <span class="o">-lt</span> <span class="nv">$cutoff</span> <span class="p">}</span>
+
+    <span class="nv">$sizeMB</span> <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">((</span><span class="nv">$old</span> <span class="p">|</span> <span class="nb">Measure-Object</span> <span class="n">-Property</span> <span class="n">Length</span> <span class="n">-Sum</span><span class="p">).</span><span class="n">Sum</span> <span class="p">/</span> <span class="n">1MB</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span>
+    <span class="nb">Write-Output</span> <span class="s2">"$server : </span><span class="p">$(</span><span class="nv">$old</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> files, $sizeMB MB older than $RetentionDays days"</span>
+
+    <span class="c"># Delete only when -Apply was given; otherwise preview with -WhatIf.</span>
+    <span class="nv">$old</span> <span class="p">|</span> <span class="nb">Remove-Item</span> <span class="n">-WhatIf</span><span class="p">:(</span><span class="o">-not</span> <span class="nv">$Apply</span><span class="p">)</span>
+    <span class="c"># &gt;&gt; STEP 3: THE change. Remove-Item on old .log files under inetpub\logs.</span>
+    <span class="c"># &gt;&gt; STEP 4: -WhatIf is on unless -Apply is used. Good.</span>
+<span class="p">}</span>
+<span class="c"># &gt;&gt; STEP 5: Output is one summary line per server. No log file is written.</span>
+<span class="c">#    Suggest: add a log so there's a record of exactly what was deleted.</span>
+</code></pre></div>
+<p><strong>Reviewer's summary:</strong> deletes <code>.log</code> files older than 30 days under <code>C:\inetpub\logs\LogFiles</code> on every server in <code>servers.txt</code>, through the admin share. Safe by default (preview unless <code>-Apply</code>). Skips unreachable servers with a warning. Missing: a log of deleted files, and a count of skipped servers at the end.</p>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-18.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<p>Here's a short script with no comments. Save it as <code>C:\Lab\Scripts\Mystery.ps1</code>. <strong>Don't run it.</strong></p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\Source'</span><span class="p">,</span> <span class="no">[int]</span><span class="nv">$Days</span> <span class="p">=</span> <span class="n">7</span><span class="p">)</span>
+<span class="nv">$t</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="nv">$Days</span><span class="p">)</span>
+<span class="nv">$d</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$Path</span> <span class="p">(</span><span class="s1">'archive_'</span> <span class="p">+</span> <span class="p">(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="n">yyyyMMdd</span><span class="p">))</span>
+<span class="nb">New-Item</span> <span class="n">-Path</span> <span class="nv">$d</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="o">-File</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">LastWriteTime</span> <span class="o">-lt</span> <span class="nv">$t</span> <span class="p">|</span> <span class="nb">Move-Item</span> <span class="n">-Destination</span> <span class="nv">$d</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Directory</span> <span class="n">-Filter</span> <span class="s1">'archive_*'</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">CreationTime</span> <span class="o">-lt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="n">90</span><span class="p">)</span> <span class="p">|</span> <span class="nb">Remove-Item</span> <span class="n">-Recurse</span> <span class="n">-Force</span>
+</code></pre></div>
+<ol>
+<li>Use <code>Select-String</code> to list the lines that change things.</li>
+<li>Answer in writing, one line each:<ul>
+<li>What are the inputs, and their defaults?</li>
+<li>What does it move, from where, to where?</li>
+<li>What does it delete, and how old does it have to be?</li>
+<li>What safety checks does it have?</li>
+<li>What does it report?</li>
+</ul>
+</li>
+<li>Rewrite it with comments on every line and a help block.</li>
+<li>Add a <code>-WhatIf</code> preview to the two lines that change things (hint: <code>-WhatIf</code> on <code>Move-Item</code> and <code>Remove-Item</code>), then run it on your lab folder.</li>
+<li>Which line is the most dangerous, and why?</li>
+<li>Rewrite this one-liner with full command and parameter names, then explain it:
+    <div class="language-powershell highlight"><pre><span></span><code><span class="nb">gci </span><span class="n">C</span><span class="p">:\</span><span class="n">Lab</span> <span class="n">-r</span> <span class="p">|</span> <span class="p">?</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Length</span> <span class="o">-gt</span> <span class="n">1mb</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">sort </span><span class="n">Length</span> <span class="n">-desc</span> <span class="p">|</span> <span class="nb">select </span><span class="o">-f</span> <span class="n">3</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Length</span>
+</code></pre></div></li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What are the five steps of reading a script?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Read the help and comments, find the inputs, find every change, find the safety checks, find the outputs.</p>
+</details>
+</li>
+<li>
+<p>Which command searches a script for lines that change things?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>Select-String</code> with a pattern of changing verbs.</p>
+</details>
+</li>
+<li>
+<p>What does <code>ls C:\Lab | % { $_.Name }</code> do, written out in full?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>Get-ChildItem -Path C:\Lab | ForEach-Object { $_.Name }</code>: list what's in <code>C:\Lab</code> and output each item's name.</p>
+</details>
+</li>
+<li>
+<p>Name two things in a script that should make you stop and ask.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any of: downloading content, <code>Invoke-Expression</code>, encoded or scrambled text, deletes with <code>-Force</code> and no preview, or any line you can't explain.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-1/day-18-Clear-OldIisLogs.ps1" download>Download this lesson&rsquo;s example script (day-18-Clear-OldIisLogs.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-17.html"><small>&larr; Previous</small>Day 17: Your first script</a><a class="next" href="day-19.html"><small>Next &rarr;</small>Day 19: Working with remote computers</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

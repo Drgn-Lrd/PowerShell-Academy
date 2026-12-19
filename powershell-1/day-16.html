@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 16: Loops · PowerShell Academy</title>
+<meta name="description" content="Day 16: Loops">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-16.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html" class="current" aria-current="page"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 16</div>
+<h1 id="day-16-loops">Day 16: Loops</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-16.html">Start the Day 16 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> repeat work for every item in a list, and pick the right kind of loop.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="foreach-once-per-item-in-a-list">foreach: once per item in a list</h3>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="s2">"Checking $server"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Read it as: <em>for each server in the list of servers, do this.</em> Inside the <code>{ }</code>, <code>$server</code> holds the current name. You pick that name; make it the singular of the list's name.</p>
+<h3 id="foreach-object-once-per-item-in-a-pipeline">ForEach-Object: once per item in a pipeline</h3>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="s2">"Checking $_"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Same result. The difference:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>foreach</code> statement</th>
+<th><code>ForEach-Object</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Works on</td>
+<td>A list you already have in a variable</td>
+<td>Objects flowing down a pipeline</td>
+</tr>
+<tr>
+<td>Current item</td>
+<td>Your own name, like <code>$server</code></td>
+<td><code>$_</code></td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Scripts, readable multi-line work</td>
+<td>One-liners and long pipelines, where items arrive one at a time</td>
+</tr>
+</tbody>
+</table>
+<h3 id="for-counting">for: counting</h3>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="p">=</span> <span class="n">1</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">-le</span> <span class="n">5</span><span class="p">;</span> <span class="nv">$i</span><span class="p">++)</span> <span class="p">{</span>
+    <span class="s2">"Attempt $i"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Three parts: start (<code>$i = 1</code>), keep going while (<code>$i -le 5</code>), and after each pass (<code>$i++</code> adds one). Useful when you need the number itself.</p>
+<h3 id="while-and-dountil-until-something-changes">while and do/until: until something changes</h3>
+<div class="language-powershell highlight"><pre><span></span><code><span class="c"># Wait (up to about a minute) for a service to start</span>
+<span class="nv">$tries</span> <span class="p">=</span> <span class="n">0</span>
+<span class="k">while</span> <span class="p">((</span><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span><span class="p">).</span><span class="n">Status</span> <span class="o">-ne</span> <span class="s1">'Running'</span> <span class="o">-and</span> <span class="nv">$tries</span> <span class="o">-lt</span> <span class="n">12</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Start-Sleep</span> <span class="n">-Seconds</span> <span class="n">5</span>
+    <span class="nv">$tries</span><span class="p">++</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Always give a <code>while</code> loop a way out, like a try counter. A loop waiting for something that never happens runs forever.</p>
+<h3 id="break-and-continue">break and continue</h3>
+<ul>
+<li><code>continue</code> skips to the next item.</li>
+<li><code>break</code> leaves the loop completely.</li>
+</ul>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$server</span> <span class="o">-like</span> <span class="s1">'*FAKE*'</span><span class="p">)</span> <span class="p">{</span> <span class="k">continue</span> <span class="p">}</span>   <span class="c"># skip test names</span>
+    <span class="s2">"Working on $server"</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Three different ways to repeat work over a list: the <code>foreach</code> statement, the <code>ForEach-Object</code> command, and the <code>.ForEach()</code> method (<code>$servers.ForEach({ "Checking $_" })</code>), which works on a list you already have without using the pipeline. They behave differently with very large lists and in pipelines, but all three get the job done.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>%</code> and <code>foreach</code> (in a pipeline) are aliases for <code>ForEach-Object</code>. So <code>$servers | % { $_ }</code> is the same as <code>$servers | ForEach-Object { $_ }</code>.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">foreach</span> <span class="p">(</span><span class="nv">$n</span> <span class="k">in</span> <span class="n">1</span><span class="p">..</span><span class="n">3</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"Number $n"</span> <span class="p">}</span>
+<span class="n">1</span><span class="p">..</span><span class="n">3</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="s2">"Number $_"</span> <span class="p">}</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$svc</span> <span class="k">in</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span><span class="p">,</span> <span class="n">W32Time</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$svc</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2"> is </span><span class="p">$(</span><span class="nv">$svc</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+</code></pre></div>
+<p><code>1..3</code> is a quick way to make the list 1, 2, 3.</p>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 16 example: can we reach every server on the list?</span>
+
+<span class="cm">    For each exact name in servers.txt:</span>
+<span class="cm">      - ping it once (Test-Connection -Quiet returns True or False)</span>
+<span class="cm">      - record the result</span>
+<span class="cm">    Then show a table and a count of failures.</span>
+<span class="cm">#&gt;</span>
+
+<span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="s1">'C:\Lab\servers.txt'</span> <span class="p">|</span>
+    <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-ne</span> <span class="s1">''</span> <span class="p">}</span>
+
+<span class="c"># An empty array to collect one result row per server.</span>
+<span class="nv">$results</span> <span class="p">=</span> <span class="p">@()</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="c"># Show progress so a long list doesn't look frozen.</span>
+    <span class="nb">Write-Output</span> <span class="s2">"Pinging $server ..."</span>
+
+    <span class="c"># -Count 1 sends one ping. -Quiet gives back just True/False.</span>
+    <span class="nv">$reachable</span> <span class="p">=</span> <span class="nb">Test-Connection</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-Count</span> <span class="n">1</span> <span class="n">-Quiet</span>
+
+    <span class="c"># Add a row for this server.</span>
+    <span class="nv">$results</span> <span class="p">+=</span> <span class="no">[PSCustomObject]</span><span class="p">@{</span>
+        <span class="n">Server</span>    <span class="p">=</span> <span class="nv">$server</span>
+        <span class="n">Reachable</span> <span class="p">=</span> <span class="nv">$reachable</span>
+        <span class="n">Checked</span>   <span class="p">=</span> <span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'HH:mm:ss'</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># Show every server, failures first.</span>
+<span class="nv">$results</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">Reachable</span><span class="p">,</span> <span class="n">Server</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+
+<span class="c"># And a one-line summary.</span>
+<span class="nv">$failed</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$results</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="o">-not</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Reachable</span> <span class="p">})</span>
+<span class="nb">Write-Output</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$results</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> servers checked, </span><span class="p">$(</span><span class="nv">$failed</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> not reachable."</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>A ping only proves the machine answers pings. Firewalls often block ping on servers that are perfectly healthy. Other checks: <code>Test-NetConnection -ComputerName LAB-WEB01 -Port 443</code> tests a specific port, and <code>Test-WSMan LAB-WEB01</code> tests PowerShell remoting (Day 19).</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-16.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Write a <code>foreach</code> that prints "Server: name" for every line of <code>servers.txt</code>.</li>
+<li>Write the same thing with <code>ForEach-Object</code>.</li>
+<li>Use a <code>for</code> loop to print "Attempt 1" to "Attempt 5".</li>
+<li>Run the example script. <code>LAB-FAKE99</code> should show as not reachable.</li>
+<li>Add a <code>continue</code> so names containing <code>FAKE</code> are skipped, and print "Skipped name" for them instead.</li>
+<li>Change the script to use <code>Test-NetConnection -ComputerName $server -Port 3389 -InformationLevel Quiet</code> (Remote Desktop port). Do the results change?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>When would you use <code>ForEach-Object</code> instead of <code>foreach</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>In a pipeline, where objects arrive one at a time, or in a quick one-liner.</p>
+</details>
+</li>
+<li>
+<p>Why should a <code>while</code> loop have a try counter or time limit?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>If the thing it's waiting for never happens, it would run forever.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>break</code> and <code>continue</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>continue</code> skips to the next item. <code>break</code> stops the loop entirely.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-1/day-16-example.ps1" download>Download this lesson&rsquo;s example script (day-16-example.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-15.html"><small>&larr; Previous</small>Day 15: Comparisons and decisions</a><a class="next" href="day-17.html"><small>Next &rarr;</small>Day 17: Your first script</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerShell, Month 3: Expert (under development) · PowerShell Academy</title>
+<meta name="description" content="Debugging, regex, signing, JEA and documented modules, all with what is built into Windows PowerShell 5.1.">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap">
+<div class="lesson">
+<div class="soon">
+<div class="icon" aria-hidden="true">&#128679;</div>
+<span class="badge wip">Building in progress</span>
+<h1>PowerShell, Month 3: Expert</h1>
+<p><strong>This course is currently under development.</strong> Check back soon. Until then, start with the
+<a href="../powershell-1/index.html">Beginner course</a> or try the <a href="../practice.html">practice console</a>.</p>
+</div>
+<h2>What it will cover</h2>
+<p>your scripts are well documented, signed, safe to hand to someone else, easy to debug, and built so a mistake is caught before it reaches a server.</p>
+<ol class="plan-list">
+<li><strong>Day 1: Designing automation
+- <strong>Covers:</strong> idempotency (safe to run twice), pre-flight checks, dry runs, plan then apply, rollback.
+- <strong>Lab:</strong> redesign your Month 2 config-change script on paper with every check it should make.
+
+## Day 2: Advanced parameters
+- <strong>Covers:</strong> parameter sets, <code>[ValidateScript()]</code>, <code>[ValidateSet()]</code> and <code>[ValidatePattern()]</code>, pipeline binding by property name, argument completers so Tab offers valid values.
+- <strong>Lab:</strong> give one of your Month 2 functions two parameter sets and Tab-completable server names.
+
+## Day 3: Debugging
+- <strong>Covers:</strong> breakpoints in the ISE and VS Code, <code>Set-PSBreakpoint</code> on lines, variables and commands, stepping through code, <code>Write-Debug</code> and <code>$DebugPreference</code>, reading <code>$Error[0]</code> and its <code>InvocationInfo</code> and <code>ScriptStackTrace</code>.
+- <strong>Lab:</strong> find and fix three planted bugs in a sample script using only the debugger.
+
+## Day 4: Proving it worked
+- <strong>Covers:</strong> verification functions that read state back after a change and return pass or fail per server; <code>Test-</code> functions; comparing before and after snapshots with <code>Compare-Object</code>; all with built-in commands.
+- <strong>Lab:</strong> write a verification function that proves a setting is in place on every named server, and run it before and after a change.
+
+## Day 5: Script signing
+- <strong>Covers:</strong> code signing certificates, <code>Set-AuthenticodeSignature</code>, <code>Get-AuthenticodeSignature</code>, timestamping, the AllSigned execution policy, what a signature does and doesn&#x27;t prove.
+- <strong>Lab:</strong> sign your module and see what happens when one character changes.
+
+## Day 6: What defenders see
+- <strong>Covers:</strong> script block logging, module logging, transcription, AMSI; writing scripts that are easy to audit.
+- <strong>Lab:</strong> turn on logging in the lab, run your module, and read the event log entries it created.
+
+## Day 7: Constrained Language Mode and application control
+- <strong>Covers:</strong> Constrained Language Mode, AppLocker and WDAC, what breaks in your scripts and why.
+- <strong>Lab:</strong> run your module under Constrained Language Mode and fix what fails.
+
+## Day 8: Just Enough Administration (JEA)
+- <strong>Covers:</strong> role capabilities, session configurations, letting someone run one task without full admin rights.
+- <strong>Lab:</strong> build a JEA endpoint that only lets a user run the certificate check and restart IIS.
+
+## Day 9: Secrets at scale
+- <strong>Covers:</strong> SecretManagement vaults, keeping secrets out of logs, transcripts and error messages; what to do if a secret leaks.
+- <strong>Lab:</strong> find a planted password in a script and its transcript, and move it into a vault.
+
+## Day 10: Regular expressions, deeper
+- <strong>Covers:</strong> named captures, lookaheads and lookbehinds, greedy vs lazy matching, <code>switch -Regex</code>, the <code>[regex]</code> class and its options; reading a regex someone else wrote, piece by piece.
+- <strong>Lab:</strong> rewrite three string-method scripts with regex, and three regex scripts with string methods, and decide which version of each is clearer.
+
+## Day 11: Regex for logs and config files
+- <strong>Covers:</strong> <code>Select-String</code> with <code>-AllMatches</code> and <code>-Context</code> across many files, parsing IIS logs and event messages into objects, multi-line matches, safely changing values in config files with <code>-replace</code> and capture groups.
+- <strong>Lab:</strong> turn a folder of sample IIS logs into a report of the top errors by URL, once with regex and once with string splitting.
+
+## Day 12: CIM and WMI in depth
+- <strong>Covers:</strong> CIM classes, WQL filters, CIM sessions (and DCOM for older machines), <code>Invoke-CimMethod</code>, finding the class you need with <code>Get-CimClass</code>.
+- <strong>Lab:</strong> collect hardware, disk and service details from every named server over one set of CIM sessions.
+
+## Day 13: Performance
+- <strong>Covers:</strong> <code>Measure-Command</code>, why <code>+=</code> on arrays is slow, generic lists, filtering at the source, avoiding the pipeline in hot loops.
+- <strong>Lab:</strong> speed up a slow sample script and measure the difference.
+
+## Day 14: Parallel work
+- <strong>Covers:</strong> background jobs, runspaces and runspace pools, throttling, collecting results and errors; how <code>ForEach-Object -Parallel</code> in PowerShell 7 compares.
+- <strong>Lab:</strong> run a health check across the server list in parallel and compare times.
+
+## Day 15: GUIs for coworkers
+- <strong>Covers:</strong> Windows Forms front ends for scripts, STA mode, keeping the window responsive, when a GUI helps people avoid mistakes and when it just hides what&#x27;s happening.
+- <strong>Lab:</strong> put a window in front of one of your scripts so people pick from a list instead of typing values.
+
+## Day 16: .NET, classes and enums
+- <strong>Covers:</strong> .NET types and static methods, <code>Add-Type</code>, when to reach past cmdlets; defining your own classes and enums.
+- <strong>Lab:</strong> check a remote site&#x27;s TLS certificate using .NET classes, and model the result as a class.
+
+## Day 17: Patterns for safe changes
+- <strong>Covers:</strong> retries with limits, timeouts, confirmation prompts for risky steps, maintenance-window checks, automatic rollback, writing to the Windows event log.
+- <strong>Lab:</strong> add retry and rollback to your config-change script and break it on purpose to prove rollback works.
+
+## Day 18: Documenting your tools
+- <strong>Covers:</strong> comment-based help for every function in a module (<code>.SYNOPSIS</code>, <code>.DESCRIPTION</code>, <code>.PARAMETER</code>, <code>.EXAMPLE</code>, <code>.INPUTS</code>, <code>.OUTPUTS</code>, <code>.NOTES</code>, <code>.LINK</code>); <code>about_</code> help topics for a module; <code>#region</code> blocks; a change history in the header; comments that explain why; checking it all with <code>Get-Help</code>.
+- <strong>Lab:</strong> document every function in your module until <code>Get-Help</code> answers every question a new coworker would ask.
+
+## Day 19: Reviewing and sharing tools
+- <strong>Covers:</strong> a review checklist for bugs, safety and security; reading code written in unfamiliar styles; reviewing AI-written code; module versioning and an internal module repository on a file share.
+- <strong>Lab:</strong> review a classmate&#x27;s module with the checklist, then publish yours to a lab file-share repository and install it on another machine.
+
+## Day 20: Capstone
+- <strong>Build:</strong> pick a repetitive task from your own job and turn it into a signed, fully documented module with dry-run mode, logging, rollback, a verification step, a JEA endpoint for non-admins, and a per-server report.
+
+## After the course: optional extras
+
+Topics for anyone who wants to go further. They&#x27;re useful in many shops but not part of the team&#x27;s daily tools, so they sit outside the month.
+
+- <strong>Git and GitHub:</strong> version control, commits as change history, pull requests as code review.
+- <strong>Pester:</strong> unit tests for functions, and tests that check server state.
+- <strong>PSScriptAnalyzer and automated checks:</strong> catching style and safety problems on every change.
+- <strong>Desired State Configuration:</strong> declaring how a server should look instead of scripting the steps.
+- <strong>PowerShell 7:</strong> what&#x27;s new, side-by-side installs, and what changes for 5.1 scripts.</strong><br><span class="muted"></span></li>
+</ol>
+<p><a class="btn btn-ghost" href="../index.html">&larr; Back to all courses</a></p>
+</div>
+</main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

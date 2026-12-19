@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 15: Comparisons and decisions · PowerShell Academy</title>
+<meta name="description" content="Day 15: Comparisons and decisions">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-15.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html" class="current" aria-current="page"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 15</div>
+<h1 id="day-15-comparisons-and-decisions">Day 15: Comparisons and decisions</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-15.html">Start the Day 15 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> test values with comparison operators, and make a script choose what to do with <code>if</code> and <code>switch</code>.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="comparison-operators">Comparison operators</h3>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>True when</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-eq</code></td>
+<td>equal</td>
+<td><code>$status -eq 'Running'</code></td>
+</tr>
+<tr>
+<td><code>-ne</code></td>
+<td>not equal</td>
+<td><code>$status -ne 'Running'</code></td>
+</tr>
+<tr>
+<td><code>-gt</code>, <code>-ge</code></td>
+<td>greater than (or equal)</td>
+<td><code>$daysLeft -gt 60</code></td>
+</tr>
+<tr>
+<td><code>-lt</code>, <code>-le</code></td>
+<td>less than (or equal)</td>
+<td><code>$freePct -lt 10</code></td>
+</tr>
+<tr>
+<td><code>-like</code></td>
+<td>matches a wildcard pattern</td>
+<td><code>$name -like 'LAB-WEB*'</code></td>
+</tr>
+<tr>
+<td><code>-notlike</code></td>
+<td>doesn't match</td>
+<td></td>
+</tr>
+<tr>
+<td><code>-match</code></td>
+<td>matches a regular expression</td>
+<td><code>$name -match '^LAB-(WEB|SQL)\d+$'</code></td>
+</tr>
+<tr>
+<td><code>-contains</code></td>
+<td>a list holds a value</td>
+<td><code>$servers -contains 'LAB-SQL01'</code></td>
+</tr>
+<tr>
+<td><code>-in</code></td>
+<td>a value is in a list</td>
+<td><code>'LAB-SQL01' -in $servers</code></td>
+</tr>
+</tbody>
+</table>
+<p>All of these ignore case. Add <code>c</code> for case-sensitive: <code>-ceq</code>, <code>-clike</code>, <code>-cmatch</code>.</p>
+<p><code>-contains</code> and <code>-in</code> are the same test written in opposite directions. Use whichever reads better.</p>
+<p><code>-match</code> uses <strong>regular expressions</strong>, a pattern language you'll meet properly in Month 2. For now, <code>-like</code> with <code>*</code> covers most needs.</p>
+<h3 id="combining-tests">Combining tests</h3>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$daysLeft</span> <span class="o">-gt</span> <span class="n">0</span> <span class="o">-and</span> <span class="nv">$daysLeft</span> <span class="o">-le</span> <span class="n">60</span>      <span class="c"># both true</span>
+<span class="nv">$status</span> <span class="o">-eq</span> <span class="s1">'Stopped'</span> <span class="o">-or</span> <span class="nv">$status</span> <span class="o">-eq</span> <span class="s1">'Paused'</span>   <span class="c"># either true</span>
+<span class="o">-not</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">HasPrivateKey</span>                   <span class="c"># the opposite</span>
+</code></pre></div>
+<h3 id="if-elseif-else">if, elseif, else</h3>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">if</span> <span class="p">(</span><span class="nv">$daysLeft</span> <span class="o">-lt</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span>
+    <span class="s1">'Expired'</span>
+<span class="p">}</span>
+<span class="k">elseif</span> <span class="p">(</span><span class="nv">$daysLeft</span> <span class="o">-le</span> <span class="n">60</span><span class="p">)</span> <span class="p">{</span>
+    <span class="s1">'Warning'</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="p">{</span>
+    <span class="s1">'OK'</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>PowerShell checks each test in order and runs the first block whose test is true.</p>
+<h3 id="switch">switch</h3>
+<p>When you compare one value against many choices, <code>switch</code> is tidier than a long <code>if</code> chain:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">switch</span> <span class="p">(</span><span class="nv">$role</span><span class="p">)</span> <span class="p">{</span>
+    <span class="s1">'Web'</span>      <span class="p">{</span> <span class="s1">'Check IIS'</span> <span class="p">}</span>
+    <span class="s1">'Database'</span> <span class="p">{</span> <span class="s1">'Check SQL Server'</span> <span class="p">}</span>
+    <span class="k">default</span>    <span class="p">{</span> <span class="s1">'No checks defined'</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>switch -Wildcard</code> lets each choice use <code>*</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">switch</span> <span class="o">-Wildcard</span> <span class="p">(</span><span class="nv">$server</span><span class="p">)</span> <span class="p">{</span>
+    <span class="s1">'LAB-WEB*'</span> <span class="p">{</span> <span class="s1">'Web server'</span> <span class="p">}</span>
+    <span class="s1">'LAB-SQL*'</span> <span class="p">{</span> <span class="s1">'SQL server'</span> <span class="p">}</span>
+    <span class="k">default</span>    <span class="p">{</span> <span class="s1">'Unknown'</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Decisions are where scripts start replacing judgment calls you'd otherwise make by eye, like "is this certificate getting close?". Write the rule once, and every certificate on every server is judged the same way.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">5</span> <span class="o">-gt</span> <span class="n">3</span>
+<span class="s1">'LAB-WEB01'</span> <span class="o">-like</span> <span class="s1">'LAB-WEB*'</span>
+<span class="s1">'LAB-WEB01'</span> <span class="n">-in</span> <span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-SQL01'</span>
+<span class="nv">$svc</span> <span class="p">=</span> <span class="nb">Get-Service</span> <span class="n">Spooler</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$svc</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Running'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Spooler is up'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Spooler is down'</span> <span class="p">}</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 15 example: label every certificate OK, Warning or Expired.</span>
+
+<span class="cm">    Rules:</span>
+<span class="cm">      Expired  - expiry date has passed</span>
+<span class="cm">      Warning  - expires within $warnDays days</span>
+<span class="cm">      OK       - everything else</span>
+<span class="cm">    Also flags certificates with no private key, since IIS can't use those for HTTPS.</span>
+<span class="cm">#&gt;</span>
+
+<span class="nv">$warnDays</span> <span class="p">=</span> <span class="n">60</span>
+<span class="nv">$now</span>      <span class="p">=</span> <span class="nb">Get-Date</span>
+
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Subject</span><span class="p">,</span> <span class="n">NotAfter</span><span class="p">,</span>
+        <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'DaysLeft'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="nv">$now</span><span class="p">).</span><span class="n">Days</span> <span class="p">}</span> <span class="p">},</span>
+        <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'State'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span>
+            <span class="c"># This block runs once per certificate; $_ is the certificate.</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">NotAfter</span> <span class="o">-lt</span> <span class="nv">$now</span><span class="p">)</span> <span class="p">{</span>
+                <span class="s1">'Expired'</span>
+            <span class="p">}</span>
+            <span class="k">elseif</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">NotAfter</span> <span class="o">-lt</span> <span class="nv">$now</span><span class="p">.</span><span class="n">AddDays</span><span class="p">(</span><span class="nv">$warnDays</span><span class="p">))</span> <span class="p">{</span>
+                <span class="s1">'Warning'</span>
+            <span class="p">}</span>
+            <span class="k">else</span> <span class="p">{</span>
+                <span class="s1">'OK'</span>
+            <span class="p">}</span>
+        <span class="p">}</span> <span class="p">},</span>
+        <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'KeyNote'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$_</span><span class="p">.</span><span class="n">HasPrivateKey</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'No private key'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">''</span> <span class="p">}</span>
+        <span class="p">}</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">NotAfter</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-15.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Predict, then test: <code>'Server01' -eq 'server01'</code>, <code>'Server01' -ceq 'server01'</code>, <code>'LAB-SQL01' -like '*SQL*'</code>.</li>
+<li>Using your <code>$servers</code> array from Day 14, test whether <code>LAB-SQL01</code> is in it with <code>-contains</code> and with <code>-in</code>.</li>
+<li>Write an <code>if</code> that prints "Low disk" when C: has less than 20% free, otherwise "Disk OK". (Reuse the disk variables from Day 13.)</li>
+<li>Write a <code>switch -Wildcard</code> that prints a role for each name pattern in your lab.</li>
+<li>Run the example script against the test certificates you made on Day 11. The 30-day one should say <strong>Warning</strong>.</li>
+<li>Change <code>$warnDays</code> to <code>20</code>. What happens to the label?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between <code>-like</code> and <code>-match</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>-like</code> uses simple wildcards (<code>*</code>, <code>?</code>). <code>-match</code> uses regular expressions, which are more powerful and more complex.</p>
+</details>
+</li>
+<li>
+<p>In an <code>if</code> / <code>elseif</code> / <code>else</code>, how many blocks run?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Only one: the first whose test is true, or <code>else</code> if none are.</p>
+</details>
+</li>
+<li>
+<p>When is <code>switch</code> better than <code>if</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>When one value is compared against many possible choices.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-1/day-15-example.ps1" download>Download this lesson&rsquo;s example script (day-15-example.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-14.html"><small>&larr; Previous</small>Day 14: Arrays and hashtables</a><a class="next" href="day-16.html"><small>Next &rarr;</small>Day 16: Loops</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

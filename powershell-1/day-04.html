@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4: Get-Help is your best friend · PowerShell Academy</title>
+<meta name="description" content="Day 4: Get-Help is your best friend">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-04.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html" class="current" aria-current="page"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 4</div>
+<h1 id="day-4-get-help-is-your-best-friend">Day 4: Get-Help is your best friend</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-04.html">Start the Day 4 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> answer your own questions about any command, even on a network with no internet access.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 20 minutes lab.</p>
+<h2 id="read">Read</h2>
+<p>Every cmdlet has a help page built in. Experienced admins look things up all the time. The difference is that they know where to look.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Help</span> <span class="nb">Get-Service</span>              <span class="c"># short help</span>
+<span class="nb">Get-Help</span> <span class="nb">Get-Service</span> <span class="n">-Examples</span>    <span class="c"># just the examples (often the most useful part)</span>
+<span class="nb">Get-Help</span> <span class="nb">Get-Service</span> <span class="n">-Full</span>        <span class="c"># everything, including every parameter</span>
+<span class="nb">Get-Help</span> <span class="nb">Get-Service</span> <span class="n">-Parameter</span> <span class="n">Name</span>   <span class="c"># one parameter only</span>
+<span class="nb">Get-Help</span> <span class="nb">Get-Service</span> <span class="n">-ShowWindow</span>  <span class="c"># a searchable window (Windows PowerShell 5.1)</span>
+<span class="nb">Get-Help</span> <span class="nb">Get-Service</span> <span class="n">-Online</span>      <span class="c"># the web version, if you have internet access</span>
+</code></pre></div>
+<h3 id="help-needs-updating">Help needs updating</h3>
+<p>Fresh Windows installs ship with only basic help. To get the full pages, update them. In Windows PowerShell 5.1, run this in an <strong>elevated</strong> window:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Update-Help</span>
+</code></pre></div>
+<p>Some modules have no downloadable help, so a few red errors at the end are normal.</p>
+<h3 id="help-without-internet-access">Help without internet access</h3>
+<p>Secure networks often have no internet access. Help still works:</p>
+<ol>
+<li>On a machine <strong>with</strong> internet access, save the help files:
+    <div class="language-powershell highlight"><pre><span></span><code><span class="nb">Save-Help</span> <span class="n">-DestinationPath</span> <span class="s1">'C:\HelpFiles'</span> <span class="n">-Module</span> <span class="p">*</span>
+</code></pre></div></li>
+<li>Copy the folder to a share the secure network can reach (following your organization's rules for moving files in).</li>
+<li>On each offline machine, update from the share:
+    <div class="language-powershell highlight"><pre><span></span><code><span class="nb">Update-Help</span> <span class="n">-SourcePath</span> <span class="s1">'\\FILESERVER\HelpFiles'</span>
+</code></pre></div></li>
+</ol>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Step 3 is the same command on every machine. That's a perfect candidate for running against a server list, which you'll learn on Day 19.</p>
+</div>
+<h3 id="about-topics">About topics</h3>
+<p>Concepts, not commands, have their own pages called <strong>about topics</strong>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Help</span> <span class="n">about_</span><span class="p">*</span>                      <span class="c"># list them</span>
+<span class="nb">Get-Help</span> <span class="n">about_Comparison_Operators</span>   <span class="c"># how -eq, -like and friends work</span>
+<span class="nb">Get-Help</span> <span class="n">about_Pipelines</span>              <span class="c"># how the pipeline works</span>
+</code></pre></div>
+<h3 id="searching-help">Searching help</h3>
+<p><code>Get-Help</code> takes wildcards and searches inside pages:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Help</span> <span class="p">*</span><span class="n">service</span><span class="p">*</span>
+<span class="nb">Get-Help</span> <span class="n">-Name</span> <span class="s1">'restart'</span>      <span class="c"># finds pages that mention "restart"</span>
+</code></pre></div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Help</span> <span class="nb">Get-ChildItem</span> <span class="n">-Examples</span>
+<span class="nb">Get-Help</span> <span class="n">about_Wildcards</span>
+<span class="nb">Get-Help</span> <span class="nb">Stop-Service</span> <span class="n">-Parameter</span> <span class="n">Force</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 4 example: keep help current on a machine with no internet access.</span>
+
+<span class="cm">    Assumes someone has already run Save-Help on an internet-connected</span>
+<span class="cm">    machine and copied the files to the share below.</span>
+
+<span class="cm">    Run in an ELEVATED Windows PowerShell 5.1 window.</span>
+<span class="cm">#&gt;</span>
+
+<span class="c"># Where the saved help files live. Change this to your share.</span>
+<span class="nv">$helpSource</span> <span class="p">=</span> <span class="s1">'\\FILESERVER\HelpFiles'</span>
+
+<span class="c"># Check the share is reachable before trying. Test-Path returns True or False.</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$helpSource</span><span class="p">))</span> <span class="p">{</span>
+    <span class="c"># Write-Warning prints in yellow so it stands out.</span>
+    <span class="nb">Write-Warning</span> <span class="s2">"Can't reach $helpSource. Check the path and your access."</span>
+    <span class="k">return</span>    <span class="c"># stop the script here</span>
+<span class="p">}</span>
+
+<span class="c"># Update help from the share.</span>
+<span class="c"># -ErrorAction SilentlyContinue hides the normal "no help for this module" errors,</span>
+<span class="c"># and -ErrorVariable collects them in $helpErrors in case we want to look later.</span>
+<span class="nb">Update-Help</span> <span class="n">-SourcePath</span> <span class="nv">$helpSource</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-ErrorVariable</span> <span class="n">helpErrors</span>
+
+<span class="c"># Report how it went.</span>
+<span class="nb">Write-Output</span> <span class="s2">"Help updated from $helpSource on $env:COMPUTERNAME."</span>
+<span class="nb">Write-Output</span> <span class="s2">"Modules with no help available: </span><span class="p">$(</span><span class="nv">$helpErrors</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2">"</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-04.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<p>Use only help to answer these. Write your answers down.</p>
+<ol>
+<li>What parameter of <code>Get-ChildItem</code> shows hidden files?</li>
+<li>What does the <code>-Force</code> parameter of <code>Stop-Service</code> do?</li>
+<li>Find an example in <code>Get-Help Get-Process -Examples</code> that sorts processes. What does it sort by?</li>
+<li>Which about topic explains the <code>-like</code> operator?</li>
+<li>Run <code>Get-Help Restart-Computer -Full</code>. Which parameter makes it wait until the machine is back?</li>
+<li>If your lab has internet access, run <code>Update-Help</code> in an elevated window and compare <code>Get-Help Get-Service -Full</code> before and after.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Which <code>Get-Help</code> parameter is usually the fastest way to learn a new command?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>-Examples</code>.</p>
+</details>
+</li>
+<li>
+<p>How do you get help onto a machine with no internet access?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>Save-Help</code> on a connected machine, copy the files over by your organization's approved route, then <code>Update-Help -SourcePath</code> on the offline machine.</p>
+</details>
+</li>
+<li>
+<p>Where would you look to learn how comparison operators work?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>Get-Help about_Comparison_Operators</code>.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-1/day-04-example.ps1" download>Download this lesson&rsquo;s example script (day-04-example.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-03.html"><small>&larr; Previous</small>Day 3: Commands are verbs and nouns</a><a class="next" href="day-05.html"><small>Next &rarr;</small>Day 5: Reading command syntax</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

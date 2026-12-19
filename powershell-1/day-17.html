@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 17: Your first script · PowerShell Academy</title>
+<meta name="description" content="Day 17: Your first script">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-17.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html" class="current" aria-current="page"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 17</div>
+<h1 id="day-17-your-first-script">Day 17: Your first script</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-17.html">Start the Day 17 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> save your work as a <code>.ps1</code> script, comment it well, give it help that <code>Get-Help</code> can read, run it, and understand execution policy.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="a-script-is-just-saved-commands">A script is just saved commands</h3>
+<p>A PowerShell script is a text file ending in <code>.ps1</code> holding the commands you'd otherwise type. Everything you've run this month can go in one.</p>
+<p>To run a script, give its path. For a script in the current folder, start with <code>.\</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Get-CertState</span><span class="p">.</span><span class="n">ps1</span>
+<span class="p">.\</span><span class="nb">Get-CertState</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre></div>
+<p>PowerShell won't run a script by just its name from the current folder (<code>Get-CertState.ps1</code> alone). That's on purpose: it stops a file planted in a folder from running when you meant a real command.</p>
+<h3 id="execution-policy">Execution policy</h3>
+<p>The first time you run a script you may see "running scripts is disabled on this system". That's the <strong>execution policy</strong>.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ExecutionPolicy</span> <span class="n">-List</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Restricted</code></td>
+<td>No scripts at all (Windows client default)</td>
+</tr>
+<tr>
+<td><code>RemoteSigned</code></td>
+<td>Your own scripts run; scripts downloaded from the internet must be signed (Windows Server default)</td>
+</tr>
+<tr>
+<td><code>AllSigned</code></td>
+<td>Every script must be signed by a trusted publisher</td>
+</tr>
+<tr>
+<td><code>Bypass</code> / <code>Unrestricted</code></td>
+<td>Little or no checking</td>
+</tr>
+</tbody>
+</table>
+<p>Policies can be set at several <strong>scopes</strong> (machine, user, process), and Group Policy settings win over everything else.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Execution policy is a <strong>safety belt, not a lock</strong>. It stops you running a script by accident. It doesn't stop someone determined, because anyone can paste the commands in or start PowerShell with <code>-ExecutionPolicy Bypass</code>. Real protection comes from things like application control and signing (Month 3).</p>
+<p>On work machines, the policy is usually set by Group Policy. Don't try to work around it; ask whoever owns the policy.</p>
+</div>
+<p>If a script you copied from a download or an email won't run under <code>RemoteSigned</code>, Windows has marked it as coming from the internet. Read the whole script first. Only if you trust it, run <code>Unblock-File -Path .\script.ps1</code>.</p>
+<h3 id="comments">Comments</h3>
+<p>A comment is a note for people. PowerShell skips it. There are two kinds:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="c"># A one-line comment. Everything after # on the line is ignored.</span>
+<span class="nv">$warnDays</span> <span class="p">=</span> <span class="n">60</span>    <span class="c"># a comment can also sit at the end of a line</span>
+
+<span class="cm">&lt;#</span>
+<span class="cm">   A block comment,</span>
+<span class="cm">   over as many lines as you need.</span>
+<span class="cm">#&gt;</span>
+</code></pre></div>
+<h4 id="good-comments-explain-why">Good comments explain why</h4>
+<p>The code already says <em>what</em> it does. A good comment says <em>why</em>, or warns about something a reader couldn't guess:</p>
+<table>
+<thead>
+<tr>
+<th>Not much help</th>
+<th>Helpful</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code># set days to 60</code></td>
+<td><code># 60 days gives us two renewal cycles before a certificate expires</code></td>
+</tr>
+<tr>
+<td><code># loop through servers</code></td>
+<td><code># Skip FAKE names; they're test entries in the lab list</code></td>
+</tr>
+<tr>
+<td><code># get date</code></td>
+<td><code># Capture "now" once so every certificate is judged against the same moment</code></td>
+</tr>
+</tbody>
+</table>
+<p>Comment more than feels necessary while you're learning. Someone new (or you, six months from now) will read it.</p>
+<h4 id="regions">Regions</h4>
+<p>In longer scripts, <code>#region</code> and <code>#endregion</code> group related lines. The ISE and VS Code let you fold a region shut with the small <code>-</code> in the margin, so a long script reads like a table of contents:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="c">#region Settings</span>
+<span class="nv">$warnDays</span> <span class="p">=</span> <span class="n">60</span>
+<span class="nv">$store</span>    <span class="p">=</span> <span class="s1">'Cert:\LocalMachine\My'</span>
+<span class="c">#endregion</span>
+</code></pre></div>
+<h4 id="a-header">A header</h4>
+<p>Start every script with who wrote it, when, and what changed. The <code>.NOTES</code> section of the help block (below) is the usual place:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span><span class="n">NOTES</span>
+    <span class="n">Author</span><span class="p">:</span>  <span class="n">J</span><span class="p">.</span> <span class="n">Smith</span>
+    <span class="n">Created</span><span class="p">:</span> <span class="n">2026</span><span class="p">-</span><span class="n">12</span><span class="p">-</span><span class="n">19</span>
+    <span class="n">Changes</span><span class="p">:</span> <span class="n">2026</span><span class="p">-</span><span class="n">12</span><span class="p">-</span><span class="n">22</span>  <span class="n">Added</span> <span class="n">the</span> <span class="n">private</span> <span class="n">key</span> <span class="n">check</span>
+</code></pre></div>
+<h3 id="comment-based-help">Comment-based help</h3>
+<p>A special block comment at the top of a script turns into real help. <code>Get-Help</code> then works on your script exactly like a built-in command. Each section starts with a keyword:</p>
+<table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.SYNOPSIS</code></td>
+<td>One line: what the script does</td>
+</tr>
+<tr>
+<td><code>.DESCRIPTION</code></td>
+<td>A paragraph or two of detail, including anything it changes</td>
+</tr>
+<tr>
+<td><code>.PARAMETER Name</code></td>
+<td>What one parameter is for (one section per parameter; you'll add parameters in Month 2)</td>
+</tr>
+<tr>
+<td><code>.EXAMPLE</code></td>
+<td>A command line, then a sentence on what it does. Add several.</td>
+</tr>
+<tr>
+<td><code>.NOTES</code></td>
+<td>Author, dates and change history</td>
+</tr>
+</tbody>
+</table>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    One line saying what the script does.</span>
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    A paragraph with more detail.</span>
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\Get-CertState.ps1</span>
+<span class="cm">    Shows every certificate's state on this machine.</span>
+<span class="sd">.NOTES</span>
+<span class="cm">    Author, date, change history.</span>
+<span class="cm">#&gt;</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Help</span> <span class="p">.\</span><span class="nb">Get-CertState</span><span class="p">.</span><span class="n">ps1</span>             <span class="c"># synopsis and syntax</span>
+<span class="nb">Get-Help</span> <span class="p">.\</span><span class="nb">Get-CertState</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Examples</span>   <span class="c"># just your examples</span>
+<span class="nb">Get-Help</span> <span class="p">.\</span><span class="nb">Get-CertState</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Full</span>       <span class="c"># everything</span>
+</code></pre></div>
+<p>The block must come before any code in the file (blank lines before it are fine), or <code>Get-Help</code> won't find it.</p>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>There are other places to document a script: a README file beside it, or a page on a team share. Comment-based help has one big advantage: it travels inside the script, so whoever has the script has the help, and <code>Get-Help</code> finds it without anyone knowing where the README went.</p>
+</div>
+<h3 id="script-names">Script names</h3>
+<p>Name scripts like commands: <code>Verb-Noun.ps1</code>, with an approved verb. <code>Get-CertState.ps1</code> tells a reader it only reads. <code>Fix-Stuff.ps1</code> tells them nothing.</p>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ExecutionPolicy</span>
+<span class="nb">Get-ExecutionPolicy</span> <span class="n">-List</span>
+<span class="s1">'Write-Output "Hello from a script"'</span> <span class="p">|</span> <span class="nb">Out-File</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Test-Hello</span><span class="p">.</span><span class="n">ps1</span>
+<span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Test-Hello</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<p>Save this as <code>C:\Lab\Scripts\Get-CertState.ps1</code>.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Reports the state of every certificate in this computer's Personal store.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Lists each certificate with its subject, expiry date, days left and a</span>
+<span class="cm">    state label:</span>
+<span class="cm">        Expired  - already past its expiry date</span>
+<span class="cm">        Warning  - expires within the warning window (60 days)</span>
+<span class="cm">        OK       - otherwise</span>
+<span class="cm">    Certificates without a private key are flagged, because IIS can't use</span>
+<span class="cm">    them for HTTPS.</span>
+
+<span class="cm">    This script only READS. It changes nothing.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\Get-CertState.ps1</span>
+<span class="cm">    Shows the report on screen.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\Get-CertState.ps1 | Export-Csv C:\Lab\Reports\certs.csv -NoTypeInformation</span>
+<span class="cm">    Saves the report as a CSV.</span>
+
+<span class="sd">.NOTES</span>
+<span class="cm">    Day 17 lab script. Built from the Day 11 to 16 lessons.</span>
+<span class="cm">#&gt;</span>
+
+<span class="c"># --- Settings -----------------------------------------------------------</span>
+<span class="c"># Days before expiry at which a certificate counts as "Warning".</span>
+<span class="nv">$warnDays</span> <span class="p">=</span> <span class="n">60</span>
+
+<span class="c"># The store to check. LocalMachine\My is where server certificates live.</span>
+<span class="nv">$store</span> <span class="p">=</span> <span class="s1">'Cert:\LocalMachine\My'</span>
+
+<span class="c"># --- Collect ------------------------------------------------------------</span>
+<span class="c"># Capture "now" once, so every certificate is judged against the same moment.</span>
+<span class="nv">$now</span>   <span class="p">=</span> <span class="nb">Get-Date</span>
+<span class="nv">$certs</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$store</span>
+
+<span class="c"># --- Judge each certificate ---------------------------------------------</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$cert</span> <span class="k">in</span> <span class="nv">$certs</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="c"># Whole days until expiry. Negative = already expired.</span>
+    <span class="nv">$daysLeft</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="nv">$now</span><span class="p">).</span><span class="n">Days</span>
+
+    <span class="c"># Apply the rules, most serious first.</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$daysLeft</span> <span class="o">-lt</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$state</span> <span class="p">=</span> <span class="s1">'Expired'</span>
+    <span class="p">}</span>
+    <span class="k">elseif</span> <span class="p">(</span><span class="nv">$daysLeft</span> <span class="o">-le</span> <span class="nv">$warnDays</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$state</span> <span class="p">=</span> <span class="s1">'Warning'</span>
+    <span class="p">}</span>
+    <span class="k">else</span> <span class="p">{</span>
+        <span class="nv">$state</span> <span class="p">=</span> <span class="s1">'OK'</span>
+    <span class="p">}</span>
+
+    <span class="c"># Output one tidy object per certificate. Because we OUTPUT objects</span>
+    <span class="c"># (instead of formatting them), the caller can sort, filter or export them.</span>
+    <span class="no">[PSCustomObject]</span><span class="p">@{</span>
+        <span class="n">Computer</span>      <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span>
+        <span class="n">Subject</span>       <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">Subject</span>
+        <span class="n">Expires</span>       <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span>
+        <span class="n">DaysLeft</span>      <span class="p">=</span> <span class="nv">$daysLeft</span>
+        <span class="n">State</span>         <span class="p">=</span> <span class="nv">$state</span>
+        <span class="n">HasPrivateKey</span> <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">HasPrivateKey</span>
+        <span class="n">Thumbprint</span>    <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">Thumbprint</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-17.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run <code>Get-ExecutionPolicy -List</code>. Which scope sets the effective policy on your lab machine?</li>
+<li>Save the example script as <code>C:\Lab\Scripts\Get-CertState.ps1</code> and run it. If execution policy blocks it, find out why (<code>Get-ExecutionPolicy -List</code>) before changing anything, and on a work machine, don't change it.</li>
+<li>Run <code>Get-Help C:\Lab\Scripts\Get-CertState.ps1 -Full</code>. Your help shows up like a real command's.</li>
+<li>Run the second example from the help to save a CSV.</li>
+<li>Pipe the script into <code>Where-Object State -ne 'OK'</code>. You get only the certificates that need attention.</li>
+<li>Add a <code>.NOTES</code> header with your name, today's date and a change line, wrap the settings in a <code>#region</code>, and fold it shut in the ISE.</li>
+<li>Find two comments in the example script that only say <em>what</em>, and rewrite them to say <em>why</em>.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why does PowerShell need <code>.\</code> to run a script in the current folder?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So a file planted in a folder can't run when you meant to type a real command name.</p>
+</details>
+</li>
+<li>
+<p>Is execution policy a security boundary?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No. It prevents accidents but is easy to bypass. Real protection comes from application control and code signing.</p>
+</details>
+</li>
+<li>
+<p>Where must the comment-based help block go for <code>Get-Help</code> to find it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>At the very top of the script, before any code.</p>
+</details>
+</li>
+<li>
+<p>Why should the script output objects instead of <code>Format-Table</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So whoever runs it can sort, filter or export the results. Formatted output can only be looked at.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-1/day-17-Get-CertState.ps1" download>Download this lesson&rsquo;s example script (day-17-Get-CertState.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-16.html"><small>&larr; Previous</small>Day 16: Loops</a><a class="next" href="day-18.html"><small>Next &rarr;</small>Day 18: Reading someone else&#x27;s script</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

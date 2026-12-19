@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerShell, Month 1: Beginner · PowerShell Academy</title>
+<meta name="description" content="Read and run PowerShell safely, find your own answers with Get-Help, and pull a report from a list of servers.">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html" class="current" aria-current="page"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; Beginner</div>
+<h1 id="powershell-month-1-beginner">PowerShell, Month 1: Beginner</h1>
+<p><a class="btn btn-primary" href="day-01.html">Start Day 1 &rarr;</a> <a class="btn btn-ghost" href="../labs/setup.html">Set up your lab first</a></p>
+<p>Twenty lessons, one per workday. Each one fits a lunch hour: about 15 minutes of reading, 20 to 30 minutes of lab, and a few minutes to check yourself.</p>
+<p><strong>By the end of the month</strong> you can read a commented script top to bottom, run commands safely, find your own answers with <code>Get-Help</code>, and pull a report from a list of named servers.</p>
+<p><strong>Before Day 1:</strong> set up your lab using the <a href="../labs/setup.html">lab setup guide</a>.</p>
+<h2 id="what-this-course-is-about">What this course is about</h2>
+<p>This course is about <strong>using and reading PowerShell</strong>. You'll write your own scripts, but just as important, you'll learn to read scripts other people wrote, in whatever style they wrote them, and say what they do before you run them.</p>
+<h2 id="boxes-youll-see-on-the-pages">Boxes you'll see on the pages</h2>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Where a job you'd do by hand can be scripted, and why that's worth it.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Different tools or approaches that get the same result, like <code>Move-Item</code>, the Command Prompt's <code>move</code>, robocopy, or <code>Get-ChildItem</code> piped to <code>Move-Item</code>. A well-rounded admin knows the options.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>Aliases and short forms, like <code>?</code> for <code>Where-Object</code>. They aren't a different way, just the same command written differently. Write in one clear style; recognize the others when you read.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>What to watch for so the work stays safe.</p>
+</div>
+<h2 id="lessons">Lessons</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="day-01.html">Why PowerShell, and why automate</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="day-02.html">Setting up safely</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="day-03.html">Commands are verbs and nouns</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="day-04.html">Get-Help is your best friend</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="day-05.html">Reading command syntax</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="day-06.html">The pipeline passes objects, not text</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="day-07.html">Get-Member shows what an object holds</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="day-08.html">Select, sort and measure</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="day-09.html">Filtering</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="day-10.html">Formatting and output</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="day-11.html">Providers and drives</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="day-12.html">Files and folders</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="day-13.html">Variables and strings</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="day-14.html">Arrays and hashtables</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="day-15.html">Comparisons and decisions</a></td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="day-16.html">Loops</a></td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="day-17.html">Your first script</a></td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="day-18.html">Reading someone else's script</a></td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="day-19.html">Working with remote computers</a></td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="day-20.html">Capstone: server inventory</a></td>
+</tr>
+</tbody>
+</table></article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

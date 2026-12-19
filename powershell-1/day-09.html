@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 9: Filtering · PowerShell Academy</title>
+<meta name="description" content="Day 9: Filtering">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-09.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html" class="current" aria-current="page"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 9</div>
+<h1 id="day-9-filtering">Day 9: Filtering</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-09.html">Start the Day 9 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> keep only the objects you care about, and do it as early as possible.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 20 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="where-object">Where-Object</h3>
+<p><code>Where-Object</code> keeps the objects that pass a test and drops the rest.</p>
+<p>There are two ways to write it. The <strong>simple</strong> form, for one test:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Stopped'</span>
+</code></pre></div>
+<p>The <strong>script block</strong> form, for anything more:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Stopped'</span> <span class="o">-and</span> <span class="nv">$_</span><span class="p">.</span><span class="n">StartType</span> <span class="o">-eq</span> <span class="s1">'Automatic'</span> <span class="p">}</span>
+</code></pre></div>
+<p>Inside <code>{ }</code>, <code>$_</code> is the object being tested. <code>-and</code> means both tests must pass; <code>-or</code> means either can.</p>
+<p>Common comparison operators (more on Day 15):</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-eq</code> / <code>-ne</code></td>
+<td>equal / not equal</td>
+</tr>
+<tr>
+<td><code>-gt</code> / <code>-lt</code></td>
+<td>greater than / less than</td>
+</tr>
+<tr>
+<td><code>-ge</code> / <code>-le</code></td>
+<td>greater or equal / less or equal</td>
+</tr>
+<tr>
+<td><code>-like</code></td>
+<td>matches a wildcard pattern, like <code>'*sql*'</code></td>
+</tr>
+</tbody>
+</table>
+<p>Text comparisons ignore upper and lower case by default.</p>
+<h3 id="filter-left">Filter left</h3>
+<p><strong>Filter left</strong> means: filter as early in the pipeline as you can, ideally inside the first command.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="c"># Slower: get every file, then throw most away</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Windows</span> <span class="n">-Recurse</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Extension</span> <span class="o">-eq</span> <span class="s1">'.log'</span>
+
+<span class="c"># Faster: ask for only .log files in the first place</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Windows</span> <span class="n">-Recurse</span> <span class="n">-Filter</span> <span class="s1">'*.log'</span>
+</code></pre></div>
+<p>The second version asks the file system to do the work. On a big folder, or across a network, the difference can be minutes.</p>
+<p>Many commands have their own filter parameters: <code>Get-ChildItem -Filter</code>, <code>Get-Service -Name</code>, <code>Get-Process -Name</code>, and <code>Get-WinEvent -FilterHashtable</code> (sysadmin course). Use them first, then <code>Where-Object</code> for anything they can't do.</p>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Filtering is how you turn "look through everything" into "show me only what needs attention". A filter like <em>automatic services that are stopped</em> is a check you can save and run every morning instead of scrolling through a list by eye.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Running'</span>
+<span class="nb">Get-Process</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">WorkingSet</span> <span class="o">-gt</span> <span class="n">100MB</span> <span class="p">}</span>
+<span class="nb">Get-ChildItem</span> <span class="n">C</span><span class="p">:\</span><span class="n">Windows</span> <span class="o">-File</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastWriteTime</span> <span class="o">-gt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="n">7</span><span class="p">)</span> <span class="p">}</span>
+
+<span class="c"># See filter left for yourself:</span>
+<span class="nb">Measure-Command</span> <span class="p">{</span> <span class="nb">Get-ChildItem</span> <span class="n">C</span><span class="p">:\</span><span class="n">Windows</span> <span class="n">-Recurse</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Extension</span> <span class="o">-eq</span> <span class="s1">'.log'</span> <span class="p">}</span>
+<span class="nb">Measure-Command</span> <span class="p">{</span> <span class="nb">Get-ChildItem</span> <span class="n">C</span><span class="p">:\</span><span class="n">Windows</span> <span class="n">-Recurse</span> <span class="n">-Filter</span> <span class="s1">'*.log'</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">}</span>
+</code></pre></div>
+<p><code>Measure-Command</code> times whatever is inside the <code>{ }</code>. Compare the <code>TotalSeconds</code>.</p>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 9 example: services that should be running but aren't.</span>
+
+<span class="cm">    "Should be running" = StartType Automatic.</span>
+<span class="cm">    Some automatic services stop on their own after doing their job,</span>
+<span class="cm">    so we keep a short list of names to ignore.</span>
+<span class="cm">#&gt;</span>
+
+<span class="c"># Services known to stop by themselves. Add to this list as you learn your servers.</span>
+<span class="nv">$ignore</span> <span class="p">=</span> <span class="s1">'gupdate'</span><span class="p">,</span> <span class="s1">'sppsvc'</span><span class="p">,</span> <span class="s1">'RemoteRegistry'</span><span class="p">,</span> <span class="s1">'tiledatamodelsvc'</span>
+
+<span class="nb">Get-Service</span> <span class="p">|</span>
+    <span class="nb">Where-Object</span> <span class="p">{</span>
+        <span class="nv">$_</span><span class="p">.</span><span class="n">StartType</span> <span class="o">-eq</span> <span class="s1">'Automatic'</span> <span class="o">-and</span>     <span class="c"># should start with Windows</span>
+        <span class="nv">$_</span><span class="p">.</span><span class="n">Status</span>    <span class="o">-eq</span> <span class="s1">'Stopped'</span>   <span class="o">-and</span>     <span class="c"># but isn't running</span>
+        <span class="nv">$ignore</span> <span class="o">-notcontains</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Name</span>          <span class="c"># and isn't on our ignore list</span>
+    <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">DisplayName</span><span class="p">,</span> <span class="n">Status</span><span class="p">,</span> <span class="n">StartType</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>Where-Object</code> has more spellings than any other command. These are all the same command, and you'll meet every one of them:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Stopped'</span>               <span class="c"># short form</span>
+<span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Stopped'</span> <span class="p">}</span>        <span class="c"># script block with $_</span>
+<span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$PSItem</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Stopped'</span> <span class="p">}</span>   <span class="c"># $PSItem is another name for $_</span>
+<span class="nb">Get-Service</span> <span class="p">|</span> <span class="p">?</span> <span class="n">Status</span> <span class="o">-eq</span> <span class="n">Stopped</span>                            <span class="c"># ? is an alias for Where-Object</span>
+</code></pre></div>
+<p>Write the first two in your own scripts. Recognize the rest when you read.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to filter the same list:</p>
+<ul>
+<li>The command's own filter, like <code>Get-ChildItem -Filter '*.log'</code> or <code>Get-Service -Name W*</code>. Fastest, but only for what that command supports.</li>
+<li>The <code>.Where()</code> method on a list you already have: <code>$services.Where({ $_.Status -eq 'Stopped' })</code>. It skips the pipeline, so it's quicker on big lists, but everything has to be collected first.</li>
+</ul>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-09.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Find stopped services set to start automatically (run the example script). Are any of them real problems?</li>
+<li>Find processes using more than 50 MB of memory.</li>
+<li>Find files in <code>C:\Windows</code> (top level only) changed in the last 30 days.</li>
+<li>Find services whose display name contains "Windows". Use <code>-like</code> with wildcards.</li>
+<li>Time the two "filter left" commands from <strong>Try it</strong>. How much faster was <code>-Filter</code>?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does "filter left" mean, and why does it matter?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Filter as early as possible, ideally in the first command's own parameters, so less data is collected and passed along. It's much faster, especially across a network.</p>
+</details>
+</li>
+<li>
+<p>Write a <code>Where-Object</code> test for processes using more than 200 MB.</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>Where-Object { $_.WorkingSet -gt 200MB }</code></p>
+</details>
+</li>
+<li>
+<p>Are text comparisons with <code>-eq</code> case sensitive?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No. <code>-eq</code> ignores case by default. Use <code>-ceq</code> for a case-sensitive test.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-1/day-09-example.ps1" download>Download this lesson&rsquo;s example script (day-09-example.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-08.html"><small>&larr; Previous</small>Day 8: Select, sort and measure</a><a class="next" href="day-10.html"><small>Next &rarr;</small>Day 10: Formatting and output</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

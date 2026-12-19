@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sysadmin for our stack (under development) · PowerShell Academy</title>
+<meta name="description" content="Windows Server 2022, IIS 10, SQL Server 2022 and SolarWinds monitoring, plus trouble ticketing done well.">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap">
+<div class="lesson">
+<div class="soon">
+<div class="icon" aria-hidden="true">&#128679;</div>
+<span class="badge wip">Building in progress</span>
+<h1>Sysadmin for our stack</h1>
+<p><strong>This course is currently under development.</strong> Check back soon. Until then, start with the
+<a href="../powershell-1/index.html">Beginner course</a> or try the <a href="../practice.html">practice console</a>.</p>
+</div>
+<h2>What it will cover</h2>
+<p>you can run a change or fix a problem across many servers from ticket to close-out: do the work the right way for the job (click, command or at scale), document every change against exact server names, attach the evidence, and leave a ticket the next person can find and learn from.</p>
+<ol class="plan-list">
+<li><strong>Day 1: Three ways, and why tickets matter
+- <strong>Covers:</strong> the click way, the command way and the at-scale way, and when each fits; why good tickets and exact server names matter; how documenting well is a little tedious now but lowers your workload over time.
+- <strong>Lab:</strong> read a sample incident where a missed server and a vague ticket turned a 10-minute fix into a day, and list what would have caught it.
+
+## Day 2: A good ticket, in any system
+- <strong>Covers:</strong> open the ticket before you start; one note at every change (what, where, when, result); status, assignee and watchers; closing with proof. In Redmine: issues, trackers, statuses, notes (journals), watchers and the Activity view.
+- <strong>Lab:</strong> run a pretend change on a lab Redmine issue and leave a note at every step.
+
+## Day 3: Exact server names, not groups or locations
+
+
+## Day 4: Evidence: screenshots, scripts and logs
+- <strong>Covers:</strong> attaching screenshots of errors, the PowerShell script you ran and its output or log; why the exact error text belongs in the note as text, not only in a picture. In Redmine: attaching files, pasting images, showing an attached image inline, and code blocks for commands and output.
+- <strong>Lab:</strong> reproduce a planted error, capture a screenshot, and attach it with the script and log to a ticket.
+
+## Day 5: Finding past fixes
+- <strong>Covers:</strong> writing titles and notes so the next person can find them by symptom, error code or server; searching before you start; linking related tickets; turning a repeat fix into a how-to page. In Redmine: search, issue filters and saved queries, related issues, and the project wiki.
+- <strong>Lab:</strong> search a seeded lab Redmine for an error, find the old fix, link the tickets, and write a wiki how-to.
+
+## Day 6: Cause and effect
+- <strong>Covers:</strong> recording the cause, not just &quot;fixed on this server&quot;; a simple timeline and &quot;five whys&quot;; what changed, what it caused, the fix and how to stop it happening again; when an analysis is worth it and when a short note is enough.
+- <strong>Lab:</strong> write a cause-and-effect analysis for a planted fault and attach it to the ticket.
+
+## Day 7: Windows Server 2022, three ways
+
+
+## Day 8: Services, processes and event logs
+
+
+## Day 9: Patching and reboots
+
+
+## Day 10: Security baseline, three ways
+
+
+## Day 11: Moving files between servers
+- <strong>Covers:</strong> the three ways to copy: drag and drop over a share, <code>Copy-Item</code> through a remote session, and robocopy for large or interrupted jobs (restartable mode, retries, logs, and why <code>/MIR</code> deserves care); verifying every file with <code>Get-FileHash</code> on both ends.
+- <strong>Lab:</strong> push a large folder to two lab servers all three ways, interrupt the robocopy and resume it, then prove every copy matches by hash and attach the log to the ticket.
+
+## Day 12: IIS 10 fundamentals
+
+
+## Day 13: Certificates and HTTPS in IIS
+- <strong>Covers:</strong> the certificate store, certreq, private key permissions and expiry tracking; HTTPS bindings and SNI; checking which certificate a site actually serves; why some apps also keep the thumbprint in config files, and how hand-typing a 40-character value into each one causes outages that a short script prevents.
+- <strong>Lab:</strong> renew a lab site&#x27;s certificate, bind it, prove the new one is served, and document each server in the ticket.
+
+## Day 14: IIS troubleshooting
+
+
+## Day 15: SQL Server 2022 for admins
+
+
+## Day 16: SQL health checks and backups
+
+
+## Day 17: Automating ticket notes
+- <strong>Covers:</strong> scripts that write their own change log; attaching script output to tickets automatically. In Redmine: the REST API to create issues, add notes and upload attachments, with the API key kept out of the script.
+- <strong>Lab:</strong> have your health check post its per-server results and log file to a lab ticket.
+
+## Day 18: SolarWinds: from alert to fix
+- <strong>Covers:</strong> reading dashboards and alerts, acknowledging an alert, checking a node&#x27;s status and history; the loop from alert to ticket, investigate, change (noted), verify the alert clears, close. No SolarWinds administration.
+- <strong>Lab:</strong> run the full loop on a planted fault, searching past tickets first.
+
+## Day 19: One health check for every server
+
+
+## Day 20: Capstone
+- <strong>Run:</strong> a simulated incident and fix on lab servers from start to finish: search for past tickets, open a ticket with an exact-name checklist, attach screenshots and the scripts you run, make the change the right way for the job, verify per server, write the cause and effect, and close with proof that a coworker could find and reuse.</strong><br><span class="muted"></span></li>
+</ol>
+<p><a class="btn btn-ghost" href="../index.html">&larr; Back to all courses</a></p>
+</div>
+</main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

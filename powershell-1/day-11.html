@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 11: Providers and drives · PowerShell Academy</title>
+<meta name="description" content="Day 11: Providers and drives">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-11.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html" class="current" aria-current="page"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 11</div>
+<h1 id="day-11-providers-and-drives">Day 11: Providers and drives</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-11.html">Start the Day 11 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> move around the registry and the certificate store the same way you move around folders, and know what a thumbprint is.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="not-just-files">Not just files</h3>
+<p>In PowerShell, <code>C:</code> isn't the only drive. <strong>Providers</strong> let you browse other kinds of data as if they were folders:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-PSProvider</span>    <span class="c"># the kinds of data PowerShell can browse</span>
+<span class="nb">Get-PSDrive</span>       <span class="c"># the drives you can use right now</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Drive</th>
+<th>What's in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C:</code></td>
+<td>Files and folders</td>
+</tr>
+<tr>
+<td><code>HKLM:</code> and <code>HKCU:</code></td>
+<td>The registry (local machine, current user)</td>
+</tr>
+<tr>
+<td><code>Cert:</code></td>
+<td>Certificates</td>
+</tr>
+<tr>
+<td><code>Env:</code></td>
+<td>Environment variables</td>
+</tr>
+</tbody>
+</table>
+<p>The same commands work on all of them:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Set-Location</span> <span class="n">HKLM</span><span class="p">:\</span><span class="n">SOFTWARE</span><span class="p">\</span><span class="n">Microsoft</span><span class="p">\</span><span class="n">Windows</span> <span class="n">NT</span><span class="p">\</span><span class="n">CurrentVersion</span>
+<span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="p">.</span> <span class="n">-Name</span> <span class="n">ProductName</span><span class="p">,</span> <span class="n">CurrentBuild</span>
+<span class="nb">Get-ChildItem</span> <span class="n">Env</span><span class="p">:</span>
+<span class="nb">Set-Location</span> <span class="n">C</span><span class="p">:\</span>
+</code></pre></div>
+<p><code>Get-ChildItem</code> lists what's inside, <code>Get-Item</code> gets one item, and <code>Get-ItemProperty</code> reads registry values.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>The registry controls how Windows behaves. Reading it is safe. Changing it is not something to do casually. Today's lab only reads.</p>
+</div>
+<h3 id="the-certificate-store">The certificate store</h3>
+<p><code>Cert:\LocalMachine\My</code> is the <strong>Personal</strong> store for the computer. This is where server certificates for HTTPS usually live.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span>
+</code></pre></div>
+<h3 id="whats-a-thumbprint">What's a thumbprint?</h3>
+<p>Every certificate has a <strong>thumbprint</strong>: a 40-character code (hexadecimal, so 0 to 9 and A to F) calculated from the certificate itself. It uniquely identifies that certificate, like a fingerprint. Example of the format (not a real one):</p>
+<div class="language-text highlight"><pre><span></span><code>1234567890ABCDEF1234567890ABCDEF12345678
+</code></pre></div>
+<p>Software uses thumbprints to say "use <em>this</em> certificate". IIS bindings point to a certificate by thumbprint, and some applications store the thumbprint in their own config files. When a certificate is renewed, the new one has a <strong>new</strong> thumbprint, and everything that pointed to the old one has to be updated.</p>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Forty characters is a lot to copy by hand. Copying from the certificate dialog in Windows can even pick up an invisible character at the start that breaks the value. Reading the thumbprint with PowerShell and passing it straight on avoids both problems.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-PSDrive</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span>
+<span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'</span> <span class="n">-Name</span> <span class="n">ProductName</span>
+<span class="nv">$env:COMPUTERNAME</span>    <span class="c"># an environment variable, read directly</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 11 example: certificate report for this machine.</span>
+
+<span class="cm">    Lists every certificate in the computer's Personal store with:</span>
+<span class="cm">      - who it's for (Subject)</span>
+<span class="cm">      - when it expires (NotAfter) and how many days are left</span>
+<span class="cm">      - whether the private key is present (needed for HTTPS)</span>
+<span class="cm">      - its thumbprint</span>
+<span class="cm">#&gt;</span>
+
+<span class="c"># The store to read. LocalMachine\My = the computer's Personal store.</span>
+<span class="nv">$store</span> <span class="p">=</span> <span class="s1">'Cert:\LocalMachine\My'</span>
+
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$store</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Subject</span><span class="p">,</span>
+        <span class="n">NotAfter</span><span class="p">,</span>
+        <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'DaysLeft'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)).</span><span class="n">Days</span> <span class="p">}</span> <span class="p">},</span>
+        <span class="n">HasPrivateKey</span><span class="p">,</span>
+        <span class="n">Thumbprint</span> <span class="p">|</span>
+    <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">NotAfter</span>
+
+<span class="c"># DaysLeft subtracts today from the expiry date. The result is a</span>
+<span class="c"># "TimeSpan" (a length of time), and .Days gives whole days.</span>
+<span class="c"># A negative number means it has already expired.</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two ways to find certificates expiring within 60 days, both common:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ChildItem</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">NotAfter</span> <span class="o">-lt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(</span><span class="n">60</span><span class="p">)</span> <span class="p">}</span>
+<span class="nb">Get-ChildItem</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="n">-ExpiringInDays</span> <span class="n">60</span>
+</code></pre></div>
+<p>The second uses a parameter that only exists on the <code>Cert:</code> drive. Filtering in the command itself (Day 9's "filter left") is shorter, but the first form works the same way on any drive and any kind of object.</p>
+<p>A third way, from the same prompt, is the older <code>certutil -store My</code>. It prints text rather than objects, but it's on every Windows machine and you'll see it in older scripts and instructions.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-11.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run <code>Get-PSDrive</code>. Which drives aren't file system drives?</li>
+<li>In the registry, read <code>ProductName</code> and <code>CurrentBuild</code> from <code>HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion</code>.</li>
+<li>If your lab machine has no certificates, make two test ones in an <strong>elevated</strong> window. One expires in 30 days:
+    <div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-SelfSignedCertificate</span> <span class="n">-DnsName</span> <span class="s1">'lab-web01.lab.local'</span> <span class="n">-CertStoreLocation</span> <span class="s1">'Cert:\LocalMachine\My'</span>
+<span class="nb">New-SelfSignedCertificate</span> <span class="n">-DnsName</span> <span class="s1">'lab-test.lab.local'</span>  <span class="n">-CertStoreLocation</span> <span class="s1">'Cert:\LocalMachine\My'</span> <span class="n">-NotAfter</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(</span><span class="n">30</span><span class="p">)</span>
+</code></pre></div></li>
+<li>Run the example script. Which certificate expires first?</li>
+<li>Find the expiring certificate both ways from the <strong>More than one way</strong> box. Do they agree?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's a provider?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Something that lets you browse a kind of data, like the registry or certificates, with the same commands you use for folders.</p>
+</details>
+</li>
+<li>
+<p>What is a certificate thumbprint, and why does it change on renewal?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A 40-character code calculated from the certificate that uniquely identifies it. A renewed certificate is a new certificate, so its thumbprint is different.</p>
+</details>
+</li>
+<li>
+<p>Which store holds a server's HTTPS certificates?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>Cert:\LocalMachine\My</code>, the computer's Personal store.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-1/day-11-example.ps1" download>Download this lesson&rsquo;s example script (day-11-example.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-10.html"><small>&larr; Previous</small>Day 10: Formatting and output</a><a class="next" href="day-12.html"><small>Next &rarr;</small>Day 12: Files and folders</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

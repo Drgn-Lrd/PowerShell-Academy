@@ -1,0 +1,786 @@
+/*
+  tryit.js - the practice workbench for the course site.
+
+  One layout is used in three places:
+    - "Try it yourself" buttons under each lesson example (an editor with the example in it)
+    - the lab pages (lab steps, a typing box, the console and "What this does")
+    - the Practice console page
+
+  Panes:
+    Lab steps (top left)        PowerShell console (top right, simulated)
+    Type here (bottom left)     What this does (bottom right)
+
+  The typing box has Tab completion (press again for the next match) and Ctrl+Space
+  (shows every match as a list), like the real console and the ISE.
+*/
+(function () {
+  'use strict';
+
+  var BANNER = 'Simulated lab server LAB-WEB01. Not real PowerShell; nothing here touches a real computer.';
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function btn(cls, text, title) { var b = el('button', cls, text); b.type = 'button'; if (title) b.title = title; return b; }
+
+  // Overlays on one lesson page share a pretend lab server, so variables and
+  // files you make in one example are still there in the next.
+  var shared = { session: null };
+
+  function balanced(code) {
+    var depth = 0, q = null;
+    for (var i = 0; i < code.length; i++) {
+      var c = code.charAt(i);
+      if (q) { if (c === '`' && q === '"') { i++; continue; } if (c === q) q = null; continue; }
+      if (c === '#') { while (i < code.length && code.charAt(i) !== '\n') i++; continue; }
+      if (c === "'" || c === '"') q = c;
+      else if (c === '{' || c === '(' || c === '[') depth++;
+      else if (c === '}' || c === ')' || c === ']') depth--;
+    }
+    var t = code.replace(/\s+$/, '');
+    return !q && depth <= 0 && !/[|`]$/.test(t);
+  }
+
+  function buildWorkbench(opts) {
+    opts = opts || {};
+    var holder = opts.shared ? shared : { session: null };
+    if (!holder.session) holder.session = window.PSSim.createSession(opts.sessionOpts);
+    var line = opts.mode === 'line';
+    var initial = opts.code || '';
+
+    var root = el('div', 'wb' + (opts.page ? ' wb-page' : ''));
+
+    // toolbar
+    var toolbar = el('div', 'wb-toolbar');
+    if (opts.title) toolbar.appendChild(el('span', 'wb-title', opts.title));
+    var runBtn = btn('wb-run', 'Run \u25B6', line ? 'Run what is in the box (Enter)' : 'Run the code (Ctrl+Enter)');
+    var resetBtn = btn('', opts.plan ? 'Start the lab over' : 'Reset lab', 'Put the pretend lab server back the way it started');
+    var clearBtn = btn('', 'Clear console');
+    toolbar.appendChild(runBtn);
+    toolbar.appendChild(resetBtn);
+    var restoreBtn = null;
+    if (!line) { restoreBtn = btn('', 'Restore code', 'Put the example code back'); toolbar.appendChild(restoreBtn); }
+    toolbar.appendChild(clearBtn);
+    if (opts.onFree) { var freeBtn = btn('', 'Edit it freely', 'Switch to an editor with the whole example in it'); freeBtn.addEventListener('click', opts.onFree); toolbar.appendChild(freeBtn); }
+    if (opts.onGuided) { var gBtn = btn('', 'Type it step by step', 'Switch back to typing each line at the prompt'); gBtn.addEventListener('click', opts.onGuided); toolbar.appendChild(gBtn); }
+    toolbar.appendChild(el('span', 'wb-banner', BANNER));
+    if (opts.onClose) {
+      var closeBtn = btn('wb-close', 'Close \u2715', 'Close (Esc)');
+      closeBtn.addEventListener('click', opts.onClose);
+      toolbar.appendChild(closeBtn);
+    }
+
+    var plan = opts.plan || null;
+    var grid = el('div', 'wb-grid' + (plan ? ' guided' : '') + (opts.guide || plan ? '' : ' no-guide'));
+    var leftCol = el('div', 'wb-col wb-col-left'), rightCol = el('div', 'wb-col wb-col-right');
+    grid.appendChild(leftCol);
+    grid.appendChild(rightCol);
+
+    // guide pane (lab steps, or things to try)
+    var stepBody = null;
+    if (opts.guide || plan) {
+      var guide = el('section', 'wb-pane wb-guide');
+      guide.appendChild(el('div', 'wb-label', plan ? 'This step' : (opts.guideLabel || 'Lab steps')));
+      var gb = el('div', 'wb-body');
+      if (plan) { stepBody = gb; } else gb.appendChild(opts.guide);
+      guide.appendChild(gb);
+      leftCol.appendChild(guide);
+    }
+
+    // input pane
+    var inputPane = el('section', 'wb-pane wb-input');
+    var il = el('div', 'wb-label', line ? 'Type here' : 'Your code');
+    il.appendChild(el('span', 'wb-hint', line ? 'Type the command, then press Enter' : 'Edit it and run it again'));
+    inputPane.appendChild(il);
+    var term = null, termLog = null, psSpan = null, msgBox = null;
+    if (line) {
+      term = el('div', 'wb-term');
+      termLog = el('div', 'wb-log');
+      term.appendChild(termLog);
+      var row = el('div', 'wb-promptrow');
+      psSpan = el('span', 'wb-ps');
+      row.appendChild(psSpan);
+      term.appendChild(row);
+    }
+    var editor = el('textarea', 'wb-editor');
+    editor.spellcheck = false;
+    editor.setAttribute('autocapitalize', 'off');
+    editor.setAttribute('autocomplete', 'off');
+    editor.setAttribute('autocorrect', 'off');
+    editor.setAttribute('aria-label', 'PowerShell input');
+    editor.value = initial;
+    if (line) {
+      editor.rows = 1;
+      row.appendChild(editor);
+      inputPane.appendChild(term);
+      msgBox = el('div', 'wb-msg');
+      msgBox.setAttribute('aria-live', 'polite');
+      inputPane.appendChild(msgBox);
+      term.addEventListener('mousedown', function (e) { if (e.target === term || e.target === termLog) { e.preventDefault(); editor.focus(); } });
+    } else inputPane.appendChild(editor);
+    var keys = el('div', 'wb-keys');
+    keys.innerHTML = line
+      ? '<kbd>Enter</kbd> runs &middot; <kbd>Shift</kbd>+<kbd>Enter</kbd> new line &middot; <kbd>Tab</kbd> completes (again for the next match) &middot; <kbd>Ctrl</kbd>+<kbd>Space</kbd> lists choices &middot; <kbd>&uarr;</kbd> <kbd>&darr;</kbd> earlier commands'
+      : '<kbd>Ctrl</kbd>+<kbd>Enter</kbd> runs &middot; <kbd>Tab</kbd> completes (again for the next match) &middot; <kbd>Ctrl</kbd>+<kbd>Space</kbd> lists choices &middot; <kbd>Esc</kbd> closes';
+    inputPane.appendChild(keys);
+    leftCol.appendChild(inputPane);
+
+    // console pane
+    var consolePane = el('section', 'wb-pane wb-console');
+    consolePane.appendChild(el('div', 'wb-label', 'PowerShell (simulated)'));
+    var output = el('pre', 'wb-output');
+    output.setAttribute('aria-live', 'polite');
+    output.setAttribute('tabindex', '0');
+    consolePane.appendChild(output);
+    rightCol.appendChild(consolePane);
+
+    // explain pane
+    var explainPane = el('section', 'wb-pane wb-explain');
+    explainPane.appendChild(el('div', 'wb-label', 'What this does'));
+    var explainBody = el('div', 'wb-body');
+    explainPane.appendChild(explainBody);
+    rightCol.appendChild(explainPane);
+
+    root.appendChild(toolbar);
+    root.appendChild(grid);
+
+    function session() { return holder.session; }
+    function setPlaceholder() { if (line) { psSpan.textContent = session().prompt(); editor.placeholder = ''; } }
+    function autosize() { if (!line) return; editor.style.height = 'auto'; editor.style.height = Math.max(editor.scrollHeight, 22) + 'px'; }
+    setPlaceholder();
+
+    // ---- console output ----
+    function echo(code) {
+      output.appendChild(el('span', 'ps-prompt', session().prompt()));
+      code.replace(/\s+$/, '').split('\n').forEach(function (l, i) {
+        if (i > 0) output.appendChild(el('span', 'ps-prompt', '>> '));
+        output.appendChild(el('span', 'ps-echo', l + '\n'));
+      });
+    }
+    function show(lines, code, promptBefore) {
+      output.appendChild(el('span', 'ps-prompt', promptBefore));
+      code.replace(/\s+$/, '').split('\n').forEach(function (l, i) {
+        if (i > 0) output.appendChild(el('span', 'ps-prompt', '>> '));
+        output.appendChild(el('span', 'ps-echo', l + '\n'));
+      });
+      lines.forEach(function (l) {
+        if (l.cls === 'clear') { output.textContent = ''; return; }
+        output.appendChild(el('span', 'ps-' + l.cls, l.text + '\n'));
+      });
+      output.appendChild(document.createTextNode('\n'));
+      output.scrollTop = output.scrollHeight;
+    }
+    void echo;
+    function greeting() {
+      if (!output.textContent) output.appendChild(el('span', 'ps-note', 'Windows PowerShell (practice console on LAB-WEB01)\n\n'));
+    }
+
+    // ---- What this does ----
+    var last = null;
+    // One statement: a plain list of sentences. Several: a numbered list, one number per line of code.
+    function addDescription(parent, d) {
+      var groups = d.groups && d.groups.length ? d.groups : [d.lines];
+      if (groups.length === 1) { addList(parent, groups[0]); return; }
+      var ol = el('ol', 'ex-steps');
+      groups.forEach(function (g) {
+        var li = el('li');
+        li.appendChild(el('span', '', g[0].replace(/^\s+/, '')));
+        if (g.length > 1) addList(li, g.slice(1).map(function (t) { return t.replace(/^\s+/, ''); }));
+        ol.appendChild(li);
+      });
+      parent.appendChild(ol);
+    }
+    function addList(parent, items, liClass) {
+      var ul = el('ul');
+      items.forEach(function (t) {
+        var text = typeof t === 'string' ? t : t.text;
+        var li = el('li', liClass ? liClass(t) : '');
+        if (/^ {2}/.test(text)) { li.className = 'sub'; text = text.replace(/^\s+/, ''); }
+        li.textContent = text;
+        ul.appendChild(li);
+      });
+      parent.appendChild(ul);
+    }
+    function renderExplain() {
+      explainBody.textContent = '';
+      var E = window.PSExplain;
+      var code = editor.value;
+      var showPreview = E && code.trim() && (line || !last || code !== last.code);
+      if (showPreview) {
+        var d = E.describe(code, session());
+        if (d.lines.length) {
+          var blk = el('div', 'ex-block');
+          blk.appendChild(el('h4', '', 'If you run this'));
+          addDescription(blk, d);
+          d.notes.forEach(function (n) { blk.appendChild(el('p', 'ex-note', n)); });
+          explainBody.appendChild(blk);
+        }
+      }
+      if (last) {
+        var b2 = el('div', 'ex-block');
+        b2.appendChild(el('h4', '', showPreview ? 'What the last command did' : 'What it did'));
+        b2.appendChild(el('div', 'ex-code', last.code.replace(/\s+$/, '')));
+        if (!showPreview && E) {
+          var d2 = E.describe(last.code, null);
+          if (d2.lines.length) addDescription(b2, d2);
+        }
+        if (last.unsupported) b2.appendChild(el('p', '', 'It uses a command this practice console does not run, so it stopped there. Try that part on your lab VM.'));
+        if (last.changes.length) {
+          b2.appendChild(el('p', '', 'Changes on the lab server:'));
+          addList(b2, last.changes, function (c) { return 'ch-' + c.kind; });
+        } else if (!last.unsupported) {
+          b2.appendChild(el('p', 'ex-empty', last.whatif
+            ? 'Nothing changed: -WhatIf only described the change. Run it again without -WhatIf to do it for real.'
+            : 'Nothing on the lab server changed. It only read or showed information.'));
+        }
+        if (last.errors) b2.appendChild(el('p', 'ex-note', 'It printed ' + (last.errors === 1 ? 'an error' : last.errors + ' errors') + ' in red in the console. Read the first line of each: it usually says what went wrong and where.'));
+        explainBody.appendChild(b2);
+      }
+      if (!explainBody.firstChild) {
+        explainBody.appendChild(el('p', 'ex-empty', line
+          ? 'Start typing a command. This pane explains what it would do before you run it, then what it actually changed on the lab server.'
+          : 'Run the code to see what it changes on the lab server.'));
+      }
+    }
+    var pending = null;
+    function scheduleExplain() { clearTimeout(pending); pending = setTimeout(renderExplain, 200); }
+
+    // ---- run ----
+    var history = [], hIndex = -1, draft = '';
+    // ---- the typing pane's own log and message line ----
+    function logAttempt(code, mark, cls) {
+      if (!termLog) return;
+      var entry = el('div', 'wb-attempt ' + (cls || ''));
+      entry.appendChild(el('span', 'wb-ps', session().prompt()));
+      entry.appendChild(el('span', 'wb-typed', code.replace(/\s+$/, '')));
+      if (mark) entry.appendChild(el('span', 'wb-mark', mark));
+      termLog.appendChild(entry);
+      term.scrollTop = term.scrollHeight;
+    }
+    function message(kind, text, actions) {
+      if (!msgBox) return;
+      msgBox.textContent = '';
+      msgBox.className = 'wb-msg' + (kind ? ' show ' + kind : '');
+      if (!kind) return;
+      msgBox.appendChild(el('p', '', text));
+      if (actions && actions.length) {
+        var bar = el('div', 'wb-msg-actions');
+        actions.forEach(function (a) { var b = btn(a.primary ? 'primary' : '', a.label); b.addEventListener('click', a.fn); bar.appendChild(b); });
+        msgBox.appendChild(bar);
+      }
+    }
+
+    // ---- guided steps ----
+    var stepIndex = 0, revealed = false;
+    function currentStep() { return plan && plan.steps[stepIndex]; }
+    var waysDone = [];
+    function renderWays() {
+      var n = plan.steps.length, left = n - waysDone.filter(Boolean).length;
+      var head = el('div', 'wb-step-head');
+      head.appendChild(el('span', 'wb-step-count', left ? 'One task, ' + n + ' ways' : 'All ' + n + ' ways done'));
+      var bar = el('span', 'wb-progress'); var fill = el('span'); fill.style.width = Math.round((n - left) / n * 100) + '%'; bar.appendChild(fill); head.appendChild(bar);
+      stepBody.appendChild(head);
+      if (plan.intro) stepBody.appendChild(el('p', 'wb-say', plan.intro));
+      stepBody.appendChild(el('p', 'wb-uses', 'It can be done ' + n + ' ways, and all of them give the same result:'));
+      var ol = el('ol', 'wb-ways');
+      plan.steps.forEach(function (w, i) {
+        var li = el('li', (waysDone[i] ? 'done' : '') + (i === stepIndex && left ? ' current' : ''));
+        var lab = el('div', 'wb-way-label');
+        lab.appendChild(el('strong', '', (waysDone[i] ? '\u2713 ' : '') + 'Way ' + (i + 1) + ': '));
+        lab.appendChild(document.createTextNode(w.label));
+        li.appendChild(lab);
+        li.appendChild(el('code', 'wb-way-code', w.cmd));
+        ol.appendChild(li);
+      });
+      stepBody.appendChild(ol);
+      var actions = el('div', 'wb-step-actions');
+      if (left) {
+        stepBody.appendChild(el('p', 'wb-small', 'Try way ' + (stepIndex + 1) + ' first: type it at the prompt below. Then the others, in any order.'));
+        var sk = btn('', 'Skip this way \u203A'); sk.addEventListener('click', function () { waysDone[stepIndex] = waysDone[stepIndex] || 'skipped'; nextWay(); renderStep(); editor.focus(); }); actions.appendChild(sk);
+      } else {
+        stepBody.appendChild(el('p', 'wb-note', plan.doneText));
+        var again = btn('', 'Start over'); again.addEventListener('click', function () { resetLab(); }); actions.appendChild(again);
+      }
+      if (opts.onFree) { var fr = btn('', 'Edit it freely'); fr.addEventListener('click', opts.onFree); actions.appendChild(fr); }
+      if (!left && opts.nextHref) { var a = el('a', 'btn btn-primary', opts.nextLabel || 'Next'); a.href = opts.nextHref; actions.appendChild(a); }
+      stepBody.appendChild(actions);
+    }
+    function nextWay() {
+      for (var i = 0; i < plan.steps.length; i++) if (!waysDone[i]) { stepIndex = i; return; }
+      stepIndex = plan.steps.length;
+    }
+    function renderStep() {
+      if (!stepBody) return;
+      stepBody.textContent = '';
+      if (plan.ways) { renderWays(); return; }
+      var total = plan.steps.length;
+      var head = el('div', 'wb-step-head');
+      if (stepIndex >= total) {
+        head.appendChild(el('span', 'wb-step-count', plan.doneTitle || 'Lab complete'));
+        stepBody.appendChild(head);
+        stepBody.appendChild(el('p', 'wb-say', plan.doneText || 'You finished every step of this lab. Keep experimenting at the prompt below, or move on.'));
+        var nav = el('div', 'wb-step-actions');
+        var again = btn('', 'Start over'); again.addEventListener('click', function () { resetLab(); }); nav.appendChild(again);
+        if (opts.onFree) { var fr = btn('', 'Edit it freely'); fr.addEventListener('click', opts.onFree); nav.appendChild(fr); }
+        if (opts.nextHref) { var a = el('a', 'btn btn-primary', opts.nextLabel || 'Next lesson'); a.href = opts.nextHref; nav.appendChild(a); }
+        stepBody.appendChild(nav);
+        appendOverview();
+        return;
+      }
+      var st = currentStep();
+      head.appendChild(el('span', 'wb-step-count', 'Step ' + (stepIndex + 1) + ' of ' + total));
+      if (st.vm) head.appendChild(el('span', 'wb-tag', 'On your lab VM'));
+      else if (st.think) head.appendChild(el('span', 'wb-tag', 'Think about it'));
+      var bar = el('span', 'wb-progress'); var fill = el('span'); fill.style.width = Math.round(stepIndex / total * 100) + '%'; bar.appendChild(fill); head.appendChild(bar);
+      stepBody.appendChild(head);
+      stepBody.appendChild(el('p', 'wb-say', st.say));
+      if (!st.think && window.PSExplain) {
+        var tp = window.PSExplain.stepTopic(st.cmd);
+        var uses = el('p', 'wb-uses');
+        uses.appendChild(document.createTextNode('You\u2019ll use '));
+        uses.appendChild(el('code', '', tp.name));
+        if (tp.desc) uses.appendChild(document.createTextNode(': ' + tp.desc));
+        stepBody.appendChild(uses);
+      }
+      if (revealed || plan.showCode) {
+        if (st.cmd) { var pre = el('pre', 'wb-answer'); pre.textContent = st.cmd; stepBody.appendChild(pre); stepBody.appendChild(el('p', 'wb-small', 'Type it yourself at the prompt below: typing it is how it sticks. Tab helps finish names.')); }
+        if (st.think && st.note) stepBody.appendChild(el('p', 'wb-note', st.note));
+      }
+      var actions = el('div', 'wb-step-actions');
+      var back = btn('', '\u2039 Back'); back.disabled = stepIndex === 0; back.addEventListener('click', function () { goStep(stepIndex - 1); });
+      actions.appendChild(back);
+      if (st.think) {
+        if (st.note && !revealed) { var sa = btn('', 'Show answer'); sa.addEventListener('click', function () { revealed = true; renderStep(); }); actions.appendChild(sa); }
+        var nx = btn('primary', 'Next step \u203A'); nx.addEventListener('click', function () { goStep(stepIndex + 1); editor.focus(); }); actions.appendChild(nx);
+      } else {
+        if (!revealed && !plan.showCode) { var sm = btn('', 'Show me'); sm.addEventListener('click', function () { revealed = true; renderStep(); editor.focus(); }); actions.appendChild(sm); }
+        var sk = btn('', 'Skip \u203A'); sk.addEventListener('click', function () { goStep(stepIndex + 1); editor.focus(); }); actions.appendChild(sk);
+      }
+      stepBody.appendChild(actions);
+      appendOverview();
+    }
+    function appendOverview() {
+      if (!opts.guide) return;
+      var d = el('details', 'wb-overview');
+      d.appendChild(el('summary', '', 'All steps, as written in the lesson'));
+      d.appendChild(opts.guide);
+      stepBody.appendChild(d);
+    }
+    function goStep(i) { stepIndex = Math.max(0, Math.min(plan.steps.length, i)); revealed = false; renderStep(); }
+
+    function friendly(r) {
+      if (r.kind === 'syntax') return 'That isn\u2019t valid PowerShell yet, so nothing ran. PowerShell says: ' + r.message.split('\n')[0] + ' Check for a missing quote, bracket or brace.';
+      if (r.kind === 'unknown') return 'PowerShell doesn\u2019t know a command called ' + r.name + ', so nothing ran.' + (r.suggestion ? ' Did you mean ' + r.suggestion + '?' : ' Check the spelling, or type a few letters and press Tab.');
+      if (r.kind === 'close') return r.message + ' Nothing ran yet.';
+      if (r.kind === 'different') return 'That\u2019s valid PowerShell, but it isn\u2019t this step, so it didn\u2019t run. This step uses ' + r.topic.name + (r.topic.desc ? ' (' + r.topic.desc.replace(/\.$/, '').toLowerCase() + ')' : '') + '.';
+      return '';
+    }
+
+    function run() {
+      var code = editor.value;
+      closeMenu();
+      if (!code.trim()) return;
+      if (line && window.PSExplain && plan && plan.ways) {
+        var pre0 = window.PSExplain.checkStep(code, null, session());
+        if (pre0.kind === 'syntax' || pre0.kind === 'unknown') { logAttempt(code, '\u2717', 'bad'); message('bad', friendly(pre0)); return; }
+        // Exact wording first, so gsv | ? ... counts as the alias way, not the full-name way it also matches.
+        var lit = function (t) { return t.toLowerCase().replace(/["']/g, '').replace(/\s+/g, ''); };
+        var hit = -1;
+        plan.steps.forEach(function (w, i) { if (hit < 0 && lit(w.cmd) === lit(code)) hit = i; });
+        if (hit < 0) {
+          var matches = [];
+          plan.steps.forEach(function (w, i) { if (window.PSExplain.checkStep(code, w, session()).kind === 'match') matches.push(i); });
+          var short = wayLabel(code) === 'short spelling, using aliases';
+          matches.forEach(function (i) { if (hit < 0 && (wayLabel(plan.steps[i].cmd) === 'short spelling, using aliases') === short) hit = i; });
+          if (hit < 0) matches.forEach(function (i) { if (hit < 0 && !waysDone[i]) hit = i; });
+          if (hit < 0 && matches.length) hit = matches[0];
+        }
+        if (hit < 0) {
+          var cur = plan.steps[Math.min(stepIndex, plan.steps.length - 1)];
+          var r0 = window.PSExplain.checkStep(code, cur, session());
+          logAttempt(code, '\u2717', 'bad');
+          message('warn', (r0.kind === 'close' ? r0.message + ' ' : 'That\u2019s valid PowerShell, but it isn\u2019t one of the ' + plan.steps.length + ' ways listed above. ') + 'Nothing ran yet.', [
+            { label: 'Run it anyway', fn: function () { doRun(code, false); } }
+          ]);
+          return;
+        }
+        var already = waysDone[hit] === true;
+        waysDone[hit] = true;
+        doRun(code, true);
+        nextWay();
+        var leftNow = plan.steps.length - waysDone.filter(Boolean).length;
+        message('ok', '\u2713 That\u2019s way ' + (hit + 1) + ' (' + plan.steps[hit].label.replace(/\.$/, '') + ').' +
+          (already ? ' You\u2019ve done that one already.' : '') +
+          (leftNow ? ' Same result, different way of writing it. Now try way ' + (stepIndex + 1) + '.' : ' That was the last one: same result every time.'));
+        renderStep();
+        return;
+      }
+      if (line && window.PSExplain) {
+        var st = currentStep();
+        var r = window.PSExplain.checkStep(code, st && stepIndex < plan.steps.length ? st : null, session());
+        if (r.kind === 'syntax' || r.kind === 'unknown') {
+          logAttempt(code, '\u2717', 'bad');
+          message('bad', friendly(r));
+          return;
+        }
+        if (r.kind === 'close' || r.kind === 'different') {
+          logAttempt(code, '\u2717', 'bad');
+          message('warn', friendly(r), [
+            { label: 'Run it anyway', fn: function () { doRun(code, false); } },
+            { label: 'Show me', fn: function () { revealed = true; renderStep(); editor.focus(); } }
+          ]);
+          return;
+        }
+        if (r.kind === 'match') {
+          var done = st;
+          doRun(code, true);
+          message('ok', '\u2713 Step ' + (stepIndex + 1) + ' done.' + (done.note ? ' ' + done.note : ''));
+          goStep(stepIndex + 1);
+          return;
+        }
+        doRun(code, false, true);
+        return;
+      }
+      doRun(code, false);
+    }
+
+    function doRun(code, matched, quietMsg) {
+      if (line) { logAttempt(code, matched ? '\u2713' : '', matched ? 'good' : ''); if (!matched && !quietMsg) message(''); if (quietMsg) message(''); }
+      var promptBefore = session().prompt();
+      var before = session().snapshot ? session().snapshot() : null;
+      var lines;
+      try { lines = session().run(code); }
+      catch (e) { lines = [{ text: 'The practice console hit a problem: ' + e.message, cls: 'err' }]; }
+      show(lines, code, promptBefore);
+      var after = session().snapshot ? session().snapshot() : null;
+      last = {
+        code: code,
+        changes: window.PSExplain ? window.PSExplain.changes(before, after) : [],
+        errors: lines.filter(function (l) { return l.cls === 'err'; }).length,
+        unsupported: lines.some(function (l) { return l.cls === 'note' && /practice console/.test(l.text); }),
+        whatif: lines.some(function (l) { return /^What if:/.test(l.text); })
+      };
+      if (line) {
+        if (history[history.length - 1] !== code) history.push(code);
+        hIndex = -1; draft = '';
+        editor.value = '';
+        setPlaceholder();
+        autosize();
+        editor.focus();
+      }
+      renderExplain();
+    }
+
+    // ---- completion ----
+    var cycle = null;
+    var menu = null, menuItems = [], menuSel = 0, menuCtx = null;
+    function applyChoice(start, end, text) {
+      var v = editor.value;
+      editor.value = v.substring(0, start) + text + v.substring(end);
+      var caret = start + text.length;
+      editor.selectionStart = editor.selectionEnd = caret;
+      return caret;
+    }
+    function tabComplete(backwards) {
+      var E = window.PSExplain;
+      if (!E) return false;
+      if (cycle && editor.value === cycle.value && editor.selectionStart === cycle.caret) {
+        cycle.index = (cycle.index + (backwards ? -1 : 1) + cycle.items.length) % cycle.items.length;
+        var t = cycle.items[cycle.index].text;
+        cycle.caret = applyChoice(cycle.start, cycle.end, t);
+        cycle.end = cycle.start + t.length;
+        cycle.value = editor.value;
+        scheduleExplain();
+        return true;
+      }
+      var r = E.complete(editor.value, editor.selectionStart, session());
+      if (!r.items.length) return false;
+      var first = backwards ? r.items.length - 1 : 0;
+      var text = r.items[first].text;
+      var caret = applyChoice(r.start, r.end, text);
+      cycle = { start: r.start, end: r.start + text.length, items: r.items, index: first, value: editor.value, caret: caret };
+      scheduleExplain();
+      return true;
+    }
+    function closeMenu() { if (menu && menu.parentNode) menu.parentNode.removeChild(menu); menu = null; }
+    function drawMenu() {
+      Array.prototype.forEach.call(menu.querySelectorAll('li[data-i]'), function (li) {
+        var on = +li.getAttribute('data-i') === menuSel;
+        li.className = on ? 'sel' : '';
+        li.setAttribute('aria-selected', on ? 'true' : 'false');
+        if (on && li.scrollIntoView) li.scrollIntoView({ block: 'nearest' });
+      });
+    }
+    function openMenu() {
+      var E = window.PSExplain;
+      if (!E) return;
+      closeMenu();
+      var r = E.complete(editor.value, editor.selectionStart, session());
+      menuCtx = r; menuItems = r.items.slice(0, 200); menuSel = 0;
+      menu = el('ul', 'wb-menu');
+      menu.setAttribute('role', 'listbox');
+      if (!menuItems.length) {
+        menu.appendChild(el('li', 'wb-menu-head', 'No matches for "' + r.word + '". Try fewer letters.'));
+      } else {
+        menu.appendChild(el('li', 'wb-menu-head', menuItems.length + ' choice' + (menuItems.length === 1 ? '' : 's') + ': arrows to move, Enter or Tab to pick, Esc to close'));
+        menuItems.forEach(function (it, i) {
+          var li = el('li');
+          li.setAttribute('data-i', i);
+          li.setAttribute('role', 'option');
+          li.appendChild(el('span', '', it.label || it.text));
+          li.appendChild(el('span', 'kind', it.kind || ''));
+          li.addEventListener('mousedown', function (e) { e.preventDefault(); menuSel = i; pickMenu(); });
+          menu.appendChild(li);
+        });
+      }
+      inputPane.appendChild(menu);
+      if (menuItems.length) drawMenu();
+    }
+    function pickMenu() {
+      if (!menu || !menuItems.length) { closeMenu(); return; }
+      applyChoice(menuCtx.start, menuCtx.end, menuItems[menuSel].text);
+      closeMenu();
+      cycle = null;
+      scheduleExplain();
+      editor.focus();
+    }
+
+    editor.addEventListener('keydown', function (e) {
+      if (menu) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); menuSel = Math.min(menuItems.length - 1, menuSel + 1); drawMenu(); return; }
+        if (e.key === 'ArrowUp') { e.preventDefault(); menuSel = Math.max(0, menuSel - 1); drawMenu(); return; }
+        if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); pickMenu(); return; }
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(); return; }
+        closeMenu();
+      }
+      if (e.ctrlKey && (e.key === ' ' || e.code === 'Space')) { e.preventDefault(); openMenu(); return; }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); return; }
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        if (!tabComplete(e.shiftKey) && !line && !e.shiftKey) {
+          var s = editor.selectionStart, en = editor.selectionEnd;
+          editor.value = editor.value.substring(0, s) + '    ' + editor.value.substring(en);
+          editor.selectionStart = editor.selectionEnd = s + 4;
+        }
+        return;
+      }
+      if (line && e.key === 'Enter' && !e.shiftKey) {
+        if (balanced(editor.value)) { e.preventDefault(); run(); return; }
+        // an unfinished quote, bracket or brace gets a new line, like >> in the real console
+        message('warn', 'The command isn\u2019t finished yet: there\u2019s an open quote, bracket or brace, or a | at the end. Enter started a new line, like >> in PowerShell. Finish it, or press Ctrl+Enter to try it as it is.');
+        return;
+      }
+      if (line && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && history.length) {
+        var v = editor.value, caret = editor.selectionStart;
+        var onFirst = v.lastIndexOf('\n', caret - 1) < 0, onLast = v.indexOf('\n', caret) < 0;
+        if (e.key === 'ArrowUp' && onFirst) {
+          e.preventDefault();
+          if (hIndex === -1) { draft = v; hIndex = history.length; }
+          hIndex = Math.max(0, hIndex - 1);
+          editor.value = history[hIndex];
+        } else if (e.key === 'ArrowDown' && onLast && hIndex !== -1) {
+          e.preventDefault();
+          hIndex++;
+          if (hIndex >= history.length) { hIndex = -1; editor.value = draft; } else editor.value = history[hIndex];
+        } else return;
+        editor.selectionStart = editor.selectionEnd = editor.value.length;
+        scheduleExplain();
+      }
+    });
+    editor.addEventListener('input', function () { cycle = null; autosize(); scheduleExplain(); });
+    editor.addEventListener('blur', function () { setTimeout(closeMenu, 150); });
+
+    runBtn.addEventListener('click', function () { run(); editor.focus(); });
+    clearBtn.addEventListener('click', function () { output.textContent = ''; greeting(); });
+    function resetLab() {
+      holder.session = window.PSSim.createSession(opts.sessionOpts);
+      output.textContent = '';
+      output.appendChild(el('span', 'ps-note', 'The pretend lab server is back the way it started.\n\n'));
+      last = null;
+      if (termLog) termLog.textContent = '';
+      message('');
+      setPlaceholder();
+      renderExplain();
+      if (plan) { waysDone = []; goStep(0); }
+    }
+    resetBtn.addEventListener('click', resetLab);
+    if (restoreBtn) restoreBtn.addEventListener('click', function () { editor.value = initial; editor.focus(); scheduleExplain(); });
+
+    greeting();
+    renderExplain();
+    if (plan) renderStep();
+    autosize();
+
+    return {
+      root: root,
+      editor: editor,
+      run: run,
+      setCode: function (c) { initial = c; editor.value = c; autosize(); scheduleExplain(); },
+      step: function () { return stepIndex; },
+      messageText: function () { return msgBox ? msgBox.textContent : ''; },
+      stepText: function () { return stepBody ? stepBody.textContent : ''; },
+      menuOpen: function () { return !!menu; },
+      closeMenu: closeMenu,
+      explainText: function () { renderExplain(); return explainBody.textContent; },
+      outputText: function () { return output.textContent; }
+    };
+  }
+
+  // ---- overlay for lesson pages ----
+  var overlay = null, overlayWb = null, lastFocus = null;
+  // Turn an example into steps: one per statement, using the comment above it as the step's words.
+  function planFromCode(code) {
+    var steps = [], acc = '', say = '', inBlock = false;
+    code.replace(/\r/g, '').split('\n').forEach(function (ln) {
+      var t = ln.trim();
+      if (!acc) {
+        if (inBlock) { if (/#>/.test(t)) inBlock = false; return; }
+        if (/^<#/.test(t)) { if (!/#>/.test(t)) inBlock = true; return; }
+        if (!t) return;
+        if (/^#/.test(t)) { var c = t.replace(/^#+\s*/, ''); if (c) say = say ? say + ' ' + c : c; return; }
+      }
+      acc = acc ? acc + '\n' + ln : ln.replace(/^\s+/, '');
+      if (balanced(acc) && !/[|`,]\s*(#.*)?$/.test(acc.replace(/\s+$/, ''))) {
+        var cmd = acc.replace(/\s+#[^'"\n]*$/, '').replace(/\s+$/, '');
+        steps.push({ say: say || 'Type this line of the example.', cmd: cmd, comment: say });
+        acc = ''; say = '';
+      }
+    });
+    if (acc.trim()) steps.push({ say: say || 'Type this line of the example.', cmd: acc.replace(/\s+$/, '') });
+    return steps;
+  }
+
+  // Several lines that each give the same result are "more than one way": one task, tried each way.
+  function waysPlan(steps) {
+    if (steps.length < 2 || steps.length > 5 || !window.PSSim || !window.PSExplain) return null;
+    var outs = steps.map(function (st) {
+      if (/^\s*\$\w+\s*=/.test(st.cmd)) return null;   // assignments set up later lines
+      try { return window.PSSim.createSession().run(st.cmd).map(function (l) { return l.cls + ':' + l.text; }).join('\n'); }
+      catch (e) { return null; }
+    });
+    if (outs.some(function (o) { return !o || /^(err|note):/m.test(o); })) return null;
+    if (outs.some(function (o) { return o !== outs[0]; })) return null;
+    var d = window.PSExplain.describe(steps[0].cmd, null);
+    var intro = (d.groups && d.groups[0] ? d.groups[0] : d.lines).map(function (t) { return t.replace(/^\s+/, ''); })
+      .map(function (t) { return t.replace(/\s*\([^()]*is an alias for[^()]*\)/g, ''); }).join(' ');
+    return {
+      ways: true, showCode: true, intro: 'What it does: ' + intro,
+      doneText: 'Every way gave the same result. Pick the one you find easiest to read. In scripts other people will read, use the full command names.',
+      steps: steps.map(function (st) { return { cmd: st.cmd, label: st.comment || wayLabel(st.cmd) }; })
+    };
+  }
+  function wayLabel(cmd) {
+    var E = window.PSExplain, words = E.readWords(cmd), aliased = false;
+    words.forEach(function (p) { p.forEach(function (w) { var a = window.PSSim.aliases[String(w[0]).toLowerCase()]; if (a && a.toLowerCase() !== String(w[0]).toLowerCase()) aliased = true; }); });
+    if (aliased) return 'short spelling, using aliases';
+    if (/\.Where\(|\.ForEach\(/i.test(cmd)) return 'a method on the collection';
+    if (/\$PSItem/i.test(cmd)) return 'a script block with $PSItem, the long name for $_';
+    if (/\{\s*\$_\./.test(cmd)) return 'a script block, with $_ as the current object';
+    if (/-f\s/.test(cmd) && /\{\d\}/.test(cmd)) return 'the -f format operator, filling in {0} and {1}';
+    if (/^\s*"[^"]*\$/.test(cmd)) return 'a double-quoted string with the variables inside';
+    if (/['"]\s*\+\s*\$|\$\w+\s*\+\s*['"]/.test(cmd)) return 'joining pieces of text with +';
+    if (/^\s*@\(.*\)\.Count/i.test(cmd)) return 'the Count property, with @( ) so even one result counts';
+    if (/^\s*\(.*Measure-Object.*\)\.Count/i.test(cmd)) return 'Measure-Object, then its Count';
+    if (/^\s*\(.*\)\.Count/i.test(cmd)) return 'the Count property of the results';
+    if (/Where-Object\s+\w+\s+-/i.test(cmd)) return 'full command names, simple Where-Object syntax';
+    return 'full command names';
+  }
+
+  function openOverlay(code, mode) {
+    if (!overlay) {
+      lastFocus = document.activeElement;
+      overlay = el('div', 'tryit-overlay');
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', 'Try it yourself');
+      document.body.appendChild(overlay);
+      document.body.classList.add('tryit-open');
+    }
+    overlay.textContent = '';
+    var steps = planFromCode(code);
+    var labHref = document.body.getAttribute('data-lab-href');
+    var ways = mode !== 'free' ? waysPlan(steps) : null;
+    if (ways) {
+      overlayWb = buildWorkbench({
+        mode: 'line', shared: true, title: 'Try it yourself', onClose: closeOverlay, plan: ways,
+        nextHref: labHref, nextLabel: 'Open today\u2019s lab \u203A',
+        onFree: function () { openOverlay(code, 'free'); }
+      });
+    } else if (mode !== 'free' && steps.length) {
+      overlayWb = buildWorkbench({
+        mode: 'line', shared: true, title: 'Try it yourself', onClose: closeOverlay,
+        plan: { steps: steps, showCode: true, doneTitle: 'Example done',
+                doneText: 'You typed the whole example. Change something and try again at the prompt, or open today\u2019s lab.' },
+        nextHref: labHref, nextLabel: 'Open today\u2019s lab \u203A',
+        onFree: function () { openOverlay(code, 'free'); }
+      });
+    } else {
+      overlayWb = buildWorkbench({ code: code, onClose: closeOverlay, shared: true, title: 'Try it yourself',
+        onGuided: steps.length ? function () { openOverlay(code, 'guided'); } : null });
+    }
+    overlay.appendChild(overlayWb.root);
+    overlayWb.editor.focus();
+    if (mode === 'free') overlayWb.run();
+  }
+  function closeOverlay() {
+    if (!overlay) return;
+    overlay.parentNode.removeChild(overlay);
+    overlay = null; overlayWb = null;
+    document.body.classList.remove('tryit-open');
+    if (lastFocus) lastFocus.focus();
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && overlay && !(overlayWb && overlayWb.menuOpen())) closeOverlay();
+  });
+
+  function addButtons() {
+    var blocks = document.querySelectorAll('.lesson .language-powershell');
+    Array.prototype.forEach.call(blocks, function (block) {
+      var code = block.querySelector('code') || block.querySelector('pre');
+      if (!code) return;
+      var text = code.textContent;
+      // Skip snippets that aren't runnable code: help-block fragments and console transcripts.
+      if (/^\s*\.[A-Z]{3,}/.test(text) || /^\s*(\[[^\]]+\]: )?PS [A-Z]:\\[^>]*>/m.test(text)) return;
+      var b = btn('tryit-open-btn', 'Try it yourself \u203A');
+      b.addEventListener('click', function () { openOverlay(code.textContent.replace(/\n$/, '')); });
+      block.parentNode.insertBefore(b, block.nextSibling);
+    });
+  }
+
+  // ---- lab pages and the practice page ----
+  function mountWorkbenches() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-workbench]'), function (host) {
+      var src = host.querySelector('.wb-guide-src');
+      var guide = null;
+      if (src) { guide = el('div'); while (src.firstChild) guide.appendChild(src.firstChild); src.parentNode.removeChild(src); }
+      var plan = null, sessionOpts = null;
+      var pj = host.querySelector('script.wb-plan');
+      if (pj) {
+        try { plan = JSON.parse(pj.textContent); } catch (e) { plan = null; }
+        if (plan) sessionOpts = { user: plan.user, cwd: plan.start, files: plan.files };
+      }
+      var wb = buildWorkbench({
+        mode: 'line', guide: guide, guideLabel: host.getAttribute('data-guide-label') || 'Lab steps',
+        title: host.getAttribute('data-title') || '', page: host.hasAttribute('data-fixed-height'),
+        plan: plan, sessionOpts: sessionOpts,
+        nextHref: host.getAttribute('data-next-href'), nextLabel: host.getAttribute('data-next-label')
+      });
+      host.appendChild(wb.root);
+      if (guide) Array.prototype.forEach.call(guide.querySelectorAll('[data-try]'), function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          wb.setCode(a.getAttribute('data-try'));
+          wb.editor.focus();
+        });
+      });
+      host.workbench = wb;
+    });
+  }
+
+  function init() { addButtons(); mountWorkbenches(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.PSWorkbench = { build: buildWorkbench };
+})();

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1: Why PowerShell, and why automate · PowerShell Academy</title>
+<meta name="description" content="Day 1: Why PowerShell, and why automate">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-01.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html" class="current" aria-current="page"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 1</div>
+<h1 id="day-1-why-powershell-and-why-automate">Day 1: Why PowerShell, and why automate</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-01.html">Start the Day 1 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> know what PowerShell is, and see why doing a job with a command beats doing it by hand.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 20 minutes lab.</p>
+<h2 id="read">Read</h2>
+<p>PowerShell is two things at once. It's a <strong>shell</strong>, a window where you type commands and see results, like the old Command Prompt. It's also a <strong>scripting language</strong>, so you can save those commands in a file and run them again tomorrow, on fifty servers, exactly the same way.</p>
+<p>The big difference from older shells is that PowerShell commands hand back <strong>objects</strong>, not lines of text. When you ask for a list of services, you don't get a block of words to squint at. You get a list of service objects, and each one knows its name, its status and how it starts. That makes it easy to sort, filter and report on them. You'll see why that matters on Day 6.</p>
+<h3 id="the-cost-of-doing-it-by-hand">The cost of doing it by hand</h3>
+<p>Think about a job you've done more than once: checking a setting on every server, copying files to several machines, or pasting the same value into several config files. Doing it by hand has three hidden costs.</p>
+<ol>
+<li><strong>Time.</strong> Each server takes a few minutes. Multiply by every server, every month.</li>
+<li><strong>Typos.</strong> People mistype long values. A 40-character certificate thumbprint pasted by hand into several config files only needs one wrong character to take a site down.</li>
+<li><strong>Forgotten servers.</strong> When the list lives in your head, one gets missed, and nobody knows until something breaks.</li>
+</ol>
+<p>A command doesn't get tired, doesn't mistype, and runs against every name on the list you give it.</p>
+<h3 id="more-than-one-way">More than one way</h3>
+<p>Most jobs can be done more than one way, even without leaving PowerShell. Moving a file, for example:</p>
+<ul>
+<li><code>Move-Item</code>, the PowerShell command</li>
+<li><code>move</code> from the old Command Prompt (<code>cmd /c move</code>), which you'll still find in older scripts</li>
+<li><code>robocopy</code> with its move option, for big jobs that need retries and a log</li>
+<li><code>Get-ChildItem</code> piped to <code>Move-Item</code>, to move many files picked by a rule</li>
+</ul>
+<p>Each one has a job it's best at, and a well-rounded admin knows the options. Boxes marked <strong>More than one way</strong> show them as you go.</p>
+<h3 id="same-way-different-spelling">Same way, different spelling</h3>
+<p>Aliases and shortcuts aren't a different way. They're the <strong>same</strong> way written differently. These three lines are all the same command:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Running'</span> <span class="p">}</span>
+<span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Running'</span>
+<span class="nb">gsv </span><span class="p">|</span> <span class="p">?</span> <span class="n">Status</span> <span class="o">-eq</span> <span class="n">Running</span>
+</code></pre></div>
+<p>You'll write in one clear style, but you'll <strong>read</strong> scripts written in every style. Boxes marked <strong>Same command, different spelling</strong> show the short forms, so you can recognize them even if you'd need to look them up to write them.</p>
+<h2 id="try-it">Try it</h2>
+<p>Open <strong>Windows PowerShell</strong> from the Start menu and type each line, then press Enter.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="c"># What date and time does this machine think it is?</span>
+<span class="nb">Get-Date</span>
+
+<span class="c"># Every service on this machine, with its status</span>
+<span class="nb">Get-Service</span>
+
+<span class="c"># Just one service, by name</span>
+<span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span>
+
+<span class="c"># Only the running services, then count them</span>
+<span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Running'</span> <span class="p">|</span> <span class="nb">Measure-Object</span>
+</code></pre></div>
+<p>Don't worry about understanding every part yet. Notice that each command reads almost like English: <em>get the date</em>, <em>get the services</em>.</p>
+<h2 id="example-script">Example script</h2>
+<p>This is the kind of script you'll be able to read, and write, by the end of the month. Read the comments (the lines starting with <code>#</code>) from top to bottom.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 1 example: a quick health check of THIS machine.</span>
+
+<span class="cm">    It answers three questions:</span>
+<span class="cm">      1. What's this machine called?</span>
+<span class="cm">      2. How long since it last restarted?</span>
+<span class="cm">      3. Are any services set to start automatically, but stopped?</span>
+
+<span class="cm">    It only READS information. It changes nothing.</span>
+<span class="cm">#&gt;</span>
+
+<span class="c"># $env:COMPUTERNAME holds this machine's name.</span>
+<span class="c"># Write-Output sends text to the screen.</span>
+<span class="nb">Write-Output</span> <span class="s2">"Health check for $env:COMPUTERNAME"</span>
+
+<span class="c"># Ask Windows for operating system details.</span>
+<span class="c"># Get-CimInstance reads management information. Win32_OperatingSystem is the "class" holding OS facts.</span>
+<span class="nv">$os</span> <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_OperatingSystem</span>
+
+<span class="c"># Subtracting the last boot time from now gives how long it has been running.</span>
+<span class="nv">$uptime</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="nv">$os</span><span class="p">.</span><span class="n">LastBootUpTime</span>
+<span class="nb">Write-Output</span> <span class="s2">"Up for </span><span class="p">$(</span><span class="nv">$uptime</span><span class="p">.</span><span class="n">Days</span><span class="p">)</span><span class="s2"> days and </span><span class="p">$(</span><span class="nv">$uptime</span><span class="p">.</span><span class="n">Hours</span><span class="p">)</span><span class="s2"> hours"</span>
+
+<span class="c"># Find services that SHOULD be running (StartType Automatic) but AREN'T (Status Stopped).</span>
+<span class="c"># Where-Object keeps only the items that match the test inside the { }.</span>
+<span class="nv">$problems</span> <span class="p">=</span> <span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">StartType</span> <span class="o">-eq</span> <span class="s1">'Automatic'</span> <span class="o">-and</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Stopped'</span> <span class="p">}</span>
+
+<span class="c"># Show them, or say all is well.</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$problems</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Write-Output</span> <span class="s1">'Automatic services that are stopped:'</span>
+    <span class="nv">$problems</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">DisplayName</span>
+<span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+    <span class="nb">Write-Output</span> <span class="s1">'All automatic services are running.'</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>A few automatic services, like some update services, stop on their own once their work is done. A stopped automatic service isn't always a problem. It's a list of things to look at, not a list of things to fix.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-01.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<p>On your lab machine:</p>
+<ol>
+<li><strong>By hand.</strong> Start a timer. Open <code>services.msc</code>. Write down the Status of these three services: Print Spooler, Windows Update and Windows Time. Stop the timer.</li>
+<li><strong>With a command.</strong> Start the timer again. In PowerShell, run:
+    <div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span><span class="p">,</span> <span class="n">wuauserv</span><span class="p">,</span> <span class="n">W32Time</span>
+</code></pre></div>
+    Stop the timer.</li>
+<li>Compare the two times. Now picture doing step 1 on every server you look after.</li>
+<li>Copy the example script into the ISE (Start menu, <strong>Windows PowerShell ISE</strong>), press <strong>F5</strong> to run it, and read what it reports.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the main difference between PowerShell output and Command Prompt output?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>PowerShell commands hand back objects with properties you can sort and filter. The Command Prompt hands back plain text.</p>
+</details>
+</li>
+<li>
+<p>Name the three hidden costs of doing a job by hand.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Time, typos and forgotten servers.</p>
+</details>
+</li>
+<li>
+<p>Is using the alias <code>?</code> instead of <code>Where-Object</code> a different way of doing the job?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No. It's the same command, just spelled differently. A different way would be a different tool or approach, like <code>robocopy</code> instead of <code>Move-Item</code>.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-1/day-01-example.ps1" download>Download this lesson&rsquo;s example script (day-01-example.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="index.html"><small>&larr; Back</small>Course overview</a><a class="next" href="day-02.html"><small>Next &rarr;</small>Day 2: Setting up safely</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 20: Capstone: server inventory · PowerShell Academy</title>
+<meta name="description" content="Day 20: Capstone: server inventory">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-20.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html" class="current" aria-current="page"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 20</div>
+<h1 id="day-20-capstone-server-inventory">Day 20: Capstone: server inventory</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-20.html">Start the Day 20 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> put the whole month together in one script that inventories every server on a list.</p>
+<p><strong>Time:</strong> the full lunch hour. Take two if you need them.</p>
+<h2 id="the-job">The job</h2>
+<p>Your team lead asks: <em>"For every server on our list, I need the OS, how long since it last rebooted, free space on C:, and the soonest certificate expiry. And tell me which servers you couldn't check."</em></p>
+<h2 id="requirements">Requirements</h2>
+<p>Your script must:</p>
+<ol>
+<li>Have a help block (<code>.SYNOPSIS</code>, <code>.DESCRIPTION</code>, <code>.EXAMPLE</code>).</li>
+<li>Read exact server names from <code>C:\Lab\servers.txt</code>, ignoring blank lines and stray spaces.</li>
+<li>Use <code>Invoke-Command</code> to collect, from each server:<ul>
+<li>OS name</li>
+<li>Days since last boot</li>
+<li>C: free space in GB and percent</li>
+<li>The soonest certificate expiry date in <code>Cert:\LocalMachine\My</code>, and its subject</li>
+</ul>
+</li>
+<li>Label each server's certificate state OK, Warning (60 days or less) or Expired.</li>
+<li>Save the results to a dated CSV in <code>C:\Lab\Reports</code>.</li>
+<li>List every server that didn't answer.</li>
+<li>Write a short plain-text summary to <code>C:\Lab\Reports</code> with one line per server and the servers that didn't answer.</li>
+<li>Change nothing on any server.</li>
+</ol>
+<p>Try it yourself first. The reference solution is below if you get stuck, and to compare with afterwards.</p>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Picture doing this by hand: Remote Desktop to each server, check System, open This PC, open the certificate console, copy it all into a spreadsheet. Now picture doing it again next month. The script runs in seconds, every time, and never skips a server without telling you.</p>
+</div>
+<h2 id="reference-solution">Reference solution</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Inventories every server in a list: OS, uptime, C: space and soonest certificate expiry.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Reads exact server names from a text file, collects facts from each</span>
+<span class="cm">    server over PowerShell remoting, saves a dated CSV report and a</span>
+<span class="cm">    plain-text summary, and lists any server that did not answer.</span>
+
+<span class="cm">    Read-only: it changes nothing on any server.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\Get-ServerInventory.ps1</span>
+<span class="cm">    Runs against C:\Lab\servers.txt with a 60-day certificate warning.</span>
+
+<span class="sd">.NOTES</span>
+<span class="cm">    PowerShell Month 1 capstone.</span>
+<span class="cm">#&gt;</span>
+
+<span class="c"># ===================== SETTINGS =========================================</span>
+<span class="nv">$serverFile</span>   <span class="p">=</span> <span class="s1">'C:\Lab\servers.txt'</span>   <span class="c"># exact names, one per line</span>
+<span class="nv">$reportFolder</span> <span class="p">=</span> <span class="s1">'C:\Lab\Reports'</span>
+<span class="nv">$warnDays</span>     <span class="p">=</span> <span class="n">60</span>                     <span class="c"># certificate warning window</span>
+<span class="nv">$stamp</span>        <span class="p">=</span> <span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd_HHmm'</span>
+
+<span class="c"># ===================== 1. READ THE LIST =================================</span>
+<span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$serverFile</span> <span class="p">|</span>
+    <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="p">}</span> <span class="p">|</span>      <span class="c"># remove stray spaces</span>
+    <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-ne</span> <span class="s1">''</span> <span class="p">}</span>          <span class="c"># drop blank lines</span>
+
+<span class="nb">Write-Output</span> <span class="s2">"Checking </span><span class="p">$(</span><span class="nv">$servers</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> servers from $serverFile ..."</span>
+
+<span class="c"># ===================== 2. COLLECT FROM EVERY SERVER =====================</span>
+<span class="c"># The script block runs ON each server. $using:warnDays sends our setting along.</span>
+<span class="nv">$raw</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-ErrorVariable</span> <span class="n">remoteErrors</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+
+    <span class="nv">$now</span>  <span class="p">=</span> <span class="nb">Get-Date</span>
+    <span class="nv">$os</span>   <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_OperatingSystem</span>
+    <span class="nv">$disk</span> <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_LogicalDisk</span> <span class="n">-Filter</span> <span class="s2">"DeviceID='C:'"</span>
+
+    <span class="c"># Soonest-expiring certificate (sort by expiry, take the first).</span>
+    <span class="nv">$cert</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span>
+        <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">NotAfter</span> <span class="p">|</span>
+        <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span>
+
+    <span class="c"># Work out the certificate state, if there is a certificate at all.</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$cert</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$certState</span> <span class="p">=</span> <span class="s1">'No certificates'</span>
+        <span class="nv">$certDays</span>  <span class="p">=</span> <span class="nv">$null</span>
+    <span class="p">}</span>
+    <span class="k">else</span> <span class="p">{</span>
+        <span class="nv">$certDays</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="nv">$now</span><span class="p">).</span><span class="n">Days</span>
+        <span class="k">if</span>     <span class="p">(</span><span class="nv">$certDays</span> <span class="o">-lt</span> <span class="n">0</span><span class="p">)</span>              <span class="p">{</span> <span class="nv">$certState</span> <span class="p">=</span> <span class="s1">'Expired'</span> <span class="p">}</span>
+        <span class="k">elseif</span> <span class="p">(</span><span class="nv">$certDays</span> <span class="o">-le</span> <span class="nv">$using</span><span class="p">:</span><span class="n">warnDays</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$certState</span> <span class="p">=</span> <span class="s1">'Warning'</span> <span class="p">}</span>
+        <span class="k">else</span>                                   <span class="p">{</span> <span class="nv">$certState</span> <span class="p">=</span> <span class="s1">'OK'</span> <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c"># One object per server. PSComputerName is added automatically.</span>
+    <span class="no">[PSCustomObject]</span><span class="p">@{</span>
+        <span class="n">OS</span>             <span class="p">=</span> <span class="nv">$os</span><span class="p">.</span><span class="n">Caption</span>
+        <span class="n">DaysSinceBoot</span>  <span class="p">=</span> <span class="p">(</span><span class="nv">$now</span> <span class="p">-</span> <span class="nv">$os</span><span class="p">.</span><span class="n">LastBootUpTime</span><span class="p">).</span><span class="n">Days</span>
+        <span class="n">CFreeGB</span>        <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$disk</span><span class="p">.</span><span class="n">FreeSpace</span> <span class="p">/</span> <span class="n">1GB</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span>
+        <span class="n">CFreePct</span>       <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">((</span><span class="nv">$disk</span><span class="p">.</span><span class="n">FreeSpace</span> <span class="p">/</span> <span class="nv">$disk</span><span class="p">.</span><span class="n">Size</span><span class="p">)</span> <span class="p">*</span> <span class="n">100</span><span class="p">,</span> <span class="n">0</span><span class="p">)</span>
+        <span class="n">SoonestCert</span>    <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">Subject</span>
+        <span class="n">CertExpires</span>    <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span>
+        <span class="n">CertDaysLeft</span>   <span class="p">=</span> <span class="nv">$certDays</span>
+        <span class="n">CertState</span>      <span class="p">=</span> <span class="nv">$certState</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># ===================== 3. TIDY THE RESULTS ==============================</span>
+<span class="c"># Put the server name first and drop the extra properties remoting adds.</span>
+<span class="nv">$results</span> <span class="p">=</span> <span class="nv">$raw</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Server'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">PSComputerName</span> <span class="p">}</span> <span class="p">},</span>
+        <span class="n">OS</span><span class="p">,</span> <span class="n">DaysSinceBoot</span><span class="p">,</span> <span class="n">CFreeGB</span><span class="p">,</span> <span class="n">CFreePct</span><span class="p">,</span> <span class="n">SoonestCert</span><span class="p">,</span> <span class="n">CertExpires</span><span class="p">,</span> <span class="n">CertDaysLeft</span><span class="p">,</span> <span class="n">CertState</span> <span class="p">|</span>
+    <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">Server</span>
+
+<span class="c"># ===================== 4. WHO DIDN'T ANSWER? ============================</span>
+<span class="nv">$answered</span> <span class="p">=</span> <span class="nv">$results</span><span class="p">.</span><span class="n">Server</span>
+<span class="nv">$missing</span>  <span class="p">=</span> <span class="p">@(</span><span class="nv">$servers</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="n">-notin</span> <span class="nv">$answered</span> <span class="p">})</span>
+
+<span class="c"># ===================== 5. SAVE THE CSV ==================================</span>
+<span class="nv">$csvPath</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$reportFolder</span> <span class="n">-ChildPath</span> <span class="s2">"inventory_$stamp.csv"</span>
+<span class="nv">$results</span> <span class="p">|</span> <span class="nb">Export-Csv</span> <span class="n">-Path</span> <span class="nv">$csvPath</span> <span class="n">-NoTypeInformation</span>
+
+<span class="c"># ===================== 6. WRITE THE TEXT SUMMARY ========================</span>
+<span class="c"># One line per server that answered, in a fixed-width layout for readability.</span>
+<span class="nv">$lines</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$r</span> <span class="k">in</span> <span class="nv">$results</span><span class="p">)</span> <span class="p">{</span>
+    <span class="s1">'{0,-12} {1,-40} up {2,3}d  C: {3,5} GB ({4}%)  cert {5}'</span> <span class="o">-f</span> <span class="p">`</span>
+        <span class="nv">$r</span><span class="p">.</span><span class="n">Server</span><span class="p">,</span> <span class="nv">$r</span><span class="p">.</span><span class="n">OS</span><span class="p">,</span> <span class="nv">$r</span><span class="p">.</span><span class="n">DaysSinceBoot</span><span class="p">,</span> <span class="nv">$r</span><span class="p">.</span><span class="n">CFreeGB</span><span class="p">,</span> <span class="nv">$r</span><span class="p">.</span><span class="n">CFreePct</span><span class="p">,</span> <span class="nv">$r</span><span class="p">.</span><span class="n">CertState</span>
+<span class="p">}</span>
+<span class="c"># (The backtick ` at the end of a line continues the command on the next line.)</span>
+
+<span class="nv">$missingText</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$missing</span><span class="p">.</span><span class="n">Count</span> <span class="o">-gt</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$missing</span> <span class="n">-join</span> <span class="s1">', '</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'None'</span> <span class="p">}</span>
+
+<span class="nv">$summary</span> <span class="p">=</span> <span class="sh">@"</span>
+<span class="sh">Server inventory, </span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd HH:mm'</span><span class="p">)</span>
+<span class="sh">Checked:        </span><span class="p">$(</span><span class="nv">$servers</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="sh"> servers from $serverFile</span>
+<span class="sh">Answered:       </span><span class="p">$(</span><span class="nv">$answered</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span>
+<span class="sh">Did not answer: $missingText</span>
+
+<span class="p">$(</span><span class="nv">$lines</span> <span class="n">-join</span> <span class="s2">"</span><span class="se">`r`n</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="sh">Full report: $csvPath</span>
+<span class="sh">"@</span>
+
+<span class="nv">$summaryPath</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$reportFolder</span> <span class="n">-ChildPath</span> <span class="s2">"inventory_$stamp.txt"</span>
+<span class="nv">$summary</span> <span class="p">|</span> <span class="nb">Out-File</span> <span class="n">-FilePath</span> <span class="nv">$summaryPath</span>
+
+<span class="c"># ===================== 7. SHOW A SUMMARY ================================</span>
+<span class="nv">$results</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">Server</span><span class="p">,</span> <span class="n">DaysSinceBoot</span><span class="p">,</span> <span class="n">CFreePct</span><span class="p">,</span> <span class="n">CertState</span> <span class="n">-AutoSize</span>
+<span class="nb">Write-Output</span> <span class="s2">"Answered: </span><span class="p">$(</span><span class="nv">$answered</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> of </span><span class="p">$(</span><span class="nv">$servers</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$missing</span><span class="p">.</span><span class="n">Count</span> <span class="o">-gt</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Write-Warning</span> <span class="s2">"Did not answer: $missingText"</span> <span class="p">}</span>
+<span class="nb">Write-Output</span> <span class="s2">"CSV:     $csvPath"</span>
+<span class="nb">Write-Output</span> <span class="s2">"Summary: $summaryPath"</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-20.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Write your own version first, using the requirements. Use the reference only when stuck.</li>
+<li>Run it with <code>LAB-FAKE99</code> in the server list. Check that it's reported as not answering, in the summary too.</li>
+<li>Open the CSV in Excel or Notepad. Is every server that answered in it?</li>
+<li>Find two lines in the reference solution that could be written another way (Day 18's table helps), and rewrite them. Does the script still work the same?</li>
+<li>Stretch: add a column for the number of automatic services that are stopped on each server (Day 9).</li>
+<li>Stretch: make the warning window a <code>param()</code> so you can run <code>.\Get-ServerInventory.ps1 -WarnDays 30</code>. You'll learn <code>param()</code> properly on Month 2, Day 1.</li>
+</ol>
+<h2 id="sample-summary">Sample summary</h2>
+<div class="language-text highlight"><pre><span></span><code>Server inventory, 2026-12-19 14:05
+Checked:        4 servers from C:\Lab\servers.txt
+Answered:       3
+Did not answer: LAB-FAKE99
+
+LAB-SQL01    Microsoft Windows Server 2022 Standard   up   9d  C:  41.2 GB (52%)  cert OK
+LAB-WEB01    Microsoft Windows Server 2022 Standard   up   4d  C:  38.7 GB (49%)  cert Warning
+LAB-WEB02    Microsoft Windows Server 2022 Standard   up   4d  C:  40.1 GB (51%)  cert OK
+
+Full report: C:\Lab\Reports\inventory_2026-12-19_1405.csv
+</code></pre></div>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why does the script compare <code>$servers</code> with the names that answered, instead of just reporting results?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Results only show servers that answered. Without the comparison, a dead server would silently vanish from the report and nobody would know it wasn't checked.</p>
+</details>
+</li>
+<li>
+<p>Why does the warning setting need <code>$using:</code> inside the script block?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The block runs on each remote server, where the local <code>$warnDays</code> variable doesn't exist.</p>
+</details>
+</li>
+<li>
+<p>What did this month teach you to do before running any script, including this one?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Read it: inputs, changes, safety checks and outputs. And check which machine and list it will run against.</p>
+</details>
+</li>
+</ol>
+<p><strong>Well done.</strong> You can now read and write real PowerShell. Month 2 turns scripts like this into tools other people can run safely.</p><p class="download"><a href="../scripts/powershell-1/day-20-Get-ServerInventory.ps1" download>Download this lesson&rsquo;s example script (day-20-Get-ServerInventory.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-19.html"><small>&larr; Previous</small>Day 19: Working with remote computers</a><a class="next" href="../index.html"><small>Finished &rarr;</small>Back to all courses</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

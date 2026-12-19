@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2: Setting up safely · PowerShell Academy</title>
+<meta name="description" content="Day 2: Setting up safely">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-02.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html" class="current" aria-current="page"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 2</div>
+<h1 id="day-2-setting-up-safely">Day 2: Setting up safely</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-02.html">Start the Day 2 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> know which PowerShell you're running, pick an editor, and know when you're running as administrator.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 20 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="two-powershells">Two PowerShells</h3>
+<p>There are two versions you'll meet, and they install side by side.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Windows PowerShell 5.1</th>
+<th>PowerShell 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Program name</td>
+<td><code>powershell.exe</code></td>
+<td><code>pwsh.exe</code></td>
+</tr>
+<tr>
+<td>Comes with Windows Server 2022</td>
+<td>Yes</td>
+<td>No, installed separately</td>
+</tr>
+<tr>
+<td>Still getting new features</td>
+<td>No, only fixes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Works with every Windows admin module</td>
+<td>Yes</td>
+<td>Most, not all</td>
+</tr>
+</tbody>
+</table>
+<p>This course uses <strong>Windows PowerShell 5.1</strong> because it's on every Windows Server 2022 machine already. When PowerShell 7 does something differently, the lesson says so.</p>
+<h3 id="where-you-type">Where you type</h3>
+<ul>
+<li><strong>The console:</strong> the plain blue (5.1) or black (7) window. Fine for quick commands.</li>
+<li><strong>Windows PowerShell ISE:</strong> built into Windows. It has a script pane on top and a console below, and you run a script with <strong>F5</strong>. It only works with 5.1 and isn't getting new features, but it's always there.</li>
+<li><strong>Visual Studio Code:</strong> a free editor. With the PowerShell extension it colors your code, catches mistakes as you type and works with both versions. Install it only if your organization allows it.</li>
+</ul>
+<h3 id="administrator-or-not">Administrator or not</h3>
+<p>Some commands need administrator rights, like installing a feature or stopping a system service. Most commands, like reading service status, don't.</p>
+<p>Run as yourself by default. Open an elevated window (right-click, <strong>Run as administrator</strong>) only when a task needs it, and close it when you're done. An elevated window says <strong>Administrator:</strong> in its title bar.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>An elevated window can change anything on the machine. A typo in a normal window gets "Access denied". The same typo in an elevated window gets done. Least privilege means using only the rights a task needs.</p>
+</div>
+<h3 id="typing-less-tab-and-ctrlspace">Typing less: Tab and Ctrl+Space</h3>
+<p>You rarely need to type a whole command name, parameter or path. Two keys finish them for you, in different ways:</p>
+<ul>
+<li><strong>Tab</strong> fills in the first match. Press it again for the next match, and <strong>Shift+Tab</strong> to go back. Type <code>Get-Ser</code> and press Tab: you get <code>Get-Service</code>.</li>
+<li><strong>Ctrl+Space</strong> shows a menu of every match at once, and you pick one with the arrow keys. In the console this comes from PSReadLine; in the ISE and VS Code it's the IntelliSense list, which also pops up on its own as you type.</li>
+</ul>
+<p>Both work for commands, parameters (type <code>-</code> then the key), and file paths.</p>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Tab and Ctrl+Space get you to the same finished command, but they work differently. Tab is fast when you roughly know the name. Ctrl+Space is better when you don't, because you see every choice at once. Try both and use whichever suits the moment.</p>
+</div>
+<h3 id="labs-stay-in-the-lab">Labs stay in the lab</h3>
+<p>Every lab in this course runs on a lab machine. Even a "read-only" command can be heavy on a busy server, and a copied command from a lab can do real damage on production. If you're ever unsure which machine a window is connected to, run <code>hostname</code>.</p>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="c"># Which version am I running? Look at PSVersion and PSEdition.</span>
+<span class="nv">$PSVersionTable</span>
+
+<span class="c"># Which machine is this window on?</span>
+<span class="n">hostname</span>
+
+<span class="c"># Am I running as administrator? True or False.</span>
+<span class="p">(</span><span class="no">[Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]</span><span class="p">::</span><span class="n">GetCurrent</span><span class="p">()).</span><span class="n">IsInRole</span><span class="p">(</span><span class="no">[Security.Principal.WindowsBuiltInRole]</span><span class="p">::</span><span class="n">Administrator</span><span class="p">)</span>
+</code></pre></div>
+<p>That last line is long and ugly. You don't need to understand it yet. It's a good example of something you'd save in a script instead of typing.</p>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 2 example: "Where am I?" check.</span>
+
+<span class="cm">    Run this at the start of any session to confirm:</span>
+<span class="cm">      - which machine you're on</span>
+<span class="cm">      - which PowerShell you're running</span>
+<span class="cm">      - whether you're elevated (administrator)</span>
+<span class="cm">#&gt;</span>
+
+<span class="c"># Machine name, from an environment variable Windows always sets.</span>
+<span class="nv">$computer</span> <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span>
+
+<span class="c"># Version details live in the built-in $PSVersionTable variable.</span>
+<span class="nv">$version</span> <span class="p">=</span> <span class="nv">$PSVersionTable</span><span class="p">.</span><span class="n">PSVersion</span>
+<span class="nv">$edition</span> <span class="p">=</span> <span class="nv">$PSVersionTable</span><span class="p">.</span><span class="n">PSEdition</span>    <span class="c"># 'Desktop' means 5.1, 'Core' means 7</span>
+
+<span class="c"># Work out whether this session is elevated.</span>
+<span class="c"># Step 1: get the identity of whoever is running this window.</span>
+<span class="nv">$identity</span>  <span class="p">=</span> <span class="no">[Security.Principal.WindowsIdentity]</span><span class="p">::</span><span class="n">GetCurrent</span><span class="p">()</span>
+<span class="c"># Step 2: wrap it so we can ask about group membership.</span>
+<span class="nv">$principal</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">Security</span><span class="p">.</span><span class="n">Principal</span><span class="p">.</span><span class="n">WindowsPrincipal</span><span class="p">(</span><span class="nv">$identity</span><span class="p">)</span>
+<span class="c"># Step 3: ask "is this the built-in Administrator role?"</span>
+<span class="nv">$isAdmin</span>   <span class="p">=</span> <span class="nv">$principal</span><span class="p">.</span><span class="n">IsInRole</span><span class="p">(</span><span class="no">[Security.Principal.WindowsBuiltInRole]</span><span class="p">::</span><span class="n">Administrator</span><span class="p">)</span>
+
+<span class="c"># Report it all in one tidy block.</span>
+<span class="nb">Write-Output</span> <span class="s2">"Machine:     $computer"</span>
+<span class="nb">Write-Output</span> <span class="s2">"PowerShell:  $version ($edition)"</span>
+<span class="nb">Write-Output</span> <span class="s2">"Elevated:    $isAdmin"</span>
+
+<span class="c"># A friendly warning if elevated, as a reminder to be careful.</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$isAdmin</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Write-Warning</span> <span class="s1">'This window is running as administrator. Double-check every command.'</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>You'll see this check written other ways in other people's scripts. The shortest is a line at the very top of a script:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="c">#Requires -RunAsAdministrator</span>
+</code></pre></div>
+<p>It looks like a comment, but PowerShell reads it and refuses to run the script unless the window is elevated. The long version in the example lets the script decide what to do instead of just stopping.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-02.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Open <strong>Windows PowerShell</strong> (console) and run <code>$PSVersionTable</code>. Note the PSVersion.</li>
+<li>Open <strong>Windows PowerShell ISE</strong>. Run <code>$PSVersionTable</code> in its lower pane. Is it the same version?</li>
+<li>If PowerShell 7 is installed, open it and compare. If not, note that it isn't installed. Don't install it unless your organization allows it.</li>
+<li>Paste the example script into the ISE script pane, save it as <code>C:\Lab\Scripts\Where-AmI.ps1</code>, and press <strong>F5</strong>.</li>
+<li>Open the ISE again with <strong>Run as administrator</strong> and run the script. Watch the warning appear.</li>
+<li>In the console, type <code>Get-Ch</code> and press Tab a few times, then Shift+Tab. Then type <code>Get-Ch</code> and press Ctrl+Space instead. Do the same after <code>Get-ChildItem -</code> to see the parameters.</li>
+<li>Optional: if your organization allows VS Code, install it with the PowerShell extension and open your script there.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Which program is Windows PowerShell 5.1, and which is PowerShell 7?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>powershell.exe</code> is 5.1. <code>pwsh.exe</code> is 7.</p>
+</details>
+</li>
+<li>
+<p>How can you tell a window is elevated just by looking at it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The title bar starts with <strong>Administrator:</strong>.</p>
+</details>
+</li>
+<li>
+<p>Why open an elevated window only when you need one?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Least privilege. A mistake in a normal window is usually blocked. The same mistake in an elevated window goes through.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-1/day-02-example.ps1" download>Download this lesson&rsquo;s example script (day-02-example.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-01.html"><small>&larr; Previous</small>Day 1: Why PowerShell, and why automate</a><a class="next" href="day-03.html"><small>Next &rarr;</small>Day 3: Commands are verbs and nouns</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

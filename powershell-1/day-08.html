@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 8: Select, sort and measure · PowerShell Academy</title>
+<meta name="description" content="Day 8: Select, sort and measure">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-08.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html" class="current" aria-current="page"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 8</div>
+<h1 id="day-8-select-sort-and-measure">Day 8: Select, sort and measure</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-08.html">Start the Day 8 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> choose which properties to keep, put results in order, and total them up.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="select-object">Select-Object</h3>
+<p><code>Select-Object</code> keeps some properties or some objects:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span>       <span class="c"># just two properties</span>
+<span class="nb">Get-Process</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">3</span>                      <span class="c"># just the first three objects</span>
+<span class="nb">Get-Process</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Last</span> <span class="n">3</span>                       <span class="c"># the last three</span>
+<span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-ExpandProperty</span> <span class="n">Status</span>   <span class="c"># just the value itself</span>
+</code></pre></div>
+<p><code>-ExpandProperty</code> matters when you want the value, not an object holding it. Compare the output of <code>Select-Object -Property Status</code> with <code>-ExpandProperty Status</code>.</p>
+<h3 id="calculated-properties">Calculated properties</h3>
+<p>You can make a new property on the fly with a hashtable: a <code>Name</code> and an <code>Expression</code>.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Windows</span> <span class="o">-File</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'SizeKB'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Length</span> <span class="p">/</span> <span class="n">1KB</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<p>PowerShell understands <code>KB</code>, <code>MB</code>, <code>GB</code> and <code>TB</code> as numbers, so <code>$_.Length / 1MB</code> gives megabytes.</p>
+<h3 id="sort-object">Sort-Object</h3>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">Status</span><span class="p">,</span> <span class="n">Name</span>      <span class="c"># by status, then name</span>
+<span class="nb">Get-Process</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">CPU</span> <span class="n">-Descending</span>   <span class="c"># biggest first</span>
+<span class="nb">Get-ChildItem</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">LastWriteTime</span>      <span class="c"># oldest first</span>
+</code></pre></div>
+<h3 id="measure-object">Measure-Object</h3>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Measure-Object</span>                          <span class="c"># count</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Windows</span> <span class="o">-File</span> <span class="p">|</span>
+    <span class="nb">Measure-Object</span> <span class="n">-Property</span> <span class="n">Length</span> <span class="n">-Sum</span> <span class="n">-Average</span> <span class="n">-Maximum</span>
+</code></pre></div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Process</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">WorkingSet</span> <span class="n">-Descending</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">5</span> <span class="n">Name</span><span class="p">,</span> <span class="n">WorkingSet</span>
+<span class="nb">Get-ChildItem</span> <span class="n">C</span><span class="p">:\</span><span class="n">Windows</span><span class="p">\</span><span class="n">System32</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">dll</span> <span class="p">|</span> <span class="nb">Measure-Object</span> <span class="n">-Property</span> <span class="n">Length</span> <span class="n">-Sum</span>
+<span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">StartType</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">StartType</span><span class="p">,</span> <span class="n">Status</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 8 example: the largest files in a folder tree, in MB.</span>
+
+<span class="cm">    Useful when a disk fills up and you need to know what's taking the space.</span>
+<span class="cm">    It only READS. It deletes nothing.</span>
+<span class="cm">#&gt;</span>
+
+<span class="c"># The folder to look in. Change as needed.</span>
+<span class="nv">$folder</span> <span class="p">=</span> <span class="s1">'C:\Windows\Logs'</span>
+
+<span class="c"># How many of the biggest files to show.</span>
+<span class="nv">$top</span> <span class="p">=</span> <span class="n">5</span>
+
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$folder</span> <span class="o">-File</span> <span class="n">-Recurse</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">|</span>
+    <span class="c"># -Recurse looks in every subfolder too.</span>
+    <span class="c"># -ErrorAction SilentlyContinue skips folders we're not allowed to read,</span>
+    <span class="c"># instead of filling the screen with red "Access denied" errors.</span>
+
+    <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">Length</span> <span class="n">-Descending</span> <span class="p">|</span>
+    <span class="c"># Biggest first. Length is the file size in bytes.</span>
+
+    <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="nv">$top</span> <span class="n">-Property</span> <span class="n">FullName</span><span class="p">,</span>
+        <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'SizeMB'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Length</span> <span class="p">/</span> <span class="n">1MB</span><span class="p">,</span> <span class="n">2</span><span class="p">)</span> <span class="p">}</span> <span class="p">},</span>
+        <span class="n">LastWriteTime</span>
+    <span class="c"># FullName is the whole path, so you know exactly where the file is.</span>
+    <span class="c"># SizeMB is calculated, because bytes are hard to read.</span>
+
+<span class="c"># Then the total size of everything in the folder, for context.</span>
+<span class="nv">$total</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$folder</span> <span class="o">-File</span> <span class="n">-Recurse</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">|</span>
+    <span class="nb">Measure-Object</span> <span class="n">-Property</span> <span class="n">Length</span> <span class="n">-Sum</span>
+
+<span class="nb">Write-Output</span> <span class="p">(</span><span class="s2">"Total: {0:N0} files, {1:N2} MB"</span> <span class="o">-f</span> <span class="nv">$total</span><span class="p">.</span><span class="n">Count</span><span class="p">,</span> <span class="p">(</span><span class="nv">$total</span><span class="p">.</span><span class="n">Sum</span> <span class="p">/</span> <span class="n">1MB</span><span class="p">))</span>
+<span class="c"># The -f operator fills {0} and {1} with the values after it.</span>
+<span class="c"># :N0 and :N2 mean "number with thousands separators, 0 or 2 decimal places".</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Counting can be written several ways. All of these give the number of services:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">(</span><span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Measure-Object</span><span class="p">).</span><span class="n">Count</span>
+<span class="p">(</span><span class="nb">Get-Service</span><span class="p">).</span><span class="n">Count</span>
+<span class="p">@(</span><span class="nb">Get-Service</span><span class="p">).</span><span class="n">Count</span>
+</code></pre></div>
+<p>The <code>@( )</code> version is the safest in scripts: it always makes a list, so <code>.Count</code> works even when only one item comes back. You'll see all three.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-08.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>List the five largest files under <code>C:\Windows\Logs</code> with sizes in MB (run the example script).</li>
+<li>Change it to show the ten <strong>oldest</strong> files instead. What did you change?</li>
+<li>Count how many services are Running and how many are Stopped. Hint: run <code>Get-Service | Where-Object Status -eq 'Running' | Measure-Object</code>, then the same for Stopped.</li>
+<li>Show the total size of <code>C:\Windows\System32\*.dll</code> files in GB, rounded to two decimals.</li>
+<li>Compare <code>Get-Service Spooler | Select-Object Status</code> with <code>Get-Service Spooler | Select-Object -ExpandProperty Status</code>. What's different?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does <code>-ExpandProperty</code> give you that <code>-Property</code> doesn't?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The bare value itself, instead of an object that holds the value.</p>
+</details>
+</li>
+<li>
+<p>What two keys does a calculated property need?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>Name</code> and <code>Expression</code>.</p>
+</details>
+</li>
+<li>
+<p>How do you sort biggest first?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Add <code>-Descending</code> to <code>Sort-Object</code>.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-1/day-08-example.ps1" download>Download this lesson&rsquo;s example script (day-08-example.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-07.html"><small>&larr; Previous</small>Day 7: Get-Member shows what an object holds</a><a class="next" href="day-09.html"><small>Next &rarr;</small>Day 9: Filtering</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

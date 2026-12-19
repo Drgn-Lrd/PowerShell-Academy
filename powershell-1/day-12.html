@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 12: Files and folders · PowerShell Academy</title>
+<meta name="description" content="Day 12: Files and folders">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-12.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html" class="active">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Beginner course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html" class="current" aria-current="page"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 12</div>
+<h1 id="day-12-files-and-folders">Day 12: Files and folders</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-12.html">Start the Day 12 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> create, copy, move, rename and delete files and folders with PowerShell, check that things exist first, and prove a copy is identical.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-item-commands">The item commands</h3>
+<p>Files and folders are <strong>items</strong>. The same handful of commands work on them:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Test-Path</code></td>
+<td>Is it there? (True or False)</td>
+<td><code>Test-Path C:\Lab\Reports</code></td>
+</tr>
+<tr>
+<td><code>New-Item</code></td>
+<td>Make a file or folder</td>
+<td><code>New-Item C:\Lab\Archive -ItemType Directory</code></td>
+</tr>
+<tr>
+<td><code>Copy-Item</code></td>
+<td>Copy</td>
+<td><code>Copy-Item C:\Lab\a.txt C:\Lab\Archive</code></td>
+</tr>
+<tr>
+<td><code>Move-Item</code></td>
+<td>Move</td>
+<td><code>Move-Item C:\Lab\a.txt C:\Lab\Archive</code></td>
+</tr>
+<tr>
+<td><code>Rename-Item</code></td>
+<td>Rename in place</td>
+<td><code>Rename-Item C:\Lab\a.txt b.txt</code></td>
+</tr>
+<tr>
+<td><code>Remove-Item</code></td>
+<td>Delete</td>
+<td><code>Remove-Item C:\Lab\b.txt</code></td>
+</tr>
+</tbody>
+</table>
+<p>Useful parameters:</p>
+<ul>
+<li><code>-Recurse</code>: include everything inside a folder (for <code>Copy-Item</code>, <code>Remove-Item</code>, <code>Get-ChildItem</code>).</li>
+<li><code>-Force</code>: overwrite, or include hidden and read-only items.</li>
+<li><code>-WhatIf</code>: preview. Use it on every <code>Move-Item</code> and <code>Remove-Item</code> until you're sure.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p><code>Remove-Item -Recurse -Force</code> deletes a folder and everything in it, with no Recycle Bin. Check the path with <code>Test-Path</code> and run with <code>-WhatIf</code> first. A variable that's accidentally empty can turn <code>"$folder\*"</code> into <code>"\*"</code>, the top of the drive.</p>
+</div>
+<h3 id="building-paths-safely">Building paths safely</h3>
+<p>Gluing paths together with <code>+</code> or quotes is how you end up with <code>C:\Lab\\Reports</code> or <code>C:\LabReports</code>. <code>Join-Path</code> puts exactly one backslash in the right place:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="s1">'C:\Lab'</span> <span class="n">-ChildPath</span> <span class="s1">'Reports'</span>      <span class="c"># C:\Lab\Reports</span>
+<span class="nb">Split-Path</span> <span class="n">-Path</span> <span class="s1">'C:\Lab\Reports\a.csv'</span> <span class="n">-Leaf</span>      <span class="c"># a.csv</span>
+<span class="nb">Split-Path</span> <span class="n">-Path</span> <span class="s1">'C:\Lab\Reports\a.csv'</span> <span class="n">-Parent</span>    <span class="c"># C:\Lab\Reports</span>
+</code></pre></div>
+<h3 id="check-then-act">Check, then act</h3>
+<p>Good scripts check before they change anything:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="s1">'C:\Lab\Archive'</span><span class="p">))</span> <span class="p">{</span>
+    <span class="nb">New-Item</span> <span class="n">-Path</span> <span class="s1">'C:\Lab\Archive'</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>| Out-Null</code> hides the output of <code>New-Item</code> when you don't need to see it.</p>
+<h3 id="proving-a-copy-is-identical">Proving a copy is identical</h3>
+<p>A <strong>hash</strong> is a short code calculated from a file's contents. Change one byte and the hash changes completely. If two files have the same hash, they're identical.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-FileHash</span> <span class="n">-Path</span> <span class="s1">'C:\Lab\Source\a.txt'</span>
+<span class="nb">Get-FileHash</span> <span class="n">-Path</span> <span class="s1">'C:\Lab\Archive\a.txt'</span>
+</code></pre></div>
+<p>The default algorithm is SHA256. Compare the <code>Hash</code> values.</p>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Checking two hashes by eye is fine for one file. For a whole folder, let PowerShell compare every file and list only the ones that don't match. That's what the example script does.</p>
+</div>
+<h3 id="moving-files-four-ways">Moving files: four ways</h3>
+<p>Moving files is a good example of more than one way. All four of these work from a PowerShell prompt:</p>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Example</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Move-Item</code></td>
+<td><code>Move-Item C:\Lab\a.txt C:\Lab\Archive</code></td>
+<td>One item or a wildcard; supports <code>-WhatIf</code></td>
+</tr>
+<tr>
+<td><code>Get-ChildItem</code> piped to <code>Move-Item</code></td>
+<td><code>Get-ChildItem C:\Lab\Logs -Filter *.log \| Where-Object LastWriteTime -lt (Get-Date).AddDays(-30) \| Move-Item -Destination C:\Lab\Archive</code></td>
+<td>Many items picked by a rule</td>
+</tr>
+<tr>
+<td>The Command Prompt's <code>move</code></td>
+<td><code>cmd /c move C:\Lab\a.txt C:\Lab\Archive</code></td>
+<td>Reading older batch files and instructions</td>
+</tr>
+<tr>
+<td>robocopy</td>
+<td><code>robocopy C:\Lab\Logs C:\Lab\Archive *.log /MOV /MINAGE:30</code></td>
+<td>Big jobs that need retries, a log, or restarting</td>
+</tr>
+</tbody>
+</table>
+<p>A few things to know:</p>
+<ul>
+<li>In PowerShell, typing <code>move</code> on its own runs <code>Move-Item</code>, because <code>move</code> is an alias. To get the Command Prompt's own <code>move</code>, run it through <code>cmd /c</code>.</li>
+<li>robocopy's <code>/MOV</code> copies the files and then deletes them from the source; <code>/MINAGE:30</code> skips files newer than 30 days. Add <code>/L</code> to list what it would do without doing it. It isn't a cmdlet, so it doesn't understand <code>-WhatIf</code>.</li>
+<li>robocopy reports success through <code>$LASTEXITCODE</code>: 0 to 7 mean success, 8 or more mean at least one file failed.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>.NET can do file work directly, and some scripts use it for speed: <code>[IO.File]::Exists('C:\Lab\a.txt')</code> in place of <code>Test-Path</code>, <code>[IO.File]::Move()</code> in place of <code>Move-Item</code>, <code>[IO.Path]::Combine()</code> in place of <code>Join-Path</code>.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>The item commands have aliases you'll see in other people's scripts. They run the exact same command: <code>cp</code> and <code>copy</code> for <code>Copy-Item</code>, <code>mv</code> and <code>move</code> for <code>Move-Item</code>, <code>del</code>, <code>rm</code> and <code>erase</code> for <code>Remove-Item</code>, <code>ren</code> for <code>Rename-Item</code>, <code>ls</code>, <code>dir</code> and <code>gci</code> for <code>Get-ChildItem</code>. <code>mkdir</code> and <code>md</code> make a folder.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Source</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span>
+<span class="s1">'hello'</span> <span class="p">|</span> <span class="nb">Out-File</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Source</span><span class="p">\</span><span class="n">a</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">Test-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Source</span><span class="p">\</span><span class="n">a</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">Copy-Item</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Source</span><span class="p">\</span><span class="n">a</span><span class="p">.</span><span class="n">txt</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Source</span><span class="p">\</span><span class="n">b</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">Rename-Item</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Source</span><span class="p">\</span><span class="n">b</span><span class="p">.</span><span class="n">txt</span> <span class="n">c</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">Get-ChildItem</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Source</span>
+<span class="nb">Remove-Item</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Source</span><span class="p">\</span><span class="n">c</span><span class="p">.</span><span class="n">txt</span> <span class="n">-WhatIf</span>
+<span class="nb">Get-FileHash</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Source</span><span class="p">\</span><span class="n">a</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 12 example: copy a folder, then verify every file by hash.</span>
+
+<span class="cm">    1. Checks the source exists and makes the destination if needed.</span>
+<span class="cm">    2. Copies everything with Copy-Item.</span>
+<span class="cm">    3. Hashes every file on both sides and lists any that don't match</span>
+<span class="cm">       or are missing.</span>
+<span class="cm">#&gt;</span>
+
+<span class="nv">$source</span>      <span class="p">=</span> <span class="s1">'C:\Lab\Source'</span>
+<span class="nv">$destination</span> <span class="p">=</span> <span class="s1">'C:\Lab\Archive'</span>
+
+<span class="c"># --- Step 1: check before acting ----------------------------------------</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$source</span><span class="p">))</span> <span class="p">{</span>
+    <span class="nb">Write-Warning</span> <span class="s2">"Source folder $source doesn't exist. Nothing to copy."</span>
+    <span class="k">return</span>
+<span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$destination</span><span class="p">))</span> <span class="p">{</span>
+    <span class="nb">New-Item</span> <span class="n">-Path</span> <span class="nv">$destination</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="p">}</span>
+
+<span class="c"># --- Step 2: copy -------------------------------------------------------</span>
+<span class="c"># Join-Path builds "C:\Lab\Source\*", meaning everything inside the folder.</span>
+<span class="c"># -Recurse includes subfolders; -Force overwrites files already there.</span>
+<span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="nv">$source</span> <span class="s1">'*'</span><span class="p">)</span> <span class="n">-Destination</span> <span class="nv">$destination</span> <span class="n">-Recurse</span> <span class="n">-Force</span>
+
+<span class="c"># --- Step 3: hash both sides --------------------------------------------</span>
+<span class="c"># For each file, record its path RELATIVE to the top folder plus its hash,</span>
+<span class="c"># so 'C:\Lab\Source\sub\a.txt' and 'C:\Lab\Archive\sub\a.txt' both become 'sub\a.txt'.</span>
+<span class="nv">$sourceHashes</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$source</span> <span class="o">-File</span> <span class="n">-Recurse</span> <span class="p">|</span> <span class="nb">Get-FileHash</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'RelPath'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Path</span><span class="p">.</span><span class="n">Substring</span><span class="p">(</span><span class="nv">$source</span><span class="p">.</span><span class="n">Length</span><span class="p">)</span> <span class="p">}</span> <span class="p">},</span> <span class="n">Hash</span>
+
+<span class="nv">$destHashes</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$destination</span> <span class="o">-File</span> <span class="n">-Recurse</span> <span class="p">|</span> <span class="nb">Get-FileHash</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'RelPath'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Path</span><span class="p">.</span><span class="n">Substring</span><span class="p">(</span><span class="nv">$destination</span><span class="p">.</span><span class="n">Length</span><span class="p">)</span> <span class="p">}</span> <span class="p">},</span> <span class="n">Hash</span>
+
+<span class="c"># --- Step 4: compare ----------------------------------------------------</span>
+<span class="c"># Compare-Object lists anything that differs. &lt;= means only in source,</span>
+<span class="c"># =&gt; means only in destination. Identical pairs don't appear at all.</span>
+<span class="nv">$differences</span> <span class="p">=</span> <span class="nb">Compare-Object</span> <span class="n">-ReferenceObject</span> <span class="nv">$sourceHashes</span> <span class="n">-DifferenceObject</span> <span class="nv">$destHashes</span> <span class="n">-Property</span> <span class="n">RelPath</span><span class="p">,</span> <span class="n">Hash</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$differences</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Write-Warning</span> <span class="s1">'These files are missing or different:'</span>
+    <span class="nv">$differences</span>
+<span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+    <span class="nb">Write-Output</span> <span class="s2">"Verified: all </span><span class="p">$(@(</span><span class="nv">$sourceHashes</span><span class="p">).</span><span class="n">Count</span><span class="p">)</span><span class="s2"> files match by SHA256 hash."</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-12.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Make some test files:
+    <div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Source</span><span class="p">\</span><span class="n">sub</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span>
+<span class="n">1</span><span class="p">..</span><span class="n">20</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="s2">"file $_"</span> <span class="p">|</span> <span class="nb">Out-File</span> <span class="s2">"C:\Lab\Source\sub\small$_.txt"</span> <span class="p">}</span>
+</code></pre></div></li>
+<li>Using only the item commands, make a folder <code>C:\Lab\Temp</code>, copy <code>small1.txt</code> into it, rename the copy to <code>renamed.txt</code>, then move it to <code>C:\Lab\Source</code>. Check each step with <code>Get-ChildItem</code>.</li>
+<li>Delete <code>C:\Lab\Temp</code> with <code>Remove-Item -Recurse</code>, using <code>-WhatIf</code> first.</li>
+<li>Run the example script. It should report that all files match.</li>
+<li>Open <code>C:\Lab\Archive\sub\small1.txt</code>, change one letter, save, and run only Steps 3 and 4 (select those lines in the ISE and press <strong>F8</strong>). What does the script report?</li>
+<li>Move files four ways, using the test files in <code>C:\Lab\Source\sub</code>:
+    <div class="language-powershell highlight"><pre><span></span><code><span class="nb">Move-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Source</span><span class="p">\</span><span class="n">sub</span><span class="p">\</span><span class="n">small3</span><span class="p">.</span><span class="n">txt</span> <span class="n">-Destination</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Archive</span>
+<span class="n">cmd</span> <span class="p">/</span><span class="n">c</span> <span class="nb">move </span><span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Source</span><span class="p">\</span><span class="n">sub</span><span class="p">\</span><span class="n">small4</span><span class="p">.</span><span class="n">txt</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Archive</span>
+<span class="n">robocopy</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Source</span><span class="p">\</span><span class="n">sub</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Archive</span> <span class="n">small2</span><span class="p">.</span><span class="n">txt</span> <span class="p">/</span><span class="n">MOV</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Source</span><span class="p">\</span><span class="n">sub</span> <span class="n">-Filter</span> <span class="s1">'small1*'</span> <span class="p">|</span> <span class="nb">Move-Item</span> <span class="n">-Destination</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Archive</span> <span class="n">-WhatIf</span>
+</code></pre></div>
+    Which would you pick for 10,000 files over the network, and why?</li>
+<li>Rewrite step 2 of this lab using only aliases (<code>md</code>, <code>cp</code>, <code>ren</code>, <code>mv</code>). It's the same commands, just spelled differently. Which version would be easier for someone else to read?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why use <code>Join-Path</code> instead of gluing strings together?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It always puts exactly one backslash between the parts, so you can't end up with a doubled or missing backslash.</p>
+</details>
+</li>
+<li>
+<p>What should you always do before <code>Remove-Item -Recurse -Force</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Check the path is what you expect (and not empty) with <code>Test-Path</code>, and run it with <code>-WhatIf</code> first.</p>
+</details>
+</li>
+<li>
+<p>Is <code>mv</code> a different way to move a file than <code>Move-Item</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No. <code>mv</code> is an alias, so it's the same command spelled differently. <code>robocopy /MOV</code> or <code>cmd /c move</code> would be different ways.</p>
+</details>
+</li>
+<li>
+<p>Two files have the same SHA256 hash. What does that tell you?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Their contents are identical, so the copy arrived in one piece.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-1/day-12-example.ps1" download>Download this lesson&rsquo;s example script (day-12-example.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-11.html"><small>&larr; Previous</small>Day 11: Providers and drives</a><a class="next" href="day-13.html"><small>Next &rarr;</small>Day 13: Variables and strings</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

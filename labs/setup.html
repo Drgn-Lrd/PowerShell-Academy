@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab setup · PowerShell Academy</title>
+<meta name="description" content="Lab setup">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html" class="active">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap"><article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; Lab setup</div><h1 id="lab-setup">Lab setup</h1>
+<p>Every lab in these courses runs on a lab machine. Never run a lab on a production server, even when the lab only reads.</p>
+<h2 id="what-you-need">What you need</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Minimum</th>
+<th>Better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lab machine</td>
+<td>One Windows Server 2022 VM</td>
+<td>Two or three VMs, so remote labs have real targets</td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td>Windows PowerShell 5.1 (built in)</td>
+<td>5.1 plus PowerShell 7 side by side</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td>Windows PowerShell ISE (built in)</td>
+<td>VS Code with the PowerShell extension, if your organization allows it</td>
+</tr>
+</tbody>
+</table>
+<p>The lessons call the lab machines <code>LAB-WEB01</code>, <code>LAB-WEB02</code> and <code>LAB-SQL01</code>. Use whatever names your lab machines have, and put them in your server list file (below).</p>
+<h2 id="the-lab-folder">The lab folder</h2>
+<p>Every lab works in <code>C:\Lab</code>. Create it once:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="c"># Make the lab folder and the subfolders the labs use.</span>
+<span class="c"># -Force means "don't complain if it already exists".</span>
+<span class="nb">New-Item</span> <span class="n">-Path</span> <span class="s1">'C:\Lab'</span><span class="p">,</span> <span class="s1">'C:\Lab\Reports'</span><span class="p">,</span> <span class="s1">'C:\Lab\Logs'</span><span class="p">,</span> <span class="s1">'C:\Lab\Scripts'</span><span class="p">,</span> <span class="s1">'C:\Lab\Notes'</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span>
+</code></pre></div>
+<h2 id="the-server-list-file">The server list file</h2>
+<p>Many labs read a plain text file of exact server names, one per line. Create <code>C:\Lab\servers.txt</code>:</p>
+<div class="language-text highlight"><pre><span></span><code>LAB-WEB01
+LAB-WEB02
+LAB-SQL01
+</code></pre></div>
+<p>If you only have one lab machine, list its real name and add one name that doesn't exist, like <code>LAB-FAKE99</code>. That fake name is useful: it shows you what failure looks like and teaches you to report it.</p>
+<p>Scripts read only the names in the file, so every report shows exactly which names were checked.</p>
+<h2 id="for-the-sysadmin-course">For the sysadmin course</h2>
+<p>The sysadmin course also uses a ticketing system. A lab Redmine project is best, so you can practice attaching files, linking issues and searching. If you don't have one, keep notes as text files in <code>C:\Lab\Notes</code>. The sysadmin course's first lessons cover what a good ticket holds.</p></article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

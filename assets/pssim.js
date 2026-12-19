@@ -1,0 +1,2307 @@
+/*
+  pssim.js - a small, SIMULATED PowerShell for practice in the browser.
+
+  It is not real PowerShell. It understands the commands, operators and
+  statements used in the Beginner course, runs them against a pretend lab
+  machine (LAB-WEB01) with a pretend file system, services, processes and
+  certificates, and prints output shaped like Windows PowerShell 5.1.
+
+  Nothing here touches the real computer.
+*/
+(function (root) {
+  'use strict';
+
+  // ======================================================================
+  //  Errors
+  // ======================================================================
+  function PSError(msg, kind) { this.message = msg; this.kind = kind || 'error'; }
+  function BreakSignal() {}
+  function ContinueSignal() {}
+  function ReturnSignal() {}
+
+  // ======================================================================
+  //  Tokenizer
+  // ======================================================================
+  var OPERATORS = ['eq','ne','gt','ge','lt','le','like','notlike','match','notmatch','contains','notcontains',
+    'in','notin','replace','and','or','not','join','split','f','is','isnot','ceq','cne','clike','cmatch','ieq','ilike','imatch','xor'];
+
+  function isIdStart(c) { return /[A-Za-z_]/.test(c); }
+  function isWordChar(c) { return c !== undefined && /[A-Za-z0-9_\-\\:.*?\/~]/.test(c); }
+
+  function tokenize(src) {
+    var toks = [], i = 0, n = src.length;
+    function push(t, v, extra) { var o = { t: t, v: v }; if (extra) for (var k in extra) o[k] = extra[k]; toks.push(o); }
+    while (i < n) {
+      var c = src[i];
+      // whitespace
+      if (c === ' ' || c === '\t' || c === '\r') { i++; continue; }
+      // line continuation
+      if (c === '`' && (src[i + 1] === '\n' || (src[i + 1] === '\r' && src[i + 2] === '\n'))) { i += (src[i + 1] === '\r') ? 3 : 2; continue; }
+      if (c === '\n') { push('nl', '\n'); i++; continue; }
+      // block comment
+      if (c === '<' && src[i + 1] === '#') { var e = src.indexOf('#>', i + 2); i = e < 0 ? n : e + 2; continue; }
+      // line comment
+      if (c === '#') { while (i < n && src[i] !== '\n') i++; continue; }
+      // here-strings
+      if (c === '@' && (src[i + 1] === '"' || src[i + 1] === "'") && (src[i + 2] === '\n' || (src[i + 2] === '\r' && src[i + 3] === '\n'))) {
+        var q = src[i + 1], start = src.indexOf('\n', i) + 1;
+        var endMark = '\n' + q + '@', end = src.indexOf(endMark, start - 1);
+        if (end < 0) throw new PSError('The here-string is missing its closing ' + q + '@ on a line of its own.');
+        var body = src.substring(start, end).replace(/\r$/, '');
+        push('str', body, { expand: q === '"' });
+        i = end + endMark.length; continue;
+      }
+      // strings
+      if (c === "'") {
+        var s = '', j = i + 1;
+        while (j < n) { if (src[j] === "'") { if (src[j + 1] === "'") { s += "'"; j += 2; continue; } break; } s += src[j]; j++; }
+        if (j >= n) throw new PSError('The string is missing the terminator: \'.');
+        push('str', s, { expand: false }); i = j + 1; continue;
+      }
+      if (c === '"') {
+        var s2 = '', k = i + 1, depth = 0;
+        while (k < n) {
+          var ch = src[k];
+          if (ch === '`' && k + 1 < n) { s2 += ch + src[k + 1]; k += 2; continue; }
+          if (ch === '$' && src[k + 1] === '(') { depth++; s2 += '$('; k += 2; continue; }
+          if (depth > 0 && ch === '(') { depth++; }
+          if (depth > 0 && ch === ')') { depth--; }
+          if (ch === '"' && depth === 0) { if (src[k + 1] === '"') { s2 += '""'; k += 2; continue; } break; }
+          s2 += ch; k++;
+        }
+        if (k >= n) throw new PSError('The string is missing the terminator: ".');
+        push('str', s2, { expand: true }); i = k + 1; continue;
+      }
+      // variables
+      if (c === '$') {
+        if (src[i + 1] === '(') { push('p', '$('); i += 2; continue; }
+        var m = /^\$([A-Za-z_][A-Za-z0-9_]*(?::[A-Za-z_][A-Za-z0-9_]*)?|_|\?|\^|\$)/.exec(src.substring(i));
+        if (m) { push('var', m[1]); i += m[0].length; continue; }
+        throw new PSError('Unexpected character after $.');
+      }
+      if (c === '@' && src[i + 1] === '(') { push('p', '@('); i += 2; continue; }
+      if (c === '@' && src[i + 1] === '{') { push('p', '@{'); i += 2; continue; }
+      // type literal or index bracket
+      if (c === '[') {
+        var tm = /^\[([A-Za-z][A-Za-z0-9_.]*(\[\])?)\]/.exec(src.substring(i));
+        var prev = toks[toks.length - 1];
+        var afterValue = prev && (prev.t === 'var' || prev.t === 'str' || prev.t === 'num' || (prev.t === 'p' && (prev.v === ')' || prev.v === ']')) || prev.t === 'word' && prev.member);
+        if (tm && !afterValue) { push('type', tm[1]); i += tm[0].length; continue; }
+        push('p', '['); i++; continue;
+      }
+      // numbers
+      if (/[0-9]/.test(c)) {
+        var nm = /^(0x[0-9a-fA-F]+|[0-9]+(\.[0-9]+)?)(kb|mb|gb|tb)?/i.exec(src.substring(i));
+        var after = src[i + nm[0].length];
+        if (!(after && /[A-Za-z_\\:]/.test(after))) {
+          var val = nm[1].indexOf('0x') === 0 ? parseInt(nm[1], 16) : parseFloat(nm[1]);
+          var suf = (nm[3] || '').toLowerCase();
+          var mult = { kb: 1024, mb: 1048576, gb: 1073741824, tb: 1099511627776 }[suf] || 1;
+          push('num', val * mult); i += nm[0].length; continue;
+        }
+      }
+      // two-char punctuation
+      var two = src.substr(i, 2);
+      if (two === '..' || two === '::' || two === '+=' || two === '-=' || two === '++' || two === '--' && !/[A-Za-z]/.test(src[i + 2] || '')) {
+        push('p', two); i += 2; continue;
+      }
+      // dash words: -eq, -Name
+      if (c === '-' && isIdStart(src[i + 1] || '')) {
+        var dm = /^-([A-Za-z_][A-Za-z0-9_]*)(:)?/.exec(src.substring(i));
+        push('dash', dm[1], { colon: !!dm[2] }); i += dm[0].length; continue;
+      }
+      // member access after a value: .Name
+      if (c === '.' && isIdStart(src[i + 1] || '')) {
+        var p2 = toks[toks.length - 1];
+        var glued = i > 0 && !/\s/.test(src[i - 1]);
+        if (p2 && glued && (p2.t === 'var' || p2.t === 'str' || (p2.t === 'p' && (p2.v === ')' || p2.v === ']')) || p2.member)) {
+          var mm = /^\.([A-Za-z_][A-Za-z0-9_]*)/.exec(src.substring(i));
+          push('word', mm[1], { member: true }); i += mm[0].length; continue;
+        }
+      }
+      if (c === '/' && toks.length && toks[toks.length - 1].t === 'word' && !toks[toks.length - 1].member && /[A-Za-z?]/.test(src[i + 1] || '')) {
+        var w1 = '';
+        while (i < n && isWordChar(src[i])) { w1 += src[i]; i++; }
+        push('word', w1); continue;
+      }
+      if (c === '*') {
+        var pw = toks[toks.length - 1], nx = src[i + 1] || '';
+        if ((pw && ((pw.t === 'word' && !pw.member) || pw.t === 'dash' || (pw.t === 'p' && pw.v === ','))) || /[A-Za-z0-9.\\*?_]/.test(nx) && !(pw && (pw.t === 'num' || pw.t === 'var' || (pw.t === 'p' && pw.v === ')')))) {
+          var w0 = '';
+          while (i < n && isWordChar(src[i])) { w0 += src[i]; i++; }
+          push('word', w0); continue;
+        }
+      }
+      if ('(){}[],;|=!+-*/%><&'.indexOf(c) >= 0) {
+        if (c === '>' ) { push('p', '>'); i++; continue; }
+        push('p', c); i++; continue;
+      }
+      // barewords (commands, paths, wildcards)
+      if (isWordChar(c) || c === '\\') {
+        var w = '';
+        while (i < n && isWordChar(src[i])) {
+          if (src[i] === '.' && src[i + 1] === '.') break;
+          w += src[i]; i++;
+        }
+        push('word', w); continue;
+      }
+      throw new PSError("Unexpected character '" + c + "'.");
+    }
+    push('eof', null);
+    return toks;
+  }
+
+  // ======================================================================
+  //  Parser
+  // ======================================================================
+  function Parser(toks) { this.toks = toks; this.i = 0; }
+  Parser.prototype.peek = function (o) { return this.toks[this.i + (o || 0)]; };
+  Parser.prototype.next = function () { return this.toks[this.i++]; };
+  Parser.prototype.isP = function (v, o) { var t = this.peek(o); return t.t === 'p' && t.v === v; };
+  Parser.prototype.expectP = function (v) {
+    var t = this.next();
+    if (t.t !== 'p' || t.v !== v) throw new PSError("Missing '" + v + "'" + (t.t === 'eof' ? ' at the end of the code.' : " near '" + (t.v || '') + "'."));
+    return t;
+  };
+  Parser.prototype.skipNl = function () { while (this.peek().t === 'nl' || this.isP(';')) this.i++; };
+  Parser.prototype.skipNlOnly = function () { while (this.peek().t === 'nl') this.i++; };
+
+  Parser.prototype.parseProgram = function () {
+    var stmts = this.parseStatements(null);
+    if (this.peek().t !== 'eof') throw new PSError("Unexpected token '" + this.peek().v + "'.");
+    return stmts;
+  };
+  Parser.prototype.parseStatements = function (endP) {
+    var stmts = [];
+    this.skipNl();
+    while (this.peek().t !== 'eof' && !(endP && this.isP(endP))) {
+      stmts.push(this.parseStatement());
+      this.skipNl();
+    }
+    return stmts;
+  };
+  Parser.prototype.parseBlock = function () {
+    this.skipNlOnly();
+    this.expectP('{');
+    var body = this.parseStatements('}');
+    this.expectP('}');
+    return body;
+  };
+  Parser.prototype.parseStatement = function () {
+    var t = this.peek();
+    if (t.t === 'word' && !t.member) {
+      var kw = t.v.toLowerCase();
+      if (kw === 'if') return this.parseIf();
+      if (kw === 'foreach' && this.isP('(', 1)) return this.parseForeach();
+      if (kw === 'for' && this.isP('(', 1)) return this.parseFor();
+      if (kw === 'while' && this.isP('(', 1)) return this.parseWhile();
+      if (kw === 'do' && (this.isP('{', 1))) return this.parseDo();
+      if (kw === 'break') { this.next(); return { t: 'break' }; }
+      if (kw === 'continue') { this.next(); return { t: 'continue' }; }
+      if (kw === 'return') {
+        this.next();
+        var v = (this.peek().t === 'nl' || this.peek().t === 'eof' || this.isP('}') || this.isP(';')) ? null : this.parsePipeline();
+        return { t: 'return', value: v };
+      }
+      if (kw === 'switch' && (this.isP('(', 1) || this.peek(1).t === 'dash')) return this.parseSwitch();
+      if (kw === 'function') throw new PSError('Functions are covered in Month 2. The practice console runs Beginner-level code only.', 'unsupported');
+      if (kw === 'param' && this.isP('(', 1)) return this.parseParam();
+    }
+    // assignment?
+    if (t.t === 'var') {
+      var save = this.i;
+      var target = this.parsePostfix(this.parsePrimaryVar());
+      if (this.isP('=') || this.isP('+=') || this.isP('-=')) {
+        var op = this.next().v;
+        this.skipNlOnly();
+        var val = this.parseStatementValue();
+        return { t: 'assign', target: target, op: op, value: val };
+      }
+      if (this.isP('++') || this.isP('--')) { var o2 = this.next().v; return { t: 'assign', target: target, op: o2 === '++' ? '+=' : '-=', value: { t: 'pipe', elems: [{ t: 'expr', e: { t: 'num', v: 1 } }] } }; }
+      this.i = save;
+    }
+    // typed assignment: [int]$x = 5
+    if (t.t === 'type' && this.peek(1).t === 'var') {
+      var save2 = this.i; this.next();
+      var tgt = this.parsePostfix(this.parsePrimaryVar());
+      if (this.isP('=')) { this.next(); this.skipNlOnly(); var v2 = this.parseStatementValue(); return { t: 'assign', target: tgt, op: '=', value: v2, cast: t.v }; }
+      this.i = save2;
+    }
+    return this.parsePipeline();
+  };
+  Parser.prototype.parseStatementValue = function () {
+    var t = this.peek();
+    if (t.t === 'word' && !t.member && /^(if|foreach)$/i.test(t.v)) return { t: 'pipe', elems: [{ t: 'stmt', s: this.parseStatement() }] };
+    return this.parsePipeline();
+  };
+  Parser.prototype.parseIf = function () {
+    var clauses = [], elseBody = null;
+    this.next(); this.expectP('(');
+    this.skipNlOnly();
+    var cond = this.parsePipeline(); this.skipNlOnly(); this.expectP(')');
+    clauses.push({ cond: cond, body: this.parseBlock() });
+    for (;;) {
+      var save = this.i; this.skipNlOnly();
+      var t = this.peek();
+      if (t.t === 'word' && /^elseif$/i.test(t.v)) {
+        this.next(); this.expectP('('); this.skipNlOnly(); var c2 = this.parsePipeline(); this.skipNlOnly(); this.expectP(')');
+        clauses.push({ cond: c2, body: this.parseBlock() }); continue;
+      }
+      if (t.t === 'word' && /^else$/i.test(t.v)) { this.next(); elseBody = this.parseBlock(); break; }
+      this.i = save; break;
+    }
+    return { t: 'if', clauses: clauses, elseBody: elseBody };
+  };
+  Parser.prototype.parseSwitch = function () {
+    this.next();
+    var flags = {};
+    while (this.peek().t === 'dash') flags[this.next().v.toLowerCase()] = true;
+    this.expectP('('); this.skipNlOnly(); var value = this.parsePipeline(); this.skipNlOnly(); this.expectP(')');
+    this.skipNlOnly(); this.expectP('{');
+    var clauses = [], def = null;
+    this.skipNl();
+    while (!this.isP('}')) {
+      var pk = this.peek();
+      if (pk.t === 'word' && !pk.member && pk.v.toLowerCase() === 'default') { this.next(); def = this.parseBlock(); }
+      else { var pat = this.parsePrimary(); clauses.push({ pat: pat, body: this.parseBlock() }); }
+      this.skipNl();
+    }
+    this.expectP('}');
+    return { t: 'switch', flags: flags, value: value, clauses: clauses, def: def };
+  };
+  Parser.prototype.parseParam = function () {
+    this.next(); this.expectP('(');
+    var params = [];
+    this.skipNl();
+    while (!this.isP(')')) {
+      var type = null;
+      while (this.peek().t === 'type' || this.isP('[')) {
+        if (this.peek().t === 'type') { type = this.next().v; this.skipNl(); continue; }
+        var depth = 0;
+        do { var tk = this.next(); if (tk.t === 'p' && tk.v === '[') depth++; if (tk.t === 'p' && tk.v === ']') depth--; if (tk.t === 'eof') throw new PSError("Missing ']' in the param block."); } while (depth > 0);
+        this.skipNl();
+      }
+      var v = this.next();
+      if (v.t !== 'var') throw new PSError('Each entry in param() needs a variable, like [int]$Days = 30.');
+      var dflt = null;
+      if (this.isP('=')) { this.next(); this.skipNlOnly(); dflt = this.parseRange(); }
+      params.push({ name: v.v, type: type, dflt: dflt });
+      this.skipNl();
+      if (this.isP(',')) { this.next(); this.skipNl(); }
+    }
+    this.expectP(')');
+    return { t: 'param', params: params };
+  };
+  Parser.prototype.parseForeach = function () {
+    this.next(); this.expectP('(');
+    var v = this.next(); if (v.t !== 'var') throw new PSError('foreach needs a variable, like foreach ($item in $list).');
+    var inw = this.next(); if (inw.t !== 'word' || inw.v.toLowerCase() !== 'in') throw new PSError("Missing 'in' in the foreach statement.");
+    var coll = this.parsePipeline(); this.expectP(')');
+    return { t: 'foreach', v: v.v, coll: coll, body: this.parseBlock() };
+  };
+  Parser.prototype.parseFor = function () {
+    this.next(); this.expectP('(');
+    var init = this.isP(';') ? null : this.parseStatement(); this.expectP(';');
+    var cond = this.isP(';') ? null : this.parsePipeline(); this.expectP(';');
+    var step = this.isP(')') ? null : this.parseStatement(); this.expectP(')');
+    return { t: 'for', init: init, cond: cond, step: step, body: this.parseBlock() };
+  };
+  Parser.prototype.parseWhile = function () {
+    this.next(); this.expectP('('); var cond = this.parsePipeline(); this.expectP(')');
+    return { t: 'while', cond: cond, body: this.parseBlock() };
+  };
+  Parser.prototype.parseDo = function () {
+    this.next(); var body = this.parseBlock(); this.skipNlOnly();
+    var w = this.next(); var until = /^until$/i.test(w.v);
+    if (!/^(until|while)$/i.test(w.v)) throw new PSError('do needs a while or until after its block.');
+    this.expectP('('); var cond = this.parsePipeline(); this.expectP(')');
+    return { t: 'do', body: body, cond: cond, until: until };
+  };
+
+  Parser.prototype.parsePipeline = function () {
+    var elems = [this.parsePipeElem()];
+    while (this.isP('|')) { this.next(); this.skipNlOnly(); elems.push(this.parsePipeElem()); }
+    var redirect = null;
+    if (this.isP('>')) { this.next(); redirect = this.parseCmdValue(); }
+    return { t: 'pipe', elems: elems, redirect: redirect };
+  };
+  Parser.prototype.parsePipeElem = function () {
+    var t = this.peek();
+    if (t.t === 'word' && !t.member) return this.parseCommand();
+    if (t.t === 'p' && t.v === '&') { this.next(); return this.parseCommand(); }
+    if (t.t === 'p' && (t.v === '%' || t.v === '?')) { this.next(); return this.parseCommand({ t: 'word', v: t.v === '%' ? 'ForEach-Object' : 'Where-Object' }); }
+    return { t: 'expr', e: this.parseExpr() };
+  };
+
+  var SWITCHES = ('recurse force file directory whatif confirm descending quiet unique autosize notypeinformation sum average maximum minimum ' +
+    'full examples online passthru verbose leaf parent wildcard regex showwindow detailed raw append casesensitive allmatches nonewline ' +
+    'list asjob simplematch notmatch exact any wrap hidetableheaders').split(' ');
+  function isSwitch(name) { return SWITCHES.indexOf(name.toLowerCase()) >= 0; }
+
+  Parser.prototype.atArgEnd = function () {
+    var t = this.peek();
+    return t.t === 'eof' || t.t === 'nl' || (t.t === 'p' && (t.v === '|' || t.v === ';' || t.v === ')' || t.v === '}' || t.v === '>'));
+  };
+  Parser.prototype.parseCommand = function (nameTok) {
+    var nt = nameTok || this.next();
+    var cmd = { t: 'cmd', name: nt.v, args: [] };
+    while (!this.atArgEnd()) {
+      var t = this.peek();
+      if (t.t === 'dash') {
+        this.next();
+        var pname = t.v;
+        if (t.colon) { cmd.args.push({ name: pname, value: this.parseCmdValue() }); continue; }
+        if (isSwitch(pname) || this.atArgEnd() || this.peek().t === 'dash') { cmd.args.push({ name: pname, value: { t: 'bool', v: true } }); continue; }
+        cmd.args.push({ name: pname, value: this.parseCmdValue() });
+        continue;
+      }
+      cmd.args.push({ name: null, value: this.parseCmdValue() });
+    }
+    return cmd;
+  };
+  Parser.prototype.parseCmdValueOne = function () {
+    var t = this.peek();
+    if (t.t === 'word' && !t.member) { this.next(); return { t: 'str', v: t.v, expand: false, bare: true }; }
+    if (t.t === 'p' && t.v === '-' && this.peek(1).t === 'num') { this.next(); var nn = this.next(); return { t: 'num', v: -nn.v }; }
+    var e = this.parsePostfix(this.parsePrimary());
+    if (this.isP('..')) { this.next(); var r = this.parsePostfix(this.parsePrimary()); e = { t: 'range', a: e, b: r }; }
+    return e;
+  };
+  Parser.prototype.parseCmdValue = function () {
+    var first = this.parseCmdValueOne();
+    if (!this.isP(',')) return first;
+    var items = [first];
+    while (this.isP(',')) { this.next(); this.skipNlOnly(); items.push(this.parseCmdValueOne()); }
+    return { t: 'array', items: items };
+  };
+
+  // ---- expressions ----
+  var CMP = ['eq','ne','gt','ge','lt','le','like','notlike','match','notmatch','contains','notcontains','in','notin','replace','is','isnot','split','join',
+    'ceq','cne','clike','cmatch','ieq','ilike','imatch'];
+  Parser.prototype.parseExpr = function () { return this.parseOr(); };
+  Parser.prototype.isDash = function (names) { var t = this.peek(); return t.t === 'dash' && names.indexOf(t.v.toLowerCase()) >= 0; };
+  Parser.prototype.parseOr = function () {
+    var l = this.parseAnd();
+    while (this.isDash(['or', 'xor'])) { var op = this.next().v.toLowerCase(); this.skipNlOnly(); l = { t: 'bin', op: op, l: l, r: this.parseAnd() }; }
+    return l;
+  };
+  Parser.prototype.parseAnd = function () {
+    var l = this.parseNot();
+    while (this.isDash(['and'])) { this.next(); this.skipNlOnly(); l = { t: 'bin', op: 'and', l: l, r: this.parseNot() }; }
+    return l;
+  };
+  Parser.prototype.parseNot = function () {
+    if (this.isDash(['not'])) { this.next(); return { t: 'not', e: this.parseNot() }; }
+    if (this.isP('!')) { this.next(); return { t: 'not', e: this.parseNot() }; }
+    return this.parseCmp();
+  };
+  Parser.prototype.parseCmp = function () {
+    var l = this.parseFormat();
+    while (this.isDash(CMP)) {
+      var op = this.next().v.toLowerCase(); this.skipNlOnly();
+      if (op === 'replace') {
+        var a = this.parseFormat(), b = { t: 'str', v: '', expand: false };
+        if (this.isP(',')) { this.next(); b = this.parseFormat(); }
+        l = { t: 'bin', op: 'replace', l: l, r: a, r2: b }; continue;
+      }
+      l = { t: 'bin', op: op, l: l, r: this.parseFormat() };
+    }
+    return l;
+  };
+  Parser.prototype.parseFormat = function () {
+    var l = this.parseComma();
+    while (this.isDash(['f'])) { this.next(); this.skipNlOnly(); l = { t: 'bin', op: 'f', l: l, r: this.parseComma() }; }
+    return l;
+  };
+  Parser.prototype.parseComma = function () {
+    var first = this.parseRange();
+    if (!this.isP(',')) return first;
+    var items = [first];
+    while (this.isP(',')) { this.next(); this.skipNlOnly(); items.push(this.parseRange()); }
+    return { t: 'array', items: items };
+  };
+  Parser.prototype.parseRange = function () {
+    var l = this.parseAdd();
+    if (this.isP('..')) { this.next(); l = { t: 'range', a: l, b: this.parseAdd() }; }
+    return l;
+  };
+  Parser.prototype.parseAdd = function () {
+    var l = this.parseMul();
+    while (this.isP('+') || this.isP('-')) { var op = this.next().v; this.skipNlOnly(); l = { t: 'bin', op: op, l: l, r: this.parseMul() }; }
+    return l;
+  };
+  Parser.prototype.parseMul = function () {
+    var l = this.parseUnary();
+    while (this.isP('*') || this.isP('/') || this.isP('%')) { var op = this.next().v; this.skipNlOnly(); l = { t: 'bin', op: op, l: l, r: this.parseUnary() }; }
+    return l;
+  };
+  Parser.prototype.parseUnary = function () {
+    if (this.isP('-')) { this.next(); return { t: 'neg', e: this.parseUnary() }; }
+    if (this.isP('!')) { this.next(); return { t: 'not', e: this.parseUnary() }; }
+    if (this.peek().t === 'type' && !this.isP('::', 1)) {
+      var ty = this.next().v;
+      return { t: 'cast', type: ty, e: this.parseUnary() };
+    }
+    return this.parsePostfix(this.parsePrimary());
+  };
+  Parser.prototype.parsePrimaryVar = function () { var t = this.next(); return { t: 'var', name: t.v }; };
+  Parser.prototype.parsePrimary = function () {
+    var t = this.next();
+    switch (t.t) {
+      case 'num': return { t: 'num', v: t.v };
+      case 'str': return { t: 'str', v: t.v, expand: t.expand };
+      case 'var': return { t: 'var', name: t.v };
+      case 'type':
+        if (this.isP('::')) {
+          this.next(); var mem = this.next();
+          if (this.isP('(')) {
+            this.next(); var sargs = []; this.skipNlOnly();
+            if (!this.isP(')')) { sargs.push(this.parseRange()); while (this.isP(',')) { this.next(); this.skipNlOnly(); sargs.push(this.parseRange()); } }
+            this.skipNlOnly(); this.expectP(')');
+            return { t: 'scall', type: t.v, name: mem.v, args: sargs };
+          }
+          return { t: 'static', type: t.v, name: mem.v };
+        }
+        return { t: 'typelit', type: t.v };
+      case 'word':
+        if (/^\$?(true|false|null)$/i.test(t.v)) return { t: 'str', v: t.v };
+        return { t: 'str', v: t.v, expand: false, bare: true };
+      case 'dash':
+        // e.g. a negative number written without a space is handled by tokenizer; otherwise treat as text
+        return { t: 'str', v: '-' + t.v, bare: true };
+      case 'p':
+        if (t.v === '(') { this.skipNlOnly(); var inner = this.parseStatementValue(); this.skipNlOnly(); this.expectP(')'); return { t: 'paren', p: inner }; }
+        if (t.v === '$(' || t.v === '@(') { var body = this.parseStatements(')'); this.expectP(')'); return { t: t.v === '$(' ? 'sub' : 'arrsub', body: body }; }
+        if (t.v === '@{') return this.parseHash();
+        if (t.v === '{') { var sb = this.parseStatements('}'); this.expectP('}'); return { t: 'sb', body: sb }; }
+        if (t.v === '[') throw new PSError("Unexpected '['.");
+    }
+    throw new PSError("Unexpected token '" + (t.v === null ? 'end of code' : t.v) + "' in expression or statement.");
+  };
+  Parser.prototype.parseHash = function () {
+    var pairs = [];
+    this.skipNl();
+    while (!this.isP('}')) {
+      var k = this.next();
+      var key = k.v;
+      if (k.t === 'dash') key = '-' + k.v;
+      this.expectP('=');
+      this.skipNlOnly();
+      var val = this.parseStatementValue();
+      pairs.push({ k: String(key), v: val });
+      this.skipNl();
+    }
+    this.expectP('}');
+    return { t: 'hash', pairs: pairs };
+  };
+  Parser.prototype.parsePostfix = function (e) {
+    for (;;) {
+      var t = this.peek();
+      if (t.t === 'word' && t.member) {
+        this.next();
+        if (this.isP('(') && this.peek().t === 'p') {
+          // method call only if '(' is glued; tokenizer cannot tell, accept
+          this.next(); var args = [];
+          this.skipNlOnly();
+          if (!this.isP(')')) { args.push(this.parseRange()); while (this.isP(',')) { this.next(); this.skipNlOnly(); args.push(this.parseRange()); } }
+          this.skipNlOnly(); this.expectP(')');
+          e = { t: 'call', o: e, name: t.v, args: args };
+        } else e = { t: 'member', o: e, name: t.v };
+        continue;
+      }
+      if (t.t === 'p' && t.v === '[') {
+        this.next(); var idx = this.parseExpr(); this.expectP(']'); e = { t: 'index', o: e, i: idx }; continue;
+      }
+      if (t.t === 'p' && t.v === '::' ) { this.next(); var m = this.next(); e = { t: 'static', type: e, name: m.v }; continue; }
+      return e;
+    }
+  };
+
+  // ======================================================================
+  //  Values and helpers
+  // ======================================================================
+  function isArr(v) { return Array.isArray(v); }
+  function toArr(v) { if (v === null || v === undefined) return []; return isArr(v) ? v : [v]; }
+  function flat(v) { var out = []; toArr(v).forEach(function (x) { if (isArr(x)) out = out.concat(flat(x)); else out.push(x); }); return out; }
+  function unwrap(arr) { if (!isArr(arr)) return arr; if (arr.length === 0) return null; if (arr.length === 1) return arr[0]; return arr; }
+  function isDate(v) { return v instanceof Date; }
+  function isTimeSpan(v) { return v && v.__type === 'TimeSpan'; }
+  function isObj(v) { return v && typeof v === 'object' && !isArr(v) && !isDate(v); }
+
+  function truthy(v) {
+    if (v === null || v === undefined) return false;
+    if (isArr(v)) return v.length === 0 ? false : v.length === 1 ? truthy(v[0]) : true;
+    if (typeof v === 'string') return v.length > 0;
+    if (typeof v === 'number') return v !== 0;
+    return !!v;
+  }
+
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function pad(n, w) { n = String(n); while (n.length < (w || 2)) n = '0' + n; return n; }
+  function fmtDate(d, f) {
+    if (!f) f = 'M/d/yyyy h:mm:ss tt';
+    if (f === 'D' || f === 'long') f = 'dddd, MMMM d, yyyy h:mm:ss tt';
+    var h = d.getHours(), h12 = h % 12 === 0 ? 12 : h % 12;
+    return f.replace(/dddd|ddd|dd|d|MMMM|MMM|MM|M|yyyy|yy|HH|H|hh|h|mm|ss|tt|fff/g, function (t) {
+      switch (t) {
+        case 'dddd': return DAYS[d.getDay()]; case 'ddd': return DAYS[d.getDay()].substr(0, 3);
+        case 'dd': return pad(d.getDate()); case 'd': return String(d.getDate());
+        case 'MMMM': return MONTHS[d.getMonth()]; case 'MMM': return MONTHS[d.getMonth()].substr(0, 3);
+        case 'MM': return pad(d.getMonth() + 1); case 'M': return String(d.getMonth() + 1);
+        case 'yyyy': return String(d.getFullYear()); case 'yy': return String(d.getFullYear()).substr(2);
+        case 'HH': return pad(h); case 'H': return String(h);
+        case 'hh': return pad(h12); case 'h': return String(h12);
+        case 'mm': return pad(d.getMinutes()); case 'ss': return pad(d.getSeconds());
+        case 'tt': return h < 12 ? 'AM' : 'PM'; case 'fff': return pad(d.getMilliseconds(), 3);
+      }
+      return t;
+    });
+  }
+  function fmtNum(n, decimals) {
+    var parts = Math.abs(n).toFixed(decimals).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (n < 0 ? '-' : '') + parts.join('.');
+  }
+  function numStr(n) {
+    if (Number.isInteger(n)) return String(n);
+    var s = String(Math.round(n * 1e10) / 1e10);
+    return s;
+  }
+  function makeTimeSpan(ms) {
+    var neg = ms < 0, a = Math.abs(ms);
+    var days = Math.floor(a / 86400000), hours = Math.floor(a % 86400000 / 3600000), minutes = Math.floor(a % 3600000 / 60000),
+      seconds = Math.floor(a % 60000 / 1000), millis = Math.floor(a % 1000);
+    var s = neg ? -1 : 1;
+    return { __type: 'TimeSpan', Days: s * days, Hours: s * hours, Minutes: s * minutes, Seconds: s * seconds, Milliseconds: s * millis,
+      TotalDays: ms / 86400000, TotalHours: ms / 3600000, TotalMinutes: ms / 60000, TotalSeconds: ms / 1000, TotalMilliseconds: ms, __ms: ms };
+  }
+
+  var TYPENAMES = { Service: 'System.ServiceProcess.ServiceController', Process: 'System.Diagnostics.Process', FileInfo: 'System.IO.FileInfo',
+    DirectoryInfo: 'System.IO.DirectoryInfo', Cert: 'System.Security.Cryptography.X509Certificates.X509Certificate2', TimeSpan: 'System.TimeSpan',
+    OS: 'Microsoft.Management.Infrastructure.CimInstance#root/cimv2/Win32_OperatingSystem', Disk: 'Microsoft.Management.Infrastructure.CimInstance#root/cimv2/Win32_LogicalDisk',
+    PSCustomObject: 'System.Management.Automation.PSCustomObject', Hashtable: 'System.Collections.Hashtable', CommandInfo: 'System.Management.Automation.CmdletInfo',
+    FileHash: 'Microsoft.Powershell.Utility.FileHash', MatchInfo: 'Microsoft.PowerShell.Commands.MatchInfo', GroupInfo: 'Microsoft.PowerShell.Commands.GroupInfo',
+    MeasureInfo: 'Microsoft.PowerShell.Commands.GenericMeasureInfo', Alias: 'System.Management.Automation.AliasInfo', PSDrive: 'System.Management.Automation.PSDriveInfo',
+    EnvVar: 'System.Collections.DictionaryEntry', Verb: 'System.Management.Automation.VerbInfo', Principal: 'System.Security.Principal.WindowsPrincipal',
+    Identity: 'System.Security.Principal.WindowsIdentity', PolicyScope: 'Microsoft.PowerShell.ExecutionPolicy' };
+
+  function typeName(v) {
+    if (v === null || v === undefined) return 'null';
+    if (typeof v === 'string') return 'System.String';
+    if (typeof v === 'number') return Number.isInteger(v) && Math.abs(v) < 2147483648 ? 'System.Int32' : (Number.isInteger(v) ? 'System.Int64' : 'System.Double');
+    if (typeof v === 'boolean') return 'System.Boolean';
+    if (isDate(v)) return 'System.DateTime';
+    if (isArr(v)) return 'System.Object[]';
+    if (v.__hash) return 'System.Collections.Hashtable';
+    return TYPENAMES[v.__type] || 'System.Management.Automation.PSCustomObject';
+  }
+
+  function toStr(v) {
+    if (v === null || v === undefined) return '';
+    if (typeof v === 'string') return v;
+    if (typeof v === 'number') return numStr(v);
+    if (typeof v === 'boolean') return v ? 'True' : 'False';
+    if (isDate(v)) return fmtDate(v);
+    if (isArr(v)) return v.map(toStr).join(' ');
+    if (isTimeSpan(v)) {
+      var sign = v.__ms < 0 ? '-' : '';
+      return sign + (Math.abs(v.Days) ? Math.abs(v.Days) + '.' : '') + pad(Math.abs(v.Hours)) + ':' + pad(Math.abs(v.Minutes)) + ':' + pad(Math.abs(v.Seconds)) + (Math.abs(v.Milliseconds) ? '.' + pad(Math.abs(v.Milliseconds), 3) + '0000' : '');
+    }
+    if (v.__type === 'FileInfo' || v.__type === 'DirectoryInfo') return v.FullName;
+    if (v.__type === 'Version') return v.Major + '.' + v.Minor + '.' + v.Build + '.' + v.Revision;
+    if (v.__type === 'TypeInfo') return v.FullName;
+    if (v.__type === 'Cert') return '[Subject]\n  ' + v.Subject;
+    if (v.__type === 'Service') return 'System.ServiceProcess.ServiceController';
+    if (v.__type === 'Process') return 'System.Diagnostics.Process (' + v.Name + ')';
+    if (v.__type === 'FileHash') return 'Microsoft.Powershell.Utility.FileHash';
+    if (v.__hash) return 'System.Collections.Hashtable';
+    if (v.__type === 'Typelit') return v.Name;
+    if (isObj(v)) {
+      var keys = propKeys(v);
+      return '@{' + keys.map(function (k) { return k + '=' + toStr(v[k]); }).join('; ') + '}';
+    }
+    return String(v);
+  }
+  function propKeys(o) { return Object.keys(o).filter(function (k) { return k.indexOf('__') !== 0 && typeof o[k] !== 'function'; }); }
+  function getProp(o, name) {
+    if (o === null || o === undefined) return null;
+    if (isArr(o)) {
+      if (/^(count|length)$/i.test(name)) return o.length;
+      var vals = []; o.forEach(function (x) { var r = getProp(x, name); if (r !== null && r !== undefined) vals.push(r); });
+      return vals.length === 0 ? null : vals.length === 1 ? vals[0] : vals;
+    }
+    if (typeof o === 'string') { if (/^length$/i.test(name)) return o.length; return null; }
+    if (isDate(o)) {
+      var map = { year: o.getFullYear(), month: o.getMonth() + 1, day: o.getDate(), hour: o.getHours(), minute: o.getMinutes(), second: o.getSeconds(),
+        dayofweek: DAYS[o.getDay()], date: new Date(o.getFullYear(), o.getMonth(), o.getDate()), dayofyear: Math.floor((o - new Date(o.getFullYear(), 0, 0)) / 86400000) };
+      return map[name.toLowerCase()] !== undefined ? map[name.toLowerCase()] : null;
+    }
+    if (typeof o === 'object') {
+      if (o.__hash) {
+        if (/^keys$/i.test(name)) return Object.keys(o.__data).map(function (k) { return o.__keys[k]; });
+        if (/^values$/i.test(name)) return Object.keys(o.__data).map(function (k) { return o.__data[k]; });
+        if (/^count$/i.test(name)) return Object.keys(o.__data).length;
+        var hv = o.__data[name.toLowerCase()]; return hv === undefined ? null : hv;
+      }
+      for (var k in o) if (k.toLowerCase() === name.toLowerCase() && k.indexOf('__') !== 0) return o[k];
+      if (/^count$/i.test(name)) return 1;
+      if (/^pstypenames$/i.test(name)) return [typeName(o)];
+    }
+    return null;
+  }
+  function setProp(o, name, val) {
+    if (o && o.__hash) { o.__data[name.toLowerCase()] = val; o.__keys[name.toLowerCase()] = name; return; }
+    if (isDate(o)) throw new PSError("'" + name + "' is a ReadOnly property.");
+    if (o && typeof o === 'object') { for (var k in o) if (k.toLowerCase() === name.toLowerCase()) { o[k] = val; return; } o[name] = val; return; }
+    throw new PSError("The property '" + name + "' cannot be found on this object.");
+  }
+  function newHash(ordered) { return { __hash: true, __ordered: !!ordered, __data: {}, __keys: {} }; }
+
+  function wildToRe(p) {
+    var s = '^' + String(p).replace(/[.+^${}()|\\\[\]]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$';
+    return new RegExp(s, 'i');
+  }
+  function cmpVals(a, b) {
+    if (isDate(a) && isDate(b)) return a - b;
+    if (isTimeSpan(a) && isTimeSpan(b)) return a.__ms - b.__ms;
+    if (typeof a === 'number' && typeof b !== 'number' && b !== null) { var nb = Number(b); if (!isNaN(nb)) return a - nb; }
+    if (typeof a === 'number' && typeof b === 'number') return a - b;
+    if (isDate(a) && typeof b === 'string') { var db = new Date(b); if (!isNaN(db)) return a - db; }
+    var sa = toStr(a).toLowerCase(), sb = toStr(b).toLowerCase();
+    return sa < sb ? -1 : sa > sb ? 1 : 0;
+  }
+  function eqVals(a, b, cs) {
+    if (typeof a === 'boolean') return a === truthy(b);
+    if (typeof a === 'number') { var nb = Number(b); return !isNaN(nb) && a === nb && b !== null && b !== ''; }
+    if (isDate(a)) return isDate(b) && a.getTime() === b.getTime();
+    if (a === null || a === undefined) return b === null || b === undefined;
+    if (typeof a === 'string') return cs ? a === toStr(b) : a.toLowerCase() === toStr(b).toLowerCase();
+    return a === b;
+  }
+
+  // .NET-style format strings: {0}, {0:N2}, {0,-10}
+  function formatOp(fmt, args) {
+    args = toArr(args);
+    return String(fmt).replace(/\{\{|\}\}|\{(\d+)(?:,(-?\d+))?(?::([^}]+))?\}/g, function (m, idx, align, spec) {
+      if (m === '{{') return '{'; if (m === '}}') return '}';
+      var v = args[+idx], s;
+      if (spec && typeof v === 'number') {
+        var sm = /^([NnFfDdPpCcXx])(\d*)$/.exec(spec);
+        if (sm) {
+          var k = sm[1].toUpperCase(), d = sm[2] === '' ? (k === 'D' || k === 'X' ? 0 : 2) : +sm[2];
+          if (k === 'N') s = fmtNum(v, d); else if (k === 'F') s = v.toFixed(d); else if (k === 'D') s = pad(Math.round(v), d);
+          else if (k === 'P') s = fmtNum(v * 100, d) + '%'; else if (k === 'C') s = '$' + fmtNum(v, d); else if (k === 'X') s = Math.round(v).toString(16).toUpperCase();
+        } else if (/^0+(\.0+)?$/.test(spec)) { var dd = (spec.split('.')[1] || '').length; s = pad(v.toFixed(dd), spec.length); }
+        else s = numStr(v);
+      } else if (spec && isDate(v)) s = fmtDate(v, spec);
+      else s = toStr(v);
+      if (align) { var w = Math.abs(+align); while (s.length < w) s = (+align < 0) ? s + ' ' : ' ' + s; }
+      return s;
+    });
+  }
+
+  // ======================================================================
+  //  The pretend lab machine
+  // ======================================================================
+  var COMPUTER = 'LAB-WEB01';
+  var LAB_SERVERS = ['lab-web01', 'lab-web02', 'lab-sql01', 'localhost', '.'];
+  function daysAgo(n, h) { var d = new Date(); d.setDate(d.getDate() - n); if (h !== undefined) d.setHours(h, 15, 0, 0); return d; }
+
+  function makeServices() {
+    var list = [
+      ['Spooler', 'Print Spooler', 'Running', 'Automatic'], ['W32Time', 'Windows Time', 'Running', 'Manual'],
+      ['wuauserv', 'Windows Update', 'Stopped', 'Manual'], ['W3SVC', 'World Wide Web Publishing Service', 'Running', 'Automatic'],
+      ['WAS', 'Windows Process Activation Service', 'Running', 'Manual'], ['WinRM', 'Windows Remote Management (WS-Management)', 'Running', 'Automatic'],
+      ['EventLog', 'Windows Event Log', 'Running', 'Automatic'], ['Dnscache', 'DNS Client', 'Running', 'Automatic'],
+      ['BITS', 'Background Intelligent Transfer Service', 'Stopped', 'Manual'], ['RemoteRegistry', 'Remote Registry', 'Stopped', 'Automatic'],
+      ['sppsvc', 'Software Protection', 'Stopped', 'Automatic'], ['LanmanServer', 'Server', 'Running', 'Automatic'],
+      ['LanmanWorkstation', 'Workstation', 'Running', 'Automatic'], ['MSSQLSERVER', 'SQL Server (MSSQLSERVER)', 'Stopped', 'Disabled'],
+      ['TermService', 'Remote Desktop Services', 'Running', 'Manual'], ['Schedule', 'Task Scheduler', 'Running', 'Automatic'],
+      ['WinDefend', 'Microsoft Defender Antivirus Service', 'Running', 'Automatic'], ['MpsSvc', 'Windows Defender Firewall', 'Running', 'Automatic'],
+      ['LabAgent', 'Lab Monitoring Agent', 'Stopped', 'Automatic']
+    ];
+    return list.map(function (s) { return { __type: 'Service', Status: s[2], Name: s[0], DisplayName: s[1], StartType: s[3], ServiceName: s[0], MachineName: '.', CanStop: s[2] === 'Running' }; });
+  }
+  function makeProcesses() {
+    var list = [['svchost', 1012, 12.5, 48], ['System', 4, 210.3, 0.1], ['explorer', 4380, 35.1, 96], ['w3wp', 5216, 88.4, 312], ['lsass', 712, 18.2, 22],
+      ['powershell', 6620, 4.7, 84], ['sqlservr', 2840, 140.9, 640], ['csrss', 560, 3.1, 6], ['MsMpEng', 2232, 410.6, 180], ['notepad', 7012, 0.2, 14],
+      ['WmiPrvSE', 3120, 6.8, 18], ['spoolsv', 2096, 1.4, 12]];
+    return list.map(function (p) { return { __type: 'Process', Handles: Math.round(p[3] * 7 + 100), Name: p[0], ProcessName: p[0], Id: p[1], CPU: p[2], WorkingSet: Math.round(p[3] * 1048576), StartTime: daysAgo(4, 8) }; });
+  }
+  function makeCerts() {
+    var now = new Date();
+    function add(d) { var x = new Date(now.getTime()); x.setDate(x.getDate() + d); return x; }
+    return [
+      { __type: 'Cert', Thumbprint: '1A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D', Subject: 'CN=lab-web01.lab.local', Issuer: 'CN=Lab Issuing CA', NotBefore: add(-300), NotAfter: add(64), HasPrivateKey: true, FriendlyName: 'Lab web certificate', SerialNumber: '6100000012ABCDEF' },
+      { __type: 'Cert', Thumbprint: '0F1E2D3C4B5A69788796A5B4C3D2E1F00F1E2D3C', Subject: 'CN=lab-test.lab.local', Issuer: 'CN=lab-test.lab.local', NotBefore: add(-335), NotAfter: add(29), HasPrivateKey: true, FriendlyName: '', SerialNumber: '2F00000034FEDCBA' },
+      { __type: 'Cert', Thumbprint: '9988776655443322110099887766554433221100', Subject: 'CN=old-app.lab.local', Issuer: 'CN=Lab Issuing CA', NotBefore: add(-760), NotAfter: add(-30), HasPrivateKey: false, FriendlyName: 'Retired app', SerialNumber: '6100000005AAAA11' }
+    ];
+  }
+  function makeFs() {
+    var fs = {};
+    function dir(p, age) { fs[p.toLowerCase()] = { type: 'dir', path: p, mtime: daysAgo(age || 10, 9), ctime: daysAgo(200, 9) }; }
+    function file(p, content, age, size) { fs[p.toLowerCase()] = { type: 'file', path: p, content: content || '', mtime: daysAgo(age || 1, 14), ctime: daysAgo(age || 1, 14), size: size }; }
+    ['C:\\', 'C:\\Lab', 'C:\\Lab\\Reports', 'C:\\Lab\\Logs', 'C:\\Lab\\Scripts', 'C:\\Lab\\Notes', 'C:\\Lab\\Source', 'C:\\Lab\\Source\\sub',
+      'C:\\Windows', 'C:\\Windows\\Logs', 'C:\\Windows\\Logs\\CBS', 'C:\\Windows\\Logs\\DISM', 'C:\\Windows\\System32', 'C:\\Users', 'C:\\Users\\Test',
+      'C:\\inetpub', 'C:\\inetpub\\logs', 'C:\\inetpub\\logs\\LogFiles', 'C:\\inetpub\\logs\\LogFiles\\W3SVC1'].forEach(function (p) { dir(p); });
+    file('C:\\Lab\\servers.txt', 'LAB-WEB01\nLAB-WEB02\nLAB-SQL01\nLAB-FAKE99', 3);
+    file('C:\\Lab\\Logs\\app_old1.log', 'Old log entry\n', 45, 18432); file('C:\\Lab\\Logs\\app_old2.log', 'Old log entry\n', 38, 20480);
+    file('C:\\Lab\\Logs\\app_recent.log', 'Recent log entry\n', 2, 9216); file('C:\\Lab\\Logs\\notes.tmp', 'temp', 6, 120);
+    file('C:\\Lab\\Source\\a.txt', 'hello', 5);
+    for (var i = 1; i <= 5; i++) file('C:\\Lab\\Source\\sub\\small' + i + '.txt', 'file ' + i, 4);
+    file('C:\\Lab\\Scripts\\Where-AmI.ps1', "# Where am I?\nWrite-Output \"Machine: $env:COMPUTERNAME\"\n$PSVersionTable.PSVersion", 8);
+    file('C:\\Lab\\Scripts\\Get-CertState.ps1', [
+      '<#', '.SYNOPSIS', '    Reports the state of every certificate in this computer\'s Personal store.', '', '.DESCRIPTION',
+      '    Lists each certificate with its subject, expiry date, days left and a', '    state label: Expired, Warning (60 days or less) or OK.',
+      '    This script only READS. It changes nothing.', '', '.EXAMPLE', '    .\\Get-CertState.ps1', '    Shows the report on screen.', '',
+      '.EXAMPLE', '    .\\Get-CertState.ps1 | Export-Csv C:\\Lab\\Reports\\certs.csv -NoTypeInformation', '    Saves the report as a CSV.', '',
+      '.NOTES', '    Day 17 lab script.', '#>', '', '$warnDays = 60', '$now = Get-Date', '',
+      'foreach ($cert in Get-ChildItem -Path Cert:\\LocalMachine\\My) {', '    $daysLeft = ($cert.NotAfter - $now).Days',
+      "    if ($daysLeft -lt 0) { $state = 'Expired' }", "    elseif ($daysLeft -le $warnDays) { $state = 'Warning' }", "    else { $state = 'OK' }",
+      '    [PSCustomObject]@{', '        Computer = $env:COMPUTERNAME', '        Subject  = $cert.Subject', '        Expires  = $cert.NotAfter',
+      '        DaysLeft = $daysLeft', '        State    = $state', '    }', '}'].join('\n'), 6);
+    file('C:\\Lab\\Scripts\\Clear-OldLogs.ps1', "# Removes old logs, preview only\n$cutoff = (Get-Date).AddDays(-30)\nGet-ChildItem -Path C:\\Lab\\Logs -Filter *.log |\n    Where-Object { $_.LastWriteTime -lt $cutoff } |\n    Remove-Item -WhatIf", 7);
+    file('C:\\Windows\\notepad.exe', '', 300, 201216); file('C:\\Windows\\explorer.exe', '', 30, 5103616); file('C:\\Windows\\regedit.exe', '', 300, 358400);
+    file('C:\\Windows\\win.ini', '; for 16-bit app support', 900, 92); file('C:\\Windows\\WindowsUpdate.log', '', 3, 276);
+    file('C:\\Windows\\Logs\\CBS\\CBS.log', '', 1, 31457280); file('C:\\Windows\\Logs\\CBS\\CbsPersist_20261201.log', '', 18, 10485760);
+    file('C:\\Windows\\Logs\\DISM\\dism.log', '', 6, 2621440); file('C:\\Windows\\Logs\\waasmedia.log', '', 40, 51200);
+    file('C:\\Windows\\System32\\cmd.exe', '', 60, 323584); file('C:\\Windows\\System32\\robocopy.exe', '', 60, 135168);
+    file('C:\\Windows\\System32\\kernel32.dll', '', 20, 770048); file('C:\\Windows\\System32\\ntdll.dll', '', 20, 2105344);
+    file('C:\\Windows\\System32\\user32.dll', '', 20, 1781760); file('C:\\Windows\\System32\\shell32.dll', '', 20, 7650304);
+    file('C:\\inetpub\\logs\\LogFiles\\W3SVC1\\u_ex261101.log', '', 48, 4194304); file('C:\\inetpub\\logs\\LogFiles\\W3SVC1\\u_ex261218.log', '', 1, 3145728);
+    return fs;
+  }
+
+  var COMMANDS = {}; // name(lower) -> { name, impl, synopsis, examples, noun, verb }
+  var ALIASES = {
+    '?': 'Where-Object', 'where': 'Where-Object', '%': 'ForEach-Object', 'foreach': 'ForEach-Object', 'gci': 'Get-ChildItem', 'ls': 'Get-ChildItem', 'dir': 'Get-ChildItem',
+    'gsv': 'Get-Service', 'gps': 'Get-Process', 'ps': 'Get-Process', 'select': 'Select-Object', 'sort': 'Sort-Object', 'measure': 'Measure-Object', 'ft': 'Format-Table',
+    'fl': 'Format-List', 'gm': 'Get-Member', 'gcm': 'Get-Command', 'help': 'Get-Help', 'man': 'Get-Help', 'echo': 'Write-Output', 'write': 'Write-Output',
+    'cat': 'Get-Content', 'gc': 'Get-Content', 'type': 'Get-Content', 'cp': 'Copy-Item', 'copy': 'Copy-Item', 'mv': 'Move-Item', 'move': 'Move-Item',
+    'rm': 'Remove-Item', 'del': 'Remove-Item', 'erase': 'Remove-Item', 'rmdir': 'Remove-Item', 'rd': 'Remove-Item', 'ren': 'Rename-Item', 'ni': 'New-Item',
+    'gi': 'Get-Item', 'cd': 'Set-Location', 'chdir': 'Set-Location', 'sl': 'Set-Location', 'pwd': 'Get-Location', 'gl': 'Get-Location', 'cls': 'Clear-Host',
+    'clear': 'Clear-Host', 'gal': 'Get-Alias', 'group': 'Group-Object', 'sls': 'Select-String', 'gdr': 'Get-PSDrive', 'gp': 'Get-ItemProperty', 'icm': 'Invoke-Command',
+    'gcim': 'Get-CimInstance', 'mkdir': 'mkdir', 'md': 'mkdir', 'tee': 'Tee-Object', 'oh': 'Out-Host', 'diff': 'Compare-Object', 'compare': 'Compare-Object',
+    'epcsv': 'Export-Csv', 'ipcsv': 'Import-Csv', 'sasv': 'Start-Service', 'spsv': 'Stop-Service', 'kill': 'Stop-Process', 'spps': 'Stop-Process', 'sleep': 'Start-Sleep'
+  };
+  // Real commands that this practice console doesn't run
+  var UNSUPPORTED = ['out-gridview', 'enter-pssession', 'new-pssession', 'remove-pssession', 'exit-pssession', 'enable-psremoting', 'update-help', 'save-help',
+    'restart-computer', 'stop-computer', 'show-command', 'invoke-webrequest', 'invoke-restmethod', 'invoke-expression', 'iex', 'start-process', 'new-selfsignedcertificate',
+    'set-executionpolicy', 'unblock-file', 'start-transcript', 'get-winevent', 'get-eventlog', 'get-netipaddress', 'test-netconnection', 'get-windowsfeature',
+    'install-windowsfeature', 'ipconfig', 'ping', 'certutil', 'whoami', 'netstat', 'set-itemproperty', 'new-itemproperty', 'get-credential', 'start-job'];
+
+  // ======================================================================
+  //  Session (interpreter state)
+  // ======================================================================
+  function Session(opts) {
+    opts = opts || {};
+    this.user = opts.user || 'Test';
+    this.home = 'C:\\Users\\' + this.user;
+    this.vars = {};
+    this.fs = makeFs();
+    if (!this.fs[this.home.toLowerCase()]) this.fs[this.home.toLowerCase()] = { type: 'dir', path: this.home, mtime: daysAgo(30, 9), ctime: daysAgo(200, 9) };
+    var self0 = this;
+    if (opts.files) Object.keys(opts.files).forEach(function (fp) {
+      var now = daysAgo(1, 14);
+      self0.fs[fp.toLowerCase()] = { type: 'file', path: fp, content: opts.files[fp], mtime: now, ctime: now };
+    });
+    this.services = makeServices();
+    this.processes = makeProcesses();
+    this.certs = makeCerts();
+    this.cwd = opts.cwd || 'C:\\Lab\\Scripts';
+    this.out = [];
+    this.lastExit = 0;
+    this.depth = 0;
+    this.resetVars();
+  }
+  Session.prototype.resetVars = function () {
+    var v = this.vars;
+    v['true'] = true; v['false'] = false; v['null'] = null;
+    v['env:computername'] = COMPUTER; v['env:username'] = this.user; v['env:userdomain'] = 'LAB'; v['env:windir'] = 'C:\\Windows';
+    v['env:temp'] = this.home + '\\AppData\\Local\\Temp'; v['env:path'] = 'C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\';
+    v['env:userprofile'] = this.home; v['env:os'] = 'Windows_NT'; v['env:processor_architecture'] = 'AMD64'; v['env:programfiles'] = 'C:\\Program Files';
+    var ver = { __type: 'Version', Major: 5, Minor: 1, Build: 20348, Revision: 2849 };
+    v['psversiontable'] = (function () {
+      var h = newHash(); var add = function (k, val) { h.__data[k.toLowerCase()] = val; h.__keys[k.toLowerCase()] = k; };
+      add('PSVersion', ver); add('PSEdition', 'Desktop'); add('PSCompatibleVersions', '{1.0, 2.0, 3.0, 4.0...}'); add('BuildVersion', '10.0.20348.2849');
+      add('CLRVersion', '4.0.30319.42000'); add('WSManStackVersion', '3.0'); add('PSRemotingProtocolVersion', '2.3'); add('SerializationVersion', '1.1.0.1');
+      return h;
+    })();
+    v['home'] = this.home; v['pshome'] = 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0'; v['error'] = [];
+  };
+
+  // ---- output ----
+  Session.prototype.emitText = function (text, cls) { this.out.push({ text: text, cls: cls || 'out' }); };
+  Session.prototype.warn = function (msg) { this.emitText('WARNING: ' + msg, 'warn'); };
+  Session.prototype.nonTerm = function (msg, ctx) {
+    var ea = ctx && ctx.errorAction ? ctx.errorAction.toLowerCase() : 'continue';
+    var rec = { __type: 'ErrorRecord', Exception: { __type: 'Exception', Message: msg }, TargetObject: ctx && ctx.target || null, __msg: msg };
+    this.vars['error'].unshift(rec);
+    if (ctx && ctx.errorVariable) { var ev = this.vars[ctx.errorVariable.toLowerCase()]; if (!isArr(ev)) ev = []; ev.push(rec); this.vars[ctx.errorVariable.toLowerCase()] = ev; }
+    if (ea === 'stop') throw new PSError(msg);
+    if (ea !== 'silentlycontinue' && ea !== 'ignore') this.emitText(msg, 'err');
+  };
+
+  // ---- paths ----
+  Session.prototype.resolvePath = function (p) {
+    p = toStr(p).replace(/\//g, '\\');
+    if (/^~/.test(p)) p = this.home + p.substr(1);
+    if (/^[A-Za-z]:\\?$/.test(p)) return p.charAt(0).toUpperCase() + ':\\';
+    if (/^(cert|env|hklm|hkcu|function|variable|alias):/i.test(p)) return p;
+    if (/^\\\\/.test(p)) return p;
+    var full;
+    if (/^[A-Za-z]:\\/.test(p)) full = p; else if (p.charAt(0) === '\\') full = 'C:' + p; else full = this.cwd.replace(/\\$/, '') + '\\' + p;
+    var parts = full.split('\\'), outp = [];
+    parts.forEach(function (s, i) { if (s === '' && i > 0) return; if (s === '.') return; if (s === '..') { if (outp.length > 1) outp.pop(); return; } outp.push(s); });
+    var res = outp.join('\\');
+    if (/^[A-Za-z]:$/.test(res)) res += '\\';
+    return res.charAt(0).toUpperCase() + res.substr(1);
+  };
+  Session.prototype.node = function (p) { return this.fs[this.resolvePath(p).toLowerCase()] || null; };
+  Session.prototype.parentOf = function (p) { var i = p.lastIndexOf('\\'); if (i <= 2) return p.substr(0, 3); return p.substr(0, i); };
+  Session.prototype.leafOf = function (p) { var i = p.lastIndexOf('\\'); return p.substr(i + 1); };
+  Session.prototype.children = function (dirPath) {
+    var pre = dirPath.toLowerCase().replace(/\\$/, '') + '\\', out = [], fs = this.fs;
+    Object.keys(fs).forEach(function (k) { if (k.indexOf(pre) === 0 && k.length > pre.length && k.substr(pre.length).indexOf('\\') < 0) out.push(fs[k]); });
+    out.sort(function (a, b) { if (a.type !== b.type) return a.type === 'dir' ? -1 : 1; return a.path.toLowerCase() < b.path.toLowerCase() ? -1 : 1; });
+    return out;
+  };
+  Session.prototype.itemObj = function (nd) {
+    var self = this;
+    if (nd.type === 'dir') {
+      return { __type: 'DirectoryInfo', Mode: 'd-----', LastWriteTime: nd.mtime, Name: this.leafOf(nd.path) || nd.path, FullName: nd.path,
+        Parent: this.leafOf(this.parentOf(nd.path)), CreationTime: nd.ctime, Exists: true, PSIsContainer: true, __parent: this.parentOf(nd.path) };
+    }
+    var name = this.leafOf(nd.path), dot = name.lastIndexOf('.');
+    return { __type: 'FileInfo', Mode: '-a----', LastWriteTime: nd.mtime, Length: nd.size !== undefined ? nd.size : nd.content.length, Name: name, FullName: nd.path,
+      Extension: dot >= 0 ? name.substr(dot) : '', BaseName: dot >= 0 ? name.substr(0, dot) : name, DirectoryName: self.parentOf(nd.path), CreationTime: nd.ctime,
+      Exists: true, PSIsContainer: false, __parent: self.parentOf(nd.path) };
+  };
+  Session.prototype.globNodes = function (path) {
+    var full = this.resolvePath(path);
+    if (!/[*?]/.test(full)) { var n = this.fs[full.toLowerCase()]; return n ? [n] : []; }
+    var dirp = this.parentOf(full), leaf = this.leafOf(full), re = wildToRe(leaf);
+    if (!this.fs[dirp.toLowerCase()]) return [];
+    return this.children(dirp).filter(function (c) { return re.test(c.path.substr(c.path.lastIndexOf('\\') + 1)); });
+  };
+  Session.prototype.writeFile = function (path, content, append) {
+    var full = this.resolvePath(path), parent = this.parentOf(full);
+    if (!this.fs[parent.toLowerCase()]) throw new PSError("Could not find a part of the path '" + full + "'.");
+    var ex = this.fs[full.toLowerCase()];
+    if (ex && ex.type === 'dir') throw new PSError("Access to the path '" + full + "' is denied.");
+    var now = new Date();
+    if (ex && append) { ex.content += content; ex.size = undefined; ex.mtime = now; }
+    else this.fs[full.toLowerCase()] = { type: 'file', path: full, content: content, mtime: now, ctime: ex ? ex.ctime : now };
+  };
+
+  // ======================================================================
+  //  Evaluation
+  // ======================================================================
+  Session.prototype.getVar = function (name) {
+    var k = name.toLowerCase();
+    if (k === '_' || k === 'psitem') return this.vars['_'];
+    if (k === 'lastexitcode') return this.lastExit;
+    if (k === 'pwd') return this.cwd;
+    if (k in this.vars) return this.vars[k];
+    if (k.indexOf('env:') === 0) return null;
+    return null;
+  };
+  Session.prototype.setVar = function (name, val) {
+    var k = name.toLowerCase();
+    if (k === 'psitem') k = '_';
+    if (k === 'true' || k === 'false' || k === 'null') throw new PSError('Cannot overwrite variable ' + name + ' because it is read-only or constant.');
+    this.vars[k] = val;
+  };
+
+  Session.prototype.expandString = function (s) {
+    var self = this, out = '', i = 0;
+    while (i < s.length) {
+      var c = s[i];
+      if (c === '`' && i + 1 < s.length) {
+        var e = s[i + 1]; out += ({ n: '\n', t: '\t', r: '', '0': '', a: '', '`': '`', '$': '$', '"': '"' }[e] !== undefined ? { n: '\n', t: '\t', r: '', '0': '', a: '', '`': '`', '$': '$', '"': '"' }[e] : e); i += 2; continue;
+      }
+      if (c === '"' && s[i + 1] === '"') { out += '"'; i += 2; continue; }
+      if (c === '$' && s[i + 1] === '(') {
+        var depth = 1, j = i + 2;
+        while (j < s.length && depth > 0) { if (s[j] === '(') depth++; else if (s[j] === ')') depth--; if (depth > 0) j++; }
+        var inner = s.substring(i + 2, j);
+        var val = self.runSub(inner);
+        out += toStr(unwrap(val)); i = j + 1; continue;
+      }
+      if (c === '$') {
+        var m = /^\$([A-Za-z_][A-Za-z0-9_]*(?::[A-Za-z_][A-Za-z0-9_]*)?|_)/.exec(s.substring(i));
+        if (m) { out += toStr(self.getVar(m[1])); i += m[0].length; continue; }
+      }
+      out += c; i++;
+    }
+    return out;
+  };
+  Session.prototype.runSub = function (code) {
+    var stmts = new Parser(tokenize(code)).parseProgram();
+    var res = [];
+    for (var i = 0; i < stmts.length; i++) res = res.concat(toArr(this.execStmtCollect(stmts[i])));
+    return res;
+  };
+
+  Session.prototype.evalExpr = function (e) {
+    var self = this;
+    switch (e.t) {
+      case 'num': return e.v;
+      case 'bool': return e.v;
+      case 'str':
+        if (e.bare && /^\$?true$/i.test(e.v)) return e.v.charAt(0) === '$' ? true : e.v;
+        return e.expand ? this.expandString(e.v) : e.v;
+      case 'var': return this.getVar(e.name);
+      case 'paren': return unwrap(this.execPipeline(e.p.t === 'pipe' ? e.p : e.p));
+      case 'sub': return unwrap(this.execBody(e.body));
+      case 'arrsub': return flat(this.execBody(e.body));
+      case 'array': return e.items.map(function (x) { return self.evalExpr(x); });
+      case 'range': {
+        var a = Math.round(Number(this.evalExpr(e.a))), b = Math.round(Number(this.evalExpr(e.b))), r = [];
+        if (isNaN(a) || isNaN(b)) throw new PSError('A range needs two numbers, like 1..5.');
+        if (Math.abs(b - a) > 100000) throw new PSError('That range is too big for the practice console.');
+        if (a <= b) for (var i = a; i <= b; i++) r.push(i); else for (var j = a; j >= b; j--) r.push(j);
+        return r;
+      }
+      case 'hash': {
+        var h = newHash();
+        e.pairs.forEach(function (p) { var v = self.evalPipeValue(p.v); h.__data[p.k.toLowerCase()] = v; h.__keys[p.k.toLowerCase()] = p.k; });
+        return h;
+      }
+      case 'sb': return { __type: 'ScriptBlock', body: e.body, __src: true };
+      case 'neg': { var nv = this.evalExpr(e.e); return -Number(nv); }
+      case 'not': return !truthy(this.evalExpr(e.e));
+      case 'member': {
+        var o = this.evalExpr(e.o);
+        if (o && o.__type === 'Typelit') return this.staticMember(o.Name, e.name);
+        return getProp(o, e.name);
+      }
+      case 'index': {
+        var obj = this.evalExpr(e.o), idx = this.evalExpr(e.i);
+        if (obj && obj.__hash) { var hv = obj.__data[toStr(idx).toLowerCase()]; return hv === undefined ? null : hv; }
+        if (typeof obj === 'string') obj = obj.split('');
+        if (!isArr(obj)) obj = toArr(obj);
+        if (isArr(idx)) return idx.map(function (k) { var kk = Number(k); return obj[kk < 0 ? obj.length + kk : kk]; });
+        var n = Number(idx); var v = obj[n < 0 ? obj.length + n : n]; return v === undefined ? null : v;
+      }
+      case 'call': return this.callMethod(e);
+      case 'scall': {
+        var smv = this.staticMember(e.type, e.name);
+        if (!smv || smv.__type !== 'StaticMethod') throw new PSError('[' + e.type + ']::' + e.name + ' is not a method.');
+        return smv.fn.apply(null, e.args.map(function (a) { return self.evalExpr(a); }));
+      }
+      case 'static': return this.staticMember(typeof e.type === 'string' ? e.type : toStr(this.evalExpr(e.type)), e.name);
+      case 'typelit': return { __type: 'Typelit', Name: e.type };
+      case 'cast': return this.cast(e.type, this.evalExpr(e.e));
+      case 'bin': return this.evalBin(e);
+    }
+    throw new PSError('That expression is not supported in the practice console.', 'unsupported');
+  };
+  Session.prototype.evalPipeValue = function (p) {
+    if (p.t === 'pipe' && p.elems.length === 1 && p.elems[0].t === 'expr' && !p.redirect) return this.evalExpr(p.elems[0].e);
+    if (p.t === 'pipe') return unwrap(this.execPipeline(p));
+    return this.evalExpr(p);
+  };
+
+  Session.prototype.cast = function (type, v) {
+    var t = type.toLowerCase().replace(/^system\./, '');
+    if (t === 'int' || t === 'int32' || t === 'long' || t === 'int64') { var n = Number(toStr(v).replace(/,/g, '')); if (isNaN(n)) throw new PSError('Cannot convert value "' + toStr(v) + '" to type "System.Int32".'); return Math.round(n); }
+    if (t === 'double' || t === 'decimal' || t === 'single' || t === 'float') { var d = Number(v); if (isNaN(d)) throw new PSError('Cannot convert value "' + toStr(v) + '" to type "System.Double".'); return d; }
+    if (t === 'string') return toStr(v);
+    if (t === 'bool' || t === 'boolean') return truthy(v);
+    if (t === 'datetime') { if (isDate(v)) return v; var dt = new Date(toStr(v)); if (isNaN(dt)) throw new PSError('Cannot convert value "' + toStr(v) + '" to type "System.DateTime".'); return dt; }
+    if (t === 'array' || t === 'object[]' || t === 'string[]' || t === 'int[]') return toArr(v);
+    if (t === 'pscustomobject') {
+      if (v && v.__hash) { var o = { __type: 'PSCustomObject' }; Object.keys(v.__data).forEach(function (k) { o[v.__keys[k]] = v.__data[k]; }); return o; }
+      return v;
+    }
+    if (t === 'ordered') { if (v && v.__hash) v.__ordered = true; return v; }
+    if (t === 'hashtable') return v;
+    if (t === 'security.principal.windowsprincipal') return { __type: 'Principal', Identity: v };
+    if (t === 'math') return v;
+    return v;
+  };
+  Session.prototype.staticMember = function (type, name) {
+    var t = type.toLowerCase().replace(/^system\./, ''), n = name.toLowerCase();
+    if (t === 'math') {
+      var fns = { round: function (x, d) { var p = Math.pow(10, d || 0); return Math.round(Number(x) * p) / p; }, floor: Math.floor, ceiling: Math.ceil, abs: Math.abs,
+        max: Math.max, min: Math.min, sqrt: Math.sqrt, pow: Math.pow, truncate: Math.trunc };
+      if (fns[n]) return { __type: 'StaticMethod', fn: fns[n] };
+      if (n === 'pi') return Math.PI;
+    }
+    if (t === 'datetime' && n === 'now') return new Date();
+    if (t === 'datetime' && n === 'today') { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+    if (t === 'environment' && n === 'machinename') return COMPUTER;
+    if (t === 'environment' && n === 'username') return this.user;
+    if (t === 'security.principal.windowsidentity' && n === 'getcurrent') { var uname = 'LAB\\' + this.user; return { __type: 'StaticMethod', fn: function () { return { __type: 'Identity', Name: uname, IsAuthenticated: true }; } }; }
+    if (t === 'security.principal.windowsbuiltinrole') return name;
+    if (t === 'io.file' && n === 'exists') { var s = this; return { __type: 'StaticMethod', fn: function (p) { var nd = s.node(p); return !!(nd && nd.type === 'file'); } }; }
+    if (t === 'io.path' && n === 'combine') return { __type: 'StaticMethod', fn: function () { return Array.prototype.slice.call(arguments).map(toStr).join('\\').replace(/\\\\+/g, '\\'); } };
+    if (t === 'string' && n === 'isnullorempty') return { __type: 'StaticMethod', fn: function (x) { return x === null || x === undefined || toStr(x) === ''; } };
+    if (t === 'string' && n === 'empty') return '';
+    throw new PSError('[' + type + ']::' + name + ' is not available in the practice console.', 'unsupported');
+  };
+  Session.prototype.callMethod = function (e) {
+    var self = this;
+    if (e.o.t === 'static' || (e.o.t === 'member' && e.o.o.t === 'typelit')) {
+      var sm = this.evalExpr(e.o);
+      if (sm && sm.__type === 'StaticMethod') return sm.fn.apply(null, e.args.map(function (a) { return self.evalExpr(a); }));
+    }
+    var o = this.evalExpr(e.o), n = e.name.toLowerCase();
+    var args = e.args.map(function (a) { return self.evalExpr(a); });
+    if (n === 'gettype') return { __type: 'TypeInfo', Name: typeName(o).split('.').pop().replace(/^CimInstance#.*/, 'CimInstance'), FullName: typeName(o) };
+    if (n === 'tostring') { if (isDate(o) && args.length) return fmtDate(o, toStr(args[0])); if (typeof o === 'number' && args.length) return formatOp('{0:' + args[0] + '}', [o]); return toStr(o); }
+    if (n === 'equals') return eqVals(o, args[0]);
+    if (isDate(o)) {
+      var unit = { adddays: 86400000, addhours: 3600000, addminutes: 60000, addseconds: 1000, addmilliseconds: 1 }[n];
+      if (unit) return new Date(o.getTime() + Number(args[0]) * unit);
+      if (n === 'addmonths') { var d = new Date(o.getTime()); d.setMonth(d.getMonth() + Number(args[0])); return d; }
+      if (n === 'addyears') { var d2 = new Date(o.getTime()); d2.setFullYear(d2.getFullYear() + Number(args[0])); return d2; }
+      if (n === 'toshortdatestring') return fmtDate(o, 'M/d/yyyy');
+      if (n === 'tolongdatestring') return fmtDate(o, 'dddd, MMMM d, yyyy');
+      if (n === 'subtract') return isDate(args[0]) ? makeTimeSpan(o - args[0]) : new Date(o - args[0].__ms);
+    }
+    if (typeof o === 'string') {
+      var s = o;
+      switch (n) {
+        case 'trim': return s.trim(); case 'trimstart': return s.replace(/^\s+/, ''); case 'trimend': return s.replace(/\s+$/, '');
+        case 'toupper': return s.toUpperCase(); case 'tolower': return s.toLowerCase();
+        case 'contains': return s.indexOf(toStr(args[0])) >= 0;
+        case 'startswith': return s.indexOf(toStr(args[0])) === 0;
+        case 'endswith': return s.length >= toStr(args[0]).length && s.substr(s.length - toStr(args[0]).length) === toStr(args[0]);
+        case 'replace': return s.split(toStr(args[0])).join(toStr(args[1]));
+        case 'split': { var seps = toStr(args[0] === undefined ? ' ' : args[0]).split(''); var re = new RegExp('[' + seps.map(function (c) { return c.replace(/[\]\\^-]/g, '\\$&'); }).join('') + ']'); return s.split(re); }
+        case 'substring': return args.length > 1 ? s.substr(args[0], args[1]) : s.substr(args[0]);
+        case 'indexof': return s.indexOf(toStr(args[0]));
+        case 'padleft': return pad2(s, args[0], true); case 'padright': return pad2(s, args[0], false);
+      }
+    }
+    if (o && o.__hash) {
+      if (n === 'containskey') return Object.prototype.hasOwnProperty.call(o.__data, toStr(args[0]).toLowerCase());
+      if (n === 'add') { var k = toStr(args[0]).toLowerCase(); if (o.__data[k] !== undefined) throw new PSError("Item has already been added. Key in dictionary: '" + args[0] + "'"); o.__data[k] = args[1]; o.__keys[k] = toStr(args[0]); return null; }
+      if (n === 'remove') { delete o.__data[toStr(args[0]).toLowerCase()]; return null; }
+      if (n === 'containsvalue') { var vals = Object.keys(o.__data).map(function (kk) { return o.__data[kk]; }); return vals.some(function (vv) { return eqVals(vv, args[0]); }); }
+    }
+    if (isArr(o)) {
+      if (n === 'contains') return o.some(function (x) { return eqVals(x, args[0], true); });
+      if (n === 'where' || n === 'foreach') {
+        var sb = args[0]; if (!sb || sb.__type !== 'ScriptBlock') throw new PSError('.' + e.name + '() needs a script block, like .' + e.name + '({ $_ }).');
+        var res = [];
+        o.forEach(function (item) { var r = self.runBlockWith(sb, item); if (n === 'where') { if (truthy(unwrap(r))) res.push(item); } else res = res.concat(r); });
+        return res;
+      }
+      if (n === 'indexof') { for (var i = 0; i < o.length; i++) if (eqVals(o[i], args[0])) return i; return -1; }
+    }
+    if (o && o.__type === 'Principal' && n === 'isinrole') return false;
+    if (o && o.__type === 'Service' && (n === 'stop' || n === 'start')) { o.Status = n === 'stop' ? 'Stopped' : 'Running'; return null; }
+    if (o && o.__type === 'Service' && n === 'refresh') return null;
+    if (o && o.__type === 'Cert' && n === 'verify') return o.NotAfter > new Date();
+    if (o && o.__type === 'ScriptBlock' && n === 'invoke') return unwrap(this.execBody(o.body));
+    throw new PSError("Method invocation failed because [" + typeName(o) + "] does not contain a method named '" + e.name + "'.");
+  };
+  function pad2(s, w, left) { s = String(s); while (s.length < w) s = left ? ' ' + s : s + ' '; return s; }
+
+  Session.prototype.evalBin = function (e) {
+    var self = this, op = e.op;
+    if (op === 'and') return truthy(this.evalExpr(e.l)) && truthy(this.evalExpr(e.r));
+    if (op === 'or') return truthy(this.evalExpr(e.l)) || truthy(this.evalExpr(e.r));
+    if (op === 'xor') return truthy(this.evalExpr(e.l)) !== truthy(this.evalExpr(e.r));
+    var l = this.evalExpr(e.l), r = this.evalExpr(e.r);
+    var cs = op.charAt(0) === 'c' && op !== 'contains'; if (op.charAt(0) === 'c' && op !== 'contains') op = op.substr(1); else if (op.charAt(0) === 'i' && op !== 'in' && op !== 'is' && op !== 'isnot') op = op.substr(1);
+    switch (op) {
+      case '+':
+        if (isDate(l) && isTimeSpan(r)) return new Date(l.getTime() + r.__ms);
+        if (typeof l === 'string') return l + toStr(r);
+        if (isArr(l)) return l.concat(isArr(r) ? r : [r]);
+        if (l && l.__hash && r && r.__hash) { var h = newHash(); [l, r].forEach(function (x) { Object.keys(x.__data).forEach(function (k) { h.__data[k] = x.__data[k]; h.__keys[k] = x.__keys[k]; }); }); return h; }
+        if (l === null) return r;
+        return Number(l) + Number(r);
+      case '-':
+        if (isDate(l) && isDate(r)) return makeTimeSpan(l - r);
+        if (isDate(l) && isTimeSpan(r)) return new Date(l.getTime() - r.__ms);
+        return Number(l) - Number(r);
+      case '*':
+        if (typeof l === 'string') return new Array(Math.max(0, Math.round(Number(r))) + 1).join(l);
+        return Number(l) * Number(r);
+      case '/': { var d = Number(r); if (d === 0) throw new PSError('Attempted to divide by zero.'); return Number(l) / d; }
+      case '%': return Number(l) % Number(r);
+      case 'eq': case 'ne': case 'gt': case 'ge': case 'lt': case 'le': case 'like': case 'notlike': case 'match': case 'notmatch': {
+        var test = function (x) {
+          switch (op) {
+            case 'eq': return eqVals(x, r, cs); case 'ne': return !eqVals(x, r, cs);
+            case 'gt': return cmpVals(x, r) > 0; case 'ge': return cmpVals(x, r) >= 0; case 'lt': return cmpVals(x, r) < 0; case 'le': return cmpVals(x, r) <= 0;
+            case 'like': return new RegExp(wildToRe(toStr(r)).source, cs ? '' : 'i').test(toStr(x));
+            case 'notlike': return !new RegExp(wildToRe(toStr(r)).source, cs ? '' : 'i').test(toStr(x));
+            case 'match': case 'notmatch': {
+              var re; try { re = new RegExp(toStr(r), cs ? '' : 'i'); } catch (ex) { throw new PSError('That regular expression pattern is not valid: ' + toStr(r)); }
+              var m = re.exec(toStr(x));
+              if (m && op === 'match' && !isArr(l)) { var mh = newHash(); m.forEach(function (g, gi) { mh.__data[String(gi)] = g; mh.__keys[String(gi)] = String(gi); }); if (m.groups) Object.keys(m.groups).forEach(function (gn) { mh.__data[gn.toLowerCase()] = m.groups[gn]; mh.__keys[gn.toLowerCase()] = gn; }); self.vars['matches'] = mh; }
+              return op === 'match' ? !!m : !m;
+            }
+          }
+        };
+        if (isArr(l)) return l.filter(test);
+        return test(l);
+      }
+      case 'contains': return toArr(l).some(function (x) { return eqVals(x, r); });
+      case 'notcontains': return !toArr(l).some(function (x) { return eqVals(x, r); });
+      case 'in': return toArr(r).some(function (x) { return eqVals(x, l); });
+      case 'notin': return !toArr(r).some(function (x) { return eqVals(x, l); });
+      case 'replace': {
+        var r2 = toStr(this.evalExpr(e.r2)), re2;
+        try { re2 = new RegExp(toStr(r), 'gi'); } catch (ex2) { throw new PSError('That regular expression pattern is not valid: ' + toStr(r)); }
+        var rep = r2.replace(/\$(\d)/g, '$$$1');
+        var f = function (x) { return toStr(x).replace(re2, rep); };
+        return isArr(l) ? l.map(f) : f(l);
+      }
+      case 'join': return toArr(l).map(toStr).join(toStr(r));
+      case 'split': { var re3; try { re3 = new RegExp(toStr(r), 'i'); } catch (ex3) { re3 = toStr(r); } return toStr(l).split(re3); }
+      case 'f': return formatOp(toStr(l), r);
+      case 'is': return typeName(l).toLowerCase().indexOf(toStr(r && r.Name || r).toLowerCase().replace(/^system\./, '')) >= 0;
+    }
+    throw new PSError("The operator -" + e.op + " is not supported in the practice console.", 'unsupported');
+  };
+
+  // ---- statements ----
+  Session.prototype.execBody = function (stmts) {
+    var res = [];
+    for (var i = 0; i < stmts.length; i++) res = res.concat(toArr(this.execStmtCollect(stmts[i])));
+    return res;
+  };
+  Session.prototype.runBlockWith = function (sb, item) {
+    var saved = this.vars['_'];
+    this.vars['_'] = item;
+    try { return this.execBody(sb.body); } finally { this.vars['_'] = saved; }
+  };
+  Session.prototype.loopGuard = function (n) { if (n > 20000) throw new PSError('The loop ran more than 20,000 times, so the practice console stopped it.'); };
+  // Executes a statement and returns its output values (array)
+  Session.prototype.execStmtCollect = function (s) {
+    var self = this;
+    switch (s.t) {
+      case 'assign': {
+        var val = this.evalPipeValue(s.value);
+        if (s.cast) val = this.cast(s.cast, val);
+        var tg = s.target;
+        if (s.op !== '=') {
+          var cur = this.evalExpr(tg);
+          val = this.evalBin({ t: 'bin', op: s.op === '+=' ? '+' : '-', l: { t: 'lit', v: cur }, r: { t: 'lit', v: val } });
+        }
+        if (tg.t === 'var') this.setVar(tg.name, val);
+        else if (tg.t === 'member') setProp(this.evalExpr(tg.o), tg.name, val);
+        else if (tg.t === 'index') {
+          var o = this.evalExpr(tg.o), idx = this.evalExpr(tg.i);
+          if (o && o.__hash) { o.__data[toStr(idx).toLowerCase()] = val; o.__keys[toStr(idx).toLowerCase()] = toStr(idx); }
+          else if (isArr(o)) o[Number(idx) < 0 ? o.length + Number(idx) : Number(idx)] = val;
+        } else throw new PSError('That assignment is not supported in the practice console.', 'unsupported');
+        return [];
+      }
+      case 'if': {
+        for (var i = 0; i < s.clauses.length; i++) {
+          if (truthy(unwrap(this.execPipeline(s.clauses[i].cond)))) return this.execBody(s.clauses[i].body);
+        }
+        return s.elseBody ? this.execBody(s.elseBody) : [];
+      }
+      case 'foreach': {
+        var coll = flat(this.execPipeline(s.coll)), res = [], count = 0;
+        for (var j = 0; j < coll.length; j++) {
+          this.loopGuard(++count);
+          this.setVar(s.v, coll[j]);
+          try { res = res.concat(this.execBody(s.body)); } catch (ex) { if (ex instanceof BreakSignal) break; if (ex instanceof ContinueSignal) continue; throw ex; }
+        }
+        return res;
+      }
+      case 'for': {
+        var out = [], c = 0;
+        if (s.init) this.execStmtCollect(s.init);
+        while (!s.cond || truthy(unwrap(this.execPipeline(s.cond)))) {
+          this.loopGuard(++c);
+          try { out = out.concat(this.execBody(s.body)); } catch (ex2) { if (ex2 instanceof BreakSignal) break; if (!(ex2 instanceof ContinueSignal)) throw ex2; }
+          if (s.step) this.execStmtCollect(s.step);
+        }
+        return out;
+      }
+      case 'while': case 'do': {
+        var o2 = [], c2 = 0, first = s.t === 'do';
+        for (;;) {
+          if (!first) { var cv = truthy(unwrap(this.execPipeline(s.cond))); if (s.until ? cv : !cv) break; }
+          first = false;
+          this.loopGuard(++c2);
+          try { o2 = o2.concat(this.execBody(s.body)); } catch (ex3) { if (ex3 instanceof BreakSignal) break; if (!(ex3 instanceof ContinueSignal)) throw ex3; }
+          if (s.t === 'do') { var cv2 = truthy(unwrap(this.execPipeline(s.cond))); if (s.until ? cv2 : !cv2) break; }
+        }
+        return o2;
+      }
+      case 'switch': {
+        var items = flat(toArr(this.evalPipeValue(s.value))), outS = [], self2 = this, stop = false;
+        for (var si = 0; si < items.length && !stop; si++) {
+          var item = items[si], matched = false, skipRest = false;
+          for (var ci = 0; ci < s.clauses.length && !skipRest; ci++) {
+            var cl = s.clauses[ci], ok;
+            if (cl.pat.t === 'sb') ok = truthy(unwrap(this.runBlockWith({ body: cl.pat.body }, item)));
+            else {
+              var pv = this.evalExpr(cl.pat);
+              if (s.flags.wildcard) ok = wildToRe(toStr(pv)).test(toStr(item));
+              else if (s.flags.regex) { try { ok = new RegExp(toStr(pv), s.flags.casesensitive ? '' : 'i').test(toStr(item)); } catch (rx) { throw new PSError('That regular expression pattern is not valid: ' + toStr(pv)); } }
+              else ok = eqVals(item, pv, s.flags.casesensitive);
+            }
+            if (ok) {
+              matched = true;
+              try { outS = outS.concat(this.runBlockWith({ body: cl.body }, item)); }
+              catch (sx) { if (sx instanceof BreakSignal) { stop = true; skipRest = true; } else if (sx instanceof ContinueSignal) { skipRest = true; } else throw sx; }
+            }
+          }
+          if (!matched && s.def && !stop) {
+            try { outS = outS.concat(this.runBlockWith({ body: s.def }, item)); } catch (dx) { if (dx instanceof BreakSignal) stop = true; else if (!(dx instanceof ContinueSignal)) throw dx; }
+          }
+        }
+        return outS;
+      }
+      case 'param': {
+        var selfP = this;
+        s.params.forEach(function (pp) {
+          var val = pp.dflt ? selfP.evalExpr(pp.dflt) : (pp.type && /^switch$/i.test(pp.type) ? false : null);
+          if (pp.type && !/^switch$/i.test(pp.type) && val !== null) val = selfP.cast(pp.type, val);
+          selfP.setVar(pp.name, val);
+        });
+        return [];
+      }
+      case 'break': throw new BreakSignal();
+      case 'continue': throw new ContinueSignal();
+      case 'return': { var rs = new ReturnSignal(); rs.value = s.value ? this.execPipeline(s.value) : []; throw rs; }
+      case 'pipe': return this.execPipeline(s);
+    }
+    throw new PSError('That statement is not supported in the practice console.', 'unsupported');
+  };
+  // literal node for computed values
+  var _origEval = Session.prototype.evalExpr;
+  Session.prototype.evalExpr = function (e) { if (e.t === 'lit') return e.v; return _origEval.call(this, e); };
+
+  Session.prototype.execPipeline = function (p) {
+    if (p.t !== 'pipe') return toArr(this.evalExpr(p));
+    var input = null, self = this;
+    for (var i = 0; i < p.elems.length; i++) {
+      var el = p.elems[i];
+      if (el.t === 'expr') {
+        if (i > 0) throw new PSError('Expressions are only allowed as the first element of a pipeline.');
+        var v = this.evalExpr(el.e);
+        input = (el.e.t === 'paren' || el.e.t === 'arrsub' || el.e.t === 'var' || el.e.t === 'range' || el.e.t === 'array' || el.e.t === 'sub' || el.e.t === 'member' || el.e.t === 'call' || el.e.t === 'index' || el.e.t === 'static') ? flat(toArr(v)) : (v === null ? [] : [v]);
+        if (el.e.t === 'var' && v === null) input = [];
+        if (v && v.__hash) input = [v];
+      } else if (el.t === 'stmt') {
+        input = this.execStmtCollect(el.s);
+      } else {
+        input = this.runCommand(el, input, i === 0);
+      }
+    }
+    if (p.redirect) {
+      var target = this.evalExpr(p.redirect);
+      this.writeFile(target, formatValues(this, input).map(function (x) { return x.text; }).join('\r\n') + '\r\n', false);
+      return [];
+    }
+    return input || [];
+  };
+
+  // ---- argument binding ----
+  function Bound(args, session, aliases) {
+    this.named = {}; this.pos = []; this.raw = args;
+    var self = this;
+    args.forEach(function (a) {
+      if (a.name === null) { self.pos.push(a.value); return; }
+      var nm = a.name.toLowerCase();
+      if (aliases && aliases[nm]) nm = aliases[nm];
+      self.named[nm] = a.value;
+    });
+    this.session = session;
+  }
+  Bound.prototype.has = function (n) { return this.findKey(n) !== null; };
+  Bound.prototype.findKey = function (n) {
+    n = n.toLowerCase(); if (this.named[n] !== undefined) return n;
+    var keys = Object.keys(this.named);
+    for (var i = 0; i < keys.length; i++) if (n.indexOf(keys[i]) === 0 && keys[i].length >= 2) return keys[i]; // allow abbreviations like -Desc
+    return null;
+  };
+  Bound.prototype.get = function (n, posIndex) {
+    var k = this.findKey(n);
+    if (k !== null) return this.session.evalExpr(this.named[k]);
+    if (posIndex !== undefined && this.pos[posIndex] !== undefined) return this.session.evalExpr(this.pos[posIndex]);
+    return undefined;
+  };
+  Bound.prototype.node = function (n, posIndex) {
+    var k = this.findKey(n);
+    if (k !== null) return this.named[k];
+    if (posIndex !== undefined) return this.pos[posIndex];
+    return undefined;
+  };
+  Bound.prototype.sw = function (n) { var v = this.get(n); return v !== undefined && truthy(v); };
+
+  Session.prototype.runCommand = function (el, input, isFirst) {
+    var name = el.name, lname = name.toLowerCase();
+    // run a .ps1 from the pretend file system
+    if (/\.ps1$/i.test(name)) {
+      var nd = this.node(name);
+      if (!nd && !/[\\\/]/.test(name)) throw new PSError("The term '" + name + "' is not recognized as the name of a cmdlet, function, script file, or operable program.\nSuggestion: The command " + name + " was not found, but does exist in the current location. PowerShell does not load commands from the current location by default. If you trust this command, instead type: \".\\" + name + "\".");
+      if (!nd) throw new PSError("The term '" + name + "' is not recognized as the name of a cmdlet, function, script file, or operable program.");
+      if (this.depth > 5) throw new PSError('Scripts are calling each other too deeply.');
+      this.depth++;
+      try { return this.runSub(nd.content); } catch (ex) { if (ex instanceof ReturnSignal) return ex.value || []; throw ex; } finally { this.depth--; }
+    }
+    if (ALIASES[lname]) { name = ALIASES[lname]; lname = name.toLowerCase(); }
+    var cmd = COMMANDS[lname];
+    if (!cmd) {
+      if (UNSUPPORTED.indexOf(lname) >= 0 || UNSUPPORTED.indexOf(lname.replace(/\.exe$/, '')) >= 0) throw new PSError(name + " works in real PowerShell, but not in this practice console. Try it on your lab machine.", 'unsupported');
+      throw new PSError("The term '" + name + "' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.");
+    }
+    var b = new Bound(el.args, this, cmd.paramAliases);
+    var ctx = { errorAction: b.has('ErrorAction') ? toStr(b.get('ErrorAction')) : 'Continue', errorVariable: b.has('ErrorVariable') ? toStr(b.get('ErrorVariable')).replace(/^\+/, '') : null };
+    if (ctx.errorVariable) this.vars[ctx.errorVariable.toLowerCase()] = [];
+    var res = cmd.impl.call(this, b, input === null ? null : flat(input), ctx);
+    return res === undefined || res === null ? [] : toArr(res);
+  };
+
+  // ======================================================================
+  //  Output formatting
+  // ======================================================================
+  var DEFAULT_PROPS = {
+    Service: ['Status', 'Name', 'DisplayName'], Process: ['Handles', 'Name', 'Id', 'CPU', 'WorkingSet'], FileInfo: ['Mode', 'LastWriteTime', 'Length', 'Name'],
+    DirectoryInfo: ['Mode', 'LastWriteTime', 'Length', 'Name'], Cert: ['Thumbprint', 'Subject'], FileHash: ['Algorithm', 'Hash', 'Path'],
+    CommandInfo: ['CommandType', 'Name', 'Version', 'Source'], Alias: ['CommandType', 'Name', 'Version', 'Source'], PSDrive: ['Name', 'Used (GB)', 'Free (GB)', 'Provider', 'Root'],
+    EnvVar: ['Name', 'Value'], Verb: ['Verb', 'AliasPrefix', 'Group'], Member: ['Name', 'MemberType', 'Definition'], PolicyScope: ['Scope', 'ExecutionPolicy'],
+    OS: ['SystemDirectory', 'Organization', 'BuildNumber', 'RegisteredUser', 'SerialNumber', 'Version'], Disk: ['DeviceID', 'DriveType', 'ProviderName', 'VolumeName', 'Size', 'FreeSpace'],
+    TypeInfo: ['IsPublic', 'IsSerial', 'Name', 'BaseType'], Version: ['Major', 'Minor', 'Build', 'Revision'], GroupInfo: ['Count', 'Name', 'Group'], MatchInfo: null,
+    ErrorRecord: null, TimeSpan: null, MeasureInfo: null, Principal: null, Identity: null, ScriptBlock: null
+  };
+  var LIST_TYPES = { TimeSpan: ['Days', 'Hours', 'Minutes', 'Seconds', 'Milliseconds', 'Ticks', 'TotalDays', 'TotalHours', 'TotalMinutes', 'TotalSeconds', 'TotalMilliseconds'],
+    MeasureInfo: ['Count', 'Average', 'Sum', 'Maximum', 'Minimum', 'Property'] };
+
+  function cellStr(v) {
+    if (v === null || v === undefined) return '';
+    if (isArr(v)) return '{' + v.map(cellStr).join(', ') + '}';
+    if (isDate(v)) return fmtDate(v);
+    if (v && v.__type === 'Version') return v.Major + '.' + v.Minor + '.' + v.Build + '.' + v.Revision;
+    if (typeof v === 'number') return numStr(v);
+    return toStr(v).replace(/\n/g, ' ');
+  }
+  function propsFor(o) {
+    if (o.__selected) return o.__selected;
+    if (o.__type && DEFAULT_PROPS[o.__type]) return DEFAULT_PROPS[o.__type];
+    if (o.__type && LIST_TYPES[o.__type]) return LIST_TYPES[o.__type];
+    return propKeys(o);
+  }
+  function displayVal(o, p) {
+    if (o.__type === 'Process' && p === 'WorkingSet' && !o.__selected) return Math.round(o.WorkingSet / 1024);
+    return getProp(o, p);
+  }
+  function renderTable(objs, props, opts) {
+    opts = opts || {};
+    var headers = props.map(function (p) { return (typeof p === 'object') ? p.label : p; });
+    if (objs.length && objs[0].__type === 'Process' && !objs[0].__selected) headers = headers.map(function (h) { return h === 'WorkingSet' ? 'WS(K)' : h; });
+    var rows = objs.map(function (o) { return props.map(function (p) { return cellStr(typeof p === 'object' ? p.get(o) : displayVal(o, p)); }); });
+    var numeric = props.map(function (p, ci) { return rows.length > 0 && rows.every(function (r) { return r[ci] === '' || /^-?[\d,.]+$/.test(r[ci]); }); });
+    var widths = headers.map(function (h, ci) {
+      var w = h.length; rows.forEach(function (r) { w = Math.max(w, r[ci].length); });
+      var cap = opts.autosize ? 120 : (ci === headers.length - 1 ? 80 : 64);
+      return Math.min(w, cap);
+    });
+    function fit(s, w, right) { if (s.length > w) s = s.substr(0, Math.max(0, w - 3)) + '...'; while (s.length < w) s = right ? ' ' + s : s + ' '; return s; }
+    var lines = [];
+    lines.push(headers.map(function (h, ci) { return fit(h, widths[ci], numeric[ci]); }).join(' ').replace(/\s+$/, ''));
+    lines.push(headers.map(function (h, ci) { var d = new Array(Math.min(h.length, widths[ci]) + 1).join('-'); return fit(d, widths[ci], numeric[ci]); }).join(' ').replace(/\s+$/, ''));
+    rows.forEach(function (r) { lines.push(r.map(function (c, ci) { return fit(c, widths[ci], numeric[ci]); }).join(' ').replace(/\s+$/, '')); });
+    return lines;
+  }
+  function renderList(objs, props) {
+    var lines = [];
+    objs.forEach(function (o) {
+      var ps = props || propsFor(o);
+      if (ps === null) ps = propKeys(o);
+      var w = 0; ps.forEach(function (p) { w = Math.max(w, (typeof p === 'object' ? p.label : p).length); });
+      lines.push('');
+      ps.forEach(function (p) {
+        var label = typeof p === 'object' ? p.label : p;
+        var v = typeof p === 'object' ? p.get(o) : getProp(o, p);
+        while (label.length < w) label += ' ';
+        lines.push(label + ' : ' + cellStr(v));
+      });
+    });
+    lines.push('');
+    return lines;
+  }
+  function formatValues(session, values) {
+    var out = [], i = 0;
+    values = flat(values);
+    while (i < values.length) {
+      var v = values[i];
+      if (v && v.__formatted) { v.lines.forEach(function (l) { out.push({ text: l, cls: 'out' }); }); i++; continue; }
+      if (!isObj(v) || v.__type === 'Typelit') {
+        if (v && v.__type === 'Typelit') { out.push({ text: v.Name, cls: 'out' }); i++; continue; }
+        if (v !== null && v !== undefined) out.push({ text: toStr(v), cls: 'out' });
+        i++; continue;
+      }
+      if (v.__hash) {
+        var keys = Object.keys(v.__data);
+        var rows = keys.map(function (k) { return { Name: v.__keys[k], Value: v.__data[k] }; });
+        out.push({ text: '', cls: 'out' });
+        renderTable(rows, ['Name', 'Value']).forEach(function (l) { out.push({ text: l, cls: 'out' }); });
+        out.push({ text: '', cls: 'out' }); i++; continue;
+      }
+      // group consecutive objects of the same shape
+      var sig = (v.__type || '') + '|' + propsFor(v).join(','), j = i, group = [];
+      while (j < values.length && isObj(values[j]) && !values[j].__hash && !values[j].__formatted && ((values[j].__type || '') + '|' + propsFor(values[j]).join(',')) === sig) { group.push(values[j]); j++; }
+      var props = propsFor(v);
+      var lines;
+      if (v.__type === 'MatchInfo') lines = group.map(function (m) { return m.__line; });
+      else if (v.__type === 'ErrorRecord') lines = group.map(function (m) { return m.__msg; });
+      else if (v.__type === 'ScriptBlock') lines = group.map(function () { return '(script block)'; });
+      else if (LIST_TYPES[v.__type] || props.length > 4 && !(DEFAULT_PROPS[v.__type])) lines = renderList(group, props);
+      else if (v.__type === 'FileInfo' || v.__type === 'DirectoryInfo') {
+        lines = []; var k = 0;
+        while (k < group.length) {
+          var parent = group[k].__parent, sub = [];
+          while (k < group.length && group[k].__parent === parent) { sub.push(group[k]); k++; }
+          lines.push(''); lines.push('    Directory: ' + parent); lines.push('');
+          lines = lines.concat(renderTable(sub, [ 'Mode', { label: 'LastWriteTime', get: function (o) { return fmtDate(o.LastWriteTime, 'M/d/yyyy   h:mm tt'); } },
+            { label: 'Length', get: function (o) { return o.__type === 'FileInfo' ? o.Length : ''; } }, 'Name']));
+        }
+        lines.push('');
+      } else if (v.__type === 'Cert') {
+        lines = ['', '   PSParentPath: Microsoft.PowerShell.Security\\Certificate::LocalMachine\\My', ''].concat(renderTable(group, props, { autosize: true })).concat(['']);
+      } else {
+        lines = [''].concat(renderTable(group, props)).concat(['']);
+      }
+      lines.forEach(function (l) { out.push({ text: l, cls: 'out' }); });
+      i = j;
+    }
+    return out;
+  }
+
+  // ======================================================================
+  //  Commands
+  // ======================================================================
+  function def(name, synopsis, impl, extra) {
+    var m = /^([A-Za-z]+)-(.+)$/.exec(name);
+    var c = { name: name, synopsis: synopsis, impl: impl, verb: m ? m[1] : '', noun: m ? m[2] : name };
+    if (extra) for (var k in extra) c[k] = extra[k];
+    COMMANDS[name.toLowerCase()] = c;
+  }
+  function needInput(input, name) { if (input === null) throw new PSError(name + ' needs input from the pipeline. Put a command and | in front of it.'); }
+  function sbOf(v, name) { if (!v || v.__type !== 'ScriptBlock') throw new PSError(name + ' needs a script block in { }.'); return v; }
+  function selectProps(session, b, posIndex) {
+    var raw = b.get('Property', posIndex);
+    if (raw === undefined) return null;
+    return toArr(raw).map(function (p) {
+      if (p && p.__hash) {
+        var label = toStr(p.__data['name'] !== undefined ? p.__data['name'] : (p.__data['n'] !== undefined ? p.__data['n'] : p.__data['label'] !== undefined ? p.__data['label'] : p.__data['l']));
+        var ex = p.__data['expression'] || p.__data['e'];
+        return { label: label, get: function (o) { if (ex && ex.__type === 'ScriptBlock') return unwrap(session.runBlockWith(ex, o)); return getProp(o, toStr(ex)); } };
+      }
+      if (p && p.__type === 'ScriptBlock') return { label: '', get: function (o) { return unwrap(session.runBlockWith(p, o)); }, sb: true };
+      return toStr(p);
+    });
+  }
+  function expandStar(props, objs) {
+    var out = [];
+    props.forEach(function (p) {
+      if (typeof p === 'string' && /[*?]/.test(p)) {
+        var re = wildToRe(p), seen = {};
+        objs.forEach(function (o) { if (isObj(o)) propKeys(o).forEach(function (k) { if (re.test(k) && !seen[k]) { seen[k] = 1; out.push(k); } }); });
+      } else out.push(p);
+    });
+    return out;
+  }
+
+  def('Get-Service', 'Gets the services on the computer.', function (b) {
+    var names = b.get('Name', 0), self = this;
+    if (names === undefined) return this.services.slice();
+    var out = [];
+    toArr(names).forEach(function (n) {
+      var re = wildToRe(n), m = self.services.filter(function (s) { return re.test(s.Name) || re.test(s.DisplayName) && /[*?]/.test(n); });
+      if (!m.length && !/[*?]/.test(n)) self.nonTerm("Get-Service : Cannot find any service with service name '" + n + "'.");
+      out = out.concat(m);
+    });
+    return out;
+  }, { examples: ['Get-Service', 'Get-Service -Name Spooler', "Get-Service | Where-Object Status -eq 'Running'"] });
+
+  function svcAction(action, newStatus) {
+    return function (b, input) {
+      var self = this, targets = input || [], names = b.get('Name', 0);
+      if (names !== undefined) targets = targets.concat(toArr(names).map(function (n) { var s = self.services.filter(function (x) { return wildToRe(n).test(x.Name); }); if (!s.length) self.nonTerm("Cannot find any service with service name '" + n + "'."); return s; }));
+      targets = flat(targets).filter(function (t) { return t && t.__type === 'Service'; });
+      targets.forEach(function (s) {
+        if (b.sw('WhatIf')) self.emitText('What if: Performing the operation "' + action + '" on target "' + s.DisplayName + ' (' + s.Name + ')".', 'out');
+        else s.Status = newStatus;
+      });
+      return b.sw('PassThru') ? targets : [];
+    };
+  }
+  def('Stop-Service', 'Stops one or more running services.', svcAction('Stop-Service', 'Stopped'));
+  def('Start-Service', 'Starts one or more stopped services.', svcAction('Start-Service', 'Running'));
+  def('Restart-Service', 'Stops and then starts one or more services.', svcAction('Restart-Service', 'Running'));
+
+  def('Get-Process', 'Gets the processes that are running on the computer.', function (b) {
+    var names = b.get('Name', 0), self = this;
+    if (names === undefined) return this.processes.slice();
+    var out = [];
+    toArr(names).forEach(function (n) { var m = self.processes.filter(function (p) { return wildToRe(n).test(p.Name); }); if (!m.length && !/[*?]/.test(n)) self.nonTerm("Get-Process : Cannot find a process with the name \"" + n + "\"."); out = out.concat(m); });
+    return out;
+  });
+  def('Stop-Process', 'Stops one or more running processes.', function (b, input) {
+    var self = this, t = input || [];
+    var names = b.get('Name', 0); if (names !== undefined) t = t.concat(this.processes.filter(function (p) { return toArr(names).some(function (n) { return wildToRe(n).test(p.Name); }); }));
+    t.forEach(function (p) { if (b.sw('WhatIf')) self.emitText('What if: Performing the operation "Stop-Process" on target "' + p.Name + ' (' + p.Id + ')".'); else self.processes = self.processes.filter(function (x) { return x !== p; }); });
+    return [];
+  });
+
+  def('Get-Date', 'Gets the current date and time.', function (b) {
+    var d = b.has('Date') ? this.cast('datetime', b.get('Date')) : (b.pos[0] ? this.cast('datetime', b.get('x', 0)) : new Date());
+    if (b.has('Format')) return fmtDate(d, toStr(b.get('Format')));
+    return d;
+  }, { examples: ['Get-Date', "Get-Date -Format 'yyyy-MM-dd'", '(Get-Date).AddDays(30)'] });
+
+  def('Write-Output', 'Sends objects to the pipeline.', function (b, input) {
+    var vals = []; b.pos.forEach(function (p) { vals.push(this.evalExpr(p)); }, this);
+    if (b.has('InputObject')) vals.push(b.get('InputObject'));
+    return (input || []).concat(flat(vals));
+  });
+  def('Write-Host', 'Writes text to the screen.', function (b) {
+    var parts = []; b.pos.forEach(function (p) { parts.push(toStr(this.evalExpr(p))); }, this);
+    if (b.has('Object')) parts.push(toStr(b.get('Object')));
+    var cls = 'out'; if (b.has('ForegroundColor')) cls = 'host-' + toStr(b.get('ForegroundColor')).toLowerCase();
+    this.emitText(parts.join(' '), cls); return [];
+  });
+  def('Write-Warning', 'Writes a warning message.', function (b) { this.warn(toStr(b.get('Message', 0))); return []; });
+  def('Write-Verbose', 'Writes text to the verbose stream.', function () { return []; });
+  def('Write-Error', 'Writes an error.', function (b) { this.nonTerm(toStr(b.get('Message', 0))); return []; });
+  def('Clear-Host', 'Clears the screen.', function () { this.out = [{ text: '', cls: 'clear' }]; return []; });
+  def('Start-Sleep', 'Waits for a number of seconds.', function () { return []; });
+  def('Out-Null', 'Hides the output instead of sending it down the pipeline.', function () { return []; });
+  def('Out-Host', 'Sends output to the screen.', function (b, input) { return input; });
+  def('Out-String', 'Turns objects into text.', function (b, input) { return formatValues(this, input || []).map(function (l) { return l.text; }).join('\n'); });
+
+  def('Where-Object', 'Selects objects from a collection based on their property values.', function (b, input) {
+    needInput(input, 'Where-Object');
+    var self = this;
+    var fs = b.get('FilterScript', 0);
+    if (fs && fs.__type === 'ScriptBlock') return input.filter(function (o) { return truthy(unwrap(self.runBlockWith(fs, o))); });
+    // simplified syntax: Where-Object Property -op Value
+    var prop = b.pos[0] ? toStr(this.evalExpr(b.pos[0])) : (b.has('Property') ? toStr(b.get('Property')) : null);
+    var ops = ['eq','ne','gt','ge','lt','le','like','notlike','match','notmatch','contains','notcontains','in','notin','ceq','cne','clike','cmatch'];
+    var opName = null; Object.keys(b.named).forEach(function (k) { if (ops.indexOf(k) >= 0) opName = k; });
+    if (!prop) throw new PSError('Where-Object needs a test, like Where-Object Status -eq \'Running\' or Where-Object { $_.Status -eq \'Running\' }.');
+    if (!opName) return input.filter(function (o) { return truthy(getProp(o, prop)); });
+    var val = this.evalExpr(b.named[opName]);
+    return input.filter(function (o) { return truthy(self.evalBin({ t: 'bin', op: opName, l: { t: 'lit', v: getProp(o, prop) }, r: { t: 'lit', v: val } })); });
+  });
+  def('ForEach-Object', 'Runs a script block once for each item in the pipeline.', function (b, input) {
+    needInput(input, 'ForEach-Object');
+    var self = this, sb = b.get('Process', 0), out = [];
+    if (sb && sb.__type === 'ScriptBlock') { input.forEach(function (o) { out = out.concat(self.runBlockWith(sb, o)); }); return out; }
+    if (b.pos[0]) { var pn = toStr(this.evalExpr(b.pos[0])); return input.map(function (o) { return getProp(o, pn); }); }
+    if (b.has('MemberName')) { var mn = toStr(b.get('MemberName')); return input.map(function (o) { return getProp(o, mn); }); }
+    throw new PSError('ForEach-Object needs a script block, like ForEach-Object { $_.Name }.');
+  });
+  def('Select-Object', 'Selects objects or object properties.', function (b, input) {
+    needInput(input, 'Select-Object');
+    var items = input.slice();
+    if (b.sw('Unique')) { var seen = {}; items = items.filter(function (x) { var k = toStr(x).toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; }); }
+    if (b.has('Skip')) items = items.slice(Number(b.get('Skip')));
+    if (b.has('First')) items = items.slice(0, Number(b.get('First')));
+    if (b.has('Last')) items = items.slice(Math.max(0, items.length - Number(b.get('Last'))));
+    if (b.has('Index')) { var idx = toArr(b.get('Index')); items = idx.map(function (i) { return items[i]; }).filter(function (x) { return x !== undefined; }); }
+    if (b.has('ExpandProperty')) { var ep = toStr(b.get('ExpandProperty')); return flat(items.map(function (o) { var v = getProp(o, ep); if (v === null && !(o && typeof o === 'object')) throw new PSError("Property \"" + ep + "\" cannot be found."); return v; })); }
+    var props = selectProps(this, b, 0);
+    if (!props) return items;
+    props = expandStar(props, items);
+    var self = this;
+    return items.map(function (o) {
+      var n = { __type: 'Selected', __selected: [] };
+      props.forEach(function (p) {
+        var label = typeof p === 'object' ? p.label : p;
+        var v = typeof p === 'object' ? p.get(o) : getProp(o, p);
+        if (typeof p !== 'object') { if (isObj(o)) { var real = propKeys(o).filter(function (k) { return k.toLowerCase() === p.toLowerCase(); })[0]; if (real) label = real; } }
+        n[label] = v; n.__selected.push(label);
+      });
+      return n;
+    });
+  });
+  def('Sort-Object', 'Sorts objects by property values.', function (b, input) {
+    needInput(input, 'Sort-Object');
+    var props = selectProps(this, b, 0), desc = b.sw('Descending'), items = input.slice();
+    var keyFns = props ? props.map(function (p) { return typeof p === 'object' ? p.get : function (o) { return getProp(o, p); }; }) : [function (o) { return o; }];
+    items.sort(function (x, y) {
+      for (var i = 0; i < keyFns.length; i++) {
+        var a = keyFns[i](x), c = keyFns[i](y);
+        var r = (a === null || a === undefined) ? ((c === null || c === undefined) ? 0 : -1) : (c === null || c === undefined) ? 1 : cmpVals(a, c);
+        if (r !== 0) return desc ? -r : r;
+      }
+      return 0;
+    });
+    if (b.sw('Unique')) { var seen = {}; items = items.filter(function (x) { var k = toStr(keyFns[0](x)).toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; }); }
+    return items;
+  });
+  def('Measure-Object', 'Counts objects, or adds up numeric property values.', function (b, input) {
+    input = input || [];
+    var prop = b.get('Property', 0);
+    var res = { __type: 'MeasureInfo', Count: 0, Average: null, Sum: null, Maximum: null, Minimum: null, Property: prop ? toStr(prop) : null };
+    var vals = prop ? input.map(function (o) { return getProp(o, toStr(prop)); }).filter(function (v) { return v !== null && v !== undefined; }) : input;
+    res.Count = vals.length;
+    var nums = vals.map(Number).filter(function (n) { return !isNaN(n); });
+    if (b.sw('Sum')) res.Sum = nums.reduce(function (a, c) { return a + c; }, 0);
+    if (b.sw('Average')) res.Average = nums.length ? nums.reduce(function (a, c) { return a + c; }, 0) / nums.length : null;
+    if (b.sw('Maximum')) res.Maximum = nums.length ? Math.max.apply(null, nums) : null;
+    if (b.sw('Minimum')) res.Minimum = nums.length ? Math.min.apply(null, nums) : null;
+    return res;
+  });
+  def('Group-Object', 'Groups objects that have the same value for a property.', function (b, input) {
+    needInput(input, 'Group-Object');
+    var prop = toStr(b.get('Property', 0)), groups = {}, order = [];
+    input.forEach(function (o) { var k = toStr(getProp(o, prop)); if (!groups[k.toLowerCase()]) { groups[k.toLowerCase()] = { __type: 'GroupInfo', Count: 0, Name: k, Group: [] }; order.push(k.toLowerCase()); } groups[k.toLowerCase()].Count++; groups[k.toLowerCase()].Group.push(o); });
+    return order.map(function (k) { return groups[k]; });
+  });
+  def('Format-Table', 'Formats the output as a table.', function (b, input) {
+    needInput(input, 'Format-Table');
+    var props = selectProps(this, b, 0);
+    var items = input.filter(function (x) { return x !== null && x !== undefined; });
+    if (!items.length) return [];
+    if (!isObj(items[0])) return { __formatted: true, lines: items.map(toStr) };
+    props = props ? expandStar(props, items) : propsFor(items[0]);
+    return { __formatted: true, lines: [''].concat(renderTable(items, props, { autosize: b.sw('AutoSize') })).concat(['']) };
+  });
+  def('Format-List', 'Formats the output as a list of properties, one per line.', function (b, input) {
+    needInput(input, 'Format-List');
+    var props = selectProps(this, b, 0), items = input.filter(function (x) { return x !== null && x !== undefined; });
+    if (!items.length) return [];
+    if (!isObj(items[0])) return { __formatted: true, lines: items.map(toStr) };
+    var lines = [];
+    items.forEach(function (o) {
+      var ps = props ? expandStar(props, [o]) : (o.__type === 'Service' ? ['Name', 'DisplayName', 'Status', 'ServiceType', 'StartType'] : (o.__type === 'Cert' ? ['Subject', 'Issuer', 'Thumbprint', 'FriendlyName', 'NotBefore', 'NotAfter'] : propsFor(o)));
+      lines = lines.concat(renderList([o], ps).slice(0, -1));
+    });
+    lines.push('');
+    return { __formatted: true, lines: lines };
+  });
+
+  def('Get-Member', 'Gets the properties and methods of objects.', function (b, input) {
+    needInput(input, 'Get-Member');
+    var mt = b.has('MemberType') ? toStr(b.get('MemberType')).toLowerCase() : null, out = [], seen = {}, self = this;
+    flat(input).forEach(function (o) {
+      var tn = typeName(o); if (seen[tn]) return; seen[tn] = 1;
+      var members = memberList(o);
+      if (mt) members = members.filter(function (m) { return m.MemberType.toLowerCase().indexOf(mt) >= 0 || (mt === 'property' && /property$/i.test(m.MemberType)); });
+      out.push({ __formatted: true, lines: ['', '   TypeName: ' + tn, ''].concat(renderTable(members.map(function (m) { m.__type = 'Member'; return m; }), ['Name', 'MemberType', 'Definition'])).concat(['']) });
+    });
+    return out;
+  });
+  function memberList(o) {
+    var ms = [];
+    function P(name, type, def, mtype) { ms.push({ Name: name, MemberType: mtype || 'Property', Definition: type + ' ' + name + ' ' + (def || '{get;}') }); }
+    function M(name, def) { ms.push({ Name: name, MemberType: 'Method', Definition: def }); }
+    if (typeof o === 'string') { M('Contains', 'bool Contains(string value)'); M('EndsWith', 'bool EndsWith(string value)'); M('IndexOf', 'int IndexOf(string value)'); M('Replace', 'string Replace(string oldValue, string newValue)'); M('Split', 'string[] Split(char[] separator)'); M('StartsWith', 'bool StartsWith(string value)'); M('Substring', 'string Substring(int startIndex, int length)'); M('ToLower', 'string ToLower()'); M('ToUpper', 'string ToUpper()'); M('Trim', 'string Trim()'); P('Length', 'int'); return ms; }
+    if (typeof o === 'number') { M('CompareTo', 'int CompareTo(int value)'); M('Equals', 'bool Equals(int obj)'); M('GetType', 'type GetType()'); M('ToString', 'string ToString(string format)'); return ms; }
+    if (isDate(o)) { ['AddDays', 'AddHours', 'AddMinutes', 'AddMonths', 'AddSeconds', 'AddYears'].forEach(function (m) { M(m, 'datetime ' + m + '(double value)'); }); M('Subtract', 'timespan Subtract(datetime value)'); M('ToLongDateString', 'string ToLongDateString()'); M('ToShortDateString', 'string ToShortDateString()'); M('ToString', 'string ToString(string format)'); ['Date', 'Day', 'DayOfWeek', 'DayOfYear', 'Hour', 'Minute', 'Month', 'Second', 'Year'].forEach(function (p) { P(p, 'int'); }); return ms; }
+    if (o && o.__type === 'Service') { ['Close', 'Continue', 'Pause', 'Refresh', 'Start', 'Stop', 'WaitForStatus'].forEach(function (m) { M(m, 'void ' + m + '()'); }); P('Name', 'string', '{get;set;}', 'AliasProperty'); P('CanStop', 'bool'); P('DisplayName', 'string', '{get;set;}'); P('MachineName', 'string', '{get;set;}'); P('ServiceName', 'string', '{get;set;}'); P('StartType', 'System.ServiceProcess.ServiceStartMode'); P('Status', 'System.ServiceProcess.ServiceControllerStatus'); return ms; }
+    if (o && o.__type === 'Process') { ['Kill', 'Refresh', 'WaitForExit'].forEach(function (m) { M(m, 'void ' + m + '()'); }); P('Name', 'string', '', 'AliasProperty'); P('CPU', 'double', '{get=$this.TotalProcessorTime.TotalSeconds;}', 'ScriptProperty'); P('Handles', 'int'); P('Id', 'int'); P('ProcessName', 'string'); P('StartTime', 'datetime'); P('WorkingSet', 'long'); return ms; }
+    if (o && o.__type === 'Cert') { ['Verify', 'GetNameInfo', 'Export'].forEach(function (m) { M(m, 'bool ' + m + '()'); }); P('FriendlyName', 'string', '{get;set;}'); P('HasPrivateKey', 'bool'); P('Issuer', 'string'); P('NotAfter', 'datetime'); P('NotBefore', 'datetime'); P('SerialNumber', 'string'); P('Subject', 'string'); P('Thumbprint', 'string'); return ms; }
+    if (o && (o.__type === 'FileInfo' || o.__type === 'DirectoryInfo')) { ['CopyTo', 'Delete', 'MoveTo', 'Refresh'].forEach(function (m) { M(m, 'void ' + m + '()'); }); propKeys(o).forEach(function (k) { P(k, isDate(o[k]) ? 'datetime' : typeof o[k] === 'number' ? 'long' : typeof o[k] === 'boolean' ? 'bool' : 'string'); }); return ms; }
+    if (o && o.__hash) { M('Add', 'void Add(Object key, Object value)'); M('ContainsKey', 'bool ContainsKey(Object key)'); M('Remove', 'void Remove(Object key)'); P('Count', 'int'); P('Keys', 'ICollection'); P('Values', 'ICollection'); return ms; }
+    if (isObj(o)) { M('Equals', 'bool Equals(System.Object obj)'); M('GetType', 'type GetType()'); M('ToString', 'string ToString()'); propKeys(o).forEach(function (k) { P(k, typeName(o[k]).replace(/^System\./, '').toLowerCase(), k + '=' + cellStr(o[k]), 'NoteProperty'); ms[ms.length - 1].Definition = typeName(o[k]).replace(/^System\./, '').toLowerCase() + ' ' + k + '=' + cellStr(o[k]); }); return ms; }
+    return ms;
+  }
+
+  // ---- files ----
+  function provider(path) { var m = /^(cert|env|hklm|hkcu):/i.exec(toStr(path)); return m ? m[1].toLowerCase() : 'fs'; }
+  def('Get-ChildItem', 'Gets the items in a folder, or in another location like the registry or certificate store.', function (b) {
+    var paths = b.get('Path', 0); if (paths === undefined) paths = b.get('LiteralPath'); if (paths === undefined) paths = this.cwd;
+    var filter = b.get('Filter'), self = this, out = [];
+    toArr(paths).forEach(function (p) {
+      var prov = provider(p);
+      if (prov === 'cert') {
+        var cp = toStr(p).replace(/\\$/, '').toLowerCase();
+        if (/^cert:$/i.test(cp) || /^cert:\\$/i.test(toStr(p))) { out.push({ __type: 'PSCustomObject', Location: 'CurrentUser', StoreNames: '{My, Root, CA...}' }, { __type: 'PSCustomObject', Location: 'LocalMachine', StoreNames: '{My, Root, CA, WebHosting...}' }); return; }
+        if (/^cert:\\localmachine\\my$/.test(cp)) {
+          var cs = self.certs.slice();
+          if (b.has('ExpiringInDays')) { var lim = new Date(); lim.setDate(lim.getDate() + Number(b.get('ExpiringInDays'))); cs = cs.filter(function (c) { return c.NotAfter <= lim && c.NotAfter >= new Date(); }); }
+          out = out.concat(cs); return;
+        }
+        if (/^cert:\\(localmachine|currentuser)$/.test(cp)) { ['My', 'Root', 'CA', 'WebHosting', 'TrustedPublisher'].forEach(function (s) { out.push({ __type: 'PSCustomObject', Name: s }); }); return; }
+        if (/^cert:\\(currentuser\\my|localmachine\\root|localmachine\\ca|localmachine\\webhosting)$/.test(cp)) return;
+        self.nonTerm("Get-ChildItem : Cannot find path '" + p + "' because it does not exist."); return;
+      }
+      if (prov === 'env') {
+        Object.keys(self.vars).filter(function (k) { return k.indexOf('env:') === 0; }).sort().forEach(function (k) { out.push({ __type: 'EnvVar', Name: k.substr(4).toUpperCase(), Value: self.vars[k] }); }); return;
+      }
+      if (prov === 'hklm' || prov === 'hkcu') { out.push({ __type: 'PSCustomObject', Name: toStr(p) + '\\(subkeys not shown in the practice console)' }); return; }
+      var full = self.resolvePath(p);
+      var start;
+      if (/[*?]/.test(full)) { start = self.globNodes(full); if (!start.length) { return; } }
+      else { var nd = self.fs[full.toLowerCase()]; if (!nd) { self.nonTerm("Get-ChildItem : Cannot find path '" + full + "' because it does not exist.", ctxFor(b)); return; } start = nd.type === 'dir' ? self.children(full) : [nd]; }
+      var collect = function (list) {
+        list.forEach(function (n) {
+          out.push(n);
+          if (b.sw('Recurse') && n.type === 'dir') collect(self.children(n.path));
+        });
+      };
+      collect(start);
+    });
+    var items = out.map(function (n) { return n.type ? self.itemObj(n) : n; });
+    if (filter !== undefined) { var re = wildToRe(filter); items = items.filter(function (o) { return o.__type === 'Cert' || o.__type === 'EnvVar' ? true : re.test(o.Name); }); }
+    if (b.has('Include')) { var inc = toArr(b.get('Include')).map(wildToRe); items = items.filter(function (o) { return inc.some(function (r) { return r.test(o.Name); }); }); }
+    if (b.sw('File')) items = items.filter(function (o) { return o.__type === 'FileInfo'; });
+    if (b.sw('Directory')) items = items.filter(function (o) { return o.__type === 'DirectoryInfo'; });
+    return items;
+  }, { paramAliases: { r: 'recurse', ad: 'directory', af: 'file' } });
+  function ctxFor(b) { return { errorAction: b.has('ErrorAction') ? toStr(b.get('ErrorAction')) : 'Continue' }; }
+
+  def('Get-Item', 'Gets one item, such as a file or folder.', function (b) {
+    var p = b.get('Path', 0), self = this, out = [];
+    toArr(p).forEach(function (x) {
+      if (provider(x) === 'cert') { var tp = toStr(x).split('\\').pop().toUpperCase(); var c = self.certs.filter(function (cc) { return cc.Thumbprint === tp; }); if (c.length) out.push(c[0]); else self.nonTerm("Cannot find path '" + x + "' because it does not exist."); return; }
+      var ns = self.globNodes(x); if (!ns.length) { self.nonTerm("Get-Item : Cannot find path '" + self.resolvePath(x) + "' because it does not exist.", ctxFor(b)); return; }
+      ns.forEach(function (n) { out.push(self.itemObj(n)); });
+    });
+    return out;
+  });
+  def('Test-Path', 'Tells you whether a path exists: True or False.', function (b) {
+    var p = b.get('Path', 0); if (p === undefined) throw new PSError('Test-Path needs a path.');
+    var self = this;
+    return toArr(p).map(function (x) {
+      if (provider(x) === 'cert') return /^cert:\\(localmachine|currentuser)(\\my)?\\?$/i.test(toStr(x)) || self.certs.some(function (c) { return toStr(x).toUpperCase().indexOf(c.Thumbprint) >= 0; });
+      if (provider(x) === 'env') return self.getVar('env:' + toStr(x).split(':')[1].replace(/^\\/, '')) !== null;
+      var ns = self.globNodes(x);
+      if (b.has('PathType')) { var pt = toStr(b.get('PathType')).toLowerCase(); return ns.some(function (n) { return pt === 'leaf' ? n.type === 'file' : pt === 'container' ? n.type === 'dir' : true; }); }
+      return ns.length > 0;
+    });
+  });
+  def('New-Item', 'Creates a new file or folder.', function (b) {
+    var paths = toArr(b.get('Path', 0)), name = b.get('Name'), type = toStr(b.get('ItemType') || 'File').toLowerCase(), self = this, out = [];
+    paths.forEach(function (p) {
+      var full = self.resolvePath(name !== undefined ? toStr(p).replace(/\\$/, '') + '\\' + toStr(name) : p);
+      if (b.sw('WhatIf')) { self.emitText('What if: Performing the operation "Create ' + (type === 'directory' ? 'Directory' : 'File') + '" on target "Destination: ' + full + '".'); return; }
+      var ex = self.fs[full.toLowerCase()];
+      if (type === 'directory' || type === 'folder') {
+        if (ex && !b.sw('Force')) { self.nonTerm("New-Item : An item with the specified name " + full + " already exists.", ctxFor(b)); return; }
+        // make parents
+        var parts = full.split('\\'), acc = parts[0];
+        for (var i = 1; i < parts.length; i++) { acc += '\\' + parts[i]; if (!self.fs[acc.toLowerCase()]) self.fs[acc.toLowerCase()] = { type: 'dir', path: acc, mtime: new Date(), ctime: new Date() }; }
+        out.push(self.itemObj(self.fs[full.toLowerCase()]));
+      } else {
+        if (ex && !b.sw('Force')) { self.nonTerm("New-Item : The file '" + full + "' already exists.", ctxFor(b)); return; }
+        var parent = self.parentOf(full);
+        if (!self.fs[parent.toLowerCase()]) { if (b.sw('Force')) { self.runCommand({ name: 'New-Item', args: [{ name: 'Path', value: { t: 'str', v: parent } }, { name: 'ItemType', value: { t: 'str', v: 'Directory' } }, { name: 'Force', value: { t: 'bool', v: true } }] }, null); } else { self.nonTerm("New-Item : Could not find a part of the path '" + full + "'.", ctxFor(b)); return; } }
+        self.writeFile(full, b.has('Value') ? toStr(b.get('Value')) : '', false);
+        out.push(self.itemObj(self.fs[full.toLowerCase()]));
+      }
+    });
+    return out;
+  });
+  def('mkdir', 'Creates a new folder (a shortcut for New-Item -ItemType Directory).', function (b) {
+    return COMMANDS['new-item'].impl.call(this, new Bound([{ name: 'Path', value: b.node('Path', 0) }, { name: 'ItemType', value: { t: 'str', v: 'Directory' } }], this), null);
+  });
+  function inputPaths(session, b, input) {
+    var p = b.get('Path', 0); if (p === undefined) p = b.get('LiteralPath');
+    var list = [];
+    if (p !== undefined) toArr(p).forEach(function (x) { list.push(toStr(x)); });
+    (input || []).forEach(function (o) { if (o && o.FullName) list.push(o.FullName); else if (typeof o === 'string') list.push(o); });
+    return list;
+  }
+  function copyNode(session, src, destFull, move) {
+    var srcN = session.fs[src.path.toLowerCase()];
+    var now = new Date();
+    if (srcN.type === 'file') {
+      session.fs[destFull.toLowerCase()] = { type: 'file', path: destFull, content: srcN.content, size: srcN.size, mtime: srcN.mtime, ctime: now };
+    } else {
+      session.fs[destFull.toLowerCase()] = { type: 'dir', path: destFull, mtime: srcN.mtime, ctime: now };
+      session.children(srcN.path).forEach(function (c) { copyNode(session, c, destFull + '\\' + session.leafOf(c.path), move); });
+    }
+    if (move) delete session.fs[srcN.path.toLowerCase()];
+  }
+  function copyOrMove(move) {
+    return function (b, input) {
+      var self = this, sources = inputPaths(this, b, input), dest = b.get('Destination', 1);
+      if (dest === undefined) throw new PSError((move ? 'Move-Item' : 'Copy-Item') + ' needs a -Destination.');
+      var destFull = this.resolvePath(dest), destN = this.fs[destFull.toLowerCase()];
+      sources.forEach(function (s) {
+        var nodes = self.globNodes(s);
+        if (!nodes.length) { self.nonTerm("Cannot find path '" + self.resolvePath(s) + "' because it does not exist.", ctxFor(b)); return; }
+        nodes.forEach(function (n) {
+          var target = (destN && destN.type === 'dir') ? destFull.replace(/\\$/, '') + '\\' + self.leafOf(n.path) : destFull;
+          if (b.sw('WhatIf')) { self.emitText('What if: Performing the operation "' + (move ? 'Move' : 'Copy') + ' ' + (n.type === 'dir' ? 'Directory' : 'File') + '" on target "Item: ' + n.path + ' Destination: ' + target + '".'); return; }
+          if (!self.fs[self.parentOf(target).toLowerCase()]) { self.nonTerm("Could not find a part of the path '" + target + "'.", ctxFor(b)); return; }
+          if (self.fs[target.toLowerCase()] && self.fs[target.toLowerCase()].type === 'file' && move && !b.sw('Force')) { self.nonTerm('Cannot create a file when that file already exists.', ctxFor(b)); return; }
+          if (n.type === 'dir' && !move && !b.sw('Recurse')) { self.fs[target.toLowerCase()] = { type: 'dir', path: target, mtime: new Date(), ctime: new Date() }; return; }
+          copyNode(self, n, target, move);
+          if (move && n.type === 'dir') { var pre = n.path.toLowerCase() + '\\'; Object.keys(self.fs).forEach(function (k) { if (k.indexOf(pre) === 0) delete self.fs[k]; }); }
+        });
+      });
+      return [];
+    };
+  }
+  def('Copy-Item', 'Copies a file or folder to another location.', copyOrMove(false));
+  def('Move-Item', 'Moves a file or folder to another location.', copyOrMove(true));
+  def('Rename-Item', 'Renames an item in place.', function (b, input) {
+    var p = inputPaths(this, b, input)[0], nn = toStr(b.get('NewName', 1)), n = this.node(p);
+    if (!n) { this.nonTerm("Rename-Item : Cannot rename because item at '" + p + "' does not exist.", ctxFor(b)); return []; }
+    var target = this.parentOf(n.path) + '\\' + nn;
+    if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "Rename File" on target "Item: ' + n.path + ' Destination: ' + target + '".'); return []; }
+    copyNode(this, n, target, true); return [];
+  });
+  def('Remove-Item', 'Deletes files and folders.', function (b, input) {
+    var self = this, paths = inputPaths(this, b, input);
+    paths.forEach(function (p) {
+      var nodes = self.globNodes(p);
+      if (!nodes.length && !/[*?]/.test(p)) { self.nonTerm("Remove-Item : Cannot find path '" + self.resolvePath(p) + "' because it does not exist.", ctxFor(b)); return; }
+      nodes.forEach(function (n) {
+        if (b.sw('WhatIf')) { self.emitText('What if: Performing the operation "Remove ' + (n.type === 'dir' ? 'Directory' : 'File') + '" on target "' + n.path + '".'); return; }
+        if (n.type === 'dir' && self.children(n.path).length && !b.sw('Recurse')) { self.nonTerm('Remove-Item : The item at ' + n.path + ' has children and the Recurse parameter was not specified. (Real PowerShell would ask you to confirm here.)', ctxFor(b)); return; }
+        var pre = n.path.toLowerCase() + '\\';
+        Object.keys(self.fs).forEach(function (k) { if (k === n.path.toLowerCase() || k.indexOf(pre) === 0) delete self.fs[k]; });
+      });
+    });
+    return [];
+  });
+  def('Get-Content', 'Gets the contents of a file, one line at a time.', function (b) {
+    var self = this, out = [];
+    toArr(b.get('Path', 0)).forEach(function (p) {
+      var ns = self.globNodes(p);
+      if (!ns.length) { self.nonTerm("Get-Content : Cannot find path '" + self.resolvePath(p) + "' because it does not exist.", ctxFor(b)); return; }
+      ns.forEach(function (n) { if (n.type === 'dir') { self.nonTerm("Get-Content : Unable to get content because it is a directory: '" + n.path + "'."); return; } var lines = n.content.replace(/\r\n/g, '\n').split('\n'); if (lines.length && lines[lines.length - 1] === '') lines.pop(); out = out.concat(b.sw('Raw') ? [n.content] : lines); });
+    });
+    if (b.has('TotalCount') || b.has('First')) out = out.slice(0, Number(b.get('TotalCount') || b.get('First')));
+    if (b.has('Tail') || b.has('Last')) out = out.slice(-Number(b.get('Tail') || b.get('Last')));
+    return out;
+  });
+  function writeCmd(append) {
+    return function (b, input) {
+      var path = b.get('FilePath', 0); if (path === undefined) path = b.get('Path', 0);
+      if (path === undefined) throw new PSError('Give a file path to write to.');
+      var vals = input || []; if (b.has('Value')) vals = toArr(b.get('Value')); if (b.has('InputObject')) vals = toArr(b.get('InputObject'));
+      var text = formatValues(this, vals).map(function (l) { return l.text; }).join('\r\n');
+      if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "Write" on target "' + this.resolvePath(path) + '".'); return []; }
+      this.writeFile(path, text + (text ? '\r\n' : ''), append || b.sw('Append'));
+      return [];
+    };
+  }
+  def('Out-File', 'Sends output to a file.', writeCmd(false));
+  def('Set-Content', 'Writes new content to a file, replacing what was there.', writeCmd(false));
+  def('Add-Content', 'Adds content to the end of a file.', writeCmd(true));
+  def('Get-FileHash', "Calculates a file's hash, so you can check two files are identical.", function (b, input) {
+    var self = this, out = [], paths = inputPaths(this, b, input), alg = toStr(b.get('Algorithm') || 'SHA256').toUpperCase();
+    paths.forEach(function (p) {
+      self.globNodes(p).forEach(function (n) { if (n.type !== 'file') return; out.push({ __type: 'FileHash', Algorithm: alg, Hash: fakeHash(n.content + '|' + (n.size || 0), alg === 'MD5' ? 32 : alg === 'SHA1' ? 40 : 64), Path: n.path }); });
+    });
+    return out;
+  });
+  function fakeHash(s, len) {
+    // A simple, repeatable stand-in for a real hash (the practice console doesn't do real cryptography).
+    var h1 = 0x811c9dc5, out = '';
+    for (var round = 0; out.length < len; round++) {
+      for (var i = 0; i < s.length; i++) { h1 ^= s.charCodeAt(i) + round; h1 = Math.imul(h1, 16777619) >>> 0; }
+      h1 ^= round * 2654435761; h1 = Math.imul(h1, 16777619) >>> 0;
+      out += ('00000000' + h1.toString(16)).slice(-8);
+    }
+    return out.substr(0, len).toUpperCase();
+  }
+  def('Set-Location', 'Changes the current folder.', function (b) {
+    var p = b.get('Path', 0); if (p === undefined) p = this.home;
+    if (provider(p) !== 'fs') { this.cwd = toStr(p); return []; }
+    var n = this.node(p);
+    if (!n || n.type !== 'dir') { this.nonTerm("Set-Location : Cannot find path '" + this.resolvePath(p) + "' because it does not exist."); return []; }
+    this.cwd = n.path; return [];
+  });
+  def('Get-Location', 'Shows the current folder.', function () { return { __type: 'PSCustomObject', Path: this.cwd }; });
+  def('Join-Path', 'Joins a folder path and a child path with exactly one backslash.', function (b) {
+    var p = toStr(b.get('Path', 0)), c = toStr(b.get('ChildPath', 1));
+    return p.replace(/\\+$/, '') + '\\' + c.replace(/^\\+/, '');
+  });
+  def('Split-Path', 'Returns part of a path: the folder or the file name.', function (b) {
+    var p = toStr(b.get('Path', 0)).replace(/\\$/, '');
+    if (b.sw('Leaf')) return p.substr(p.lastIndexOf('\\') + 1);
+    return p.lastIndexOf('\\') > 2 ? p.substr(0, p.lastIndexOf('\\')) : p.substr(0, 3);
+  });
+  def('Get-PSDrive', 'Gets the drives you can use.', function () {
+    return [['Alias', '', '', 'Alias', ''], ['C', 58.21, 41.69, 'FileSystem', 'C:\\'], ['Cert', '', '', 'Certificate', '\\'], ['Env', '', '', 'Environment', ''],
+      ['Function', '', '', 'Function', ''], ['HKCU', '', '', 'Registry', 'HKEY_CURRENT_USER'], ['HKLM', '', '', 'Registry', 'HKEY_LOCAL_MACHINE'], ['Variable', '', '', 'Variable', ''], ['WSMan', '', '', 'WSMan', '']]
+      .map(function (d) { return { __type: 'PSDrive', Name: d[0], 'Used (GB)': d[1], 'Free (GB)': d[2], Provider: d[3], Root: d[4] }; });
+  });
+  def('Get-PSProvider', 'Gets the kinds of data PowerShell can browse like drives.', function () {
+    return [['Registry', 'ShouldProcess, Transactions', '{HKLM, HKCU}'], ['Alias', 'ShouldProcess', '{Alias}'], ['Environment', 'ShouldProcess', '{Env}'],
+      ['FileSystem', 'Filter, ShouldProcess, Credentials', '{C}'], ['Function', 'ShouldProcess', '{Function}'], ['Variable', 'ShouldProcess', '{Variable}'],
+      ['Certificate', 'ShouldProcess', '{Cert}'], ['WSMan', 'Credentials', '{WSMan}']].map(function (p) { return { __type: 'PSCustomObject', Name: p[0], Capabilities: p[1], Drives: p[2] }; });
+  });
+  def('Get-ItemProperty', 'Reads properties of an item, such as registry values.', function (b) {
+    var p = toStr(b.get('Path', 0)), names = b.get('Name', 1);
+    if (p === '.' || p === '') p = this.cwd;
+    if (/currentversion/i.test(p)) {
+      var all = { ProductName: 'Windows Server 2022 Standard', CurrentBuild: '20348', DisplayVersion: '21H2', EditionID: 'ServerStandard', InstallationType: 'Server', CurrentMajorVersionNumber: 10, CurrentMinorVersionNumber: 0, RegisteredOwner: 'Lab Admin' };
+      var o = { __type: 'PSCustomObject' };
+      (names !== undefined ? toArr(names) : Object.keys(all)).forEach(function (n) { var k = Object.keys(all).filter(function (x) { return x.toLowerCase() === toStr(n).toLowerCase(); })[0]; if (k) o[k] = all[k]; });
+      o.PSPath = 'Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion';
+      return o;
+    }
+    var n = this.node(p); if (n) return this.itemObj(n);
+    throw new PSError('The practice console only knows the registry key HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion. Try other keys on your lab machine.', 'unsupported');
+  });
+
+  // ---- system info ----
+  def('Get-CimInstance', 'Reads management information, such as operating system or disk details.', function (b) {
+    var cls = toStr(b.get('ClassName', 0) || b.get('Class')).toLowerCase();
+    var boot = new Date(); boot.setDate(boot.getDate() - 4); boot.setHours(6, 12, 30, 0);
+    if (cls === 'win32_operatingsystem') return { __type: 'OS', SystemDirectory: 'C:\\Windows\\system32', Organization: '', BuildNumber: '20348', RegisteredUser: 'Lab Admin', SerialNumber: '00454-60000-00001-AA000', Version: '10.0.20348', Caption: 'Microsoft Windows Server 2022 Standard', LastBootUpTime: boot, TotalVisibleMemorySize: 8388148, FreePhysicalMemory: 3912004, CSName: COMPUTER, OSArchitecture: '64-bit' };
+    if (cls === 'win32_logicaldisk') return { __type: 'Disk', DeviceID: 'C:', DriveType: 3, ProviderName: '', VolumeName: '', Size: 106847793152, FreeSpace: 44766584832 };
+    if (cls === 'win32_computersystem') return { __type: 'PSCustomObject', Name: COMPUTER, Domain: 'lab.local', Manufacturer: 'Microsoft Corporation', Model: 'Virtual Machine', TotalPhysicalMemory: 8589463552, NumberOfProcessors: 1 };
+    if (cls === 'win32_bios') return { __type: 'PSCustomObject', SMBIOSBIOSVersion: 'Hyper-V UEFI Release v4.1', Manufacturer: 'Microsoft Corporation', SerialNumber: '0000-0000-0000-0000' };
+    throw new PSError('The practice console knows Win32_OperatingSystem, Win32_LogicalDisk, Win32_ComputerSystem and Win32_BIOS. Try ' + cls + ' on your lab machine.', 'unsupported');
+  });
+  def('Get-ExecutionPolicy', 'Shows the execution policy.', function (b) {
+    if (b.sw('List')) return [['MachinePolicy', 'Undefined'], ['UserPolicy', 'Undefined'], ['Process', 'Undefined'], ['CurrentUser', 'Undefined'], ['LocalMachine', 'RemoteSigned']].map(function (s) { return { __type: 'PolicyScope', Scope: s[0], ExecutionPolicy: s[1] }; });
+    return 'RemoteSigned';
+  });
+  def('hostname', 'Shows the computer name (an older program, not a cmdlet).', function () { return COMPUTER; }, { app: true });
+  // ---- older programs (simulated) ----
+  function argStrings(session, b) { return b.raw.map(function (a) { return a.name ? '-' + a.name : toStr(session.evalExpr(a.value)); }); }
+  def('cmd', 'Runs an old Command Prompt command, like cmd /c move. (Simulated: move, copy and dir only.)', function (b) {
+    var args = argStrings(this, b), self = this;
+    if (!args.length || !/^\/c$/i.test(args[0])) throw new PSError('The practice console only runs cmd /c with move, copy or dir, like: cmd /c move C:\\Lab\\a.txt C:\\Lab\\Archive', 'unsupported');
+    var sub = (args[1] || '').toLowerCase();
+    if (sub === 'dir') { var dn = this.node(args[2] || this.cwd); if (!dn) return ['File Not Found']; return [' Directory of ' + dn.path, ''].concat(this.children(dn.path).map(function (c) { return fmtDate(c.mtime, 'MM/dd/yyyy  hh:mm tt') + '    ' + (c.type === 'dir' ? '<DIR>          ' : pad2(String(c.size !== undefined ? c.size : c.content.length), 14, true) + ' ') + self.leafOf(c.path); })); }
+    if (sub !== 'move' && sub !== 'copy') throw new PSError('The practice console only runs cmd /c with move, copy or dir.', 'unsupported');
+    var src = this.globNodes(args[2] || ''), destFull = this.resolvePath(args[3] || '.'), destN = this.fs[destFull.toLowerCase()];
+    if (!src.length) return ['The system cannot find the file specified.'];
+    src.forEach(function (n) { var target = destN && destN.type === 'dir' ? destFull + '\\' + self.leafOf(n.path) : destFull; copyNode(self, n, target, sub === 'move'); });
+    this.lastExit = 0;
+    return ['        ' + src.length + ' file(s) ' + (sub === 'move' ? 'moved' : 'copied') + '.'];
+  }, { app: true });
+  def('robocopy', 'Robust file copy for big jobs. (Simulated: /E, /MOV, /MIR, /L and /MINAGE.)', function (b) {
+    var args = argStrings(this, b), self = this;
+    if (args.length < 2) throw new PSError('robocopy needs a source and a destination folder, like: robocopy C:\\Lab\\Source C:\\Lab\\Archive /E');
+    var src = this.resolvePath(args[0]), dst = this.resolvePath(args[1]);
+    var files = [], opts = [];
+    args.slice(2).forEach(function (a) { if (a.charAt(0) === '/') opts.push(a.toUpperCase()); else files.push(a); });
+    var has = function (o) { return opts.some(function (x) { return x === o || x.indexOf(o + ':') === 0; }); };
+    var optVal = function (o) { var f = opts.filter(function (x) { return x.indexOf(o + ':') === 0; })[0]; return f ? f.split(':')[1] : null; };
+    var srcN = this.fs[src.toLowerCase()];
+    var line = '-------------------------------------------------------------------------------';
+    var out = [line, '   ROBOCOPY     ::     Robust File Copy for Windows   (simulated in the practice console)', line, '',
+      '  Source : ' + src + '\\', '    Dest : ' + dst + '\\', '', '   Files : ' + (files.length ? files.join(' ') : '*.*'), '', ' Options : ' + (opts.length ? opts.join(' ') : '(none)') + ' /R:1000000 /W:30', '', line, ''];
+    if (!srcN || srcN.type !== 'dir') { out.push('ERROR 2 (0x00000002) Accessing Source Directory ' + src + '\\', 'The system cannot find the file specified.'); this.lastExit = 16; return out; }
+    var recurse = has('/E') || has('/S') || has('/MIR'), list = this.preview = false, listOnly = has('/L'), move = has('/MOV') || has('/MOVE');
+    var minAge = optVal('/MINAGE'), cutoff = minAge ? Date.now() - Number(minAge) * 86400000 : null;
+    var res = files.length ? files.map(wildToRe) : [/.*/];
+    var copied = 0, skipped = 0, total = 0;
+    var walk = function (dir, rel) {
+      self.children(dir).forEach(function (c) {
+        var name = self.leafOf(c.path);
+        if (c.type === 'dir') { if (recurse) walk(c.path, rel + name + '\\'); return; }
+        if (!res.some(function (r) { return r.test(name); })) return;
+        if (cutoff && c.mtime.getTime() > cutoff) return;
+        total++;
+        var target = dst + '\\' + rel + name, ex = self.fs[target.toLowerCase()];
+        if (ex && ex.type === 'file' && ex.content === c.content && (ex.size || 0) === (c.size || 0) && !move) { skipped++; return; }
+        copied++;
+        out.push('\t    New File  \t\t' + pad2(String(c.size !== undefined ? c.size : c.content.length), 8, true) + '\t' + rel + name);
+        if (listOnly) return;
+        var parts = (dst + '\\' + rel).replace(/\\$/, '').split('\\'), acc = parts[0];
+        for (var i = 1; i < parts.length; i++) { acc += '\\' + parts[i]; if (!self.fs[acc.toLowerCase()]) self.fs[acc.toLowerCase()] = { type: 'dir', path: acc, mtime: new Date(), ctime: new Date() }; }
+        copyNode(self, c, target, move);
+      });
+    };
+    walk(src, '');
+    out.push('', line, '', '               Total    Copied   Skipped  Mismatch    FAILED    Extras',
+      '    Files : ' + [total, copied, skipped, 0, 0, 0].map(function (x) { return pad2(String(x), 9, true); }).join(' ').replace(/^\s+/, function (s) { return s; }));
+    if (listOnly) out.push('', '   (/L was used: this was a list only. Nothing was copied.)');
+    this.lastExit = copied > 0 ? 1 : 0;
+    return out;
+  }, { app: true });
+  def('Test-Connection', 'Sends a ping to a computer.', function (b) {
+    var self = this, names = toArr(b.get('ComputerName', 0)), out = [];
+    names.forEach(function (n) {
+      var ok = LAB_SERVERS.indexOf(toStr(n).toLowerCase()) >= 0;
+      if (b.sw('Quiet')) { out.push(ok); return; }
+      if (!ok) { self.nonTerm('Test-Connection : Testing connection to computer \'' + n + '\' failed: No such host is known', ctxFor(b)); return; }
+      out.push({ __type: 'PSCustomObject', Source: COMPUTER, Destination: toStr(n).toUpperCase(), IPV4Address: '10.0.0.' + (11 + LAB_SERVERS.indexOf(toStr(n).toLowerCase())), Bytes: 32, 'Time(ms)': 1 });
+    });
+    return out;
+  });
+  def('Test-WSMan', 'Tests whether PowerShell remoting (WinRM) answers on a computer.', function (b) {
+    var n = toStr(b.get('ComputerName', 0) || 'localhost');
+    if (LAB_SERVERS.indexOf(n.toLowerCase()) < 0) throw new PSError('Test-WSMan : <f:WSManFault Code="2150859046"> WinRM cannot complete the operation. Verify that the specified computer name is valid, that the computer is accessible over the network, and that a firewall exception for the WinRM service is enabled.');
+    return { __type: 'PSCustomObject', wsmid: 'http://schemas.dmtf.org/wbem/wsman/identity/1/wsmanidentity.xsd', ProtocolVersion: 'http://schemas.dmtf.org/wbem/wsman/1/wsman.xsd', ProductVendor: 'Microsoft Corporation', ProductVersion: 'OS: 0.0.0 SP: 0.0 Stack: 3.0' };
+  });
+  def('Invoke-Command', 'Runs commands on one or more computers. (Simulated: the lab servers answer, other names fail.)', function (b) {
+    var sb = sbOf(b.get('ScriptBlock', 0), 'Invoke-Command'), self = this, out = [];
+    var names = b.has('ComputerName') ? toArr(b.get('ComputerName')) : null;
+    if (!names) return this.execBody(sb.body);
+    names.forEach(function (n) {
+      var nm = toStr(n);
+      if (LAB_SERVERS.indexOf(nm.toLowerCase()) < 0) { self.nonTerm('[' + nm + '] Connecting to remote server ' + nm + ' failed with the following error message : WinRM cannot process the request. The computer name could not be resolved.', { errorAction: ctxFor(b).errorAction, errorVariable: b.has('ErrorVariable') ? toStr(b.get('ErrorVariable')) : null, target: nm }); return; }
+      var res = self.execBody(sb.body);
+      res.forEach(function (r) {
+        if (isObj(r) && !r.__hash) { var c = {}; for (var k in r) c[k] = r[k]; c.PSComputerName = nm; if (c.__selected) c.__selected = c.__selected.concat(['PSComputerName']); else if (c.__type === 'PSCustomObject' || !DEFAULT_PROPS[c.__type]) { c.__type = 'PSCustomObject'; } out.push(c); }
+        else out.push(r);
+      });
+    });
+    return out;
+  });
+  def('Measure-Command', 'Times how long a script block takes to run.', function (b) {
+    var sb = sbOf(b.get('Expression', 0), 'Measure-Command');
+    var t0 = Date.now(); var savedOut = this.out.length; this.execBody(sb.body); this.out.length = savedOut;
+    var ms = Date.now() - t0 + Math.round(Math.random() * 40 + 5);
+    var ts = makeTimeSpan(ms); ts.Ticks = ms * 10000; return ts;
+  });
+
+  // ---- discovery ----
+  def('Get-Command', 'Finds commands you can run.', function (b) {
+    var name = b.get('Name', 0), noun = b.get('Noun'), verb = b.get('Verb'), list = [];
+    Object.keys(COMMANDS).forEach(function (k) { var c = COMMANDS[k]; list.push({ __type: 'CommandInfo', CommandType: c.app ? 'Application' : 'Cmdlet', Name: c.app ? c.name + '.exe' : c.name, Version: c.app ? '10.0.20348.1' : '3.1.0.0', Source: c.app ? 'C:\\Windows\\system32\\' + c.name + '.exe' : (/item|content|path|location|childitem|service|process|computer|executionpolicy|psdrive|psprovider/i.test(c.noun) ? 'Microsoft.PowerShell.Management' : 'Microsoft.PowerShell.Utility'), Verb: c.app ? '' : c.verb, Noun: c.app ? '' : c.noun, __verb: c.verb, __noun: c.noun }); });
+    ['robocopy', 'ipconfig', 'whoami', 'certutil', 'ping'].forEach(function (a) { list.push({ __type: 'CommandInfo', CommandType: 'Application', Name: a + '.exe', Version: '10.0.20348.1', Source: 'C:\\Windows\\system32\\' + a + '.exe', __verb: '', __noun: a }); });
+    UNSUPPORTED.filter(function (u) { return /-/.test(u); }).forEach(function (u) { var nice = u.replace(/(^|-)([a-z])/g, function (m, d, c) { return d + c.toUpperCase(); }).replace('Pssession', 'PSSession').replace('Psremoting', 'PSRemoting').replace('Webrequest', 'WebRequest').replace('Restmethod', 'RestMethod').replace('Gridview', 'GridView').replace('Winevent', 'WinEvent').replace('Eventlog', 'EventLog').replace('Netipaddress', 'NetIPAddress').replace('Netconnection', 'NetConnection').replace('Windowsfeature', 'WindowsFeature').replace('Selfsignedcertificate', 'SelfSignedCertificate').replace('Executionpolicy', 'ExecutionPolicy').replace('Itemproperty', 'ItemProperty'); var m = /^([A-Za-z]+)-(.+)$/.exec(nice); if (!list.some(function (x) { return x.Name.toLowerCase() === u; })) list.push({ __type: 'CommandInfo', CommandType: 'Cmdlet', Name: nice, Version: '3.1.0.0', Source: 'Microsoft.PowerShell.Management', __verb: m[1], __noun: m[2] }); });
+    Object.keys(ALIASES).forEach(function (a) { if (a !== 'mkdir' && a !== 'md') list.push({ __type: 'CommandInfo', CommandType: 'Alias', Name: a + ' -> ' + ALIASES[a], Version: '', Source: '', __verb: '', __noun: '', __alias: a }); });
+    if (name !== undefined) { var res = toArr(name).map(wildToRe); list = list.filter(function (c) { var n = c.__alias || c.Name.replace(/\.exe$/, ''); return res.some(function (r) { return r.test(n) || r.test(c.Name); }); }); if (!list.length) this.nonTerm("Get-Command : The term '" + toStr(name) + "' is not recognized as the name of a cmdlet, function, script file, or operable program."); }
+    if (noun !== undefined) { var nr = wildToRe(noun); list = list.filter(function (c) { return c.CommandType !== 'Alias' && nr.test(c.__noun); }); }
+    if (verb !== undefined) { var vr = wildToRe(verb); list = list.filter(function (c) { return c.CommandType !== 'Alias' && vr.test(c.__verb); }); }
+    if (name === undefined && noun === undefined && verb === undefined) list = list.filter(function (c) { return c.CommandType !== 'Application'; });
+    list.sort(function (a, c) { return a.Name.toLowerCase() < c.Name.toLowerCase() ? -1 : 1; });
+    return list;
+  });
+  def('Get-Alias', 'Lists aliases: short names for commands.', function (b) {
+    var name = b.get('Name', 0), def2 = b.get('Definition'), list = Object.keys(ALIASES).filter(function (a) { return a !== 'mkdir'; }).map(function (a) { return { __type: 'Alias', CommandType: 'Alias', Name: a + ' -> ' + ALIASES[a], Version: '', Source: '', __alias: a, __def: ALIASES[a] }; });
+    if (name !== undefined) { var r = toArr(name).map(wildToRe); list = list.filter(function (x) { return r.some(function (rr) { return rr.test(x.__alias); }); }); if (!list.length) this.nonTerm("Get-Alias : This command cannot find a matching alias because an alias with the name '" + toStr(name) + "' does not exist."); }
+    if (def2 !== undefined) { var dr = wildToRe(def2); list = list.filter(function (x) { return dr.test(x.__def); }); }
+    return list.sort(function (a, c) { return a.__alias < c.__alias ? -1 : 1; });
+  });
+  def('Get-Verb', 'Lists the approved verbs for command names.', function () {
+    var v = [['Add', 'a', 'Common'], ['Clear', 'cl', 'Common'], ['Copy', 'cp', 'Common'], ['Enter', 'et', 'Common'], ['Exit', 'ex', 'Common'], ['Find', 'fd', 'Common'], ['Format', 'f', 'Common'],
+      ['Get', 'g', 'Common'], ['Move', 'm', 'Common'], ['New', 'n', 'Common'], ['Remove', 'r', 'Common'], ['Rename', 'rn', 'Common'], ['Select', 'sc', 'Common'], ['Set', 's', 'Common'],
+      ['Show', 'sh', 'Common'], ['Test', 't', 'Diagnostic'], ['Measure', 'ms', 'Diagnostic'], ['Start', 'sa', 'Lifecycle'], ['Stop', 'sp', 'Lifecycle'], ['Restart', 'rt', 'Lifecycle'],
+      ['Enable', 'e', 'Lifecycle'], ['Disable', 'd', 'Lifecycle'], ['Install', 'is', 'Lifecycle'], ['Invoke', 'i', 'Lifecycle'], ['Export', 'ep', 'Data'], ['Import', 'ip', 'Data'],
+      ['ConvertTo', 'ct', 'Data'], ['ConvertFrom', 'cf', 'Data'], ['Out', 'o', 'Data'], ['Update', 'ud', 'Data'], ['Write', 'wr', 'Communications'], ['Send', 'sd', 'Communications'],
+      ['Grant', 'gr', 'Security'], ['Protect', 'pt', 'Security'], ['Unblock', 'ul', 'Security']];
+    return v.map(function (x) { return { __type: 'Verb', Verb: x[0], AliasPrefix: x[1], Group: x[2] }; });
+  });
+  var ABOUT = {
+    about_wildcards: 'Wildcards are characters that stand for other characters.\n\n    *   Matches zero or more characters.     a*   matches apple, ant, a\n    ?   Matches exactly one character.       ?n   matches an, in, on\n    []  Matches a range or set.              [a-c]at matches bat, cat\n\n    Many cmdlets accept wildcards in names and paths:\n        Get-Service -Name W*\n        Get-ChildItem -Path C:\\Lab\\*.txt',
+    about_comparison_operators: 'Comparison operators compare values and return True or False.\n\n    -eq  equal                -ne  not equal\n    -gt  greater than         -ge  greater than or equal\n    -lt  less than            -le  less than or equal\n    -like / -notlike          wildcard match\n    -match / -notmatch        regular expression match\n    -contains / -notcontains  a list holds a value\n    -in / -notin              a value is in a list\n\n    They ignore case unless you add c: -ceq, -clike, -cmatch.',
+    about_pipelines: 'A pipeline is a series of commands joined by the | operator.\nEach command sends its output objects to the next one:\n\n    Get-Service | Where-Object Status -eq Stopped | Sort-Object Name\n\nPowerShell passes objects, not text, so each command can use the properties of what it receives.',
+    about_variables: 'A variable stores a value. Names start with $.\n\n    $server = \'LAB-WEB01\'\n    $count  = 5\n\nUse Get-Variable to list them.'
+  };
+  var HELP_EXTRA = {
+    'get-childitem': { syntax: 'Get-ChildItem [[-Path] <string[]>] [[-Filter] <string>] [-Include <string[]>] [-Exclude <string[]>] [-Recurse] [-Depth <uint32>] [-Force] [-Name] [-File] [-Directory] [-Hidden] [<CommonParameters>]', examples: ['Get-ChildItem -Path C:\\Lab', 'Get-ChildItem -Path C:\\Lab -Filter *.txt -Recurse', 'Get-ChildItem -Path C:\\Windows -Force   # include hidden files'], params: { recurse: 'Gets the items in the specified locations and in all child items of the locations.', force: 'Allows the cmdlet to get items that otherwise can\'t be accessed by the user, such as hidden or system files.', filter: 'Specifies a filter to qualify the Path parameter. The FileSystem provider supports wildcards here. Filters are more efficient than other parameters.' } },
+    'get-service': { syntax: 'Get-Service [[-Name] <string[]>] [-ComputerName <string[]>] [-DependentServices] [-RequiredServices] [-Include <string[]>] [-Exclude <string[]>] [<CommonParameters>]', examples: ['Get-Service', 'Get-Service -Name Spooler', "Get-Service | Where-Object Status -eq 'Running'"], params: { name: 'Specifies the service names of services to be retrieved. Wildcards are permitted.' } },
+    'stop-service': { syntax: 'Stop-Service [-Name] <string[]> [-Force] [-NoWait] [-PassThru] [-WhatIf] [-Confirm] [<CommonParameters>]', examples: ['Stop-Service -Name Spooler -WhatIf', 'Get-Service -Name Spooler | Stop-Service'], params: { force: 'Forces the cmdlet to stop a service even if that service has dependent services.', whatif: 'Shows what would happen if the cmdlet runs. The cmdlet is not run.' } },
+    'remove-item': { syntax: 'Remove-Item [-Path] <string[]> [-Filter <string>] [-Include <string[]>] [-Exclude <string[]>] [-Recurse] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]', examples: ['Remove-Item -Path C:\\Lab\\test.txt', 'Remove-Item -Path C:\\Lab\\Logs\\* -WhatIf'], params: { recurse: 'Indicates that this cmdlet deletes the items in the specified locations and in all child items of the locations.', force: 'Forces the cmdlet to remove items that can\'t otherwise be changed, such as hidden or read-only files.' } },
+    'get-process': { syntax: 'Get-Process [[-Name] <string[]>] [-ComputerName <string[]>] [-Module] [-FileVersionInfo] [<CommonParameters>]', examples: ['Get-Process', 'Get-Process -Name svchost', 'Get-Process | Sort-Object CPU -Descending | Select-Object -First 5'] },
+    'get-help': { syntax: 'Get-Help [[-Name] <string>] [-Full] [-Examples] [-Parameter <string>] [-Online] [-ShowWindow] [<CommonParameters>]', examples: ['Get-Help Get-Service', 'Get-Help Get-Service -Examples', 'Get-Help about_Wildcards'] },
+    'restart-computer': { syntax: 'Restart-Computer [[-ComputerName] <string[]>] [-Wait] [-Timeout <int>] [-For <WaitForServiceTypes>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]', examples: ['Restart-Computer -ComputerName LAB-WEB02 -Wait -For PowerShell'], params: { wait: 'Indicates that this cmdlet suppresses the PowerShell prompt and blocks the pipeline until all of the computers have restarted.' } }
+  };
+  def('Get-Help', 'Shows help for a command or concept.', function (b) {
+    var name = b.get('Name', 0);
+    if (name === undefined) return 'TOPIC\n    Windows PowerShell Help System\n\nSHORT DESCRIPTION\n    Displays help about Windows PowerShell cmdlets and concepts.\n\n    Get-Help <CmdletName>     e.g.  Get-Help Get-Process\n    Get-Help <TopicName>      e.g.  Get-Help about_Wildcards\n    Get-Help <CmdletName> -Examples';
+    var n = toStr(name), ln = n.toLowerCase();
+    if (ABOUT[ln]) return 'TOPIC\n    ' + n + '\n\n' + ABOUT[ln];
+    if (/^about_/.test(ln)) return 'The practice console only has a few about topics: ' + Object.keys(ABOUT).join(', ') + '. Read ' + n + ' with Get-Help on your lab machine.';
+    if (/[*?]/.test(n)) { var re = wildToRe(n); var hits = Object.keys(COMMANDS).filter(function (k) { return re.test(k); }).map(function (k) { return { __type: 'PSCustomObject', Name: COMMANDS[k].name, Category: 'Cmdlet', Synopsis: COMMANDS[k].synopsis }; }); Object.keys(ABOUT).forEach(function (a) { if (re.test(a)) hits.push({ __type: 'PSCustomObject', Name: a, Category: 'HelpFile', Synopsis: '' }); }); return hits; }
+    if (/\.ps1$/i.test(n)) return scriptHelp(this, n, b);
+    if (ALIASES[ln]) { ln = ALIASES[ln].toLowerCase(); }
+    if (!COMMANDS[ln] && UNSUPPORTED.indexOf(ln) < 0 && !/-/.test(ln)) {
+      var found = Object.keys(COMMANDS).filter(function (k) { return k.indexOf(ln) >= 0 || COMMANDS[k].synopsis.toLowerCase().indexOf(ln) >= 0; })
+        .map(function (k) { return { __type: 'PSCustomObject', Name: COMMANDS[k].name, Category: 'Cmdlet', Synopsis: COMMANDS[k].synopsis }; });
+      UNSUPPORTED.filter(function (u) { return u.indexOf(ln) >= 0 && /-/.test(u); }).forEach(function (u) { found.push({ __type: 'PSCustomObject', Name: u.replace(/(^|-)([a-z])/g, function (m, d, ch) { return d + ch.toUpperCase(); }), Category: 'Cmdlet', Synopsis: '(available on your lab machine)' }); });
+      if (found.length) return found;
+    }
+    var c = COMMANDS[ln], extra = HELP_EXTRA[ln] || {};
+    var realName = c ? c.name : (UNSUPPORTED.indexOf(ln) >= 0 ? n : null);
+    if (!realName) throw new PSError("Get-Help : Get-Help could not find " + n + " in a help file in this session.");
+    if (b.has('Parameter')) {
+      var pn = toStr(b.get('Parameter')).toLowerCase();
+      var txt = extra.params && extra.params[pn] ? extra.params[pn] : '(Detailed parameter help is available with Get-Help on your lab machine.)';
+      return '\n-' + toStr(b.get('Parameter')) + '\n    ' + txt + '\n';
+    }
+    var lines = ['', 'NAME', '    ' + realName, '', 'SYNOPSIS', '    ' + (c ? c.synopsis : 'See Get-Help on your lab machine.'), ''];
+    if (extra.syntax) lines.push('', 'SYNTAX', '    ' + extra.syntax, '');
+    var ex = extra.examples || (c && c.examples) || [];
+    if (b.sw('Examples') || b.sw('Full') || b.sw('Detailed')) {
+      ex.forEach(function (e, i) { lines.push('    -------------------------- Example ' + (i + 1) + ' --------------------------', '', '    PS C:\\> ' + e, ''); });
+      if (!ex.length) lines.push('    (Examples for this command are available with Get-Help on your lab machine.)');
+    } else {
+      lines.push('REMARKS', '    To see the examples, type: "get-help ' + realName + ' -examples".', '    For more information, type: "get-help ' + realName + ' -detailed".', '    For technical information, type: "get-help ' + realName + ' -full".');
+    }
+    lines.push('', '    (Practice console: help here is shortened. Your lab machine has the full text.)');
+    return lines.join('\n');
+  });
+  function scriptHelp(session, path, b) {
+    var nd = session.node(path);
+    if (!nd) throw new PSError("Get-Help : Get-Help could not find " + path + " in a help file in this session.");
+    var m = /^\s*(?:#[^\n]*\n\s*)*<#([\s\S]*?)#>/.exec(nd.content);
+    if (!m || !/^\s*\.[A-Z]/m.test(m[1])) return '\nNAME\n    ' + nd.path + '\n\nSYNOPSIS\n    (This script has no comment-based help block at the top, so Get-Help can only show its name.)\n';
+    var secs = {}, order = [], cur = null;
+    m[1].split('\n').forEach(function (line) {
+      var k = /^\s*\.([A-Za-z]+)\s*(.*)$/.exec(line);
+      if (k) { cur = k[1].toUpperCase() + (k[2] ? ' ' + k[2] : ''); if (!secs[cur]) { secs[cur] = []; order.push(cur); } return; }
+      if (cur) secs[cur].push(line.replace(/^\s{0,4}/, ''));
+    });
+    var body = function (k) { return secs[k].join('\n').replace(/^\s*\n|\s+$/g, '').split('\n').map(function (l) { return '    ' + l; }).join('\n'); };
+    var out = ['', 'NAME', '    ' + nd.path, ''];
+    if (secs.SYNOPSIS) out.push('SYNOPSIS', body('SYNOPSIS'), '');
+    var exKeys = order.filter(function (k) { return k === 'EXAMPLE'; });
+    var examples = []; order.forEach(function (k) { if (/^EXAMPLE/.test(k)) examples.push(k); });
+    if (b.sw('Examples')) {
+      var lines = [], ex = 0;
+      m[1].split(/^\s*\.EXAMPLE\s*$/m).slice(1).forEach(function (chunk) { ex++; lines.push('    -------------------------- EXAMPLE ' + ex + ' --------------------------', ''); chunk.split(/^\s*\.[A-Z]+/m)[0].replace(/^\s*\n|\s+$/g, '').split('\n').forEach(function (l) { lines.push('    ' + l.trim()); }); lines.push(''); });
+      return out.concat(lines).join('\n');
+    }
+    if (secs.DESCRIPTION) out.push('DESCRIPTION', body('DESCRIPTION'), '');
+    if (b.sw('Full') || b.sw('Detailed')) {
+      order.forEach(function (k) { if (k !== 'SYNOPSIS' && k !== 'DESCRIPTION') out.push(k.replace(/^EXAMPLE$/, 'EXAMPLE'), body(k), ''); });
+    } else {
+      out.push('REMARKS', '    To see the examples, type: "get-help ' + path + ' -examples".', '    For more information, type: "get-help ' + path + ' -full".');
+    }
+    return out.join('\n');
+  }
+  def('Get-Variable', 'Lists variables.', function (b) {
+    var self = this, name = b.get('Name', 0);
+    var list = Object.keys(this.vars).filter(function (k) { return k.indexOf('env:') !== 0 && k !== '_'; }).map(function (k) { return { __type: 'PSCustomObject', Name: k, Value: self.vars[k] }; });
+    if (name !== undefined) { var re = wildToRe(name); list = list.filter(function (v) { return re.test(v.Name); }); }
+    return list;
+  });
+
+  // ---- data ----
+  function toCsv(objs, includeType) {
+    objs = objs.filter(function (o) { return o !== null && o !== undefined; });
+    if (!objs.length) return [];
+    if (objs[0].__formatted) throw new PSError('The objects you sent are formatting instructions from Format-Table or Format-List, not data. Use Select-Object instead of Format-Table before exporting.');
+    var props = isObj(objs[0]) ? (objs[0].__selected || propKeys(objs[0])) : ['Length'];
+    var q = function (v) { return '"' + cellStr(v).replace(/"/g, '""') + '"'; };
+    var lines = [];
+    if (includeType) lines.push('#TYPE ' + typeName(objs[0]));
+    lines.push(props.map(function (p) { return '"' + p + '"'; }).join(','));
+    objs.forEach(function (o) { lines.push(props.map(function (p) { return q(isObj(o) ? getProp(o, p) : (p === 'Length' ? toStr(o).length : '')); }).join(',')); });
+    return lines;
+  }
+  def('Export-Csv', 'Saves objects to a CSV file.', function (b, input) {
+    needInput(input, 'Export-Csv');
+    var path = b.get('Path', 0); if (path === undefined) throw new PSError('Export-Csv needs a -Path.');
+    if (input.length && input[0] && input[0].__formatted) throw new PSError('Export-Csv received formatting data from Format-Table or Format-List, so the file would be full of junk. (Real PowerShell writes the junk without complaint.) Put Select-Object before Export-Csv instead, and keep Format-* last.');
+    this.writeFile(path, toCsv(input, !b.sw('NoTypeInformation')).join('\r\n') + '\r\n', b.sw('Append'));
+    return [];
+  });
+  def('ConvertTo-Csv', 'Turns objects into CSV text.', function (b, input) { needInput(input, 'ConvertTo-Csv'); return toCsv(input, !b.sw('NoTypeInformation')); });
+  function parseCsvLines(lines) {
+    lines = lines.filter(function (l) { return l.trim() !== '' && l.indexOf('#TYPE') !== 0; });
+    if (!lines.length) return [];
+    var split = function (l) { var out = [], cur = '', q = false; for (var i = 0; i < l.length; i++) { var c = l[i]; if (q) { if (c === '"' && l[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; } else if (c === '"') q = true; else if (c === ',') { out.push(cur); cur = ''; } else cur += c; } out.push(cur); return out; };
+    var head = split(lines[0]);
+    return lines.slice(1).map(function (l) { var vals = split(l), o = { __type: 'PSCustomObject' }; head.forEach(function (h, i) { o[h] = vals[i] === undefined ? '' : vals[i]; }); return o; });
+  }
+  def('Import-Csv', 'Reads a CSV file back into objects. Every value comes back as text.', function (b) {
+    var n = this.node(b.get('Path', 0)); if (!n) throw new PSError("Import-Csv : Could not find file '" + this.resolvePath(b.get('Path', 0)) + "'.");
+    return parseCsvLines(n.content.replace(/\r\n/g, '\n').split('\n'));
+  });
+  def('ConvertFrom-Csv', 'Turns CSV text into objects.', function (b, input) { return parseCsvLines(flat(input || []).map(toStr)); });
+  def('ConvertTo-Html', 'Turns objects into HTML text.', function (b, input) {
+    needInput(input, 'ConvertTo-Html');
+    var props = selectProps(this, b, 0); props = props ? props.map(function (p) { return typeof p === 'object' ? p.label : p; }) : (isObj(input[0]) ? (input[0].__selected || propKeys(input[0])) : ['*']);
+    var title = toStr(b.get('Title') || 'HTML TABLE');
+    var lines = ['<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">', '<html xmlns="http://www.w3.org/1999/xhtml">', '<head>', '<title>' + title + '</title>', '</head><body>'];
+    if (b.has('PreContent')) lines.push(toStr(b.get('PreContent')));
+    lines.push('<table>', '<colgroup>' + props.map(function () { return '<col/>'; }).join('') + '</colgroup>', '<tr>' + props.map(function (p) { return '<th>' + p + '</th>'; }).join('') + '</tr>');
+    input.forEach(function (o) { lines.push('<tr>' + props.map(function (p) { return '<td>' + cellStr(getProp(o, p)) + '</td>'; }).join('') + '</tr>'); });
+    lines.push('</table>', '</body></html>');
+    return lines;
+  });
+  def('Compare-Object', 'Compares two sets of objects and shows the differences.', function (b) {
+    var ref = flat(toArr(b.get('ReferenceObject', 0))), dif = flat(toArr(b.get('DifferenceObject', 1))), props = b.has('Property') ? toArr(b.get('Property')).map(toStr) : null;
+    var key = function (o) { return props ? props.map(function (p) { return toStr(getProp(o, p)).toLowerCase(); }).join('|') : toStr(o).toLowerCase(); };
+    var out = [], rk = ref.map(key), dk = dif.map(key);
+    var mk = function (o, ind) { var r = { __type: 'PSCustomObject' }; if (props) props.forEach(function (p) { r[p] = getProp(o, p); }); else r.InputObject = o; r.SideIndicator = ind; return r; };
+    dif.forEach(function (o, i) { if (rk.indexOf(dk[i]) < 0) out.push(mk(o, '=>')); });
+    ref.forEach(function (o, i) { if (dk.indexOf(rk[i]) < 0) out.push(mk(o, '<=')); });
+    return out;
+  });
+  def('Select-String', 'Searches text and files for a pattern, like findstr or grep.', function (b, input) {
+    var pat = toStr(b.get('Pattern', 0)), self = this, out = [], re;
+    try { re = new RegExp(b.sw('SimpleMatch') ? pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : pat, b.sw('CaseSensitive') ? '' : 'i'); } catch (e) { throw new PSError('That pattern is not a valid regular expression: ' + pat); }
+    var paths = b.has('Path') ? toArr(b.get('Path')) : (b.pos.length > 1 ? toArr(b.get('x', 1)) : null);
+    if (paths) {
+      paths.forEach(function (p) { self.globNodes(p).forEach(function (n) { if (n.type !== 'file') return; n.content.replace(/\r\n/g, '\n').split('\n').forEach(function (line, i) { if (re.test(line)) out.push({ __type: 'MatchInfo', Path: n.path, LineNumber: i + 1, Line: line, Filename: self.leafOf(n.path), __line: n.path + ':' + (i + 1) + ':' + line }); }); }); });
+      return out;
+    }
+    (input || []).forEach(function (s) { var t = toStr(s); if (re.test(t)) out.push({ __type: 'MatchInfo', Line: t, LineNumber: 1, __line: t }); });
+    return out;
+  });
+  def('Tee-Object', 'Saves output to a file or variable and also passes it on.', function (b, input) {
+    if (b.has('Variable')) this.setVar(toStr(b.get('Variable')), unwrap(input || []));
+    if (b.has('FilePath')) this.writeFile(b.get('FilePath'), formatValues(this, input || []).map(function (l) { return l.text; }).join('\r\n'), false);
+    return input;
+  });
+  def('Get-Random', 'Gets a random number, or random items from a list.', function (b, input) {
+    if (input && input.length) return input[Math.floor(Math.random() * input.length)];
+    var max = b.has('Maximum') ? Number(b.get('Maximum')) : 2147483647, min = b.has('Minimum') ? Number(b.get('Minimum')) : 0;
+    return Math.floor(Math.random() * (max - min)) + min;
+  });
+  def('New-Object', 'Creates an object.', function (b) {
+    var t = toStr(b.get('TypeName', 0)).toLowerCase();
+    if (/psobject|pscustomobject/.test(t)) { var props = b.get('Property'); return this.cast('pscustomobject', props || newHash()); }
+    if (/windowsprincipal/.test(t)) return { __type: 'Principal', Identity: b.get('ArgumentList', 1) };
+    throw new PSError('New-Object for ' + t + ' is not available in the practice console.', 'unsupported');
+  });
+
+  // ======================================================================
+  //  Public API
+  // ======================================================================
+  Session.prototype.run = function (code) {
+    this.out = [];
+    var stmts;
+    try { stmts = new Parser(tokenize(code)).parseProgram(); }
+    catch (e) { if (e instanceof PSError) { this.emitText(e.message, e.kind === 'unsupported' ? 'note' : 'err'); return this.out; } throw e; }
+    for (var i = 0; i < stmts.length; i++) {
+      try {
+        var vals = this.execStmtCollect(stmts[i]);
+        var self = this;
+        formatValues(this, vals).forEach(function (l) { self.out.push(l); });
+      } catch (e2) {
+        if (e2 instanceof ReturnSignal) { var me = this; formatValues(this, e2.value || []).forEach(function (l) { me.out.push(l); }); break; }
+        if (e2 instanceof BreakSignal || e2 instanceof ContinueSignal) break;
+        if (e2 instanceof PSError) { this.emitText(e2.message, e2.kind === 'unsupported' ? 'note' : 'err'); if (e2.kind === 'unsupported') break; continue; }
+        this.emitText('The practice console hit a problem running this line: ' + (e2 && e2.message ? e2.message : e2), 'err');
+        break;
+      }
+    }
+    // tidy: collapse runs of blank lines
+    var tidy = [];
+    this.out.forEach(function (l) { if (l.text === '' && tidy.length && tidy[tidy.length - 1].text === '' && l.cls !== 'clear') return; tidy.push(l); });
+    while (tidy.length && tidy[0].text === '' && tidy[0].cls !== 'clear') tidy.shift();
+    while (tidy.length && tidy[tidy.length - 1].text === '') tidy.pop();
+    return tidy;
+  };
+  Session.prototype.prompt = function () { return 'PS ' + this.cwd + '> '; };
+
+  // Lists used by tab completion and the "What this does" pane.
+  Session.prototype.variableNames = function () {
+    return Object.keys(this.vars).filter(function (k) { return k.indexOf('env:') !== 0; });
+  };
+  Session.prototype.envNames = function () {
+    return Object.keys(this.vars).filter(function (k) { return k.indexOf('env:') === 0; }).map(function (k) { return k.substr(4); });
+  };
+  Session.prototype.snapshot = function () {
+    var files = {}, fs = this.fs;
+    Object.keys(fs).forEach(function (k) { var n = fs[k]; files[k] = { type: n.type, path: n.path, content: n.content, size: n.size }; });
+    var svcs = {};
+    this.services.forEach(function (s) { svcs[s.Name] = s.Status; });
+    return { files: files, services: svcs, cwd: this.cwd, vars: Object.keys(this.vars).filter(function (k) { return k.indexOf('env:') !== 0; }) };
+  };
+
+  var PSSim = {
+    createSession: function (opts) { return new Session(opts); },
+    parseCheck: function (code) {
+      // Returns null if the code parses, or the parser's message if it doesn't.
+      try { new Parser(tokenize(code)).parseProgram(); return null; }
+      catch (e) { if (e instanceof PSError) return e.message; return String(e && e.message || e); }
+    },
+    version: '1.1',
+    aliases: ALIASES,
+    unsupported: UNSUPPORTED,
+    commandNames: function () { return Object.keys(COMMANDS).map(function (k) { return COMMANDS[k].name; }); },
+    hasCommand: function (n) { n = String(n).toLowerCase(); return !!(COMMANDS[n] || ALIASES[n]); }
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = PSSim; else root.PSSim = PSSim;
+})(typeof window !== 'undefined' ? window : this);
