@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5: Errors, part 1 · PowerShell Academy</title>
+<meta name="description" content="Day 5: Errors, part 1">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-05.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html" class="current" aria-current="page"><span class="day">5</span>Errors, part 1</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Errors, part 2</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Logging what you changed</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>Files and text</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>One setting, many ways</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Credentials done right</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Remoting at scale</a></li><li><a href="index.html#tour-16" data-tour-at="16"><span class="day">16</span>Running scripts unattended</a></li><li><a href="index.html#tour-17" data-tour-at="17"><span class="day">17</span>Modules</a></li><li><a href="index.html#tour-18" data-tour-at="18"><span class="day">18</span>REST APIs</a></li><li><a href="index.html#tour-19" data-tour-at="19"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="index.html#tour-20" data-tour-at="20"><span class="day">20</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 5</div>
+<h1 id="day-5-errors-part-1">Day 5: Errors, part 1</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-05.html">Start the Day 5 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> tell the two kinds of error apart, read every part of an error message, and control what a command does when it fails.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="two-kinds-of-error">Two kinds of error</h3>
+<p>PowerShell has two kinds of error, and almost every "why didn't my catch work?" question comes down to which one you got.</p>
+<ul>
+<li>A <strong>non-terminating</strong> error is reported, and the command <strong>carries on</strong> with the next item. <code>Get-Item C:\Lab, C:\Nope, C:\Windows</code> shows an error for <code>C:\Nope</code> and still returns the other two. Most cmdlet errors are this kind: one bad server shouldn't stop the other forty.</li>
+<li>A <strong>terminating</strong> error <strong>stops</strong> the command (and, unless something catches it, the script). Syntax errors, <code>throw</code>, and some failures that leave the command unable to continue are this kind.</li>
+</ul>
+<h3 id="reading-an-error">Reading an error</h3>
+<p>A Windows PowerShell 5.1 error has more parts than people read:</p>
+<div class="language-text highlight"><pre><span></span><code>Get-Item : Cannot find path 'C:\Nope' because it does not exist.
+At line:1 char:1
++ Get-Item C:\Nope
++ ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Nope:String) [Get-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetItemCommand
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Get-Item :</code></td>
+<td>which command failed</td>
+</tr>
+<tr>
+<td>the message</td>
+<td>what went wrong, in words</td>
+</tr>
+<tr>
+<td><code>At line:1 char:1</code> and the <code>~~~~</code></td>
+<td>where: the line and the exact piece of it</td>
+</tr>
+<tr>
+<td><code>CategoryInfo</code></td>
+<td>the kind of problem (<code>ObjectNotFound</code>), the thing it was working on (<code>C:\Nope</code>), and the type of error</td>
+</tr>
+<tr>
+<td><code>FullyQualifiedErrorId</code></td>
+<td>a stable ID for this exact error, good for searching</td>
+</tr>
+</tbody>
+</table>
+<p>Read the message first, then the line, then <code>CategoryInfo</code>. Nine times out of ten, the answer is in the first two.</p>
+<h3 id="-erroraction-choose-what-happens">-ErrorAction: choose what happens</h3>
+<p>Every cmdlet (and every advanced function, from Day 3) takes <code>-ErrorAction</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>What happens with a non-terminating error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Continue</code></td>
+<td>show it and carry on (the default)</td>
+</tr>
+<tr>
+<td><code>SilentlyContinue</code></td>
+<td>don't show it, carry on, but still record it in <code>$Error</code></td>
+</tr>
+<tr>
+<td><code>Stop</code></td>
+<td>turn it into a terminating error, so it stops and can be caught (Day 6)</td>
+</tr>
+<tr>
+<td><code>Ignore</code></td>
+<td>don't show it and don't record it</td>
+</tr>
+<tr>
+<td><code>Inquire</code></td>
+<td>ask what to do</td>
+</tr>
+</tbody>
+</table>
+<p><code>-ErrorAction Stop</code> is the important one. Day 6 shows how to catch errors with <code>try</code> and <code>catch</code>, and <code>catch</code> only sees terminating errors. So the pattern you'll write every day is:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Nope</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+</code></pre></div>
+<p><code>-EA</code> is the short spelling. <code>$ErrorActionPreference = 'Stop'</code> sets it for every command in the current scope.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p><code>-ErrorAction SilentlyContinue</code> hides problems. Use it when you expect a failure and check for it some other way (like testing whether the result is empty). Never sprinkle it on to make red text go away: the error is still happening, you just stopped looking.</p>
+</div>
+<h3 id="error-the-list-of-what-went-wrong">$Error: the list of what went wrong</h3>
+<p>Every error is added to the front of <code>$Error</code>, newest first. <code>$Error[0]</code> is the latest:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$Error</span><span class="p">[</span><span class="n">0</span><span class="p">]</span>                              <span class="c"># the last error</span>
+<span class="nv">$Error</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span>            <span class="c"># just its message</span>
+<span class="nv">$Error</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">CategoryInfo</span>                 <span class="c"># the category line</span>
+<span class="nv">$Error</span><span class="p">[</span><span class="n">0</span><span class="p">]</span> <span class="p">|</span> <span class="nb">Format-List</span> <span class="p">*</span> <span class="n">-Force</span>       <span class="c"># every part</span>
+<span class="nv">$Error</span><span class="p">.</span><span class="n">Count</span>
+</code></pre></div>
+<p><code>$Error</code> keeps up to 256 errors per window. <code>$Error.Clear()</code> empties it.</p>
+<h3 id="did-the-last-command-succeed">$?: did the last command succeed?</h3>
+<p><code>$?</code> is <code>True</code> if the last command finished without errors and <code>False</code> if it reported any:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Item</span> <span class="n">C</span><span class="p">:\</span><span class="n">Nope</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+<span class="p">$?</span>        <span class="c"># False</span>
+</code></pre></div>
+<p>It's a quick check right after one command. Check it straight away, because the very next command replaces it.</p>
+<h3 id="-errorvariable-keep-the-errors-from-one-command">-ErrorVariable: keep the errors from one command</h3>
+<p><code>-ErrorVariable</code> saves a command's errors in a variable of your choice (named without the <code>$</code>):</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Item</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">,</span> <span class="n">C</span><span class="p">:\</span><span class="n">Nope</span><span class="p">,</span> <span class="n">C</span><span class="p">:\</span><span class="n">Missing</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-ErrorVariable</span> <span class="n">problems</span>
+<span class="nv">$problems</span><span class="p">.</span><span class="n">Count</span>
+</code></pre></div>
+<p>That's how the Month 1 capstone kept the list of servers that didn't answer.</p>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>-ErrorAction SilentlyContinue</code>, <code>-ErrorAction 0</code> and <code>-EA 0</code> are the same. The number form is common in older scripts and one-liners; write the word.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">,</span> <span class="n">C</span><span class="p">:\</span><span class="n">Nope</span><span class="p">,</span> <span class="n">C</span><span class="p">:\</span><span class="n">Windows</span>
+</code></pre></div>
+<p>One error, two results: that's a non-terminating error.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Nope</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+<span class="p">$?</span>
+<span class="nv">$Error</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span>
+<span class="nv">$Error</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">CategoryInfo</span><span class="p">.</span><span class="n">Category</span>
+<span class="nv">$Error</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">FullyQualifiedErrorId</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">,</span> <span class="n">C</span><span class="p">:\</span><span class="n">Nope</span><span class="p">,</span> <span class="n">C</span><span class="p">:\</span><span class="n">Missing</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-ErrorVariable</span> <span class="n">problems</span>
+<span class="nv">$problems</span><span class="p">.</span><span class="n">Count</span>
+<span class="nv">$problems</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span> <span class="p">}</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="s2">"before"</span>
+<span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Nope</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="s2">"after"</span>
+</code></pre></div>
+<p>In a script, <code>-ErrorAction Stop</code> ends the script at that line. In the console, each line runs on its own, so "after" still shows.</p>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 5 example: check a list of paths and report which are missing,</span>
+<span class="cm">    without letting the red text hide the results.</span>
+
+<span class="cm">    Uses -ErrorAction SilentlyContinue on purpose, together with</span>
+<span class="cm">    -ErrorVariable, so every failure is still counted and named.</span>
+<span class="cm">#&gt;</span>
+
+<span class="nv">$paths</span> <span class="p">=</span> <span class="s1">'C:\Lab\Logs'</span><span class="p">,</span> <span class="s1">'C:\Lab\Reports'</span><span class="p">,</span> <span class="s1">'C:\Lab\NotThere'</span><span class="p">,</span> <span class="s1">'C:\Lab\Scripts'</span><span class="p">,</span> <span class="s1">'D:\Data'</span>
+
+<span class="c"># Errors are expected here, so hide them on screen and collect them instead.</span>
+<span class="nv">$found</span> <span class="p">=</span> <span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="nv">$paths</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-ErrorVariable</span> <span class="n">missing</span>
+
+<span class="s2">"Found </span><span class="p">$(@(</span><span class="nv">$found</span><span class="p">).</span><span class="n">Count</span><span class="p">)</span><span class="s2"> of </span><span class="p">$(</span><span class="nv">$paths</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> paths:"</span>
+<span class="nv">$found</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">FullName</span><span class="p">,</span> <span class="n">LastWriteTime</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$missing</span><span class="p">)</span> <span class="p">{</span>
+    <span class="s1">''</span>
+    <span class="s2">"Missing </span><span class="p">$(</span><span class="nv">$missing</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2">:"</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$err</span> <span class="k">in</span> <span class="nv">$missing</span><span class="p">)</span> <span class="p">{</span>
+        <span class="c"># TargetObject is the thing the command was working on.</span>
+        <span class="s1">'  '</span> <span class="p">+</span> <span class="nv">$err</span><span class="p">.</span><span class="n">TargetObject</span> <span class="p">+</span> <span class="s1">'  ('</span> <span class="p">+</span> <span class="nv">$err</span><span class="p">.</span><span class="n">CategoryInfo</span><span class="p">.</span><span class="n">Category</span> <span class="p">+</span> <span class="s1">')'</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to cope with something that may not be there:</p>
+<ul>
+<li><strong>Check first</strong>: <code>if (Test-Path $path) { Get-Item $path }</code>. Clear, and no error at all.</li>
+<li><strong>Try it and handle the error</strong>: <code>-ErrorAction SilentlyContinue -ErrorVariable</code>, or <code>try</code>/<code>catch</code> (Day 6). Better across a network, where the thing can vanish between the check and the use.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A script that runs unattended has nobody to read red text. Collect errors with <code>-ErrorVariable</code> and put them in the report or the log, so "3 servers failed" shows up where someone will see it.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-05.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run <code>Get-Item -Path C:\Lab, C:\Nope, C:\Windows</code>. How many results came back, and how many errors?</li>
+<li>Make <code>Get-Item C:\Nope</code> fail on purpose, then read every part of it with <code>$Error[0] | Format-List * -Force</code>. Find the command, the message, the category and the error ID.</li>
+<li>Run the same command with each <code>-ErrorAction</code> value: <code>Continue</code>, <code>SilentlyContinue</code>, <code>Stop</code> and <code>Ignore</code>. After each one, check <code>$Error.Count</code>. Which one didn't add to it?</li>
+<li>Check <code>$?</code> straight after a failing command, then again after <code>Get-Date</code>. Why did it change?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-05-Test-PathList.ps1</code>). Add another missing path to the list and run it again.</li>
+<li>On your lab VM: find the place in your capstone where one bad server would stop the whole run. Which <code>-ErrorAction</code> does it use?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between a terminating and a non-terminating error?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A non-terminating error is reported and the command carries on with the next item. A terminating error stops the command, and the script too unless it's caught.</p>
+</details>
+</li>
+<li>
+<p>What does <code>-ErrorAction Stop</code> do, and why will you use it so often?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It turns a non-terminating error into a terminating one. <code>catch</code> only sees terminating errors, so you need it to handle errors with <code>try</code> and <code>catch</code>.</p>
+</details>
+</li>
+<li>
+<p>Where is the most recent error kept?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>In <code>$Error[0]</code>. <code>$Error</code> is a list, newest first.</p>
+</details>
+</li>
+<li>
+<p>Why is <code>-ErrorAction SilentlyContinue</code> on its own risky?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It hides failures. Unless you check the result or collect the errors with <code>-ErrorVariable</code>, the script carries on as if nothing went wrong.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-05-Test-PathList.ps1" download>Download this lesson&rsquo;s example script (day-05-Test-PathList.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-05-Test-PathList.ps1": "<#\n    Day 5 example: check a list of paths and report which are missing,\n    without letting the red text hide the results.\n\n    Uses -ErrorAction SilentlyContinue on purpose, together with\n    -ErrorVariable, so every failure is still counted and named.\n#>\n\n$paths = 'C:\\Lab\\Logs', 'C:\\Lab\\Reports', 'C:\\Lab\\NotThere', 'C:\\Lab\\Scripts', 'D:\\Data'\n\n# Errors are expected here, so hide them on screen and collect them instead.\n$found = Get-Item -Path $paths -ErrorAction SilentlyContinue -ErrorVariable missing\n\n\"Found $(@($found).Count) of $($paths.Count) paths:\"\n$found | Select-Object -Property FullName, LastWriteTime\n\nif ($missing) {\n    ''\n    \"Missing $($missing.Count):\"\n    foreach ($err in $missing) {\n        # TargetObject is the thing the command was working on.\n        '  ' + $err.TargetObject + '  (' + $err.CategoryInfo.Category + ')'\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-04.html"><small>&larr; Previous</small>Day 4: Pipeline input to your functions</a><a class="next" href="index.html#tour-6"><small>Coming next &rarr;</small>Day 6 is planned: see what&rsquo;s coming</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

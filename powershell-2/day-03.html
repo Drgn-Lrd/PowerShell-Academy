@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3: Advanced functions · PowerShell Academy</title>
+<meta name="description" content="Day 3: Advanced functions">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-03.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html" class="current" aria-current="page"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Errors, part 2</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Logging what you changed</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>Files and text</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>One setting, many ways</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Credentials done right</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Remoting at scale</a></li><li><a href="index.html#tour-16" data-tour-at="16"><span class="day">16</span>Running scripts unattended</a></li><li><a href="index.html#tour-17" data-tour-at="17"><span class="day">17</span>Modules</a></li><li><a href="index.html#tour-18" data-tour-at="18"><span class="day">18</span>REST APIs</a></li><li><a href="index.html#tour-19" data-tour-at="19"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="index.html#tour-20" data-tour-at="20"><span class="day">20</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 3</div>
+<h1 id="day-3-advanced-functions">Day 3: Advanced functions</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-03.html">Start the Day 3 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> give your functions the same safety features as cmdlets: <code>-Verbose</code>, <code>-WhatIf</code>, <code>-Confirm</code> and <code>-ErrorAction</code>, with two lines of code.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="one-line-turns-a-function-into-a-cmdlet-like-command">One line turns a function into a cmdlet-like command</h3>
+<p>Put <code>[CmdletBinding()]</code> above the <code>param()</code> block:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Get-OldLog</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\Logs'</span><span class="p">,</span>
+        <span class="no">[int]</span><span class="nv">$Days</span> <span class="p">=</span> <span class="n">30</span>
+    <span class="p">)</span>
+    <span class="nb">Write-Verbose</span> <span class="s2">"Looking in $Path for logs older than $Days days"</span>
+    <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">log</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastWriteTime</span> <span class="o">-lt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="nv">$Days</span><span class="p">)</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>That makes it an <strong>advanced function</strong>. For free, it now accepts the <strong>common parameters</strong> every cmdlet has: <code>-Verbose</code>, <code>-Debug</code>, <code>-ErrorAction</code>, <code>-ErrorVariable</code>, <code>-WarningAction</code> and a few more. It also refuses parameters it doesn't know, so a typo like <code>-Day 7</code> fails instead of being silently ignored.</p>
+<h3 id="write-verbose-messages-people-can-switch-on">Write-Verbose: messages people can switch on</h3>
+<p><code>Write-Verbose</code> writes a message that only shows when the caller adds <code>-Verbose</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-OldLog</span>              <span class="c"># just the results</span>
+<span class="nb">Get-OldLog</span> <span class="n">-Verbose</span>     <span class="c"># results, plus "VERBOSE: Looking in C:\Lab\Logs ..."</span>
+</code></pre></div>
+<p>Use it for the "what am I doing now" messages you'd otherwise delete before sharing the script: which server, which file, how many found. They cost nothing when they're off, and they're the first thing you'll want when something goes wrong.</p>
+<p>Verbose messages don't go into the output, so they never end up in a CSV by mistake.</p>
+<h3 id="supportsshouldprocess-whatif-and-confirm">SupportsShouldProcess: -WhatIf and -Confirm</h3>
+<p>For a function that <strong>changes</strong> something, ask for more:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Remove-OldLog</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\Logs'</span><span class="p">,</span>
+        <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">7</span><span class="p">,</span> <span class="n">365</span><span class="p">)]</span>
+        <span class="no">[int]</span><span class="nv">$Days</span> <span class="p">=</span> <span class="n">30</span>
+    <span class="p">)</span>
+    <span class="nv">$old</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">log</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastWriteTime</span> <span class="o">-lt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="nv">$Days</span><span class="p">)</span> <span class="p">}</span>
+
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$file</span> <span class="k">in</span> <span class="nv">$old</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span><span class="p">,</span> <span class="s1">'Delete log file'</span><span class="p">))</span> <span class="p">{</span>
+            <span class="nb">Remove-Item</span> <span class="n">-Path</span> <span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>SupportsShouldProcess</code> adds <code>-WhatIf</code> and <code>-Confirm</code> to your function. <code>$PSCmdlet.ShouldProcess(target, action)</code> is the gate around each change:</p>
+<ul>
+<li>With <strong><code>-WhatIf</code></strong>, it prints <code>What if: Performing the operation "Delete log file" on target "C:\Lab\Logs\old1.log".</code> and returns <code>$false</code>, so nothing is deleted.</li>
+<li>With <strong><code>-Confirm</code></strong>, it asks before each one.</li>
+<li>With neither, it returns <code>$true</code> and the change happens.</li>
+</ul>
+<p>A bonus: cmdlets inside your function inherit <code>-WhatIf</code>. Even without the <code>if</code>, <code>Remove-Item</code> would have stayed in preview mode. Use the <code>if</code> anyway, so your own code (like writing a log line that says "deleted") is skipped too.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Every function that changes, deletes, restarts or sends anything should support <code>-WhatIf</code>. It turns "I think this will delete five files" into "it says it will delete these five files", and it's the habit that catches the wrong path before it costs a server.</p>
+</div>
+<h3 id="what-pscmdlet-is">What $PSCmdlet is</h3>
+<p><code>$PSCmdlet</code> is a variable PowerShell creates inside every advanced function. It describes the current call: <code>ShouldProcess()</code> is the method you'll use most, and <code>$PSCmdlet.ParameterSetName</code> (Month 3) tells you which set of parameters was used.</p>
+<h3 id="reading-other-peoples-advanced-functions">Reading other people's advanced functions</h3>
+<p>You'll see these forms. They all mean the same:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span> <span class="p">=</span> <span class="nv">$true</span><span class="p">)]</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">=</span><span class="nv">$True</span><span class="p">,</span> <span class="n">ConfirmImpact</span><span class="p">=</span><span class="s1">'Medium'</span><span class="p">)]</span>
+</code></pre></div>
+<p><code>ConfirmImpact='High'</code> makes PowerShell ask for confirmation even without <code>-Confirm</code>. It's used for things like deleting a whole folder.</p>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>if ($PSCmdlet.ShouldProcess($file.FullName, 'Delete'))</code> and <code>if ($PSCmdlet.ShouldProcess($file.FullName))</code> both work. With one argument, the action shown in the What if message is the function's own name.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Get-OldLog</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\Logs'</span><span class="p">,</span>
+        <span class="no">[int]</span><span class="nv">$Days</span> <span class="p">=</span> <span class="n">30</span>
+    <span class="p">)</span>
+    <span class="nb">Write-Verbose</span> <span class="s2">"Looking in $Path for logs older than $Days days"</span>
+    <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">log</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastWriteTime</span> <span class="o">-lt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="nv">$Days</span><span class="p">)</span> <span class="p">}</span>
+<span class="p">}</span>
+<span class="nb">Get-OldLog</span>
+<span class="nb">Get-OldLog</span> <span class="n">-Verbose</span>
+<span class="nb">Get-OldLog</span> <span class="n">-Day</span> <span class="n">7</span>
+</code></pre></div>
+<p>The last line fails on purpose: an advanced function refuses a parameter it doesn't know.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Remove-OldLog</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\Logs'</span><span class="p">,</span>
+        <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">7</span><span class="p">,</span> <span class="n">365</span><span class="p">)]</span>
+        <span class="no">[int]</span><span class="nv">$Days</span> <span class="p">=</span> <span class="n">30</span>
+    <span class="p">)</span>
+    <span class="nv">$old</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">log</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastWriteTime</span> <span class="o">-lt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="nv">$Days</span><span class="p">)</span> <span class="p">}</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$file</span> <span class="k">in</span> <span class="nv">$old</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span><span class="p">,</span> <span class="s1">'Delete log file'</span><span class="p">))</span> <span class="p">{</span>
+            <span class="nb">Remove-Item</span> <span class="n">-Path</span> <span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="nb">Remove-OldLog</span> <span class="n">-WhatIf</span>
+<span class="nb">Get-ChildItem</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span>
+</code></pre></div>
+<p>Nothing was deleted: <code>-WhatIf</code> only described it.</p>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 3 example: a safe "change something" function.</span>
+
+<span class="cm">    Set-LogRetention moves logs older than -Days into an archive folder.</span>
+<span class="cm">    It supports -WhatIf and -Confirm, says what it's doing with -Verbose,</span>
+<span class="cm">    and refuses risky values before it starts.</span>
+<span class="cm">#&gt;</span>
+
+<span class="k">function</span> <span class="nb">Set-LogRetention</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="c"># Where the logs are now. Must exist.</span>
+        <span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$_</span> <span class="n">-PathType</span> <span class="n">Container</span> <span class="p">})]</span>
+        <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\Logs'</span><span class="p">,</span>
+
+        <span class="c"># Where old logs go. Made if it doesn't exist.</span>
+        <span class="no">[string]</span><span class="nv">$ArchivePath</span> <span class="p">=</span> <span class="s1">'C:\Lab\Archive'</span><span class="p">,</span>
+
+        <span class="c"># Never less than a week: a slip like 0 would move everything.</span>
+        <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">7</span><span class="p">,</span> <span class="n">365</span><span class="p">)]</span>
+        <span class="no">[int]</span><span class="nv">$Days</span> <span class="p">=</span> <span class="n">30</span>
+    <span class="p">)</span>
+
+    <span class="nv">$cutoff</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="nv">$Days</span><span class="p">)</span>
+    <span class="nb">Write-Verbose</span> <span class="s2">"Cutoff is $cutoff"</span>
+
+    <span class="c"># Make the archive folder, but only if we're really going to use it.</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$ArchivePath</span><span class="p">))</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$ArchivePath</span><span class="p">,</span> <span class="s1">'Create archive folder'</span><span class="p">))</span> <span class="p">{</span>
+            <span class="nb">New-Item</span> <span class="n">-Path</span> <span class="nv">$ArchivePath</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="nv">$old</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">log</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastWriteTime</span> <span class="o">-lt</span> <span class="nv">$cutoff</span> <span class="p">}</span>
+    <span class="nb">Write-Verbose</span> <span class="s2">"Found </span><span class="p">$(@(</span><span class="nv">$old</span><span class="p">).</span><span class="n">Count</span><span class="p">)</span><span class="s2"> logs older than $Days days"</span>
+
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$file</span> <span class="k">in</span> <span class="nv">$old</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span><span class="p">,</span> <span class="s2">"Move to $ArchivePath"</span><span class="p">))</span> <span class="p">{</span>
+            <span class="nb">Move-Item</span> <span class="n">-Path</span> <span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span> <span class="n">-Destination</span> <span class="nv">$ArchivePath</span>
+            <span class="nb">Write-Verbose</span> <span class="s2">"Moved </span><span class="p">$(</span><span class="nv">$file</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># Always preview first.</span>
+<span class="nb">Set-LogRetention</span> <span class="n">-Verbose</span> <span class="n">-WhatIf</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two ways to make a change previewable:</p>
+<ul>
+<li><strong><code>SupportsShouldProcess</code> and <code>$PSCmdlet.ShouldProcess()</code></strong>, as here. Standard: every PowerShell user already knows <code>-WhatIf</code>.</li>
+<li><strong>A <code>[switch]$Apply</code> parameter</strong> that defaults to preview, so the function only changes things when you add <code>-Apply</code>. Safer by default, but it's your own convention, so document it.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Scheduled clean-ups are where -WhatIf earns its keep: run the scheduled command with <code>-WhatIf -Verbose</code> by hand first, read the list, then schedule it without.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-03.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Define <code>Get-OldLog</code> from <strong>Try it</strong>. Run it with and without <code>-Verbose</code>.</li>
+<li>Run <code>Get-OldLog -Day 7</code>. Then remove <code>[CmdletBinding()]</code>, define it again and run the same line. What's different, and why is the first behaviour safer?</li>
+<li>Define <code>Remove-OldLog</code> and run it with <code>-WhatIf</code>. Check <code>C:\Lab\Logs</code>: are the files still there?</li>
+<li>Run <code>Remove-OldLog -Days 3 -WhatIf</code>. Which rule stopped it?</li>
+<li>Dot-source the example script (<code>. C:\Lab\Scripts\day-03-Set-LogRetention.ps1</code>, with the dot and a space) so <code>Set-LogRetention</code> stays defined. Read every What if line. Then run <code>Set-LogRetention -Verbose</code> without <code>-WhatIf</code> and check <code>C:\Lab\Archive</code>.</li>
+<li>Add a <code>Write-Verbose</code> line to the <code>foreach</code> in <code>Remove-OldLog</code> that names each file. Run it with <code>-Verbose -WhatIf</code>.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does <code>[CmdletBinding()]</code> give a function?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The common parameters, like <code>-Verbose</code> and <code>-ErrorAction</code>, and strict parameter checking: unknown parameters cause an error instead of being ignored.</p>
+</details>
+</li>
+<li>
+<p>What does <code>$PSCmdlet.ShouldProcess()</code> return when the caller used <code>-WhatIf</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>$false</code>, after printing a "What if:" line. So the code inside the <code>if</code> doesn't run.</p>
+</details>
+</li>
+<li>
+<p>Why use <code>Write-Verbose</code> instead of plain text for progress messages?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Plain text goes into the function's output and can end up in a variable or CSV. Verbose messages only show when asked for and never mix with the results.</p>
+</details>
+</li>
+<li>
+<p>Which functions need <code>SupportsShouldProcess</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any that change something: delete, move, restart, set, send. Read-only <code>Get-</code> functions don't need it.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-03-Set-LogRetention.ps1" download>Download this lesson&rsquo;s example script (day-03-Set-LogRetention.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-03-Set-LogRetention.ps1": "<#\n    Day 3 example: a safe \"change something\" function.\n\n    Set-LogRetention moves logs older than -Days into an archive folder.\n    It supports -WhatIf and -Confirm, says what it's doing with -Verbose,\n    and refuses risky values before it starts.\n#>\n\nfunction Set-LogRetention {\n    [CmdletBinding(SupportsShouldProcess)]\n    param(\n        # Where the logs are now. Must exist.\n        [ValidateScript({ Test-Path -Path $_ -PathType Container })]\n        [string]$Path = 'C:\\Lab\\Logs',\n\n        # Where old logs go. Made if it doesn't exist.\n        [string]$ArchivePath = 'C:\\Lab\\Archive',\n\n        # Never less than a week: a slip like 0 would move everything.\n        [ValidateRange(7, 365)]\n        [int]$Days = 30\n    )\n\n    $cutoff = (Get-Date).AddDays(-$Days)\n    Write-Verbose \"Cutoff is $cutoff\"\n\n    # Make the archive folder, but only if we're really going to use it.\n    if (-not (Test-Path -Path $ArchivePath)) {\n        if ($PSCmdlet.ShouldProcess($ArchivePath, 'Create archive folder')) {\n            New-Item -Path $ArchivePath -ItemType Directory | Out-Null\n        }\n    }\n\n    $old = Get-ChildItem -Path $Path -Filter *.log |\n        Where-Object { $_.LastWriteTime -lt $cutoff }\n    Write-Verbose \"Found $(@($old).Count) logs older than $Days days\"\n\n    foreach ($file in $old) {\n        if ($PSCmdlet.ShouldProcess($file.FullName, \"Move to $ArchivePath\")) {\n            Move-Item -Path $file.FullName -Destination $ArchivePath\n            Write-Verbose \"Moved $($file.Name)\"\n        }\n    }\n}\n\n# Always preview first.\nSet-LogRetention -Verbose -WhatIf\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-02.html"><small>&larr; Previous</small>Day 2: Functions</a><a class="next" href="day-04.html"><small>Next &rarr;</small>Day 4: Pipeline input to your functions</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

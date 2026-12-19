@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2: Functions · PowerShell Academy</title>
+<meta name="description" content="Day 2: Functions">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-02.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html" class="current" aria-current="page"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Errors, part 2</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Logging what you changed</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>Files and text</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>One setting, many ways</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Credentials done right</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Remoting at scale</a></li><li><a href="index.html#tour-16" data-tour-at="16"><span class="day">16</span>Running scripts unattended</a></li><li><a href="index.html#tour-17" data-tour-at="17"><span class="day">17</span>Modules</a></li><li><a href="index.html#tour-18" data-tour-at="18"><span class="day">18</span>REST APIs</a></li><li><a href="index.html#tour-19" data-tour-at="19"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="index.html#tour-20" data-tour-at="20"><span class="day">20</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 2</div>
+<h1 id="day-2-functions">Day 2: Functions</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-02.html">Start the Day 2 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> wrap a job in a named function, give it parameters, and understand what comes out of it and which variables it can see.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="a-script-inside-a-script">A script inside a script</h3>
+<p>A <strong>function</strong> is a named block of code you can run like a command. You've been running Microsoft's commands for a month; now you write your own.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Get-DiskFree</span> <span class="p">{</span>
+    <span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_LogicalDisk</span> <span class="p">|</span>
+        <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">DeviceID</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'FreeGB'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">FreeSpace</span> <span class="p">/</span> <span class="n">1GB</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span> <span class="p">}</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nb">Get-DiskFree</span>
+</code></pre></div>
+<p>The first part <strong>defines</strong> the function: it teaches PowerShell a new command and runs nothing. The last line <strong>calls</strong> it. Define once, call as often as you like.</p>
+<p>Why bother?</p>
+<ul>
+<li><strong>A name explains the code.</strong> <code>Get-DiskFree</code> says what twenty lines do.</li>
+<li><strong>One fix, every caller.</strong> Fix a bug in the function and every place that uses it is fixed.</li>
+<li><strong>Small pieces are easy to test.</strong> You can run one function on its own and check its output.</li>
+</ul>
+<h3 id="name-it-like-a-cmdlet">Name it like a cmdlet</h3>
+<p>Use an approved verb (<code>Get-Verb</code> lists them) and a singular noun: <code>Get-DiskFree</code>, <code>Test-CertExpiry</code>, <code>Restart-AppPool</code>. People will guess what your function does from its name, so make the guess right. A <code>Get-</code> function should never change anything.</p>
+<h3 id="parameters-work-the-same-way">Parameters work the same way</h3>
+<p>A function takes a <code>param()</code> block exactly like a script:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Get-OldLog</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\Logs'</span><span class="p">,</span>
+        <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">365</span><span class="p">)]</span>
+        <span class="no">[int]</span><span class="nv">$Days</span> <span class="p">=</span> <span class="n">30</span>
+    <span class="p">)</span>
+    <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">log</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastWriteTime</span> <span class="o">-lt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="nv">$Days</span><span class="p">)</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nb">Get-OldLog</span> <span class="n">-Days</span> <span class="n">40</span>
+</code></pre></div>
+<p>Everything from Day 1 (types, defaults, <code>Mandatory</code>, validation, switches) works here unchanged.</p>
+<h3 id="output-is-everything-left-on-the-pipeline">Output is everything left on the pipeline</h3>
+<p>This is the part that surprises people. A function doesn't just return one thing at the end. <strong>Anything a line produces that isn't captured goes out of the function.</strong></p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Get-Total</span> <span class="p">{</span>
+    <span class="nv">$total</span> <span class="p">=</span> <span class="n">0</span>
+    <span class="s1">'Adding up...'</span>          <span class="c"># this text goes out too!</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$n</span> <span class="k">in</span> <span class="n">1</span><span class="p">..</span><span class="n">4</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$total</span> <span class="p">+=</span> <span class="nv">$n</span> <span class="p">}</span>
+    <span class="nv">$total</span>
+<span class="p">}</span>
+
+<span class="nv">$result</span> <span class="p">=</span> <span class="nb">Get-Total</span>
+<span class="nv">$result</span>     <span class="c"># two things: 'Adding up...' and 10</span>
+</code></pre></div>
+<p>So:</p>
+<ul>
+<li>To send something out, just leave it on its own line, like <code>$total</code>.</li>
+<li>To show a message without sending it out, use <code>Write-Verbose</code> (Day 3), <code>Write-Warning</code> or <code>Write-Host</code>.</li>
+<li>To throw away output you don't want, pipe it to <code>Out-Null</code>, like <code>New-Item ... | Out-Null</code>.</li>
+</ul>
+<p><code>return</code> stops the function. <code>return $total</code> is the same as <code>$total</code> followed by <code>return</code>. It doesn't mean "only this goes out".</p>
+<h3 id="scope-who-can-see-which-variable">Scope: who can see which variable</h3>
+<p>A function gets its own <strong>scope</strong>. Variables you create inside it vanish when it ends, and changing a variable inside doesn't change one with the same name outside:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$server</span> <span class="p">=</span> <span class="s1">'LAB-WEB01'</span>
+<span class="k">function</span> <span class="nb">Show-Server</span> <span class="p">{</span>
+    <span class="nv">$server</span> <span class="p">=</span> <span class="s1">'LAB-SQL01'</span>     <span class="c"># a new, local $server</span>
+    <span class="s2">"Inside: $server"</span>
+<span class="p">}</span>
+<span class="nb">Show-Server</span>
+<span class="s2">"Outside: $server"</span>           <span class="c"># still LAB-WEB01</span>
+</code></pre></div>
+<p>A function <em>can read</em> a variable from outside if it doesn't make its own, but don't rely on that: it hides where the value came from. Pass it in as a parameter instead.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Never let a function quietly depend on a variable set somewhere else, like <code>$cred</code> or <code>$servers</code>. If that variable is ever empty or wrong, the function acts on the wrong thing and nothing tells you. Parameters make every input visible.</p>
+</div>
+<h3 id="where-functions-live">Where functions live</h3>
+<p>A function only exists in the window where you defined it. Close the window and it's gone. To keep it:</p>
+<ul>
+<li>Put it at the top of the script that uses it, and call it further down.</li>
+<li>Put it in a module (Month 3) so every script can use it.</li>
+<li>Put it in your <code>$PROFILE</code> so it loads in every window you open (handy for your own tools, not for shared scripts).</li>
+</ul>
+<p>A script has its own scope too. Run one by typing its path and the functions and variables it makes are gone when it ends. To keep them in your window, <strong>dot-source</strong> it: a dot, a space, then the path.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-Get-ServerStatus</span><span class="p">.</span><span class="n">ps1</span>      <span class="c"># runs, then forgets Get-ServerStatus</span>
+<span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-Get-ServerStatus</span><span class="p">.</span><span class="n">ps1</span>    <span class="c"># runs, and Get-ServerStatus stays</span>
+<span class="nb">Get-ServerStatus</span>
+</code></pre></div>
+<p>Pressing F5 in the ISE runs a script the second way, which is why a function you ran there is still around in the console pane afterwards.</p>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Get-DiskFree</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Drive</span> <span class="p">=</span> <span class="s1">'C:'</span><span class="p">)</span>
+    <span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_LogicalDisk</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="n">DeviceID</span> <span class="o">-eq</span> <span class="nv">$Drive</span> <span class="p">|</span>
+        <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">DeviceID</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'FreeGB'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">FreeSpace</span> <span class="p">/</span> <span class="n">1GB</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span> <span class="p">}</span> <span class="p">}</span>
+<span class="p">}</span>
+<span class="nb">Get-DiskFree</span>
+<span class="nb">Get-Command</span> <span class="nb">Get-DiskFree</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Get-Total</span> <span class="p">{</span>
+    <span class="nv">$total</span> <span class="p">=</span> <span class="n">0</span>
+    <span class="s1">'Adding up...'</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$n</span> <span class="k">in</span> <span class="n">1</span><span class="p">..</span><span class="n">4</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$total</span> <span class="p">+=</span> <span class="nv">$n</span> <span class="p">}</span>
+    <span class="nv">$total</span>
+<span class="p">}</span>
+<span class="nv">$result</span> <span class="p">=</span> <span class="nb">Get-Total</span>
+<span class="nv">$result</span><span class="p">.</span><span class="n">Count</span>
+<span class="nv">$result</span><span class="p">[</span><span class="n">1</span><span class="p">]</span>
+</code></pre></div>
+<p><code>$result</code> holds two things, because the text line went out too. Change <code>'Adding up...'</code> to <code>Write-Host 'Adding up...'</code> and run it again: now <code>$result.Count</code> is 1.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$server</span> <span class="p">=</span> <span class="s1">'LAB-WEB01'</span>
+<span class="k">function</span> <span class="nb">Show-Server</span> <span class="p">{</span> <span class="nv">$server</span> <span class="p">=</span> <span class="s1">'LAB-SQL01'</span><span class="p">;</span> <span class="s2">"Inside: $server"</span> <span class="p">}</span>
+<span class="nb">Show-Server</span>
+<span class="s2">"Outside: $server"</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 2 example: one job split into small functions.</span>
+
+<span class="cm">    Reads the lab server list, tests each name, and reports which answered.</span>
+<span class="cm">    Each function does one thing, so each can be tested on its own.</span>
+<span class="cm">#&gt;</span>
+
+<span class="k">function</span> <span class="nb">Get-ServerName</span> <span class="p">{</span>
+    <span class="c"># Reads exact server names from a file, skipping blank lines and spaces.</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\servers.txt'</span>
+    <span class="p">)</span>
+    <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="p">|</span>
+        <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="p">}</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-ne</span> <span class="s1">''</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">function</span> <span class="nb">Test-ServerOnline</span> <span class="p">{</span>
+    <span class="c"># Returns $true or $false for one server. Only the answer goes out.</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+        <span class="no">[string]</span><span class="nv">$ComputerName</span>
+    <span class="p">)</span>
+    <span class="nb">Test-Connection</span> <span class="n">-ComputerName</span> <span class="nv">$ComputerName</span> <span class="n">-Count</span> <span class="n">1</span> <span class="n">-Quiet</span>
+<span class="p">}</span>
+
+<span class="k">function</span> <span class="nb">Get-ServerStatus</span> <span class="p">{</span>
+    <span class="c"># Builds one result object per server. This is the only function that</span>
+    <span class="c"># knows about the others, so the order of work is easy to follow.</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\servers.txt'</span>
+    <span class="p">)</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$name</span> <span class="k">in</span> <span class="nb">Get-ServerName</span> <span class="n">-Path</span> <span class="nv">$Path</span><span class="p">)</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Server</span> <span class="p">=</span> <span class="nv">$name</span>
+            <span class="n">Online</span> <span class="p">=</span> <span class="nb">Test-ServerOnline</span> <span class="n">-ComputerName</span> <span class="nv">$name</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># ---- the script itself is now one line ----</span>
+<span class="nb">Get-ServerStatus</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">Online</span><span class="p">,</span> <span class="n">Server</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to reuse code:</p>
+<ul>
+<li><strong>A function</strong>, called by name. Best for a job you'll repeat with different inputs.</li>
+<li><strong>A script block in a variable</strong>, like <code>$check = { Test-Connection $args[0] -Count 1 -Quiet }</code>, run with <code>&amp; $check 'LAB-WEB01'</code>. Handy for a short job passed to another command, but it has no name, no help and no proper parameters, so it's harder to read.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Splitting a script into functions is how it stays readable as it grows. The last line of the example says what the whole script does; each function says how one part works.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-02.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Define <code>Get-DiskFree</code> from <strong>Try it</strong> and run it. Then run it with <code>-Drive D:</code>. What comes back?</li>
+<li>Run the <code>Get-Total</code> example and check <code>$result.Count</code>. Change the text line to <code>Write-Host</code> and check again.</li>
+<li>Write a function <code>Get-StoppedService</code> that lists services whose <code>Status</code> is <code>Stopped</code>. Give it a <code>[string]$Name = '*'</code> parameter so <code>Get-StoppedService -Name W*</code> works.</li>
+<li>Run the scope example. Then add <code>$script:server = 'LAB-SQL01'</code> inside the function and run it again. What changed outside?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-02-Get-ServerStatus.ps1</code>). Which server is offline?</li>
+<li>On your lab VM: split your Month 1 capstone into at least three functions: one to read the list, one to collect from one server, one to write the report.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between defining a function and calling it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Defining teaches PowerShell a new command and runs nothing. Calling runs it, as many times as you like.</p>
+</details>
+</li>
+<li>
+<p>A function has <code>"Starting"</code> on one line and <code>$result</code> on the last. What comes out?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Both: the text "Starting" and the value of <code>$result</code>. Anything left on the pipeline goes out. Use <code>Write-Verbose</code> or <code>Write-Host</code> for messages.</p>
+</details>
+</li>
+<li>
+<p>Why pass a value as a parameter instead of reading a variable set outside the function?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The input is visible where the function is called, can be checked by validation, and can't silently be empty or wrong because of code somewhere else.</p>
+</details>
+</li>
+<li>
+<p>Which verb fits a function that changes nothing: <code>Get</code>, <code>Set</code> or <code>Update</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>Get</code>. People assume <code>Get-</code> functions are read-only, so keep them that way.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-02-Get-ServerStatus.ps1" download>Download this lesson&rsquo;s example script (day-02-Get-ServerStatus.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-02-Get-ServerStatus.ps1": "<#\n    Day 2 example: one job split into small functions.\n\n    Reads the lab server list, tests each name, and reports which answered.\n    Each function does one thing, so each can be tested on its own.\n#>\n\nfunction Get-ServerName {\n    # Reads exact server names from a file, skipping blank lines and spaces.\n    param(\n        [string]$Path = 'C:\\Lab\\servers.txt'\n    )\n    Get-Content -Path $Path |\n        ForEach-Object { $_.Trim() } |\n        Where-Object { $_ -ne '' }\n}\n\nfunction Test-ServerOnline {\n    # Returns $true or $false for one server. Only the answer goes out.\n    param(\n        [Parameter(Mandatory)]\n        [string]$ComputerName\n    )\n    Test-Connection -ComputerName $ComputerName -Count 1 -Quiet\n}\n\nfunction Get-ServerStatus {\n    # Builds one result object per server. This is the only function that\n    # knows about the others, so the order of work is easy to follow.\n    param(\n        [string]$Path = 'C:\\Lab\\servers.txt'\n    )\n    foreach ($name in Get-ServerName -Path $Path) {\n        [pscustomobject]@{\n            Server = $name\n            Online = Test-ServerOnline -ComputerName $name\n        }\n    }\n}\n\n# ---- the script itself is now one line ----\nGet-ServerStatus | Sort-Object -Property Online, Server\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-01.html"><small>&larr; Previous</small>Day 1: Scripts that take input</a><a class="next" href="day-03.html"><small>Next &rarr;</small>Day 3: Advanced functions</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>
