@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2: Advanced parameters · PowerShell Academy</title>
+<meta name="description" content="Day 2: Advanced parameters">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-02.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html" class="current" aria-current="page"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>What defenders see</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Secrets at scale</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Performance</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Parallel work</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="index.html#tour-16" data-tour-at="16"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="index.html#tour-17" data-tour-at="17"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="index.html#tour-18" data-tour-at="18"><span class="day">18</span>Documenting your tools</a></li><li><a href="index.html#tour-19" data-tour-at="19"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="index.html#tour-20" data-tour-at="20"><span class="day">20</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 2</div>
+<h1 id="day-2-advanced-parameters">Day 2: Advanced parameters</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-02.html">Start the Day 2 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> design parameters that guide people to the right input: parameter sets for "either this or that", tighter validation, binding by property name, and Tab completion for your own values.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="parameter-sets-either-this-or-that">Parameter sets: either this or that</h3>
+<p>Some commands take one kind of input <em>or</em> another, never both. <code>Get-Service</code> takes <code>-Name</code> or <code>-DisplayName</code>. Your functions can do the same with <strong>parameter sets</strong>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Get-LabCert</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">DefaultParameterSetName</span> <span class="p">=</span> <span class="s1">'ByThumbprint'</span><span class="p">)]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">,</span> <span class="k">ParameterSetName</span> <span class="p">=</span> <span class="s1">'ByThumbprint'</span><span class="p">)]</span>
+        <span class="no">[string]</span><span class="nv">$Thumbprint</span><span class="p">,</span>
+
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">,</span> <span class="k">ParameterSetName</span> <span class="p">=</span> <span class="s1">'BySubject'</span><span class="p">)]</span>
+        <span class="no">[string]</span><span class="nv">$Subject</span>
+    <span class="p">)</span>
+    <span class="s2">"Using the </span><span class="p">$(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="k">ParameterSetName</span><span class="p">)</span><span class="s2"> set"</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>Each parameter says which set it belongs to. One with no <code>ParameterSetName</code> belongs to every set.</li>
+<li>PowerShell picks the set from the parameters you give. <code>$PSCmdlet.ParameterSetName</code> tells your code which one it was.</li>
+<li><code>DefaultParameterSetName</code> decides when the parameters given fit more than one set.</li>
+<li>Giving parameters from two sets at once is an error, which is exactly what you want: "use one or the other" is enforced for you.</li>
+</ul>
+<p><code>Get-Help</code> shows each set as its own SYNTAX line, just like a cmdlet.</p>
+<h3 id="validation-that-explains-itself">Validation that explains itself</h3>
+<p>Month 2 introduced the validation attributes. Three are worth a closer look:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="p">[</span><span class="k">ValidateSet</span><span class="p">(</span><span class="s1">'Web'</span><span class="p">,</span> <span class="s1">'Sql'</span><span class="p">,</span> <span class="s1">'App'</span><span class="p">)]</span>                 <span class="c"># a fixed list; Tab offers the values</span>
+<span class="p">[</span><span class="k">ValidatePattern</span><span class="p">(</span><span class="s1">'^LAB-[A-Z]+\d{2}$'</span><span class="p">)]</span>             <span class="c"># must match a regular expression</span>
+<span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$_</span> <span class="n">-PathType</span> <span class="n">Leaf</span> <span class="p">})]</span>   <span class="c"># any test you can write</span>
+</code></pre></div>
+<p><code>ValidateScript</code> is the most flexible, but its error message just says the script "did not return True". When the rule isn't obvious, <code>throw</code> your own message from inside it:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$_</span> <span class="o">-match</span> <span class="s1">'^[0-9A-F]{40}$'</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$true</span> <span class="p">}</span>
+    <span class="k">else</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"A thumbprint is 40 hex characters with no spaces. Got '$_'."</span> <span class="p">}</span>
+<span class="p">})]</span>
+<span class="no">[string]</span><span class="nv">$Thumbprint</span>
+</code></pre></div>
+<h3 id="binding-by-property-name-with-aliases">Binding by property name, with aliases</h3>
+<p><code>ValueFromPipelineByPropertyName</code> (Month 2, Day 4) becomes powerful with <code>[Alias()]</code>. A CSV exported by another team might call the column <code>Server</code>, <code>ComputerName</code> or <code>Host</code>. One parameter can take all three:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">ValueFromPipelineByPropertyName</span><span class="p">)]</span>
+<span class="p">[</span><span class="k">Alias</span><span class="p">(</span><span class="s1">'Server'</span><span class="p">,</span> <span class="s1">'Host'</span><span class="p">,</span> <span class="s1">'CN'</span><span class="p">)]</span>
+<span class="no">[string]</span><span class="nv">$ComputerName</span>
+</code></pre></div>
+<h3 id="tab-completion-for-your-own-values">Tab completion for your own values</h3>
+<p><code>ValidateSet</code> gives you Tab completion for free, but only for a fixed list. For values that change, like the server names in a file, PowerShell 5.1 has <strong>argument completers</strong>: a script block that returns the choices when someone presses Tab.</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Register-ArgumentCompleter</span> <span class="n">-CommandName</span> <span class="nb">Get-LabCert</span><span class="p">,</span> <span class="nb">Test-ServerOnline</span> <span class="n">-ParameterName</span> <span class="n">ComputerName</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="nv">$commandName</span><span class="p">,</span> <span class="nv">$parameterName</span><span class="p">,</span> <span class="nv">$wordToComplete</span><span class="p">)</span>
+    <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-like</span> <span class="s2">"$wordToComplete*"</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Put that in your profile or your module, and <code>Test-ServerOnline -ComputerName LAB-W</code> then Tab cycles through the matching servers from the list. The practice console doesn't do Tab completion for your own functions, so try this one on your lab VM.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Completers and validation help people type the right thing, but they aren't security. Anyone can type a value by hand, or call your function from another script. Check anything that matters (like a server being on the approved list) in the function itself.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>[Parameter(Mandatory, ParameterSetName = 'ByName')]</code> is often split across two attributes in older code: <code>[Parameter(Mandatory = $true)]</code> on one line and <code>[Parameter(ParameterSetName = 'ByName')]</code> on the next. Read them as one.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Get-LabCert</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">DefaultParameterSetName</span> <span class="p">=</span> <span class="s1">'ByThumbprint'</span><span class="p">)]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">,</span> <span class="k">ParameterSetName</span> <span class="p">=</span> <span class="s1">'ByThumbprint'</span><span class="p">)]</span>
+        <span class="p">[</span><span class="k">ValidatePattern</span><span class="p">(</span><span class="s1">'^[0-9A-F]{40}$'</span><span class="p">)]</span>
+        <span class="no">[string]</span><span class="nv">$Thumbprint</span><span class="p">,</span>
+
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">,</span> <span class="k">ParameterSetName</span> <span class="p">=</span> <span class="s1">'BySubject'</span><span class="p">)]</span>
+        <span class="no">[string]</span><span class="nv">$Subject</span>
+    <span class="p">)</span>
+    <span class="nb">Write-Verbose</span> <span class="s2">"Parameter set: </span><span class="p">$(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="k">ParameterSetName</span><span class="p">)</span><span class="s2">"</span>
+    <span class="nv">$all</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="k">ParameterSetName</span> <span class="o">-eq</span> <span class="s1">'BySubject'</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$all</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Subject</span> <span class="o">-like</span> <span class="s2">"*$Subject*"</span>
+    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+        <span class="nv">$all</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Thumbprint</span> <span class="o">-eq</span> <span class="nv">$Thumbprint</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="nb">Get-LabCert</span> <span class="n">-Subject</span> <span class="n">lab-web01</span> <span class="n">-Verbose</span>
+<span class="nb">Get-LabCert</span> <span class="n">-Thumbprint</span> <span class="n">1A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D</span>
+<span class="nb">Get-LabCert</span> <span class="n">-Thumbprint</span> <span class="n">1A2B</span>
+<span class="nb">Get-LabCert</span> <span class="n">-Subject</span> <span class="n">lab</span> <span class="n">-Thumbprint</span> <span class="n">1A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D</span>
+</code></pre></div>
+<p>The last two fail on purpose: a bad thumbprint, then two sets at once.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Test-Thumbprint</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$_</span> <span class="o">-match</span> <span class="s1">'^[0-9A-F]{40}$'</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$true</span> <span class="p">}</span>
+            <span class="k">else</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"A thumbprint is 40 hex characters with no spaces. Got '$_'."</span> <span class="p">}</span>
+        <span class="p">})]</span>
+        <span class="no">[string]</span><span class="nv">$Thumbprint</span>
+    <span class="p">)</span>
+    <span class="s2">"$Thumbprint looks right"</span>
+<span class="p">}</span>
+<span class="nb">Test-Thumbprint</span> <span class="n">-Thumbprint</span> <span class="s1">'1A2B 3C4D'</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Finds a certificate on a server by thumbprint or by subject.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Two parameter sets: ByThumbprint (the default) and BySubject.</span>
+<span class="cm">    Thumbprints are checked for the right shape before anything runs,</span>
+<span class="cm">    with a message that says what's wrong. Server names can come from</span>
+<span class="cm">    the pipeline or from a CSV column called ComputerName, Server or CN.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    Get-LabCert -Subject lab-web01</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    Import-Csv servers.csv | Get-LabCert -Thumbprint 1A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D</span>
+<span class="cm">#&gt;</span>
+<span class="k">function</span> <span class="nb">Get-LabCert</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">DefaultParameterSetName</span> <span class="p">=</span> <span class="s1">'ByThumbprint'</span><span class="p">)]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="c"># Shape check with a clear message: thumbprints are pasted by hand,</span>
+        <span class="c"># and a stray space is the most common mistake.</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">,</span> <span class="k">ParameterSetName</span> <span class="p">=</span> <span class="s1">'ByThumbprint'</span><span class="p">)]</span>
+        <span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$_</span> <span class="o">-match</span> <span class="s1">'^[0-9A-F]{40}$'</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$true</span> <span class="p">}</span>
+            <span class="k">else</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"A thumbprint is 40 hex characters with no spaces. Got '$_'."</span> <span class="p">}</span>
+        <span class="p">})]</span>
+        <span class="no">[string]</span><span class="nv">$Thumbprint</span><span class="p">,</span>
+
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">,</span> <span class="k">ParameterSetName</span> <span class="p">=</span> <span class="s1">'BySubject'</span><span class="p">)]</span>
+        <span class="p">[</span><span class="n">ValidateNotNullOrEmpty</span><span class="p">()]</span>
+        <span class="no">[string]</span><span class="nv">$Subject</span><span class="p">,</span>
+
+        <span class="c"># In both sets. Takes names from the pipe or a matching CSV column.</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">ValueFromPipeline</span><span class="p">,</span> <span class="k">ValueFromPipelineByPropertyName</span><span class="p">)]</span>
+        <span class="p">[</span><span class="k">Alias</span><span class="p">(</span><span class="s1">'Server'</span><span class="p">,</span> <span class="s1">'CN'</span><span class="p">)]</span>
+        <span class="no">[string]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span>
+    <span class="p">)</span>
+    <span class="k">process</span> <span class="p">{</span>
+        <span class="nb">Write-Verbose</span> <span class="s2">"$ComputerName, using the </span><span class="p">$(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="k">ParameterSetName</span><span class="p">)</span><span class="s2"> set"</span>
+        <span class="nv">$certs</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span>
+        <span class="nv">$match</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="k">ParameterSetName</span> <span class="o">-eq</span> <span class="s1">'BySubject'</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$certs</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Subject</span> <span class="o">-like</span> <span class="s2">"*$Subject*"</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nv">$certs</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Thumbprint</span> <span class="o">-eq</span> <span class="nv">$Thumbprint</span>
+        <span class="p">}</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$c</span> <span class="k">in</span> <span class="nv">$match</span><span class="p">)</span> <span class="p">{</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span>
+                <span class="n">ComputerName</span> <span class="p">=</span> <span class="nv">$ComputerName</span>
+                <span class="n">Subject</span>      <span class="p">=</span> <span class="nv">$c</span><span class="p">.</span><span class="n">Subject</span>
+                <span class="n">Thumbprint</span>   <span class="p">=</span> <span class="nv">$c</span><span class="p">.</span><span class="n">Thumbprint</span>
+                <span class="n">DaysLeft</span>     <span class="p">=</span> <span class="p">(</span><span class="nv">$c</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)).</span><span class="n">Days</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nb">Get-LabCert</span> <span class="n">-Subject</span> <span class="n">lab</span> <span class="n">-Verbose</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to offer "either this or that":</p>
+<ul>
+<li><strong>Parameter sets</strong>, as here. PowerShell enforces the choice, and <code>Get-Help</code> shows it.</li>
+<li><strong>One parameter and a type switch</strong>, like <code>-Value</code> plus <code>-By Thumbprint</code>. Simpler to write, but the rules live in your <code>if</code> statements, where <code>Get-Help</code> can't show them.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Good parameters make a function safe to call from other scripts: a bad value fails at the call with a message that names the parameter, instead of somewhere deep inside on server twelve.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-02.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Define <code>Get-LabCert</code> from <strong>Try it</strong> and run all four calls. Read the two errors: which one came from <code>ValidatePattern</code> and which from the parameter sets?</li>
+<li>Run <code>Get-Help Get-LabCert</code>. How many SYNTAX lines does it show?</li>
+<li>Run <code>Test-Thumbprint</code> with a good thumbprint and a bad one. Compare its message with the <code>ValidatePattern</code> message from step 1.</li>
+<li>Dot-source the example script (<code>. C:\Lab\Scripts\day-02-Get-LabCert.ps1</code>). Then pipe an object in: <code>[pscustomobject]@{ Server = 'LAB-WEB02' } | Get-LabCert -Subject lab</code>.</li>
+<li>On your lab VM: add the <code>Register-ArgumentCompleter</code> block from the reading to your profile, open a new window, and Tab through server names.</li>
+<li>On your lab VM: give one of your Month 2 functions two parameter sets.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What happens if someone passes parameters from two different sets?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>PowerShell stops with "Parameter set cannot be resolved", before your function runs.</p>
+</details>
+</li>
+<li>
+<p>How does your code know which set was used?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>$PSCmdlet.ParameterSetName</code>.</p>
+</details>
+</li>
+<li>
+<p>Why <code>throw</code> a message from inside <code>ValidateScript</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The default message only says the script didn't return True. Your own message can say what a valid value looks like.</p>
+</details>
+</li>
+<li>
+<p>What does <code>[Alias('Server', 'CN')]</code> add to a pipeline-by-property-name parameter?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It binds from objects or CSV columns called Server or CN, as well as the parameter's own name.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-02-Get-LabCert.ps1" download>Download this lesson&rsquo;s example script (day-02-Get-LabCert.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-02-Get-LabCert.ps1": "<#\n.SYNOPSIS\n    Finds a certificate on a server by thumbprint or by subject.\n\n.DESCRIPTION\n    Two parameter sets: ByThumbprint (the default) and BySubject.\n    Thumbprints are checked for the right shape before anything runs,\n    with a message that says what's wrong. Server names can come from\n    the pipeline or from a CSV column called ComputerName, Server or CN.\n\n.EXAMPLE\n    Get-LabCert -Subject lab-web01\n\n.EXAMPLE\n    Import-Csv servers.csv | Get-LabCert -Thumbprint 1A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D\n#>\nfunction Get-LabCert {\n    [CmdletBinding(DefaultParameterSetName = 'ByThumbprint')]\n    param(\n        # Shape check with a clear message: thumbprints are pasted by hand,\n        # and a stray space is the most common mistake.\n        [Parameter(Mandatory, ParameterSetName = 'ByThumbprint')]\n        [ValidateScript({\n            if ($_ -match '^[0-9A-F]{40}$') { $true }\n            else { throw \"A thumbprint is 40 hex characters with no spaces. Got '$_'.\" }\n        })]\n        [string]$Thumbprint,\n\n        [Parameter(Mandatory, ParameterSetName = 'BySubject')]\n        [ValidateNotNullOrEmpty()]\n        [string]$Subject,\n\n        # In both sets. Takes names from the pipe or a matching CSV column.\n        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]\n        [Alias('Server', 'CN')]\n        [string]$ComputerName = $env:COMPUTERNAME\n    )\n    process {\n        Write-Verbose \"$ComputerName, using the $($PSCmdlet.ParameterSetName) set\"\n        $certs = Get-ChildItem -Path Cert:\\LocalMachine\\My\n        $match = if ($PSCmdlet.ParameterSetName -eq 'BySubject') {\n            $certs | Where-Object Subject -like \"*$Subject*\"\n        } else {\n            $certs | Where-Object Thumbprint -eq $Thumbprint\n        }\n        foreach ($c in $match) {\n            [pscustomobject]@{\n                ComputerName = $ComputerName\n                Subject      = $c.Subject\n                Thumbprint   = $c.Thumbprint\n                DaysLeft     = ($c.NotAfter - (Get-Date)).Days\n            }\n        }\n    }\n}\n\nGet-LabCert -Subject lab -Verbose\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-01.html"><small>&larr; Previous</small>Day 1: Designing automation</a><a class="next" href="day-03.html"><small>Next &rarr;</small>Day 3: Debugging</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

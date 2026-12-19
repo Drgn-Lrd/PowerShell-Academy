@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5: Script signing · PowerShell Academy</title>
+<meta name="description" content="Day 5: Script signing">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-05.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html" class="current" aria-current="page"><span class="day">5</span>Script signing</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>What defenders see</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Secrets at scale</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Performance</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Parallel work</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="index.html#tour-16" data-tour-at="16"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="index.html#tour-17" data-tour-at="17"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="index.html#tour-18" data-tour-at="18"><span class="day">18</span>Documenting your tools</a></li><li><a href="index.html#tour-19" data-tour-at="19"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="index.html#tour-20" data-tour-at="20"><span class="day">20</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 5</div>
+<h1 id="day-5-script-signing">Day 5: Script signing</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-05.html">Start the Day 5 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> sign a script with a code signing certificate, check a signature, and know exactly what a signature does and doesn't prove.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="what-a-signature-is">What a signature is</h3>
+<p>A <strong>digital signature</strong> on a script is a block of text at the end of the <code>.ps1</code> file. It holds two things:</p>
+<ol>
+<li>a <strong>hash</strong> of the script's contents at the moment it was signed, and</li>
+<li>the <strong>certificate</strong> of whoever signed it, which says who that is and who vouches for them.</li>
+</ol>
+<p>When PowerShell checks the signature, it hashes the script again and compares. If even one character has changed since signing, the hashes don't match and the signature is no longer valid.</p>
+<h3 id="what-it-proves-and-what-it-doesnt">What it proves, and what it doesn't</h3>
+<p>A valid signature proves:</p>
+<ul>
+<li><strong>who signed it</strong>: the holder of that certificate's private key, and</li>
+<li><strong>that it hasn't changed</strong> since they signed it.</li>
+</ul>
+<p>It does <strong>not</strong> prove:</p>
+<ul>
+<li>that the script is <strong>safe</strong> or correct. A signed script can still delete the wrong folder.</li>
+<li>that the signer <strong>read</strong> it. Signing is a step in your review process, not a replacement for one.</li>
+</ul>
+<p>That's why signing belongs at the end of review: someone reads the script, tests it, and <em>then</em> it's signed, so anyone can check that what runs is exactly what was reviewed.</p>
+<h3 id="execution-policy-allsigned">Execution policy: AllSigned</h3>
+<p>The execution policy (Month 1, Day 2) decides which scripts PowerShell will run:</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Restricted</code></td>
+<td>no scripts at all</td>
+</tr>
+<tr>
+<td><code>RemoteSigned</code></td>
+<td>local scripts; downloaded ones only if signed</td>
+</tr>
+<tr>
+<td><code>AllSigned</code></td>
+<td>only signed scripts, and asks the first time it meets a new signer</td>
+</tr>
+</tbody>
+</table>
+<p>On servers where only reviewed code should run, <code>AllSigned</code> plus a signing step makes "reviewed" something PowerShell checks for you. Execution policy isn't a security boundary on its own (anyone can paste the code into the console), but it stops a changed or unreviewed file from being run by accident.</p>
+<h3 id="getting-a-code-signing-certificate">Getting a code signing certificate</h3>
+<p>A code signing certificate has <strong>Code Signing</strong> in its Enhanced Key Usage list. In a company, it comes from the internal certificate authority. It lives in your personal certificate store:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">CurrentUser</span><span class="p">\</span><span class="n">My</span> <span class="n">-CodeSigningCert</span>
+</code></pre></div>
+<p>The private key is what signs, so treat it like a password: it shouldn't leave your machine, and it should be protected with a PIN or kept on a smart card where your organisation supports that.</p>
+<h3 id="signing-and-checking">Signing and checking</h3>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$cert</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">CurrentUser</span><span class="p">\</span><span class="n">My</span> <span class="n">-CodeSigningCert</span>
+<span class="nb">Set-AuthenticodeSignature</span> <span class="n">-FilePath</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Where-AmI</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Certificate</span> <span class="nv">$cert</span>
+<span class="nb">Get-AuthenticodeSignature</span> <span class="n">-FilePath</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Where-AmI</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre></div>
+<p>The <code>Status</code> you'll see:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Valid</code></td>
+<td>signed, unchanged since, and the certificate is trusted</td>
+</tr>
+<tr>
+<td><code>NotSigned</code></td>
+<td>no signature block at all</td>
+</tr>
+<tr>
+<td><code>HashMismatch</code></td>
+<td>signed, but the file has changed since</td>
+</tr>
+<tr>
+<td><code>NotTrusted</code></td>
+<td>the signer's certificate isn't trusted on this machine</td>
+</tr>
+</tbody>
+</table>
+<h3 id="timestamping">Timestamping</h3>
+<p>Certificates expire. Without a <strong>timestamp</strong>, a signature stops being valid when the certificate does, and every signed script needs signing again. Add <code>-TimestampServer</code> with your CA's timestamp address and the signature records when it was made: it stays valid as long as the certificate was valid at that time.</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Set-AuthenticodeSignature</span> <span class="n">-FilePath</span> <span class="p">.\</span><span class="n">Deploy</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Certificate</span> <span class="nv">$cert</span> <span class="n">-TimestampServer</span> <span class="s1">'http://timestamp.example.internal'</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A valid signature means "unchanged since signed by this person", not "safe to run". Read what a signed script does before you run it, especially one that came from outside your team. And never sign a script you haven't reviewed, because your signature is how other people decide to trust it.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>You'll see the certificate picked several ways: <code>(Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert)[0]</code>, <code>Get-ChildItem cert:\currentuser\my -codesign</code> (an abbreviated parameter), or by thumbprint with <code>Get-Item Cert:\CurrentUser\My\&lt;thumbprint&gt;</code>. They all end up with one certificate object in <code>$cert</code>.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The practice console has a made-up code signing certificate in <code>Cert:\CurrentUser\My</code>, so you can sign and check scripts here.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$cert</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">CurrentUser</span><span class="p">\</span><span class="n">My</span> <span class="n">-CodeSigningCert</span>
+<span class="nv">$cert</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Subject</span><span class="p">,</span> <span class="n">Thumbprint</span><span class="p">,</span> <span class="n">EnhancedKeyUsageList</span>
+<span class="nb">Get-AuthenticodeSignature</span> <span class="n">-FilePath</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Where-AmI</span><span class="p">.</span><span class="n">ps1</span>
+<span class="nb">Set-AuthenticodeSignature</span> <span class="n">-FilePath</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Where-AmI</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Certificate</span> <span class="nv">$cert</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Where-AmI</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre></div>
+<p>Now change one character and check again:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Where-AmI</span><span class="p">.</span><span class="n">ps1</span><span class="p">)</span> <span class="o">-replace</span> <span class="s1">'Machine'</span><span class="p">,</span> <span class="s1">'Machinf'</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Where-AmI</span><span class="p">.</span><span class="n">ps1</span>
+<span class="p">(</span><span class="nb">Get-AuthenticodeSignature</span> <span class="n">-FilePath</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Where-AmI</span><span class="p">.</span><span class="n">ps1</span><span class="p">).</span><span class="n">Status</span>
+</code></pre></div>
+<p>A server certificate isn't suitable for code signing:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$webCert</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span>
+<span class="nb">Set-AuthenticodeSignature</span> <span class="n">-FilePath</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Where-AmI</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Certificate</span> <span class="nv">$webCert</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Signs every .ps1 file in a folder, after showing which are already</span>
+<span class="cm">    signed and which have changed since they were signed.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Meant for the last step of review: run it with -WhatIf to see the list,</span>
+<span class="cm">    then without to sign. Only unsigned or changed scripts are signed again.</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$_</span> <span class="n">-PathType</span> <span class="n">Container</span> <span class="p">})]</span>
+    <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\Scripts'</span>
+<span class="p">)</span>
+
+<span class="nv">$cert</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">CurrentUser</span><span class="p">\</span><span class="n">My</span> <span class="n">-CodeSigningCert</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$cert</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'No code signing certificate in Cert:\CurrentUser\My. Ask for one before signing.'</span> <span class="p">}</span>
+<span class="nb">Write-Verbose</span> <span class="s2">"Signing with </span><span class="p">$(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">Subject</span><span class="p">)</span><span class="s2">, thumbprint </span><span class="p">$(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">Thumbprint</span><span class="p">)</span><span class="s2">"</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$file</span> <span class="k">in</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">ps1</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$sig</span> <span class="p">=</span> <span class="nb">Get-AuthenticodeSignature</span> <span class="n">-FilePath</span> <span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$sig</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Valid'</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">Write-Verbose</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$file</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">: already signed and unchanged"</span>
+        <span class="k">continue</span>
+    <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span><span class="p">,</span> <span class="s2">"Sign (status now: </span><span class="p">$(</span><span class="nv">$sig</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span><span class="s2">)"</span><span class="p">))</span> <span class="p">{</span>
+        <span class="nv">$result</span> <span class="p">=</span> <span class="nb">Set-AuthenticodeSignature</span> <span class="n">-FilePath</span> <span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span> <span class="n">-Certificate</span> <span class="nv">$cert</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Script</span> <span class="p">=</span> <span class="nv">$file</span><span class="p">.</span><span class="n">Name</span><span class="p">;</span> <span class="n">Before</span> <span class="p">=</span> <span class="nv">$sig</span><span class="p">.</span><span class="n">Status</span><span class="p">;</span> <span class="n">After</span> <span class="p">=</span> <span class="nv">$result</span><span class="p">.</span><span class="n">Status</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to know a script hasn't changed:</p>
+<ul>
+<li><strong>A signature</strong>, as here. Travels with the file and is checked by PowerShell itself under <code>AllSigned</code>.</li>
+<li><strong>A recorded hash</strong> (<code>Get-FileHash</code>, Month 1) stored in the change ticket. Simple and needs no certificate, but someone has to compare it by hand.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A signing script with <code>-WhatIf</code> makes signing part of the release step: review, test, run the signing script, attach its output to the ticket.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-05.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first <strong>Try it</strong> block. What <code>Status</code> did the script have before you signed it, and after?</li>
+<li>Look at the end of the signed file. Which lines are the signature block?</li>
+<li>Change one character and check the status again. Then sign it again: does it go back to <code>Valid</code>?</li>
+<li>Try signing with the web server certificate. Why is it refused?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-05-Sign-Scripts.ps1 -WhatIf -Verbose</code>), then without <code>-WhatIf</code>. Run it once more: what does it do the second time?</li>
+<li>On your lab VM, if your lab has a code signing certificate: sign your Month 2 module, set the execution policy to <code>AllSigned</code> in a test window (<code>Set-ExecutionPolicy AllSigned -Scope Process</code>), and run it. Then change one character and run it again.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What two things does a valid signature prove?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Who signed it (the holder of the certificate's private key), and that it hasn't changed since they signed it.</p>
+</details>
+</li>
+<li>
+<p>Does a valid signature mean a script is safe to run?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No. It means unchanged since signed. The script can still be wrong or harmful, so it still needs reading.</p>
+</details>
+</li>
+<li>
+<p>What does <code>HashMismatch</code> mean?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The script was signed, but its contents have changed since, so the signature no longer matches.</p>
+</details>
+</li>
+<li>
+<p>Why add a timestamp when you sign?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So the signature stays valid after the signing certificate expires, as long as the certificate was valid when the script was signed.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-05-Sign-Scripts.ps1" download>Download this lesson&rsquo;s example script (day-05-Sign-Scripts.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-05-Sign-Scripts.ps1": "<#\n.SYNOPSIS\n    Signs every .ps1 file in a folder, after showing which are already\n    signed and which have changed since they were signed.\n\n.DESCRIPTION\n    Meant for the last step of review: run it with -WhatIf to see the list,\n    then without to sign. Only unsigned or changed scripts are signed again.\n#>\n[CmdletBinding(SupportsShouldProcess)]\nparam(\n    [ValidateScript({ Test-Path -Path $_ -PathType Container })]\n    [string]$Path = 'C:\\Lab\\Scripts'\n)\n\n$cert = Get-ChildItem -Path Cert:\\CurrentUser\\My -CodeSigningCert | Select-Object -First 1\nif (-not $cert) { throw 'No code signing certificate in Cert:\\CurrentUser\\My. Ask for one before signing.' }\nWrite-Verbose \"Signing with $($cert.Subject), thumbprint $($cert.Thumbprint)\"\n\nforeach ($file in Get-ChildItem -Path $Path -Filter *.ps1) {\n    $sig = Get-AuthenticodeSignature -FilePath $file.FullName\n    if ($sig.Status -eq 'Valid') {\n        Write-Verbose \"$($file.Name): already signed and unchanged\"\n        continue\n    }\n    if ($PSCmdlet.ShouldProcess($file.FullName, \"Sign (status now: $($sig.Status))\")) {\n        $result = Set-AuthenticodeSignature -FilePath $file.FullName -Certificate $cert\n        [pscustomobject]@{ Script = $file.Name; Before = $sig.Status; After = $result.Status }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-04.html"><small>&larr; Previous</small>Day 4: Proving it worked</a><a class="next" href="index.html#tour-6"><small>Coming next &rarr;</small>Day 6 is planned: see what&rsquo;s coming</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

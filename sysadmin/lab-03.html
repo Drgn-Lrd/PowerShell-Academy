@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 lab: Exact server names, not groups or locations · PowerShell Academy</title>
+<meta name="description" content="Day 3 lab: Exact server names, not groups or locations">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body class="lab-page">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<div class="lab-bar">
+<div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Sysadmin</a> &rsaquo; <a href="day-03.html">Day 3</a> &rsaquo; Lab</div>
+<span class="spacer"></span>
+<a class="btn btn-ghost" href="day-03.html#lab">Back to the lesson</a><a class="btn btn-ghost" href="lab-02.html">&larr; Day 2 lab</a><a class="btn btn-ghost" href="lab-04.html">Day 4 lab &rarr;</a>
+</div>
+<main class="lab-main">
+<div class="wb-host" data-workbench data-title="Day 3 lab: Exact server names, not groups or locations" data-guide-label="Lab steps" data-next-href="day-04.html" data-next-label="Day 4 lesson &rarr;">
+<script type="application/json" class="wb-plan">{"user": "Test", "start": "C:\\Users\\Test", "files": {"C:\\Lab\\Scripts\\day-01-Test-Toolbox.ps1": "<#\n    Sysadmin Day 1 example: the toolbox at scale.\n\n    For every server in the list: does the name resolve, does it answer,\n    and are the web and remote-management ports open? One row per server,\n    by exact name, ready to paste into a ticket.\n#>\n$servers = Get-Content -Path C:\\Lab\\servers.txt\n\nforeach ($server in $servers) {\n    $dns = Resolve-DnsName -Name $server -ErrorAction SilentlyContinue\n    $ip  = if ($dns) { $dns.IPAddress } else { 'No DNS record' }\n    [pscustomobject]@{\n        Server = $server\n        IP     = $ip\n        Web443 = Test-NetConnection -ComputerName $server -Port 443 -InformationLevel Quiet\n        WinRM  = Test-NetConnection -ComputerName $server -Port 5985 -InformationLevel Quiet\n    }\n}\n", "C:\\Lab\\Scripts\\day-02-Restart-WithNote.ps1": "<#\n    Sysadmin Day 2 example: build a ticket note for a service restart.\n\n    Restarts a service (with -WhatIf support), checks the result, and writes\n    a note with what, where, when and result, ready to paste into the ticket.\n#>\n[CmdletBinding(SupportsShouldProcess)]\nparam(\n    [string]$ServiceName = 'Spooler'\n)\n\n$server = $env:COMPUTERNAME\n$before = (Get-Service -Name $ServiceName).Status\n\nif ($PSCmdlet.ShouldProcess(\"$ServiceName on $server\", 'Restart service')) {\n    Restart-Service -Name $ServiceName\n}\n$after = (Get-Service -Name $ServiceName).Status\n\n# The note: what, where, when, result. Short, complete, no secrets.\n@\"\nWhat:   Restarted service $ServiceName\nWhere:  $server\nWhen:   $(Get-Date -Format 'yyyy-MM-dd HH:mm')\nWho:    $(whoami)\nResult: status before $before, after $after\n\"@\n", "C:\\Lab\\Scripts\\day-03-Get-ServerChecklist.ps1": "<#\n    Sysadmin Day 3 example: a per-server checklist for a change.\n\n    Reads exact names from a file, checks each, and writes a result table\n    with a row for every name, ready for the ticket. Servers that can't be\n    reached are listed as \"Not reached\", never left out.\n#>\nparam(\n    [string]$ServerFile = 'C:\\Lab\\servers.txt',\n    [string]$ServiceName = 'W32Time'\n)\n\n# One exact name per line; ignore blank lines and stray spaces.\n$servers = Get-Content -Path $ServerFile |\n    ForEach-Object { $_.Trim() } |\n    Where-Object { $_ -ne '' }\n\n$table = foreach ($server in $servers) {\n    if (-not (Test-Connection -ComputerName $server -Count 1 -Quiet)) {\n        [pscustomobject]@{ Server = $server; Result = 'Not reached'; Note = 'No answer on ping' }\n        continue\n    }\n    $svc = Invoke-Command -ComputerName $server -ScriptBlock { Get-Service -Name $using:ServiceName }\n    $result = if ($svc.Status -eq 'Running') { 'Done' } else { 'Failed' }\n    [pscustomobject]@{ Server = $server; Result = $result; Note = \"$ServiceName is $($svc.Status)\" }\n}\n\n$table | Format-Table -AutoSize\n\"Total $($table.Count): \" + (($table | Group-Object -Property Result | ForEach-Object { \"$($_.Count) $($_.Name)\" }) -join ', ')\n", "C:\\Lab\\Scripts\\day-04-Restart-WithEvidence.ps1": "<#\n    Sysadmin Day 4 example: a change that collects its own evidence.\n\n    Checks a service before and after a restart and writes everything\n    a ticket needs into one dated folder: before.csv, after.csv and\n    a log of each step. Attach the folder's files to the ticket.\n#>\nparam(\n    [string]$ServiceName = 'Spooler',\n    [string]$EvidenceRoot = 'C:\\Lab\\Notes'\n)\n\n$server = $env:COMPUTERNAME\n$stamp  = Get-Date -Format 'yyyy-MM-dd_HHmm'\n$folder = Join-Path -Path $EvidenceRoot -ChildPath \"$server-$ServiceName-$stamp\"\nNew-Item -Path $folder -ItemType Directory -Force | Out-Null\n$log = Join-Path -Path $folder -ChildPath 'log.txt'\n\nfunction Write-Log {\n    param([string]$Message)\n    $line = \"$(Get-Date -Format 'HH:mm:ss')  $Message\"\n    Add-Content -Path $log -Value $line\n    $line\n}\n\nWrite-Log \"Start, on $server as $(whoami)\"\nGet-Service -Name $ServiceName | Select-Object -Property Name, Status, StartType |\n    Export-Csv -Path (Join-Path $folder 'before.csv') -NoTypeInformation\nWrite-Log \"Saved before.csv\"\n\nRestart-Service -Name $ServiceName\nWrite-Log \"Restarted $ServiceName\"\n\nGet-Service -Name $ServiceName | Select-Object -Property Name, Status, StartType |\n    Export-Csv -Path (Join-Path $folder 'after.csv') -NoTypeInformation\nWrite-Log \"Saved after.csv. Evidence is in $folder\"\n\nGet-ChildItem -Path $folder | Select-Object -Property Name, Length\n", "C:\\Lab\\Scripts\\day-05-Find-PastFix.ps1": "<#\n    Sysadmin Day 5 example: search exported ticket notes and logs\n    for an error code or server name, newest first.\n\n    Useful when you have a folder of exported tickets, transcripts and logs\n    and want to know: has this happened before, and what fixed it?\n#>\nparam(\n    # What to look for: an error code, a server name, a phrase.\n    [ValidateNotNullOrEmpty()]\n    [string]$Pattern = 'LAB-WEB01',\n\n    [string]$Path = 'C:\\Lab\\Notes'\n)\n\nGet-ChildItem -Path $Path -Recurse -File -Include *.txt, *.log, *.csv |\n    Sort-Object -Property LastWriteTime -Descending |\n    Select-String -Pattern $Pattern -SimpleMatch |\n    Select-Object -Property @{ Name = 'File'; Expression = { Split-Path -Path $_.Path -Leaf } },\n                            LineNumber,\n                            @{ Name = 'Text'; Expression = { $_.Line.Trim() } }\n"}, "steps": [{"say": "Show the lab server list.", "cmd": "Get-Content -Path C:\\Lab\\servers.txt", "accept": ["Get-Content C:\\Lab\\servers.txt"]}, {"say": "Count the names.", "cmd": "(Get-Content -Path C:\\Lab\\servers.txt).Count", "require": ["servers\\.txt", "\\.count"]}, {"say": "Check every server and report a row for each.", "cmd": "$servers = Get-Content -Path C:\\Lab\\servers.txt\nforeach ($server in $servers) {\n    $ok = Test-Connection -ComputerName $server -Count 1 -Quiet\n    $result = if ($ok) { 'Reached' } else { 'Not reached' }\n    [pscustomobject]@{ Server = $server; Result = $result }\n}", "require": ["servers\\.txt", "foreach", "test-connection"]}, {"say": "Find the names that dropped out of a remote command.", "cmd": "$answered = Invoke-Command -ComputerName $servers -ScriptBlock { $env:COMPUTERNAME } -ErrorAction SilentlyContinue\n$servers | Where-Object { $_ -notin $answered }", "require": ["invoke-command", "notin"]}, {"say": "Run the example script and save its table to C:\\Lab\\Notes.", "cmd": "C:\\Lab\\Scripts\\day-03-Get-ServerChecklist.ps1 | Out-File -FilePath C:\\Lab\\Notes\\checklist.txt", "accept": ["C:\\Lab\\Scripts\\day-03-Get-ServerChecklist.ps1"], "require": ["day-03-get-serverchecklist\\.ps1"]}, {"say": "Rewrite \"Patch the web servers tonight\", \"Update the certificate at the east site\" and \"Restart IIS on prod\" as questions that pin down the exact list.", "think": true}, {"say": "On your lab Redmine: open an issue with the server list in the description, then close it with the result table.", "think": true, "vm": true}]}</script>
+<div class="wb-guide-src">
+<ol>
+<li>Look at <code>C:\Lab\servers.txt</code>. How many names does it hold?</li>
+<li>Run the per-server check from <strong>Try it</strong>. Which server is "Not reached"?</li>
+<li>Run the "dropped out" check. Did the missing name match?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-03-Get-ServerChecklist.ps1</code>). Paste its table and total into a note in <code>C:\Lab\Notes</code>.</li>
+<li>Rewrite each of these requests as a question back to the requester that pins down the exact list:<ul>
+<li>"Patch the web servers tonight."</li>
+<li>"Update the certificate at the east site."</li>
+<li>"Restart IIS on prod."</li>
+</ul>
+</li>
+<li>On your lab Redmine: open an issue with the server list in the description, then close it with the result table from step 4.</li>
+</ol>
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

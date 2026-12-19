@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1: Designing automation · PowerShell Academy</title>
+<meta name="description" content="Day 1: Designing automation">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-01.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html" class="current" aria-current="page"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>What defenders see</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Secrets at scale</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Performance</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Parallel work</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="index.html#tour-16" data-tour-at="16"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="index.html#tour-17" data-tour-at="17"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="index.html#tour-18" data-tour-at="18"><span class="day">18</span>Documenting your tools</a></li><li><a href="index.html#tour-19" data-tour-at="19"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="index.html#tour-20" data-tour-at="20"><span class="day">20</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 1</div>
+<h1 id="day-1-designing-automation">Day 1: Designing automation</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-01.html">Start the Day 1 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> design a change script before you write it, so it's safe to run twice, checks before it acts, shows its plan, and can be undone.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="most-failed-changes-were-designed-to-fail">Most failed changes were designed to fail</h3>
+<p>When a scripted change goes wrong, the code is rarely the problem. The design is: it assumed the file was there, it ran twice and doubled something, it stopped half way and left servers in a mixed state, or nobody could put it back. This month is about building scripts that don't do that. It starts on paper.</p>
+<p>Five ideas carry most of the weight.</p>
+<h3 id="1-idempotent-safe-to-run-twice">1. Idempotent: safe to run twice</h3>
+<p>An <strong>idempotent</strong> script gives the same end result however many times you run it. Running it again after a partial failure is then always safe, which is exactly when you'll need to.</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="c"># Not idempotent: every run adds another line</span>
+<span class="nb">Add-Content</span> <span class="n">-Path</span> <span class="nv">$config</span> <span class="n">-Value</span> <span class="s1">'LogLevel=Info'</span>
+
+<span class="c"># Idempotent: check the current state, change only what's different</span>
+<span class="k">if</span> <span class="p">((</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$config</span><span class="p">)</span> <span class="o">-notcontains</span> <span class="s1">'LogLevel=Info'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Add-Content</span> <span class="n">-Path</span> <span class="nv">$config</span> <span class="n">-Value</span> <span class="s1">'LogLevel=Info'</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The pattern is always <strong>read the current state, compare it to the state you want, change only the difference.</strong> Many cmdlets already work this way: <code>New-Item -Force</code> on a folder that exists, <code>Set-Service -StartupType</code> to the value it already has.</p>
+<h3 id="2-pre-flight-checks-refuse-early">2. Pre-flight checks: refuse early</h3>
+<p>Before touching anything, check everything the change depends on, and stop with a clear message if any check fails:</p>
+<ul>
+<li>the target exists (file, folder, service, site),</li>
+<li>you can reach every server on the list,</li>
+<li>you have the rights you need,</li>
+<li>there's room on the disk,</li>
+<li>the input looks right (a thumbprint is 40 hex characters, a server name matches your naming pattern).</li>
+</ul>
+<p>A failed pre-flight check costs nothing. A failure half way through costs a clean-up.</p>
+<h3 id="3-dry-run-show-what-would-happen">3. Dry run: show what would happen</h3>
+<p><code>-WhatIf</code> (Month 2) is a dry run. Design for it from the start: every change goes through <code>ShouldProcess</code>, so a dry run shows exactly what a real run would do, server by server, file by file.</p>
+<h3 id="4-plan-then-apply">4. Plan, then apply</h3>
+<p>For bigger changes, split the script in two. The <strong>plan</strong> step works out every change and returns it as objects: server, setting, current value, new value. The <strong>apply</strong> step takes that plan and makes the changes.</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$plan</span> <span class="p">=</span> <span class="nb">Get-ConfigPlan</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-Setting</span> <span class="s1">'LogLevel'</span> <span class="n">-Value</span> <span class="s1">'Info'</span>
+<span class="nv">$plan</span> <span class="p">|</span> <span class="nb">Format-Table</span>           <span class="c"># a person reads it</span>
+<span class="nv">$plan</span> <span class="p">|</span> <span class="nb">Invoke-ConfigPlan</span>      <span class="c"># then it runs, exactly as reviewed</span>
+</code></pre></div>
+<p>The plan is the thing you attach to the change ticket and get approved. What runs is exactly what was approved.</p>
+<h3 id="5-rollback-know-how-to-undo-it">5. Rollback: know how to undo it</h3>
+<p>Before you change something, save what was there: copy the file, export the setting, record the old value in the plan. Then undoing it is a known step, not an emergency. If a change can't be undone, the script should say so loudly and ask for confirmation (<code>ConfirmImpact = 'High'</code>).</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A backup of a config file can hold the same secrets as the original. Keep backups next to the original with the same permissions, never in a temp or shared folder, and remove them once the change is confirmed.</p>
+</div>
+<h3 id="put-it-together">Put it together</h3>
+<p>A well-designed change script reads like a checklist:</p>
+<ol>
+<li>Pre-flight checks. Stop if any fail.</li>
+<li>Build the plan: what's there now, what it will be.</li>
+<li>Show the plan (and stop here with <code>-WhatIf</code>).</li>
+<li>Back up what will change.</li>
+<li>Apply, one target at a time, logging each.</li>
+<li>Verify the end state (Day 4).</li>
+<li>Report: changed, already right, failed.</li>
+</ol>
+<h2 id="try-it">Try it</h2>
+<p>Make a small config file, then change it the idempotent way.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">app</span><span class="p">.</span><span class="n">config</span> <span class="n">-Value</span> <span class="s1">'Server=LAB-SQL01'</span><span class="p">,</span> <span class="s1">'LogLevel=Debug'</span><span class="p">,</span> <span class="s1">'Timeout=30'</span>
+
+<span class="k">function</span> <span class="nb">Set-ConfigValue</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Path</span><span class="p">,</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Name</span><span class="p">,</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Value</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$Path</span><span class="p">))</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"Pre-flight: $Path doesn't exist."</span> <span class="p">}</span>
+    <span class="nv">$lines</span>   <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span>
+    <span class="nv">$current</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$lines</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-like</span> <span class="s2">"$Name=*"</span> <span class="p">})</span> <span class="o">-replace</span> <span class="s2">"^$Name="</span><span class="p">,</span> <span class="s1">''</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$current</span> <span class="o">-eq</span> <span class="nv">$Value</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"$Name is already $Value. Nothing to do."</span><span class="p">;</span> <span class="k">return</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$Path</span><span class="p">,</span> <span class="s2">"Set $Name from '$current' to '$Value'"</span><span class="p">))</span> <span class="p">{</span>
+        <span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Destination</span> <span class="s2">"$Path.bak"</span>
+        <span class="nv">$lines</span> <span class="o">-replace</span> <span class="s2">"^$Name=.*"</span><span class="p">,</span> <span class="s2">"$Name=$Value"</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span>
+        <span class="s2">"Changed $Name from '$current' to '$Value'. Backup: $Path.bak"</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nb">Set-ConfigValue</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">app</span><span class="p">.</span><span class="n">config</span> <span class="n">-Name</span> <span class="n">LogLevel</span> <span class="n">-Value</span> <span class="n">Info</span> <span class="n">-WhatIf</span>
+<span class="nb">Set-ConfigValue</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">app</span><span class="p">.</span><span class="n">config</span> <span class="n">-Name</span> <span class="n">LogLevel</span> <span class="n">-Value</span> <span class="n">Info</span>
+<span class="nb">Set-ConfigValue</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">app</span><span class="p">.</span><span class="n">config</span> <span class="n">-Name</span> <span class="n">LogLevel</span> <span class="n">-Value</span> <span class="n">Info</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">app</span><span class="p">.</span><span class="n">config</span>
+</code></pre></div>
+<p>The third call changes nothing: that's idempotent. Now a failed pre-flight check:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Set-ConfigValue</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">missing</span><span class="p">.</span><span class="n">config</span> <span class="n">-Name</span> <span class="n">LogLevel</span> <span class="n">-Value</span> <span class="n">Info</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Plans a config change across several files, shows the plan, then applies it.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Get-ConfigPlan reads each file and returns one row per file: its current</span>
+<span class="cm">    value, the wanted value and what will happen (Change, NoChange, Missing).</span>
+<span class="cm">    Invoke-ConfigPlan applies a plan, backing up each file first.</span>
+<span class="cm">    Nothing changes until the plan is applied, and -WhatIf works on the apply.</span>
+<span class="cm">#&gt;</span>
+
+<span class="k">function</span> <span class="nb">Get-ConfigPlan</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string[]]</span><span class="nv">$Path</span><span class="p">,</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Name</span><span class="p">,</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Value</span>
+    <span class="p">)</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$file</span> <span class="k">in</span> <span class="nv">$Path</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$file</span><span class="p">))</span> <span class="p">{</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Path</span> <span class="p">=</span> <span class="nv">$file</span><span class="p">;</span> <span class="n">Current</span> <span class="p">=</span> <span class="nv">$null</span><span class="p">;</span> <span class="n">Wanted</span> <span class="p">=</span> <span class="nv">$Value</span><span class="p">;</span> <span class="n">Action</span> <span class="p">=</span> <span class="s1">'Missing'</span> <span class="p">}</span>
+            <span class="k">continue</span>
+        <span class="p">}</span>
+        <span class="nv">$current</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$file</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-like</span> <span class="s2">"$Name=*"</span> <span class="p">})</span> <span class="o">-replace</span> <span class="s2">"^$Name="</span><span class="p">,</span> <span class="s1">''</span>
+        <span class="nv">$action</span>  <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$current</span> <span class="o">-eq</span> <span class="nv">$Value</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'NoChange'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Change'</span> <span class="p">}</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Path</span>    <span class="p">=</span> <span class="nv">$file</span>
+            <span class="n">Name</span>    <span class="p">=</span> <span class="nv">$Name</span>
+            <span class="n">Current</span> <span class="p">=</span> <span class="nv">$current</span>
+            <span class="n">Wanted</span>  <span class="p">=</span> <span class="nv">$Value</span>
+            <span class="n">Action</span>  <span class="p">=</span> <span class="nv">$action</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">function</span> <span class="nb">Invoke-ConfigPlan</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">,</span> <span class="k">ValueFromPipeline</span><span class="p">)]</span>
+        <span class="no">[object]</span><span class="nv">$Step</span>
+    <span class="p">)</span>
+    <span class="k">process</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$Step</span><span class="p">.</span><span class="n">Action</span> <span class="o">-ne</span> <span class="s1">'Change'</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="p">}</span>     <span class="c"># nothing to do for this file</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$Step</span><span class="p">.</span><span class="n">Path</span><span class="p">,</span> <span class="s2">"Set </span><span class="p">$(</span><span class="nv">$Step</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2"> to '</span><span class="p">$(</span><span class="nv">$Step</span><span class="p">.</span><span class="n">Wanted</span><span class="p">)</span><span class="s2">'"</span><span class="p">))</span> <span class="p">{</span>
+            <span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="nv">$Step</span><span class="p">.</span><span class="n">Path</span> <span class="n">-Destination</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$Step</span><span class="p">.</span><span class="n">Path</span><span class="p">)</span><span class="s2">.bak"</span>      <span class="c"># rollback point</span>
+            <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Step</span><span class="p">.</span><span class="n">Path</span><span class="p">)</span> <span class="o">-replace</span> <span class="s2">"^</span><span class="p">$(</span><span class="nv">$Step</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">=.*"</span><span class="p">,</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$Step</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">=</span><span class="p">$(</span><span class="nv">$Step</span><span class="p">.</span><span class="n">Wanted</span><span class="p">)</span><span class="s2">"</span> <span class="p">|</span>
+                <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="nv">$Step</span><span class="p">.</span><span class="n">Path</span>
+            <span class="nb">Write-Verbose</span> <span class="s2">"Changed </span><span class="p">$(</span><span class="nv">$Step</span><span class="p">.</span><span class="n">Path</span><span class="p">)</span><span class="s2">"</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># ---- use it ----</span>
+<span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span> <span class="n">-Value</span> <span class="s1">'LogLevel=Debug'</span>
+<span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">web2</span><span class="p">.</span><span class="n">config</span> <span class="n">-Value</span> <span class="s1">'LogLevel=Info'</span>
+
+<span class="nv">$plan</span> <span class="p">=</span> <span class="nb">Get-ConfigPlan</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span><span class="p">,</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">web2</span><span class="p">.</span><span class="n">config</span><span class="p">,</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">web3</span><span class="p">.</span><span class="n">config</span> <span class="n">-Name</span> <span class="n">LogLevel</span> <span class="n">-Value</span> <span class="n">Info</span>
+<span class="nv">$plan</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">Path</span><span class="p">,</span> <span class="n">Current</span><span class="p">,</span> <span class="n">Wanted</span><span class="p">,</span> <span class="n">Action</span>
+<span class="nv">$plan</span> <span class="p">|</span> <span class="nb">Invoke-ConfigPlan</span> <span class="n">-WhatIf</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Three genuinely different ways to make a change repeatable:</p>
+<ul>
+<li><strong>Check, then change</strong> in your own script, as here. Works everywhere, and you control every step.</li>
+<li><strong>A tool that only takes the wanted state</strong>, like <code>Set-Service -StartupType Automatic</code>, which is already idempotent. Use those first when they exist.</li>
+<li><strong>Desired State Configuration (DSC)</strong>, where you describe the end state and Windows makes it so. Powerful, and covered in the optional extras, but heavier than most one-off changes need.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A plan made of objects can go straight into the change ticket with <code>Export-Csv</code>, and the same file can be read back later to apply exactly what was approved.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-01.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the <strong>Try it</strong> block. Run the last <code>Set-ConfigValue</code> line three times and check the file each time.</li>
+<li>Run the pre-flight failure. Which line stopped it, and what did it change? (Nothing, which is the point.)</li>
+<li>Dot-source the example script (<code>. C:\Lab\Scripts\day-01-ConfigPlan.ps1</code>) so <code>$plan</code> and both functions stay. Read the plan table. Which file is <code>NoChange</code>, which is <code>Change</code>, and which is <code>Missing</code>?</li>
+<li>Apply the plan without <code>-WhatIf</code>. Run <code>Get-ConfigPlan</code> again: every file that exists should now say <code>NoChange</code>.</li>
+<li>Roll back <code>web1.config</code> from its <code>.bak</code> file by hand, and run the plan once more.</li>
+<li>On paper: take your Month 2 config-change script and list every pre-flight check it should make, what its plan rows would hold, and how you'd roll it back.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does idempotent mean, and why does it matter after a partial failure?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Running it again gives the same end result. After a failure half way, you can simply run it again without doubling or breaking what already worked.</p>
+</details>
+</li>
+<li>
+<p>Why split a change into plan and apply?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The plan can be read, attached to the ticket and approved, and the apply step runs exactly that plan, with nothing worked out differently at run time.</p>
+</details>
+</li>
+<li>
+<p>Name three pre-flight checks for a script that edits a config file on many servers.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any three of: every server answers, the file exists on each, you can write to it, there's a backup location, the new value is valid, the setting exists in the file.</p>
+</details>
+</li>
+<li>
+<p>Where should a config backup go?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Next to the original, with the same permissions, and removed once the change is confirmed. Never in a temp or shared folder, because it may hold secrets.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-01-ConfigPlan.ps1" download>Download this lesson&rsquo;s example script (day-01-ConfigPlan.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-01-ConfigPlan.ps1": "<#\n.SYNOPSIS\n    Plans a config change across several files, shows the plan, then applies it.\n\n.DESCRIPTION\n    Get-ConfigPlan reads each file and returns one row per file: its current\n    value, the wanted value and what will happen (Change, NoChange, Missing).\n    Invoke-ConfigPlan applies a plan, backing up each file first.\n    Nothing changes until the plan is applied, and -WhatIf works on the apply.\n#>\n\nfunction Get-ConfigPlan {\n    param(\n        [Parameter(Mandatory)][string[]]$Path,\n        [Parameter(Mandatory)][string]$Name,\n        [Parameter(Mandatory)][string]$Value\n    )\n    foreach ($file in $Path) {\n        if (-not (Test-Path -Path $file)) {\n            [pscustomobject]@{ Path = $file; Current = $null; Wanted = $Value; Action = 'Missing' }\n            continue\n        }\n        $current = (Get-Content -Path $file | Where-Object { $_ -like \"$Name=*\" }) -replace \"^$Name=\", ''\n        $action  = if ($current -eq $Value) { 'NoChange' } else { 'Change' }\n        [pscustomobject]@{\n            Path    = $file\n            Name    = $Name\n            Current = $current\n            Wanted  = $Value\n            Action  = $action\n        }\n    }\n}\n\nfunction Invoke-ConfigPlan {\n    [CmdletBinding(SupportsShouldProcess)]\n    param(\n        [Parameter(Mandatory, ValueFromPipeline)]\n        [object]$Step\n    )\n    process {\n        if ($Step.Action -ne 'Change') { return }     # nothing to do for this file\n        if ($PSCmdlet.ShouldProcess($Step.Path, \"Set $($Step.Name) to '$($Step.Wanted)'\")) {\n            Copy-Item -Path $Step.Path -Destination \"$($Step.Path).bak\"      # rollback point\n            (Get-Content -Path $Step.Path) -replace \"^$($Step.Name)=.*\", \"$($Step.Name)=$($Step.Wanted)\" |\n                Set-Content -Path $Step.Path\n            Write-Verbose \"Changed $($Step.Path)\"\n        }\n    }\n}\n\n# ---- use it ----\nSet-Content -Path C:\\Lab\\web1.config -Value 'LogLevel=Debug'\nSet-Content -Path C:\\Lab\\web2.config -Value 'LogLevel=Info'\n\n$plan = Get-ConfigPlan -Path C:\\Lab\\web1.config, C:\\Lab\\web2.config, C:\\Lab\\web3.config -Name LogLevel -Value Info\n$plan | Format-Table -Property Path, Current, Wanted, Action\n$plan | Invoke-ConfigPlan -WhatIf\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="index.html"><small>&larr; Back</small>Course overview</a><a class="next" href="day-02.html"><small>Next &rarr;</small>Day 2: Advanced parameters</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

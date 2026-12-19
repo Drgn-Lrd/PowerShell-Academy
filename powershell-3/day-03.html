@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3: Debugging · PowerShell Academy</title>
+<meta name="description" content="Day 3: Debugging">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-03.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html" class="current" aria-current="page"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>What defenders see</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Secrets at scale</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Performance</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Parallel work</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="index.html#tour-16" data-tour-at="16"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="index.html#tour-17" data-tour-at="17"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="index.html#tour-18" data-tour-at="18"><span class="day">18</span>Documenting your tools</a></li><li><a href="index.html#tour-19" data-tour-at="19"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="index.html#tour-20" data-tour-at="20"><span class="day">20</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 3</div>
+<h1 id="day-3-debugging">Day 3: Debugging</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-03.html">Start the Day 3 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> find out why a script does the wrong thing by stopping it and looking, instead of guessing and adding <code>Write-Host</code> lines.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="look-dont-guess">Look, don't guess</h3>
+<p>When a script misbehaves, the tempting fix is to change something and run it again. A debugger lets you <strong>pause</strong> the script at a line, <strong>look</strong> at every variable at that moment, and <strong>step</strong> forward one line at a time. Most bugs are obvious the moment you see the real value of the variable you were sure about.</p>
+<h3 id="breakpoints-in-the-ise">Breakpoints in the ISE</h3>
+<p>In the ISE, with the script saved:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F9</strong></td>
+<td>Toggle a breakpoint on the current line (it turns red)</td>
+</tr>
+<tr>
+<td><strong>F5</strong></td>
+<td>Run. The script stops when it reaches a breakpoint</td>
+</tr>
+<tr>
+<td><strong>F10</strong></td>
+<td>Step over: run the current line, stop at the next</td>
+</tr>
+<tr>
+<td><strong>F11</strong></td>
+<td>Step into: if the line calls a function, go inside it</td>
+</tr>
+<tr>
+<td><strong>Shift+F11</strong></td>
+<td>Step out: finish the current function and stop after it</td>
+</tr>
+<tr>
+<td><strong>Shift+F5</strong></td>
+<td>Stop debugging</td>
+</tr>
+<tr>
+<td><strong>Ctrl+Shift+F9</strong></td>
+<td>Remove every breakpoint</td>
+</tr>
+</tbody>
+</table>
+<p>While the script is paused, the console pane prompt changes to <code>[DBG]: PS C:\&gt;</code>. Type a variable name there to see its value, or hover over a variable in the script pane. You can run any command at that prompt, like <code>$servers.Count</code> or <code>$cert | Format-List *</code>.</p>
+<p>Visual Studio Code does the same with the same keys, plus a panel that lists every variable.</p>
+<h3 id="breakpoints-from-the-command-line">Breakpoints from the command line</h3>
+<p><code>Set-PSBreakpoint</code> sets breakpoints without the ISE, which helps on a server with only a console. It has three kinds:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Set-PSBreakpoint</span> <span class="n">-Script</span> <span class="p">.\</span><span class="nb">Get-Inventory</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Line</span> <span class="n">42</span>          <span class="c"># stop at line 42</span>
+<span class="nb">Set-PSBreakpoint</span> <span class="n">-Script</span> <span class="p">.\</span><span class="nb">Get-Inventory</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Variable</span> <span class="n">servers</span> <span class="n">-Mode</span> <span class="nb">Write </span>  <span class="c"># stop when $servers changes</span>
+<span class="nb">Set-PSBreakpoint</span> <span class="n">-Script</span> <span class="p">.\</span><span class="nb">Get-Inventory</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Command</span> <span class="nb">Invoke-Command</span>          <span class="c"># stop before each Invoke-Command</span>
+<span class="nb">Get-PSBreakpoint</span> <span class="p">|</span> <span class="nb">Remove-PSBreakpoint</span>                                         <span class="c"># clear them all</span>
+</code></pre></div>
+<p>The <strong>variable</strong> breakpoint is the one people forget. "Something is overwriting <code>$servers</code>" is solved in one run: it stops on the exact line that writes it.</p>
+<p>When it stops, the prompt becomes <code>[DBG]:</code> and these keys work: <code>s</code> (step into), <code>v</code> (step over), <code>o</code> (step out), <code>c</code> (continue), <code>l</code> (list the code around here), <code>q</code> (quit). The practice console can't pause a script, so try breakpoints on your lab VM.</p>
+<h3 id="write-debug-notes-for-whoever-debugs-it-next">Write-Debug: notes for whoever debugs it next</h3>
+<p><code>Write-Debug</code> is like <code>Write-Verbose</code> (Month 2), but for details only someone fixing the script needs: the exact value, the query sent, the branch taken.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Write-Debug</span> <span class="s2">"Cutoff date is $cutoff, found </span><span class="p">$(</span><span class="nv">$old</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> files"</span>
+</code></pre></div>
+<p>The messages show when the caller adds <code>-Debug</code> to an advanced function, or sets <code>$DebugPreference = 'Continue'</code>.</p>
+<h3 id="reading-the-error-youve-got">Reading the error you've got</h3>
+<p>When a script stops with an error, the error itself says where. Month 2 covered the message and category. For debugging, two more parts matter:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$Error</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">InvocationInfo</span><span class="p">.</span><span class="n">PositionMessage</span>   <span class="c"># the line and the exact spot</span>
+<span class="nv">$Error</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">ScriptStackTrace</span>                 <span class="c"># which function called which</span>
+</code></pre></div>
+<p><code>ScriptStackTrace</code> reads from the bottom up: the script called a function, which called another, which failed on the line at the top. When a function is used in many places, it's the only way to know which call failed.</p>
+<h3 id="a-short-debugging-routine">A short debugging routine</h3>
+<ol>
+<li><strong>Reproduce it.</strong> Find the smallest input that shows the bug: one server, one file.</li>
+<li><strong>Read the error</strong>, if there is one: message, line, stack trace.</li>
+<li><strong>Set a breakpoint</strong> just before where it goes wrong, and run.</li>
+<li><strong>Check your assumptions.</strong> Look at each variable the line uses. Which one isn't what you expected?</li>
+<li><strong>Fix one thing</strong>, and run the same small case again.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A paused script still holds whatever it was working with, including credentials in variables. Debug on a lab machine, never leave a <code>[DBG]</code> prompt open on a shared server, and don't paste debugger output that shows secrets into a ticket.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>sbp</code> is an alias for <code>Set-PSBreakpoint</code>, <code>gbp</code> for <code>Get-PSBreakpoint</code> and <code>rbp</code> for <code>Remove-PSBreakpoint</code>. In the console debugger, <code>s</code>, <code>v</code> and <code>o</code> are short for the <code>stepInto</code>, <code>stepOver</code> and <code>stepOut</code> commands.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p><code>Write-Debug</code> and the stack trace work in the practice console.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Get-Cutoff</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[int]</span><span class="nv">$Days</span> <span class="p">=</span> <span class="n">30</span><span class="p">)</span>
+    <span class="nv">$cutoff</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="nv">$Days</span><span class="p">)</span>
+    <span class="nb">Write-Debug</span> <span class="s2">"Days is $Days, so the cutoff is $cutoff"</span>
+    <span class="nv">$cutoff</span>
+<span class="p">}</span>
+<span class="nb">Get-Cutoff</span>
+<span class="nb">Get-Cutoff</span> <span class="n">-Debug</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Get-Config</span> <span class="p">{</span> <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Path</span><span class="p">)</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="p">}</span>
+<span class="k">function</span> <span class="nb">Get-Setting</span> <span class="p">{</span> <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Name</span><span class="p">)</span> <span class="nb">Get-Config</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">missing</span><span class="p">.</span><span class="n">config</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-like</span> <span class="s2">"$Name=*"</span> <span class="p">}</span> <span class="p">}</span>
+<span class="nb">Get-Setting</span> <span class="n">-Name</span> <span class="n">LogLevel</span>
+<span class="nv">$Error</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">ScriptStackTrace</span>
+<span class="nv">$Error</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">InvocationInfo</span><span class="p">.</span><span class="n">MyCommand</span>
+</code></pre></div>
+<p>The stack trace shows <code>Get-Config</code> was called by <code>Get-Setting</code>, which was called from the prompt.</p>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 3 example: a script with a planted bug, for practising with the debugger.</span>
+
+<span class="cm">    It should report only the .log files in C:\Lab\Logs older than 30 days,</span>
+<span class="cm">    with their age. It reports every log file, even new ones. Why?</span>
+
+<span class="cm">    Try: set a breakpoint on the "foreach" line (F9 in the ISE, or</span>
+<span class="cm">    Set-PSBreakpoint -Line), run it, and check $cutoff and $files.</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[int]</span><span class="nv">$Days</span> <span class="p">=</span> <span class="n">30</span>
+<span class="p">)</span>
+
+<span class="nv">$cutoff</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(</span><span class="nv">$Days</span><span class="p">)</span>
+<span class="nb">Write-Debug</span> <span class="s2">"Cutoff: $cutoff"</span>
+
+<span class="nv">$files</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">log</span>
+<span class="nb">Write-Debug</span> <span class="s2">"Found </span><span class="p">$(</span><span class="nv">$files</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> log files"</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$file</span> <span class="k">in</span> <span class="nv">$files</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$file</span><span class="p">.</span><span class="n">LastWriteTime</span> <span class="o">-lt</span> <span class="nv">$cutoff</span><span class="p">)</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Name</span>    <span class="p">=</span> <span class="nv">$file</span><span class="p">.</span><span class="n">Name</span>
+            <span class="n">AgeDays</span> <span class="p">=</span> <span class="p">((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="nv">$file</span><span class="p">.</span><span class="n">LastWriteTime</span><span class="p">).</span><span class="n">Days</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<details class="question">
+<summary>Spoiler: the bug</summary>
+<p><code>AddDays($Days)</code> adds 30 days instead of taking them away, so the cutoff is a month in the future and every file looks old. Watching <code>$cutoff</code> shows it at once. The fix is <code>AddDays(-$Days)</code>.</p>
+</details>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Three genuinely different ways to see inside a running script:</p>
+<ul>
+<li><strong>The debugger</strong> (breakpoints and stepping). Best when you don't know where the problem is yet.</li>
+<li><strong><code>Write-Debug</code> and <code>Write-Verbose</code></strong> left in the script. Best for problems that only happen on one server or at 3 a.m., where you can't sit and step.</li>
+<li><strong>A transcript</strong> (<code>Start-Transcript</code>), which records everything the session printed to a file. Best for a run you need to read afterwards.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p><code>Write-Debug</code> lines cost nothing when they're off. Leave the useful ones in: the next person to debug the script (often you) gets the values they need just by adding <code>-Debug</code>.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-03.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run <code>Get-Cutoff</code> with and without <code>-Debug</code>. Then set <code>$DebugPreference = 'Continue'</code> and run it without <code>-Debug</code>. Set it back to <code>'SilentlyContinue'</code> afterwards.</li>
+<li>Run the stack trace example. Read <code>ScriptStackTrace</code> from the bottom up and say which function failed.</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-03-Debug-Me.ps1 -Debug</code>). What does the debug line say the cutoff is? Fix the bug and run it again.</li>
+<li>On your lab VM: open the example script in the ISE, put a breakpoint on the <code>foreach</code> line, press F5, and look at <code>$cutoff</code> and <code>$files.Count</code> at the <code>[DBG]</code> prompt. Step through two loops with F10.</li>
+<li>On your lab VM: set a variable breakpoint with <code>Set-PSBreakpoint -Script .\day-03-Debug-Me.ps1 -Variable cutoff -Mode Write</code> and run the script. Where does it stop?</li>
+<li>On your lab VM: find and fix the three planted bugs in <code>C:\Lab\Scripts\day-03-Three-Bugs.ps1</code> using only the debugger, no <code>Write-Host</code> lines.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does the <code>[DBG]</code> prompt mean?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The script is paused at a breakpoint. You can look at and change variables, then step or continue.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between F10 and F11?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>F10 steps over: it runs the whole line, including any function it calls. F11 steps into the function so you can go through it line by line.</p>
+</details>
+</li>
+<li>
+<p>When would you use a variable breakpoint instead of a line breakpoint?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>When you know a variable ends up wrong but not which line changes it. A variable breakpoint with <code>-Mode Write</code> stops on whichever line writes it.</p>
+</details>
+</li>
+<li>
+<p>How do you read <code>ScriptStackTrace</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Bottom to top: the bottom line is where it started, the top line is where it failed.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-03-Debug-Me.ps1" download>Download this lesson&rsquo;s example script (day-03-Debug-Me.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-03-Debug-Me.ps1": "<#\n    Day 3 example: a script with a planted bug, for practising with the debugger.\n\n    It should report only the .log files in C:\\Lab\\Logs older than 30 days,\n    with their age. It reports every log file, even new ones. Why?\n\n    Try: set a breakpoint on the \"foreach\" line (F9 in the ISE, or\n    Set-PSBreakpoint -Line), run it, and check $cutoff and $files.\n#>\n[CmdletBinding()]\nparam(\n    [int]$Days = 30\n)\n\n$cutoff = (Get-Date).AddDays($Days)\nWrite-Debug \"Cutoff: $cutoff\"\n\n$files = Get-ChildItem -Path C:\\Lab\\Logs -Filter *.log\nWrite-Debug \"Found $($files.Count) log files\"\n\nforeach ($file in $files) {\n    if ($file.LastWriteTime -lt $cutoff) {\n        [pscustomobject]@{\n            Name    = $file.Name\n            AgeDays = ((Get-Date) - $file.LastWriteTime).Days\n        }\n    }\n}\n", "C:\\Lab\\Scripts\\day-03-Three-Bugs.ps1": "<#\n    Expert Day 3 lab: three planted bugs. Find each one with the debugger\n    (breakpoints and stepping), not by adding Write-Host lines.\n\n    What it should do: for every server in C:\\Lab\\servers.txt that answers,\n    report how many days are left on each certificate, and list the servers\n    that didn't answer at the end.\n#>\n[CmdletBinding()]\nparam(\n    [string]$ServerFile = 'C:\\Lab\\servers.txt',\n    [int]$WarnDays = 60\n)\n\n$servers = Get-Content -Path $ServerFile\n$offline = @()\n\nforeach ($server in $servers) {\n    $ok = Test-Connection -ComputerName $server -Count 1 -Quiet\n    if ($ok) {\n        $offline += $server\n        continue\n    }\n    $certs = Get-ChildItem -Path Cert:\\LocalMachine\\My\n    foreach ($cert in $certs) {\n        $daysLeft = ((Get-Date) - $cert.NotAfter).Days\n        [pscustomobject]@{\n            Server   = $server\n            Subject  = $cert.Subject\n            DaysLeft = $daysLeft\n            Warn     = $daysLeft -lt $WarnDay\n        }\n    }\n}\n\n\"Servers that didn't answer: $($offline -join ', ')\"\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-02.html"><small>&larr; Previous</small>Day 2: Advanced parameters</a><a class="next" href="day-04.html"><small>Next &rarr;</small>Day 4: Proving it worked</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

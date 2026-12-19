@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4: Evidence: screenshots, scripts and logs · PowerShell Academy</title>
+<meta name="description" content="Day 4: Evidence: screenshots, scripts and logs">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-04.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Sysadmin course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Three ways, and why tickets matter</a></li><li><a href="day-02.html"><span class="day">2</span>A good ticket, in any system</a></li><li><a href="day-03.html"><span class="day">3</span>Exact server names, not groups or locations</a></li><li><a href="day-04.html" class="current" aria-current="page"><span class="day">4</span>Evidence: screenshots, scripts and logs</a></li><li><a href="day-05.html"><span class="day">5</span>Finding past fixes</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Cause and effect</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Windows Server 2022, three ways</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>Services, processes and event logs</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Patching and reboots</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Security baseline, three ways</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Moving files between servers</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>IIS 10 fundamentals</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Certificates and HTTPS in IIS</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>IIS troubleshooting</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>SQL Server 2022 for admins</a></li><li><a href="index.html#tour-16" data-tour-at="16"><span class="day">16</span>SQL health checks and backups</a></li><li><a href="index.html#tour-17" data-tour-at="17"><span class="day">17</span>Automating ticket notes</a></li><li><a href="index.html#tour-18" data-tour-at="18"><span class="day">18</span>SolarWinds: from alert to fix</a></li><li><a href="index.html#tour-19" data-tour-at="19"><span class="day">19</span>One health check for every server</a></li><li><a href="index.html#tour-20" data-tour-at="20"><span class="day">20</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Sysadmin</a> &rsaquo; Day 4</div>
+<h1 id="day-4-evidence-screenshots-scripts-and-logs">Day 4: Evidence: screenshots, scripts and logs</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-04.html">Start the Day 4 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> attach the evidence a reader needs to trust a ticket: the exact error text, the script you ran, its output or log, and a screenshot where a picture says it better.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="evidence-turns-trust-me-into-see-for-yourself">Evidence turns "trust me" into "see for yourself"</h3>
+<p>"Fixed, works now" asks the reader to trust you. "Fixed: before, the site returned 503 (screenshot 1); after, 200 OK (screenshot 2); script and log attached" lets them check. Evidence also saves the next person: the error text you pasted is the thing they'll search for when it happens again (Day 5).</p>
+<p>Four kinds of evidence cover nearly everything.</p>
+<h3 id="1-the-exact-error-as-text">1. The exact error, as text</h3>
+<p>Copy the error message as <strong>text</strong> into the note, even if you also attach a screenshot. Text can be searched; a picture can't.</p>
+<ul>
+<li>Copy the whole message, including codes like <code>0x80070005</code>, event IDs like <code>7031</code>, and HTTP status codes like <code>503</code>.</li>
+<li>Put it in a code block, so the spacing and every character survive.</li>
+<li>Say where it came from: "Event Viewer, System log, 10:31" or "IIS log on LAB-WEB02".</li>
+</ul>
+<h3 id="2-the-script-you-ran">2. The script you ran</h3>
+<p>If you ran a script, attach <strong>the script itself</strong>, the exact file, not a description of it. Then anyone can see precisely what was done, rerun it to check, or reuse it next time. A one-line command can go straight into a code block in the note.</p>
+<h3 id="3-the-output-or-the-log">3. The output or the log</h3>
+<p>Attach what the script printed, or the log it wrote. Two habits make that easy:</p>
+<ul>
+<li><strong>Have scripts write their own output to a file</strong> with a date and time in the name, like <code>Patch-2026-12-19_1042.log</code>. <code>Tee-Object</code> shows output on screen <em>and</em> saves it; <code>Export-Csv</code> saves results as a table.</li>
+<li><strong><code>Start-Transcript</code></strong> records everything in the PowerShell window, commands and output, until <code>Stop-Transcript</code>. Start one before a manual change and attach it.</li>
+</ul>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Start-Transcript</span> <span class="n">-Path</span> <span class="s2">"C:\Lab\Notes\Change-</span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd_HHmm'</span><span class="p">)</span><span class="s2">.txt"</span>
+<span class="c"># ... do the work ...</span>
+<span class="nb">Stop-Transcript</span>
+</code></pre></div>
+<h3 id="4-a-screenshot-when-a-picture-is-clearer">4. A screenshot, when a picture is clearer</h3>
+<p>Screenshots are best for things that are visual or hard to copy: an error dialog, a monitoring graph, a console setting, the state of a page. <strong>Win+Shift+S</strong> opens the Snipping Tool's snip so you can grab just the part that matters.</p>
+<ul>
+<li>Crop to what matters, so the reader doesn't hunt.</li>
+<li>Make sure nothing private is in the frame: other windows, email, passwords, personal data.</li>
+<li>Name it so the note can refer to it: <code>LAB-WEB02-before-503.png</code>.</li>
+</ul>
+<h3 id="in-redmine">In Redmine</h3>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attach a file</td>
+<td><strong>Edit</strong> the issue (or start a new note), then <strong>Choose files</strong> or drag files onto the attachment area. Each file can have a description.</td>
+</tr>
+<tr>
+<td>Paste an image</td>
+<td>In recent Redmine versions you can paste or drag an image straight into the note box; it uploads and inserts a link.</td>
+</tr>
+<tr>
+<td>Show an image in the note</td>
+<td>Textile: <code>!LAB-WEB02-before-503.png!</code>. Markdown: <code>![](LAB-WEB02-before-503.png)</code>. The file must be attached to the same issue.</td>
+</tr>
+<tr>
+<td>Code or command output</td>
+<td>Textile: <code>&lt;pre&gt;</code> ... <code>&lt;/pre&gt;</code>. Markdown: three backticks on the lines before and after.</td>
+</tr>
+<tr>
+<td>Link another issue</td>
+<td>Type <code>#123</code> in the note.</td>
+</tr>
+</tbody>
+</table>
+<p>Your Redmine admin sets the maximum file size. Zip a large log, or attach the part that matters and say where the rest is kept.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For every change: the error as text in a code block, the script attached, its output or log attached, and a screenshot only where a picture is clearer. Refer to each attachment by name in the note.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Put the server name in every evidence file name and screenshot name, like <code>LAB-WEB02-after.png</code>. Evidence that doesn't say which server it came from proves nothing about any of them.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Logs and transcripts can contain more than you meant to share: usernames, internal paths, connection strings, sometimes passwords typed by mistake. Read a log before you attach it, and cut anything sensitive. Never attach a file that holds a credential.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Save a command's output to a dated file and show it on screen at the same time:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$stamp</span> <span class="p">=</span> <span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd_HHmm'</span>
+<span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span><span class="p">,</span> <span class="n">WAS</span><span class="p">,</span> <span class="n">W32Time</span> <span class="p">|</span> <span class="nb">Tee-Object</span> <span class="n">-FilePath</span> <span class="s2">"C:\Lab\Notes\services-$stamp.txt"</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span>
+</code></pre></div>
+<p>Get an error's exact text, ready to paste into a code block:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">NotThere</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+<span class="nv">$Error</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span>
+<span class="nv">$Error</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">CategoryInfo</span><span class="p">.</span><span class="n">ToString</span><span class="p">()</span>
+</code></pre></div>
+<p>Save results as a table you can attach:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span><span class="p">,</span> <span class="n">WAS</span><span class="p">,</span> <span class="n">W32Time</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span><span class="p">,</span> <span class="n">StartType</span> <span class="p">|</span>
+    <span class="nb">Export-Csv</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">services</span><span class="p">.</span><span class="n">csv</span> <span class="n">-NoTypeInformation</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">services</span><span class="p">.</span><span class="n">csv</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Sysadmin Day 4 example: a change that collects its own evidence.</span>
+
+<span class="cm">    Checks a service before and after a restart and writes everything</span>
+<span class="cm">    a ticket needs into one dated folder: before.csv, after.csv and</span>
+<span class="cm">    a log of each step. Attach the folder's files to the ticket.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$ServiceName</span> <span class="p">=</span> <span class="s1">'Spooler'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$EvidenceRoot</span> <span class="p">=</span> <span class="s1">'C:\Lab\Notes'</span>
+<span class="p">)</span>
+
+<span class="nv">$server</span> <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span>
+<span class="nv">$stamp</span>  <span class="p">=</span> <span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd_HHmm'</span>
+<span class="nv">$folder</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$EvidenceRoot</span> <span class="n">-ChildPath</span> <span class="s2">"$server-$ServiceName-$stamp"</span>
+<span class="nb">New-Item</span> <span class="n">-Path</span> <span class="nv">$folder</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="nv">$log</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$folder</span> <span class="n">-ChildPath</span> <span class="s1">'log.txt'</span>
+
+<span class="k">function</span> <span class="nb">Write-Log</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Message</span><span class="p">)</span>
+    <span class="nv">$line</span> <span class="p">=</span> <span class="s2">"</span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'HH:mm:ss'</span><span class="p">)</span><span class="s2">  $Message"</span>
+    <span class="nb">Add-Content</span> <span class="n">-Path</span> <span class="nv">$log</span> <span class="n">-Value</span> <span class="nv">$line</span>
+    <span class="nv">$line</span>
+<span class="p">}</span>
+
+<span class="nb">Write-Log</span> <span class="s2">"Start, on $server as </span><span class="p">$(</span><span class="n">whoami</span><span class="p">)</span><span class="s2">"</span>
+<span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="nv">$ServiceName</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span><span class="p">,</span> <span class="n">StartType</span> <span class="p">|</span>
+    <span class="nb">Export-Csv</span> <span class="n">-Path</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="nv">$folder</span> <span class="s1">'before.csv'</span><span class="p">)</span> <span class="n">-NoTypeInformation</span>
+<span class="nb">Write-Log</span> <span class="s2">"Saved before.csv"</span>
+
+<span class="nb">Restart-Service</span> <span class="n">-Name</span> <span class="nv">$ServiceName</span>
+<span class="nb">Write-Log</span> <span class="s2">"Restarted $ServiceName"</span>
+
+<span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="nv">$ServiceName</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span><span class="p">,</span> <span class="n">StartType</span> <span class="p">|</span>
+    <span class="nb">Export-Csv</span> <span class="n">-Path</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="nv">$folder</span> <span class="s1">'after.csv'</span><span class="p">)</span> <span class="n">-NoTypeInformation</span>
+<span class="nb">Write-Log</span> <span class="s2">"Saved after.csv. Evidence is in $folder"</span>
+
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$folder</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Length</span>
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Capturing what happened:</p>
+<ul>
+<li><strong>Click:</strong> screenshots with Win+Shift+S, pasted into the ticket.</li>
+<li><strong>Command:</strong> <code>Start-Transcript</code> before you start and <code>Stop-Transcript</code> at the end, then attach the transcript.</li>
+<li><strong>At scale:</strong> a script that writes a log, before and after files per server, into one dated folder, like the example.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A script that collects its own evidence never forgets the "before" picture, which is the one people most often wish they had.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-04.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first <strong>Try it</strong> block. Open the file it made. Does its name tell you when it was made?</li>
+<li>Make the <code>C:\Lab\NotThere</code> error and copy its message and category as text. Write a short note with the error in a code block, saying where it came from.</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-04-Restart-WithEvidence.ps1</code>). List the files it made and read <code>log.txt</code>.</li>
+<li>On your lab VM: take a screenshot of the Services console showing Print Spooler, cropped to just that row, and name it with the server name.</li>
+<li>On your lab Redmine: open an issue for the restart, attach the evidence files and the screenshot, and show the screenshot inline in a note with the right syntax for your server.</li>
+<li>Read the log from step 3 as if you were the next person. Is anything missing that you'd want?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why paste an error as text even when you attach a screenshot of it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Text can be searched and copied. The next person with the same error will search for its exact words or code.</p>
+</details>
+</li>
+<li>
+<p>What does <code>Tee-Object</code> do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It passes output along (so you still see it) and also saves a copy to a file or variable.</p>
+</details>
+</li>
+<li>
+<p>What should every evidence file name include?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The server name, and a date and time, so it's clear where and when it came from.</p>
+</details>
+</li>
+<li>
+<p>What do you check before attaching a log or transcript?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>That it doesn't contain anything sensitive: passwords, connection strings, private data. Cut it out, or don't attach it.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sysadmin/day-04-Restart-WithEvidence.ps1" download>Download this lesson&rsquo;s example script (day-04-Restart-WithEvidence.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-04-Restart-WithEvidence.ps1": "<#\n    Sysadmin Day 4 example: a change that collects its own evidence.\n\n    Checks a service before and after a restart and writes everything\n    a ticket needs into one dated folder: before.csv, after.csv and\n    a log of each step. Attach the folder's files to the ticket.\n#>\nparam(\n    [string]$ServiceName = 'Spooler',\n    [string]$EvidenceRoot = 'C:\\Lab\\Notes'\n)\n\n$server = $env:COMPUTERNAME\n$stamp  = Get-Date -Format 'yyyy-MM-dd_HHmm'\n$folder = Join-Path -Path $EvidenceRoot -ChildPath \"$server-$ServiceName-$stamp\"\nNew-Item -Path $folder -ItemType Directory -Force | Out-Null\n$log = Join-Path -Path $folder -ChildPath 'log.txt'\n\nfunction Write-Log {\n    param([string]$Message)\n    $line = \"$(Get-Date -Format 'HH:mm:ss')  $Message\"\n    Add-Content -Path $log -Value $line\n    $line\n}\n\nWrite-Log \"Start, on $server as $(whoami)\"\nGet-Service -Name $ServiceName | Select-Object -Property Name, Status, StartType |\n    Export-Csv -Path (Join-Path $folder 'before.csv') -NoTypeInformation\nWrite-Log \"Saved before.csv\"\n\nRestart-Service -Name $ServiceName\nWrite-Log \"Restarted $ServiceName\"\n\nGet-Service -Name $ServiceName | Select-Object -Property Name, Status, StartType |\n    Export-Csv -Path (Join-Path $folder 'after.csv') -NoTypeInformation\nWrite-Log \"Saved after.csv. Evidence is in $folder\"\n\nGet-ChildItem -Path $folder | Select-Object -Property Name, Length\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-03.html"><small>&larr; Previous</small>Day 3: Exact server names, not groups or locations</a><a class="next" href="day-05.html"><small>Next &rarr;</small>Day 5: Finding past fixes</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

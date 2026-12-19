@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5: Finding past fixes · PowerShell Academy</title>
+<meta name="description" content="Day 5: Finding past fixes">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-05.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Sysadmin course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Three ways, and why tickets matter</a></li><li><a href="day-02.html"><span class="day">2</span>A good ticket, in any system</a></li><li><a href="day-03.html"><span class="day">3</span>Exact server names, not groups or locations</a></li><li><a href="day-04.html"><span class="day">4</span>Evidence: screenshots, scripts and logs</a></li><li><a href="day-05.html" class="current" aria-current="page"><span class="day">5</span>Finding past fixes</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Cause and effect</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Windows Server 2022, three ways</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>Services, processes and event logs</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Patching and reboots</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Security baseline, three ways</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Moving files between servers</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>IIS 10 fundamentals</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Certificates and HTTPS in IIS</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>IIS troubleshooting</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>SQL Server 2022 for admins</a></li><li><a href="index.html#tour-16" data-tour-at="16"><span class="day">16</span>SQL health checks and backups</a></li><li><a href="index.html#tour-17" data-tour-at="17"><span class="day">17</span>Automating ticket notes</a></li><li><a href="index.html#tour-18" data-tour-at="18"><span class="day">18</span>SolarWinds: from alert to fix</a></li><li><a href="index.html#tour-19" data-tour-at="19"><span class="day">19</span>One health check for every server</a></li><li><a href="index.html#tour-20" data-tour-at="20"><span class="day">20</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Sysadmin</a> &rsaquo; Day 5</div>
+<h1 id="day-5-finding-past-fixes">Day 5: Finding past fixes</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-05.html">Start the Day 5 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> search before you start, write tickets the next person can find, link related tickets, and turn a fix you keep repeating into a how-to page.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="search-first">Search first</h3>
+<p>Most problems have happened before. The fastest fix is the one someone already found, wrote down and attached evidence to. So the first step of any ticket is a search:</p>
+<ol>
+<li><strong>The exact error text or code</strong> (<code>0x80070005</code>, <code>Event 7031</code>, <code>HTTP 503.2</code>). The most precise search you can make.</li>
+<li><strong>The server name</strong>, to see its recent history: what changed there last week?</li>
+<li><strong>The symptom in plain words</strong> ("site slow", "certificate warning", "backup failed").</li>
+</ol>
+<p>Five minutes of searching often saves an afternoon. It also tells you if a change on another ticket caused this one.</p>
+<h3 id="write-titles-and-notes-people-can-find">Write titles and notes people can find</h3>
+<p>A ticket is only findable if it contains the words the next person will search for. That's why Day 4 insisted on error text as text. Three habits:</p>
+<ul>
+<li><strong>A specific title</strong>: symptom, server, and the error if there is one. "IIS 503 on LAB-WEB02 after app pool crash (Event 5002)" beats "Website issue".</li>
+<li><strong>The exact error</strong> in a note, in a code block, word for word.</li>
+<li><strong>The fix in plain words</strong> in the closing note: what caused it, what fixed it, how to check. "Cause: the app pool's identity password expired. Fix: reset it and restarted the pool. Check: the site returns 200." That sentence is what the next person needs.</li>
+</ul>
+<h3 id="link-related-tickets">Link related tickets</h3>
+<p>When tickets are connected, say so. A recurring problem, a change that caused a fault, a fix that needs a follow-up: linking them lets the next person follow the chain instead of rediscovering it.</p>
+<h3 id="turn-a-repeat-fix-into-a-how-to">Turn a repeat fix into a how-to</h3>
+<p>If you've fixed the same thing three times, write it up once as a <strong>how-to page</strong>: symptoms, cause, step-by-step fix, how to check, and links to the tickets where it happened. Next time, the fix is a link, and someone newer can do it safely.</p>
+<h3 id="in-redmine">In Redmine</h3>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quick search</td>
+<td>The search box at the top right searches issues, notes, wiki pages and more. Put an exact phrase in "double quotes".</td>
+</tr>
+<tr>
+<td>Filter issues</td>
+<td><strong>Issues</strong> tab, then <strong>Filters</strong>: by status, tracker, assignee, subject, and fields your admin added (like a server field). Add <strong>any status</strong> to include closed issues.</td>
+</tr>
+<tr>
+<td>Save a search you use often</td>
+<td>After setting filters, <strong>Save</strong> turns them into a <strong>custom query</strong> in the sidebar, like "Open issues for LAB-SQL01".</td>
+</tr>
+<tr>
+<td>Link issues</td>
+<td>On the issue, <strong>Related issues</strong> &gt; <strong>Add</strong>: <em>related to</em>, <em>duplicates</em>, <em>blocks</em>, <em>precedes</em>. Or type <code>#123</code> in a note.</td>
+</tr>
+<tr>
+<td>Write a how-to</td>
+<td>The project's <strong>Wiki</strong>. Link to it from tickets with <code>[[Page name]]</code>, and to tickets from it with <code>#123</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Remember to include <strong>closed</strong> issues when you search: that's where the fixes are.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>Start every ticket with a search, and note what you searched for and what you found ("Searched '0x80070005' and LAB-SQL01: same error in #412, fixed by permissions on the update cache"). Link the tickets you found.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Put the exact server name in every ticket title or a server field. Then "everything that happened on LAB-SQL01" is one search, and the history of a server is easy to read before you change it.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>How-to pages are read by many people. Write "reset the service account password in the password vault", never the password itself, and never paste internal secrets into a wiki page or an issue so it's easier to find.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>PowerShell can search your own notes and logs too. Make three pretend ticket notes, then search them:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">Tickets</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">Tickets</span><span class="p">\</span><span class="n">412</span><span class="p">.</span><span class="n">txt</span> <span class="n">-Value</span> <span class="s1">'LAB-SQL01 Windows Update failed 0x80070005. Cause: permissions on the update cache. Fixed by resetting them.'</span>
+<span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">Tickets</span><span class="p">\</span><span class="n">430</span><span class="p">.</span><span class="n">txt</span> <span class="n">-Value</span> <span class="s1">'LAB-WEB02 IIS 503 after app pool crash, Event 5002. Cause: identity password expired.'</span>
+<span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">Tickets</span><span class="p">\</span><span class="n">455</span><span class="p">.</span><span class="n">txt</span> <span class="n">-Value</span> <span class="s1">'LAB-WEB01 certificate renewed and bound. Verified 200 OK.'</span>
+
+<span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">Tickets</span><span class="p">\*.</span><span class="n">txt</span> <span class="n">-Pattern</span> <span class="s1">'0x80070005'</span>
+<span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">Tickets</span><span class="p">\*.</span><span class="n">txt</span> <span class="n">-Pattern</span> <span class="s1">'LAB-WEB'</span>
+</code></pre></div>
+<p><code>Select-String</code> shows the file, the line number and the matching line, so you know where to look.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">Tickets</span><span class="p">\*.</span><span class="n">txt</span> <span class="n">-Pattern</span> <span class="s1">'Cause: (.+)'</span> <span class="p">|</span>
+    <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Ticket</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Filename</span><span class="p">;</span> <span class="n">Cause</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Matches</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">Groups</span><span class="p">[</span><span class="n">1</span><span class="p">].</span><span class="n">Value</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Sysadmin Day 5 example: search exported ticket notes and logs</span>
+<span class="cm">    for an error code or server name, newest first.</span>
+
+<span class="cm">    Useful when you have a folder of exported tickets, transcripts and logs</span>
+<span class="cm">    and want to know: has this happened before, and what fixed it?</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="c"># What to look for: an error code, a server name, a phrase.</span>
+    <span class="p">[</span><span class="n">ValidateNotNullOrEmpty</span><span class="p">()]</span>
+    <span class="no">[string]</span><span class="nv">$Pattern</span> <span class="p">=</span> <span class="s1">'LAB-WEB01'</span><span class="p">,</span>
+
+    <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\Notes'</span>
+<span class="p">)</span>
+
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Recurse</span> <span class="o">-File</span> <span class="n">-Include</span> <span class="p">*.</span><span class="n">txt</span><span class="p">,</span> <span class="p">*.</span><span class="n">log</span><span class="p">,</span> <span class="p">*.</span><span class="n">csv</span> <span class="p">|</span>
+    <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">LastWriteTime</span> <span class="n">-Descending</span> <span class="p">|</span>
+    <span class="nb">Select-String</span> <span class="n">-Pattern</span> <span class="nv">$Pattern</span> <span class="n">-SimpleMatch</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'File'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nb">Split-Path</span> <span class="n">-Path</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Path</span> <span class="n">-Leaf</span> <span class="p">}</span> <span class="p">},</span>
+                            <span class="n">LineNumber</span><span class="p">,</span>
+                            <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Text'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Line</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Finding a past fix:</p>
+<ul>
+<li><strong>Click:</strong> the Redmine search box and issue filters, including closed issues.</li>
+<li><strong>Command:</strong> <code>Select-String</code> across exported notes, transcripts and logs, as in <strong>Try it</strong>.</li>
+<li><strong>At scale:</strong> a saved Redmine query per server or error type, or the Redmine REST API (Day 17) to pull every matching issue into a report.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A saved query like "closed issues mentioning this server" turns a search you'd type every week into one click, and it's the first thing to check before any change on that server.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-05.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the <strong>Try it</strong> blocks. Which ticket mentions <code>0x80070005</code>, and what was the cause?</li>
+<li>Search the pretend tickets for <code>IIS</code>, then for <code>Event 5002</code>. Which search is more precise?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-05-Find-PastFix.ps1 -Pattern LAB-WEB01</code>).</li>
+<li>Rewrite these titles so the next person could find them: "Website issue", "Fixed the thing on SQL", "Cert".</li>
+<li>On your lab Redmine: search for an error you seeded earlier (including closed issues), save the filter as a custom query, and link the old issue to a new one.</li>
+<li>On your lab Redmine: write a wiki how-to for one fix you've done twice, with symptoms, cause, steps, a check, and links to the tickets.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What three things should you search for before starting a ticket?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The exact error text or code, the server name, and the symptom in plain words.</p>
+</details>
+</li>
+<li>
+<p>What makes a ticket findable later?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A specific title with the symptom, server and error; the exact error text in a note; and a closing note that states the cause and fix in plain words.</p>
+</details>
+</li>
+<li>
+<p>Why include closed issues in a Redmine search?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>That's where the fixes are. Open issues are problems still being worked on.</p>
+</details>
+</li>
+<li>
+<p>When should a fix become a how-to page?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>When it keeps coming back, for example the third time you fix the same thing. Then the next fix is a link, and someone newer can do it safely.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sysadmin/day-05-Find-PastFix.ps1" download>Download this lesson&rsquo;s example script (day-05-Find-PastFix.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-05-Find-PastFix.ps1": "<#\n    Sysadmin Day 5 example: search exported ticket notes and logs\n    for an error code or server name, newest first.\n\n    Useful when you have a folder of exported tickets, transcripts and logs\n    and want to know: has this happened before, and what fixed it?\n#>\nparam(\n    # What to look for: an error code, a server name, a phrase.\n    [ValidateNotNullOrEmpty()]\n    [string]$Pattern = 'LAB-WEB01',\n\n    [string]$Path = 'C:\\Lab\\Notes'\n)\n\nGet-ChildItem -Path $Path -Recurse -File -Include *.txt, *.log, *.csv |\n    Sort-Object -Property LastWriteTime -Descending |\n    Select-String -Pattern $Pattern -SimpleMatch |\n    Select-Object -Property @{ Name = 'File'; Expression = { Split-Path -Path $_.Path -Leaf } },\n                            LineNumber,\n                            @{ Name = 'Text'; Expression = { $_.Line.Trim() } }\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-04.html"><small>&larr; Previous</small>Day 4: Evidence: screenshots, scripts and logs</a><a class="next" href="index.html#tour-6"><small>Coming next &rarr;</small>Day 6 is planned: see what&rsquo;s coming</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

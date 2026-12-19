@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3: Exact server names, not groups or locations · PowerShell Academy</title>
+<meta name="description" content="Day 3: Exact server names, not groups or locations">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-03.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Sysadmin course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Three ways, and why tickets matter</a></li><li><a href="day-02.html"><span class="day">2</span>A good ticket, in any system</a></li><li><a href="day-03.html" class="current" aria-current="page"><span class="day">3</span>Exact server names, not groups or locations</a></li><li><a href="day-04.html"><span class="day">4</span>Evidence: screenshots, scripts and logs</a></li><li><a href="day-05.html"><span class="day">5</span>Finding past fixes</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Cause and effect</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Windows Server 2022, three ways</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>Services, processes and event logs</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Patching and reboots</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Security baseline, three ways</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Moving files between servers</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>IIS 10 fundamentals</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Certificates and HTTPS in IIS</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>IIS troubleshooting</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>SQL Server 2022 for admins</a></li><li><a href="index.html#tour-16" data-tour-at="16"><span class="day">16</span>SQL health checks and backups</a></li><li><a href="index.html#tour-17" data-tour-at="17"><span class="day">17</span>Automating ticket notes</a></li><li><a href="index.html#tour-18" data-tour-at="18"><span class="day">18</span>SolarWinds: from alert to fix</a></li><li><a href="index.html#tour-19" data-tour-at="19"><span class="day">19</span>One health check for every server</a></li><li><a href="index.html#tour-20" data-tour-at="20"><span class="day">20</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Sysadmin</a> &rsaquo; Day 3</div>
+<h1 id="day-3-exact-server-names-not-groups-or-locations">Day 3: Exact server names, not groups or locations</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-03.html">Start the Day 3 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> turn any request into a list of exact server names, work through it as a checklist, and record a result against every name.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-web-servers-isnt-a-list">"The web servers" isn't a list</h3>
+<p>Requests arrive in shorthand: "patch the web servers", "update the cert at the east site", "restart IIS on prod". Each one sounds clear and hides a question: <em>which servers, exactly?</em></p>
+<ul>
+<li>People disagree about what a group contains. Is the new reporting server a "web server"? Is the test box at the east site "at the east site"?</li>
+<li>Groups change. The list in someone's head was right last year.</li>
+<li>A group can't be checked off. You can't tick "the web servers" one at a time, so you can't see that one was missed.</li>
+</ul>
+<p>The only way to know everything is done is to <strong>document that everything is done</strong>, and that needs a list of exact names.</p>
+<h3 id="turn-the-request-into-a-list">Turn the request into a list</h3>
+<p>Before you start, write the list down, one exact name per line, and put it in the ticket:</p>
+<div class="language-text highlight"><pre><span></span><code>LAB-WEB01
+LAB-WEB02
+LAB-SQL01
+</code></pre></div>
+<p>Get the list from the most reliable source you have: your inventory or CMDB, the monitoring system (SolarWinds lists every monitored node), Active Directory, or the person who asked. If two sources disagree, that's worth a note in the ticket on its own.</p>
+<p>Then <strong>confirm the list with the requester</strong> when the request was a group: "Your request says the web servers. I have LAB-WEB01 and LAB-WEB02. Is that all of them?" That one question catches most surprises before they happen.</p>
+<h3 id="a-checklist-with-a-result-per-name">A checklist with a result per name</h3>
+<p>Work through the list and record a result against every name. A table in the ticket is ideal:</p>
+<table>
+<thead>
+<tr>
+<th>Server</th>
+<th>Result</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LAB-WEB01</td>
+<td>Done</td>
+<td>Patched, rebooted 10:42, verified</td>
+</tr>
+<tr>
+<td>LAB-WEB02</td>
+<td>Done</td>
+<td>Patched, rebooted 10:51, verified</td>
+</tr>
+<tr>
+<td>LAB-SQL01</td>
+<td><strong>Failed</strong></td>
+<td>Update failed with 0x80070005, see note 4</td>
+</tr>
+<tr>
+<td>LAB-FAKE99</td>
+<td><strong>Not reached</strong></td>
+<td>No answer on ping or WinRM</td>
+</tr>
+</tbody>
+</table>
+<p>Every name gets a row, including the failures and the ones you couldn't reach. "3 done" with no list hides the fourth.</p>
+<h3 id="let-the-script-keep-the-checklist">Let the script keep the checklist</h3>
+<p>When you work at scale, the script reads the same list and reports a row per name. Two rules make that reliable:</p>
+<ol>
+<li><strong>Read names from a file</strong>, not typed into the command. The file goes in the ticket, so the list you ran against is on record.</li>
+<li><strong>Report every name</strong>, including the ones that failed or didn't answer. A server that silently drops out of the results looks done.</li>
+</ol>
+<p><code>Invoke-Command</code> and many other cmdlets skip unreachable servers with an error that's easy to miss. Compare what came back against the list you sent, and report the difference:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$servers</span>  <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span>
+<span class="nv">$answered</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nv">$env:COMPUTERNAME</span> <span class="p">}</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+<span class="nv">$servers</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="n">-notin</span> <span class="nv">$answered</span> <span class="p">}</span>
+</code></pre></div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>One exact name per line, in a file, attached to the ticket. Confirm it with the requester when the request named a group. Record a result against every name, including the failures.</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>Put the server list in the ticket description before you start, and the result table in the closing note. The ticket then proves the job was done everywhere it was meant to be.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A wrong list is a security risk as well as a reliability one: the server left off a patch run is the one that stays vulnerable. Check the list against at least one other source before any security change.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span>
+<span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span><span class="p">).</span><span class="n">Count</span>
+</code></pre></div>
+<p>Now check every name and report a row per server, including the failure:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$ok</span> <span class="p">=</span> <span class="nb">Test-Connection</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-Count</span> <span class="n">1</span> <span class="n">-Quiet</span>
+    <span class="nv">$result</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$ok</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Reached'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Not reached'</span> <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="nv">$result</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Find the names that dropped out of a remote command:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$servers</span>  <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span>
+<span class="nv">$answered</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nv">$env:COMPUTERNAME</span> <span class="p">}</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+<span class="s2">"Asked: </span><span class="p">$(</span><span class="nv">$servers</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2">  Answered: </span><span class="p">$(@(</span><span class="nv">$answered</span><span class="p">).</span><span class="n">Count</span><span class="p">)</span><span class="s2">"</span>
+<span class="nv">$servers</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="n">-notin</span> <span class="nv">$answered</span> <span class="p">}</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Sysadmin Day 3 example: a per-server checklist for a change.</span>
+
+<span class="cm">    Reads exact names from a file, checks each, and writes a result table</span>
+<span class="cm">    with a row for every name, ready for the ticket. Servers that can't be</span>
+<span class="cm">    reached are listed as "Not reached", never left out.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$ServerFile</span> <span class="p">=</span> <span class="s1">'C:\Lab\servers.txt'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$ServiceName</span> <span class="p">=</span> <span class="s1">'W32Time'</span>
+<span class="p">)</span>
+
+<span class="c"># One exact name per line; ignore blank lines and stray spaces.</span>
+<span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$ServerFile</span> <span class="p">|</span>
+    <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-ne</span> <span class="s1">''</span> <span class="p">}</span>
+
+<span class="nv">$table</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Connection</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-Count</span> <span class="n">1</span> <span class="n">-Quiet</span><span class="p">))</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="s1">'Not reached'</span><span class="p">;</span> <span class="n">Note</span> <span class="p">=</span> <span class="s1">'No answer on ping'</span> <span class="p">}</span>
+        <span class="k">continue</span>
+    <span class="p">}</span>
+    <span class="nv">$svc</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="nv">$using</span><span class="p">:</span><span class="n">ServiceName</span> <span class="p">}</span>
+    <span class="nv">$result</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$svc</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Running'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Done'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Failed'</span> <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="nv">$result</span><span class="p">;</span> <span class="n">Note</span> <span class="p">=</span> <span class="s2">"$ServiceName is </span><span class="p">$(</span><span class="nv">$svc</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$table</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+<span class="s2">"Total </span><span class="p">$(</span><span class="nv">$table</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2">: "</span> <span class="p">+</span> <span class="p">((</span><span class="nv">$table</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">Result</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span> <span class="p">})</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span>
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Building the server list:</p>
+<ul>
+<li><strong>Click:</strong> filter the monitoring console or Active Directory Users and Computers, and copy the names into a file.</li>
+<li><strong>Command:</strong> <code>Get-ADComputer -Filter 'Name -like "LAB-WEB*"' | Select-Object -ExpandProperty Name</code>, then check it by eye.</li>
+<li><strong>At scale:</strong> a script that pulls the list from two sources and reports any name in one but not the other, so the disagreement is caught before the change.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A checklist kept by a script can't skip a name by accident, and its output is the closing note for the ticket.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-03.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Look at <code>C:\Lab\servers.txt</code>. How many names does it hold?</li>
+<li>Run the per-server check from <strong>Try it</strong>. Which server is "Not reached"?</li>
+<li>Run the "dropped out" check. Did the missing name match?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-03-Get-ServerChecklist.ps1</code>). Paste its table and total into a note in <code>C:\Lab\Notes</code>.</li>
+<li>Rewrite each of these requests as a question back to the requester that pins down the exact list:<ul>
+<li>"Patch the web servers tonight."</li>
+<li>"Update the certificate at the east site."</li>
+<li>"Restart IIS on prod."</li>
+</ul>
+</li>
+<li>On your lab Redmine: open an issue with the server list in the description, then close it with the result table from step 4.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why can't a group name like "the web servers" be checked off?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It isn't a list. People disagree about what's in it, it changes over time, and you can't tick it one server at a time to see that one was missed.</p>
+</details>
+</li>
+<li>
+<p>What should you do when a request names a group?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Turn it into a list of exact names from a reliable source, and confirm the list with the requester before you start.</p>
+</details>
+</li>
+<li>
+<p>Which servers belong in the result table?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Every name on the list, including the ones that failed or couldn't be reached.</p>
+</details>
+</li>
+<li>
+<p>Why read the list from a file instead of typing names into the command?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The file can be attached to the ticket, so there's a record of exactly which servers the work ran against.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sysadmin/day-03-Get-ServerChecklist.ps1" download>Download this lesson&rsquo;s example script (day-03-Get-ServerChecklist.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-03-Get-ServerChecklist.ps1": "<#\n    Sysadmin Day 3 example: a per-server checklist for a change.\n\n    Reads exact names from a file, checks each, and writes a result table\n    with a row for every name, ready for the ticket. Servers that can't be\n    reached are listed as \"Not reached\", never left out.\n#>\nparam(\n    [string]$ServerFile = 'C:\\Lab\\servers.txt',\n    [string]$ServiceName = 'W32Time'\n)\n\n# One exact name per line; ignore blank lines and stray spaces.\n$servers = Get-Content -Path $ServerFile |\n    ForEach-Object { $_.Trim() } |\n    Where-Object { $_ -ne '' }\n\n$table = foreach ($server in $servers) {\n    if (-not (Test-Connection -ComputerName $server -Count 1 -Quiet)) {\n        [pscustomobject]@{ Server = $server; Result = 'Not reached'; Note = 'No answer on ping' }\n        continue\n    }\n    $svc = Invoke-Command -ComputerName $server -ScriptBlock { Get-Service -Name $using:ServiceName }\n    $result = if ($svc.Status -eq 'Running') { 'Done' } else { 'Failed' }\n    [pscustomobject]@{ Server = $server; Result = $result; Note = \"$ServiceName is $($svc.Status)\" }\n}\n\n$table | Format-Table -AutoSize\n\"Total $($table.Count): \" + (($table | Group-Object -Property Result | ForEach-Object { \"$($_.Count) $($_.Name)\" }) -join ', ')\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-02.html"><small>&larr; Previous</small>Day 2: A good ticket, in any system</a><a class="next" href="day-04.html"><small>Next &rarr;</small>Day 4: Evidence: screenshots, scripts and logs</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

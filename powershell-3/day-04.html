@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4: Proving it worked · PowerShell Academy</title>
+<meta name="description" content="Day 4: Proving it worked">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-04.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html" class="current" aria-current="page"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>What defenders see</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Secrets at scale</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Performance</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Parallel work</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="index.html#tour-16" data-tour-at="16"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="index.html#tour-17" data-tour-at="17"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="index.html#tour-18" data-tour-at="18"><span class="day">18</span>Documenting your tools</a></li><li><a href="index.html#tour-19" data-tour-at="19"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="index.html#tour-20" data-tour-at="20"><span class="day">20</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 4</div>
+<h1 id="day-4-proving-it-worked">Day 4: Proving it worked</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-04.html">Start the Day 4 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> after every change, read the real state back from each server and report pass or fail by name, so "done" means checked, not assumed.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="no-errors-isnt-proof">"No errors" isn't proof</h3>
+<p>A change script that finished without red text tells you the commands ran. It doesn't tell you the result is right. The service you started may have stopped again a second later. The config file you wrote may be overwritten by the app on its next start. The certificate you bound may not be the one the site serves.</p>
+<p><strong>Verification</strong> means reading the state back, separately from the change, and comparing it with what you wanted. It answers the only question that matters at close-out: <em>is every named server now in the right state?</em></p>
+<h3 id="test-functions-one-question-a-clear-answer">Test- functions: one question, a clear answer</h3>
+<p>Write verification as its own function, named with the <code>Test-</code> verb. A <code>Test-</code> function:</p>
+<ul>
+<li><strong>changes nothing</strong>, so it's safe to run any time, before or after a change, as often as you like;</li>
+<li><strong>returns one result per target</strong>, with the target's name in it;</li>
+<li><strong>says pass or fail plainly</strong> (<code>$true</code>/<code>$false</code>, or a <code>Result</code> of <code>Pass</code>/<code>Fail</code>), plus the actual value so a failure explains itself.</li>
+</ul>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Test-ServiceRunning</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string[]]</span><span class="nv">$Name</span>
+    <span class="p">)</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$n</span> <span class="k">in</span> <span class="nv">$Name</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$svc</span> <span class="p">=</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="nv">$n</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Service</span> <span class="p">=</span> <span class="nv">$n</span>
+            <span class="n">Wanted</span>  <span class="p">=</span> <span class="s1">'Running'</span>
+            <span class="n">Actual</span>  <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$svc</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$svc</span><span class="p">.</span><span class="n">Status</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Not found'</span> <span class="p">}</span>
+            <span class="n">Result</span>  <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$svc</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Running'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Pass'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Fail'</span> <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Return objects, not text. Objects can be filtered (<code>Where-Object Result -eq 'Fail'</code>), counted, and exported to the ticket.</p>
+<h3 id="before-and-after">Before and after</h3>
+<p>The strongest proof is a comparison: take a <strong>snapshot</strong> of the state before the change, the same snapshot after, and compare them. <code>Compare-Object</code> shows exactly what's different:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$before</span> <span class="p">=</span> <span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span>
+<span class="c"># ... make the change ...</span>
+<span class="nv">$after</span>  <span class="p">=</span> <span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span>
+<span class="nb">Compare-Object</span> <span class="n">-ReferenceObject</span> <span class="nv">$before</span> <span class="n">-DifferenceObject</span> <span class="nv">$after</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span>
+</code></pre></div>
+<p><code>&lt;=</code> means only in the first set (before), <code>=&gt;</code> only in the second (after). A change that touched three services should show three pairs, and nothing else. Anything else is a side effect you didn't plan.</p>
+<p>Save snapshots with <code>Export-Csv</code> or <code>Export-Clixml</code> so you can compare against them later, or attach them to the ticket.</p>
+<h3 id="verify-by-exact-name">Verify by exact name</h3>
+<p>Report every server on the list, by name, including the ones that couldn't be checked. A summary like "18 passed" hides the two that weren't checked at all. The list of names is the checklist; the verification fills in a result next to each one.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Verification should need fewer rights than the change. Run it with read-only access where you can, so it can never "fix" something by accident while it checks.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>diff</code> and <code>compare</code> are aliases for <code>Compare-Object</code>, and <code>-Ref</code>/<code>-Dif</code> are common short forms of its parameters. In older scripts you'll see <code>Compare-Object $a $b</code>, with both passed by position.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Test-ServiceRunning</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">([</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string[]]</span><span class="nv">$Name</span><span class="p">)</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$n</span> <span class="k">in</span> <span class="nv">$Name</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$svc</span> <span class="p">=</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="nv">$n</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+        <span class="nv">$actual</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$svc</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$svc</span><span class="p">.</span><span class="n">Status</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Not found'</span> <span class="p">}</span>
+        <span class="nv">$result</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$actual</span> <span class="o">-eq</span> <span class="s1">'Running'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Pass'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Fail'</span> <span class="p">}</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Service</span> <span class="p">=</span> <span class="nv">$n</span><span class="p">;</span> <span class="n">Wanted</span> <span class="p">=</span> <span class="s1">'Running'</span><span class="p">;</span> <span class="n">Actual</span> <span class="p">=</span> <span class="nv">$actual</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="nv">$result</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="nb">Test-ServiceRunning</span> <span class="n">-Name</span> <span class="n">Spooler</span><span class="p">,</span> <span class="n">W32Time</span><span class="p">,</span> <span class="n">wuauserv</span><span class="p">,</span> <span class="n">NoSuchService</span>
+</code></pre></div>
+<p>Now a before-and-after comparison:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$before</span> <span class="p">=</span> <span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span>
+<span class="nb">Stop-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span>
+<span class="nb">Start-Service</span> <span class="n">-Name</span> <span class="n">wuauserv</span>
+<span class="nv">$after</span> <span class="p">=</span> <span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span>
+<span class="nb">Compare-Object</span> <span class="n">-ReferenceObject</span> <span class="nv">$before</span> <span class="n">-DifferenceObject</span> <span class="nv">$after</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Verifies that every listed server has the wanted services running and</span>
+<span class="cm">    enough free space, and reports pass or fail per server, by name.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Read-only. One row per server and check. Servers that can't be reached</span>
+<span class="cm">    are reported as "Not checked", never left out.</span>
+<span class="cm">#&gt;</span>
+<span class="k">function</span> <span class="nb">Test-ServerBaseline</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">,</span> <span class="k">ValueFromPipeline</span><span class="p">)]</span>
+        <span class="no">[string[]]</span><span class="nv">$ComputerName</span><span class="p">,</span>
+
+        <span class="no">[string[]]</span><span class="nv">$Service</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'W32Time'</span><span class="p">,</span> <span class="s1">'WinRM'</span><span class="p">),</span>
+
+        <span class="no">[int]</span><span class="nv">$MinFreeGB</span> <span class="p">=</span> <span class="n">10</span>
+    <span class="p">)</span>
+    <span class="k">process</span> <span class="p">{</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Connection</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-Count</span> <span class="n">1</span> <span class="n">-Quiet</span><span class="p">))</span> <span class="p">{</span>
+                <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Check</span> <span class="p">=</span> <span class="s1">'Reachable'</span><span class="p">;</span> <span class="n">Actual</span> <span class="p">=</span> <span class="s1">'No answer'</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="s1">'Not checked'</span> <span class="p">}</span>
+                <span class="k">continue</span>
+            <span class="p">}</span>
+            <span class="k">foreach</span> <span class="p">(</span><span class="nv">$s</span> <span class="k">in</span> <span class="nv">$Service</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nv">$svc</span> <span class="p">=</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="nv">$s</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+                <span class="nv">$state</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$svc</span><span class="p">)</span> <span class="p">{</span> <span class="no">[string]</span><span class="nv">$svc</span><span class="p">.</span><span class="n">Status</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Not found'</span> <span class="p">}</span>
+                <span class="nv">$result</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$state</span> <span class="o">-eq</span> <span class="s1">'Running'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Pass'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Fail'</span> <span class="p">}</span>
+                <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Check</span> <span class="p">=</span> <span class="s2">"$s running"</span><span class="p">;</span> <span class="n">Actual</span> <span class="p">=</span> <span class="nv">$state</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="nv">$result</span> <span class="p">}</span>
+            <span class="p">}</span>
+            <span class="nv">$disk</span> <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_LogicalDisk</span>
+            <span class="nv">$free</span> <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$disk</span><span class="p">.</span><span class="n">FreeSpace</span> <span class="p">/</span> <span class="n">1GB</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span>
+            <span class="nv">$result</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$free</span> <span class="o">-ge</span> <span class="nv">$MinFreeGB</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Pass'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Fail'</span> <span class="p">}</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Check</span> <span class="p">=</span> <span class="s2">"C: over $MinFreeGB GB free"</span><span class="p">;</span> <span class="n">Actual</span> <span class="p">=</span> <span class="s2">"$free GB"</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="nv">$result</span> <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$results</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span> <span class="p">|</span> <span class="nb">Test-ServerBaseline</span>
+<span class="nv">$results</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+<span class="nv">$results</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">Result</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Count</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Three genuinely different ways to prove a change:</p>
+<ul>
+<li><strong>A <code>Test-</code> function</strong> that checks the wanted state directly. Best when you know exactly what "right" looks like.</li>
+<li><strong>Before and after snapshots</strong> compared with <code>Compare-Object</code>. Best for catching side effects you didn't expect.</li>
+<li><strong>The monitoring system</strong> (like SolarWinds) going green. Useful confirmation, but it checks on its own schedule and only what it was set up to watch, so it backs up your own check rather than replacing it.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Run the same <code>Test-</code> function before the change (to show the problem), after it (to prove the fix), and on a schedule afterwards (to catch drift). One function, three uses.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-04.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run <code>Test-ServiceRunning</code> from <strong>Try it</strong>. Which rows fail, and does each one say why?</li>
+<li>Run the before-and-after block. How many rows does <code>Compare-Object</code> show for each service that changed?</li>
+<li>Start Spooler again, take a new <code>$after</code>, and compare it with <code>$before</code>. What's left?</li>
+<li>Dot-source the example script (<code>. C:\Lab\Scripts\day-04-Test-ServerBaseline.ps1</code>) so <code>$results</code> stays for step 5. Which server is "Not checked"? Why is it in the report at all?</li>
+<li>Export the results with <code>Export-Csv C:\Lab\Reports\baseline.csv -NoTypeInformation</code> and read them back with <code>Import-Csv</code>. This is what you'd attach to the ticket.</li>
+<li>On your lab VM: write a <code>Test-</code> function for one setting your Month 2 config-change script sets, and run it before and after the change.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why isn't "the script ran without errors" proof that a change worked?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It only shows the commands ran. The result could still be wrong, undone a moment later, or overwritten. Proof means reading the real state back.</p>
+</details>
+</li>
+<li>
+<p>What three things should every row from a <code>Test-</code> function hold?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Which target and check it is, the actual value found, and a clear pass or fail.</p>
+</details>
+</li>
+<li>
+<p>What do <code>&lt;=</code> and <code>=&gt;</code> mean in <code>Compare-Object</code> output?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>&lt;=</code> is only in the reference (first, before) set; <code>=&gt;</code> is only in the difference (second, after) set.</p>
+</details>
+</li>
+<li>
+<p>Why report unreachable servers instead of skipping them?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Because the list of names is the checklist. A server left out of the report looks done when it was never checked.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-04-Test-ServerBaseline.ps1" download>Download this lesson&rsquo;s example script (day-04-Test-ServerBaseline.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-04-Test-ServerBaseline.ps1": "<#\n.SYNOPSIS\n    Verifies that every listed server has the wanted services running and\n    enough free space, and reports pass or fail per server, by name.\n\n.DESCRIPTION\n    Read-only. One row per server and check. Servers that can't be reached\n    are reported as \"Not checked\", never left out.\n#>\nfunction Test-ServerBaseline {\n    [CmdletBinding()]\n    param(\n        [Parameter(Mandatory, ValueFromPipeline)]\n        [string[]]$ComputerName,\n\n        [string[]]$Service = @('W32Time', 'WinRM'),\n\n        [int]$MinFreeGB = 10\n    )\n    process {\n        foreach ($server in $ComputerName) {\n            if (-not (Test-Connection -ComputerName $server -Count 1 -Quiet)) {\n                [pscustomobject]@{ Server = $server; Check = 'Reachable'; Actual = 'No answer'; Result = 'Not checked' }\n                continue\n            }\n            foreach ($s in $Service) {\n                $svc = Get-Service -Name $s -ErrorAction SilentlyContinue\n                $state = if ($svc) { [string]$svc.Status } else { 'Not found' }\n                $result = if ($state -eq 'Running') { 'Pass' } else { 'Fail' }\n                [pscustomobject]@{ Server = $server; Check = \"$s running\"; Actual = $state; Result = $result }\n            }\n            $disk = Get-CimInstance -ClassName Win32_LogicalDisk\n            $free = [math]::Round($disk.FreeSpace / 1GB, 1)\n            $result = if ($free -ge $MinFreeGB) { 'Pass' } else { 'Fail' }\n            [pscustomobject]@{ Server = $server; Check = \"C: over $MinFreeGB GB free\"; Actual = \"$free GB\"; Result = $result }\n        }\n    }\n}\n\n$results = Get-Content -Path C:\\Lab\\servers.txt | Test-ServerBaseline\n$results | Format-Table -AutoSize\n$results | Group-Object -Property Result | Select-Object -Property Name, Count\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-03.html"><small>&larr; Previous</small>Day 3: Debugging</a><a class="next" href="day-05.html"><small>Next &rarr;</small>Day 5: Script signing</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>
