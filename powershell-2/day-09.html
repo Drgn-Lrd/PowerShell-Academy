@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 9: Regular expressions for admins · PowerShell Academy</title>
+<meta name="description" content="Day 9: Regular expressions for admins">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-09.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li><li><a href="day-06.html"><span class="day">6</span>Errors, part 2</a></li><li><a href="day-07.html"><span class="day">7</span>Logging what you changed</a></li><li><a href="day-08.html"><span class="day">8</span>Files and text</a></li><li><a href="day-09.html" class="current" aria-current="page"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="day-10.html"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="day-11.html"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="day-12.html"><span class="day">12</span>One setting, many ways</a></li><li><a href="day-13.html"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="day-14.html"><span class="day">14</span>Credentials done right</a></li><li><a href="day-15.html"><span class="day">15</span>Remoting at scale</a></li><li><a href="day-16.html"><span class="day">16</span>Running scripts unattended</a></li><li><a href="day-17.html"><span class="day">17</span>Modules</a></li><li><a href="day-18.html"><span class="day">18</span>REST APIs</a></li><li><a href="day-19.html"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: scheduled certificate expiry report</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 9</div>
+<h1 id="day-9-regular-expressions-for-admins">Day 9: Regular expressions for admins</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-09.html">Start the Day 9 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> pull pieces out of text, first with simple string methods and <code>-like</code>, then with regular expressions when the simple tools run out.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="start-simple">Start simple</h3>
+<p>Most text jobs don't need a regular expression. Try these first, because anyone can read them:</p>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Simple way</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>does it contain this?</td>
+<td><code>$line.Contains('ERROR')</code></td>
+</tr>
+<tr>
+<td>does it start with this?</td>
+<td><code>$name.StartsWith('LAB-')</code></td>
+</tr>
+<tr>
+<td>split it into parts</td>
+<td><code>$line.Split(' ')</code></td>
+</tr>
+<tr>
+<td>swap some text</td>
+<td><code>$text.Replace('LAB-SQL01', 'LAB-SQL02')</code></td>
+</tr>
+<tr>
+<td>does it fit a simple shape?</td>
+<td><code>$name -like 'LAB-WEB*'</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>-like</code> uses wildcards: <code>*</code> for any run of characters, <code>?</code> for exactly one. It ignores case. The string methods (<code>.Contains()</code> and the rest) <strong>don't</strong> ignore case: <code>'ERROR'.Contains('error')</code> is <code>False</code>.</p>
+<h3 id="when-you-need-more-match">When you need more: -match</h3>
+<p>A <strong>regular expression</strong> (regex) describes the shape of text. <code>-match</code> tests a string against one and, if it fits, fills in the automatic variable <code>$Matches</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$line</span> <span class="p">=</span> <span class="s1">'2026-12-18 08:12:44 ERROR Request from 192.0.2.34 /api/orders 500 Error code E1043'</span>
+<span class="nv">$line</span> <span class="o">-match</span> <span class="s1">'E\d{4}'</span>        <span class="c"># True</span>
+<span class="nv">$Matches</span><span class="p">[</span><span class="n">0</span><span class="p">]</span>                   <span class="c"># E1043</span>
+</code></pre></div>
+<p>The few pieces you'll use most:</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Means</th>
+<th>Example match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\d</code></td>
+<td>one digit</td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>\w</code></td>
+<td>one letter, digit or underscore</td>
+<td><code>a</code></td>
+</tr>
+<tr>
+<td><code>\s</code></td>
+<td>one space or tab</td>
+<td><code></code></td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>any one character</td>
+<td><code>x</code></td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>one or more of the thing before</td>
+<td><code>\d+</code> matches <code>500</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>zero or more</td>
+<td></td>
+</tr>
+<tr>
+<td><code>{4}</code> / <code>{1,3}</code></td>
+<td>exactly 4 / between 1 and 3</td>
+<td><code>\d{4}</code> matches <code>1043</code></td>
+</tr>
+<tr>
+<td><code>^</code> / <code>$</code></td>
+<td>start / end of the text</td>
+<td><code>^LAB-</code></td>
+</tr>
+<tr>
+<td><code>[ ]</code></td>
+<td>any one of these characters</td>
+<td><code>[A-F0-9]</code></td>
+</tr>
+<tr>
+<td><code>\.</code></td>
+<td>a real dot (a plain <code>.</code> means any character)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>( )</code></td>
+<td>a group you can pull out</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="capture-groups">Capture groups</h3>
+<p>Brackets around part of a pattern <strong>capture</strong> that part. <code>$Matches[1]</code> is the first group, <code>$Matches[2]</code> the second:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$line</span> <span class="o">-match</span> <span class="s1">'from (\d{1,3}(\.\d{1,3}){3})'</span>
+<span class="nv">$Matches</span><span class="p">[</span><span class="n">1</span><span class="p">]</span>                   <span class="c"># 192.0.2.34</span>
+</code></pre></div>
+<p>Give groups names and the script reads itself. <code>(?&lt;name&gt;...)</code> makes a named group:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$line</span> <span class="o">-match</span> <span class="s1">'from (?&lt;ip&gt;\S+) .* code (?&lt;code&gt;E\d{4})'</span>
+<span class="nv">$Matches</span><span class="p">.</span><span class="n">ip</span>                   <span class="c"># 192.0.2.34</span>
+<span class="nv">$Matches</span><span class="p">.</span><span class="n">code</span>                 <span class="c"># E1043</span>
+</code></pre></div>
+<h3 id="-replace-with-groups">-replace with groups</h3>
+<p><code>-replace</code> takes a regex too, and <code>$1</code> (or <code>${name}</code>) in the replacement puts a captured group back. Use <strong>single quotes</strong> round the replacement, or PowerShell treats <code>$1</code> as a variable:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="s1">'LAB-WEB01'</span> <span class="o">-replace</span> <span class="s1">'^LAB-(\w+)$'</span><span class="p">,</span> <span class="s1">'TEST-$1'</span>          <span class="c"># TEST-WEB01</span>
+<span class="s1">'2026-12-18'</span> <span class="o">-replace</span> <span class="s1">'(\d{4})-(\d\d)-(\d\d)'</span><span class="p">,</span> <span class="s1">'$2/$3/$1'</span>   <span class="c"># 12/18/2026</span>
+</code></pre></div>
+<h3 id="every-match-not-just-the-first">Every match, not just the first</h3>
+<p><code>-match</code> stops at the first match. For all of them, use <code>Select-String -AllMatches</code> or <code>[regex]::Matches()</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$text</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">WebLogs</span><span class="p">\</span><span class="n">app</span><span class="p">-</span><span class="n">1218</span><span class="p">.</span><span class="n">log</span> <span class="n">-Raw</span>
+<span class="no">[regex]</span><span class="p">::</span><span class="n">Matches</span><span class="p">(</span><span class="nv">$text</span><span class="p">,</span> <span class="s1">'\d{1,3}(\.\d{1,3}){3}'</span><span class="p">)</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="n">Value</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span>
+</code></pre></div>
+<h3 id="reading-a-regex-you-didnt-write">Reading a regex you didn't write</h3>
+<p>Read it left to right, one piece at a time, and say each piece out loud:</p>
+<p><code>^LAB-(WEB|SQL)\d{2}$</code> is "start of the text, <code>LAB-</code>, then <code>WEB</code> or <code>SQL</code> (captured), then exactly two digits, then the end". So it matches <code>LAB-WEB01</code> but not <code>LAB-WEB1</code> or <code>XLAB-SQL01</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A pattern that's too loose matches things you didn't mean. <code>'LAB-SQL01' -replace 'SQL0', 'SQL1'</code> is fine, but <code>-replace '\d', '2'</code> changes every digit in the file. Before a <code>-replace</code> changes real files, run the <code>-match</code> or <code>Select-String</code> on its own and look at every line it hits.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>-match</code> and <code>-replace</code> ignore case, like <code>-imatch</code>. <code>-cmatch</code> and <code>-creplace</code> are the case-sensitive versions. <code>-notmatch</code> is "doesn't fit". <code>sls</code> is <code>Select-String</code>.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$line</span> <span class="p">=</span> <span class="s1">'2026-12-18 08:12:44 ERROR Request from 192.0.2.34 /api/orders 500 Error code E1043'</span>
+<span class="nv">$line</span><span class="p">.</span><span class="n">Contains</span><span class="p">(</span><span class="s1">'ERROR'</span><span class="p">)</span>
+<span class="nv">$line</span><span class="p">.</span><span class="n">Contains</span><span class="p">(</span><span class="s1">'error'</span><span class="p">)</span>
+<span class="nv">$line</span> <span class="o">-like</span> <span class="s1">'*ERROR*'</span>
+<span class="nv">$line</span><span class="p">.</span><span class="n">Split</span><span class="p">(</span><span class="s1">' '</span><span class="p">)[</span><span class="n">2</span><span class="p">]</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$line</span> <span class="p">=</span> <span class="s1">'2026-12-18 08:12:44 ERROR Request from 192.0.2.34 /api/orders 500 Error code E1043'</span>
+<span class="nv">$line</span> <span class="o">-match</span> <span class="s1">'E\d{4}'</span>
+<span class="nv">$Matches</span><span class="p">[</span><span class="n">0</span><span class="p">]</span>
+<span class="nv">$line</span> <span class="o">-match</span> <span class="s1">'from (?&lt;ip&gt;\S+) .* code (?&lt;code&gt;E\d{4})'</span>
+<span class="nv">$Matches</span><span class="p">.</span><span class="n">ip</span>
+<span class="nv">$Matches</span><span class="p">.</span><span class="n">code</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="s1">'LAB-WEB01'</span> <span class="o">-replace</span> <span class="s1">'^LAB-(\w+)$'</span><span class="p">,</span> <span class="s1">'TEST-$1'</span>
+<span class="s1">'2026-12-18'</span> <span class="o">-replace</span> <span class="s1">'(\d{4})-(\d\d)-(\d\d)'</span><span class="p">,</span> <span class="s1">'$2/$3/$1'</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">WebLogs</span><span class="p">\*.</span><span class="n">log</span> <span class="n">-Pattern</span> <span class="s1">'E\d{4}'</span> <span class="n">-AllMatches</span> <span class="p">|</span>
+    <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Matches</span><span class="p">.</span><span class="n">Value</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Count</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB1'</span><span class="p">,</span> <span class="s1">'LAB-SQL01'</span><span class="p">,</span> <span class="s1">'XLAB-SQL01'</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-match</span> <span class="s1">'^LAB-(WEB|SQL)\d{2}$'</span> <span class="p">}</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 9 example: pull every IP address and error code out of a folder of logs.</span>
+
+<span class="cm">    Reports one row per error line with the file, time, IP address (if any)</span>
+<span class="cm">    and error code, then a count of each error code.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$Folder</span> <span class="p">=</span> <span class="s1">'C:\Lab\WebLogs'</span>
+<span class="p">)</span>
+
+<span class="c"># One pattern per piece, with names, so each one is easy to read and test.</span>
+<span class="nv">$timePattern</span> <span class="p">=</span> <span class="s1">'^(?&lt;time&gt;\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)'</span>
+<span class="nv">$ipPattern</span>   <span class="p">=</span> <span class="s1">'(?&lt;ip&gt;\b\d{1,3}(\.\d{1,3}){3}\b)'</span>
+<span class="nv">$codePattern</span> <span class="p">=</span> <span class="s1">'code (?&lt;code&gt;E\d{4})'</span>
+
+<span class="nv">$rows</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$hit</span> <span class="k">in</span> <span class="nb">Select-String</span> <span class="n">-Path</span> <span class="s2">"$Folder\*.log"</span> <span class="n">-Pattern</span> <span class="s1">'ERROR'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$line</span> <span class="p">=</span> <span class="nv">$hit</span><span class="p">.</span><span class="n">Line</span>
+    <span class="nv">$time</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$line</span> <span class="o">-match</span> <span class="nv">$timePattern</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$Matches</span><span class="p">.</span><span class="n">time</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">''</span> <span class="p">}</span>
+    <span class="nv">$ip</span>   <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$line</span> <span class="o">-match</span> <span class="nv">$ipPattern</span><span class="p">)</span>   <span class="p">{</span> <span class="nv">$Matches</span><span class="p">.</span><span class="n">ip</span> <span class="p">}</span>   <span class="k">else</span> <span class="p">{</span> <span class="s1">''</span> <span class="p">}</span>
+    <span class="nv">$code</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$line</span> <span class="o">-match</span> <span class="nv">$codePattern</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$Matches</span><span class="p">.</span><span class="n">code</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'(none)'</span> <span class="p">}</span>
+
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">File</span> <span class="p">=</span> <span class="nv">$hit</span><span class="p">.</span><span class="n">Filename</span>
+        <span class="n">Time</span> <span class="p">=</span> <span class="nv">$time</span>
+        <span class="n">IP</span>   <span class="p">=</span> <span class="nv">$ip</span>
+        <span class="n">Code</span> <span class="p">=</span> <span class="nv">$code</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$rows</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+
+<span class="s1">'Errors by code:'</span>
+<span class="nv">$rows</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">Code</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">Count</span> <span class="n">-Descending</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Count</span><span class="p">,</span> <span class="n">Name</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Pulling the error code out of a line, three ways:</p>
+<ul>
+<li><strong><code>.Split()</code></strong>: <code>$line.Split(' ')[-1]</code> works while the code is always the last word. Simple, but it breaks the day someone adds a word at the end.</li>
+<li><strong><code>-match</code> with a named group</strong>: <code>$line -match 'code (?&lt;code&gt;E\d{4})'</code> finds it wherever it is.</li>
+<li><strong><code>ConvertFrom-String</code> or a CSV</strong>: if the log has fixed columns, reading it as data can beat a pattern (and if you write the log yourself, Day 7, make it easy to read back).</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A pattern you've tested belongs in a variable with a clear name, like <code>$ipPattern</code>, defined once at the top. Then the next person can test it on its own, and fixing it fixes it everywhere.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-09.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first <strong>Try it</strong> block. Why is <code>$line.Contains('error')</code> False when <code>-like '*error*'</code> would be True?</li>
+<li>Use <code>-match</code> with a named group to pull the time (<code>08:12:44</code>) out of the sample line.</li>
+<li>Use <code>-replace</code> to turn <code>LAB-SQL01</code> into <code>LAB-SQL02</code>, then turn every <code>LAB-xxx01</code> in <code>'LAB-WEB01 LAB-SQL01'</code> into <code>LAB-xxx02</code> with one pattern.</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-09-Get-LogFinding.ps1</code>). Which error code shows up most, and from which IP addresses?</li>
+<li>List every unique IP address in both logs with <code>[regex]::Matches()</code>. How many are there?</li>
+<li>Write a pattern that matches a 40-character certificate thumbprint (only 0 to 9 and A to F) and test it on <code>web1.config</code>.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between <code>-like</code> and <code>-match</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>-like</code> uses simple wildcards (<code>*</code> and <code>?</code>). <code>-match</code> uses a regular expression and fills <code>$Matches</code> with what it found.</p>
+</details>
+</li>
+<li>
+<p>Why must the replacement in <code>-replace '(\w+)', 'TEST-$1'</code> be in single quotes?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>In double quotes PowerShell treats <code>$1</code> as a variable and replaces it (usually with nothing) before <code>-replace</code> sees it.</p>
+</details>
+</li>
+<li>
+<p>What does <code>\.</code> mean in a pattern, and why not just <code>.</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>\.</code> is a real dot. A plain <code>.</code> means any single character, so it would also match letters and digits.</p>
+</details>
+</li>
+<li>
+<p>How do you get every match in a string, not just the first?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Use <code>[regex]::Matches()</code> or <code>Select-String -AllMatches</code>. <code>-match</code> stops at the first one.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-09-Get-LogFinding.ps1" download>Download this lesson&rsquo;s example script (day-09-Get-LogFinding.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-09-Get-LogFinding.ps1": "<#\n    Day 9 example: pull every IP address and error code out of a folder of logs.\n\n    Reports one row per error line with the file, time, IP address (if any)\n    and error code, then a count of each error code.\n#>\nparam(\n    [string]$Folder = 'C:\\Lab\\WebLogs'\n)\n\n# One pattern per piece, with names, so each one is easy to read and test.\n$timePattern = '^(?<time>\\d{4}-\\d\\d-\\d\\d \\d\\d:\\d\\d:\\d\\d)'\n$ipPattern   = '(?<ip>\\b\\d{1,3}(\\.\\d{1,3}){3}\\b)'\n$codePattern = 'code (?<code>E\\d{4})'\n\n$rows = foreach ($hit in Select-String -Path \"$Folder\\*.log\" -Pattern 'ERROR') {\n    $line = $hit.Line\n    $time = if ($line -match $timePattern) { $Matches.time } else { '' }\n    $ip   = if ($line -match $ipPattern)   { $Matches.ip }   else { '' }\n    $code = if ($line -match $codePattern) { $Matches.code } else { '(none)' }\n\n    [pscustomobject]@{\n        File = $hit.Filename\n        Time = $time\n        IP   = $ip\n        Code = $code\n    }\n}\n\n$rows | Format-Table -AutoSize\n\n'Errors by code:'\n$rows | Group-Object -Property Code | Sort-Object -Property Count -Descending |\n    Select-Object -Property Count, Name\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-08.html"><small>&larr; Previous</small>Day 8: Files and text</a><a class="next" href="day-10.html"><small>Next &rarr;</small>Day 10: XML, JSON and CSV</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

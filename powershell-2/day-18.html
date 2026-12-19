@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 18: REST APIs · PowerShell Academy</title>
+<meta name="description" content="Day 18: REST APIs">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-18.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li><li><a href="day-06.html"><span class="day">6</span>Errors, part 2</a></li><li><a href="day-07.html"><span class="day">7</span>Logging what you changed</a></li><li><a href="day-08.html"><span class="day">8</span>Files and text</a></li><li><a href="day-09.html"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="day-10.html"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="day-11.html"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="day-12.html"><span class="day">12</span>One setting, many ways</a></li><li><a href="day-13.html"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="day-14.html"><span class="day">14</span>Credentials done right</a></li><li><a href="day-15.html"><span class="day">15</span>Remoting at scale</a></li><li><a href="day-16.html"><span class="day">16</span>Running scripts unattended</a></li><li><a href="day-17.html"><span class="day">17</span>Modules</a></li><li><a href="day-18.html" class="current" aria-current="page"><span class="day">18</span>REST APIs</a></li><li><a href="day-19.html"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: scheduled certificate expiry report</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 18</div>
+<h1 id="day-18-rest-apis">Day 18: REST APIs</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-18.html">Start the Day 18 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> read data from a web API, filter it, and send a small change back, with the API key kept in the secret vault.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="what-a-rest-api-is">What a REST API is</h3>
+<p>Many tools you use (monitoring, ticketing, inventory, cloud services) have a <strong>REST API</strong>: web addresses that a script can call to read or change data, instead of clicking through the web page. You send a request to a URL, and it answers with data, almost always as <strong>JSON</strong> (Day 10).</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URL</td>
+<td><code>http://lab-web01/api/servers</code></td>
+<td>what you're asking about</td>
+</tr>
+<tr>
+<td>method</td>
+<td><code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code></td>
+<td>read, create, replace, change part, delete</td>
+</tr>
+<tr>
+<td>headers</td>
+<td><code>X-Api-Key: ...</code></td>
+<td>extra details, like who you are</td>
+</tr>
+<tr>
+<td>body</td>
+<td><code>{"notes":"Cert renewed"}</code></td>
+<td>the data you send with a <code>POST</code>, <code>PUT</code> or <code>PATCH</code></td>
+</tr>
+</tbody>
+</table>
+<p>The practice console has a small lab API at <code>http://lab-web01/api</code>. It lists the lab servers and lets you change their notes and patch group.</p>
+<h3 id="invoke-restmethod">Invoke-RestMethod</h3>
+<p><code>Invoke-RestMethod</code> calls the API and turns the JSON answer straight into objects:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">health</span>
+</code></pre></div>
+<p>Most APIs need you to prove who you are. This one wants a key in an <code>X-Api-Key</code> header. Without it, you get <code>(401) Unauthorized</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">servers</span>
+</code></pre></div>
+<h3 id="the-key-lives-in-the-vault">The key lives in the vault</h3>
+<p>The key is a secret, so it lives in the vault (Day 14), never in the script. <code>-AsPlainText</code> gives the text the header needs. Get it at the last moment and put it straight into the headers:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$headers</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'X-Api-Key'</span> <span class="p">=</span> <span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabApiKey</span> <span class="n">-AsPlainText</span> <span class="p">}</span>
+<span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">servers</span> <span class="n">-Headers</span> <span class="nv">$headers</span>
+<span class="nv">$servers</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">name</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">patchGroup</span><span class="p">,</span> <span class="n">lastPatched</span>
+</code></pre></div>
+<p>The answer is ordinary objects, so everything from Month 1 works on it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$servers</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">role</span> <span class="o">-eq</span> <span class="s1">'Web'</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">name</span><span class="p">,</span> <span class="n">patchGroup</span>
+</code></pre></div>
+<p>Many APIs also filter for you in the URL, which saves sending data you'll throw away: <code>http://lab-web01/api/servers?role=Web</code>.</p>
+<h3 id="sending-a-change">Sending a change</h3>
+<p>To change something, send the new values as JSON in the body, with the right method. Build the JSON with <code>ConvertTo-Json</code>; don't type it by hand, where one missing quote breaks it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$headers</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'X-Api-Key'</span> <span class="p">=</span> <span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabApiKey</span> <span class="n">-AsPlainText</span> <span class="p">}</span>
+<span class="nv">$body</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">notes</span> <span class="p">=</span> <span class="s1">'Certificate renewed'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span>
+<span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">servers</span><span class="p">/</span><span class="n">LAB-WEB02</span> <span class="n">-Method</span> <span class="n">Patch</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="n">-Body</span> <span class="nv">$body</span> <span class="n">-ContentType</span> <span class="s1">'application/json'</span>
+</code></pre></div>
+<p>The API answers with the server as it is now, which is your read-back (Day 13): check the field you changed says what you sent.</p>
+<h3 id="invoke-webrequest-when-you-need-the-whole-answer">Invoke-WebRequest: when you need the whole answer</h3>
+<p><code>Invoke-WebRequest</code> gives you the raw response instead of objects: the status code, the headers and the text of the body. Use it when the status code matters, or the answer isn't JSON:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$r</span> <span class="p">=</span> <span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">health</span> <span class="n">-UseBasicParsing</span>
+<span class="nv">$r</span><span class="p">.</span><span class="n">StatusCode</span>
+<span class="nv">$r</span><span class="p">.</span><span class="n">Content</span>
+</code></pre></div>
+<p><code>-UseBasicParsing</code> stops Windows PowerShell 5.1 trying to use Internet Explorer to read the page, which fails on servers where it's never been run.</p>
+<h3 id="when-it-fails">When it fails</h3>
+<p>An API error comes back as a status code in the error message. The common ones:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>your request was wrong, often bad JSON in the body</td>
+</tr>
+<tr>
+<td>401</td>
+<td>missing or wrong key</td>
+</tr>
+<tr>
+<td>403</td>
+<td>the key is fine, but it isn't allowed to do this</td>
+</tr>
+<tr>
+<td>404</td>
+<td>there's no such thing at that URL</td>
+</tr>
+<tr>
+<td>500</td>
+<td>the API itself broke</td>
+</tr>
+</tbody>
+</table>
+<p>Wrap calls in <code>try</code>/<code>catch</code> (Day 6) and put the code and the URL in the message.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>The key goes in a header, never in the URL (<code>?apikey=...</code>): URLs are written to web server logs and proxy logs. Never print the headers or the key, and never keep the key in a variable for the whole script. Use <code>https://</code> for any real API, so the key isn't sent across the network as plain text; the lab API uses <code>http://</code> only because it's pretend.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>irm</code> is <code>Invoke-RestMethod</code>, and <code>iwr</code>, <code>curl</code> and <code>wget</code> are all <code>Invoke-WebRequest</code> in Windows PowerShell 5.1. That last one surprises people: <code>curl</code> in a 5.1 window isn't the real curl program unless you type <code>curl.exe</code>.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">health</span>
+<span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">servers</span>
+</code></pre></div>
+<p>The second one fails with 401: no key.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$headers</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'X-Api-Key'</span> <span class="p">=</span> <span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabApiKey</span> <span class="n">-AsPlainText</span> <span class="p">}</span>
+<span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">servers</span> <span class="n">-Headers</span> <span class="nv">$headers</span>
+<span class="nv">$servers</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">name</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">patchGroup</span><span class="p">,</span> <span class="n">lastPatched</span>
+<span class="nv">$servers</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">role</span> <span class="o">-eq</span> <span class="s1">'Web'</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">name</span><span class="p">,</span> <span class="n">patchGroup</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$headers</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'X-Api-Key'</span> <span class="p">=</span> <span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabApiKey</span> <span class="n">-AsPlainText</span> <span class="p">}</span>
+<span class="nv">$body</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">notes</span> <span class="p">=</span> <span class="s1">'Certificate renewed'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span>
+<span class="nv">$body</span>
+<span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">servers</span><span class="p">/</span><span class="n">LAB-WEB02</span> <span class="n">-Method</span> <span class="n">Patch</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="n">-Body</span> <span class="nv">$body</span> <span class="n">-ContentType</span> <span class="s1">'application/json'</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$r</span> <span class="p">=</span> <span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">health</span> <span class="n">-UseBasicParsing</span>
+<span class="nv">$r</span><span class="p">.</span><span class="n">StatusCode</span>
+<span class="nv">$r</span><span class="p">.</span><span class="n">Content</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 18 example: write the date of the last certificate check into the</span>
+<span class="cm">    lab inventory API, for every web server.</span>
+
+<span class="cm">    Reads the key from the vault, gets the servers with role Web, changes</span>
+<span class="cm">    each one's notes with PATCH, and reads back the answer to check it.</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$Api</span> <span class="p">=</span> <span class="s1">'http://lab-web01/api'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$Role</span> <span class="p">=</span> <span class="s1">'Web'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$Note</span> <span class="p">=</span> <span class="s2">"Certificates checked </span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd'</span><span class="p">)</span><span class="s2">"</span>
+<span class="p">)</span>
+
+<span class="c"># The key comes from the vault, straight into the headers. It's never printed.</span>
+<span class="k">try</span> <span class="p">{</span>
+    <span class="nv">$headers</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'X-Api-Key'</span> <span class="p">=</span> <span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabApiKey</span> <span class="n">-AsPlainText</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="p">}</span>
+<span class="p">}</span>
+<span class="k">catch</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="s2">"The API key isn't in the vault. Add it once with: Set-Secret -Name LabApiKey"</span>
+<span class="p">}</span>
+
+<span class="k">try</span> <span class="p">{</span>
+    <span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s2">"$Api/servers?role=$Role"</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="p">}</span>
+<span class="k">catch</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="s2">"Couldn't read $Api/servers: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+<span class="p">}</span>
+<span class="s2">"Found </span><span class="p">$(@(</span><span class="nv">$servers</span><span class="p">).</span><span class="n">Count</span><span class="p">)</span><span class="s2"> $Role server(s)."</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$s</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$s</span><span class="p">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"Set notes to '$Note'"</span><span class="p">))</span> <span class="p">{</span> <span class="k">continue</span> <span class="p">}</span>
+    <span class="nv">$body</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">notes</span> <span class="p">=</span> <span class="nv">$Note</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span>
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="nv">$now</span> <span class="p">=</span> <span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s2">"$Api/servers/</span><span class="p">$(</span><span class="nv">$s</span><span class="p">.</span><span class="n">name</span><span class="p">)</span><span class="s2">"</span> <span class="n">-Method</span> <span class="n">Patch</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="p">`</span>
+            <span class="n">-Body</span> <span class="nv">$body</span> <span class="n">-ContentType</span> <span class="s1">'application/json'</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+        <span class="c"># Read-back: the API answers with the server as it is now.</span>
+        <span class="nv">$result</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$now</span><span class="p">.</span><span class="n">notes</span> <span class="o">-eq</span> <span class="nv">$Note</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Updated'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s2">"Check: notes read '</span><span class="p">$(</span><span class="nv">$now</span><span class="p">.</span><span class="n">notes</span><span class="p">)</span><span class="s2">'"</span> <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span>
+        <span class="nv">$result</span> <span class="p">=</span> <span class="s2">"Failed: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+    <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$s</span><span class="p">.</span><span class="n">name</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="nv">$result</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Getting data out of a tool that has a web page:</p>
+<ul>
+<li><strong><code>Invoke-RestMethod</code> against its API</strong>, as here: you get objects, and changes are one call. The best choice when the tool has an API.</li>
+<li><strong>A PowerShell module from the vendor</strong>, if there is one: it wraps the API in cmdlets with help and tab completion. Check the PowerShell Gallery before writing your own calls.</li>
+<li><strong>An export file</strong> (CSV or JSON) from the tool's web page, read with <code>Import-Csv</code> or <code>ConvertFrom-Json</code>: no key needed, but someone has to click Export each time.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>An API turns a manual step in a web page into one line in a script. If you find yourself copying the same values into the same web form every week, check whether the tool has an API.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-18.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Call <code>/api/health</code> and <code>/api/servers</code> without a key. What status code does the second give, and what does it mean?</li>
+<li>Read the servers with the key from the vault. Which servers are in patch group A?</li>
+<li>Get just the web servers two ways: with <code>Where-Object</code>, and with <code>?role=Web</code> in the URL. Which one sends less data across the network?</li>
+<li>Change LAB-WEB02's <code>patchGroup</code> to <code>C</code> with a <code>PATCH</code>, then read LAB-WEB02 back with a <code>GET</code> to check it.</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-18-Update-ServerNote.ps1</code>) with <code>-WhatIf</code>, then without. What did the read-back say?</li>
+<li>Send a <code>PATCH</code> with a body that isn't valid JSON (type it by hand and leave out a quote). Read the error code.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between <code>Invoke-RestMethod</code> and <code>Invoke-WebRequest</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>Invoke-RestMethod</code> turns the answer into objects. <code>Invoke-WebRequest</code> gives you the raw response: status code, headers and the body as text.</p>
+</details>
+</li>
+<li>
+<p>Where does an API key belong in a script?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>In the secret vault, read with <code>Get-Secret -AsPlainText</code> just before the call and put straight into a header. Never in the script, the URL or a log.</p>
+</details>
+</li>
+<li>
+<p>Why build a request body with <code>ConvertTo-Json</code> instead of typing the JSON?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It always produces valid JSON, with the quotes and escaping right. A hand-typed body breaks on one missing quote and the API answers 400.</p>
+</details>
+</li>
+<li>
+<p>What do 401 and 404 mean?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>401: the key is missing or wrong. 404: there's nothing at that URL, like a server name the API doesn't know.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-18-Update-ServerNote.ps1" download>Download this lesson&rsquo;s example script (day-18-Update-ServerNote.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-18-Update-ServerNote.ps1": "<#\n    Day 18 example: write the date of the last certificate check into the\n    lab inventory API, for every web server.\n\n    Reads the key from the vault, gets the servers with role Web, changes\n    each one's notes with PATCH, and reads back the answer to check it.\n#>\n[CmdletBinding(SupportsShouldProcess)]\nparam(\n    [string]$Api = 'http://lab-web01/api',\n    [string]$Role = 'Web',\n    [string]$Note = \"Certificates checked $(Get-Date -Format 'yyyy-MM-dd')\"\n)\n\n# The key comes from the vault, straight into the headers. It's never printed.\ntry {\n    $headers = @{ 'X-Api-Key' = Get-Secret -Name LabApiKey -AsPlainText -ErrorAction Stop }\n}\ncatch {\n    throw \"The API key isn't in the vault. Add it once with: Set-Secret -Name LabApiKey\"\n}\n\ntry {\n    $servers = Invoke-RestMethod -Uri \"$Api/servers?role=$Role\" -Headers $headers -ErrorAction Stop\n}\ncatch {\n    throw \"Couldn't read $Api/servers: $($_.Exception.Message)\"\n}\n\"Found $(@($servers).Count) $Role server(s).\"\n\nforeach ($s in $servers) {\n    if (-not $PSCmdlet.ShouldProcess($s.name, \"Set notes to '$Note'\")) { continue }\n    $body = @{ notes = $Note } | ConvertTo-Json\n    try {\n        $now = Invoke-RestMethod -Uri \"$Api/servers/$($s.name)\" -Method Patch -Headers $headers `\n            -Body $body -ContentType 'application/json' -ErrorAction Stop\n        # Read-back: the API answers with the server as it is now.\n        $result = if ($now.notes -eq $Note) { 'Updated' } else { \"Check: notes read '$($now.notes)'\" }\n    }\n    catch {\n        $result = \"Failed: $($_.Exception.Message)\"\n    }\n    [pscustomobject]@{ Server = $s.name; Result = $result }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-17.html"><small>&larr; Previous</small>Day 17: Modules</a><a class="next" href="day-19.html"><small>Next &rarr;</small>Day 19: Comments, help and readable code</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

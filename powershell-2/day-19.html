@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 19: Comments, help and readable code · PowerShell Academy</title>
+<meta name="description" content="Day 19: Comments, help and readable code">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-19.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li><li><a href="day-06.html"><span class="day">6</span>Errors, part 2</a></li><li><a href="day-07.html"><span class="day">7</span>Logging what you changed</a></li><li><a href="day-08.html"><span class="day">8</span>Files and text</a></li><li><a href="day-09.html"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="day-10.html"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="day-11.html"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="day-12.html"><span class="day">12</span>One setting, many ways</a></li><li><a href="day-13.html"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="day-14.html"><span class="day">14</span>Credentials done right</a></li><li><a href="day-15.html"><span class="day">15</span>Remoting at scale</a></li><li><a href="day-16.html"><span class="day">16</span>Running scripts unattended</a></li><li><a href="day-17.html"><span class="day">17</span>Modules</a></li><li><a href="day-18.html"><span class="day">18</span>REST APIs</a></li><li><a href="day-19.html" class="current" aria-current="page"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: scheduled certificate expiry report</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 19</div>
+<h1 id="day-19-comments-help-and-readable-code">Day 19: Comments, help and readable code</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-19.html">Start the Day 19 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> write help inside your functions that <code>Get-Help</code> can show, organize long scripts, and write code the next person can read cold.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="help-inside-a-function">Help inside a function</h3>
+<p>Month 1 put comment-based help at the top of a script. Functions take the same help block, and then <code>Get-Help</code> works on them exactly as on a built-in cmdlet:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Get-CertReport</span> <span class="p">{</span>
+    <span class="cm">&lt;#</span>
+<span class="cm">    </span><span class="sd">.SYNOPSIS</span>
+<span class="cm">        Lists the certificates in this computer's Personal store with their days left.</span>
+
+<span class="cm">    </span><span class="sd">.DESCRIPTION</span>
+<span class="cm">        Reads Cert:\LocalMachine\My and labels each certificate Expired, Warning</span>
+<span class="cm">        (inside -WarnDays) or OK. It only reads: nothing is changed.</span>
+
+<span class="cm">    </span><span class="sd">.PARAMETER</span><span class="cm"> WarnDays</span>
+<span class="cm">        How many days ahead counts as Warning. 1 to 365. The default is 60.</span>
+
+<span class="cm">    </span><span class="sd">.EXAMPLE</span>
+<span class="cm">        Get-CertReport</span>
+<span class="cm">        Lists every certificate with the default 60-day warning.</span>
+
+<span class="cm">    </span><span class="sd">.EXAMPLE</span>
+<span class="cm">        Get-CertReport -WarnDays 30 | Where-Object State -ne 'OK'</span>
+<span class="cm">        Shows only the certificates that need attention within 30 days.</span>
+<span class="cm">    #&gt;</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">365</span><span class="p">)]</span><span class="no">[int]</span><span class="nv">$WarnDays</span> <span class="p">=</span> <span class="n">60</span>
+    <span class="p">)</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$c</span> <span class="k">in</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$days</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$c</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)).</span><span class="n">Days</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Subject</span> <span class="p">=</span> <span class="nv">$c</span><span class="p">.</span><span class="n">Subject</span><span class="p">;</span> <span class="n">DaysLeft</span> <span class="p">=</span> <span class="nv">$days</span><span class="p">;</span> <span class="n">State</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$days</span> <span class="o">-lt</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Expired'</span> <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$days</span> <span class="o">-le</span> <span class="nv">$WarnDays</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Warning'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'OK'</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="nb">Get-Help</span> <span class="nb">Get-CertReport</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>What goes in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.SYNOPSIS</code></td>
+<td>one sentence: what it does</td>
+</tr>
+<tr>
+<td><code>.DESCRIPTION</code></td>
+<td>more detail, including what it changes (or that it changes nothing)</td>
+</tr>
+<tr>
+<td><code>.PARAMETER Name</code></td>
+<td>one per parameter: what it's for, allowed values, the default</td>
+</tr>
+<tr>
+<td><code>.EXAMPLE</code></td>
+<td>one or more. The first line is the command, the lines after explain it</td>
+</tr>
+<tr>
+<td><code>.NOTES</code></td>
+<td>anything else: author, version, what it needs</td>
+</tr>
+</tbody>
+</table>
+<p><code>Get-Help Get-CertReport -Examples</code> shows just the examples, <code>-Full</code> shows everything, and <code>-Parameter WarnDays</code> shows one parameter. Give every parameter a <code>.PARAMETER</code> and at least two examples: one simple, one that shows a real use.</p>
+<h3 id="where-the-help-can-go">Where the help can go</h3>
+<p>For a <strong>function</strong>, the help block can go just <strong>inside</strong> the opening <code>{</code> (as above, the usual place), at the <strong>end</strong> just before the closing <code>}</code>, or just <strong>above</strong> the <code>function</code> line with no blank line between. For a <strong>script</strong>, it goes at the very top (or the very end). Pick one place and use it everywhere.</p>
+<h3 id="region-organizing-a-long-script">#region: organizing a long script</h3>
+<p><code>#region</code> and <code>#endregion</code> mark a section. The ISE (and VS Code) let you fold it shut, so a 300-line script reads like a table of contents:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="c">#region Settings</span>
+<span class="nv">$warnDays</span> <span class="p">=</span> <span class="n">60</span>
+<span class="nv">$logPath</span>  <span class="p">=</span> <span class="s1">'C:\Lab\Logs\certreport.log'</span>
+<span class="c">#endregion</span>
+
+<span class="c">#region Functions</span>
+<span class="k">function</span> <span class="nb">Write-Log</span> <span class="p">{</span> <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Message</span><span class="p">)</span> <span class="nb">Add-Content</span> <span class="n">-Path</span> <span class="nv">$logPath</span> <span class="n">-Value</span> <span class="nv">$Message</span> <span class="p">}</span>
+<span class="c">#endregion</span>
+
+<span class="c">#region Main</span>
+<span class="nb">Write-Log</span> <span class="n">-Message</span> <span class="s2">"Started with a $warnDays-day warning"</span>
+<span class="c">#endregion</span>
+</code></pre></div>
+<h3 id="splatting-long-commands-you-can-read">Splatting: long commands you can read</h3>
+<p>A command with many parameters runs off the side of the screen. <strong>Splatting</strong> puts the parameters in a hashtable, one per line, and passes the hashtable with <code>@</code> instead of <code>$</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$params</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="n">ComputerName</span> <span class="p">=</span> <span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-SQL01'</span>
+    <span class="n">ScriptBlock</span>  <span class="p">=</span> <span class="p">{</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span> <span class="p">}</span>
+    <span class="n">ErrorAction</span>  <span class="p">=</span> <span class="s1">'SilentlyContinue'</span>
+<span class="p">}</span>
+<span class="nb">Invoke-Command</span> <span class="nv">@params</span>
+</code></pre></div>
+<p>Each key is a parameter name; each value is its value. It's also easy to add a parameter only sometimes: <code>if ($Credential) { $params.Credential = $Credential }</code>.</p>
+<h3 id="naming-and-layout">Naming and layout</h3>
+<ul>
+<li><strong>Functions</strong>: approved verb, dash, singular noun: <code>Get-CertReport</code>, not <code>CertReports</code> or <code>Do-Certs</code>. <code>Get-Verb</code> lists the approved verbs.</li>
+<li><strong>Variables</strong>: say what's in them. <code>$daysLeft</code>, not <code>$d</code>; <code>$servers</code>, not <code>$s</code> (one letter is fine for a tiny loop, like <code>$c</code> in two lines).</li>
+<li><strong>Full command and parameter names</strong> in scripts: <code>Get-ChildItem -Path</code>, not <code>gci</code>.</li>
+<li><strong>One idea per line</strong>, and indent the inside of every <code>{ }</code> by four spaces.</li>
+</ul>
+<h3 id="comments-that-explain-why">Comments that explain why</h3>
+<p>The code already says <em>what</em> it does. A comment earns its place by saying <strong>why</strong>, which the code can't:</p>
+<table>
+<thead>
+<tr>
+<th>Adds nothing</th>
+<th>Worth keeping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code># loop through servers</code></td>
+<td><code># Trim(): the list comes from Excel and has trailing spaces</code></td>
+</tr>
+<tr>
+<td><code># set timeout to 90</code></td>
+<td><code># 90 seconds: the SQL failover takes up to 60, plus margin</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Help and comments are read by everyone who opens the script, so they're no place for real server names, account names, passwords or internal details. Use the lab names in examples, as this course does.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>Older scripts use <code># .SYNOPSIS</code> line comments instead of a <code>&lt;# #&gt;</code> block; <code>Get-Help</code> reads both. You'll also see backticks at line ends to wrap long commands. Splatting does the same job, and doesn't break when someone adds a space after the backtick.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Get-CertReport</span> <span class="p">{</span>
+    <span class="cm">&lt;#</span>
+<span class="cm">    </span><span class="sd">.SYNOPSIS</span>
+<span class="cm">        Lists the certificates in this computer's Personal store with their days left.</span>
+<span class="cm">    </span><span class="sd">.DESCRIPTION</span>
+<span class="cm">        Labels each certificate Expired, Warning (inside -WarnDays) or OK. It only reads.</span>
+<span class="cm">    </span><span class="sd">.PARAMETER</span><span class="cm"> WarnDays</span>
+<span class="cm">        How many days ahead counts as Warning. 1 to 365. The default is 60.</span>
+<span class="cm">    </span><span class="sd">.EXAMPLE</span>
+<span class="cm">        Get-CertReport</span>
+<span class="cm">        Lists every certificate with the default 60-day warning.</span>
+<span class="cm">    </span><span class="sd">.EXAMPLE</span>
+<span class="cm">        Get-CertReport -WarnDays 30 | Where-Object State -ne 'OK'</span>
+<span class="cm">        Shows only the certificates that need attention within 30 days.</span>
+<span class="cm">    #&gt;</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+    <span class="k">param</span><span class="p">([</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">365</span><span class="p">)]</span><span class="no">[int]</span><span class="nv">$WarnDays</span> <span class="p">=</span> <span class="n">60</span><span class="p">)</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$c</span> <span class="k">in</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$days</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$c</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)).</span><span class="n">Days</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Subject</span> <span class="p">=</span> <span class="nv">$c</span><span class="p">.</span><span class="n">Subject</span><span class="p">;</span> <span class="n">DaysLeft</span> <span class="p">=</span> <span class="nv">$days</span><span class="p">;</span> <span class="n">State</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$days</span> <span class="o">-lt</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Expired'</span> <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$days</span> <span class="o">-le</span> <span class="nv">$WarnDays</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Warning'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'OK'</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="nb">Get-Help</span> <span class="nb">Get-CertReport</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Help</span> <span class="nb">Get-CertReport</span> <span class="n">-Examples</span>
+<span class="nb">Get-Help</span> <span class="nb">Get-CertReport</span> <span class="n">-Parameter</span> <span class="n">WarnDays</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$params</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="n">ComputerName</span> <span class="p">=</span> <span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-SQL01'</span>
+    <span class="n">ScriptBlock</span>  <span class="p">=</span> <span class="p">{</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span> <span class="p">}</span>
+    <span class="n">ErrorAction</span>  <span class="p">=</span> <span class="s1">'SilentlyContinue'</span>
+<span class="p">}</span>
+<span class="nb">Invoke-Command</span> <span class="nv">@params</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">Status</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Verb</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Verb</span> <span class="o">-like</span> <span class="s1">'Re*'</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Checks the certificates on a list of servers and reports any that need attention.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Runs Get-CertReport (below) on every server in -ServerFile, and shows the</span>
+<span class="cm">    certificates that are Expired or inside -WarnDays, plus any server that</span>
+<span class="cm">    couldn't be reached. Changes nothing.</span>
+
+<span class="sd">.PARAMETER</span><span class="cm"> ServerFile</span>
+<span class="cm">    A text file with one exact server name per line.</span>
+
+<span class="sd">.PARAMETER</span><span class="cm"> WarnDays</span>
+<span class="cm">    How many days ahead counts as Warning. 1 to 365. The default is 60.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-19-Get-CertAttention.ps1</span>
+<span class="cm">    Checks every server in C:\Lab\servers.txt with a 60-day warning.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-19-Get-CertAttention.ps1 -WarnDays 30 | Export-Csv C:\Lab\Reports\attention.csv -NoTypeInformation</span>
+<span class="cm">    Saves the certificates needing attention in the next 30 days to a CSV.</span>
+
+<span class="sd">.NOTES</span>
+<span class="cm">    Day 19 example: the same job as the messy sample, rewritten to be read cold.</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$_</span> <span class="n">-PathType</span> <span class="n">Leaf</span> <span class="p">})]</span>
+    <span class="no">[string]</span><span class="nv">$ServerFile</span> <span class="p">=</span> <span class="s1">'C:\Lab\servers.txt'</span><span class="p">,</span>
+
+    <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">365</span><span class="p">)]</span>
+    <span class="no">[int]</span><span class="nv">$WarnDays</span> <span class="p">=</span> <span class="n">60</span>
+<span class="p">)</span>
+
+<span class="c">#region Functions</span>
+<span class="k">function</span> <span class="nb">Get-CertReport</span> <span class="p">{</span>
+    <span class="cm">&lt;#</span>
+<span class="cm">    </span><span class="sd">.SYNOPSIS</span>
+<span class="cm">        Lists this computer's certificates with their days left and a state.</span>
+<span class="cm">    </span><span class="sd">.PARAMETER</span><span class="cm"> WarnDays</span>
+<span class="cm">        How many days ahead counts as Warning.</span>
+<span class="cm">    </span><span class="sd">.EXAMPLE</span>
+<span class="cm">        Get-CertReport -WarnDays 60</span>
+<span class="cm">    #&gt;</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[int]</span><span class="nv">$WarnDays</span> <span class="p">=</span> <span class="n">60</span><span class="p">)</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$cert</span> <span class="k">in</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$daysLeft</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)).</span><span class="n">Days</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Subject</span>  <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">Subject</span>
+            <span class="n">DaysLeft</span> <span class="p">=</span> <span class="nv">$daysLeft</span>
+            <span class="n">State</span>    <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$daysLeft</span> <span class="o">-lt</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Expired'</span> <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$daysLeft</span> <span class="o">-le</span> <span class="nv">$WarnDays</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Warning'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'OK'</span> <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="c">#endregion</span>
+
+<span class="c">#region Main</span>
+<span class="c"># Trim and skip blanks: the list is often pasted from a spreadsheet.</span>
+<span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$ServerFile</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="p">}</span>
+
+<span class="c"># Send the function's code to each server, so it runs there, not here.</span>
+<span class="nv">$remote</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="n">ComputerName</span>  <span class="p">=</span> <span class="nv">$servers</span>
+    <span class="n">ScriptBlock</span>   <span class="p">=</span> <span class="p">${</span><span class="k">function</span><span class="p">:</span><span class="nb">Get-CertReport</span><span class="p">}</span>
+    <span class="n">ArgumentList</span>  <span class="p">=</span> <span class="nv">$WarnDays</span>
+    <span class="n">ErrorAction</span>   <span class="p">=</span> <span class="s1">'SilentlyContinue'</span>
+    <span class="n">ErrorVariable</span> <span class="p">=</span> <span class="s1">'unreachable'</span>
+<span class="p">}</span>
+<span class="nv">$results</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="nv">@remote</span>
+
+<span class="nv">$results</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">State</span> <span class="o">-ne</span> <span class="s1">'OK'</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">Subject</span><span class="p">,</span> <span class="n">DaysLeft</span><span class="p">,</span> <span class="n">State</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$err</span> <span class="k">in</span> <span class="nv">$unreachable</span><span class="p">)</span> <span class="p">{</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">PSComputerName</span> <span class="p">=</span> <span class="nv">$err</span><span class="p">.</span><span class="n">TargetObject</span><span class="p">;</span> <span class="n">Subject</span> <span class="p">=</span> <span class="s1">'(not reached)'</span><span class="p">;</span> <span class="n">DaysLeft</span> <span class="p">=</span> <span class="nv">$null</span><span class="p">;</span> <span class="n">State</span> <span class="p">=</span> <span class="s1">'Unknown'</span> <span class="p">}</span>
+<span class="p">}</span>
+<span class="c">#endregion</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Wrapping a long command so it's readable:</p>
+<ul>
+<li><strong>Splatting</strong>: one parameter per line in a hashtable, and parameters can be added conditionally. The clearest for long calls.</li>
+<li><strong>Breaking after a pipe</strong>: a line ending in <code>|</code> carries on to the next line, no backtick needed. Good for pipelines.</li>
+<li><strong>Backticks</strong> at the end of each line: works, but a space after the backtick breaks it silently. Recognize it; prefer the other two.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Good help is what lets a colleague run your script without asking you. A script with examples in its help can be handed over, scheduled and maintained by someone else, which is the whole point of automating it.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-19.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Define <code>Get-CertReport</code> from <strong>Try it</strong> and run <code>Get-Help</code> with <code>-Examples</code>, <code>-Full</code> and <code>-Parameter WarnDays</code>.</li>
+<li>Add a <code>.NOTES</code> section to the help, define it again, and find your notes in <code>Get-Help Get-CertReport -Full</code>.</li>
+<li>Rewrite this as a splat and run it: <code>Get-ChildItem -Path C:\Lab\WebLogs -Filter *.log -File -Recurse</code>.</li>
+<li>Open <code>C:\Lab\Scripts\day-19-Messy.ps1</code>. List five things that make it hard to read, then compare it with the example script (<code>C:\Lab\Scripts\day-19-Get-CertAttention.ps1</code>).</li>
+<li>Run <code>Get-Help C:\Lab\Scripts\day-19-Get-CertAttention.ps1 -Full</code>, then run the script.</li>
+<li>On your lab VM: add full help to every function in your LabCert module, and have a classmate read one function cold and tell you what it does.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Where can a function's comment-based help go?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Just inside the opening brace (the usual place), just before the closing brace, or just above the <code>function</code> line with no blank line between.</p>
+</details>
+</li>
+<li>
+<p>What should a <code>.PARAMETER</code> section say?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>What the parameter is for, the values it accepts, and its default.</p>
+</details>
+</li>
+<li>
+<p>What is splatting, and why use it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Putting a command's parameters in a hashtable and passing it with <code>@name</code>. Long commands become one parameter per line, and you can add parameters only when needed.</p>
+</details>
+</li>
+<li>
+<p>What makes a comment worth keeping?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It says why the code does something, which the code itself can't show. A comment that repeats what the code does adds nothing.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-19-Get-CertAttention.ps1" download>Download this lesson&rsquo;s example script (day-19-Get-CertAttention.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-19-Get-CertAttention.ps1": "<#\n.SYNOPSIS\n    Checks the certificates on a list of servers and reports any that need attention.\n\n.DESCRIPTION\n    Runs Get-CertReport (below) on every server in -ServerFile, and shows the\n    certificates that are Expired or inside -WarnDays, plus any server that\n    couldn't be reached. Changes nothing.\n\n.PARAMETER ServerFile\n    A text file with one exact server name per line.\n\n.PARAMETER WarnDays\n    How many days ahead counts as Warning. 1 to 365. The default is 60.\n\n.EXAMPLE\n    .\\day-19-Get-CertAttention.ps1\n    Checks every server in C:\\Lab\\servers.txt with a 60-day warning.\n\n.EXAMPLE\n    .\\day-19-Get-CertAttention.ps1 -WarnDays 30 | Export-Csv C:\\Lab\\Reports\\attention.csv -NoTypeInformation\n    Saves the certificates needing attention in the next 30 days to a CSV.\n\n.NOTES\n    Day 19 example: the same job as the messy sample, rewritten to be read cold.\n#>\n[CmdletBinding()]\nparam(\n    [ValidateScript({ Test-Path -Path $_ -PathType Leaf })]\n    [string]$ServerFile = 'C:\\Lab\\servers.txt',\n\n    [ValidateRange(1, 365)]\n    [int]$WarnDays = 60\n)\n\n#region Functions\nfunction Get-CertReport {\n    <#\n    .SYNOPSIS\n        Lists this computer's certificates with their days left and a state.\n    .PARAMETER WarnDays\n        How many days ahead counts as Warning.\n    .EXAMPLE\n        Get-CertReport -WarnDays 60\n    #>\n    param([int]$WarnDays = 60)\n    foreach ($cert in Get-ChildItem -Path Cert:\\LocalMachine\\My) {\n        $daysLeft = ($cert.NotAfter - (Get-Date)).Days\n        [pscustomobject]@{\n            Subject  = $cert.Subject\n            DaysLeft = $daysLeft\n            State    = if ($daysLeft -lt 0) { 'Expired' } elseif ($daysLeft -le $WarnDays) { 'Warning' } else { 'OK' }\n        }\n    }\n}\n#endregion\n\n#region Main\n# Trim and skip blanks: the list is often pasted from a spreadsheet.\n$servers = Get-Content -Path $ServerFile | ForEach-Object { $_.Trim() } | Where-Object { $_ }\n\n# Send the function's code to each server, so it runs there, not here.\n$remote = @{\n    ComputerName  = $servers\n    ScriptBlock   = ${function:Get-CertReport}\n    ArgumentList  = $WarnDays\n    ErrorAction   = 'SilentlyContinue'\n    ErrorVariable = 'unreachable'\n}\n$results = Invoke-Command @remote\n\n$results | Where-Object State -ne 'OK' |\n    Select-Object -Property PSComputerName, Subject, DaysLeft, State\n\nforeach ($err in $unreachable) {\n    [pscustomobject]@{ PSComputerName = $err.TargetObject; Subject = '(not reached)'; DaysLeft = $null; State = 'Unknown' }\n}\n#endregion\n", "C:\\Lab\\Scripts\\day-19-Messy.ps1": "$s=gc C:\\Lab\\servers.txt\n$r=@()\nforeach($x in $s){\n$y=icm -cn $x {gci cert:\\localmachine\\my} -ea 0\nif($y){foreach($z in $y){\nif(($z.NotAfter-(get-date)).days -lt 60){$r+=$x+' '+$z.Subject+' '+($z.NotAfter-(get-date)).days}\n}}else{$r+=$x+' ???'}\n}\n$r\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-18.html"><small>&larr; Previous</small>Day 18: REST APIs</a><a class="next" href="day-20.html"><small>Next &rarr;</small>Day 20: Capstone: scheduled certificate expiry report</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

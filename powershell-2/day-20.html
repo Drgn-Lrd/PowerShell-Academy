@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 20: Capstone: scheduled certificate expiry report · PowerShell Academy</title>
+<meta name="description" content="Day 20: Capstone: scheduled certificate expiry report">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-20.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li><li><a href="day-06.html"><span class="day">6</span>Errors, part 2</a></li><li><a href="day-07.html"><span class="day">7</span>Logging what you changed</a></li><li><a href="day-08.html"><span class="day">8</span>Files and text</a></li><li><a href="day-09.html"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="day-10.html"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="day-11.html"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="day-12.html"><span class="day">12</span>One setting, many ways</a></li><li><a href="day-13.html"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="day-14.html"><span class="day">14</span>Credentials done right</a></li><li><a href="day-15.html"><span class="day">15</span>Remoting at scale</a></li><li><a href="day-16.html"><span class="day">16</span>Running scripts unattended</a></li><li><a href="day-17.html"><span class="day">17</span>Modules</a></li><li><a href="day-18.html"><span class="day">18</span>REST APIs</a></li><li><a href="day-19.html"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="day-20.html" class="current" aria-current="page"><span class="day">20</span>Capstone: scheduled certificate expiry report</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 20</div>
+<h1 id="day-20-capstone-scheduled-certificate-expiry-report">Day 20: Capstone: scheduled certificate expiry report</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-20.html">Start the Day 20 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> put the month together in one tool other people can run safely: a scheduled certificate expiry report for a list of exact server names, with a log and an HTML report.</p>
+<p><strong>Time:</strong> the full lunch hour. Take two if you need them.</p>
+<h2 id="the-job">The job</h2>
+<p>Your team lead asks: <em>"Every morning, I want a report of every certificate on our web and SQL servers that expires in the next 60 days, and a list of any server the report couldn't check. It has to run on its own, and I want to be able to see what it did."</em></p>
+<h2 id="requirements">Requirements</h2>
+<p>Your script must:</p>
+<ol>
+<li>Take parameters with validation: <code>-ServerFile</code> (must exist), <code>-WarnDays</code> (1 to 365, default 60), <code>-ReportFolder</code> and <code>-LogPath</code>.</li>
+<li>Have full comment-based help: <code>.SYNOPSIS</code>, <code>.DESCRIPTION</code>, a <code>.PARAMETER</code> for each parameter, and at least two <code>.EXAMPLE</code> blocks.</li>
+<li>Read exact server names from the file, ignoring blank lines and stray spaces.</li>
+<li>Run the certificate check on every server <strong>at once</strong> with <code>Invoke-Command</code>, with a sensible <code>-ThrottleLimit</code>.</li>
+<li>Give every server on the list a result: <strong>OK</strong>, <strong>Attention</strong> (a certificate expired or inside <code>-WarnDays</code>) or <strong>Not reached</strong>.</li>
+<li>Write a log line for the start, for each server, and for the end, in the Day 7 layout.</li>
+<li>Write an HTML report to the report folder, named with the date, with a summary line at the top and the certificates needing attention flagged.</li>
+<li>Never ask for anything, change nothing on any server, and end with exit code <code>1</code> if any server needs attention or wasn't reached, <code>0</code> otherwise.</li>
+<li>Use splatting for any command with more than three parameters, and <code>#region</code> blocks to organize the script.</li>
+</ol>
+<p>Then schedule it (Day 16) to run daily at 6:00 AM as a group managed service account.</p>
+<p>Try it yourself first. The reference solution is below if you get stuck, and to compare with afterwards.</p>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Picture the manual version: sign in to each server, open the certificate console, sort by expiry, write down anything close, and remember which servers you couldn't reach. Every morning. This script does it in seconds, on every server at once, and its log proves it ran.</p>
+</div>
+<h2 id="reference-solution">Reference solution</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Reports certificates that expire soon on a list of servers, as an HTML page and a log.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Checks Cert:\LocalMachine\My on every server in -ServerFile at once. Every server</span>
+<span class="cm">    gets a result: OK, Attention (a certificate expired or inside -WarnDays) or Not</span>
+<span class="cm">    reached. Writes a dated HTML report and a log, and changes nothing on any server.</span>
+<span class="cm">    Ends with exit code 1 if any server needs attention or wasn't reached, so a</span>
+<span class="cm">    scheduled task shows the failure.</span>
+
+<span class="sd">.PARAMETER</span><span class="cm"> ServerFile</span>
+<span class="cm">    A text file with one exact server name per line. Blank lines and spaces are ignored.</span>
+
+<span class="sd">.PARAMETER</span><span class="cm"> WarnDays</span>
+<span class="cm">    How many days ahead counts as Attention. 1 to 365. The default is 60.</span>
+
+<span class="sd">.PARAMETER</span><span class="cm"> ReportFolder</span>
+<span class="cm">    The folder for the HTML report. The file is named certreport-yyyy-MM-dd.html.</span>
+
+<span class="sd">.PARAMETER</span><span class="cm"> LogPath</span>
+<span class="cm">    The log file. Lines are added to the end, so one file holds every run.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-20-Invoke-CertExpiryReport.ps1</span>
+<span class="cm">    Checks every server in C:\Lab\servers.txt with a 60-day warning.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-20-Invoke-CertExpiryReport.ps1 -WarnDays 30 -ReportFolder C:\Lab\Reports\Weekly</span>
+<span class="cm">    Uses a 30-day warning and saves the report in another folder.</span>
+
+<span class="sd">.NOTES</span>
+<span class="cm">    Month 2 capstone. Schedule it with the lines at the end of the lesson.</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$_</span> <span class="n">-PathType</span> <span class="n">Leaf</span> <span class="p">})]</span>
+    <span class="no">[string]</span><span class="nv">$ServerFile</span> <span class="p">=</span> <span class="s1">'C:\Lab\servers.txt'</span><span class="p">,</span>
+
+    <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">365</span><span class="p">)]</span>
+    <span class="no">[int]</span><span class="nv">$WarnDays</span> <span class="p">=</span> <span class="n">60</span><span class="p">,</span>
+
+    <span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$_</span> <span class="n">-PathType</span> <span class="n">Container</span> <span class="p">})]</span>
+    <span class="no">[string]</span><span class="nv">$ReportFolder</span> <span class="p">=</span> <span class="s1">'C:\Lab\Reports'</span><span class="p">,</span>
+
+    <span class="no">[string]</span><span class="nv">$LogPath</span> <span class="p">=</span> <span class="s1">'C:\Lab\Logs\certreport.log'</span>
+<span class="p">)</span>
+
+<span class="c">#region Functions</span>
+<span class="k">function</span> <span class="nb">Write-Log</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Message</span><span class="p">,</span> <span class="p">[</span><span class="k">ValidateSet</span><span class="p">(</span><span class="s1">'INFO'</span><span class="p">,</span> <span class="s1">'WARN'</span><span class="p">,</span> <span class="s1">'FAILED'</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Level</span> <span class="p">=</span> <span class="s1">'INFO'</span><span class="p">)</span>
+    <span class="nv">$line</span> <span class="p">=</span> <span class="s1">'{0}  {1,-6}  {2}  {3}'</span> <span class="o">-f</span> <span class="p">(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd HH:mm:ss'</span><span class="p">),</span> <span class="nv">$Level</span><span class="p">,</span> <span class="nv">$env:USERNAME</span><span class="p">,</span> <span class="nv">$Message</span>
+    <span class="nb">Add-Content</span> <span class="n">-Path</span> <span class="nv">$LogPath</span> <span class="n">-Value</span> <span class="nv">$line</span>
+<span class="p">}</span>
+<span class="c">#endregion</span>
+
+<span class="c">#region Collect</span>
+<span class="nb">Write-Log</span> <span class="n">-Message</span> <span class="s2">"Run started on $env:COMPUTERNAME with a $WarnDays-day warning"</span>
+<span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$ServerFile</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="p">}</span>
+
+<span class="c"># Runs on each server. $using:WarnDays brings our value along.</span>
+<span class="nv">$check</span> <span class="p">=</span> <span class="p">{</span>
+    <span class="nv">$now</span> <span class="p">=</span> <span class="nb">Get-Date</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$cert</span> <span class="k">in</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$daysLeft</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="nv">$now</span><span class="p">).</span><span class="n">Days</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Subject</span>  <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">Subject</span>
+            <span class="n">Expires</span>  <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span>
+            <span class="n">DaysLeft</span> <span class="p">=</span> <span class="nv">$daysLeft</span>
+            <span class="n">State</span>    <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$daysLeft</span> <span class="o">-lt</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Expired'</span> <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$daysLeft</span> <span class="o">-le</span> <span class="nv">$using</span><span class="p">:</span><span class="n">WarnDays</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Warning'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'OK'</span> <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="nv">$remote</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="n">ComputerName</span>  <span class="p">=</span> <span class="nv">$servers</span>
+    <span class="n">ScriptBlock</span>   <span class="p">=</span> <span class="nv">$check</span>
+    <span class="n">ThrottleLimit</span> <span class="p">=</span> <span class="n">16</span>
+    <span class="n">ErrorAction</span>   <span class="p">=</span> <span class="s1">'SilentlyContinue'</span>
+    <span class="n">ErrorVariable</span> <span class="p">=</span> <span class="s1">'unreachable'</span>
+<span class="p">}</span>
+<span class="nv">$certs</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="nv">@remote</span>
+<span class="c">#endregion</span>
+
+<span class="c">#region Judge every server on the list</span>
+<span class="nv">$summary</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$mine</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$certs</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">PSComputerName</span> <span class="o">-eq</span> <span class="nv">$server</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$mine</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="n">FAILED</span> <span class="n">-Message</span> <span class="s2">"${server}: not reached. Check the name, then Test-WSMan $server"</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="s1">'Not reached'</span><span class="p">;</span> <span class="n">Certificates</span> <span class="p">=</span> <span class="n">0</span><span class="p">;</span> <span class="n">Attention</span> <span class="p">=</span> <span class="n">0</span> <span class="p">}</span>
+        <span class="k">continue</span>
+    <span class="p">}</span>
+    <span class="nv">$bad</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$mine</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">State</span> <span class="o">-ne</span> <span class="s1">'OK'</span><span class="p">)</span>
+    <span class="nv">$result</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$bad</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Attention'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'OK'</span> <span class="p">}</span>
+    <span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$bad</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'WARN'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'INFO'</span> <span class="p">})</span> <span class="n">-Message</span> <span class="s2">"${server}: $result, </span><span class="p">$(</span><span class="nv">$bad</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> of </span><span class="p">$(</span><span class="nv">$mine</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> certificate(s) need attention"</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="nv">$result</span><span class="p">;</span> <span class="n">Certificates</span> <span class="p">=</span> <span class="nv">$mine</span><span class="p">.</span><span class="n">Count</span><span class="p">;</span> <span class="n">Attention</span> <span class="p">=</span> <span class="nv">$bad</span><span class="p">.</span><span class="n">Count</span> <span class="p">}</span>
+<span class="p">}</span>
+<span class="nv">$attention</span> <span class="p">=</span> <span class="nv">$certs</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">State</span> <span class="o">-ne</span> <span class="s1">'OK'</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">DaysLeft</span>
+<span class="c">#endregion</span>
+
+<span class="c">#region Report</span>
+<span class="nv">$okCount</span>  <span class="p">=</span> <span class="p">@(</span><span class="nv">$summary</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Result</span> <span class="o">-eq</span> <span class="s1">'OK'</span><span class="p">).</span><span class="n">Count</span>
+<span class="nv">$headline</span> <span class="p">=</span> <span class="s2">"Checked </span><span class="p">$(</span><span class="nv">$servers</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> servers: $okCount OK, "</span> <span class="p">+</span>
+            <span class="s2">"</span><span class="p">$(@(</span><span class="nv">$summary</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Result</span> <span class="o">-eq</span> <span class="s1">'Attention'</span><span class="p">).</span><span class="n">Count</span><span class="p">)</span><span class="s2"> need attention, "</span> <span class="p">+</span>
+            <span class="s2">"</span><span class="p">$(@(</span><span class="nv">$summary</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Result</span> <span class="o">-eq</span> <span class="s1">'Not reached'</span><span class="p">).</span><span class="n">Count</span><span class="p">)</span><span class="s2"> not reached."</span>
+<span class="nv">$style</span> <span class="p">=</span> <span class="s1">'&lt;style&gt;body{font-family:Segoe UI,sans-serif} table{border-collapse:collapse} td,th{border:1px solid #999;padding:4px 8px}&lt;/style&gt;'</span>
+
+<span class="c"># Each table as an HTML fragment, then one page around them.</span>
+<span class="nv">$serverTable</span> <span class="p">=</span> <span class="nv">$summary</span> <span class="p">|</span> <span class="nb">ConvertTo-Html</span> <span class="n">-Fragment</span> <span class="n">-Property</span> <span class="n">Server</span><span class="p">,</span> <span class="n">Result</span><span class="p">,</span> <span class="n">Certificates</span><span class="p">,</span> <span class="n">Attention</span>
+<span class="nv">$certTable</span>   <span class="p">=</span> <span class="nv">$attention</span> <span class="p">|</span> <span class="nb">ConvertTo-Html</span> <span class="n">-Fragment</span> <span class="n">-Property</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">Subject</span><span class="p">,</span> <span class="n">Expires</span><span class="p">,</span> <span class="n">DaysLeft</span><span class="p">,</span> <span class="n">State</span>
+<span class="nv">$body</span> <span class="p">=</span> <span class="s2">"&lt;h1&gt;Certificate expiry report&lt;/h1&gt;&lt;p&gt;$headline&lt;/p&gt;"</span> <span class="p">+</span>
+        <span class="s2">"&lt;h2&gt;Servers&lt;/h2&gt;$serverTable"</span> <span class="p">+</span>
+        <span class="s2">"&lt;h2&gt;Certificates needing attention&lt;/h2&gt;$certTable"</span> <span class="p">+</span>
+        <span class="s2">"&lt;p&gt;Generated </span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd HH:mm'</span><span class="p">)</span><span class="s2"> on $env:COMPUTERNAME. Warning window: $WarnDays days.&lt;/p&gt;"</span>
+<span class="nv">$page</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="n">Title</span> <span class="p">=</span> <span class="s2">"Certificate report </span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd'</span><span class="p">)</span><span class="s2">"</span>
+    <span class="n">Head</span>  <span class="p">=</span> <span class="s2">"&lt;title&gt;Certificate report&lt;/title&gt;$style"</span>
+    <span class="n">Body</span>  <span class="p">=</span> <span class="nv">$body</span>
+<span class="p">}</span>
+<span class="nv">$reportPath</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$ReportFolder</span> <span class="n">-ChildPath</span> <span class="p">(</span><span class="s1">'certreport-{0}.html'</span> <span class="o">-f</span> <span class="p">(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd'</span><span class="p">))</span>
+<span class="nb">ConvertTo-Html</span> <span class="nv">@page</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="nv">$reportPath</span>
+<span class="nb">Write-Log</span> <span class="n">-Message</span> <span class="s2">"Report saved to $reportPath. $headline"</span>
+<span class="c">#endregion</span>
+
+<span class="nv">$headline</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$summary</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Result</span> <span class="o">-ne</span> <span class="s1">'OK'</span><span class="p">)</span> <span class="p">{</span> <span class="n">exit</span> <span class="n">1</span> <span class="p">}</span>
+<span class="n">exit</span> <span class="n">0</span>
+</code></pre></div>
+<p>To schedule it (Day 16), on your lab VM, as an admin:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$task</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="n">TaskName</span>    <span class="p">=</span> <span class="s1">'Certificate expiry report'</span>
+    <span class="n">TaskPath</span>    <span class="p">=</span> <span class="s1">'\Lab\'</span>
+    <span class="n">Action</span>      <span class="p">=</span> <span class="nb">New-ScheduledTaskAction</span> <span class="n">-Execute</span> <span class="s1">'powershell.exe'</span> <span class="n">-Argument</span> <span class="s1">'-NoProfile -NonInteractive -File "C:\Lab\Scripts\day-20-Invoke-CertExpiryReport.ps1"'</span>
+    <span class="n">Trigger</span>     <span class="p">=</span> <span class="nb">New-ScheduledTaskTrigger</span> <span class="n">-Daily</span> <span class="n">-At</span> <span class="n">6</span><span class="p">:</span><span class="n">00AM</span>
+    <span class="n">Principal</span>   <span class="p">=</span> <span class="nb">New-ScheduledTaskPrincipal</span> <span class="n">-UserId</span> <span class="s1">'LAB\gmsa-certrpt$'</span> <span class="n">-LogonType</span> <span class="n">Password</span>
+    <span class="n">Description</span> <span class="p">=</span> <span class="s1">'Daily certificate expiry report (Month 2 capstone)'</span>
+<span class="p">}</span>
+<span class="nb">Register-ScheduledTask</span> <span class="nv">@task</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-20.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Write your own version first, using the requirements. Use the reference only when stuck.</li>
+<li>Run it with <code>LAB-FAKE99</code> in the server list. Check it's in the log, in the HTML report, and that the exit code (<code>$LASTEXITCODE</code>) is <code>1</code>.</li>
+<li>Read the HTML file with <code>Get-Content</code>. Is every server on the list in the servers table?</li>
+<li>Run <code>Get-Help</code> on your script with <code>-Full</code>. Does every parameter have help, and do both examples run?</li>
+<li>Register it as a scheduled task in the practice console, start it, and check <code>LastTaskResult</code> and the log.</li>
+<li>Stretch: add a <code>-ExcludeSelfSigned</code> switch that leaves self-signed certificates out of the attention list.</li>
+<li>Stretch: make the certificate check a function in your LabCert module (Day 17), and have the report call it on each server.</li>
+</ol>
+<h2 id="sample-report">Sample report</h2>
+<div class="language-text highlight"><pre><span></span><code>Checked 4 servers: 1 OK, 2 need attention, 1 not reached.
+
+Servers
+LAB-WEB01   Attention    3 certificates, 2 need attention
+LAB-WEB02   Attention    1 certificate,  1 needs attention
+LAB-SQL01   OK           1 certificate
+LAB-FAKE99  Not reached
+
+Certificates needing attention
+LAB-WEB01  CN=old-app.lab.local     -30 days  Expired
+LAB-WEB01  CN=lab-test.lab.local     28 days  Warning
+LAB-WEB02  CN=lab-web02.lab.local    50 days  Warning
+</code></pre></div>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why does every server on the list get a row, even the ones that didn't answer?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Otherwise a server that wasn't checked looks the same as a healthy one: it just isn't there. "Not reached" makes the gap visible, and the exit code makes it a failure.</p>
+</details>
+</li>
+<li>
+<p>Why does the script end with <code>exit 1</code> when something needs attention?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A scheduled task shows the exit code as its last result, so monitoring can alert on it without anyone reading the report.</p>
+</details>
+</li>
+<li>
+<p>Name three things in the script that make it safe to run unattended.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any three of: it never asks for input, it changes nothing, it logs every server, failures can't stop the run (each server is judged separately), it validates its parameters, and it sets an exit code.</p>
+</details>
+</li>
+<li>
+<p>What would you check before giving this script to a colleague to schedule on their servers?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>That the help explains every parameter with examples, that it's been run with <code>-WhatIf</code> style care (here it changes nothing), that the server list and paths are parameters rather than hard-coded, and that the account it runs as has only the rights it needs.</p>
+</details>
+</li>
+</ol>
+<p><strong>Well done.</strong> You can now write PowerShell tools that other people can run safely: they take parameters, handle errors, log what they did and run on their own. Month 3 is about designing bigger automation, proving it works, and keeping it secure.</p><p class="download"><a href="../scripts/powershell-2/day-20-Invoke-CertExpiryReport.ps1" download>Download this lesson&rsquo;s example script (day-20-Invoke-CertExpiryReport.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-20-Invoke-CertExpiryReport.ps1": "<#\n.SYNOPSIS\n    Reports certificates that expire soon on a list of servers, as an HTML page and a log.\n\n.DESCRIPTION\n    Checks Cert:\\LocalMachine\\My on every server in -ServerFile at once. Every server\n    gets a result: OK, Attention (a certificate expired or inside -WarnDays) or Not\n    reached. Writes a dated HTML report and a log, and changes nothing on any server.\n    Ends with exit code 1 if any server needs attention or wasn't reached, so a\n    scheduled task shows the failure.\n\n.PARAMETER ServerFile\n    A text file with one exact server name per line. Blank lines and spaces are ignored.\n\n.PARAMETER WarnDays\n    How many days ahead counts as Attention. 1 to 365. The default is 60.\n\n.PARAMETER ReportFolder\n    The folder for the HTML report. The file is named certreport-yyyy-MM-dd.html.\n\n.PARAMETER LogPath\n    The log file. Lines are added to the end, so one file holds every run.\n\n.EXAMPLE\n    .\\day-20-Invoke-CertExpiryReport.ps1\n    Checks every server in C:\\Lab\\servers.txt with a 60-day warning.\n\n.EXAMPLE\n    .\\day-20-Invoke-CertExpiryReport.ps1 -WarnDays 30 -ReportFolder C:\\Lab\\Reports\\Weekly\n    Uses a 30-day warning and saves the report in another folder.\n\n.NOTES\n    Month 2 capstone. Schedule it with the lines at the end of the lesson.\n#>\n[CmdletBinding()]\nparam(\n    [ValidateScript({ Test-Path -Path $_ -PathType Leaf })]\n    [string]$ServerFile = 'C:\\Lab\\servers.txt',\n\n    [ValidateRange(1, 365)]\n    [int]$WarnDays = 60,\n\n    [ValidateScript({ Test-Path -Path $_ -PathType Container })]\n    [string]$ReportFolder = 'C:\\Lab\\Reports',\n\n    [string]$LogPath = 'C:\\Lab\\Logs\\certreport.log'\n)\n\n#region Functions\nfunction Write-Log {\n    param([string]$Message, [ValidateSet('INFO', 'WARN', 'FAILED')][string]$Level = 'INFO')\n    $line = '{0}  {1,-6}  {2}  {3}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Level, $env:USERNAME, $Message\n    Add-Content -Path $LogPath -Value $line\n}\n#endregion\n\n#region Collect\nWrite-Log -Message \"Run started on $env:COMPUTERNAME with a $WarnDays-day warning\"\n$servers = Get-Content -Path $ServerFile | ForEach-Object { $_.Trim() } | Where-Object { $_ }\n\n# Runs on each server. $using:WarnDays brings our value along.\n$check = {\n    $now = Get-Date\n    foreach ($cert in Get-ChildItem -Path Cert:\\LocalMachine\\My) {\n        $daysLeft = ($cert.NotAfter - $now).Days\n        [pscustomobject]@{\n            Subject  = $cert.Subject\n            Expires  = $cert.NotAfter\n            DaysLeft = $daysLeft\n            State    = if ($daysLeft -lt 0) { 'Expired' } elseif ($daysLeft -le $using:WarnDays) { 'Warning' } else { 'OK' }\n        }\n    }\n}\n$remote = @{\n    ComputerName  = $servers\n    ScriptBlock   = $check\n    ThrottleLimit = 16\n    ErrorAction   = 'SilentlyContinue'\n    ErrorVariable = 'unreachable'\n}\n$certs = Invoke-Command @remote\n#endregion\n\n#region Judge every server on the list\n$summary = foreach ($server in $servers) {\n    $mine = @($certs | Where-Object PSComputerName -eq $server)\n    if (-not $mine) {\n        Write-Log -Level FAILED -Message \"${server}: not reached. Check the name, then Test-WSMan $server\"\n        [pscustomobject]@{ Server = $server; Result = 'Not reached'; Certificates = 0; Attention = 0 }\n        continue\n    }\n    $bad = @($mine | Where-Object State -ne 'OK')\n    $result = if ($bad) { 'Attention' } else { 'OK' }\n    Write-Log -Level $(if ($bad) { 'WARN' } else { 'INFO' }) -Message \"${server}: $result, $($bad.Count) of $($mine.Count) certificate(s) need attention\"\n    [pscustomobject]@{ Server = $server; Result = $result; Certificates = $mine.Count; Attention = $bad.Count }\n}\n$attention = $certs | Where-Object State -ne 'OK' | Sort-Object -Property DaysLeft\n#endregion\n\n#region Report\n$okCount  = @($summary | Where-Object Result -eq 'OK').Count\n$headline = \"Checked $($servers.Count) servers: $okCount OK, \" +\n            \"$(@($summary | Where-Object Result -eq 'Attention').Count) need attention, \" +\n            \"$(@($summary | Where-Object Result -eq 'Not reached').Count) not reached.\"\n$style = '<style>body{font-family:Segoe UI,sans-serif} table{border-collapse:collapse} td,th{border:1px solid #999;padding:4px 8px}<\/style>'\n\n# Each table as an HTML fragment, then one page around them.\n$serverTable = $summary | ConvertTo-Html -Fragment -Property Server, Result, Certificates, Attention\n$certTable   = $attention | ConvertTo-Html -Fragment -Property PSComputerName, Subject, Expires, DaysLeft, State\n$body = \"<h1>Certificate expiry report<\/h1><p>$headline<\/p>\" +\n        \"<h2>Servers<\/h2>$serverTable\" +\n        \"<h2>Certificates needing attention<\/h2>$certTable\" +\n        \"<p>Generated $(Get-Date -Format 'yyyy-MM-dd HH:mm') on $env:COMPUTERNAME. Warning window: $WarnDays days.<\/p>\"\n$page = @{\n    Title = \"Certificate report $(Get-Date -Format 'yyyy-MM-dd')\"\n    Head  = \"<title>Certificate report<\/title>$style\"\n    Body  = $body\n}\n$reportPath = Join-Path -Path $ReportFolder -ChildPath ('certreport-{0}.html' -f (Get-Date -Format 'yyyy-MM-dd'))\nConvertTo-Html @page | Set-Content -Path $reportPath\nWrite-Log -Message \"Report saved to $reportPath. $headline\"\n#endregion\n\n$headline\nif ($summary | Where-Object Result -ne 'OK') { exit 1 }\nexit 0\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-19.html"><small>&larr; Previous</small>Day 19: Comments, help and readable code</a><a class="next" href="../index.html"><small>Finished &rarr;</small>Back to all courses</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

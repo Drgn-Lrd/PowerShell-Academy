@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 16: Running scripts unattended · PowerShell Academy</title>
+<meta name="description" content="Day 16: Running scripts unattended">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-16.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li><li><a href="day-06.html"><span class="day">6</span>Errors, part 2</a></li><li><a href="day-07.html"><span class="day">7</span>Logging what you changed</a></li><li><a href="day-08.html"><span class="day">8</span>Files and text</a></li><li><a href="day-09.html"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="day-10.html"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="day-11.html"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="day-12.html"><span class="day">12</span>One setting, many ways</a></li><li><a href="day-13.html"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="day-14.html"><span class="day">14</span>Credentials done right</a></li><li><a href="day-15.html"><span class="day">15</span>Remoting at scale</a></li><li><a href="day-16.html" class="current" aria-current="page"><span class="day">16</span>Running scripts unattended</a></li><li><a href="day-17.html"><span class="day">17</span>Modules</a></li><li><a href="day-18.html"><span class="day">18</span>REST APIs</a></li><li><a href="day-19.html"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: scheduled certificate expiry report</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 16</div>
+<h1 id="day-16-running-scripts-unattended">Day 16: Running scripts unattended</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-16.html">Start the Day 16 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> schedule a script to run on its own, as the right account, with its output and errors going somewhere people will see them.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="what-changes-when-nobodys-watching">What changes when nobody's watching</h3>
+<p>A script you run by hand has you: you see the red text, you type the password, you notice it hung. A scheduled script has nobody. So before you schedule anything, check four things:</p>
+<ol>
+<li><strong>It never asks for anything.</strong> No <code>Read-Host</code>, no <code>Get-Credential</code>, no confirmation prompts. Anything that waits for a person hangs forever.</li>
+<li><strong>It runs as the right account</strong>, with only the rights it needs.</li>
+<li><strong>Its output goes to a file</strong>, because the screen it writes to doesn't exist.</li>
+<li><strong>A failure gets noticed</strong>: a log line, an event, an exit code a monitoring tool can see.</li>
+</ol>
+<h3 id="a-scheduled-task-in-three-parts">A scheduled task in three parts</h3>
+<p><code>ScheduledTasks</code> is the module for the Windows Task Scheduler. A task is built from parts:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$action</span>  <span class="p">=</span> <span class="nb">New-ScheduledTaskAction</span> <span class="n">-Execute</span> <span class="s1">'powershell.exe'</span> <span class="n">-Argument</span> <span class="s1">'-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "C:\Lab\Scripts\day-16-Get-CertDaily.ps1"'</span>
+<span class="nv">$trigger</span> <span class="p">=</span> <span class="nb">New-ScheduledTaskTrigger</span> <span class="n">-Daily</span> <span class="n">-At</span> <span class="n">6</span><span class="p">:</span><span class="n">00AM</span>
+<span class="nv">$who</span>     <span class="p">=</span> <span class="nb">New-ScheduledTaskPrincipal</span> <span class="n">-UserId</span> <span class="s1">'LAB\gmsa-certrpt$'</span> <span class="n">-LogonType</span> <span class="n">Password</span>
+<span class="nb">Register-ScheduledTask</span> <span class="n">-TaskName</span> <span class="s1">'Lab cert report'</span> <span class="n">-TaskPath</span> <span class="s1">'\Lab\'</span> <span class="n">-Action</span> <span class="nv">$action</span> <span class="n">-Trigger</span> <span class="nv">$trigger</span> <span class="n">-Principal</span> <span class="nv">$who</span> <span class="n">-Description</span> <span class="s1">'Daily certificate expiry report'</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>action</td>
+<td>what to run: <code>powershell.exe</code> with <code>-File</code> and the full path to the script</td>
+</tr>
+<tr>
+<td>trigger</td>
+<td>when: daily, weekly, at startup</td>
+</tr>
+<tr>
+<td>principal</td>
+<td>as whom, and how it signs in</td>
+</tr>
+</tbody>
+</table>
+<p>The arguments matter:</p>
+<ul>
+<li><code>-NoProfile</code> stops your personal profile running first (it might not exist for the task's account, or might do something slow).</li>
+<li><code>-NonInteractive</code> makes anything that tries to ask a question fail instead of waiting.</li>
+<li><code>-ExecutionPolicy Bypass</code> for this one run only, if your policy would block the script. Better still, sign the script (Month 3) and leave the policy alone.</li>
+</ul>
+<h3 id="which-account">Which account?</h3>
+<table>
+<thead>
+<tr>
+<th>Account</th>
+<th>Use it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>gMSA</strong> (group managed service account)</td>
+<td>the task needs network or domain rights. Windows looks after its password, so there's nothing to store or rotate by hand</td>
+</tr>
+<tr>
+<td><code>SYSTEM</code></td>
+<td>the task only touches this server and needs full local rights</td>
+</tr>
+<tr>
+<td>a normal user account</td>
+<td>almost never: its password expires, and someone has to type it into the task</td>
+</tr>
+</tbody>
+</table>
+<p>A gMSA's name ends in <code>$</code>, and the task principal uses <code>-LogonType Password</code> (Windows fetches the password from Active Directory for you). Your domain admins create the gMSA and allow the server to use it; you can check it on the server with <code>Test-ADServiceAccount</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Give the task's account only what the script needs. A report that reads certificates doesn't need to be a domain admin. And never use <code>Register-ScheduledTask -User 'LAB\someone' -Password '...'</code>: the password lands in your history and any transcript, and the task breaks the day it changes.</p>
+</div>
+<h3 id="run-it-now-and-check-it">Run it now, and check it</h3>
+<p>You don't have to wait until 6 AM. Start it and look at the result:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Start-ScheduledTask</span> <span class="n">-TaskPath</span> <span class="s1">'\Lab\'</span> <span class="n">-TaskName</span> <span class="s1">'Lab cert report'</span>
+<span class="nb">Get-ScheduledTaskInfo</span> <span class="n">-TaskPath</span> <span class="s1">'\Lab\'</span> <span class="n">-TaskName</span> <span class="s1">'Lab cert report'</span>
+</code></pre></div>
+<p><code>LastTaskResult</code> is the script's <strong>exit code</strong>: <code>0</code> means success. <code>267011</code> means it has never run. Anything else is a failure. Nothing from the script shows in your window: it ran in the background, as a different account. Its log file is how you find out what happened.</p>
+<h3 id="getting-failures-noticed">Getting failures noticed</h3>
+<p>Make the script say clearly when it fails, in ways a monitoring tool can watch:</p>
+<ul>
+<li><strong>An exit code</strong>: <code>exit 1</code> at the end when something failed, so <code>LastTaskResult</code> isn't 0.</li>
+<li><strong>A log line</strong> with <code>FAILED</code> in it (Day 7).</li>
+<li><strong>An event</strong> in the Application log, which most monitoring tools can alert on:</li>
+</ul>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">LabCertReport</span>          <span class="c"># once per server, as admin</span>
+<span class="nb">Write-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">LabCertReport</span> <span class="n">-EventId</span> <span class="n">1001</span> <span class="n">-EntryType</span> <span class="n">Error</span> <span class="n">-Message</span> <span class="s1">'Cert report: LAB-FAKE99 not reached'</span>
+<span class="nb">Get-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">LabCertReport</span> <span class="n">-Newest</span> <span class="n">5</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>schtasks.exe</code> is the old command-line tool for scheduled tasks: <code>schtasks /query /tn "\Lab\Lab cert report"</code>. You'll find it in old batch files. The <code>*-ScheduledTask</code> cmdlets give you objects instead of text.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$action</span>  <span class="p">=</span> <span class="nb">New-ScheduledTaskAction</span> <span class="n">-Execute</span> <span class="s1">'powershell.exe'</span> <span class="n">-Argument</span> <span class="s1">'-NoProfile -NonInteractive -File "C:\Lab\Scripts\day-16-Get-CertDaily.ps1"'</span>
+<span class="nv">$trigger</span> <span class="p">=</span> <span class="nb">New-ScheduledTaskTrigger</span> <span class="n">-Daily</span> <span class="n">-At</span> <span class="n">6</span><span class="p">:</span><span class="n">00AM</span>
+<span class="nv">$who</span>     <span class="p">=</span> <span class="nb">New-ScheduledTaskPrincipal</span> <span class="n">-UserId</span> <span class="s1">'LAB\gmsa-certrpt$'</span> <span class="n">-LogonType</span> <span class="n">Password</span>
+<span class="nb">Register-ScheduledTask</span> <span class="n">-TaskName</span> <span class="s1">'Lab cert report'</span> <span class="n">-TaskPath</span> <span class="s1">'\Lab\'</span> <span class="n">-Action</span> <span class="nv">$action</span> <span class="n">-Trigger</span> <span class="nv">$trigger</span> <span class="n">-Principal</span> <span class="nv">$who</span> <span class="n">-Description</span> <span class="s1">'Daily certificate expiry report'</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ScheduledTask</span> <span class="n">-TaskPath</span> <span class="s1">'\Lab\'</span>
+<span class="nb">Get-ScheduledTaskInfo</span> <span class="n">-TaskPath</span> <span class="s1">'\Lab\'</span> <span class="n">-TaskName</span> <span class="s1">'Lab cert report'</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Start-ScheduledTask</span> <span class="n">-TaskPath</span> <span class="s1">'\Lab\'</span> <span class="n">-TaskName</span> <span class="s1">'Lab cert report'</span>
+<span class="nb">Get-ScheduledTaskInfo</span> <span class="n">-TaskPath</span> <span class="s1">'\Lab\'</span> <span class="n">-TaskName</span> <span class="s1">'Lab cert report'</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">LastRunTime</span><span class="p">,</span> <span class="n">LastTaskResult</span><span class="p">,</span> <span class="n">NextRunTime</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span><span class="p">\</span><span class="n">certdaily</span><span class="p">.</span><span class="n">log</span> <span class="n">-Tail</span> <span class="n">5</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">LabCertReport</span>
+<span class="nb">Write-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">LabCertReport</span> <span class="n">-EventId</span> <span class="n">1001</span> <span class="n">-EntryType</span> <span class="n">Error</span> <span class="n">-Message</span> <span class="s1">'Cert report: LAB-FAKE99 not reached'</span>
+<span class="nb">Get-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">LabCertReport</span> <span class="n">-Newest</span> <span class="n">5</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">TimeGenerated</span><span class="p">,</span> <span class="n">EntryType</span><span class="p">,</span> <span class="n">Message</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 16 example: the daily certificate check, written to run unattended.</span>
+
+<span class="cm">    Never asks for anything. Writes a log line per server to C:\Lab\Logs\certdaily.log</span>
+<span class="cm">    and a CSV report to C:\Lab\Reports. If any server failed or wasn't reached, it</span>
+<span class="cm">    writes an Application event (if the LabCertReport source exists) and ends with</span>
+<span class="cm">    exit code 1, so the scheduled task shows a failure.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$ServerFile</span> <span class="p">=</span> <span class="s1">'C:\Lab\servers.txt'</span><span class="p">,</span>
+    <span class="no">[int]</span><span class="nv">$WarnDays</span> <span class="p">=</span> <span class="n">60</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$LogPath</span> <span class="p">=</span> <span class="s1">'C:\Lab\Logs\certdaily.log'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$ReportFolder</span> <span class="p">=</span> <span class="s1">'C:\Lab\Reports'</span>
+<span class="p">)</span>
+
+<span class="nv">$ErrorActionPreference</span> <span class="p">=</span> <span class="s1">'Stop'</span>      <span class="c"># any unexpected error stops the run, and is logged below</span>
+
+<span class="k">function</span> <span class="nb">Write-Log</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Message</span><span class="p">,</span> <span class="no">[string]</span><span class="nv">$Level</span> <span class="p">=</span> <span class="s1">'INFO'</span><span class="p">)</span>
+    <span class="nb">Add-Content</span> <span class="n">-Path</span> <span class="nv">$LogPath</span> <span class="n">-Value</span> <span class="p">(</span><span class="s1">'{0}  {1,-6}  {2}'</span> <span class="o">-f</span> <span class="p">(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd HH:mm:ss'</span><span class="p">),</span> <span class="nv">$Level</span><span class="p">,</span> <span class="nv">$Message</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="nv">$problems</span> <span class="p">=</span> <span class="n">0</span>
+<span class="k">try</span> <span class="p">{</span>
+    <span class="nb">Write-Log</span> <span class="s2">"Run started as $env:USERNAME"</span>
+    <span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$ServerFile</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="p">}</span>
+
+    <span class="nv">$rows</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">try</span> <span class="p">{</span>
+            <span class="nv">$certs</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">}</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+            <span class="nv">$soon</span>  <span class="p">=</span> <span class="p">@(</span><span class="nv">$certs</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">NotAfter</span> <span class="o">-lt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(</span><span class="nv">$WarnDays</span><span class="p">)</span> <span class="p">})</span>
+            <span class="nv">$state</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$soon</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Fail'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Pass'</span> <span class="p">}</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$soon</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$problems</span><span class="p">++</span> <span class="p">}</span>
+            <span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$soon</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'WARN'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'INFO'</span> <span class="p">})</span> <span class="n">-Message</span> <span class="s2">"${server}: $state, </span><span class="p">$(</span><span class="nv">$soon</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> certificate(s) inside $WarnDays days"</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="nv">$state</span><span class="p">;</span> <span class="n">Soon</span> <span class="p">=</span> <span class="nv">$soon</span><span class="p">.</span><span class="n">Count</span> <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="k">catch</span> <span class="p">{</span>
+            <span class="nv">$problems</span><span class="p">++</span>
+            <span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="n">FAILED</span> <span class="n">-Message</span> <span class="s2">"${server}: not reached. Check the name and WinRM (Test-WSMan $server)."</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="s1">'Not reached'</span><span class="p">;</span> <span class="n">Soon</span> <span class="p">=</span> <span class="s1">''</span> <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="nv">$csv</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$ReportFolder</span> <span class="n">-ChildPath</span> <span class="p">(</span><span class="s1">'certdaily-{0}.csv'</span> <span class="o">-f</span> <span class="p">(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd'</span><span class="p">))</span>
+    <span class="nv">$rows</span> <span class="p">|</span> <span class="nb">Export-Csv</span> <span class="n">-Path</span> <span class="nv">$csv</span> <span class="n">-NoTypeInformation</span>
+    <span class="nb">Write-Log</span> <span class="s2">"Report saved to $csv"</span>
+<span class="p">}</span>
+<span class="k">catch</span> <span class="p">{</span>
+    <span class="nv">$problems</span><span class="p">++</span>
+    <span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="n">FAILED</span> <span class="n">-Message</span> <span class="s2">"Run stopped: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+<span class="p">}</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$problems</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="n">FAILED</span> <span class="n">-Message</span> <span class="s2">"$problems problem(s) found"</span>
+    <span class="k">try</span> <span class="p">{</span> <span class="nb">Write-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">LabCertReport</span> <span class="n">-EventId</span> <span class="n">1001</span> <span class="n">-EntryType</span> <span class="n">Error</span> <span class="n">-Message</span> <span class="s2">"Cert report: $problems problem(s). See $LogPath"</span> <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span> <span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="n">WARN</span> <span class="n">-Message</span> <span class="s1">'Could not write the event: register the LabCertReport source once with New-EventLog.'</span> <span class="p">}</span>
+    <span class="n">exit</span> <span class="n">1</span>
+<span class="p">}</span>
+<span class="nb">Write-Log</span> <span class="s1">'Run finished with no problems'</span>
+<span class="n">exit</span> <span class="n">0</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Running a script on a schedule:</p>
+<ul>
+<li><strong>A scheduled task</strong> on the server, as here: built into Windows, runs even if nobody's signed in, and <code>Get-ScheduledTaskInfo</code> shows the last result.</li>
+<li><strong>A scheduled job</strong> (<code>Register-ScheduledJob</code>): a PowerShell wrapper around the same scheduler that also keeps the output for you to read later with <code>Receive-Job</code>. Windows PowerShell 5.1 only.</li>
+<li><strong>A central tool</strong>: an automation server or your monitoring platform runs the script on a schedule from one place, with its own logs and alerts. Better when many servers run the same job.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Registering the task is itself a script. Keep the <code>Register-ScheduledTask</code> lines in a file, and setting up the same scheduled report on a new server is one command instead of twenty clicks in Task Scheduler.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-16.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Register the task from <strong>Try it</strong>. Check it with <code>Get-ScheduledTask</code>. What does <code>LastTaskResult</code> say before it has ever run?</li>
+<li>Start it with <code>Start-ScheduledTask</code>. Did anything show in your window? Where do you look to see what it did?</li>
+<li>Read <code>Get-ScheduledTaskInfo</code> and the last lines of <code>C:\Lab\Logs\certdaily.log</code>. What was the exit code, and why?</li>
+<li>Register the event source, run the task again, and find the event it wrote in the Application log.</li>
+<li>Read the example script (<code>C:\Lab\Scripts\day-16-Get-CertDaily.ps1</code>) and find every line that makes it safe to run unattended.</li>
+<li>On your lab VM: register a real daily task for a script of yours, run it with <code>Start-ScheduledTask</code>, and check <code>LastTaskResult</code> in Task Scheduler.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why does a scheduled script need <code>-NonInteractive</code> and no <code>Read-Host</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Nobody is there to type. Anything that waits for input hangs forever. <code>-NonInteractive</code> makes it fail straight away instead, so the failure is noticed.</p>
+</details>
+</li>
+<li>
+<p>Why is a gMSA better than a normal user account for a scheduled task?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Windows manages its password, so there's nothing to type into the task, store, or update when it changes, and it can't expire and quietly break the task.</p>
+</details>
+</li>
+<li>
+<p>What does <code>LastTaskResult</code> hold, and what does <code>0</code> mean?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The exit code of the last run. <code>0</code> means it succeeded; anything else (apart from 267011, never run) means a failure.</p>
+</details>
+</li>
+<li>
+<p>Name two ways a scheduled script can make sure a failure gets noticed.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any two of: end with a non-zero exit code, write a log line with FAILED in it, write an event to the Application log that monitoring can alert on.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-16-Get-CertDaily.ps1" download>Download this lesson&rsquo;s example script (day-16-Get-CertDaily.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-16-Get-CertDaily.ps1": "<#\n    Day 16 example: the daily certificate check, written to run unattended.\n\n    Never asks for anything. Writes a log line per server to C:\\Lab\\Logs\\certdaily.log\n    and a CSV report to C:\\Lab\\Reports. If any server failed or wasn't reached, it\n    writes an Application event (if the LabCertReport source exists) and ends with\n    exit code 1, so the scheduled task shows a failure.\n#>\nparam(\n    [string]$ServerFile = 'C:\\Lab\\servers.txt',\n    [int]$WarnDays = 60,\n    [string]$LogPath = 'C:\\Lab\\Logs\\certdaily.log',\n    [string]$ReportFolder = 'C:\\Lab\\Reports'\n)\n\n$ErrorActionPreference = 'Stop'      # any unexpected error stops the run, and is logged below\n\nfunction Write-Log {\n    param([string]$Message, [string]$Level = 'INFO')\n    Add-Content -Path $LogPath -Value ('{0}  {1,-6}  {2}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Level, $Message)\n}\n\n$problems = 0\ntry {\n    Write-Log \"Run started as $env:USERNAME\"\n    $servers = Get-Content -Path $ServerFile | ForEach-Object { $_.Trim() } | Where-Object { $_ }\n\n    $rows = foreach ($server in $servers) {\n        try {\n            $certs = Invoke-Command -ComputerName $server -ScriptBlock { Get-ChildItem -Path Cert:\\LocalMachine\\My } -ErrorAction Stop\n            $soon  = @($certs | Where-Object { $_.NotAfter -lt (Get-Date).AddDays($WarnDays) })\n            $state = if ($soon.Count) { 'Fail' } else { 'Pass' }\n            if ($soon.Count) { $problems++ }\n            Write-Log -Level $(if ($soon.Count) { 'WARN' } else { 'INFO' }) -Message \"${server}: $state, $($soon.Count) certificate(s) inside $WarnDays days\"\n            [pscustomobject]@{ Server = $server; Result = $state; Soon = $soon.Count }\n        }\n        catch {\n            $problems++\n            Write-Log -Level FAILED -Message \"${server}: not reached. Check the name and WinRM (Test-WSMan $server).\"\n            [pscustomobject]@{ Server = $server; Result = 'Not reached'; Soon = '' }\n        }\n    }\n\n    $csv = Join-Path -Path $ReportFolder -ChildPath ('certdaily-{0}.csv' -f (Get-Date -Format 'yyyy-MM-dd'))\n    $rows | Export-Csv -Path $csv -NoTypeInformation\n    Write-Log \"Report saved to $csv\"\n}\ncatch {\n    $problems++\n    Write-Log -Level FAILED -Message \"Run stopped: $($_.Exception.Message)\"\n}\n\nif ($problems) {\n    Write-Log -Level FAILED -Message \"$problems problem(s) found\"\n    try { Write-EventLog -LogName Application -Source LabCertReport -EventId 1001 -EntryType Error -Message \"Cert report: $problems problem(s). See $LogPath\" }\n    catch { Write-Log -Level WARN -Message 'Could not write the event: register the LabCertReport source once with New-EventLog.' }\n    exit 1\n}\nWrite-Log 'Run finished with no problems'\nexit 0\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-15.html"><small>&larr; Previous</small>Day 15: Remoting at scale</a><a class="next" href="day-17.html"><small>Next &rarr;</small>Day 17: Modules</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

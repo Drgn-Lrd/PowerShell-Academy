@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 7: Logging what you changed · PowerShell Academy</title>
+<meta name="description" content="Day 7: Logging what you changed">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-07.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li><li><a href="day-06.html"><span class="day">6</span>Errors, part 2</a></li><li><a href="day-07.html" class="current" aria-current="page"><span class="day">7</span>Logging what you changed</a></li><li><a href="day-08.html"><span class="day">8</span>Files and text</a></li><li><a href="day-09.html"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="day-10.html"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="day-11.html"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="day-12.html"><span class="day">12</span>One setting, many ways</a></li><li><a href="day-13.html"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="day-14.html"><span class="day">14</span>Credentials done right</a></li><li><a href="day-15.html"><span class="day">15</span>Remoting at scale</a></li><li><a href="day-16.html"><span class="day">16</span>Running scripts unattended</a></li><li><a href="day-17.html"><span class="day">17</span>Modules</a></li><li><a href="day-18.html"><span class="day">18</span>REST APIs</a></li><li><a href="day-19.html"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: scheduled certificate expiry report</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 7</div>
+<h1 id="day-7-logging-what-you-changed">Day 7: Logging what you changed</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-07.html">Start the Day 7 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> record what a script did, to whom and when, so you can prove exactly what changed afterwards.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="why-log-at-all">Why log at all</h3>
+<p>When someone asks "what did your script change last Tuesday?", a log is the only honest answer. Memory and red text in a closed window aren't evidence. A log also tells the next person what <em>didn't</em> happen, like a server that was skipped because it was offline.</p>
+<p>There are two kinds of log, and you'll use both:</p>
+<ul>
+<li>A <strong>transcript</strong> records everything typed and shown in the window. It's easy and catches things you didn't plan for.</li>
+<li><strong>Your own log lines</strong> record the facts you choose, in a fixed layout that's easy to search.</li>
+</ul>
+<h3 id="transcripts">Transcripts</h3>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Start-Transcript</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span><span class="p">\</span><span class="n">change</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span>
+<span class="nb">Stop-Transcript</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span><span class="p">\</span><span class="n">change</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<p>The file starts with a header (who, which computer, when), then every command and its output, then an end time. <code>-Append</code> adds to an existing file instead of replacing it.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A transcript records <strong>everything</strong> shown in the window. If a script prints a password, a connection string or an API key, the transcript keeps it in plain text, often in a folder many people can read. Never print secrets, and treat transcript folders like any other file holding sensitive data: limit who can read them and delete them on a schedule.</p>
+</div>
+<h3 id="your-own-log-lines">Your own log lines</h3>
+<p>A good log line answers the same questions every time, in the same order:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Example</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When</td>
+<td><code>2026-12-19 14:05:11</code></td>
+<td>sorts correctly as text, no AM/PM to misread</td>
+</tr>
+<tr>
+<td>Who</td>
+<td><code>LAB\test</code></td>
+<td>which account made the change</td>
+</tr>
+<tr>
+<td>Where</td>
+<td><code>LAB-WEB01</code></td>
+<td>the exact server, never "the web servers"</td>
+</tr>
+<tr>
+<td>What</td>
+<td><code>web1.config LogLevel</code></td>
+<td>the exact thing changed</td>
+</tr>
+<tr>
+<td>Before and after</td>
+<td><code>Debug -&gt; Info</code></td>
+<td>proves what changed, and what to put back</td>
+</tr>
+<tr>
+<td>Result</td>
+<td><code>OK</code> or <code>FAILED</code></td>
+<td>so you can search for problems</td>
+</tr>
+</tbody>
+</table>
+<p>Put that in a small function so every line has the same layout:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Write-Log</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Message</span><span class="p">,</span>
+        <span class="p">[</span><span class="k">ValidateSet</span><span class="p">(</span><span class="s1">'INFO'</span><span class="p">,</span> <span class="s1">'CHANGE'</span><span class="p">,</span> <span class="s1">'WARN'</span><span class="p">,</span> <span class="s1">'FAILED'</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Level</span> <span class="p">=</span> <span class="s1">'INFO'</span><span class="p">,</span>
+        <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\Logs\changes.log'</span>
+    <span class="p">)</span>
+    <span class="nv">$when</span> <span class="p">=</span> <span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd HH:mm:ss'</span>
+    <span class="nv">$line</span> <span class="p">=</span> <span class="s1">'{0}  {1,-6}  {2}  {3}  {4}'</span> <span class="o">-f</span> <span class="nv">$when</span><span class="p">,</span> <span class="nv">$Level</span><span class="p">,</span> <span class="nv">$env:USERNAME</span><span class="p">,</span> <span class="nv">$env:COMPUTERNAME</span><span class="p">,</span> <span class="nv">$Message</span>
+    <span class="nb">Add-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Value</span> <span class="nv">$line</span>
+<span class="p">}</span>
+
+<span class="nb">Write-Log</span> <span class="n">-Message</span> <span class="s1">'Script started'</span>
+<span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="n">CHANGE</span> <span class="n">-Message</span> <span class="s1">'web1.config LogLevel: Debug -&gt; Info'</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span><span class="p">\</span><span class="n">changes</span><span class="p">.</span><span class="n">log</span>
+</code></pre></div>
+<p><code>{1,-6}</code> pads the level to 6 characters, so the columns line up and the file is easy to read.</p>
+<h3 id="read-before-change-read-after">Read before, change, read after</h3>
+<p>The "before" in a log line must come from the thing itself, read just before the change, not from what you think it was. The "after" must come from reading it back, not from what you meant to write. If after doesn't match what you wanted, log <code>FAILED</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$file</span>   <span class="p">=</span> <span class="s1">'C:\Lab\Config\web2.config'</span>
+<span class="nv">$before</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="nv">$file</span> <span class="n">-Pattern</span> <span class="s1">'key="Timeout" value="(\d+)"'</span><span class="p">).</span><span class="n">Matches</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">Groups</span><span class="p">[</span><span class="n">1</span><span class="p">].</span><span class="n">Value</span>
+<span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$file</span><span class="p">)</span> <span class="o">-replace</span> <span class="s1">'key="Timeout" value="\d+"'</span><span class="p">,</span> <span class="s1">'key="Timeout" value="45"'</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="nv">$file</span>
+<span class="nv">$after</span>  <span class="p">=</span> <span class="p">(</span><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="nv">$file</span> <span class="n">-Pattern</span> <span class="s1">'key="Timeout" value="(\d+)"'</span><span class="p">).</span><span class="n">Matches</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">Groups</span><span class="p">[</span><span class="n">1</span><span class="p">].</span><span class="n">Value</span>
+<span class="s2">"Timeout: $before -&gt; $after"</span>
+</code></pre></div>
+<p>Day 9 explains the pattern in the middle. For now, read it as "find the Timeout value".</p>
+<h3 id="using-the-log-to-answer-questions">Using the log to answer questions</h3>
+<p>Because every line has the same layout, <code>Select-String</code> finds what you need:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span><span class="p">\</span><span class="n">changes</span><span class="p">.</span><span class="n">log</span> <span class="n">-Pattern</span> <span class="s1">'CHANGE'</span>
+<span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span><span class="p">\</span><span class="n">changes</span><span class="p">.</span><span class="n">log</span> <span class="n">-Pattern</span> <span class="s1">'FAILED'</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>You'll see <code>Out-File -Append</code> and <code>&gt;&gt;</code> used for logs too. <code>Add-Content</code> is clearer, and on Windows PowerShell 5.1 it doesn't switch the file to UTF-16 the way <code>&gt;&gt;</code> and <code>Out-File</code> do (Day 8 explains why that matters).</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Start-Transcript</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span><span class="p">\</span><span class="k">try</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">Get-Date</span>
+<span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">W32Time</span>
+<span class="nb">Stop-Transcript</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span><span class="p">\</span><span class="k">try</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Write-Log</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Message</span><span class="p">,</span>
+        <span class="p">[</span><span class="k">ValidateSet</span><span class="p">(</span><span class="s1">'INFO'</span><span class="p">,</span> <span class="s1">'CHANGE'</span><span class="p">,</span> <span class="s1">'WARN'</span><span class="p">,</span> <span class="s1">'FAILED'</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Level</span> <span class="p">=</span> <span class="s1">'INFO'</span><span class="p">,</span>
+        <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\Logs\changes.log'</span>
+    <span class="p">)</span>
+    <span class="nv">$line</span> <span class="p">=</span> <span class="s1">'{0}  {1,-6}  {2}  {3}  {4}'</span> <span class="o">-f</span> <span class="p">(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd HH:mm:ss'</span><span class="p">),</span> <span class="nv">$Level</span><span class="p">,</span> <span class="nv">$env:USERNAME</span><span class="p">,</span> <span class="nv">$env:COMPUTERNAME</span><span class="p">,</span> <span class="nv">$Message</span>
+    <span class="nb">Add-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Value</span> <span class="nv">$line</span>
+<span class="p">}</span>
+<span class="nb">Write-Log</span> <span class="n">-Message</span> <span class="s1">'Practice run started'</span>
+<span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="n">CHANGE</span> <span class="n">-Message</span> <span class="s1">'web1.config LogLevel: Debug -&gt; Info'</span>
+<span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="n">FAILED</span> <span class="n">-Message</span> <span class="s1">'web9.config: file not found, nothing changed'</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span><span class="p">\</span><span class="n">changes</span><span class="p">.</span><span class="n">log</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span><span class="p">\</span><span class="n">changes</span><span class="p">.</span><span class="n">log</span> <span class="n">-Pattern</span> <span class="s1">'FAILED'</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 7 example: change one setting in a config file and log it.</span>
+
+<span class="cm">    Changes the Timeout value in a config file, and writes a log line with</span>
+<span class="cm">    the value read before the change and the value read back after it.</span>
+<span class="cm">    Run it with -WhatIf first to see what it would do.</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$_</span> <span class="n">-PathType</span> <span class="n">Leaf</span> <span class="p">})]</span>
+    <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\Config\web2.config'</span><span class="p">,</span>
+
+    <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">5</span><span class="p">,</span> <span class="n">300</span><span class="p">)]</span>
+    <span class="no">[int]</span><span class="nv">$Timeout</span> <span class="p">=</span> <span class="n">45</span><span class="p">,</span>
+
+    <span class="no">[string]</span><span class="nv">$LogPath</span> <span class="p">=</span> <span class="s1">'C:\Lab\Logs\changes.log'</span>
+<span class="p">)</span>
+
+<span class="k">function</span> <span class="nb">Write-Log</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Message</span><span class="p">,</span> <span class="no">[string]</span><span class="nv">$Level</span> <span class="p">=</span> <span class="s1">'INFO'</span><span class="p">)</span>
+    <span class="nv">$line</span> <span class="p">=</span> <span class="s1">'{0}  {1,-6}  {2}  {3}  {4}'</span> <span class="o">-f</span> <span class="p">(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd HH:mm:ss'</span><span class="p">),</span> <span class="nv">$Level</span><span class="p">,</span> <span class="nv">$env:USERNAME</span><span class="p">,</span> <span class="nv">$env:COMPUTERNAME</span><span class="p">,</span> <span class="nv">$Message</span>
+    <span class="nb">Add-Content</span> <span class="n">-Path</span> <span class="nv">$LogPath</span> <span class="n">-Value</span> <span class="nv">$line</span>
+<span class="p">}</span>
+
+<span class="nv">$pattern</span> <span class="p">=</span> <span class="s1">'key="Timeout" value="(\d+)"'</span>
+<span class="nv">$name</span>    <span class="p">=</span> <span class="nb">Split-Path</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Leaf</span>
+
+<span class="c"># 1. Read the value as it is now.</span>
+<span class="nv">$hit</span> <span class="p">=</span> <span class="nb">Select-String</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Pattern</span> <span class="nv">$pattern</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$hit</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="n">FAILED</span> <span class="n">-Message</span> <span class="s2">"${name}: no Timeout setting found, nothing changed"</span>
+    <span class="k">throw</span> <span class="s2">"$name has no Timeout setting. Nothing was changed."</span>
+<span class="p">}</span>
+<span class="nv">$before</span> <span class="p">=</span> <span class="nv">$hit</span><span class="p">.</span><span class="n">Matches</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">Groups</span><span class="p">[</span><span class="n">1</span><span class="p">].</span><span class="n">Value</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$before</span> <span class="o">-eq</span> <span class="s2">"$Timeout"</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Write-Log</span> <span class="n">-Message</span> <span class="s2">"${name}: Timeout is already $Timeout, nothing to do"</span>
+    <span class="s2">"Timeout is already $Timeout in $name."</span>
+    <span class="k">return</span>
+<span class="p">}</span>
+
+<span class="c"># 2. Change it, unless this is a -WhatIf run.</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$Path</span><span class="p">,</span> <span class="s2">"Set Timeout from $before to $Timeout"</span><span class="p">))</span> <span class="p">{</span>
+    <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span><span class="p">)</span> <span class="o">-replace</span> <span class="nv">$pattern</span><span class="p">,</span> <span class="s2">"key=""Timeout"" value=""$Timeout"""</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span>
+
+    <span class="c"># 3. Read it back, and log what is really there now.</span>
+    <span class="nv">$after</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Pattern</span> <span class="nv">$pattern</span><span class="p">).</span><span class="n">Matches</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">Groups</span><span class="p">[</span><span class="n">1</span><span class="p">].</span><span class="n">Value</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$after</span> <span class="o">-eq</span> <span class="s2">"$Timeout"</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="n">CHANGE</span> <span class="n">-Message</span> <span class="s2">"${name}: Timeout $before -&gt; $after"</span>
+        <span class="s2">"Changed Timeout in $name from $before to $after. Logged in $LogPath."</span>
+    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+        <span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="n">FAILED</span> <span class="n">-Message</span> <span class="s2">"${name}: Timeout should be $Timeout but reads $after"</span>
+        <span class="nb">Write-Warning</span> <span class="s2">"Timeout in $name reads $after after the change. Check the file."</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<ul>
+<li><strong>A transcript</strong>: one line to start, and it catches everything, but it's long and hard to search, and it keeps anything that was shown, secrets included.</li>
+<li><strong>Your own log lines</strong>: you write each one, but they're short, the same every time, and you choose what goes in.</li>
+</ul>
+<p>Most change scripts use both: a transcript for "what happened in that window", and log lines for "what changed".</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Name logs with the date (<code>changes-2026-12-19.log</code>) and keep them in one folder, so a scheduled clean-up can delete the old ones. <code>Get-Date -Format 'yyyy-MM-dd'</code> gives you the date part.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-07.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the transcript block from <strong>Try it</strong>. Find the header, your commands and the end time in the file.</li>
+<li>Define <code>Write-Log</code> and write three lines: one INFO, one CHANGE and one FAILED. Use <code>Select-String</code> to find only the FAILED line.</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-07-Set-ConfigTimeout.ps1</code>) with <code>-WhatIf</code>, then without it. Read the log line it wrote.</li>
+<li>Run the example script a second time with the same <code>-Timeout</code>. What does it log this time, and why is that useful?</li>
+<li>Run it with <code>-Timeout 120</code>. Using only the log, write down every value Timeout has had since you started.</li>
+<li>On your lab VM: add <code>Write-Log</code> to your capstone so every server it skips is logged with its exact name.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why should the "before" value in a log line be read from the file just before the change?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Because that's the only way to know what it really was. A value you remember or assume could be wrong, and then the log can't be trusted to put things back.</p>
+</details>
+</li>
+<li>
+<p>What does a transcript record, and what's the risk?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Everything typed and shown in the window. If a secret is ever shown, the transcript keeps it in plain text.</p>
+</details>
+</li>
+<li>
+<p>Why use <code>yyyy-MM-dd HH:mm:ss</code> for the time in a log line?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It sorts correctly as text and has no AM/PM to misread, so lines from different days and logs line up.</p>
+</details>
+</li>
+<li>
+<p>Name four things a good change log line holds.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any four of: when, who, which server, what was changed, the value before and after, and the result.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-07-Set-ConfigTimeout.ps1" download>Download this lesson&rsquo;s example script (day-07-Set-ConfigTimeout.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-07-Set-ConfigTimeout.ps1": "<#\n    Day 7 example: change one setting in a config file and log it.\n\n    Changes the Timeout value in a config file, and writes a log line with\n    the value read before the change and the value read back after it.\n    Run it with -WhatIf first to see what it would do.\n#>\n[CmdletBinding(SupportsShouldProcess)]\nparam(\n    [ValidateScript({ Test-Path -Path $_ -PathType Leaf })]\n    [string]$Path = 'C:\\Lab\\Config\\web2.config',\n\n    [ValidateRange(5, 300)]\n    [int]$Timeout = 45,\n\n    [string]$LogPath = 'C:\\Lab\\Logs\\changes.log'\n)\n\nfunction Write-Log {\n    param([string]$Message, [string]$Level = 'INFO')\n    $line = '{0}  {1,-6}  {2}  {3}  {4}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Level, $env:USERNAME, $env:COMPUTERNAME, $Message\n    Add-Content -Path $LogPath -Value $line\n}\n\n$pattern = 'key=\"Timeout\" value=\"(\\d+)\"'\n$name    = Split-Path -Path $Path -Leaf\n\n# 1. Read the value as it is now.\n$hit = Select-String -Path $Path -Pattern $pattern\nif (-not $hit) {\n    Write-Log -Level FAILED -Message \"${name}: no Timeout setting found, nothing changed\"\n    throw \"$name has no Timeout setting. Nothing was changed.\"\n}\n$before = $hit.Matches[0].Groups[1].Value\n\nif ($before -eq \"$Timeout\") {\n    Write-Log -Message \"${name}: Timeout is already $Timeout, nothing to do\"\n    \"Timeout is already $Timeout in $name.\"\n    return\n}\n\n# 2. Change it, unless this is a -WhatIf run.\nif ($PSCmdlet.ShouldProcess($Path, \"Set Timeout from $before to $Timeout\")) {\n    (Get-Content -Path $Path) -replace $pattern, \"key=\"\"Timeout\"\" value=\"\"$Timeout\"\"\" | Set-Content -Path $Path\n\n    # 3. Read it back, and log what is really there now.\n    $after = (Select-String -Path $Path -Pattern $pattern).Matches[0].Groups[1].Value\n    if ($after -eq \"$Timeout\") {\n        Write-Log -Level CHANGE -Message \"${name}: Timeout $before -> $after\"\n        \"Changed Timeout in $name from $before to $after. Logged in $LogPath.\"\n    } else {\n        Write-Log -Level FAILED -Message \"${name}: Timeout should be $Timeout but reads $after\"\n        Write-Warning \"Timeout in $name reads $after after the change. Check the file.\"\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-06.html"><small>&larr; Previous</small>Day 6: Errors, part 2</a><a class="next" href="day-08.html"><small>Next &rarr;</small>Day 8: Files and text</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

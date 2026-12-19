@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 13: Scripts that change things safely · PowerShell Academy</title>
+<meta name="description" content="Day 13: Scripts that change things safely">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-13.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li><li><a href="day-06.html"><span class="day">6</span>Errors, part 2</a></li><li><a href="day-07.html"><span class="day">7</span>Logging what you changed</a></li><li><a href="day-08.html"><span class="day">8</span>Files and text</a></li><li><a href="day-09.html"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="day-10.html"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="day-11.html"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="day-12.html"><span class="day">12</span>One setting, many ways</a></li><li><a href="day-13.html" class="current" aria-current="page"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="day-14.html"><span class="day">14</span>Credentials done right</a></li><li><a href="day-15.html"><span class="day">15</span>Remoting at scale</a></li><li><a href="day-16.html"><span class="day">16</span>Running scripts unattended</a></li><li><a href="day-17.html"><span class="day">17</span>Modules</a></li><li><a href="day-18.html"><span class="day">18</span>REST APIs</a></li><li><a href="day-19.html"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: scheduled certificate expiry report</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 13</div>
+<h1 id="day-13-scripts-that-change-things-safely">Day 13: Scripts that change things safely</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-13.html">Start the Day 13 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> write a change script that backs up first, changes, reads back to verify, rolls everything back if any check fails, and restarts only what needs it.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-pattern">The pattern</h3>
+<p>Every script that changes something on a server should follow the same five steps:</p>
+<ol>
+<li><strong>Check</strong> everything first: the files exist, the old value is really there, the new value is sane. Change nothing until every check passes.</li>
+<li><strong>Back up</strong> each thing before you touch it.</li>
+<li><strong>Change</strong> it.</li>
+<li><strong>Verify</strong> by reading it back, not by trusting that the change worked.</li>
+<li>If any verify fails, <strong>roll back</strong> everything from the backups, and say so loudly. Only if every verify passes, <strong>restart</strong> what needs it.</li>
+</ol>
+<p>And <code>-WhatIf</code> (Day 3) for all of it, so the person running it can see the plan first.</p>
+<h3 id="why-bother-when-hand-editing-works">Why bother, when hand-editing works?</h3>
+<p>Picture moving an app to a new database server: the server name sits in three config files. By hand, that's open, find, change, save, three times, with a typo or a missed file waiting to happen. Nobody checks the result, and if the second file goes wrong there's no clean way back.</p>
+<p>A script does the same three files in the same way every time, proves each one changed, leaves backups, and writes a log line for each file (Day 7). The more files and servers, the bigger the gap.</p>
+<h3 id="back-up-first">Back up first</h3>
+<p>Put the backup next to the file with a date in its name, so it's easy to find and can't overwrite an older one:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$file</span>   <span class="p">=</span> <span class="s1">'C:\Lab\Config\web1.config'</span>
+<span class="nv">$stamp</span>  <span class="p">=</span> <span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyyMMdd-HHmmss'</span>
+<span class="nv">$backup</span> <span class="p">=</span> <span class="s2">"$file.$stamp.bak"</span>
+<span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="nv">$file</span> <span class="n">-Destination</span> <span class="nv">$backup</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span> <span class="n">-Filter</span> <span class="s1">'web1.config*'</span>
+</code></pre></div>
+<h3 id="verify-by-reading-back">Verify by reading back</h3>
+<p>After the change, read the value back from the file and compare it with what you wanted. Also check the old value is gone:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$xml</span> <span class="p">=</span> <span class="no">[xml]</span><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$file</span> <span class="n">-Raw</span><span class="p">)</span>
+<span class="nv">$now</span> <span class="p">=</span> <span class="nv">$xml</span><span class="p">.</span><span class="n">SelectSingleNode</span><span class="p">(</span><span class="s2">"//add[@key='SqlServer']"</span><span class="p">).</span><span class="n">value</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$now</span> <span class="o">-ne</span> <span class="s1">'LAB-SQL02'</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"Verify failed: SqlServer is $now"</span> <span class="p">}</span>
+</code></pre></div>
+<h3 id="roll-back-on-any-error">Roll back on any error</h3>
+<p>Wrap the change in <code>try</code>/<code>catch</code> (Day 6). Keep a list of the files you've changed so far. If anything fails, put each one back from its backup:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$changed</span> <span class="p">=</span> <span class="p">@()</span>
+<span class="k">try</span> <span class="p">{</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$f</span> <span class="k">in</span> <span class="s1">'C:\Lab\Config\web1.config'</span><span class="p">,</span> <span class="s1">'C:\Lab\Config\nope.config'</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="nv">$f</span> <span class="n">-Destination</span> <span class="s2">"$f.bak"</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+        <span class="nv">$changed</span> <span class="p">+=</span> <span class="nv">$f</span>
+        <span class="s1">'changing '</span> <span class="p">+</span> <span class="nv">$f</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="k">catch</span> <span class="p">{</span>
+    <span class="s2">"Failed: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2"> Rolling back </span><span class="p">$(</span><span class="nv">$changed</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> file(s)."</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$f</span> <span class="k">in</span> <span class="nv">$changed</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="s2">"$f.bak"</span> <span class="n">-Destination</span> <span class="nv">$f</span> <span class="n">-Force</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>"All or nothing" matters: an app with two config files pointing at the new server and one pointing at the old is worse than one that wasn't changed at all.</p>
+<h3 id="restart-only-what-needs-it">Restart only what needs it</h3>
+<p>Restart the service that reads the files, once, at the end, and only if something actually changed. Restarting everything "to be safe" causes an outage nobody needed. Some apps notice their own config changes: IIS reloads a site when its <code>web.config</code> changes, so a web app usually needs no restart at all.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Backups of config files hold the same secrets the files do, like connection strings. Keep them in the same protected folder, not in a temp folder or a share, and delete old ones on a schedule.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>copy</code> and <code>cp</code> are <code>Copy-Item</code>. <code>-WhatIf</code> and <code>-Confirm</code> work on <code>Copy-Item</code>, <code>Set-Content</code> and <code>Restart-Service</code> too, so a script that passes <code>-WhatIf</code> down previews every step.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$file</span>   <span class="p">=</span> <span class="s1">'C:\Lab\Config\web1.config'</span>
+<span class="nv">$backup</span> <span class="p">=</span> <span class="s2">"$file.</span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyyMMdd-HHmmss'</span><span class="p">)</span><span class="s2">.bak"</span>
+<span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="nv">$file</span> <span class="n">-Destination</span> <span class="nv">$backup</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span> <span class="n">-Filter</span> <span class="s1">'web1.config*'</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Length</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$changed</span> <span class="p">=</span> <span class="p">@()</span>
+<span class="k">try</span> <span class="p">{</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$f</span> <span class="k">in</span> <span class="s1">'C:\Lab\Config\web1.config'</span><span class="p">,</span> <span class="s1">'C:\Lab\Config\nope.config'</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="nv">$f</span> <span class="n">-Destination</span> <span class="s2">"$f.bak"</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+        <span class="nv">$changed</span> <span class="p">+=</span> <span class="nv">$f</span>
+        <span class="s2">"backed up $f"</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="k">catch</span> <span class="p">{</span>
+    <span class="s2">"Failed: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+    <span class="s2">"Rolling back </span><span class="p">$(</span><span class="nv">$changed</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> file(s)"</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$f</span> <span class="k">in</span> <span class="nv">$changed</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="s2">"$f.bak"</span> <span class="n">-Destination</span> <span class="nv">$f</span> <span class="n">-Force</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Restart-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span> <span class="n">-WhatIf</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 13 example: move an app to a new database server, safely.</span>
+
+<span class="cm">    Changes the SqlServer setting (and the matching Server= in the connection</span>
+<span class="cm">    string) in every config file given, with backups, read-back checks and an</span>
+<span class="cm">    all-or-nothing rollback. Logs every step. Supports -WhatIf.</span>
+
+<span class="cm">    Example:</span>
+<span class="cm">        .\day-13-Move-AppDatabase.ps1 -WhatIf</span>
+<span class="cm">        .\day-13-Move-AppDatabase.ps1 -RestartService W3SVC</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string[]]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'C:\Lab\Config\web1.config'</span><span class="p">,</span> <span class="s1">'C:\Lab\Config\web2.config'</span><span class="p">,</span> <span class="s1">'C:\Lab\Config\web3.config'</span><span class="p">),</span>
+    <span class="no">[string]</span><span class="nv">$OldServer</span> <span class="p">=</span> <span class="s1">'LAB-SQL01'</span><span class="p">,</span>
+    <span class="p">[</span><span class="k">ValidatePattern</span><span class="p">(</span><span class="s1">'^LAB-SQL\d{2}$'</span><span class="p">)]</span>
+    <span class="no">[string]</span><span class="nv">$NewServer</span> <span class="p">=</span> <span class="s1">'LAB-SQL02'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$RestartService</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$LogPath</span> <span class="p">=</span> <span class="s1">'C:\Lab\Logs\changes.log'</span>
+<span class="p">)</span>
+
+<span class="k">function</span> <span class="nb">Write-Log</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Message</span><span class="p">,</span> <span class="no">[string]</span><span class="nv">$Level</span> <span class="p">=</span> <span class="s1">'INFO'</span><span class="p">)</span>
+    <span class="nv">$line</span> <span class="p">=</span> <span class="s1">'{0}  {1,-6}  {2}  {3}  {4}'</span> <span class="o">-f</span> <span class="p">(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd HH:mm:ss'</span><span class="p">),</span> <span class="nv">$Level</span><span class="p">,</span> <span class="nv">$env:USERNAME</span><span class="p">,</span> <span class="nv">$env:COMPUTERNAME</span><span class="p">,</span> <span class="nv">$Message</span>
+    <span class="nb">Add-Content</span> <span class="n">-Path</span> <span class="nv">$LogPath</span> <span class="n">-Value</span> <span class="nv">$line</span>
+<span class="p">}</span>
+<span class="k">function</span> <span class="nb">Get-SqlServerSetting</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$File</span><span class="p">)</span>
+    <span class="nv">$xml</span> <span class="p">=</span> <span class="no">[xml]</span><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$File</span> <span class="n">-Raw</span><span class="p">)</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Setting</span> <span class="p">=</span> <span class="nv">$xml</span><span class="p">.</span><span class="n">SelectSingleNode</span><span class="p">(</span><span class="s2">"//appSettings/add[@key='SqlServer']"</span><span class="p">).</span><span class="n">value</span>
+        <span class="n">ConnStr</span> <span class="p">=</span> <span class="nv">$xml</span><span class="p">.</span><span class="n">SelectSingleNode</span><span class="p">(</span><span class="s2">"//connectionStrings/add[@name='Main']"</span><span class="p">).</span><span class="n">connectionString</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># ---- 1. Check everything before changing anything ----</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$f</span> <span class="k">in</span> <span class="nv">$Path</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$f</span> <span class="n">-PathType</span> <span class="n">Leaf</span><span class="p">))</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"Pre-check: $f doesn't exist. Nothing was changed."</span> <span class="p">}</span>
+<span class="p">}</span>
+<span class="nv">$todo</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$f</span> <span class="k">in</span> <span class="nv">$Path</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$now</span> <span class="p">=</span> <span class="nb">Get-SqlServerSetting</span> <span class="o">-File</span> <span class="nv">$f</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$now</span><span class="p">.</span><span class="n">Setting</span> <span class="o">-eq</span> <span class="nv">$NewServer</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Write-Log</span> <span class="s2">"</span><span class="p">$(</span><span class="nb">Split-Path</span> <span class="nv">$f</span> <span class="n">-Leaf</span><span class="p">)</span><span class="s2">: already on $NewServer"</span><span class="p">;</span> <span class="k">continue</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$now</span><span class="p">.</span><span class="n">Setting</span> <span class="o">-ne</span> <span class="nv">$OldServer</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"Pre-check: $f points at </span><span class="p">$(</span><span class="nv">$now</span><span class="p">.</span><span class="n">Setting</span><span class="p">)</span><span class="s2">, not $OldServer. Nothing was changed."</span> <span class="p">}</span>
+    <span class="nv">$f</span>
+<span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$todo</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"Every file already points at $NewServer. Nothing to do."</span><span class="p">;</span> <span class="k">return</span> <span class="p">}</span>
+
+<span class="c"># ---- 2 to 4. Back up, change, verify: all or nothing ----</span>
+<span class="nv">$stamp</span> <span class="p">=</span> <span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyyMMdd-HHmmss'</span>
+<span class="nv">$done</span>  <span class="p">=</span> <span class="p">@()</span>
+<span class="k">try</span> <span class="p">{</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$f</span> <span class="k">in</span> <span class="nv">$todo</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$name</span> <span class="p">=</span> <span class="nb">Split-Path</span> <span class="n">-Path</span> <span class="nv">$f</span> <span class="n">-Leaf</span>
+        <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$f</span><span class="p">,</span> <span class="s2">"Change SqlServer from $OldServer to $NewServer"</span><span class="p">))</span> <span class="p">{</span> <span class="k">continue</span> <span class="p">}</span>
+
+        <span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="nv">$f</span> <span class="n">-Destination</span> <span class="s2">"$f.$stamp.bak"</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+        <span class="nv">$done</span> <span class="p">+=</span> <span class="nv">$f</span>
+
+        <span class="nv">$xml</span> <span class="p">=</span> <span class="no">[xml]</span><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$f</span> <span class="n">-Raw</span><span class="p">)</span>
+        <span class="nv">$xml</span><span class="p">.</span><span class="n">SelectSingleNode</span><span class="p">(</span><span class="s2">"//appSettings/add[@key='SqlServer']"</span><span class="p">).</span><span class="n">value</span> <span class="p">=</span> <span class="nv">$NewServer</span>
+        <span class="nv">$cs</span> <span class="p">=</span> <span class="nv">$xml</span><span class="p">.</span><span class="n">SelectSingleNode</span><span class="p">(</span><span class="s2">"//connectionStrings/add[@name='Main']"</span><span class="p">)</span>
+        <span class="nv">$cs</span><span class="p">.</span><span class="n">connectionString</span> <span class="p">=</span> <span class="nv">$cs</span><span class="p">.</span><span class="n">connectionString</span> <span class="o">-replace</span> <span class="s2">"Server=$OldServer;"</span><span class="p">,</span> <span class="s2">"Server=$NewServer;"</span>
+        <span class="nv">$xml</span><span class="p">.</span><span class="n">Save</span><span class="p">(</span><span class="nv">$f</span><span class="p">)</span>
+
+        <span class="nv">$check</span> <span class="p">=</span> <span class="nb">Get-SqlServerSetting</span> <span class="o">-File</span> <span class="nv">$f</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$check</span><span class="p">.</span><span class="n">Setting</span> <span class="o">-ne</span> <span class="nv">$NewServer</span> <span class="o">-or</span> <span class="nv">$check</span><span class="p">.</span><span class="n">ConnStr</span> <span class="o">-notmatch</span> <span class="s2">"Server=$NewServer;"</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">throw</span> <span class="s2">"Verify failed on ${name}: SqlServer reads </span><span class="p">$(</span><span class="nv">$check</span><span class="p">.</span><span class="n">Setting</span><span class="p">)</span><span class="s2">"</span>
+        <span class="p">}</span>
+        <span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="n">CHANGE</span> <span class="n">-Message</span> <span class="s2">"${name}: SqlServer $OldServer -&gt; $NewServer (backup $name.$stamp.bak)"</span>
+        <span class="s2">"Changed $name"</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="k">catch</span> <span class="p">{</span>
+    <span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="n">FAILED</span> <span class="n">-Message</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2"> Rolling back </span><span class="p">$(</span><span class="nv">$done</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> file(s)."</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$f</span> <span class="k">in</span> <span class="nv">$done</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="s2">"$f.$stamp.bak"</span> <span class="n">-Destination</span> <span class="nv">$f</span> <span class="n">-Force</span> <span class="p">}</span>
+    <span class="nb">Write-Warning</span> <span class="s2">"Stopped and rolled back </span><span class="p">$(</span><span class="nv">$done</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> file(s): </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+    <span class="k">return</span>
+<span class="p">}</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$WhatIfPreference</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Preview only: nothing was changed.'</span><span class="p">;</span> <span class="k">return</span> <span class="p">}</span>
+
+<span class="c"># ---- 5. Restart only what needs it, once, and only if something changed ----</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$done</span> <span class="o">-and</span> <span class="nv">$RestartService</span> <span class="o">-and</span> <span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$RestartService</span><span class="p">,</span> <span class="s1">'Restart service'</span><span class="p">))</span> <span class="p">{</span>
+    <span class="nb">Restart-Service</span> <span class="n">-Name</span> <span class="nv">$RestartService</span>
+    <span class="nb">Write-Log</span> <span class="n">-Level</span> <span class="n">CHANGE</span> <span class="n">-Message</span> <span class="s2">"Restarted $RestartService after changing </span><span class="p">$(</span><span class="nv">$done</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> file(s)"</span>
+<span class="p">}</span>
+<span class="s2">"Done: </span><span class="p">$(</span><span class="nv">$done</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> file(s) changed. See $LogPath."</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Getting back to how things were:</p>
+<ul>
+<li><strong>Backup copies</strong> next to each file, as here: simple, quick to restore, and easy to check by eye.</li>
+<li><strong>Record the old value</strong> in the log and write it back with the same script (<code>-NewServer LAB-SQL01</code>): no extra files, but it only covers the setting you changed.</li>
+<li><strong>Configuration management</strong> (Desired State Configuration, Month 3): you describe how the file should be, and the tool puts it right, so "rollback" is just applying the old description.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>The same script can run on every web server with <code>Invoke-Command -FilePath .\day-13-Move-AppDatabase.ps1 -ComputerName $servers</code>. Run it with <code>-WhatIf</code> first and read every line of the plan.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-13.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Back up <code>web1.config</code> with a dated name, and list the folder to see both files.</li>
+<li>Run the rollback block from <strong>Try it</strong>. Which file failed, and how many were rolled back?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-13-Move-AppDatabase.ps1</code>) with <code>-WhatIf</code>. Read every line: which files would change?</li>
+<li>Run it for real with <code>-RestartService W3SVC</code>. Check each file's <code>SqlServer</code> value and the log.</li>
+<li>Run it a second time. What does it do, and why is that the right answer?</li>
+<li>Break it on purpose: run it with <code>-OldServer LAB-SQL02 -NewServer LAB-SQL03</code> and a <code>-Path</code> that includes <code>C:\Lab\Config\nope.config</code>. What changed? (Nothing, which is the point.)</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why check every file before changing any of them?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So a problem found halfway doesn't leave some files changed and some not. If any check fails, nothing is touched.</p>
+</details>
+</li>
+<li>
+<p>Why read the value back after changing it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Because a write can fail quietly or land in the wrong place. Only reading it back proves the file now holds the new value.</p>
+</details>
+</li>
+<li>
+<p>What does "all or nothing" mean here, and why does it matter?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Either every file is changed and verified, or every changed file is put back. An app with some files on the new server and some on the old is worse than an unchanged one.</p>
+</details>
+</li>
+<li>
+<p>Why restart only once, at the end, and only if something changed?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Every restart is a short outage. Restarting once after all the changes keeps it to one, and skipping it when nothing changed avoids an outage nobody needed.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-13-Move-AppDatabase.ps1" download>Download this lesson&rsquo;s example script (day-13-Move-AppDatabase.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-13-Move-AppDatabase.ps1": "<#\n    Day 13 example: move an app to a new database server, safely.\n\n    Changes the SqlServer setting (and the matching Server= in the connection\n    string) in every config file given, with backups, read-back checks and an\n    all-or-nothing rollback. Logs every step. Supports -WhatIf.\n\n    Example:\n        .\\day-13-Move-AppDatabase.ps1 -WhatIf\n        .\\day-13-Move-AppDatabase.ps1 -RestartService W3SVC\n#>\n[CmdletBinding(SupportsShouldProcess)]\nparam(\n    [string[]]$Path = @('C:\\Lab\\Config\\web1.config', 'C:\\Lab\\Config\\web2.config', 'C:\\Lab\\Config\\web3.config'),\n    [string]$OldServer = 'LAB-SQL01',\n    [ValidatePattern('^LAB-SQL\\d{2}$')]\n    [string]$NewServer = 'LAB-SQL02',\n    [string]$RestartService,\n    [string]$LogPath = 'C:\\Lab\\Logs\\changes.log'\n)\n\nfunction Write-Log {\n    param([string]$Message, [string]$Level = 'INFO')\n    $line = '{0}  {1,-6}  {2}  {3}  {4}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Level, $env:USERNAME, $env:COMPUTERNAME, $Message\n    Add-Content -Path $LogPath -Value $line\n}\nfunction Get-SqlServerSetting {\n    param([string]$File)\n    $xml = [xml](Get-Content -Path $File -Raw)\n    [pscustomobject]@{\n        Setting = $xml.SelectSingleNode(\"//appSettings/add[@key='SqlServer']\").value\n        ConnStr = $xml.SelectSingleNode(\"//connectionStrings/add[@name='Main']\").connectionString\n    }\n}\n\n# ---- 1. Check everything before changing anything ----\nforeach ($f in $Path) {\n    if (-not (Test-Path -Path $f -PathType Leaf)) { throw \"Pre-check: $f doesn't exist. Nothing was changed.\" }\n}\n$todo = foreach ($f in $Path) {\n    $now = Get-SqlServerSetting -File $f\n    if ($now.Setting -eq $NewServer) { Write-Log \"$(Split-Path $f -Leaf): already on $NewServer\"; continue }\n    if ($now.Setting -ne $OldServer) { throw \"Pre-check: $f points at $($now.Setting), not $OldServer. Nothing was changed.\" }\n    $f\n}\nif (-not $todo) { \"Every file already points at $NewServer. Nothing to do.\"; return }\n\n# ---- 2 to 4. Back up, change, verify: all or nothing ----\n$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'\n$done  = @()\ntry {\n    foreach ($f in $todo) {\n        $name = Split-Path -Path $f -Leaf\n        if (-not $PSCmdlet.ShouldProcess($f, \"Change SqlServer from $OldServer to $NewServer\")) { continue }\n\n        Copy-Item -Path $f -Destination \"$f.$stamp.bak\" -ErrorAction Stop\n        $done += $f\n\n        $xml = [xml](Get-Content -Path $f -Raw)\n        $xml.SelectSingleNode(\"//appSettings/add[@key='SqlServer']\").value = $NewServer\n        $cs = $xml.SelectSingleNode(\"//connectionStrings/add[@name='Main']\")\n        $cs.connectionString = $cs.connectionString -replace \"Server=$OldServer;\", \"Server=$NewServer;\"\n        $xml.Save($f)\n\n        $check = Get-SqlServerSetting -File $f\n        if ($check.Setting -ne $NewServer -or $check.ConnStr -notmatch \"Server=$NewServer;\") {\n            throw \"Verify failed on ${name}: SqlServer reads $($check.Setting)\"\n        }\n        Write-Log -Level CHANGE -Message \"${name}: SqlServer $OldServer -> $NewServer (backup $name.$stamp.bak)\"\n        \"Changed $name\"\n    }\n}\ncatch {\n    Write-Log -Level FAILED -Message \"$($_.Exception.Message) Rolling back $($done.Count) file(s).\"\n    foreach ($f in $done) { Copy-Item -Path \"$f.$stamp.bak\" -Destination $f -Force }\n    Write-Warning \"Stopped and rolled back $($done.Count) file(s): $($_.Exception.Message)\"\n    return\n}\n\nif ($WhatIfPreference) { 'Preview only: nothing was changed.'; return }\n\n# ---- 5. Restart only what needs it, once, and only if something changed ----\nif ($done -and $RestartService -and $PSCmdlet.ShouldProcess($RestartService, 'Restart service')) {\n    Restart-Service -Name $RestartService\n    Write-Log -Level CHANGE -Message \"Restarted $RestartService after changing $($done.Count) file(s)\"\n}\n\"Done: $($done.Count) file(s) changed. See $LogPath.\"\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-12.html"><small>&larr; Previous</small>Day 12: One setting, many ways</a><a class="next" href="day-14.html"><small>Next &rarr;</small>Day 14: Credentials done right</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

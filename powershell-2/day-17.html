@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 17: Modules · PowerShell Academy</title>
+<meta name="description" content="Day 17: Modules">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-17.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li><li><a href="day-06.html"><span class="day">6</span>Errors, part 2</a></li><li><a href="day-07.html"><span class="day">7</span>Logging what you changed</a></li><li><a href="day-08.html"><span class="day">8</span>Files and text</a></li><li><a href="day-09.html"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="day-10.html"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="day-11.html"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="day-12.html"><span class="day">12</span>One setting, many ways</a></li><li><a href="day-13.html"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="day-14.html"><span class="day">14</span>Credentials done right</a></li><li><a href="day-15.html"><span class="day">15</span>Remoting at scale</a></li><li><a href="day-16.html"><span class="day">16</span>Running scripts unattended</a></li><li><a href="day-17.html" class="current" aria-current="page"><span class="day">17</span>Modules</a></li><li><a href="day-18.html"><span class="day">18</span>REST APIs</a></li><li><a href="day-19.html"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: scheduled certificate expiry report</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 17</div>
+<h1 id="day-17-modules">Day 17: Modules</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-17.html">Start the Day 17 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> package your functions as a module, with a manifest, so any script or window can load them with one <code>Import-Module</code>.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="why-a-module">Why a module</h3>
+<p>By now you have useful functions: <code>Get-CertReport</code>, <code>Write-Log</code>, <code>ConvertTo-CleanThumbprint</code>. Copying them into the top of every script means fixing a bug in five places. A <strong>module</strong> is one file of functions that any script loads by name:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Import-Module</span> <span class="n">LabCert</span>
+<span class="nb">Get-CertReport</span> <span class="n">-WarnDays</span> <span class="n">60</span>
+</code></pre></div>
+<h3 id="the-simplest-module-a-psm1-file">The simplest module: a .psm1 file</h3>
+<p>A script module is a <code>.psm1</code> file holding functions. Put it in a folder <strong>with the same name</strong>, inside one of the module folders PowerShell searches:</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Who sees it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$HOME\Documents\WindowsPowerShell\Modules</code></td>
+<td>just you</td>
+</tr>
+<tr>
+<td><code>C:\Program Files\WindowsPowerShell\Modules</code></td>
+<td>everyone on this computer</td>
+</tr>
+</tbody>
+</table>
+<p>So a module called <code>LabCert</code> lives at <code>...\Modules\LabCert\LabCert.psm1</code>. <code>$env:PSModulePath</code> lists the folders PowerShell looks in.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$folder</span> <span class="p">=</span> <span class="s2">"$HOME\Documents\WindowsPowerShell\Modules\LabCert"</span>
+<span class="nb">New-Item</span> <span class="n">-Path</span> <span class="nv">$folder</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="s2">"$folder\LabCert.psm1"</span> <span class="n">-Value</span> <span class="sh">@'</span>
+<span class="sh">function Get-CertDaysLeft {</span>
+<span class="sh">    param([Parameter(Mandatory)]$Certificate)</span>
+<span class="sh">    ($Certificate.NotAfter - (Get-Date)).Days</span>
+<span class="sh">}</span>
+<span class="sh">function Get-CertReport {</span>
+<span class="sh">    param([int]$WarnDays = 60)</span>
+<span class="sh">    foreach ($c in Get-ChildItem -Path Cert:\LocalMachine\My) {</span>
+<span class="sh">        $days = Get-CertDaysLeft -Certificate $c</span>
+<span class="sh">        [pscustomobject]@{ Subject = $c.Subject; DaysLeft = $days; Warn = $days -le $WarnDays }</span>
+<span class="sh">    }</span>
+<span class="sh">}</span>
+<span class="sh">Export-ModuleMember -Function Get-CertReport</span>
+<span class="sh">'@</span>
+<span class="nb">Import-Module</span> <span class="n">LabCert</span>
+<span class="nb">Get-Command</span> <span class="n">-Module</span> <span class="n">LabCert</span>
+</code></pre></div>
+<h3 id="public-and-private-functions">Public and private functions</h3>
+<p><code>Export-ModuleMember -Function Get-CertReport</code> shares only <code>Get-CertReport</code>. <code>Get-CertDaysLeft</code> stays <strong>private</strong>: the module's own functions can call it, but nobody else sees it. That lets you change helpers freely without breaking anyone's scripts. Without an <code>Export-ModuleMember</code> line, every function is shared.</p>
+<h3 id="loading-reloading-unloading">Loading, reloading, unloading</h3>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Module</span>                       <span class="c"># what's loaded now</span>
+<span class="nb">Get-Module</span> <span class="n">-ListAvailable</span>        <span class="c"># what could be loaded</span>
+<span class="nb">Import-Module</span> <span class="n">LabCert</span> <span class="n">-Force</span>     <span class="c"># reload after you've edited the .psm1</span>
+<span class="nb">Remove-Module</span> <span class="n">LabCert</span>            <span class="c"># unload</span>
+</code></pre></div>
+<p><code>-Force</code> matters while you're working on a module: without it, <code>Import-Module</code> sees the module is already loaded and does nothing, so you keep running the old code.</p>
+<p>Windows PowerShell also <strong>auto-loads</strong> modules from those folders the first time you use one of their commands, so in day-to-day use you often don't need <code>Import-Module</code> at all.</p>
+<h3 id="the-manifest-a-psd1-file">The manifest: a .psd1 file</h3>
+<p>A <strong>manifest</strong> describes the module: its version, author, what it needs, and what it exports. <code>New-ModuleManifest</code> writes one:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-ModuleManifest</span> <span class="n">-Path</span> <span class="s2">"$HOME\Documents\WindowsPowerShell\Modules\LabCert\LabCert.psd1"</span> <span class="p">`</span>
+    <span class="n">-RootModule</span> <span class="s1">'LabCert.psm1'</span> <span class="n">-ModuleVersion</span> <span class="s1">'1.0.0'</span> <span class="n">-Author</span> <span class="s1">'Lab Team'</span> <span class="p">`</span>
+    <span class="n">-Description</span> <span class="s1">'Certificate reports for lab servers'</span> <span class="n">-FunctionsToExport</span> <span class="s1">'Get-CertReport'</span>
+<span class="nb">Test-ModuleManifest</span> <span class="n">-Path</span> <span class="s2">"$HOME\Documents\WindowsPowerShell\Modules\LabCert\LabCert.psd1"</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RootModule</code></td>
+<td>the <code>.psm1</code> that holds the code</td>
+</tr>
+<tr>
+<td><code>ModuleVersion</code></td>
+<td>lets you see which version a server has, and change it when you change the code</td>
+</tr>
+<tr>
+<td><code>FunctionsToExport</code></td>
+<td>the public functions, listed by name (faster to load than <code>*</code>)</td>
+</tr>
+<tr>
+<td><code>Description</code>, <code>Author</code></td>
+<td>the next person knows what it is and who to ask</td>
+</tr>
+</tbody>
+</table>
+<p>With a manifest, <code>Import-Module LabCert</code> loads the <code>.psd1</code>, which loads the <code>.psm1</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A module in <code>C:\Program Files\WindowsPowerShell\Modules</code> runs for everyone who uses it, admins included. Only admins should be able to write to it, and a module put there should be reviewed like any other code that runs as admin. Month 3 covers signing modules so changes can't slip in unnoticed.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>ipmo</code> is <code>Import-Module</code>, <code>gmo</code> is <code>Get-Module</code>, and <code>rmo</code> is <code>Remove-Module</code>. You'll also see <code>using module LabCert</code> at the top of scripts that use classes from a module; for functions, <code>Import-Module</code> is what you need.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$folder</span> <span class="p">=</span> <span class="s2">"$HOME\Documents\WindowsPowerShell\Modules\LabCert"</span>
+<span class="nb">New-Item</span> <span class="n">-Path</span> <span class="nv">$folder</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="s2">"$folder\LabCert.psm1"</span> <span class="n">-Value</span> <span class="sh">@'</span>
+<span class="sh">function Get-CertDaysLeft {</span>
+<span class="sh">    param([Parameter(Mandatory)]$Certificate)</span>
+<span class="sh">    ($Certificate.NotAfter - (Get-Date)).Days</span>
+<span class="sh">}</span>
+<span class="sh">function Get-CertReport {</span>
+<span class="sh">    param([int]$WarnDays = 60)</span>
+<span class="sh">    foreach ($c in Get-ChildItem -Path Cert:\LocalMachine\My) {</span>
+<span class="sh">        $days = Get-CertDaysLeft -Certificate $c</span>
+<span class="sh">        [pscustomobject]@{ Subject = $c.Subject; DaysLeft = $days; Warn = $days -le $WarnDays }</span>
+<span class="sh">    }</span>
+<span class="sh">}</span>
+<span class="sh">Export-ModuleMember -Function Get-CertReport</span>
+<span class="sh">'@</span>
+<span class="nb">Import-Module</span> <span class="n">LabCert</span>
+<span class="nb">Get-Command</span> <span class="n">-Module</span> <span class="n">LabCert</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-CertReport</span> <span class="n">-WarnDays</span> <span class="n">60</span>
+<span class="nb">Get-CertDaysLeft</span>
+</code></pre></div>
+<p>The second line fails: <code>Get-CertDaysLeft</code> is private to the module.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-ModuleManifest</span> <span class="n">-Path</span> <span class="s2">"$HOME\Documents\WindowsPowerShell\Modules\LabCert\LabCert.psd1"</span> <span class="n">-RootModule</span> <span class="s1">'LabCert.psm1'</span> <span class="n">-ModuleVersion</span> <span class="s1">'1.0.0'</span> <span class="n">-Author</span> <span class="s1">'Lab Team'</span> <span class="n">-Description</span> <span class="s1">'Certificate reports for lab servers'</span> <span class="n">-FunctionsToExport</span> <span class="s1">'Get-CertReport'</span>
+<span class="nb">Test-ModuleManifest</span> <span class="n">-Path</span> <span class="s2">"$HOME\Documents\WindowsPowerShell\Modules\LabCert\LabCert.psd1"</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Remove-Module</span> <span class="n">LabCert</span>
+<span class="nb">Import-Module</span> <span class="n">LabCert</span>
+<span class="nb">Get-Module</span> <span class="n">LabCert</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 17 example: install the LabCert module for the current user.</span>
+
+<span class="cm">    Builds the module folder, writes LabCert.psm1 (the functions from Days 7 and 11)</span>
+<span class="cm">    and a manifest, then loads it and lists what it exports. Run it again after you</span>
+<span class="cm">    change the functions: it overwrites the files and reloads with -Force.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$Version</span> <span class="p">=</span> <span class="s1">'1.0.0'</span>
+<span class="p">)</span>
+
+<span class="nv">$folder</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$HOME</span> <span class="n">-ChildPath</span> <span class="s1">'Documents\WindowsPowerShell\Modules\LabCert'</span>
+<span class="nb">New-Item</span> <span class="n">-Path</span> <span class="nv">$folder</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+
+<span class="nv">$code</span> <span class="p">=</span> <span class="sh">@'</span>
+<span class="sh"># LabCert.psm1: certificate tools for lab servers.</span>
+
+<span class="sh">function Get-CertReport {</span>
+<span class="sh">    [CmdletBinding()]</span>
+<span class="sh">    param([ValidateRange(1, 365)][int]$WarnDays = 60)</span>
+<span class="sh">    $now = Get-Date</span>
+<span class="sh">    foreach ($cert in Get-ChildItem -Path Cert:\LocalMachine\My) {</span>
+<span class="sh">        $daysLeft = ($cert.NotAfter - $now).Days</span>
+<span class="sh">        $state = if ($daysLeft -lt 0) { 'Expired' } elseif ($daysLeft -le $WarnDays) { 'Warning' } else { 'OK' }</span>
+<span class="sh">        [pscustomobject]@{</span>
+<span class="sh">            Computer = $env:COMPUTERNAME</span>
+<span class="sh">            Subject  = $cert.Subject</span>
+<span class="sh">            DaysLeft = $daysLeft</span>
+<span class="sh">            State    = $state</span>
+<span class="sh">            Flags    = (Get-CertFlag -Certificate $cert) -join ', '</span>
+<span class="sh">        }</span>
+<span class="sh">    }</span>
+<span class="sh">}</span>
+
+<span class="sh">function ConvertTo-CleanThumbprint {</span>
+<span class="sh">    param([Parameter(Mandatory)][string]$Thumbprint)</span>
+<span class="sh">    $clean = ($Thumbprint -replace '[^0-9A-Fa-f]', '').ToUpper()</span>
+<span class="sh">    if ($clean.Length -ne 40) { throw "That thumbprint has $($clean.Length) hex characters after cleaning, not 40. Copy it again." }</span>
+<span class="sh">    $clean</span>
+<span class="sh">}</span>
+
+<span class="sh"># Private helper: not exported, so only this module can call it.</span>
+<span class="sh">function Get-CertFlag {</span>
+<span class="sh">    param($Certificate)</span>
+<span class="sh">    if (-not $Certificate.HasPrivateKey) { 'NoPrivateKey' }</span>
+<span class="sh">    if ($Certificate.Subject -eq $Certificate.Issuer) { 'SelfSigned' }</span>
+<span class="sh">}</span>
+
+<span class="sh">Export-ModuleMember -Function Get-CertReport, ConvertTo-CleanThumbprint</span>
+<span class="sh">'@</span>
+<span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$folder</span> <span class="n">-ChildPath</span> <span class="s1">'LabCert.psm1'</span><span class="p">)</span> <span class="n">-Value</span> <span class="nv">$code</span>
+
+<span class="nv">$manifest</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="n">Path</span>              <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$folder</span> <span class="n">-ChildPath</span> <span class="s1">'LabCert.psd1'</span>
+    <span class="n">RootModule</span>        <span class="p">=</span> <span class="s1">'LabCert.psm1'</span>
+    <span class="n">ModuleVersion</span>     <span class="p">=</span> <span class="nv">$Version</span>
+    <span class="n">Author</span>            <span class="p">=</span> <span class="s1">'Lab Team'</span>
+    <span class="n">Description</span>       <span class="p">=</span> <span class="s1">'Certificate reports for lab servers'</span>
+    <span class="n">FunctionsToExport</span> <span class="p">=</span> <span class="s1">'Get-CertReport'</span><span class="p">,</span> <span class="s1">'ConvertTo-CleanThumbprint'</span>
+<span class="p">}</span>
+<span class="nb">New-ModuleManifest</span> <span class="nv">@manifest</span>
+
+<span class="nb">Import-Module</span> <span class="n">LabCert</span> <span class="n">-Force</span>
+<span class="nb">Get-Module</span> <span class="n">LabCert</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Version</span>
+<span class="nb">Get-Command</span> <span class="n">-Module</span> <span class="n">LabCert</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Sharing functions between scripts:</p>
+<ul>
+<li><strong>Dot-sourcing a .ps1</strong> (<code>. .\LabFunctions.ps1</code>, Day 2): quick, no folders, but every function is public and there's no version.</li>
+<li><strong>A script module</strong> (<code>.psm1</code> in a module folder), as here: loads by name, auto-loads, and can keep helpers private.</li>
+<li><strong>A module with a manifest</strong>, also here: adds a version, a description and a list of what's exported. The right choice once other people use it.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Copy the module folder to <code>C:\Program Files\WindowsPowerShell\Modules</code> on every server with <code>Copy-Item -ToSession</code> (or your software deployment tool), and every remote command can call <code>Get-CertReport</code> directly: <code>Invoke-Command -ComputerName $servers -ScriptBlock { Get-CertReport }</code>.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-17.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Build the <code>LabCert</code> module from <strong>Try it</strong>. Which commands does <code>Get-Command -Module LabCert</code> list, and why isn't <code>Get-CertDaysLeft</code> one of them?</li>
+<li>Change <code>Get-CertReport</code> so it also returns <code>Thumbprint</code>. Run <code>Import-Module LabCert</code> without <code>-Force</code> and call it. Then with <code>-Force</code>. What's the difference?</li>
+<li>Write the manifest with <code>New-ModuleManifest</code> and check it with <code>Test-ModuleManifest</code>. What version does <code>Get-Module LabCert</code> show now?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-17-Install-LabCert.ps1</code>). Then call <code>ConvertTo-CleanThumbprint</code> with the thumbprint from Day 11.</li>
+<li>Read the manifest file with <code>Get-Content</code>. Find <code>RootModule</code> and <code>FunctionsToExport</code>.</li>
+<li>On your lab VM: move your own certificate functions into a module with a manifest, close the window, open a new one, and run one of them without <code>Import-Module</code> (auto-loading).</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Where does a module called <code>LabCert</code> have to live for <code>Import-Module LabCert</code> to find it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>In a folder called <code>LabCert</code> inside one of the folders in <code>$env:PSModulePath</code>, such as <code>Documents\WindowsPowerShell\Modules</code> for one user.</p>
+</details>
+</li>
+<li>
+<p>What does <code>Export-ModuleMember</code> do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It chooses which functions the module shares. Anything not listed stays private to the module.</p>
+</details>
+</li>
+<li>
+<p>Why do you need <code>Import-Module -Force</code> while you're working on a module?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Without it, <code>Import-Module</code> sees the module is already loaded and does nothing, so you keep running the old version of your code.</p>
+</details>
+</li>
+<li>
+<p>Name two things a manifest adds to a module.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any two of: a version number, an author and description, the list of exported functions, and what the module needs to run.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-17-Install-LabCert.ps1" download>Download this lesson&rsquo;s example script (day-17-Install-LabCert.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-17-Install-LabCert.ps1": "<#\n    Day 17 example: install the LabCert module for the current user.\n\n    Builds the module folder, writes LabCert.psm1 (the functions from Days 7 and 11)\n    and a manifest, then loads it and lists what it exports. Run it again after you\n    change the functions: it overwrites the files and reloads with -Force.\n#>\nparam(\n    [string]$Version = '1.0.0'\n)\n\n$folder = Join-Path -Path $HOME -ChildPath 'Documents\\WindowsPowerShell\\Modules\\LabCert'\nNew-Item -Path $folder -ItemType Directory -Force | Out-Null\n\n$code = @'\n# LabCert.psm1: certificate tools for lab servers.\n\nfunction Get-CertReport {\n    [CmdletBinding()]\n    param([ValidateRange(1, 365)][int]$WarnDays = 60)\n    $now = Get-Date\n    foreach ($cert in Get-ChildItem -Path Cert:\\LocalMachine\\My) {\n        $daysLeft = ($cert.NotAfter - $now).Days\n        $state = if ($daysLeft -lt 0) { 'Expired' } elseif ($daysLeft -le $WarnDays) { 'Warning' } else { 'OK' }\n        [pscustomobject]@{\n            Computer = $env:COMPUTERNAME\n            Subject  = $cert.Subject\n            DaysLeft = $daysLeft\n            State    = $state\n            Flags    = (Get-CertFlag -Certificate $cert) -join ', '\n        }\n    }\n}\n\nfunction ConvertTo-CleanThumbprint {\n    param([Parameter(Mandatory)][string]$Thumbprint)\n    $clean = ($Thumbprint -replace '[^0-9A-Fa-f]', '').ToUpper()\n    if ($clean.Length -ne 40) { throw \"That thumbprint has $($clean.Length) hex characters after cleaning, not 40. Copy it again.\" }\n    $clean\n}\n\n# Private helper: not exported, so only this module can call it.\nfunction Get-CertFlag {\n    param($Certificate)\n    if (-not $Certificate.HasPrivateKey) { 'NoPrivateKey' }\n    if ($Certificate.Subject -eq $Certificate.Issuer) { 'SelfSigned' }\n}\n\nExport-ModuleMember -Function Get-CertReport, ConvertTo-CleanThumbprint\n'@\nSet-Content -Path (Join-Path -Path $folder -ChildPath 'LabCert.psm1') -Value $code\n\n$manifest = @{\n    Path              = Join-Path -Path $folder -ChildPath 'LabCert.psd1'\n    RootModule        = 'LabCert.psm1'\n    ModuleVersion     = $Version\n    Author            = 'Lab Team'\n    Description       = 'Certificate reports for lab servers'\n    FunctionsToExport = 'Get-CertReport', 'ConvertTo-CleanThumbprint'\n}\nNew-ModuleManifest @manifest\n\nImport-Module LabCert -Force\nGet-Module LabCert | Select-Object -Property Name, Version\nGet-Command -Module LabCert | Select-Object -Property Name\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-16.html"><small>&larr; Previous</small>Day 16: Running scripts unattended</a><a class="next" href="day-18.html"><small>Next &rarr;</small>Day 18: REST APIs</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 10: XML, JSON and CSV · PowerShell Academy</title>
+<meta name="description" content="Day 10: XML, JSON and CSV">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-10.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li><li><a href="day-06.html"><span class="day">6</span>Errors, part 2</a></li><li><a href="day-07.html"><span class="day">7</span>Logging what you changed</a></li><li><a href="day-08.html"><span class="day">8</span>Files and text</a></li><li><a href="day-09.html"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="day-10.html" class="current" aria-current="page"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="day-11.html"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="day-12.html"><span class="day">12</span>One setting, many ways</a></li><li><a href="day-13.html"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="day-14.html"><span class="day">14</span>Credentials done right</a></li><li><a href="day-15.html"><span class="day">15</span>Remoting at scale</a></li><li><a href="day-16.html"><span class="day">16</span>Running scripts unattended</a></li><li><a href="day-17.html"><span class="day">17</span>Modules</a></li><li><a href="day-18.html"><span class="day">18</span>REST APIs</a></li><li><a href="day-19.html"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: scheduled certificate expiry report</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 10</div>
+<h1 id="day-10-xml-json-and-csv">Day 10: XML, JSON and CSV</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-10.html">Start the Day 10 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> read and change settings in XML and JSON files as data, keep the files valid, and prove that only the setting you meant to change was changed.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="text-or-data">Text or data?</h3>
+<p>Day 9 changed config files as text, with <code>-replace</code>. That works, but a pattern can match the wrong line, and nothing stops you writing a file the app can't read. When a file has structure, read it as <strong>data</strong> instead: PowerShell turns it into objects, you change one property by name, and it writes valid XML or JSON back.</p>
+<table>
+<thead>
+<tr>
+<th>File type</th>
+<th>Read it</th>
+<th>Write it back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XML (<code>web.config</code>)</td>
+<td><code>[xml](Get-Content -Path $f -Raw)</code></td>
+<td><code>$xml.Save($f)</code></td>
+</tr>
+<tr>
+<td>JSON (<code>appsettings.json</code>)</td>
+<td><code>Get-Content -Path $f -Raw \| ConvertFrom-Json</code></td>
+<td><code>ConvertTo-Json -Depth 10 \| Set-Content</code></td>
+</tr>
+<tr>
+<td>CSV</td>
+<td><code>Import-Csv -Path $f</code></td>
+<td><code>Export-Csv -Path $f -NoTypeInformation</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="xml">XML</h3>
+<p><code>[xml]</code> in front of the text turns it into an XML document. Then each element is a property you can walk down to:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$xml</span> <span class="p">=</span> <span class="no">[xml]</span><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span> <span class="n">-Raw</span><span class="p">)</span>
+<span class="nv">$xml</span><span class="p">.</span><span class="n">configuration</span><span class="p">.</span><span class="n">appSettings</span><span class="p">.</span><span class="n">add</span>
+</code></pre></div>
+<p>That shows every <code>&lt;add&gt;</code> line in <code>&lt;appSettings&gt;</code> as a table of <code>key</code> and <code>value</code>. To get one by its key, filter it, or ask for it with an <strong>XPath</strong>, a path language for XML:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$xml</span><span class="p">.</span><span class="n">configuration</span><span class="p">.</span><span class="n">appSettings</span><span class="p">.</span><span class="n">add</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">key</span> <span class="o">-eq</span> <span class="s1">'LogLevel'</span>
+<span class="nv">$node</span> <span class="p">=</span> <span class="nv">$xml</span><span class="p">.</span><span class="n">SelectSingleNode</span><span class="p">(</span><span class="s2">"//add[@key='LogLevel']"</span><span class="p">)</span>
+<span class="nv">$node</span><span class="p">.</span><span class="n">value</span>
+</code></pre></div>
+<p>Read the XPath as: <code>//add</code> any <code>&lt;add&gt;</code> element, anywhere; <code>[@key='LogLevel']</code> whose <code>key</code> attribute is <code>LogLevel</code>.</p>
+<p>Change the attribute, then save. <code>Save()</code> needs the full path:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$node</span><span class="p">.</span><span class="n">value</span> <span class="p">=</span> <span class="s1">'Info'</span>
+<span class="nv">$xml</span><span class="p">.</span><span class="n">Save</span><span class="p">(</span><span class="s1">'C:\Lab\Config\web1.config'</span><span class="p">)</span>
+</code></pre></div>
+<p><code>Save()</code> writes valid XML every time: quotes, <code>&amp;amp;</code> and closing tags are handled for you. It also lays the file out with its own indentation, so a file you change this way can look different line by line even where nothing changed. Compare the <strong>settings</strong>, not the lines, to prove what changed (see below).</p>
+<h3 id="json">JSON</h3>
+<p><code>ConvertFrom-Json</code> turns JSON text into objects. Read the file with <code>-Raw</code> so it gets the whole thing at once:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$json</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">appsettings</span><span class="p">.</span><span class="n">json</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="nv">$json</span><span class="p">.</span><span class="n">Logging</span><span class="p">.</span><span class="n">LogLevel</span><span class="p">.</span><span class="k">Default</span>
+<span class="nv">$json</span><span class="p">.</span><span class="n">Logging</span><span class="p">.</span><span class="n">LogLevel</span><span class="p">.</span><span class="k">Default</span> <span class="p">=</span> <span class="s1">'Information'</span>
+<span class="nv">$json</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">10</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">appsettings</span><span class="p">.</span><span class="n">json</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p><code>ConvertTo-Json</code> only goes <strong>2 levels deep</strong> unless you say otherwise. Anything deeper is flattened to text, and the app loses those settings. Always give <code>-Depth 10</code> (or more) when you write a config file back. Also check the encoding (Day 8): <code>Set-Content</code> in 5.1 doesn't write the same bytes as the original file.</p>
+</div>
+<h3 id="proving-nothing-else-changed">Proving nothing else changed</h3>
+<p>Read every setting before and after, then compare. <code>Compare-Object</code> shows only the differences:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$file</span>   <span class="p">=</span> <span class="s1">'C:\Lab\Config\web2.config'</span>
+<span class="nv">$before</span> <span class="p">=</span> <span class="p">(</span><span class="no">[xml]</span><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$file</span> <span class="n">-Raw</span><span class="p">)).</span><span class="n">configuration</span><span class="p">.</span><span class="n">appSettings</span><span class="p">.</span><span class="n">add</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span>
+
+<span class="nv">$xml</span>  <span class="p">=</span> <span class="no">[xml]</span><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$file</span> <span class="n">-Raw</span><span class="p">)</span>
+<span class="nv">$xml</span><span class="p">.</span><span class="n">SelectSingleNode</span><span class="p">(</span><span class="s2">"//add[@key='Timeout']"</span><span class="p">).</span><span class="n">value</span> <span class="p">=</span> <span class="s1">'90'</span>
+<span class="nv">$xml</span><span class="p">.</span><span class="n">Save</span><span class="p">(</span><span class="nv">$file</span><span class="p">)</span>
+
+<span class="nv">$after</span> <span class="p">=</span> <span class="p">(</span><span class="no">[xml]</span><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$file</span> <span class="n">-Raw</span><span class="p">)).</span><span class="n">configuration</span><span class="p">.</span><span class="n">appSettings</span><span class="p">.</span><span class="n">add</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span>
+<span class="nb">Compare-Object</span> <span class="n">-ReferenceObject</span> <span class="nv">$before</span> <span class="n">-DifferenceObject</span> <span class="nv">$after</span> <span class="n">-Property</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span>
+</code></pre></div>
+<p>Two rows come back for the one setting that changed: <code>&lt;=</code> is the old value, <code>=&gt;</code> the new one. Any other row means something else changed.</p>
+<h3 id="csv">CSV</h3>
+<p>You met <code>Import-Csv</code> and <code>Export-Csv</code> in Month 1. Two things trip people up:</p>
+<ul>
+<li>Every value comes back as <strong>text</strong>. <code>'9' -gt '10'</code> is <code>True</code> as text. Cast before you compare: <code>[int]$row.Days -gt 10</code>.</li>
+<li><code>Export-Csv</code> without <code>-NoTypeInformation</code> adds a <code>#TYPE</code> line at the top in 5.1, which confuses Excel and other tools.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>[xml]$x = Get-Content -Path $f -Raw</code> and <code>$x = [xml](Get-Content -Path $f -Raw)</code> do the same thing. You'll see both. <code>ipcsv</code> and <code>epcsv</code> are <code>Import-Csv</code> and <code>Export-Csv</code>.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$xml</span> <span class="p">=</span> <span class="no">[xml]</span><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span> <span class="n">-Raw</span><span class="p">)</span>
+<span class="nv">$xml</span><span class="p">.</span><span class="n">configuration</span><span class="p">.</span><span class="n">appSettings</span><span class="p">.</span><span class="n">add</span>
+<span class="nv">$xml</span><span class="p">.</span><span class="n">configuration</span><span class="p">.</span><span class="n">connectionStrings</span><span class="p">.</span><span class="n">add</span><span class="p">.</span><span class="n">connectionString</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$xml</span> <span class="p">=</span> <span class="no">[xml]</span><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span> <span class="n">-Raw</span><span class="p">)</span>
+<span class="nv">$node</span> <span class="p">=</span> <span class="nv">$xml</span><span class="p">.</span><span class="n">SelectSingleNode</span><span class="p">(</span><span class="s2">"//add[@key='LogLevel']"</span><span class="p">)</span>
+<span class="nv">$node</span><span class="p">.</span><span class="n">value</span>
+<span class="nv">$node</span><span class="p">.</span><span class="n">value</span> <span class="p">=</span> <span class="s1">'Info'</span>
+<span class="nv">$xml</span><span class="p">.</span><span class="n">Save</span><span class="p">(</span><span class="s1">'C:\Lab\Config\web1.config'</span><span class="p">)</span>
+<span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span> <span class="n">-Pattern</span> <span class="s1">'LogLevel'</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$json</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">appsettings</span><span class="p">.</span><span class="n">json</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="nv">$json</span><span class="p">.</span><span class="n">Server</span>
+<span class="nv">$json</span><span class="p">.</span><span class="n">Logging</span><span class="p">.</span><span class="n">LogLevel</span><span class="p">.</span><span class="k">Default</span>
+<span class="nv">$json</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span>
+</code></pre></div>
+<p>Look closely at the <code>Console</code> section in the last output: with the default depth of 2, its <code>LogLevel</code> has turned into the text <code>@{Default=Information}</code>. Written back to the file, the app would lose that setting.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$json</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">appsettings</span><span class="p">.</span><span class="n">json</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="nv">$json</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">10</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$before</span> <span class="p">=</span> <span class="p">(</span><span class="no">[xml]</span><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web2</span><span class="p">.</span><span class="n">config</span> <span class="n">-Raw</span><span class="p">)).</span><span class="n">configuration</span><span class="p">.</span><span class="n">appSettings</span><span class="p">.</span><span class="n">add</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span>
+<span class="nv">$xml</span> <span class="p">=</span> <span class="no">[xml]</span><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web2</span><span class="p">.</span><span class="n">config</span> <span class="n">-Raw</span><span class="p">)</span>
+<span class="nv">$xml</span><span class="p">.</span><span class="n">SelectSingleNode</span><span class="p">(</span><span class="s2">"//add[@key='Timeout']"</span><span class="p">).</span><span class="n">value</span> <span class="p">=</span> <span class="s1">'90'</span>
+<span class="nv">$xml</span><span class="p">.</span><span class="n">Save</span><span class="p">(</span><span class="s1">'C:\Lab\Config\web2.config'</span><span class="p">)</span>
+<span class="nv">$after</span> <span class="p">=</span> <span class="p">(</span><span class="no">[xml]</span><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web2</span><span class="p">.</span><span class="n">config</span> <span class="n">-Raw</span><span class="p">)).</span><span class="n">configuration</span><span class="p">.</span><span class="n">appSettings</span><span class="p">.</span><span class="n">add</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span>
+<span class="nb">Compare-Object</span> <span class="n">-ReferenceObject</span> <span class="nv">$before</span> <span class="n">-DifferenceObject</span> <span class="nv">$after</span> <span class="n">-Property</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 10 example: change one setting in an XML or JSON config file,</span>
+<span class="cm">    and prove nothing else changed.</span>
+
+<span class="cm">    -Path is the file, -Setting the name and -Value the new value.</span>
+<span class="cm">    For XML it changes &lt;add key="Setting" value="..."/&gt; in appSettings.</span>
+<span class="cm">    For JSON, -Setting is a dotted path like Logging.LogLevel.Default.</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$_</span> <span class="n">-PathType</span> <span class="n">Leaf</span> <span class="p">})]</span>
+    <span class="no">[string]</span><span class="nv">$Path</span><span class="p">,</span>
+
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="no">[string]</span><span class="nv">$Setting</span><span class="p">,</span>
+
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="no">[string]</span><span class="nv">$Value</span>
+<span class="p">)</span>
+
+<span class="c"># Turns nested JSON objects into flat Name/Value pairs, like Logging.LogLevel.Default = Warning.</span>
+<span class="k">function</span> <span class="nb">ConvertTo-FlatSetting</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="nv">$Object</span><span class="p">,</span> <span class="no">[string]</span><span class="nv">$Prefix</span> <span class="p">=</span> <span class="s1">''</span><span class="p">)</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$p</span> <span class="k">in</span> <span class="nv">$Object</span><span class="p">.</span><span class="n">psobject</span><span class="p">.</span><span class="n">Properties</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$name</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$Prefix</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"$Prefix.</span><span class="p">$(</span><span class="nv">$p</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="nv">$p</span><span class="p">.</span><span class="n">Name</span> <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$p</span><span class="p">.</span><span class="n">Value</span> <span class="o">-is</span> <span class="no">[System.Management.Automation.PSCustomObject]</span><span class="p">)</span> <span class="p">{</span> <span class="nb">ConvertTo-FlatSetting</span> <span class="n">-Object</span> <span class="nv">$p</span><span class="p">.</span><span class="n">Value</span> <span class="n">-Prefix</span> <span class="nv">$name</span> <span class="p">}</span>
+        <span class="k">else</span> <span class="p">{</span> <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="nv">$name</span><span class="p">;</span> <span class="n">Value</span> <span class="p">=</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$p</span><span class="p">.</span><span class="n">Value</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># Every setting in the file as Name/Value pairs, so before and after can be compared.</span>
+<span class="k">function</span> <span class="nb">Get-SettingList</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$Path</span> <span class="o">-like</span> <span class="s1">'*.json'</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">ConvertTo-FlatSetting</span> <span class="n">-Object</span> <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span><span class="p">)</span>
+    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+        <span class="p">(</span><span class="no">[xml]</span><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Raw</span><span class="p">)).</span><span class="n">configuration</span><span class="p">.</span><span class="n">appSettings</span><span class="p">.</span><span class="n">add</span> <span class="p">|</span>
+            <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">key</span><span class="p">;</span> <span class="n">Value</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">value</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$before</span> <span class="p">=</span> <span class="nb">Get-SettingList</span> <span class="n">-Path</span> <span class="nv">$Path</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$Path</span> <span class="o">-like</span> <span class="s1">'*.json'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$data</span>  <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+    <span class="nv">$parts</span> <span class="p">=</span> <span class="nv">$Setting</span><span class="p">.</span><span class="n">Split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span>
+    <span class="nv">$parent</span> <span class="p">=</span> <span class="nv">$data</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$p</span> <span class="k">in</span> <span class="nv">$parts</span><span class="p">[</span><span class="n">0</span><span class="p">..(</span><span class="nv">$parts</span><span class="p">.</span><span class="n">Count</span> <span class="p">-</span> <span class="n">2</span><span class="p">)])</span> <span class="p">{</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$parts</span><span class="p">.</span><span class="n">Count</span> <span class="o">-gt</span> <span class="n">1</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$parent</span> <span class="p">=</span> <span class="nv">$parent</span><span class="p">.</span><span class="nv">$p</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="nv">$leaf</span> <span class="p">=</span> <span class="nv">$parts</span><span class="p">[-</span><span class="n">1</span><span class="p">]</span>
+    <span class="nv">$old</span>  <span class="p">=</span> <span class="nv">$parent</span><span class="p">.</span><span class="nv">$leaf</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$null</span> <span class="o">-eq</span> <span class="nv">$old</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"$Setting wasn't found in $Path. Nothing was changed."</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$Path</span><span class="p">,</span> <span class="s2">"Set $Setting from '$old' to '$Value'"</span><span class="p">))</span> <span class="p">{</span>
+        <span class="nv">$parent</span><span class="p">.</span><span class="nv">$leaf</span> <span class="p">=</span> <span class="nv">$Value</span>
+        <span class="nv">$data</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">10</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span>
+    <span class="p">}</span>
+<span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+    <span class="nv">$xml</span>  <span class="p">=</span> <span class="no">[xml]</span><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Raw</span><span class="p">)</span>
+    <span class="nv">$node</span> <span class="p">=</span> <span class="nv">$xml</span><span class="p">.</span><span class="n">SelectSingleNode</span><span class="p">(</span><span class="s2">"//appSettings/add[@key='$Setting']"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$node</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"$Setting wasn't found in $Path. Nothing was changed."</span> <span class="p">}</span>
+    <span class="nv">$old</span> <span class="p">=</span> <span class="nv">$node</span><span class="p">.</span><span class="n">value</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$Path</span><span class="p">,</span> <span class="s2">"Set $Setting from '$old' to '$Value'"</span><span class="p">))</span> <span class="p">{</span>
+        <span class="nv">$node</span><span class="p">.</span><span class="n">value</span> <span class="p">=</span> <span class="nv">$Value</span>
+        <span class="nv">$xml</span><span class="p">.</span><span class="n">Save</span><span class="p">((</span><span class="nb">Resolve-Path</span> <span class="n">-Path</span> <span class="nv">$Path</span><span class="p">).</span><span class="n">Path</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$WhatIfPreference</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="p">}</span>     <span class="c"># a preview changes nothing, so there's nothing to compare</span>
+
+<span class="nv">$after</span> <span class="p">=</span> <span class="nb">Get-SettingList</span> <span class="n">-Path</span> <span class="nv">$Path</span>
+<span class="s2">"$Setting in </span><span class="p">$(</span><span class="nb">Split-Path</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Leaf</span><span class="p">)</span><span class="s2">: '$old' -&gt; '$Value'"</span>
+<span class="s1">'Differences:'</span>
+<span class="nb">Compare-Object</span> <span class="n">-ReferenceObject</span> <span class="nv">$before</span> <span class="n">-DifferenceObject</span> <span class="nv">$after</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Value</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Changing a setting in an XML config file:</p>
+<ul>
+<li><strong>As text with <code>-replace</code></strong> (Day 9): quick, works on any file, but the pattern can match the wrong line and nothing checks the result is valid XML.</li>
+<li><strong>As data with <code>[xml]</code> and <code>Save()</code></strong>: you change exactly one attribute by name, and the file stays valid.</li>
+<li><strong>With the app's own tool</strong>: for IIS settings, <code>Set-WebConfigurationProperty</code> (WebAdministration module) or <code>appcmd.exe</code> know the file's rules, and are the safest choice when they cover the setting.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>The same <code>[xml]</code> code runs on every web server with <code>Invoke-Command</code>. Collect the before and after settings from each server, and the report shows exactly what changed where.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-10.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Read <code>web1.config</code> as XML and list every <code>appSettings</code> key and value. What is <code>SqlServer</code> set to?</li>
+<li>Change <code>LogLevel</code> in <code>web1.config</code> to <code>Warning</code> with <code>SelectSingleNode</code> and <code>Save()</code>. Read it back with <code>Select-String</code>.</li>
+<li>Read <code>appsettings.json</code> and print <code>Certificate.Thumbprint</code>. Then convert it back with <code>ConvertTo-Json</code> and no <code>-Depth</code>. What happened to <code>Logging.Console.LogLevel</code>?</li>
+<li>Run the before-and-after block from <strong>Try it</strong>. How many rows does <code>Compare-Object</code> show, and what does each one mean?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-10-Set-ConfigSetting.ps1</code>) with <code>-WhatIf</code> on <code>web3.config</code> to set <code>Timeout</code> to <code>45</code>, then without <code>-WhatIf</code>.</li>
+<li>Run it on <code>appsettings.json</code> with <code>-Setting Logging.LogLevel.Default -Value Information</code>. Check the file is still valid by reading it with <code>ConvertFrom-Json</code>.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why is changing a config file as data safer than changing it as text?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>You change one setting by name, so a pattern can't hit the wrong line, and PowerShell writes the file back as valid XML or JSON.</p>
+</details>
+</li>
+<li>
+<p>What does the XPath <code>//add[@key='LogLevel']</code> find?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any <code>&lt;add&gt;</code> element, anywhere in the document, whose <code>key</code> attribute is <code>LogLevel</code>.</p>
+</details>
+</li>
+<li>
+<p>What goes wrong if you write JSON back with <code>ConvertTo-Json</code> and no <code>-Depth</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Anything more than 2 levels deep is turned into text, so the app loses those settings.</p>
+</details>
+</li>
+<li>
+<p>How do you prove only one setting changed?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Read every setting before and after the change, and compare them with <code>Compare-Object</code>. Only the setting you changed should show up.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-10-Set-ConfigSetting.ps1" download>Download this lesson&rsquo;s example script (day-10-Set-ConfigSetting.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-10-Set-ConfigSetting.ps1": "<#\n    Day 10 example: change one setting in an XML or JSON config file,\n    and prove nothing else changed.\n\n    -Path is the file, -Setting the name and -Value the new value.\n    For XML it changes <add key=\"Setting\" value=\"...\"/> in appSettings.\n    For JSON, -Setting is a dotted path like Logging.LogLevel.Default.\n#>\n[CmdletBinding(SupportsShouldProcess)]\nparam(\n    [Parameter(Mandatory)]\n    [ValidateScript({ Test-Path -Path $_ -PathType Leaf })]\n    [string]$Path,\n\n    [Parameter(Mandatory)]\n    [string]$Setting,\n\n    [Parameter(Mandatory)]\n    [string]$Value\n)\n\n# Turns nested JSON objects into flat Name/Value pairs, like Logging.LogLevel.Default = Warning.\nfunction ConvertTo-FlatSetting {\n    param($Object, [string]$Prefix = '')\n    foreach ($p in $Object.psobject.Properties) {\n        $name = if ($Prefix) { \"$Prefix.$($p.Name)\" } else { $p.Name }\n        if ($p.Value -is [System.Management.Automation.PSCustomObject]) { ConvertTo-FlatSetting -Object $p.Value -Prefix $name }\n        else { [pscustomobject]@{ Name = $name; Value = \"$($p.Value)\" } }\n    }\n}\n\n# Every setting in the file as Name/Value pairs, so before and after can be compared.\nfunction Get-SettingList {\n    param([string]$Path)\n    if ($Path -like '*.json') {\n        ConvertTo-FlatSetting -Object (Get-Content -Path $Path -Raw | ConvertFrom-Json)\n    } else {\n        ([xml](Get-Content -Path $Path -Raw)).configuration.appSettings.add |\n            ForEach-Object { [pscustomobject]@{ Name = $_.key; Value = $_.value } }\n    }\n}\n\n$before = Get-SettingList -Path $Path\n\nif ($Path -like '*.json') {\n    $data  = Get-Content -Path $Path -Raw | ConvertFrom-Json\n    $parts = $Setting.Split('.')\n    $parent = $data\n    foreach ($p in $parts[0..($parts.Count - 2)]) { if ($parts.Count -gt 1) { $parent = $parent.$p } }\n    $leaf = $parts[-1]\n    $old  = $parent.$leaf\n    if ($null -eq $old) { throw \"$Setting wasn't found in $Path. Nothing was changed.\" }\n    if ($PSCmdlet.ShouldProcess($Path, \"Set $Setting from '$old' to '$Value'\")) {\n        $parent.$leaf = $Value\n        $data | ConvertTo-Json -Depth 10 | Set-Content -Path $Path\n    }\n} else {\n    $xml  = [xml](Get-Content -Path $Path -Raw)\n    $node = $xml.SelectSingleNode(\"//appSettings/add[@key='$Setting']\")\n    if (-not $node) { throw \"$Setting wasn't found in $Path. Nothing was changed.\" }\n    $old = $node.value\n    if ($PSCmdlet.ShouldProcess($Path, \"Set $Setting from '$old' to '$Value'\")) {\n        $node.value = $Value\n        $xml.Save((Resolve-Path -Path $Path).Path)\n    }\n}\n\nif ($WhatIfPreference) { return }     # a preview changes nothing, so there's nothing to compare\n\n$after = Get-SettingList -Path $Path\n\"$Setting in $(Split-Path -Path $Path -Leaf): '$old' -> '$Value'\"\n'Differences:'\nCompare-Object -ReferenceObject $before -DifferenceObject $after -Property Name, Value\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-09.html"><small>&larr; Previous</small>Day 9: Regular expressions for admins</a><a class="next" href="day-11.html"><small>Next &rarr;</small>Day 11: Certificates with PowerShell</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

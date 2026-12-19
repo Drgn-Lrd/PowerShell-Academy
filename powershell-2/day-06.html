@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 6: Errors, part 2 · PowerShell Academy</title>
+<meta name="description" content="Day 6: Errors, part 2">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-06.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li><li><a href="day-06.html" class="current" aria-current="page"><span class="day">6</span>Errors, part 2</a></li><li><a href="day-07.html"><span class="day">7</span>Logging what you changed</a></li><li><a href="day-08.html"><span class="day">8</span>Files and text</a></li><li><a href="day-09.html"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="day-10.html"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="day-11.html"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="day-12.html"><span class="day">12</span>One setting, many ways</a></li><li><a href="day-13.html"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="day-14.html"><span class="day">14</span>Credentials done right</a></li><li><a href="day-15.html"><span class="day">15</span>Remoting at scale</a></li><li><a href="day-16.html"><span class="day">16</span>Running scripts unattended</a></li><li><a href="day-17.html"><span class="day">17</span>Modules</a></li><li><a href="day-18.html"><span class="day">18</span>REST APIs</a></li><li><a href="day-19.html"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: scheduled certificate expiry report</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 6</div>
+<h1 id="day-6-errors-part-2">Day 6: Errors, part 2</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-06.html">Start the Day 6 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> catch errors with <code>try</code>, <code>catch</code> and <code>finally</code>, stop on purpose with <code>throw</code>, and write error messages that say which server failed and what to do next.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="try-and-catch">try and catch</h3>
+<p>Day 5 showed the two kinds of error. Today you handle them. Put the risky code in a <code>try</code> block. If anything in it throws a <strong>terminating</strong> error, PowerShell jumps straight to the <code>catch</code> block:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">try</span> <span class="p">{</span>
+    <span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Nope</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+    <span class="s1">'This line never runs'</span>
+<span class="p">}</span>
+<span class="k">catch</span> <span class="p">{</span>
+    <span class="s2">"Couldn't read the folder: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Inside <code>catch</code>, <code>$_</code> is the error record, the same object you read with <code>$Error[0]</code> yesterday. <code>$_.Exception.Message</code> is the message, and <code>$_.TargetObject</code> is often the thing it was working on.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p><code>catch</code> only sees terminating errors. Most cmdlet errors are non-terminating, so without <code>-ErrorAction Stop</code> the error shows, the script carries on, and your <code>catch</code> never runs. Every <code>try</code> block around a cmdlet needs <code>-ErrorAction Stop</code> (or <code>$ErrorActionPreference = 'Stop'</code> at the top of the script).</p>
+</div>
+<h3 id="finally">finally</h3>
+<p>A <code>finally</code> block runs whether the <code>try</code> worked or not. Use it for clean-up that must happen either way, like stopping a transcript or closing a session:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">try</span> <span class="p">{</span>
+    <span class="s1">'Working...'</span>
+    <span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Nope</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="p">}</span>
+<span class="k">catch</span> <span class="p">{</span>
+    <span class="s2">"Failed: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+<span class="p">}</span>
+<span class="k">finally</span> <span class="p">{</span>
+    <span class="s1">'Clean-up runs every time'</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="catching-one-kind-of-error">Catching one kind of error</h3>
+<p>You can have several <code>catch</code> blocks, each for one type of exception, then a plain <code>catch</code> for everything else. PowerShell uses the first one that fits:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">try</span> <span class="p">{</span>
+    <span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Nope</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="p">}</span>
+<span class="k">catch</span> <span class="no">[System.Management.Automation.ItemNotFoundException]</span> <span class="p">{</span>
+    <span class="s1">'Not there. Check the path.'</span>
+<span class="p">}</span>
+<span class="k">catch</span> <span class="p">{</span>
+    <span class="s2">"Something else went wrong: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>To find an error's type, make it happen once and look: <code>$Error[0].Exception.GetType().FullName</code>.</p>
+<h3 id="throw-stop-on-purpose">throw: stop on purpose</h3>
+<p><code>throw</code> makes your own terminating error. Use it when carrying on would do damage, like changing files when the list of files is empty:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$files</span> <span class="p">=</span> <span class="p">@()</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$files</span><span class="p">.</span><span class="n">Count</span> <span class="o">-eq</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="s1">'No config files found in C:\Lab\Config. Nothing was changed. Check the path and run it again.'</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="error-messages-people-can-act-on">Error messages people can act on</h3>
+<p>The person reading your error may be you at 2 AM, or a colleague who has never seen the script. A good message answers three questions:</p>
+<ol>
+<li><strong>Which one?</strong> Name the exact server, file or account.</li>
+<li><strong>What happened?</strong> In words, plus the original message.</li>
+<li><strong>What next?</strong> One thing to check or try.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Weak</th>
+<th>Strong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Error!</code></td>
+<td><code>LAB-FAKE99: couldn't connect with WinRM. Check the name in servers.txt, then run Test-WSMan LAB-FAKE99.</code></td>
+</tr>
+<tr>
+<td><code>Failed to update</code></td>
+<td><code>web2.config: the LogLevel line wasn't found, so nothing was changed in that file.</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="one-bad-server-shouldnt-stop-the-run">One bad server shouldn't stop the run</h3>
+<p>Put the <code>try</code> <strong>inside</strong> the loop, so a failure on one server is caught, recorded, and the loop moves on to the next:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$results</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-FAKE99'</span><span class="p">,</span> <span class="s1">'LAB-SQL01'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="nv">$os</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="p">(</span><span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_OperatingSystem</span><span class="p">).</span><span class="n">Caption</span> <span class="p">}</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Status</span> <span class="p">=</span> <span class="s1">'OK'</span><span class="p">;</span> <span class="n">Detail</span> <span class="p">=</span> <span class="nv">$os</span> <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Status</span> <span class="p">=</span> <span class="s1">'Failed'</span><span class="p">;</span> <span class="n">Detail</span> <span class="p">=</span> <span class="s1">'No WinRM connection. Run Test-WSMan '</span> <span class="p">+</span> <span class="nv">$server</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="nv">$results</span>
+</code></pre></div>
+<p>Every server gets a row, including the one that failed, so the report can't quietly leave a server out.</p>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>trap { ... }</code> is an older way to catch errors for a whole script or function. You'll see it in old scripts. <code>try</code>/<code>catch</code> is clearer about which lines it covers, so write that.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">try</span> <span class="p">{</span>
+    <span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Nope</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="p">}</span>
+<span class="k">catch</span> <span class="p">{</span>
+    <span class="s2">"Caught it: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Now take away <code>-ErrorAction Stop</code> and run it again. The catch block doesn't run: the error is non-terminating.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">try</span> <span class="p">{</span>
+    <span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Nope</span>
+<span class="p">}</span>
+<span class="k">catch</span> <span class="p">{</span>
+    <span class="s1">'You will not see this line'</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">try</span> <span class="p">{</span>
+    <span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Nope</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="p">}</span>
+<span class="k">catch</span> <span class="no">[System.Management.Automation.ItemNotFoundException]</span> <span class="p">{</span>
+    <span class="s2">"Not found: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">TargetObject</span><span class="p">)</span><span class="s2">"</span>
+<span class="p">}</span>
+<span class="k">finally</span> <span class="p">{</span>
+    <span class="s1">'finally ran'</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Test-Folder</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$Path</span><span class="p">))</span> <span class="p">{</span>
+        <span class="k">throw</span> <span class="s2">"$Path doesn't exist. Create it or pick another folder, then run Test-Folder again."</span>
+    <span class="p">}</span>
+    <span class="s2">"$Path is there"</span>
+<span class="p">}</span>
+<span class="nb">Test-Folder</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span>
+<span class="nb">Test-Folder</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Missing</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 6 example: a remote inventory that keeps going when a server fails.</span>
+
+<span class="cm">    For each server in C:\Lab\servers.txt it asks for the OS name and the</span>
+<span class="cm">    last boot time. A server that can't be reached still gets a row, with</span>
+<span class="cm">    a message that says what to check next.</span>
+<span class="cm">#&gt;</span>
+
+<span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="p">}</span>
+
+<span class="nv">$results</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span>
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="c"># -ErrorAction Stop makes a connection failure terminating,</span>
+        <span class="c"># so the catch block below sees it.</span>
+        <span class="nv">$info</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+            <span class="nv">$os</span> <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_OperatingSystem</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">OS</span> <span class="p">=</span> <span class="nv">$os</span><span class="p">.</span><span class="n">Caption</span><span class="p">;</span> <span class="n">LastBoot</span> <span class="p">=</span> <span class="nv">$os</span><span class="p">.</span><span class="n">LastBootUpTime</span> <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Server</span>   <span class="p">=</span> <span class="nv">$server</span>
+            <span class="n">Status</span>   <span class="p">=</span> <span class="s1">'OK'</span>
+            <span class="n">OS</span>       <span class="p">=</span> <span class="nv">$info</span><span class="p">.</span><span class="n">OS</span>
+            <span class="n">LastBoot</span> <span class="p">=</span> <span class="nv">$info</span><span class="p">.</span><span class="n">LastBoot</span>
+            <span class="n">Next</span>     <span class="p">=</span> <span class="s1">''</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span>
+        <span class="c"># Which server, what happened, what to do next.</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Server</span>   <span class="p">=</span> <span class="nv">$server</span>
+            <span class="n">Status</span>   <span class="p">=</span> <span class="s1">'Failed'</span>
+            <span class="n">OS</span>       <span class="p">=</span> <span class="s1">''</span>
+            <span class="n">LastBoot</span> <span class="p">=</span> <span class="nv">$null</span>
+            <span class="n">Next</span>     <span class="p">=</span> <span class="s2">"Check the name, then run: Test-WSMan $server"</span>
+        <span class="p">}</span>
+        <span class="nb">Write-Warning</span> <span class="s2">"${server}: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$results</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">Server</span><span class="p">,</span> <span class="n">Status</span><span class="p">,</span> <span class="n">OS</span><span class="p">,</span> <span class="n">Next</span> <span class="n">-AutoSize</span>
+<span class="s2">"</span><span class="p">$(@(</span><span class="nv">$results</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Failed'</span><span class="p">).</span><span class="n">Count</span><span class="p">)</span><span class="s2"> of </span><span class="p">$(</span><span class="nv">$results</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> servers failed."</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to keep going past a bad server:</p>
+<ul>
+<li><strong><code>try</code>/<code>catch</code> inside the loop</strong>, as in the example: you choose exactly what each failure produces.</li>
+<li><strong>One <code>Invoke-Command</code> for all the servers</strong> with <code>-ErrorAction SilentlyContinue -ErrorVariable failed</code>, then list <code>$failed.TargetObject</code>. Faster for a long list (Day 15 does this), but you get less control over each failure.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A script that runs on a schedule has nobody watching. Make every failure produce a row or a log line with the server name, so the morning report shows it. Day 7 adds the log.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-06.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first <strong>Try it</strong> block, then the same block without <code>-ErrorAction Stop</code>. Explain in one sentence why the second one never reaches <code>catch</code>.</li>
+<li>Make <code>Get-Item C:\Nope -ErrorAction Stop</code> fail once, then find its type with <code>$Error[0].Exception.GetType().FullName</code>.</li>
+<li>Run <code>Test-Folder</code> from <strong>Try it</strong> on a folder that exists and one that doesn't. Rewrite its message so it names one thing to check.</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-06-Get-RemoteInventory.ps1</code>). Which server failed, and what does its row tell you to do next?</li>
+<li>Add a <code>finally</code> block to the example that writes <code>Inventory finished at</code> and the time.</li>
+<li>On your lab VM: wrap the remote part of your capstone in <code>try</code>/<code>catch</code> so one dead server doesn't stop the run.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why does a <code>try</code> block around <code>Get-Item C:\Nope</code> not catch anything unless you add <code>-ErrorAction Stop</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>Get-Item</code>'s "not found" error is non-terminating, and <code>catch</code> only sees terminating errors. <code>-ErrorAction Stop</code> turns it into a terminating one.</p>
+</details>
+</li>
+<li>
+<p>When does a <code>finally</code> block run?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Every time: after the <code>try</code> block if it worked, or after the <code>catch</code> block if it didn't.</p>
+</details>
+</li>
+<li>
+<p>Where should the <code>try</code> go so one bad server doesn't stop the whole loop?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Inside the loop, around the work for one server. Then the <code>catch</code> records that server and the loop carries on with the next.</p>
+</details>
+</li>
+<li>
+<p>What three things should a good error message say?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Which server or file it was, what happened, and what to check or try next.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-06-Get-RemoteInventory.ps1" download>Download this lesson&rsquo;s example script (day-06-Get-RemoteInventory.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-06-Get-RemoteInventory.ps1": "<#\n    Day 6 example: a remote inventory that keeps going when a server fails.\n\n    For each server in C:\\Lab\\servers.txt it asks for the OS name and the\n    last boot time. A server that can't be reached still gets a row, with\n    a message that says what to check next.\n#>\n\n$servers = Get-Content -Path C:\\Lab\\servers.txt | Where-Object { $_.Trim() }\n\n$results = foreach ($server in $servers) {\n    $server = $server.Trim()\n    try {\n        # -ErrorAction Stop makes a connection failure terminating,\n        # so the catch block below sees it.\n        $info = Invoke-Command -ComputerName $server -ErrorAction Stop -ScriptBlock {\n            $os = Get-CimInstance -ClassName Win32_OperatingSystem\n            [pscustomobject]@{ OS = $os.Caption; LastBoot = $os.LastBootUpTime }\n        }\n        [pscustomobject]@{\n            Server   = $server\n            Status   = 'OK'\n            OS       = $info.OS\n            LastBoot = $info.LastBoot\n            Next     = ''\n        }\n    }\n    catch {\n        # Which server, what happened, what to do next.\n        [pscustomobject]@{\n            Server   = $server\n            Status   = 'Failed'\n            OS       = ''\n            LastBoot = $null\n            Next     = \"Check the name, then run: Test-WSMan $server\"\n        }\n        Write-Warning \"${server}: $($_.Exception.Message)\"\n    }\n}\n\n$results | Format-Table -Property Server, Status, OS, Next -AutoSize\n\"$(@($results | Where-Object Status -eq 'Failed').Count) of $($results.Count) servers failed.\"\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-05.html"><small>&larr; Previous</small>Day 5: Errors, part 1</a><a class="next" href="day-07.html"><small>Next &rarr;</small>Day 7: Logging what you changed</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 11: Certificates with PowerShell · PowerShell Academy</title>
+<meta name="description" content="Day 11: Certificates with PowerShell">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-11.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li><li><a href="day-06.html"><span class="day">6</span>Errors, part 2</a></li><li><a href="day-07.html"><span class="day">7</span>Logging what you changed</a></li><li><a href="day-08.html"><span class="day">8</span>Files and text</a></li><li><a href="day-09.html"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="day-10.html"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="day-11.html" class="current" aria-current="page"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="day-12.html"><span class="day">12</span>One setting, many ways</a></li><li><a href="day-13.html"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="day-14.html"><span class="day">14</span>Credentials done right</a></li><li><a href="day-15.html"><span class="day">15</span>Remoting at scale</a></li><li><a href="day-16.html"><span class="day">16</span>Running scripts unattended</a></li><li><a href="day-17.html"><span class="day">17</span>Modules</a></li><li><a href="day-18.html"><span class="day">18</span>REST APIs</a></li><li><a href="day-19.html"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: scheduled certificate expiry report</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 11</div>
+<h1 id="day-11-certificates-with-powershell">Day 11: Certificates with PowerShell</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-11.html">Start the Day 11 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> find certificates by subject, expiry and purpose, clean up thumbprints copied from other tools, and check for a private key.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-certificate-drive">The certificate drive</h3>
+<p>You've used <code>Cert:\LocalMachine\My</code> since Month 1. It's the computer's <strong>Personal</strong> store, the one IIS and most services use. Each item is a certificate object with properties you can filter on:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Subject</code></td>
+<td>who the certificate is for, like <code>CN=lab-web01.lab.local</code></td>
+</tr>
+<tr>
+<td><code>Issuer</code></td>
+<td>who signed it. Same as <code>Subject</code> means <strong>self-signed</strong></td>
+</tr>
+<tr>
+<td><code>NotAfter</code></td>
+<td>when it expires</td>
+</tr>
+<tr>
+<td><code>Thumbprint</code></td>
+<td>its 40-character fingerprint, used to pick exactly this certificate</td>
+</tr>
+<tr>
+<td><code>HasPrivateKey</code></td>
+<td>whether this computer holds the private key. Without it, a web server can't use the certificate</td>
+</tr>
+<tr>
+<td><code>DnsNameList</code></td>
+<td>every name the certificate covers (its subject alternative names)</td>
+</tr>
+<tr>
+<td><code>EnhancedKeyUsageList</code></td>
+<td>what it's for, like Server Authentication</td>
+</tr>
+</tbody>
+</table>
+<h3 id="finding-certificates">Finding certificates</h3>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="n">-ExpiringInDays</span> <span class="n">60</span>      <span class="c"># expiring in the next 60 days</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="n">-DnsName</span> <span class="s1">'lab-web01*'</span>   <span class="c"># covers this name</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="n">-SSLServerAuthentication</span>  <span class="c"># can be used for HTTPS</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="o">-not</span> <span class="nv">$_</span><span class="p">.</span><span class="n">HasPrivateKey</span> <span class="p">}</span>
+</code></pre></div>
+<p><code>-ExpiringInDays</code>, <code>-DnsName</code> and <code>-SSLServerAuthentication</code> only exist on the certificate drive. Elsewhere you filter with <code>Where-Object</code>, which always works.</p>
+<p>How many days are left is a date sum:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Subject</span><span class="p">,</span> <span class="n">NotAfter</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'DaysLeft'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)).</span><span class="n">Days</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<h3 id="thumbprint-traps">Thumbprint traps</h3>
+<p>A thumbprint is 40 hexadecimal characters (0 to 9 and A to F). Copy one from the certificate console (<code>certlm.msc</code>) and you often get extra baggage:</p>
+<ul>
+<li><strong>spaces</strong> between pairs: <code>1a 2b 3c ...</code></li>
+<li><strong>lower case</strong> letters</li>
+<li>an <strong>invisible character</strong> at the start (a left-to-right mark, <code>U+200E</code>) that you can't see but that breaks every comparison</li>
+</ul>
+<p>Clean a thumbprint before you use it: keep only the hex characters, and make them upper case.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$copied</span> <span class="p">=</span> <span class="no">[char]</span><span class="n">0x200E</span> <span class="p">+</span> <span class="s1">'1a 2b 3c 4d 5e 6f 70 81 92 a3 b4 c5 d6 e7 f8 09 1a 2b 3c 4d'</span>
+<span class="nv">$copied</span><span class="p">.</span><span class="n">Length</span>                                   <span class="c"># 60, not 40</span>
+<span class="nv">$clean</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$copied</span> <span class="o">-replace</span> <span class="s1">'[^0-9A-Fa-f]'</span><span class="p">,</span> <span class="s1">''</span><span class="p">).</span><span class="n">ToUpper</span><span class="p">()</span>
+<span class="nv">$clean</span><span class="p">.</span><span class="n">Length</span>                                    <span class="c"># 40</span>
+<span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="s2">"Cert:\LocalMachine\My\$clean"</span>
+</code></pre></div>
+<p><code>-replace '[^0-9A-Fa-f]', ''</code> means "remove every character that is <strong>not</strong> 0 to 9, A to F or a to f". The <code>^</code> inside the brackets means "not".</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A thumbprint that's off by one invisible character finds no certificate, and a script that doesn't check will happily write it into a config file anyway. Always clean a thumbprint, check it's 40 characters, and check <code>Test-Path Cert:\LocalMachine\My\&lt;thumbprint&gt;</code> before you use it.</p>
+</div>
+<h3 id="templates">Templates</h3>
+<p>Certificates from a Windows certificate authority carry the <strong>template</strong> they were made from, like "Web Server". In Windows PowerShell 5.1 it's not a simple property; it's in the certificate's extensions:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$cert</span><span class="p">.</span><span class="n">Extensions</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Oid</span><span class="p">.</span><span class="n">FriendlyName</span> <span class="o">-match</span> <span class="s1">'Template'</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="nv">$false</span><span class="p">)</span> <span class="p">}</span>
+</code></pre></div>
+<p>That works on a real certificate on your lab VM. The practice console's certificates don't carry a template.</p>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>dir Cert:\LocalMachine\My</code> and <code>gci cert:\localmachine\my</code> are the same as <code>Get-ChildItem -Path Cert:\LocalMachine\My</code>. The drive name ignores case. <code>certutil -store My</code> is the old Windows tool for the same store; it gives text, not objects.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Subject</span><span class="p">,</span> <span class="n">NotAfter</span><span class="p">,</span> <span class="n">HasPrivateKey</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'DaysLeft'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)).</span><span class="n">Days</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="n">-ExpiringInDays</span> <span class="n">60</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Subject</span><span class="p">,</span> <span class="n">NotAfter</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="o">-not</span> <span class="nv">$_</span><span class="p">.</span><span class="n">HasPrivateKey</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Subject</span><span class="p">,</span> <span class="n">Thumbprint</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Subject</span> <span class="o">-eq</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Issuer</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Subject</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$cert</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="n">-DnsName</span> <span class="s1">'lab-web01*'</span>
+<span class="nv">$cert</span><span class="p">.</span><span class="n">DnsNameList</span>
+<span class="nv">$cert</span><span class="p">.</span><span class="n">EnhancedKeyUsageList</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$copied</span> <span class="p">=</span> <span class="no">[char]</span><span class="n">0x200E</span> <span class="p">+</span> <span class="s1">'1a 2b 3c 4d 5e 6f 70 81 92 a3 b4 c5 d6 e7 f8 09 1a 2b 3c 4d'</span>
+<span class="nv">$copied</span><span class="p">.</span><span class="n">Length</span>
+<span class="nv">$clean</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$copied</span> <span class="o">-replace</span> <span class="s1">'[^0-9A-Fa-f]'</span><span class="p">,</span> <span class="s1">''</span><span class="p">).</span><span class="n">ToUpper</span><span class="p">()</span>
+<span class="nv">$clean</span>
+<span class="nv">$clean</span><span class="p">.</span><span class="n">Length</span>
+<span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="s2">"Cert:\LocalMachine\My\$clean"</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 11 example: a certificate report you can run on any server.</span>
+
+<span class="cm">    Get-CertReport lists every certificate in the computer's Personal store</span>
+<span class="cm">    with its days left and a state: Expired, Warning (inside -WarnDays) or</span>
+<span class="cm">    OK. It also flags certificates with no private key and self-signed ones.</span>
+<span class="cm">#&gt;</span>
+<span class="k">function</span> <span class="nb">Get-CertReport</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">365</span><span class="p">)]</span>
+        <span class="no">[int]</span><span class="nv">$WarnDays</span> <span class="p">=</span> <span class="n">60</span>
+    <span class="p">)</span>
+    <span class="nv">$now</span> <span class="p">=</span> <span class="nb">Get-Date</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$cert</span> <span class="k">in</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$daysLeft</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="nv">$now</span><span class="p">).</span><span class="n">Days</span>
+        <span class="nv">$state</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$daysLeft</span> <span class="o">-lt</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Expired'</span> <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$daysLeft</span> <span class="o">-le</span> <span class="nv">$WarnDays</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Warning'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'OK'</span> <span class="p">}</span>
+
+        <span class="c"># Things worth a second look, even when the date is fine.</span>
+        <span class="nv">$flags</span> <span class="p">=</span> <span class="p">@()</span>
+        <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">HasPrivateKey</span><span class="p">)</span>       <span class="p">{</span> <span class="nv">$flags</span> <span class="p">+=</span> <span class="s1">'NoPrivateKey'</span> <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">Subject</span> <span class="o">-eq</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">Issuer</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$flags</span> <span class="p">+=</span> <span class="s1">'SelfSigned'</span> <span class="p">}</span>
+
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Computer</span>   <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span>
+            <span class="n">Subject</span>    <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">Subject</span>
+            <span class="n">Thumbprint</span> <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">Thumbprint</span>
+            <span class="n">Expires</span>    <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span>
+            <span class="n">DaysLeft</span>   <span class="p">=</span> <span class="nv">$daysLeft</span>
+            <span class="n">State</span>      <span class="p">=</span> <span class="nv">$state</span>
+            <span class="n">Flags</span>      <span class="p">=</span> <span class="nv">$flags</span> <span class="n">-join</span> <span class="s1">', '</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># Cleans a thumbprint copied from the certificate console, and checks it.</span>
+<span class="k">function</span> <span class="nb">ConvertTo-CleanThumbprint</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">([</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Thumbprint</span><span class="p">)</span>
+    <span class="nv">$clean</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$Thumbprint</span> <span class="o">-replace</span> <span class="s1">'[^0-9A-Fa-f]'</span><span class="p">,</span> <span class="s1">''</span><span class="p">).</span><span class="n">ToUpper</span><span class="p">()</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$clean</span><span class="p">.</span><span class="n">Length</span> <span class="o">-ne</span> <span class="n">40</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"That thumbprint has </span><span class="p">$(</span><span class="nv">$clean</span><span class="p">.</span><span class="n">Length</span><span class="p">)</span><span class="s2"> hex characters after cleaning, not 40. Copy it again."</span> <span class="p">}</span>
+    <span class="nv">$clean</span>
+<span class="p">}</span>
+
+<span class="nb">Get-CertReport</span> <span class="n">-WarnDays</span> <span class="n">60</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">DaysLeft</span> <span class="p">|</span>
+    <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">Subject</span><span class="p">,</span> <span class="n">DaysLeft</span><span class="p">,</span> <span class="n">State</span><span class="p">,</span> <span class="n">Flags</span> <span class="n">-AutoSize</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Finding certificates that expire soon:</p>
+<ul>
+<li><strong><code>-ExpiringInDays 60</code></strong> on the certificate drive: short, but only on that drive and only "in the next N days" (already expired ones are left out).</li>
+<li><strong><code>Where-Object</code> with a date sum</strong>: works anywhere and can include expired ones: <code>Where-Object { $_.NotAfter -lt (Get-Date).AddDays(60) }</code>.</li>
+<li><strong><code>certutil -store My</code></strong>: the old tool, handy on a machine without PowerShell remoting, but you have to read its text yourself.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p><code>Get-CertReport</code> is the heart of the Month 2 capstone. Day 15 runs it on every server at once, Day 16 schedules it, and Day 17 turns it into a module.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-11.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>List every certificate with its days left. Which one expires first, and which has already expired?</li>
+<li>Find the certificate with no private key. Could IIS use it for HTTPS? Why not?</li>
+<li>Find the self-signed certificate. How can you tell from its properties?</li>
+<li>Clean the copied thumbprint from <strong>Try it</strong>, and check it with <code>Test-Path</code>. What were the three things wrong with it?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-11-Get-CertReport.ps1</code>). Then call <code>Get-CertReport -WarnDays 90</code>. Which state changed, and why?</li>
+<li>Use <code>ConvertTo-CleanThumbprint</code> from the example on a thumbprint with one character missing. Read the error: does it tell you what to do?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does it mean when a certificate's <code>Subject</code> and <code>Issuer</code> are the same?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It's self-signed: it signed itself, so nothing outside the computer vouches for it.</p>
+</details>
+</li>
+<li>
+<p>Why does <code>HasPrivateKey</code> matter for a web server?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A server needs the private key to prove it owns the certificate. Without it, IIS can't use the certificate for HTTPS.</p>
+</details>
+</li>
+<li>
+<p>Name three things that can be wrong with a thumbprint copied from the certificate console.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Spaces between the pairs, lower-case letters, and an invisible character at the start.</p>
+</details>
+</li>
+<li>
+<p>What does <code>-replace '[^0-9A-Fa-f]', ''</code> do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It removes every character that isn't a hexadecimal digit, leaving only 0 to 9 and A to F (either case).</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-11-Get-CertReport.ps1" download>Download this lesson&rsquo;s example script (day-11-Get-CertReport.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-11-Get-CertReport.ps1": "<#\n    Day 11 example: a certificate report you can run on any server.\n\n    Get-CertReport lists every certificate in the computer's Personal store\n    with its days left and a state: Expired, Warning (inside -WarnDays) or\n    OK. It also flags certificates with no private key and self-signed ones.\n#>\nfunction Get-CertReport {\n    [CmdletBinding()]\n    param(\n        [ValidateRange(1, 365)]\n        [int]$WarnDays = 60\n    )\n    $now = Get-Date\n    foreach ($cert in Get-ChildItem -Path Cert:\\LocalMachine\\My) {\n        $daysLeft = ($cert.NotAfter - $now).Days\n        $state = if ($daysLeft -lt 0) { 'Expired' } elseif ($daysLeft -le $WarnDays) { 'Warning' } else { 'OK' }\n\n        # Things worth a second look, even when the date is fine.\n        $flags = @()\n        if (-not $cert.HasPrivateKey)       { $flags += 'NoPrivateKey' }\n        if ($cert.Subject -eq $cert.Issuer) { $flags += 'SelfSigned' }\n\n        [pscustomobject]@{\n            Computer   = $env:COMPUTERNAME\n            Subject    = $cert.Subject\n            Thumbprint = $cert.Thumbprint\n            Expires    = $cert.NotAfter\n            DaysLeft   = $daysLeft\n            State      = $state\n            Flags      = $flags -join ', '\n        }\n    }\n}\n\n# Cleans a thumbprint copied from the certificate console, and checks it.\nfunction ConvertTo-CleanThumbprint {\n    param([Parameter(Mandatory)][string]$Thumbprint)\n    $clean = ($Thumbprint -replace '[^0-9A-Fa-f]', '').ToUpper()\n    if ($clean.Length -ne 40) { throw \"That thumbprint has $($clean.Length) hex characters after cleaning, not 40. Copy it again.\" }\n    $clean\n}\n\nGet-CertReport -WarnDays 60 | Sort-Object -Property DaysLeft |\n    Format-Table -Property Subject, DaysLeft, State, Flags -AutoSize\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-10.html"><small>&larr; Previous</small>Day 10: XML, JSON and CSV</a><a class="next" href="day-12.html"><small>Next &rarr;</small>Day 12: One setting, many ways</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

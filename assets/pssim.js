@@ -18,6 +18,7 @@
   function BreakSignal() {}
   function ContinueSignal() {}
   function ReturnSignal() {}
+  function ExitSignal() {}
 
   // ======================================================================
   //  Tokenizer
@@ -39,7 +40,11 @@
       if (c === '`' && (src[i + 1] === '\n' || (src[i + 1] === '\r' && src[i + 2] === '\n'))) { i += (src[i + 1] === '\r') ? 3 : 2; continue; }
       if (c === '\n') { push('nl', '\n'); i++; continue; }
       // block comment
-      if (c === '<' && src[i + 1] === '#') { var e = src.indexOf('#>', i + 2); i = e < 0 ? n : e + 2; continue; }
+      if (c === '<' && src[i + 1] === '#') {
+        var e = src.indexOf('#>', i + 2), cbody = src.substring(i + 2, e < 0 ? n : e);
+        if (/^\s*\.(SYNOPSIS|DESCRIPTION|PARAMETER|EXAMPLE)\b/im.test(cbody)) (toks.helps = toks.helps || []).push({ at: toks.length, text: cbody });
+        i = e < 0 ? n : e + 2; continue;
+      }
       // line comment
       if (c === '#') { while (i < n && src[i] !== '\n') i++; continue; }
       // here-strings
@@ -73,6 +78,10 @@
         push('str', s2, { expand: true }); i = k + 1; continue;
       }
       // variables
+      if (c === '$' && src[i + 1] === '{') {
+        var vb = src.indexOf('}', i + 2);
+        if (vb > 0) { push('var', src.substring(i + 2, vb)); i = vb + 1; continue; }
+      }
       if (c === '$') {
         if (src[i + 1] === '(') { push('p', '$('); i += 2; continue; }
         var m = /^\$([A-Za-z_][A-Za-z0-9_]*(?::[A-Za-z_][A-Za-z0-9_]*)?|_|\?|\^|\$)/.exec(src.substring(i));
@@ -81,6 +90,7 @@
       }
       if (c === '@' && src[i + 1] === '(') { push('p', '@('); i += 2; continue; }
       if (c === '@' && src[i + 1] === '{') { push('p', '@{'); i += 2; continue; }
+      if (c === '@' && isIdStart(src[i + 1] || '')) { var spm = /^@([A-Za-z_][A-Za-z0-9_]*)/.exec(src.substring(i)); push('splat', spm[1]); i += spm[0].length; continue; }
       // type literal or index bracket
       if (c === '[') {
         var tm = /^\[([A-Za-z][A-Za-z0-9_.]*(\[\])?)\]/.exec(src.substring(i));
@@ -93,7 +103,7 @@
       if (/[0-9]/.test(c)) {
         var nm = /^(0x[0-9a-fA-F]+|[0-9]+(\.[0-9]+)?)(kb|mb|gb|tb)?/i.exec(src.substring(i));
         var after = src[i + nm[0].length];
-        if (!(after && /[A-Za-z_\\:]/.test(after))) {
+        if (!(after && /[A-Za-z_\\:]/.test(after)) && !(after === '.' && /[0-9]/.test(src[i + nm[0].length + 1] || ''))) {
           var val = nm[1].indexOf('0x') === 0 ? parseInt(nm[1], 16) : parseFloat(nm[1]);
           var suf = (nm[3] || '').toLowerCase();
           var mult = { kb: 1024, mb: 1048576, gb: 1073741824, tb: 1099511627776 }[suf] || 1;
@@ -116,6 +126,14 @@
         var dm = /^-([A-Za-z_][A-Za-z0-9_]*)(:)?/.exec(src.substring(i));
         push('dash', dm[1], { colon: !!dm[2] }); i += dm[0].length; continue;
       }
+      // dynamic member access: $obj.$name
+      if (c === '.' && src[i + 1] === '$' && isIdStart(src[i + 2] || '') && i > 0 && !/\s/.test(src[i - 1])) {
+        var p3 = toks[toks.length - 1];
+        if (p3 && (p3.t === 'var' || (p3.t === 'p' && (p3.v === ')' || p3.v === ']')) || p3.member)) {
+          var dvm = /^\.\$([A-Za-z_][A-Za-z0-9_]*)/.exec(src.substring(i));
+          push('dynmember', dvm[1]); i += dvm[0].length; continue;
+        }
+      }
       // member access after a value: .Name
       if (c === '.' && isIdStart(src[i + 1] || '')) {
         var p2 = toks[toks.length - 1];
@@ -125,7 +143,7 @@
           push('word', mm[1], { member: true }); i += mm[0].length; continue;
         }
       }
-      if (c === '/' && toks.length && toks[toks.length - 1].t === 'word' && !toks[toks.length - 1].member && /[A-Za-z?]/.test(src[i + 1] || '')) {
+      if (c === '/' && toks.length && /[A-Za-z?]/.test(src[i + 1] || '') && ((toks[toks.length - 1].t === 'word' && !toks[toks.length - 1].member) || (/\s/.test(src[i - 1] || '') && (function () { for (var q = toks.length - 1; q >= 0; q--) { var tq = toks[q]; if (tq.t === 'nl' || (tq.t === 'p' && (tq.v === ';' || tq.v === '|' || tq.v === '{' || tq.v === '('))) return false; if (tq.t === 'word' && /^\//.test(tq.v)) return true; } return false; })()))) {
         var w1 = '';
         while (i < n && isWordChar(src[i])) { w1 += src[i]; i++; }
         push('word', w1); continue;
@@ -319,6 +337,7 @@
     return attrs;
   };
   Parser.prototype.parseFunction = function () {
+    var fnStart = this.i;
     var kw = this.next().v.toLowerCase();
     var nameTok = this.next();
     var fn = { t: 'funcdef', name: nameTok.v, filter: kw === 'filter', attrs: [], params: [], body: null, blocks: null };
@@ -345,6 +364,10 @@
       fn.body = this.parseStatements('}');
       this.expectP('}');
     }
+    var helps = (this.toks.helps || []), endI = this.i, toksRef = this.toks;
+    var inside = helps.filter(function (h) { return h.at > fnStart && h.at < endI; })[0];
+    var before = helps.filter(function (h) { if (h.at > fnStart) return false; for (var q = h.at; q < fnStart; q++) if (toksRef[q].t !== 'nl') return false; return true; }).pop();
+    if (inside || before) fn.help = (inside || before).text;
     return fn;
   };
   Parser.prototype.parseParamList = function () {
@@ -483,6 +506,7 @@
     var cmd = { t: 'cmd', name: nt.v, args: [] };
     while (!this.atArgEnd()) {
       var t = this.peek();
+      if (t.t === 'splat') { this.next(); cmd.args.push({ name: null, splat: t.v, value: null }); continue; }
       if (t.t === 'dash') {
         this.next();
         var pname = t.v;
@@ -576,6 +600,8 @@
     if (this.isP('-')) { this.next(); return { t: 'neg', e: this.parseUnary() }; }
     if (this.isP('!')) { this.next(); return { t: 'not', e: this.parseUnary() }; }
     if (this.peek().t === 'type' && !this.isP('::', 1)) {
+      var nxt = this.peek(1);
+      if (nxt.t === 'eof' || nxt.t === 'nl' || nxt.t === 'dash' || (nxt.t === 'p' && /^(\)|;|\}|\||,|\])$/.test(nxt.v))) return { t: 'typelit', type: this.next().v };
       var ty = this.next().v;
       return { t: 'cast', type: ty, e: this.parseUnary() };
     }
@@ -646,6 +672,7 @@
         } else e = { t: 'member', o: e, name: t.v };
         continue;
       }
+      if (t.t === 'dynmember') { this.next(); e = { t: 'member', o: e, name: null, dyn: t.v }; continue; }
       if (t.t === 'p' && t.v === '[') {
         this.next(); var idx = this.parseExpr(); this.expectP(']'); e = { t: 'index', o: e, i: idx }; continue;
       }
@@ -873,9 +900,9 @@
     var now = new Date();
     function add(d) { var x = new Date(now.getTime()); x.setDate(x.getDate() + d); return x; }
     return [
-      { __type: 'Cert', Thumbprint: '1A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D', Subject: 'CN=lab-web01.lab.local', Issuer: 'CN=Lab Issuing CA', NotBefore: add(-300), NotAfter: add(64), HasPrivateKey: true, FriendlyName: 'Lab web certificate', SerialNumber: '6100000012ABCDEF' },
-      { __type: 'Cert', Thumbprint: '0F1E2D3C4B5A69788796A5B4C3D2E1F00F1E2D3C', Subject: 'CN=lab-test.lab.local', Issuer: 'CN=lab-test.lab.local', NotBefore: add(-335), NotAfter: add(29), HasPrivateKey: true, FriendlyName: '', SerialNumber: '2F00000034FEDCBA' },
-      { __type: 'Cert', Thumbprint: '9988776655443322110099887766554433221100', Subject: 'CN=old-app.lab.local', Issuer: 'CN=Lab Issuing CA', NotBefore: add(-760), NotAfter: add(-30), HasPrivateKey: false, FriendlyName: 'Retired app', SerialNumber: '6100000005AAAA11' }
+      { __type: 'Cert', Thumbprint: '1A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D', Subject: 'CN=lab-web01.lab.local', Issuer: 'CN=Lab Issuing CA', NotBefore: add(-300), NotAfter: add(64), HasPrivateKey: true, FriendlyName: 'Lab web certificate', SerialNumber: '6100000012ABCDEF', DnsNameList: ['lab-web01.lab.local', 'lab-web01'], EnhancedKeyUsageList: ['Server Authentication (1.3.6.1.5.5.7.3.1)'] },
+      { __type: 'Cert', Thumbprint: '0F1E2D3C4B5A69788796A5B4C3D2E1F00F1E2D3C', Subject: 'CN=lab-test.lab.local', Issuer: 'CN=lab-test.lab.local', NotBefore: add(-335), NotAfter: add(29), HasPrivateKey: true, FriendlyName: '', SerialNumber: '2F00000034FEDCBA', DnsNameList: ['lab-test.lab.local'], EnhancedKeyUsageList: ['Server Authentication (1.3.6.1.5.5.7.3.1)', 'Client Authentication (1.3.6.1.5.5.7.3.2)'] },
+      { __type: 'Cert', Thumbprint: '9988776655443322110099887766554433221100', Subject: 'CN=old-app.lab.local', Issuer: 'CN=Lab Issuing CA', NotBefore: add(-760), NotAfter: add(-30), HasPrivateKey: false, FriendlyName: 'Retired app', SerialNumber: '6100000005AAAA11', DnsNameList: ['old-app.lab.local'], EnhancedKeyUsageList: ['Server Authentication (1.3.6.1.5.5.7.3.1)'] }
     ];
   }
   function makeFs() {
@@ -909,6 +936,24 @@
     file('C:\\Windows\\System32\\cmd.exe', '', 60, 323584); file('C:\\Windows\\System32\\robocopy.exe', '', 60, 135168);
     file('C:\\Windows\\System32\\kernel32.dll', '', 20, 770048); file('C:\\Windows\\System32\\ntdll.dll', '', 20, 2105344);
     file('C:\\Windows\\System32\\user32.dll', '', 20, 1781760); file('C:\\Windows\\System32\\shell32.dll', '', 20, 7650304);
+    // Month 2 sample files: config files to read and change, and logs to search.
+    dir('C:\\Lab\\Config', 4); dir('C:\\Lab\\WebLogs', 1);
+    var cfg = function (lvl, thumb, extra) { return ['<?xml version="1.0" encoding="utf-8"?>', '<configuration>', '  <appSettings>', '    <add key="LogLevel" value="' + lvl + '" />',
+      '    <add key="SqlServer" value="LAB-SQL01" />', '    <add key="CertThumbprint" value="' + thumb + '" />', extra || '    <add key="Timeout" value="30" />', '  </appSettings>', '  <connectionStrings>',
+      '    <add name="Main" connectionString="Server=LAB-SQL01;Database=App;Integrated Security=True" />', '  </connectionStrings>', '</configuration>'].join('\r\n') + '\r\n'; };
+    file('C:\\Lab\\Config\\web1.config', cfg('Debug', '9988776655443322110099887766554433221100'), 12); fs['c:\\lab\\config\\web1.config'].enc = 'utf8bom';
+    file('C:\\Lab\\Config\\web2.config', cfg('Info', '9988776655443322110099887766554433221100', '    <add key="Timeout" value="60" />'), 12); fs['c:\\lab\\config\\web2.config'].enc = 'utf8bom';
+    file('C:\\Lab\\Config\\web3.config', cfg('Info', '1A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D'), 5); fs['c:\\lab\\config\\web3.config'].enc = 'utf8bom';
+    file('C:\\Lab\\Config\\appsettings.json', ['{', '  "Logging": {', '    "LogLevel": {', '      "Default": "Warning"', '    },', '    "Console": {', '      "LogLevel": {', '        "Default": "Information"', '      }', '    }', '  },', '  "Server": "LAB-SQL01",', '  "Port": 443,',
+      '  "Certificate": {', '    "Thumbprint": "9988776655443322110099887766554433221100",', '    "Store": "LocalMachine\\\\My"', '  },', '  "AllowedHosts": "*"', '}'].join('\r\n') + '\r\n', 9);
+    fs['c:\\lab\\config\\appsettings.json'].enc = 'utf8';
+    file('C:\\Lab\\WebLogs\\app-1217.log', ['2026-12-17 07:58:01 INFO  Service started on LAB-WEB01', '2026-12-17 08:01:12 INFO  Request from 192.0.2.21 /home 200',
+      '2026-12-17 08:03:45 ERROR Request from 192.0.2.34 /api/orders 500 Error code E1043', '2026-12-17 08:04:02 WARN  Slow query on LAB-SQL01 (3200 ms)',
+      '2026-12-17 08:05:10 ERROR Login failed for LAB\\svc-report from 198.51.100.8 Error code E2001', '2026-12-17 08:09:30 INFO  Request from 192.0.2.21 /reports 200'].join('\r\n') + '\r\n', 2);
+    file('C:\\Lab\\WebLogs\\app-1218.log', ['2026-12-18 07:58:03 INFO  Service started on LAB-WEB01', '2026-12-18 08:12:44 ERROR Request from 192.0.2.34 /api/orders 500 Error code E1043',
+      '2026-12-18 08:12:50 ERROR Request from 192.0.2.57 /api/orders 500 Error code E1043', '2026-12-18 08:20:13 WARN  Certificate CN=lab-test.lab.local expires in 29 days',
+      '2026-12-18 08:31:02 ERROR Timeout talking to LAB-SQL01 Error code E3007', '2026-12-18 08:40:55 INFO  Request from 198.51.100.8 /home 200'].join('\r\n') + '\r\n', 1);
+    fs['c:\\lab\\weblogs\\app-1217.log'].enc = 'ansi'; fs['c:\\lab\\weblogs\\app-1218.log'].enc = 'ansi';
     file('C:\\inetpub\\logs\\LogFiles\\W3SVC1\\u_ex261101.log', '', 48, 4194304); file('C:\\inetpub\\logs\\LogFiles\\W3SVC1\\u_ex261218.log', '', 1, 3145728);
     return fs;
   }
@@ -930,11 +975,11 @@
   };
   // Real commands that this practice console doesn't run
   var UNSUPPORTED = ['out-gridview', 'enter-pssession', 'new-pssession', 'remove-pssession', 'exit-pssession', 'enable-psremoting', 'update-help', 'save-help',
-    'restart-computer', 'stop-computer', 'show-command', 'invoke-webrequest', 'invoke-restmethod', 'invoke-expression', 'iex', 'start-process', 'new-selfsignedcertificate',
-    'set-executionpolicy', 'unblock-file', 'start-transcript', 
-    'install-windowsfeature', 'certutil', 'netstat', 'get-counter', 'get-scheduledtask', 'register-scheduledtask', 'get-netadapter', 'get-smbshare', 'get-acl', 'set-acl',
+    'restart-computer', 'stop-computer', 'show-command', 'invoke-expression', 'iex', 'start-process', 'new-selfsignedcertificate',
+    'set-executionpolicy', 'unblock-file', 
+    'install-windowsfeature', 'certutil', 'netstat', 'get-counter', 'get-netadapter', 'get-smbshare', 'get-acl', 'set-acl',
     'get-nettcpconnection', 'get-installedmodule', 'find-module', 'install-module', 'get-package', 'get-printer', 'get-job', 'receive-job', 'wait-job', 'remove-job', 'get-pssession',
-    'new-localuser', 'add-localgroupmember', 'remove-localgroupmember', 'get-iissite', 'get-iisapppool', 'get-website', 'get-webbinding', 'invoke-sqlcmd', 'get-psreadlineoption', 'out-printer', 'set-psbreakpoint', 'get-psbreakpoint', 'remove-psbreakpoint', 'register-argumentcompleter', 'export-modulemember', 'new-modulemanifest', 'set-itemproperty', 'new-itemproperty', 'get-credential', 'start-job'];
+    'new-localuser', 'add-localgroupmember', 'remove-localgroupmember', 'get-iissite', 'get-iisapppool', 'get-website', 'get-webbinding', 'invoke-sqlcmd', 'get-psreadlineoption', 'out-printer', 'set-psbreakpoint', 'get-psbreakpoint', 'remove-psbreakpoint', 'register-argumentcompleter', 'start-job'];
 
   // ======================================================================
   //  Session (interpreter state)
@@ -1088,6 +1133,7 @@
     if (/^using:/.test(k)) { var uk = k.substr(6), uv = this.usingVars || this.vars; return uk in uv ? uv[uk] : null; }
     if (k === '_' || k === 'psitem') return this.vars['_'];
     if (k === 'lastexitcode') return this.lastExit;
+    if (/^function:/.test(k)) { var fdef = this.functions && this.functions[k.substr(9)]; if (!fdef) return null; return { __type: 'ScriptBlock', body: (fdef.params && fdef.params.length ? [{ t: 'param', params: fdef.params }] : []).concat(fdef.body || []), __src: true }; }
     if (k === 'pwd') return this.cwd;
     if (k in this.vars) return this.vars[k];
     if (k.indexOf('env:') === 0) return null;
@@ -1117,6 +1163,10 @@
         var val = self.runSub(inner);
         out += toStr(unwrap(val)); i = j + 1; continue;
       }
+      if (c === '$' && s[i + 1] === '{') {
+        var close = s.indexOf('}', i + 2);
+        if (close > 0) { out += toStr(self.getVar(s.substring(i + 2, close))); i = close + 1; continue; }
+      }
       if (c === '$') {
         var m = /^\$([A-Za-z_][A-Za-z0-9_]*(?::[A-Za-z_][A-Za-z0-9_]*)?|_)/.exec(s.substring(i));
         if (m) { out += toStr(self.getVar(m[1])); i += m[0].length; continue; }
@@ -1128,7 +1178,10 @@
   Session.prototype.runSub = function (code) {
     var stmts = new Parser(tokenize(code)).parseProgram();
     var res = [];
-    for (var i = 0; i < stmts.length; i++) res = res.concat(toArr(this.execStmtCollect(stmts[i])));
+    for (var i = 0; i < stmts.length; i++) {
+      try { res = res.concat(toArr(this.execStmtCollect(stmts[i]))); }
+      catch (ex) { if (ex instanceof ExitSignal || ex instanceof ReturnSignal) ex.partial = res.concat(ex.partial || []); throw ex; }
+    }
     return res;
   };
 
@@ -1161,6 +1214,7 @@
       case 'neg': { var nv = this.evalExpr(e.e); return -Number(nv); }
       case 'not': return !truthy(this.evalExpr(e.e));
       case 'member': {
+        if (e.dyn) return getProp(this.evalExpr(e.o), toStr(this.getVar(e.dyn)));
         var o = this.evalExpr(e.o);
         if (o && o.__type === 'Typelit') return this.staticMember(o.Name, e.name);
         return getProp(o, e.name);
@@ -1373,7 +1427,7 @@
       try { res = res.concat(toArr(this.execStmtCollect(stmts[i]))); }
       catch (ex) {
         if (ex instanceof PSError) { ex.partial = res.concat(ex.partial || []); this.lastOk = false; }
-        else if (ex instanceof BreakSignal || ex instanceof ContinueSignal || ex instanceof ReturnSignal) ex.partial = res.concat(ex.partial || []);
+        else if (ex instanceof BreakSignal || ex instanceof ContinueSignal || ex instanceof ReturnSignal || ex instanceof ExitSignal) ex.partial = res.concat(ex.partial || []);
         throw ex;
       }
       if (stmts[i].t === 'pipe') this.lastOk = (this.errCount || 0) === before;
@@ -1399,7 +1453,7 @@
           val = this.evalBin({ t: 'bin', op: s.op === '+=' ? '+' : '-', l: { t: 'lit', v: cur }, r: { t: 'lit', v: val } });
         }
         if (tg.t === 'var') this.setVar(tg.name, val);
-        else if (tg.t === 'member') setProp(this.evalExpr(tg.o), tg.name, val);
+        else if (tg.t === 'member') setProp(this.evalExpr(tg.o), tg.dyn ? toStr(this.getVar(tg.dyn)) : tg.name, val);
         else if (tg.t === 'index') {
           var o = this.evalExpr(tg.o), idx = this.evalExpr(tg.i);
           if (o && o.__hash) { o.__data[toStr(idx).toLowerCase()] = val; o.__keys[toStr(idx).toLowerCase()] = toStr(idx); }
@@ -1470,8 +1524,9 @@
       }
       case 'param': {
         var selfP = this;
-        s.params.forEach(function (pp) {
-          var val = pp.dflt ? selfP.evalExpr(pp.dflt) : (pp.type && /^switch$/i.test(pp.type) ? false : null);
+        var sbArgs = this._sbArgs; this._sbArgs = null;
+        s.params.forEach(function (pp, pi) {
+          var val = sbArgs && pi < sbArgs.length ? sbArgs[pi] : (pp.dflt ? selfP.evalExpr(pp.dflt) : (pp.type && /^switch$/i.test(pp.type) ? false : null));
           if (pp.type && !/^switch$/i.test(pp.type) && val !== null) val = selfP.cast(pp.type, val);
           selfP.setVar(pp.name, val);
         });
@@ -1609,7 +1664,8 @@
       // A script run by its path gets its own scope: its variables and functions are gone when it ends.
       // Dot-sourced, it runs in the caller's scope and they stay.
       var keepVars = this.vars, keepFns = this.functions, keepRoot = this.rootVars;
-      if (!dotSourced) { this.vars = Object.create(keepVars); this.functions = Object.create(keepFns || null); }
+      if (!keepFns) keepFns = this.functions = {};
+      if (!dotSourced) { this.vars = Object.create(keepVars); this.functions = Object.create(keepFns); }
       try {
         var prog = new Parser(tokenize(nd.content || '')).parseProgram();
         var lead = 0, sattrs = [];
@@ -1620,7 +1676,7 @@
         }
         if (el.args.length) { var sv = this.vars; sv['args'] = el.args.map(function (a) { return this.evalExpr(a.value); }, this); }
         return this.runSub(nd.content);
-      } catch (ex) { if (ex instanceof ReturnSignal) return (ex.partial || []).concat(ex.value || []); throw ex; }
+      } catch (ex) { if (ex instanceof ReturnSignal) return (ex.partial || []).concat(ex.value || []); if (ex instanceof ExitSignal) { this.lastExit = ex.code; return ex.partial || []; } throw ex; }
       finally {
         this.depth--;
         if (!dotSourced) {
@@ -1694,7 +1750,8 @@
     var headers = props.map(function (p) { return (typeof p === 'object') ? p.label : p; });
     if (objs.length && objs[0].__type === 'Process' && !objs[0].__selected) headers = headers.map(function (h) { return h === 'WorkingSet' ? 'WS(K)' : h; });
     var rows = objs.map(function (o) { return props.map(function (p) { return cellStr(typeof p === 'object' ? p.get(o) : displayVal(o, p)); }); });
-    var numeric = props.map(function (p, ci) { return rows.length > 0 && rows.every(function (r) { return r[ci] === '' || /^-?[\d,.]+$/.test(r[ci]); }); });
+    var rawRows = objs.map(function (o) { return props.map(function (p) { return typeof p === 'object' ? p.get(o) : displayVal(o, p); }); });
+    var numeric = props.map(function (p, ci) { return rows.length > 0 && rawRows.some(function (r) { return typeof r[ci] === 'number'; }) && rawRows.every(function (r) { var v = r[ci]; return v === null || v === undefined || v === '' || typeof v === 'number'; }); });
     var widths = headers.map(function (h, ci) {
       var w = h.length; rows.forEach(function (r) { w = Math.max(w, r[ci].length); });
       var cap = opts.autosize ? 120 : (ci === headers.length - 1 ? 80 : 64);
@@ -1730,6 +1787,7 @@
     while (i < values.length) {
       var v = values[i];
       if (v && v.__formatted) { v.lines.forEach(function (l) { out.push({ text: l, cls: 'out' }); }); i++; continue; }
+      if (v && v.__type === 'SecureString') { out.push({ text: 'System.Security.SecureString', cls: 'out' }); i++; continue; }
       if (!isObj(v) || v.__type === 'Typelit') {
         if (v && v.__type === 'Typelit') { out.push({ text: v.Name, cls: 'out' }); i++; continue; }
         if (v !== null && v !== undefined) out.push({ text: toStr(v), cls: 'out' });
@@ -1963,8 +2021,8 @@
   });
   def('Group-Object', 'Groups objects that have the same value for a property.', function (b, input) {
     needInput(input, 'Group-Object');
-    var prop = toStr(b.get('Property', 0)), groups = {}, order = [];
-    input.forEach(function (o) { var k = toStr(getProp(o, prop)); if (!groups[k.toLowerCase()]) { groups[k.toLowerCase()] = { __type: 'GroupInfo', Count: 0, Name: k, Group: [] }; order.push(k.toLowerCase()); } groups[k.toLowerCase()].Count++; groups[k.toLowerCase()].Group.push(o); });
+    var propV = b.get('Property', 0), prop = toStr(propV), groups = {}, order = [];
+    input.forEach(function (o) { var k = propV === undefined || (!isObj(o) && !isArr(o)) && propV === undefined ? toStr(o) : (propV && propV.__type === 'ScriptBlock' ? toStr(unwrap(this.runBlockWith(propV, o))) : toStr(getProp(o, prop))); if (!groups[k.toLowerCase()]) { groups[k.toLowerCase()] = { __type: 'GroupInfo', Count: 0, Name: k, Group: [] }; order.push(k.toLowerCase()); } groups[k.toLowerCase()].Count++; groups[k.toLowerCase()].Group.push(o); }, this);
     return order.map(function (k) { return groups[k]; });
   });
   def('Format-Table', 'Formats the output as a table.', function (b, input) {
@@ -2186,20 +2244,21 @@
     if (b.has('Tail') || b.has('Last')) out = out.slice(-Number(b.get('Tail') || b.get('Last')));
     return out;
   });
-  function writeCmd(append) {
+  function writeCmd(append, asText) {
     return function (b, input) {
       var path = b.get('FilePath', 0); if (path === undefined) path = b.get('Path', 0);
       if (path === undefined) throw new PSError('Give a file path to write to.');
       var vals = input || []; if (b.has('Value')) vals = toArr(b.get('Value')); else if (!input && b.pos.length > 1) vals = toArr(b.get('', 1)); if (b.has('InputObject')) vals = toArr(b.get('InputObject'));
-      var text = formatValues(this, vals).map(function (l) { return l.text; }).join('\r\n');
+      // Set-Content and Add-Content write each object's own text (its ToString()); Out-File writes what the screen would show.
+      var text = (asText ? flat(vals).map(function (v) { return toStr(v); }) : formatValues(this, vals).map(function (l) { return l.text; })).join('\r\n');
       if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "Write" on target "' + this.resolvePath(path) + '".'); return []; }
       this.writeFile(path, text + (text ? '\r\n' : ''), append || b.sw('Append'));
       return [];
     };
   }
   def('Out-File', 'Sends output to a file.', writeCmd(false));
-  def('Set-Content', 'Writes new content to a file, replacing what was there.', writeCmd(false));
-  def('Add-Content', 'Adds content to the end of a file.', writeCmd(true));
+  def('Set-Content', 'Writes new content to a file, replacing what was there.', writeCmd(false, true));
+  def('Add-Content', 'Adds content to the end of a file.', writeCmd(true, true));
   def('Get-FileHash', "Calculates a file's hash, so you can check two files are identical.", function (b, input) {
     var self = this, out = [], paths = inputPaths(this, b, input), alg = toStr(b.get('Algorithm') || 'SHA256').toUpperCase();
     paths.forEach(function (p) {
@@ -2346,14 +2405,15 @@
   def('Invoke-Command', 'Runs commands on one or more computers. (Simulated: the lab servers answer, other names fail.)', function (b) {
     var sb = sbOf(b.get('ScriptBlock', 0), 'Invoke-Command'), self = this, out = [];
     var names = b.has('ComputerName') ? toArr(b.get('ComputerName')) : null;
-    if (!names) return this.execBody(sb.body);
+    if (!names) { this._sbArgs = b.has('ArgumentList') ? toArr(b.get('ArgumentList')) : null; try { return this.execBody(sb.body); } finally { this._sbArgs = null; } }
     names.forEach(function (n) {
       var nm = toStr(n);
       if (LAB_SERVERS.indexOf(nm.toLowerCase()) < 0) { self.nonTerm('[' + nm + '] Connecting to remote server ' + nm + ' failed with the following error message : WinRM cannot process the request. The computer name could not be resolved.', { errorAction: ctxFor(b).errorAction, errorVariable: b.has('ErrorVariable') ? toStr(b.get('ErrorVariable')) : null, target: nm }); return; }
       var saved = self.vars, savedUsing = self.usingVars, remote = Object.create(saved), res;
       remote['env:computername'] = nm.toUpperCase();
       self.vars = remote; self.usingVars = saved;
-      try { res = self.execBody(sb.body); } finally { self.vars = saved; self.usingVars = savedUsing; }
+      self._sbArgs = b.has('ArgumentList') ? toArr(b.get('ArgumentList')) : null;
+      try { res = self.execBody(sb.body); } finally { self.vars = saved; self.usingVars = savedUsing; self._sbArgs = null; }
       res.forEach(function (r) {
         if (isObj(r) && !r.__hash) { var c = {}; for (var k in r) c[k] = r[k]; c.PSComputerName = nm; if (c.__selected) c.__selected = c.__selected.concat(['PSComputerName']); else if (c.__type === 'PSCustomObject' || !DEFAULT_PROPS[c.__type]) { c.__type = 'PSCustomObject'; } out.push(c); }
         else out.push(r);
@@ -2433,7 +2493,7 @@
     var name = b.get('Name', 0);
     if (name === undefined) return 'TOPIC\n    Windows PowerShell Help System\n\nSHORT DESCRIPTION\n    Displays help about Windows PowerShell cmdlets and concepts.\n\n    Get-Help <CmdletName>     e.g.  Get-Help Get-Process\n    Get-Help <TopicName>      e.g.  Get-Help about_Wildcards\n    Get-Help <CmdletName> -Examples';
     var n = toStr(name), ln = n.toLowerCase();
-    if (this.functions && this.functions[ln]) return this.functionHelp(this.functions[ln]);
+    if (this.functions && this.functions[ln]) return this.functionHelp(this.functions[ln], b);
     if (ABOUT[ln]) return 'TOPIC\n    ' + n + '\n\n' + ABOUT[ln];
     if (/^about_/.test(ln)) return 'The practice console only has a few about topics: ' + Object.keys(ABOUT).join(', ') + '. Read ' + n + ' with Get-Help on your lab machine.';
     if (/[*?]/.test(n)) { var re = wildToRe(n); var hits = Object.keys(COMMANDS).filter(function (k) { return re.test(k); }).map(function (k) { return { __type: 'PSCustomObject', Name: COMMANDS[k].name, Category: 'Cmdlet', Synopsis: COMMANDS[k].synopsis }; }); Object.keys(ABOUT).forEach(function (a) { if (re.test(a)) hits.push({ __type: 'PSCustomObject', Name: a, Category: 'HelpFile', Synopsis: '' }); }); return hits; }
@@ -2567,8 +2627,8 @@
     return out;
   });
   def('Select-String', 'Searches text and files for a pattern, like findstr or grep.', function (b, input) {
-    var pat = toStr(b.get('Pattern', 0)), self = this, out = [], re;
-    var src = b.sw('SimpleMatch') ? pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : pat, flags = b.sw('CaseSensitive') ? '' : 'i';
+    var patV = b.get('Pattern', 0), pat = toStr(patV), self = this, out = [], re;
+    var src = toArr(patV).map(function (pp) { pp = toStr(pp); return b.sw('SimpleMatch') ? pp.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : pp; }).join('|'), flags = b.sw('CaseSensitive') ? '' : 'i';
     try { re = new RegExp(src, flags); } catch (e) { throw new PSError('That pattern is not a valid regular expression: ' + pat); }
     function matchesOf(line) {
       var m = new RegExp(src, flags).exec(line);
@@ -2965,7 +3025,8 @@
       'Total Physical Memory:     8,191 MB', 'Available Physical Memory: 3,820 MB', 'Domain:                    lab.local', 'Logon Server:              \\\\LAB-DC01',
       'Hotfix(s):                 4 Hotfix(s) Installed.', '                           [01]: KB5011497', '                           [02]: KB5031364', '                           [03]: KB5032198', '                           [04]: KB5034439'];
   }, { app: true });
-  def('exit', 'Closes the PowerShell window (in a script, ends the script).', function () {
+  def('exit', 'Closes the PowerShell window (in a script, ends the script).', function (b) {
+    if (this.depth > 0 || this._inTask) { var xs = new ExitSignal(); xs.code = b.pos.length ? Number(this.evalExpr(b.pos[0])) || 0 : 0; throw xs; }
     throw new PSError('exit would close this PowerShell window (or end a script). The practice console stays open.', 'unsupported');
   });
   def('Read-Host', 'Waits for someone to type an answer, and returns it.', function (b) {
@@ -3166,6 +3227,18 @@
     if ((this.fnStack || []).length > 40) throw new PSError('The function ' + fn.name + ' called itself too many times, so the practice console stopped it.');
     // ---- sort out the arguments ----
     var bound = {}, common = {}, extra = [], posNodes = [];
+    // The parser guesses switches by name (like -File), so -File $f can arrive as a switch plus a loose value.
+    // For a parameter that isn't a [switch], join them back up.
+    var fixedArgs = [];
+    for (var ai = 0; ai < el.args.length; ai++) {
+      var a0 = el.args[ai], nx = el.args[ai + 1];
+      if (a0.name && a0.value && a0.value.t === 'bool' && a0.value.v === true && nx && nx.name === null) {
+        var pp0 = self.findFnParam(fn, a0.name);
+        if (pp0 && !(pp0.type && /^switch$/i.test(pp0.type))) { fixedArgs.push({ name: a0.name, value: nx.value }); ai++; continue; }
+      }
+      fixedArgs.push(a0);
+    }
+    el = { name: el.name, args: fixedArgs, dot: el.dot };
     el.args.forEach(function (a) {
       if (a.name === null) { posNodes.push(a.value); return; }
       var p = self.findFnParam(fn, a.name);
@@ -3353,6 +3426,7 @@
         var self = this;
         formatValues(this, vals).forEach(function (l) { self.out.push(l); });
       } catch (e2) {
+        if (e2 instanceof ExitSignal) { var mx = this; this.lastExit = e2.code; formatValues(this, e2.partial || []).forEach(function (l) { mx.out.push(l); }); break; }
         if (e2 instanceof ReturnSignal) { var me = this; formatValues(this, (e2.partial || []).concat(e2.value || [])).forEach(function (l) { me.out.push(l); }); break; }
         if (e2 instanceof BreakSignal || e2 instanceof ContinueSignal) break;
         if (e2 instanceof PSError) {
@@ -3396,6 +3470,1023 @@
     this.services.forEach(function (s) { svcs[s.Name] = s.Status; });
     return { files: files, services: svcs, cwd: this.cwd, vars: Object.keys(this.vars).filter(function (k) { return k.indexOf('env:') !== 0; }) };
   };
+
+
+  // ======================================================================
+  //  Month 2 (Intermediate) additions: XML, JSON, transcripts, registry,
+  //  credentials and secrets, scheduled tasks, modules, a lab web API,
+  //  [regex], file encodings and splatting.
+  // ======================================================================
+
+  // ---- XML -------------------------------------------------------------
+  function xmlUnesc(s) { return s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&'); }
+  function xmlEsc(s, attr) { s = String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); return attr ? s.replace(/"/g, '&quot;') : s; }
+  function xmlNode(name, parent) { return { __type: 'XmlElement', __xml: true, __name: name, __attrs: [], __kids: [], __text: null, __parent: parent || null }; }
+  function parseXml(src) {
+    var doc = { __type: 'XmlDocument', __xml: true, __doc: true, __kids: [], __decl: null, __parent: null }, stack = [doc], i = 0, n = src.length;
+    function fail(msg) { throw new PSError('Cannot convert value to type "System.Xml.XmlDocument". Error: "' + msg + '"'); }
+    while (i < n) {
+      if (src[i] === '<') {
+        if (src.substr(i, 5) === '<?xml') { var de = src.indexOf('?>', i); if (de < 0) fail('The XML declaration is not closed.'); doc.__decl = src.substring(i, de + 2); i = de + 2; continue; }
+        if (src.substr(i, 4) === '<!--') { var ce = src.indexOf('-->', i); if (ce < 0) fail('A comment is not closed.'); i = ce + 3; continue; }
+        if (src[i + 1] === '/') {
+          var ee = src.indexOf('>', i), nm = src.substring(i + 2, ee).trim(), top = stack[stack.length - 1];
+          if (top.__doc || top.__name !== nm) fail("The '" + (top.__name || '') + "' start tag does not match the end tag of '" + nm + "'.");
+          stack.pop(); i = ee + 1; continue;
+        }
+        var m = /^<([A-Za-z_][\w.:-]*)((?:\s+[\w.:-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>/.exec(src.substring(i));
+        if (!m) fail('Data at the root level is invalid. Line 1, position ' + (i + 1) + '.');
+        var parent = stack[stack.length - 1], el = xmlNode(m[1], parent.__doc ? null : parent);
+        el.__ownerDoc = doc;
+        var am, are = /([\w.:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+        while ((am = are.exec(m[2]))) el.__attrs.push([am[1], xmlUnesc(am[2] !== undefined ? am[2] : am[3])]);
+        if (parent.__doc && parent.__kids.length) fail('There are multiple root elements.');
+        parent.__kids.push(el);
+        if (!m[3]) stack.push(el);
+        i += m[0].length; continue;
+      }
+      var lt = src.indexOf('<', i); if (lt < 0) lt = n;
+      var txt = src.substring(i, lt), topEl = stack[stack.length - 1];
+      if (txt.trim()) { if (topEl.__doc) fail('Data at the root level is invalid.'); topEl.__text = (topEl.__text || '') + xmlUnesc(txt.trim()); }
+      i = lt;
+    }
+    if (stack.length > 1) fail("Unexpected end of file. The following elements are not closed: " + stack.slice(1).map(function (s) { return s.__name; }).join(', ') + '.');
+    if (!doc.__kids.length) fail('Root element is missing.');
+    return doc;
+  }
+  function xmlOuter(node, indent, level) {
+    if (node.__doc) return (node.__decl ? node.__decl + (indent ? '\n' : '') : '') + node.__kids.map(function (k) { return xmlOuter(k, indent, 0); }).join(indent ? '\n' : '');
+    var pad = indent ? new Array(level + 1).join('  ') : '';
+    var open = '<' + node.__name + node.__attrs.map(function (a) { return ' ' + a[0] + '="' + xmlEsc(a[1], true) + '"'; }).join('');
+    if (!node.__kids.length && (node.__text === null || node.__text === '')) return pad + open + ' />';
+    if (!node.__kids.length) return pad + open + '>' + xmlEsc(node.__text) + '</' + node.__name + '>';
+    var inner = node.__kids.map(function (k) { return xmlOuter(k, indent, level + 1); }).join(indent ? '\n' : '');
+    return pad + open + '>' + (indent ? '\n' : '') + inner + (indent ? '\n' + pad : '') + '</' + node.__name + '>';
+  }
+  function xmlInnerText(node) { return (node.__text || '') + (node.__kids || []).map(xmlInnerText).join(''); }
+  function xmlSimple(node) { return !node.__kids.length && !node.__attrs.length; }
+  function xmlKeys(o) {
+    if (o.__doc) return o.__kids.map(function (k) { return k.__name; });
+    var keys = o.__attrs.map(function (a) { return a[0]; });
+    o.__kids.forEach(function (k) { if (keys.indexOf(k.__name) < 0) keys.push(k.__name); });
+    if (!keys.length && o.__text !== null) keys.push('#text');
+    return keys;
+  }
+  function xmlGet(o, name) {
+    var ln = name.toLowerCase();
+    if (!o.__doc) for (var a = 0; a < o.__attrs.length; a++) if (o.__attrs[a][0].toLowerCase() === ln) return o.__attrs[a][1];
+    var kids = o.__kids.filter(function (k) { return k.__name.toLowerCase() === ln; });
+    if (kids.length) { var vals = kids.map(function (k) { return xmlSimple(k) ? (k.__text || '') : k; }); return vals.length === 1 ? vals[0] : vals; }
+    switch (ln) {
+      case 'outerxml': return xmlOuter(o, false, 0);
+      case 'innerxml': return o.__doc ? xmlOuter(o, false, 0) : (o.__kids.length ? o.__kids.map(function (k) { return xmlOuter(k, false, 0); }).join('') : xmlEsc(o.__text || ''));
+      case 'innertext': case '#text': return o.__doc ? xmlInnerText(o.__kids[0]) : xmlInnerText(o);
+      case 'name': case 'localname': return o.__doc ? '#document' : o.__name;
+      case 'documentelement': return o.__doc ? o.__kids[0] : null;
+      case 'childnodes': return o.__kids.slice();
+      case 'parentnode': return o.__parent || o.__ownerDoc || null;
+      case 'hasattributes': return !o.__doc && o.__attrs.length > 0;
+      case 'attributes': return o.__doc ? null : o.__attrs.map(function (x) { return { __type: 'PSCustomObject', Name: x[0], Value: x[1] }; });
+      case 'count': return 1;
+    }
+    return null;
+  }
+  function xmlSet(o, name, val) {
+    var ln = name.toLowerCase();
+    for (var a = 0; a < (o.__attrs || []).length; a++) if (o.__attrs[a][0].toLowerCase() === ln) { o.__attrs[a][1] = toStr(val); return; }
+    var kid = (o.__kids || []).filter(function (k) { return k.__name.toLowerCase() === ln; })[0];
+    if (kid && !kid.__kids.length) { kid.__text = toStr(val); return; }
+    if (ln === 'innertext' && !o.__doc) { o.__kids = []; o.__text = toStr(val); return; }
+    throw new PSError("The property '" + name + "' cannot be found on this object. Verify that the property exists and can be set.");
+  }
+  function xpathSelect(ctx, path) {
+    var doc = ctx.__doc ? ctx : ctx.__ownerDoc, cur, steps = [], m, re = /(\/\/|\/)?([\w.:*-]+|\.\.|\.)((?:\[[^\]]*\])*)/g;
+    path = String(path).trim();
+    if (path.charAt(0) === '/') cur = [doc]; else cur = [ctx];
+    while ((m = re.exec(path))) steps.push({ deep: m[1] === '//', name: m[2], preds: m[3] });
+    if (!steps.length) throw new PSError("Exception calling \"SelectSingleNode\": \"'" + path + "' has an invalid token.\"");
+    steps.forEach(function (st, idx) {
+      var next = [];
+      cur.forEach(function (node) {
+        if (st.name === '.') { next.push(node); return; }
+        if (st.name === '..') { var pp = node.__parent || (node.__doc ? null : doc); if (pp) next.push(pp); return; }
+        var pool = [];
+        if (st.deep) { (function walk(nd) { nd.__kids.forEach(function (k) { pool.push(k); walk(k); }); })(node); }
+        else pool = node.__kids;
+        pool.forEach(function (k) { if (st.name === '*' || k.__name === st.name) next.push(k); });
+      });
+      var pr, pre = /\[\s*(?:@([\w.:-]+)\s*(?:=\s*(?:'([^']*)'|"([^"]*)"))?|(\d+)|([\w.:-]+)\s*=\s*(?:'([^']*)'|"([^"]*)"))\s*\]/g;
+      while ((pr = pre.exec(st.preds))) {
+        if (pr[4]) { var ix = Number(pr[4]) - 1; next = next[ix] ? [next[ix]] : []; continue; }
+        if (pr[1]) { var an = pr[1], av = pr[2] !== undefined ? pr[2] : pr[3]; next = next.filter(function (nd) { return nd.__attrs.some(function (x) { return x[0] === an && (av === undefined || x[1] === av); }); }); continue; }
+        var cn = pr[5], cv = pr[6] !== undefined ? pr[6] : pr[7];
+        next = next.filter(function (nd) { return nd.__kids.some(function (k) { return k.__name === cn && (k.__text || '') === cv; }); });
+      }
+      cur = next;
+    });
+    return cur;
+  }
+  function xmlMethod(session, o, n, args) {
+    switch (n) {
+      case 'selectsinglenode': return xpathSelect(o, toStr(args[0]))[0] || null;
+      case 'selectnodes': return xpathSelect(o, toStr(args[0]));
+      case 'getattribute': { var g = (o.__attrs || []).filter(function (x) { return x[0] === toStr(args[0]); })[0]; return g ? g[1] : ''; }
+      case 'setattribute': { var s = (o.__attrs || []).filter(function (x) { return x[0] === toStr(args[0]); })[0]; if (s) s[1] = toStr(args[1]); else o.__attrs.push([toStr(args[0]), toStr(args[1])]); return null; }
+      case 'removeattribute': o.__attrs = o.__attrs.filter(function (x) { return x[0] !== toStr(args[0]); }); return null;
+      case 'hasattribute': return (o.__attrs || []).some(function (x) { return x[0] === toStr(args[0]); });
+      case 'createelement': { var ne = xmlNode(toStr(args[0]), null); ne.__ownerDoc = o.__doc ? o : o.__ownerDoc; return ne; }
+      case 'appendchild': { var c = args[0]; if (!c || !c.__xml) throw new PSError('AppendChild needs an XML node.'); c.__parent = o.__doc ? null : o; o.__kids.push(c); return c; }
+      case 'removechild': { var rc = args[0]; o.__kids = o.__kids.filter(function (k) { return k !== rc; }); return rc; }
+      case 'clone': case 'clonenode': return parseXml(xmlOuter(o.__doc ? o : o, false, 0)).__kids[0];
+      case 'save': {
+        var p = toStr(args[0]);
+        session.writeFile(p, xmlOuter(o.__doc ? o : o, true, 0).replace(/\n/g, '\r\n') + '\r\n', false);
+        var nd = session.node(p); if (nd) nd.enc = 'utf8bom';
+        return null;
+      }
+      case 'load': { var ld = session.node(toStr(args[0])); if (!ld) throw new PSError('Exception calling "Load": "Could not find file \'' + session.resolvePath(toStr(args[0])) + '\'."'); var fresh = parseXml(ld.content); o.__kids = fresh.__kids; o.__decl = fresh.__decl; o.__kids.forEach(function (k) { k.__ownerDoc = o; }); return null; }
+      case 'tostring': return o.__doc ? 'System.Xml.XmlDocument' : o.__name;
+    }
+    throw new PSError("Method invocation failed because [System.Xml." + (o.__doc ? 'XmlDocument' : 'XmlElement') + "] does not contain a method named '" + n + "'.");
+  }
+  // hook XML nodes into property access, assignment, display and text
+  var _getProp = getProp, _setProp = setProp, _propKeys = propKeys, _toStr = toStr;
+  getProp = function (o, name) {
+    if (o && o.__xml && !isArr(o)) return xmlGet(o, name);
+    if (o && typeof o === 'object' && !isArr(o) && !isDate(o) && /^psobject$/i.test(name)) {
+      var keys = o.__hash ? Object.keys(o.__data).map(function (k) { return o.__keys[k]; }) : (o.__selected || propKeys(o));
+      return { __type: 'PSCustomObject', TypeNames: [typeName(o)], Properties: keys.map(function (k) { return { __type: 'PSCustomObject', Name: k, Value: _getProp(o, k), MemberType: 'NoteProperty', IsSettable: true }; }) };
+    }
+    return _getProp(o, name);
+  };
+  setProp = function (o, name, val) { if (o && o.__xml) return xmlSet(o, name, val); return _setProp(o, name, val); };
+  propKeys = function (o) { if (o && o.__xml) return xmlKeys(o); return _propKeys(o); };
+  toStr = function (v) {
+    if (v && v.__xml) return v.__doc ? '#document' : (xmlSimple(v) ? (v.__text || '') : v.__name);
+    if (v && v.__type === 'SecureString') return 'System.Security.SecureString';
+    if (v && v.__type === 'PSCredential') return 'System.Management.Automation.PSCredential';
+    if (v && v.__type === 'RegexMatch') return v.Value;
+    return _toStr(v);
+  };
+  TYPENAMES.XmlElement = 'System.Xml.XmlElement'; TYPENAMES.XmlDocument = 'System.Xml.XmlDocument'; TYPENAMES.SecureString = 'System.Security.SecureString';
+  TYPENAMES.PSCredential = 'System.Management.Automation.PSCredential'; TYPENAMES.RegexMatch = 'System.Text.RegularExpressions.Match';
+  TYPENAMES.ScheduledTask = 'Microsoft.Management.Infrastructure.CimInstance#Root/Microsoft/Windows/TaskScheduler/MSFT_ScheduledTask';
+  TYPENAMES.WebResponse = 'Microsoft.PowerShell.Commands.HtmlWebResponseObject';
+  DEFAULT_PROPS.ScheduledTask = ['TaskPath', 'TaskName', 'State'];
+  DEFAULT_PROPS.PSCredential = ['UserName', 'Password'];
+  DEFAULT_PROPS.RegexMatch = ['Groups', 'Success', 'Name', 'Captures', 'Index', 'Length', 'Value'];
+  LIST_TYPES.RegexMatch = LIST_TYPES.RegexMatch || ['Groups', 'Success', 'Name', 'Captures', 'Index', 'Length', 'Value'];
+
+  var _cast = Session.prototype.cast;
+  Session.prototype.cast = function (type, v) {
+    var t = type.toLowerCase().replace(/^system\./, '');
+    if (t === 'xml' || t === 'xml.xmldocument') {
+      if (v && v.__xml) return v;
+      var src = isArr(v) ? v.map(toStr).join('\n') : toStr(v);
+      return parseXml(src);
+    }
+    if (t === 'regex') return new RegExp(toStr(v));
+    if (t === 'char') { if (typeof v === 'number') return String.fromCharCode(v); var cs = toStr(v); if (cs.length !== 1) throw new PSError('Cannot convert value "' + cs + '" to type "System.Char". Error: "String must be exactly one character long."'); return cs; }
+    if (t === 'char[]') return toStr(v).split('');
+    return _cast.call(this, type, v);
+  };
+
+  // methods on the new kinds of object
+  var _callMethod = Session.prototype.callMethod;
+  Session.prototype.callMethod = function (e) {
+    if (!(e.o.t === 'static' || (e.o.t === 'member' && e.o.o.t === 'typelit'))) {
+      var self = this, n = e.name.toLowerCase(), o = this.evalExpr(e.o);
+      if (o && o.__xml) return xmlMethod(this, o, n, e.args.map(function (a) { return self.evalExpr(a); }));
+      if (o && o.__type === 'PSCredential' && n === 'getnetworkcredential') return { __type: 'PSCustomObject', UserName: o.UserName.split('\\').pop(), Domain: o.UserName.indexOf('\\') > 0 ? o.UserName.split('\\')[0] : '', Password: o.Password.__plain };
+      if (o && o.__type === 'SecureString' && n === 'dispose') return null;
+      if (o && o.__type === 'RegexMatch' && n === 'tostring') return o.Value;
+    }
+    return _callMethod.call(this, e);
+  };
+
+  // ---- [regex] -----------------------------------------------------------
+  function regexMatchObj(m) {
+    var groups = []; for (var g = 0; g < m.length; g++) groups.push({ __type: 'PSCustomObject', Name: String(g), Success: m[g] !== undefined, Value: m[g] === undefined ? '' : m[g], Index: g === 0 ? m.index : m.index + (m[0].indexOf(m[g]) < 0 ? 0 : m[0].indexOf(m[g])) });
+    if (m.groups) Object.keys(m.groups).forEach(function (k) { groups.push({ __type: 'PSCustomObject', Name: k, Success: m.groups[k] !== undefined, Value: m.groups[k] || '', Index: 0 }); });
+    return { __type: 'RegexMatch', Groups: groups, Success: true, Name: '0', Captures: [m[0]], Index: m.index, Length: m[0].length, Value: m[0] };
+  }
+  function psRegex(p, flags) {
+    var src = toStr(p).replace(/\(\?<([A-Za-z]\w*)>/g, '(?<$1>');
+    try { return new RegExp(src, flags); } catch (ex) { throw new PSError('Invalid regular expression pattern: ' + toStr(p) + '.'); }
+  }
+  var _staticMember = Session.prototype.staticMember;
+  Session.prototype.staticMember = function (type, name) {
+    var t = type.toLowerCase().replace(/^system\./, '').replace(/^text\.regularexpressions\./, ''), n = name.toLowerCase();
+    if (t === 'regex') {
+      if (n === 'matches') return { __type: 'StaticMethod', fn: function (s, p) { var re = psRegex(p, 'gi'), out = [], m; s = toStr(s); while ((m = re.exec(s))) { out.push(regexMatchObj(m)); if (m[0] === '') re.lastIndex++; } return out; } };
+      if (n === 'match') return { __type: 'StaticMethod', fn: function (s, p) { var m = psRegex(p, 'i').exec(toStr(s)); return m ? regexMatchObj(m) : { __type: 'RegexMatch', Groups: [], Success: false, Name: '0', Captures: [], Index: 0, Length: 0, Value: '' }; } };
+      if (n === 'ismatch') return { __type: 'StaticMethod', fn: function (s, p) { return psRegex(p, 'i').test(toStr(s)); } };
+      if (n === 'escape') return { __type: 'StaticMethod', fn: function (s) { return toStr(s).replace(/[.*+?^${}()|[\]\\#\s]/g, function (c) { return c === ' ' ? '\\ ' : '\\' + c; }); } };
+      if (n === 'replace') return { __type: 'StaticMethod', fn: function (s, p, r) { return toStr(s).replace(psRegex(p, 'gi'), toStr(r)); } };
+      if (n === 'split') return { __type: 'StaticMethod', fn: function (s, p) { return toStr(s).split(psRegex(p, 'i')); } };
+    }
+    if (t === 'io.file' && (n === 'readalllines' || n === 'readalltext')) { var sf = this; return { __type: 'StaticMethod', fn: function (p) { var nd = sf.node(toStr(p)); if (!nd) throw new PSError('Exception calling "' + name + '": "Could not find file \'' + sf.resolvePath(toStr(p)) + '\'."'); return n === 'readalltext' ? nd.content : nd.content.replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n'); } }; }
+    if (t === 'management.automation.pscredential' && n === 'empty') return null;
+    return _staticMember.call(this, type, name);
+  };
+
+  var _gci = COMMANDS['get-childitem'].impl;
+  COMMANDS['get-childitem'].impl = function (b, input, ctx) {
+    var res = _gci.call(this, b, input, ctx);
+    if (b.has('DnsName')) { var re = wildToRe(b.get('DnsName')); res = toArr(res).filter(function (c) { return c.__type !== 'Cert' || toArr(c.DnsNameList).some(function (d) { return re.test(toStr(d)); }); }); }
+    if (b.sw('SSLServerAuthentication')) res = toArr(res).filter(function (c) { return c.__type !== 'Cert' || toArr(c.EnhancedKeyUsageList).some(function (u) { return /Server Authentication/.test(toStr(u)); }); });
+    return res;
+  };
+
+  // ConvertTo-Html with -Fragment, -Head, -Body and -PostContent, and with no pipeline input
+  def('ConvertTo-Html', 'Turns objects into HTML text: a whole page, or with -Fragment just the table.', function (b, input) {
+    var items = input ? flat(input).filter(function (x) { return x !== null && x !== undefined; }) : [];
+    var props = selectProps(this, b, 0); props = props ? props.map(function (p) { return typeof p === 'object' ? p.label : p; }) : (items.length && isObj(items[0]) ? (items[0].__selected || propsFor(items[0])) : ['*']);
+    var esc = function (t) { return toStr(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+    var table = [];
+    if (items.length) {
+      if (!isObj(items[0])) { table.push('<table>', '<colgroup><col/></colgroup>', '<tr><th>*</th></tr>'); items.forEach(function (o) { table.push('<tr><td>' + esc(o) + '</td></tr>'); }); table.push('</table>'); }
+      else {
+        table.push('<table>', '<colgroup>' + props.map(function () { return '<col/>'; }).join('') + '</colgroup>', '<tr>' + props.map(function (p) { return '<th>' + esc(p) + '</th>'; }).join('') + '</tr>');
+        items.forEach(function (o) { table.push('<tr>' + props.map(function (p) { return '<td>' + esc(cellStr(getProp(o, p))) + '</td>'; }).join('') + '</tr>'); });
+        table.push('</table>');
+      }
+    }
+    if (b.sw('Fragment')) return (b.has('PreContent') ? [toStr(b.get('PreContent'))] : []).concat(table).concat(b.has('PostContent') ? [toStr(b.get('PostContent'))] : []);
+    var title = toStr(b.get('Title') || 'HTML TABLE');
+    var lines = ['<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">', '<html xmlns="http://www.w3.org/1999/xhtml">', '<head>'];
+    if (b.has('Head')) lines = lines.concat(toArr(b.get('Head')).map(toStr)); else lines.push('<title>' + esc(title) + '</title>');
+    lines.push('</head><body>');
+    if (b.has('Body')) lines = lines.concat(toArr(b.get('Body')).map(toStr));
+    if (b.has('PreContent')) lines.push(toStr(b.get('PreContent')));
+    lines = lines.concat(table);
+    if (b.has('PostContent')) lines.push(toStr(b.get('PostContent')));
+    lines.push('</body></html>');
+    return lines;
+  });
+
+  // ---- splatting: Command @params ------------------------------------------
+  Session.prototype.expandSplats = function (el) {
+    if (!el.args.some(function (a) { return a.splat; })) return el;
+    var self = this, args = [];
+    el.args.forEach(function (a) {
+      if (!a.splat) { args.push(a); return; }
+      var v = self.getVar(a.splat);
+      if (v && v.__hash) Object.keys(v.__data).forEach(function (k) { var val = v.__data[k]; args.push(val === true ? { name: v.__keys[k], value: { t: 'bool', v: true } } : { name: v.__keys[k], value: { t: 'lit', v: val } }); });
+      else if (v !== null && v !== undefined) toArr(v).forEach(function (x) { args.push({ name: null, value: { t: 'lit', v: x } }); });
+      else throw new PSError('The variable $' + a.splat + ' is empty, so there is nothing to splat. Splatting needs a hashtable, like $params = @{ Name = \'Spooler\' }.');
+    });
+    var copy = {}; for (var k in el) copy[k] = el[k]; copy.args = args; return copy;
+  };
+  var _runCommand = Session.prototype.runCommand;
+  Session.prototype.runCommand = function (el, input, isFirst) { return _runCommand.call(this, this.expandSplats(el), input, isFirst); };
+  var _evalExpr = Session.prototype.evalExpr;
+  Session.prototype.evalExpr = function (e) { if (e && e.t === 'lit') return e.v; return _evalExpr.call(this, e); };
+
+  // ---- JSON ---------------------------------------------------------------
+  function fromJsonVal(v) {
+    if (Array.isArray(v)) return v.map(fromJsonVal);
+    if (v && typeof v === 'object') { var o = { __type: 'PSCustomObject' }; Object.keys(v).forEach(function (k) { o[k] = fromJsonVal(v[k]); }); return o; }
+    return v;
+  }
+  def('ConvertFrom-Json', 'Turns JSON text into objects you can read and change.', function (b, input) {
+    var text = b.has('InputObject') ? toStr(b.get('InputObject')) : flat(input === null ? toArr(b.get('', 0)) : input).map(toStr).join('\n');
+    var parsed;
+    try { parsed = JSON.parse(text); } catch (ex) { throw new PSError('ConvertFrom-Json : Invalid JSON primitive. Check the text is valid JSON: quotes round every name, no comma after the last item.'); }
+    return Array.isArray(parsed) ? [fromJsonVal(parsed)] : fromJsonVal(parsed);
+  });
+  function toJsonVal(v, depth, max) {
+    if (v === null || v === undefined) return null;
+    if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') return v;
+    if (isDate(v)) return '\\/Date(' + v.getTime() + ')\\/';
+    if (isArr(v)) return depth > max ? toStr(v) : v.map(function (x) { return toJsonVal(x, depth + 1, max); });
+    if (depth > max) return toStr(v);
+    var out = [];
+    if (v.__hash) Object.keys(v.__data).forEach(function (k) { out.push([v.__keys[k], toJsonVal(v.__data[k], depth + 1, max)]); });
+    else (v.__selected || propKeys(v)).forEach(function (k) { out.push([k, toJsonVal(getProp(v, k), depth + 1, max)]); });
+    return { __pairs: out };
+  }
+  function jsonText(v, compress, col) {
+    if (v === null) return 'null';
+    if (typeof v === 'string') return JSON.stringify(v).replace(/\\\\\/Date/g, '\\/Date').replace(/\)\\\\\//g, ')\\/');
+    if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+    var pad = function (k) { return new Array(k + 1).join(' '); };
+    if (Array.isArray(v)) {
+      if (compress) return '[' + v.map(function (x) { return jsonText(x, true, 0); }).join(',') + ']';
+      if (!v.length) return '[\n\n' + pad(col) + ']';
+      return '[\n' + v.map(function (x) { return pad(col + 4) + jsonText(x, false, col + 4); }).join(',\n') + '\n' + pad(col) + ']';
+    }
+    if (compress) return '{' + v.__pairs.map(function (p) { return JSON.stringify(p[0]) + ':' + jsonText(p[1], true, 0); }).join(',') + '}';
+    if (!v.__pairs.length) return '{\n\n' + pad(col) + '}';
+    return '{\n' + v.__pairs.map(function (p) { var head = pad(col + 4) + JSON.stringify(p[0]) + ':  '; return head + jsonText(p[1], false, head.length); }).join(',\n') + '\n' + pad(col) + '}';
+  }
+  def('ConvertTo-Json', 'Turns objects into JSON text.', function (b, input) {
+    var items = b.has('InputObject') ? toArr(b.get('InputObject')) : flat(input || []);
+    var max = b.has('Depth') ? Number(b.get('Depth')) : 2, compress = b.sw('Compress');
+    var val = items.length === 1 && !b.has('AsArray') ? toJsonVal(items[0], 0, max) : items.map(function (x) { return toJsonVal(x, 1, max); });
+    return jsonText(val, compress, 0);
+  });
+
+  // ---- file encodings ---------------------------------------------------------
+  var ENC_BYTES = { utf8bom: [239, 187, 191], unicode: [255, 254], bigendianunicode: [254, 255] };
+  function encName(s, dflt) {
+    var e = toStr(s || dflt).toLowerCase();
+    if (e === 'utf8') return 'utf8bom'; if (e === 'unicode' || e === 'utf16') return 'unicode'; if (e === 'default' || e === 'ascii' || e === 'oem' || e === 'string') return 'ansi';
+    if (e === 'utf8nobom') throw new PSError("Cannot bind parameter 'Encoding'. UTF8NoBOM only exists in PowerShell 7. In Windows PowerShell 5.1, -Encoding UTF8 always adds a BOM.");
+    return e;
+  }
+  ['out-file', 'set-content', 'add-content', 'export-csv'].forEach(function (cn) {
+    var orig = COMMANDS[cn].impl;
+    COMMANDS[cn].impl = function (b, input, ctx) {
+      var path = b.get('FilePath', 0); if (path === undefined) path = b.get('Path', 0); if (path === undefined) path = b.get('LiteralPath');
+      var existed = path !== undefined && this.node(path);
+      var oldEnc = existed ? existed.enc : null;
+      var res = orig.call(this, b, input, ctx);
+      var nd = path !== undefined ? this.node(path) : null;
+      if (nd && !b.sw('WhatIf')) {
+        var appending = cn === 'add-content' || b.sw('Append');
+        if (b.has('Encoding')) nd.enc = encName(b.get('Encoding'));
+        else if (appending && oldEnc) nd.enc = oldEnc;
+        else nd.enc = cn === 'out-file' ? 'unicode' : 'ansi';
+      }
+      return res;
+    };
+  });
+  var _getContent = COMMANDS['get-content'].impl;
+  COMMANDS['get-content'].impl = function (b, input, ctx) {
+    if (b.has('Encoding') && /^byte$/i.test(toStr(b.get('Encoding')))) {
+      var nd = this.node(b.get('Path', 0));
+      if (!nd) throw new PSError("Get-Content : Cannot find path '" + this.resolvePath(b.get('Path', 0)) + "' because it does not exist.");
+      var bytes = (ENC_BYTES[nd.enc] || []).slice(), txt = nd.content;
+      for (var i = 0; i < txt.length && bytes.length < 4096; i++) { var c = txt.charCodeAt(i); if (nd.enc === 'unicode') { bytes.push(c & 255, c >> 8); } else bytes.push(c & 255); }
+      var cnt = b.has('TotalCount') ? Number(b.get('TotalCount')) : (b.has('First') ? Number(b.get('First')) : bytes.length);
+      return bytes.slice(0, cnt);
+    }
+    if (b.has('Encoding')) encName(b.get('Encoding'));
+    return _getContent.call(this, b, input, ctx);
+  };
+
+  // ---- transcripts --------------------------------------------------------------
+  function stamp(d) { var p2 = function (x) { return ('0' + x).slice(-2); }; return d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds()); }
+  def('Start-Transcript', 'Starts recording everything typed and shown in this window to a text file.', function (b) {
+    if (this.transcript) throw new PSError('Start-Transcript : Transcription has already been started. Use the Stop-Transcript command to stop transcription.');
+    var path = b.get('Path', 0);
+    if (path === undefined) path = b.get('LiteralPath');
+    if (path === undefined) path = this.home + '\\Documents\\PowerShell_transcript.' + COMPUTER + '.' + Math.random().toString(36).substr(2, 8) + '.' + stamp(new Date()) + '.txt';
+    path = this.resolvePath(toStr(path));
+    var head = ['**********************', 'Windows PowerShell transcript start', 'Start time: ' + stamp(new Date()), 'Username: LAB\\' + this.user, 'RunAs User: LAB\\' + this.user,
+      'Configuration Name: ', 'Machine: ' + COMPUTER + ' (Microsoft Windows NT 10.0.20348.0)', 'Host Application: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\PowerShell_ISE.exe',
+      'Process ID: 4812', 'PSVersion: 5.1.20348.2849', '**********************'];
+    var prev = b.sw('Append') && this.node(path) ? this.node(path).content.replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n') : [];
+    this.emitText('Transcript started, output file is ' + path);
+    this.transcript = { path: path, lines: prev.concat(head).concat(['Transcript started, output file is ' + path]), mark: this.out.length };
+    return [];
+  });
+  def('Stop-Transcript', 'Stops the transcript and saves the file.', function () {
+    if (!this.transcript) throw new PSError('Stop-Transcript : An error occurred stopping transcription: The host is not currently transcribing.');
+    var t = this.transcript; this.transcript = null;
+    if (t.mark !== null && t.mark !== undefined) this.out.slice(t.mark).forEach(function (l) { if (l.cls !== 'clear') t.lines.push(l.text); });
+    t.lines.push( '**********************', 'Windows PowerShell transcript end', 'End time: ' + stamp(new Date()), '**********************');
+    this.writeFile(t.path, t.lines.join('\r\n') + '\r\n', false);
+    var nd = this.node(t.path); if (nd) nd.enc = 'utf8bom';
+    this.emitText('Transcript stopped, output file is ' + t.path);
+    return [];
+  });
+  var _run = Session.prototype.run;
+  Session.prototype.run = function (code) {
+    var t = this.transcript;
+    if (t) {
+      var lines = String(code).replace(/\s+$/, '').split('\n');
+      t.lines.push('PS ' + this.cwd + '> ' + lines[0]);
+      lines.slice(1).forEach(function (l) { t.lines.push('>> ' + l); });
+      t.mark = 0;
+    }
+    var out = _run.call(this, code);
+    var t2 = this.transcript;
+    if (t2 && t2.mark !== null && t2.mark !== undefined) {
+      // this.out holds everything this run showed; tidy away the blank runs the same way the output does
+      var raw = this.out.slice(t2.mark), prevBlank = false;
+      raw.forEach(function (l) { if (l.cls === 'clear') return; var blank = l.text === ''; if (blank && prevBlank) return; prevBlank = blank; t2.lines.push(l.text); });
+      t2.mark = null;
+    }
+    return out;
+  };
+
+  // ---- registry ------------------------------------------------------------------
+  function regKey(p) {
+    var s = toStr(p).replace(/^Microsoft\.PowerShell\.Core\\Registry::/i, '').replace(/^HKEY_LOCAL_MACHINE/i, 'HKLM:').replace(/^HKEY_CURRENT_USER/i, 'HKCU:');
+    s = s.replace(/^(HKLM|HKCU):\\?/i, function (m, d) { return d.toUpperCase() + ':\\'; }).replace(/\\+$/, '');
+    return s;
+  }
+  Session.prototype.registry = function () {
+    if (this._reg) return this._reg;
+    var r = {};
+    function key(p, vals) { r[p.toLowerCase()] = { path: p, values: vals || [] }; }
+    key('HKLM:\\SOFTWARE'); key('HKLM:\\SOFTWARE\\Microsoft'); key('HKLM:\\SOFTWARE\\Microsoft\\Windows'); key('HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion');
+    key('HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies');
+    key('HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System', [['ConsentPromptBehaviorAdmin', 5, 'DWord'], ['EnableLUA', 1, 'DWord'],
+      ['LegalNoticeCaption', '', 'String'], ['LegalNoticeText', '', 'String'], ['DontDisplayLastUserName', 0, 'DWord']]);
+    key('HKLM:\\SOFTWARE\\Microsoft\\Windows NT'); 
+    key('HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion', [['ProductName', 'Windows Server 2022 Standard', 'String'], ['CurrentBuild', '20348', 'String'], ['DisplayVersion', '21H2', 'String'],
+      ['EditionID', 'ServerStandard', 'String'], ['InstallationType', 'Server', 'String'], ['CurrentMajorVersionNumber', 10, 'DWord'], ['CurrentMinorVersionNumber', 0, 'DWord'], ['RegisteredOwner', 'Lab Admin', 'String']]);
+    key('HKLM:\\SYSTEM'); key('HKLM:\\SYSTEM\\CurrentControlSet'); key('HKLM:\\SYSTEM\\CurrentControlSet\\Control');
+    key('HKLM:\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation', [['TimeZoneKeyName', 'Eastern Standard Time', 'String'], ['Bias', 300, 'DWord'], ['DynamicDaylightTimeDisabled', 0, 'DWord']]);
+    key('HKLM:\\SOFTWARE\\Lab'); key('HKLM:\\SOFTWARE\\Lab\\App', [['LogLevel', 'Debug', 'String'], ['Server', 'LAB-SQL01', 'String'], ['Port', 1433, 'DWord']]);
+    key('HKCU:\\Software'); key('HKCU:\\Software\\Microsoft');
+    this._reg = r; return r;
+  };
+  Session.prototype.regGet = function (p) { return this.registry()[regKey(p).toLowerCase()] || null; };
+  function regItemObj(k, names) {
+    var o = { __type: 'PSCustomObject' };
+    k.values.forEach(function (v) { if (!names || names.some(function (n) { return wildToRe(n).test(v[0]); })) o[v[0]] = v[1]; });
+    var full = k.path.replace(/^HKLM:/, 'HKEY_LOCAL_MACHINE').replace(/^HKCU:/, 'HKEY_CURRENT_USER');
+    o.PSPath = 'Microsoft.PowerShell.Core\\Registry::' + full;
+    o.PSParentPath = 'Microsoft.PowerShell.Core\\Registry::' + full.substr(0, full.lastIndexOf('\\'));
+    o.PSChildName = k.path.split('\\').pop(); o.PSDrive = k.path.substr(0, 4); o.PSProvider = 'Microsoft.PowerShell.Core\\Registry';
+    return o;
+  }
+  function regMissing(p) { return new PSError("Cannot find path '" + regKey(p) + "' because it does not exist."); }
+  var _getItemProperty = COMMANDS['get-itemproperty'].impl;
+  COMMANDS['get-itemproperty'].impl = function (b, input, ctx) {
+    var p = b.get('Path', 0); if (p === undefined) p = b.get('LiteralPath');
+    if (!/^(hklm|hkcu|hkey_|microsoft\.powershell\.core\\registry)/i.test(toStr(p))) return _getItemProperty.call(this, b, input, ctx);
+    var self = this, out = [], names = b.has('Name') ? toArr(b.get('Name')).map(toStr) : (b.pos.length > 1 ? toArr(b.get('', 1)).map(toStr) : null);
+    toArr(p).forEach(function (pp) {
+      var k = self.regGet(pp);
+      if (!k) { self.nonTerm('Get-ItemProperty : ' + regMissing(pp).message, ctxFor(b)); return; }
+      if (names) names.forEach(function (n) { if (!k.values.some(function (v) { return wildToRe(n).test(v[0]); })) self.nonTerm("Get-ItemProperty : Property " + n + " does not exist at path " + k.path.replace(/^HKLM:/, 'HKEY_LOCAL_MACHINE') + ".", ctxFor(b)); });
+      out.push(regItemObj(k, names));
+    });
+    return out;
+  };
+  def('Get-ItemPropertyValue', 'Reads just the value of one registry value (or item property).', function (b) {
+    var k = this.regGet(b.get('Path', 0)), n = toStr(b.get('Name', 1));
+    if (!k) throw new PSError('Get-ItemPropertyValue : ' + regMissing(b.get('Path', 0)).message);
+    var v = k.values.filter(function (x) { return x[0].toLowerCase() === n.toLowerCase(); })[0];
+    if (!v) throw new PSError('Get-ItemPropertyValue : Property ' + n + ' does not exist at path ' + k.path + '.');
+    return v[1];
+  });
+  function regWrite(session, b, create) {
+    var p = b.get('Path', 0), n = toStr(b.get('Name', 1)), val = b.get('Value', 2), k = session.regGet(p);
+    var verb = create ? 'New Property' : 'Set Property';
+    if (!k) throw new PSError((create ? 'New-ItemProperty' : 'Set-ItemProperty') + ' : ' + regMissing(p).message);
+    var type = toStr(b.get('PropertyType') || b.get('Type') || '');
+    var ex = k.values.filter(function (x) { return x[0].toLowerCase() === n.toLowerCase(); })[0];
+    if (create && ex && !b.sw('Force')) throw new PSError('New-ItemProperty : The property already exists.');
+    if (b.sw('WhatIf')) { session.emitText('What if: Performing the operation "' + verb + '" on target "Item: ' + k.path.replace(/^HKLM:/, 'HKEY_LOCAL_MACHINE') + ' Property: ' + n + '".'); return []; }
+    if (/dword|qword/i.test(type) || (ex && /dword/i.test(ex[2]) && !type)) val = session.cast('int', val);
+    else val = isArr(val) ? val.map(toStr) : toStr(val);
+    if (ex) { ex[1] = val; if (type) ex[2] = type; } else k.values.push([n, val, type || 'String']);
+    return b.sw('PassThru') || create ? [regItemObj(k, [n])] : [];
+  }
+  def('Set-ItemProperty', 'Changes a property of an item, such as a registry value.', function (b) { return regWrite(this, b, false); });
+  def('New-ItemProperty', 'Creates a new registry value (with -Force, replaces it if it is there).', function (b) { return regWrite(this, b, true); });
+  def('Remove-ItemProperty', 'Deletes a registry value.', function (b) {
+    var k = this.regGet(b.get('Path', 0)), n = toStr(b.get('Name', 1));
+    if (!k) throw new PSError('Remove-ItemProperty : ' + regMissing(b.get('Path', 0)).message);
+    if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "Remove Property" on target "Item: ' + k.path + ' Property: ' + n + '".'); return []; }
+    var before = k.values.length; k.values = k.values.filter(function (x) { return x[0].toLowerCase() !== n.toLowerCase(); });
+    if (k.values.length === before) this.nonTerm('Remove-ItemProperty : Property ' + n + ' does not exist at path ' + k.path + '.', ctxFor(b));
+    return [];
+  });
+  var _testPath = COMMANDS['test-path'].impl;
+  COMMANDS['test-path'].impl = function (b, input, ctx) {
+    var p = b.get('Path', 0), self = this;
+    if (p !== undefined && toArr(p).every(function (x) { return /^(hklm|hkcu):/i.test(toStr(x)); })) return toArr(p).map(function (x) { return !!self.regGet(x); });
+    return _testPath.call(this, b, input, ctx);
+  };
+  var _newItem = COMMANDS['new-item'].impl;
+  COMMANDS['new-item'].impl = function (b, input, ctx) {
+    var p = b.get('Path', 0);
+    if (p !== undefined && /^(hklm|hkcu):/i.test(toStr(p))) {
+      var full = regKey(toStr(p) + (b.has('Name') ? '\\' + toStr(b.get('Name')) : '')), r = this.registry();
+      if (r[full.toLowerCase()] && !b.sw('Force')) throw new PSError('New-Item : A key at this path already exists.');
+      if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "New Item" on target "Item: ' + full + '".'); return []; }
+      var parts = full.split('\\');
+      for (var i = 2; i <= parts.length; i++) { var kp = parts.slice(0, i).join('\\'); if (!r[kp.toLowerCase()]) r[kp.toLowerCase()] = { path: kp, values: [] }; }
+      return [{ __formatted: true, lines: ['', '', '    Hive: ' + parts.slice(0, -1).join('\\').replace(/^HKLM:/, 'HKEY_LOCAL_MACHINE'), '', 'Name                           Property', '----                           --------', parts[parts.length - 1], ''] }];
+    }
+    return _newItem.call(this, b, input, ctx);
+  };
+
+  // ---- secedit, auditpol, tzutil, Set-TimeZone --------------------------------------
+  function seceditInf(session) {
+    var k = session.regGet('HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System');
+    var gv = function (n) { var v = k.values.filter(function (x) { return x[0] === n; })[0]; return v ? v[1] : ''; };
+    var text = toArr(gv('LegalNoticeText')).map(toStr).join(',');
+    return ['[Unicode]', 'Unicode=yes', '[System Access]', 'MinimumPasswordAge = 1', 'MaximumPasswordAge = 60', 'MinimumPasswordLength = 14', 'PasswordComplexity = 1',
+      'LockoutBadCount = 3', '[Event Audit]', 'AuditLogonEvents = 3', 'AuditObjectAccess = 0', '[Registry Values]',
+      'MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\EnableLUA=4,' + gv('EnableLUA'),
+      'MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\LegalNoticeCaption=1,"' + toStr(gv('LegalNoticeCaption')) + '"',
+      'MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\LegalNoticeText=7,' + text,
+      '[Version]', 'signature="$CHICAGO$"', 'Revision=1'].join('\r\n') + '\r\n';
+  }
+  def('secedit', 'Exports, checks or applies security settings from a template file (an older program, not a cmdlet).', function (b) {
+    var a = appArgs(this, b).map(function (x) { return x.replace(/^-/, '/'); }), lower = a.map(function (x) { return x.toLowerCase(); });
+    var opt = function (name) { var i = lower.indexOf('/' + name); return i >= 0 ? a[i + 1] : undefined; };
+    var done = ['', 'The task has completed successfully.', 'See log %windir%\\security\\logs\\scesrv.log for detail info.'];
+    if (lower.indexOf('/export') >= 0) {
+      var cfg = opt('cfg'); if (!cfg) return ['The syntax of this command is:', '', 'secedit /export [/db filename] [/mergedpolicy] /cfg filename [/areas area1 area2...] [/log filename] [/quiet]'];
+      this.writeFile(cfg, seceditInf(this), false); var nd = this.node(cfg); if (nd) nd.enc = 'unicode';
+      return done;
+    }
+    if (lower.indexOf('/configure') >= 0 || lower.indexOf('/validate') >= 0) {
+      var cf = opt('cfg') || (lower.indexOf('/validate') >= 0 ? a[lower.indexOf('/validate') + 1] : undefined), src = cf ? this.node(cf) : null;
+      if (!src) return ['', 'Error opening template file ' + (cf || '') + '.', 'The system cannot find the file specified.'];
+      if (lower.indexOf('/validate') >= 0) return ['', 'The task has completed successfully.'];
+      if (!opt('db')) return ['The syntax of this command is:', '', 'secedit /configure /db filename [/cfg filename] [/overwrite] [/areas area1 area2...] [/log filename] [/quiet]'];
+      var k = this.regGet('HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System');
+      src.content.replace(/\r\n/g, '\n').split('\n').forEach(function (line) {
+        var m = /^MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\(\w+)=(\d),(.*)$/i.exec(line.trim());
+        if (!m) return;
+        var val = m[3]; if (m[2] === '1') val = val.replace(/^"|"$/g, ''); if (m[2] === '4') val = Number(val);
+        var ex = k.values.filter(function (x) { return x[0].toLowerCase() === m[1].toLowerCase(); })[0];
+        if (ex) ex[1] = val; else k.values.push([m[1], val, m[2] === '4' ? 'DWord' : m[2] === '7' ? 'MultiString' : 'String']);
+      });
+      return done;
+    }
+    if (lower.indexOf('/analyze') >= 0) return done;
+    return ['The syntax of this command is:', '', 'secedit [/configure | /analyze | /import | /export | /validate | /generaterollback]'];
+  }, { app: true });
+  Session.prototype.auditPolicy = function () {
+    if (!this._audit) this._audit = { 'logon': ['Logon/Logoff', 'Logon', 'Success and Failure'], 'logoff': ['Logon/Logoff', 'Logoff', 'Success'], 'account lockout': ['Logon/Logoff', 'Account Lockout', 'Failure'],
+      'file system': ['Object Access', 'File System', 'No Auditing'], 'registry': ['Object Access', 'Registry', 'No Auditing'], 'security group management': ['Account Management', 'Security Group Management', 'Success'],
+      'user account management': ['Account Management', 'User Account Management', 'Success and Failure'], 'process creation': ['Detailed Tracking', 'Process Creation', 'No Auditing'] };
+    return this._audit;
+  };
+  def('auditpol', 'Shows or sets the audit policy, which decides what goes in the Security log (an older program, not a cmdlet).', function (b) {
+    var raw = appArgs(this, b).join(' ').replace(/:\s+"/g, ':"').replace(/:\s+/g, ':'), pol = this.auditPolicy();
+    var sub = /\/subcategory:"?([^"/]+?)"?(?=\s+\/|$)/i.exec(raw), cat = /\/category:"?([^"/]+?)"?(?=\s+\/|$)/i.exec(raw);
+    if (/\/get/i.test(raw)) {
+      var keys = Object.keys(pol);
+      if (sub) { var want = sub[1].toLowerCase().trim(); keys = keys.filter(function (k) { return k === want; }); if (!keys.length) return ['Error 0x00000057 occurred:', 'The parameter is incorrect.']; }
+      else if (cat && cat[1] !== '*') { var wc = cat[1].toLowerCase().trim(); keys = keys.filter(function (k) { return pol[k][0].toLowerCase() === wc; }); }
+      var lines = ['System audit policy', 'Category/Subcategory                      Setting'], lastCat = '';
+      keys.forEach(function (k) { if (pol[k][0] !== lastCat) { lines.push(pol[k][0]); lastCat = pol[k][0]; } lines.push('  ' + pad2(pol[k][1], 40, false) + pol[k][2]); });
+      return lines;
+    }
+    if (/\/set/i.test(raw)) {
+      if (!sub) return ['Use /subcategory:"name" with /set, for example: auditpol /set /subcategory:"Logon" /success:enable /failure:enable'];
+      var key = sub[1].toLowerCase().trim(); if (!pol[key]) return ['Error 0x00000057 occurred:', 'The parameter is incorrect.'];
+      var cur = pol[key][2], s = /success and/i.test(cur) || /^success$/i.test(cur), f = /failure/i.test(cur);
+      var sm = /\/success:(enable|disable)/i.exec(raw), fm = /\/failure:(enable|disable)/i.exec(raw);
+      if (sm) s = /enable/i.test(sm[1]); if (fm) f = /enable/i.test(fm[1]);
+      pol[key][2] = s && f ? 'Success and Failure' : s ? 'Success' : f ? 'Failure' : 'No Auditing';
+      return ['The command was successfully executed.'];
+    }
+    return ['Usage: AuditPol command [<sub-command><options>]', '', 'Commands (only one command permitted per execution)', '  /?               Help (context-sensitive)', '  /get             Displays the current audit policy.', '  /set             Sets the audit policy.'];
+  }, { app: true });
+  var TZ_NAMES = { 'eastern standard time': '(UTC-05:00) Eastern Time (US & Canada)', 'central standard time': '(UTC-06:00) Central Time (US & Canada)',
+    'mountain standard time': '(UTC-07:00) Mountain Time (US & Canada)', 'pacific standard time': '(UTC-08:00) Pacific Time (US & Canada)', 'utc': '(UTC) Coordinated Universal Time' };
+  Session.prototype.setTz = function (id) {
+    var k = TZ_NAMES[toStr(id).toLowerCase()];
+    if (!k) return false;
+    var nice = Object.keys(TZ_NAMES).filter(function (x) { return x === toStr(id).toLowerCase(); })[0].replace(/\b\w/g, function (c) { return c.toUpperCase(); }).replace('Utc', 'UTC');
+    this.tzId = nice;
+    var reg = this.regGet('HKLM:\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation'); reg.values[0][1] = nice;
+    return true;
+  };
+  var _getTz = COMMANDS['get-timezone'].impl;
+  COMMANDS['get-timezone'].impl = function (b, input, ctx) {
+    var r = _getTz.call(this, b, input, ctx);
+    if (this.tzId && !b.sw('ListAvailable')) { r.Id = this.tzId; r.StandardName = this.tzId; r.DaylightName = this.tzId.replace('Standard', 'Daylight'); r.DisplayName = TZ_NAMES[this.tzId.toLowerCase()]; }
+    return r;
+  };
+  def('Set-TimeZone', 'Changes the time zone.', function (b) {
+    var id = b.get('Id', 0); if (id === undefined) id = b.get('Name');
+    if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "Set-TimeZone" on target "' + toStr(id) + '".'); return []; }
+    if (!this.setTz(id)) throw new PSError("Set-TimeZone : The time zone '" + toStr(id) + "' was not found. Get-TimeZone -ListAvailable lists the names.");
+    return b.sw('PassThru') ? COMMANDS['get-timezone'].impl.call(this, { sw: function () { return false; }, get: function () { return undefined; }, has: function () { return false; } }) : [];
+  });
+  def('tzutil', 'Shows or sets the time zone (an older program, not a cmdlet).', function (b) {
+    var a = appArgs(this, b), lower = a.map(function (x) { return x.toLowerCase().replace(/^-/, '/'); });
+    if (lower.indexOf('/g') >= 0) return (this.tzId || 'Eastern Standard Time');
+    if (lower.indexOf('/s') >= 0) { var id = a.slice(lower.indexOf('/s') + 1).join(' '); if (!this.setTz(id)) return ['Error: Invalid time zone identifier: \'' + id + '\'.']; return []; }
+    if (lower.indexOf('/l') >= 0) return Object.keys(TZ_NAMES).map(function (k) { return TZ_NAMES[k]; });
+    return ['Windows Time Zone Utility', '', 'Usage:', 'TZUTIL </? | /g | /s TimeZoneID[_dstoff] | /l>'];
+  }, { app: true });
+
+  // ---- credentials and secrets ------------------------------------------------------
+  function secure(plain) { return { __type: 'SecureString', Length: plain.length, __plain: plain }; }
+  function credential(user, plain) { return { __type: 'PSCredential', UserName: user, Password: secure(plain) }; }
+  def('Get-Credential', 'Asks for a user name and password and keeps the password encrypted. (Simulated: no window opens.)', function (b) {
+    var user = toStr(b.get('UserName', 0) || b.get('Credential') || 'LAB\\' + this.user);
+    this.emitText('(Practice console: a real window would ask for the password for ' + user + ' here. Pretending you typed one.)', 'note');
+    return credential(user, '(the password you typed)');
+  });
+  def('ConvertTo-SecureString', 'Turns text into a SecureString (encrypted in memory).', function (b) {
+    var s = toStr(b.get('String', 0));
+    if (b.sw('AsPlainText') && !b.sw('Force')) throw new PSError('ConvertTo-SecureString : The system cannot protect plain text input. To suppress this warning and convert the plain text to a SecureString, reissue the command specifying the Force parameter.');
+    return secure(s);
+  });
+  def('ConvertFrom-SecureString', 'Turns a SecureString into encrypted text that only this user on this computer can turn back.', function (b, input) {
+    var v = b.get('SecureString', 0); if (v === undefined && input) v = input[0];
+    if (!v || v.__type !== 'SecureString') throw new PSError('ConvertFrom-SecureString needs a SecureString.');
+    return '01000000d08c9ddf0115d1118c7a00c04fc297eb01000000' + fakeHash(v.__plain, 40).toLowerCase();
+  });
+  Session.prototype.vault = function () {
+    if (!this._vault) this._vault = {
+      labapikey: { Name: 'LabApiKey', Type: 'SecureString', value: secure('lab-api-key-not-real'), Metadata: 'Key for the lab web API' },
+      labsvc: { Name: 'LabSvc', Type: 'PSCredential', value: credential('LAB\\svc-report', 'not-a-real-password'), Metadata: 'Service account for the report' }
+    };
+    return this._vault;
+  };
+  var VAULT = 'LabVault';
+  function vaultCheck(session, b) { var v = b.get('Vault'); if (v !== undefined && toStr(v).toLowerCase() !== VAULT.toLowerCase()) throw new PSError("Unable to find secret vault '" + toStr(v) + "'. Get-SecretVault lists the vaults."); }
+  def('Get-SecretVault', 'Lists the secret vaults registered for this user (SecretManagement module).', function () {
+    return { __type: 'PSCustomObject', Name: VAULT, ModuleName: 'Microsoft.PowerShell.SecretStore', IsDefaultVault: true };
+  });
+  def('Get-SecretInfo', 'Lists the secrets in a vault by name and type, without their values (SecretManagement module).', function (b) {
+    vaultCheck(this, b); var v = this.vault(), name = b.get('Name', 0), re = name === undefined ? /.*/ : wildToRe(name);
+    return Object.keys(v).filter(function (k) { return re.test(v[k].Name); }).map(function (k) { return { __type: 'PSCustomObject', Name: v[k].Name, Type: v[k].Type, VaultName: VAULT }; });
+  });
+  def('Get-Secret', 'Reads a secret from a vault (SecretManagement module). Passwords and keys come back as a SecureString unless you ask for plain text.', function (b) {
+    vaultCheck(this, b); var n = toStr(b.get('Name', 0)), s = this.vault()[n.toLowerCase()];
+    if (!s) throw new PSError("Get-Secret : The secret " + n + " was not found.");
+    if (b.sw('AsPlainText')) return s.Type === 'PSCredential' ? s.value : s.value.__plain;
+    return s.value;
+  });
+  def('Set-Secret', 'Saves a secret in a vault (SecretManagement module).', function (b) {
+    vaultCheck(this, b); var n = toStr(b.get('Name', 0)), val = b.get('Secret', 1); if (val === undefined) val = b.get('SecureStringSecret');
+    if (val === undefined) { this.emitText('(Practice console: a real window would ask for the secret value here. Pretending you typed one.)', 'note'); val = secure('(the secret you typed)'); }
+    var type = val && val.__type === 'PSCredential' ? 'PSCredential' : val && val.__type === 'SecureString' ? 'SecureString' : 'String';
+    if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "Write secret ' + n + '" on target "' + VAULT + '".'); return []; }
+    this.vault()[n.toLowerCase()] = { Name: n, Type: type, value: type === 'String' ? toStr(val) : val };
+    return [];
+  });
+  def('Remove-Secret', 'Deletes a secret from a vault (SecretManagement module).', function (b) {
+    vaultCheck(this, b); var n = toStr(b.get('Name', 0)), v = this.vault();
+    if (!v[n.toLowerCase()]) throw new PSError('Remove-Secret : The secret ' + n + ' was not found.');
+    delete v[n.toLowerCase()]; return [];
+  });
+
+  // ---- scheduled tasks ----------------------------------------------------------------
+  def('New-ScheduledTaskAction', 'Describes what a scheduled task runs.', function (b) {
+    return { __type: 'PSCustomObject', Execute: toStr(b.get('Execute', 0)), Arguments: b.has('Argument') ? toStr(b.get('Argument')) : '', WorkingDirectory: b.has('WorkingDirectory') ? toStr(b.get('WorkingDirectory')) : '', __taskAction: true };
+  });
+  def('New-ScheduledTaskTrigger', 'Describes when a scheduled task runs.', function (b) {
+    var at = b.get('At'), kind = b.sw('Daily') ? 'Daily' : b.sw('Weekly') ? 'Weekly' : b.sw('AtStartup') ? 'AtStartup' : b.sw('AtLogOn') ? 'AtLogOn' : 'Once';
+    var when = at === undefined ? null : (isDate(at) ? at : this.cast('datetime', toStr(at).match(/^\d{1,2}(:\d\d)?\s*(am|pm)?$/i) ? new Date().toDateString() + ' ' + toStr(at).replace(/(\d)(am|pm)/i, '$1 $2') : at));
+    if ((kind === 'Daily' || kind === 'Weekly' || kind === 'Once') && !when) throw new PSError('New-ScheduledTaskTrigger : Parameter set cannot be resolved. A ' + kind + ' trigger needs -At, like -At 6:00AM.');
+    return { __type: 'PSCustomObject', Kind: kind, StartBoundary: when, DaysInterval: kind === 'Daily' ? Number(b.get('DaysInterval') || 1) : null, DaysOfWeek: b.has('DaysOfWeek') ? toArr(b.get('DaysOfWeek')).map(toStr) : null, Enabled: true, __taskTrigger: true };
+  });
+  def('New-ScheduledTaskPrincipal', 'Describes which account a scheduled task runs as.', function (b) {
+    var user = toStr(b.get('UserId', 0) || b.get('GroupId') || 'LAB\\' + this.user), lt = toStr(b.get('LogonType') || 'Interactive');
+    if (/\$$/.test(user) && !/^password$/i.test(lt)) this.warn('A group managed service account (a name ending in $) needs -LogonType Password. Windows then fetches its password from Active Directory, so you never type one.');
+    return { __type: 'PSCustomObject', UserId: user, LogonType: lt, RunLevel: toStr(b.get('RunLevel') || 'Limited'), __taskPrincipal: true };
+  });
+  def('New-ScheduledTaskSettingsSet', 'Describes extra settings for a scheduled task, like how long it may run.', function (b) {
+    return { __type: 'PSCustomObject', ExecutionTimeLimit: b.has('ExecutionTimeLimit') ? toStr(b.get('ExecutionTimeLimit')) : 'PT72H', StartWhenAvailable: b.sw('StartWhenAvailable'), __taskSettings: true };
+  });
+  Session.prototype.tasks = function () {
+    if (!this._tasks) this._tasks = [
+      { __type: 'ScheduledTask', TaskPath: '\\Microsoft\\Windows\\Defrag\\', TaskName: 'ScheduledDefrag', State: 'Ready', Description: 'Optimizes local drives.', __action: null, __principal: { UserId: 'SYSTEM', LogonType: 'ServiceAccount' }, __last: daysAgo(6, 1), __result: 0 },
+      { __type: 'ScheduledTask', TaskPath: '\\Microsoft\\Windows\\WindowsUpdate\\', TaskName: 'Scheduled Start', State: 'Ready', Description: 'Starts Windows Update.', __action: null, __principal: { UserId: 'SYSTEM', LogonType: 'ServiceAccount' }, __last: daysAgo(1, 3), __result: 0 }
+    ];
+    return this._tasks;
+  };
+  function findTasks(session, b, needOne) {
+    var name = b.get('TaskName', 0), path = b.get('TaskPath'), list = session.tasks();
+    if (b.has('InputObject')) return toArr(b.get('InputObject'));
+    if (name !== undefined) { var re = wildToRe(name); list = list.filter(function (t) { return re.test(t.TaskName); }); }
+    if (path !== undefined) { var pr = wildToRe(path); list = list.filter(function (t) { return pr.test(t.TaskPath); }); }
+    if (!list.length && (name !== undefined || needOne)) throw new PSError("No MSFT_ScheduledTask objects found with property 'TaskName' equal to '" + toStr(name) + "'. Verify the value of the property and retry.");
+    return list;
+  }
+  def('Register-ScheduledTask', 'Creates a scheduled task from an action, a trigger and an account.', function (b) {
+    var name = toStr(b.get('TaskName', 0)), path = toStr(b.get('TaskPath') || '\\');
+    if (!/\\$/.test(path)) path += '\\'; if (!/^\\/.test(path)) path = '\\' + path;
+    var action = b.get('Action'), trigger = b.get('Trigger'), principal = b.get('Principal');
+    if (!action) throw new PSError('Register-ScheduledTask : Cannot validate argument on parameter \'Action\'. Make an action with New-ScheduledTaskAction and pass it with -Action.');
+    if (b.has('Password')) this.warn('A password typed into Register-ScheduledTask ends up in your history and maybe a transcript. Use a gMSA (-Principal with -LogonType Password) or SYSTEM instead.');
+    var user = b.has('User') ? toStr(b.get('User')) : (principal ? principal.UserId : 'LAB\\' + this.user);
+    var list = this.tasks();
+    if (list.some(function (t) { return t.TaskName.toLowerCase() === name.toLowerCase() && t.TaskPath.toLowerCase() === path.toLowerCase(); }) && !b.sw('Force'))
+      throw new PSError('Register-ScheduledTask : Cannot create a file when that file already exists. (Add -Force to replace the task.)');
+    list = this._tasks = list.filter(function (t) { return !(t.TaskName.toLowerCase() === name.toLowerCase() && t.TaskPath.toLowerCase() === path.toLowerCase()); });
+    var t = { __type: 'ScheduledTask', TaskPath: path, TaskName: name, State: 'Ready', Description: b.has('Description') ? toStr(b.get('Description')) : '', Author: 'LAB\\' + this.user,
+      __action: toArr(action)[0], __trigger: trigger ? toArr(trigger)[0] : null, __principal: principal || { UserId: user, LogonType: b.has('Password') ? 'Password' : 'Interactive' }, __last: null, __result: 267011 };
+    list.push(t);
+    return t;
+  });
+  def('Get-ScheduledTask', 'Lists scheduled tasks.', function (b) { return findTasks(this, b, false); });
+  def('Get-ScheduledTaskInfo', 'Shows when a scheduled task last ran, its result and when it runs next.', function (b, input) {
+    var list = input ? flat(input) : findTasks(this, b, true);
+    return list.map(function (t) {
+      var next = null, tr = t.__trigger;
+      if (tr && tr.StartBoundary) { next = new Date(tr.StartBoundary.getTime()); var now = new Date(); while (next < now) next.setDate(next.getDate() + (tr.Kind === 'Weekly' ? 7 : (tr.DaysInterval || 1))); }
+      return { __type: 'PSCustomObject', LastRunTime: t.__last || new Date(1999, 10, 30), LastTaskResult: t.__result, NextRunTime: next, NumberOfMissedRuns: 0, TaskName: t.TaskName, TaskPath: t.TaskPath, PSComputerName: '' };
+    });
+  });
+  def('Start-ScheduledTask', 'Runs a scheduled task now. It runs in the background, so nothing shows here: check Get-ScheduledTaskInfo and its log.', function (b, input) {
+    var self = this;
+    (input ? flat(input) : findTasks(this, b, true)).forEach(function (t) {
+      t.__last = new Date();
+      var act = t.__action, args = act ? act.Arguments : '', m = /-File\s+("([^"]+)"|'([^']+)'|(\S+))/i.exec(args || '');
+      if (!act || !/powershell(\.exe)?$/i.test(act.Execute.replace(/"/g, '')) || !m) { t.__result = act ? 0 : 0; return; }
+      var file = m[2] || m[3] || m[4], nd = self.node(file);
+      if (!nd) { t.__result = 2147942402; return; }  // 0x80070002, file not found
+      var mark = self.out.length, errs = self.errCount || 0, savedVars = self.vars, savedFns = self.functions;
+      self.vars = Object.create(savedVars); self.vars['env:username'] = toStr(t.__principal.UserId).split('\\').pop();
+      self.functions = Object.create(savedFns || null);
+      self._inTask = true;
+      try { self.runSub(nd.content); t.__result = 0; }
+      catch (ex) { t.__result = ex instanceof ExitSignal ? ex.code : 1; }
+      finally { self._inTask = false; self.out.length = mark; self.vars = savedVars; self.functions = savedFns; }
+    });
+    return [];
+  });
+  def('Disable-ScheduledTask', 'Stops a scheduled task from running until you enable it again.', function (b) { return findTasks(this, b, true).map(function (t) { t.State = 'Disabled'; return t; }); });
+  def('Enable-ScheduledTask', 'Lets a disabled scheduled task run again.', function (b) { return findTasks(this, b, true).map(function (t) { t.State = 'Ready'; return t; }); });
+  def('Unregister-ScheduledTask', 'Deletes a scheduled task.', function (b) {
+    var gone = findTasks(this, b, true);
+    if (b.sw('WhatIf')) { var me = this; gone.forEach(function (t) { me.emitText('What if: Performing the operation "Delete" on target "' + t.TaskPath + t.TaskName + '".'); }); return []; }
+    this._tasks = this.tasks().filter(function (t) { return gone.indexOf(t) < 0; });
+    return [];
+  });
+
+  // ---- modules ---------------------------------------------------------------------------
+  Session.prototype.modulePaths = function () { return [this.home + '\\Documents\\WindowsPowerShell\\Modules', 'C:\\Program Files\\WindowsPowerShell\\Modules', 'C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules']; };
+  function psd1Value(text, key) {
+    var m = new RegExp('^\\s*' + key + '\\s*=\\s*(.+)$', 'im').exec(text);
+    if (!m) return null;
+    var v = m[1].trim();
+    if (/^@\(/.test(v)) { var end = text.indexOf(')', text.indexOf(m[0]) + m[0].indexOf('@(')); v = text.substring(text.indexOf(m[0]) + m[0].indexOf('@(') + 2, end); return (v.match(/'[^']*'|"[^"]*"/g) || []).map(function (s) { return s.slice(1, -1); }); }
+    var items = v.match(/'[^']*'|"[^"]*"/g);
+    if (items && items.length > 1) return items.map(function (s) { return s.slice(1, -1); });
+    if (items) return items[0].slice(1, -1);
+    return v;
+  }
+  Session.prototype.loadModule = function (spec, b) {
+    var self = this, s = toStr(spec), file = null;
+    if (/[\\\/]/.test(s) || /\.ps[dm]1$/i.test(s)) {
+      var nd = this.node(s);
+      if (nd && nd.type === 'dir') { var leaf = nd.path.split('\\').pop(); file = this.node(nd.path + '\\' + leaf + '.psd1') || this.node(nd.path + '\\' + leaf + '.psm1'); }
+      else file = nd;
+    } else {
+      this.modulePaths().some(function (mp) { file = self.node(mp + '\\' + s + '\\' + s + '.psd1') || self.node(mp + '\\' + s + '\\' + s + '.psm1'); return !!file; });
+    }
+    if (!file) return null;
+    var manifest = null, psm = file;
+    if (/\.psd1$/i.test(file.path)) {
+      manifest = file.content;
+      var root = psd1Value(manifest, 'RootModule') || psd1Value(manifest, 'ModuleToProcess');
+      if (!root) throw new PSError("Import-Module : The module manifest '" + file.path + "' has no RootModule, so there is no code to load.");
+      psm = this.node(file.path.substr(0, file.path.lastIndexOf('\\')) + '\\' + root);
+      if (!psm) throw new PSError("Import-Module : The root module '" + root + "' named in " + file.path + " was not found next to the manifest.");
+    }
+    var name = file.path.split('\\').pop().replace(/\.ps[dm]1$/i, '');
+    var keepVars = this.vars, keepFns = this.functions || {}, made = Object.create(null);
+    this.vars = Object.create(keepVars); this.functions = made; this._moduleExports = null; this._inModule = true;
+    try { this.runSub(psm.content); }
+    finally { this.vars = keepVars; this.functions = keepFns; this._inModule = false; }
+    var exports = Object.keys(made);
+    if (this._moduleExports) exports = exports.filter(function (k) { return self._moduleExports.some(function (re) { return re.test(made[k].name); }); });
+    if (manifest) { var fte = psd1Value(manifest, 'FunctionsToExport'); if (fte && fte !== '*' && !(isArr(fte) && fte.indexOf('*') >= 0)) { var allow = toArr(fte).map(function (x) { return wildToRe(x); }); exports = exports.filter(function (k) { return allow.some(function (re) { return re.test(made[k].name); }); }); } }
+    this.functions = this.functions || {};
+    var rootFns = this.functions; while (Object.getPrototypeOf(rootFns) && Object.getPrototypeOf(rootFns) !== Object.prototype) rootFns = Object.getPrototypeOf(rootFns);
+    exports.forEach(function (k) { made[k].__module = name; made[k].__moduleFns = made; rootFns[k] = made[k]; if (self.functions !== rootFns) self.functions[k] = made[k]; });
+    var mods = this.modules().filter(function (m) { return m[2].toLowerCase() !== name.toLowerCase(); });
+    mods.push([manifest ? 'Script' : 'Script', manifest ? toStr(psd1Value(manifest, 'ModuleVersion') || '0.0') : '0.0', name, '{' + exports.map(function (k) { return made[k].name; }).join(', ') + '}', file.path]);
+    this._modules = mods;
+    if (b && b.sw('Verbose')) exports.forEach(function (k) { self.emitText('VERBOSE: Importing function \'' + made[k].name + '\'.', 'warn'); });
+    return name;
+  };
+  var _importModule = COMMANDS['import-module'].impl;
+  COMMANDS['import-module'].impl = function (b, input, ctx) {
+    var spec = b.get('Name', 0);
+    if (spec === undefined) throw new PSError('Import-Module needs a module name or the path to a .psm1 or .psd1 file.');
+    var loaded = this.loadModule(spec, b);
+    if (loaded) return [];
+    return _importModule.call(this, b, input, ctx);
+  };
+  // A module's functions can call the module's private helpers.
+  var _invokeFunction = Session.prototype.invokeFunction;
+  Session.prototype.invokeFunction = function (fn, el, input) {
+    if (!fn.__moduleFns) return _invokeFunction.call(this, fn, el, input);
+    var keep = this.functions, merged = Object.create(keep || null), mf = fn.__moduleFns;
+    Object.keys(mf).forEach(function (k) { merged[k] = mf[k]; });
+    this.functions = merged;
+    try { return _invokeFunction.call(this, fn, el, input); } finally { this.functions = keep; }
+  };
+  def('Export-ModuleMember', 'Chooses which functions in a .psm1 file the module shares.', function (b) {
+    if (!this._inModule) throw new PSError('Export-ModuleMember : The Export-ModuleMember cmdlet can only be called from inside a module.');
+    var f = b.get('Function', 0); this._moduleExports = (this._moduleExports || []).concat(toArr(f).map(function (x) { return wildToRe(x); }));
+    return [];
+  });
+  def('Remove-Module', 'Unloads a module and its commands from this window.', function (b) {
+    var name = toStr(b.get('Name', 0)), self = this, mods = this.modules(), hit = mods.filter(function (m) { return m[2].toLowerCase() === name.toLowerCase(); })[0];
+    if (!hit) throw new PSError("Remove-Module : No modules were removed. Verify that the specification of modules to remove is correct and those modules exist in the runspace.");
+    this._modules = mods.filter(function (m) { return m !== hit; });
+    Object.keys(this.functions || {}).forEach(function (k) { if (self.functions[k].__module && self.functions[k].__module.toLowerCase() === name.toLowerCase()) delete self.functions[k]; });
+    return [];
+  });
+  var _getModule = COMMANDS['get-module'].impl;
+  COMMANDS['get-module'].impl = function (b, input, ctx) {
+    var res = _getModule.call(this, b, input, ctx);
+    if (b.sw('ListAvailable')) {
+      var self = this, extra = [];
+      this.modulePaths().slice(0, 2).forEach(function (mp) {
+        Object.keys(self.fs).forEach(function (k) { var nd = self.fs[k]; if (nd.type === 'file' && k.indexOf(mp.toLowerCase() + '\\') === 0 && /\.ps[dm]1$/.test(k) && !(/\.psm1$/.test(k) && self.fs[k.replace(/\.psm1$/, '.psd1')])) { var parts = nd.path.substr(mp.length + 1).split('\\'); if (parts.length === 2 && parts[1].replace(/\.ps[dm]1$/i, '').toLowerCase() === parts[0].toLowerCase() && !extra.some(function (e) { return e.Name === parts[0]; })) extra.push({ __type: 'PSModuleInfo', ModuleType: 'Script', Version: /\.psd1$/i.test(k) ? toStr(psd1Value(nd.content, 'ModuleVersion') || '0.0') : '0.0', Name: parts[0], ExportedCommands: '' }); } });
+      });
+      if (extra.length) res = [{ __formatted: true, lines: ['', '', '    Directory: ' + this.modulePaths()[0], ''] }].concat(extra).concat(res);
+    }
+    return res;
+  };
+  def('New-ModuleManifest', 'Writes a module manifest (.psd1): the module\'s version, author, description and what it exports.', function (b) {
+    var p = toStr(b.get('Path', 0)), g = function (n, d) { return b.has(n) ? b.get(n) : d; };
+    var list = function (v) { return v === undefined ? "@()" : "@(" + toArr(v).map(function (x) { return "'" + toStr(x) + "'"; }).join(', ') + ")"; };
+    var guid = fakeHash(p + Date.now(), 32).toLowerCase(), gs = guid.substr(0, 8) + '-' + guid.substr(8, 4) + '-' + guid.substr(12, 4) + '-' + guid.substr(16, 4) + '-' + guid.substr(20, 12);
+    var lines = ['#', '# Module manifest for module \'' + p.split('\\').pop().replace(/\.psd1$/i, '') + '\'', '#', '# Generated by: ' + toStr(g('Author', this.user)), '#', '# Generated on: ' + fmtDate(new Date(), 'M/d/yyyy'), '#', '', '@{', '',
+      '# Script module or binary module file associated with this manifest.', "RootModule = '" + toStr(g('RootModule', '')) + "'", '', '# Version number of this module.', "ModuleVersion = '" + toStr(g('ModuleVersion', '1.0')) + "'", '',
+      '# ID used to uniquely identify this module', "GUID = '" + gs + "'", '', '# Author of this module', "Author = '" + toStr(g('Author', this.user)) + "'", '',
+      '# Description of the functionality provided by this module', "Description = '" + toStr(g('Description', '')) + "'", '',
+      '# Minimum version of the Windows PowerShell engine required by this module', "PowerShellVersion = '" + toStr(g('PowerShellVersion', '5.1')) + "'", '',
+      '# Functions to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no functions to export.',
+      'FunctionsToExport = ' + list(g('FunctionsToExport')), '', 'CmdletsToExport = @()', '', 'VariablesToExport = @()', '', 'AliasesToExport = @()', '', '}'];
+    if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "Create" on target "' + this.resolvePath(p) + '".'); return []; }
+    this.writeFile(p, lines.join('\r\n') + '\r\n', false);
+    return b.sw('PassThru') ? lines : [];
+  });
+  def('Test-ModuleManifest', 'Checks a module manifest and shows what it says.', function (b) {
+    var p = toStr(b.get('Path', 0)), nd = this.node(p);
+    if (!nd) throw new PSError("Test-ModuleManifest : The specified module manifest '" + this.resolvePath(p) + "' could not be found.");
+    var root = psd1Value(nd.content, 'RootModule'), dir = nd.path.substr(0, nd.path.lastIndexOf('\\'));
+    if (root && !this.node(dir + '\\' + root)) throw new PSError("Test-ModuleManifest : The module manifest '" + nd.path + "' could not be processed because it is not a valid Windows PowerShell restricted language file. The root module '" + root + "' was not found.");
+    return { __type: 'PSModuleInfo', ModuleType: 'Script', Version: toStr(psd1Value(nd.content, 'ModuleVersion') || '0.0'), Name: nd.path.split('\\').pop().replace(/\.psd1$/i, ''), ExportedCommands: '{' + toArr(psd1Value(nd.content, 'FunctionsToExport') || []).join(', ') + '}' };
+  });
+  var _getCommand = COMMANDS['get-command'].impl;
+  COMMANDS['get-command'].impl = function (b, input, ctx) {
+    if (b.has('Module')) {
+      var mod = toStr(b.get('Module')).toLowerCase(), fns = this.functions || {};
+      var list = Object.keys(fns).filter(function (k) { return fns[k].__module && fns[k].__module.toLowerCase() === mod; }).map(function (k) { var f = fns[k], m = /^([A-Za-z]+)-(.+)$/.exec(f.name) || [null, '', f.name]; return { __type: 'CommandInfo', CommandType: 'Function', Name: f.name, Version: '', Source: f.__module, Verb: m[1], Noun: m[2] }; });
+      if (list.length) return list;
+    }
+    var res = _getCommand.call(this, b, input, ctx);
+    var fns2 = this.functions || {};
+    toArr(res).forEach(function (c) { if (c && c.CommandType === 'Function' && fns2[c.Name.toLowerCase()] && fns2[c.Name.toLowerCase()].__module) c.Source = fns2[c.Name.toLowerCase()].__module; });
+    return res;
+  };
+
+  // ---- the lab web API (http://lab-web01/api) -------------------------------------------------
+  Session.prototype.apiData = function () {
+    if (!this._api) this._api = [
+      { name: 'LAB-WEB01', role: 'Web', environment: 'Test', patchGroup: 'A', lastPatched: '2026-12-02', notes: '' },
+      { name: 'LAB-WEB02', role: 'Web', environment: 'Test', patchGroup: 'B', lastPatched: '2026-11-18', notes: '' },
+      { name: 'LAB-SQL01', role: 'Database', environment: 'Test', patchGroup: 'A', lastPatched: '2026-12-02', notes: '' }
+    ];
+    return this._api;
+  };
+  function apiError(code, text) { return new PSError('The remote server returned an error: (' + code + ') ' + text + '.'); }
+  Session.prototype.apiCall = function (b, cmdName) {
+    var uri = toStr(b.get('Uri', 0)), method = toStr(b.get('Method') || 'GET').toUpperCase();
+    var m = /^https?:\/\/(lab-web01|lab-web01\.lab\.local|localhost)(:\d+)?(\/[^?#]*)?(\?[^#]*)?$/i.exec(uri);
+    if (!m) throw new PSError(cmdName + ' : Unable to connect to the remote server. (Practice console: only the lab API at http://lab-web01/api answers.)');
+    var path = (m[3] || '/').replace(/\/+$/, '').toLowerCase(), query = m[4] || '';
+    var headers = b.get('Headers'), key = null;
+    if (headers && headers.__hash) Object.keys(headers.__data).forEach(function (k) { if (k === 'x-api-key') key = headers.__data[k]; });
+    if (key && key.__type === 'SecureString') throw new PSError(cmdName + ' : The remote server returned an error: (401) Unauthorized. (The header held a SecureString object, not the key text. Use Get-Secret -AsPlainText to read the key just before the call.)');
+    if (path === '/api/health' || path === '/api') return { status: 200, body: { status: 'ok', version: '1.4', server: 'LAB-WEB01' } };
+    if (!/^\/api\/servers/.test(path)) throw new PSError(cmdName + ' : ' + apiError(404, 'Not Found').message);
+    if (toStr(key) !== 'lab-api-key-not-real') throw new PSError(cmdName + ' : ' + apiError(401, 'Unauthorized').message + (key ? '' : ' (This API wants its key in an X-Api-Key header.)'));
+    var data = this.apiData(), one = /^\/api\/servers\/([\w-]+)$/.exec(path);
+    if (!one) {
+      if (method === 'POST') {
+        var nb = this.apiBody(b, cmdName); if (!nb.name) throw new PSError(cmdName + ' : ' + apiError(400, 'Bad Request').message + ' (A new server needs a name.)');
+        if (data.some(function (s) { return s.name.toLowerCase() === toStr(nb.name).toLowerCase(); })) throw new PSError(cmdName + ' : ' + apiError(409, 'Conflict').message);
+        var rec = { name: toStr(nb.name).toUpperCase(), role: toStr(nb.role || ''), environment: toStr(nb.environment || 'Test'), patchGroup: toStr(nb.patchGroup || ''), lastPatched: '', notes: toStr(nb.notes || '') };
+        data.push(rec); return { status: 201, body: rec };
+      }
+      if (method !== 'GET') throw new PSError(cmdName + ' : ' + apiError(405, 'Method Not Allowed').message);
+      var list = data.slice(), qm = /[?&]role=([^&]+)/i.exec(query);
+      if (qm) list = list.filter(function (s) { return s.role.toLowerCase() === decodeURIComponent(qm[1]).toLowerCase(); });
+      return { status: 200, body: list };
+    }
+    var srv = data.filter(function (s) { return s.name.toLowerCase() === one[1].toLowerCase(); })[0];
+    if (!srv) throw new PSError(cmdName + ' : ' + apiError(404, 'Not Found').message);
+    if (method === 'GET') return { status: 200, body: srv };
+    if (method === 'PUT' || method === 'PATCH') {
+      var body = this.apiBody(b, cmdName);
+      Object.keys(body).forEach(function (k) { if (k === 'name') return; if (!(k in srv)) throw new PSError(cmdName + ' : ' + apiError(400, 'Bad Request').message + " (The API has no field called '" + k + "'.)"); srv[k] = toStr(body[k]); });
+      return { status: 200, body: srv };
+    }
+    if (method === 'DELETE') throw new PSError(cmdName + ' : ' + apiError(403, 'Forbidden').message + ' (The lab API does not let anyone delete servers.)');
+    throw new PSError(cmdName + ' : ' + apiError(405, 'Method Not Allowed').message);
+  };
+  Session.prototype.apiBody = function (b, cmdName) {
+    var raw = b.get('Body');
+    if (raw === undefined) throw new PSError(cmdName + ' : ' + apiError(400, 'Bad Request').message + ' (Send the change as JSON with -Body.)');
+    if (raw && raw.__hash) { var o = {}; Object.keys(raw.__data).forEach(function (k) { o[raw.__keys[k]] = raw.__data[k]; }); return o; }
+    try { return JSON.parse(toStr(raw)); } catch (ex) { throw new PSError(cmdName + ' : ' + apiError(400, 'Bad Request').message + ' (The body is not valid JSON. Build it with ConvertTo-Json.)'); }
+  };
+  def('Invoke-RestMethod', 'Calls a web API and turns the JSON it sends back into objects. (Simulated: the lab API at http://lab-web01/api answers.)', function (b) {
+    var r = this.apiCall(b, 'Invoke-RestMethod'), v = fromJsonVal(JSON.parse(JSON.stringify(r.body)));
+    return isArr(v) ? [v] : v;
+  });
+  def('Invoke-WebRequest', 'Calls a web page or API and gives you the raw response: status code, headers and content. (Simulated: the lab API at http://lab-web01/api answers.)', function (b) {
+    var r = this.apiCall(b, 'Invoke-WebRequest'), text = JSON.stringify(r.body);
+    var h = newHash(); [['Content-Type', 'application/json; charset=utf-8'], ['Server', 'Microsoft-IIS/10.0'], ['Content-Length', String(text.length)]].forEach(function (x) { h.__data[x[0].toLowerCase()] = x[1]; h.__keys[x[0].toLowerCase()] = x[0]; });
+    return { __type: 'WebResponse', StatusCode: r.status, StatusDescription: r.status === 201 ? 'Created' : 'OK', Content: text, RawContent: 'HTTP/1.1 ' + r.status + ' OK\r\nContent-Type: application/json\r\n\r\n' + text, Headers: h, RawContentLength: text.length };
+  });
+  LIST_TYPES.WebResponse = ['StatusCode', 'StatusDescription', 'Content', 'RawContent', 'Headers', 'RawContentLength'];
+
+  // ---- comment-based help for your own functions ---------------------------------------
+  function helpSections(text) {
+    var secs = {}, order = [], cur = null;
+    text.split('\n').forEach(function (line) {
+      var k = /^\s*\.([A-Za-z]+)\s*(.*)$/.exec(line);
+      if (k) { cur = k[1].toUpperCase() + (k[2] ? ' ' + k[2].trim() : ''); if (!secs[cur]) { secs[cur] = []; order.push(cur); } else if (/^EXAMPLE/.test(cur)) { cur = cur + ' ' + order.length; secs[cur] = []; order.push(cur); } return; }
+      if (cur) secs[cur].push(line);
+    });
+    Object.keys(secs).forEach(function (k) {
+      var ls = secs[k], ind = Infinity;
+      ls.forEach(function (l) { if (l.trim()) ind = Math.min(ind, /^\s*/.exec(l)[0].length); });
+      secs[k] = ls.map(function (l) { return l.substr(ind === Infinity ? 0 : ind); }).join('\n').replace(/^\s*\n|\s+$/g, '');
+    });
+    return { secs: secs, order: order };
+  }
+  var _functionHelp = Session.prototype.functionHelp;
+  Session.prototype.functionHelp = function (fn, b) {
+    var base = _functionHelp.call(this, fn);
+    if (!fn.help) return base;
+    var hs = helpSections(fn.help), s = hs.secs, ind = function (t, n) { var p = new Array((n || 4) + 1).join(' '); return t.split('\n').map(function (l) { return l ? p + l : ''; }).join('\n'); };
+    var syntax = (/SYNTAX\n([\s\S]*?)\nALIASES/.exec(base) || [null, '    ' + fn.name])[1].replace(/\s+$/, '');
+    var examples = hs.order.filter(function (k) { return /^EXAMPLE/.test(k); });
+    var sw = function (n) { return b && b.sw && b.sw(n); };
+    var out = ['', 'NAME', '    ' + fn.name, ''];
+    if (s.SYNOPSIS) out.push('SYNOPSIS', ind(s.SYNOPSIS), '');
+    if (sw('Examples')) {
+      examples.forEach(function (k, i) { out.push('    -------------------------- EXAMPLE ' + (i + 1) + ' --------------------------', '', ind(s[k]), ''); });
+      return out.join('\n');
+    }
+    if (b && b.has && b.has('Parameter')) {
+      var pn = toStr(b.get('Parameter')).toLowerCase(), pk = hs.order.filter(function (k) { return k.toLowerCase() === 'parameter ' + pn; })[0];
+      var pdef = fn.params.filter(function (p) { return p.name.toLowerCase() === pn; })[0];
+      if (!pdef) throw new PSError('Get-Help : No parameter matches criteria ' + b.get('Parameter') + '.');
+      return ['', '-' + pdef.name + (pdef.type && !/^switch$/i.test(pdef.type) ? ' <' + pdef.type + '>' : ''), pk ? ind(s[pk]) : '', '', '    Required?                    ' + (this.paramFlag(pdef, 'mandatory', null) ? 'true' : 'false'), ''].join('\n');
+    }
+    out.push('', 'SYNTAX', syntax, '');
+    if (s.DESCRIPTION) out.push('', 'DESCRIPTION', ind(s.DESCRIPTION), '');
+    if (sw('Full') || sw('Detailed')) {
+      out.push('', 'PARAMETERS');
+      var self = this;
+      fn.params.forEach(function (p) {
+        var pk2 = hs.order.filter(function (k) { return k.toLowerCase() === 'parameter ' + p.name.toLowerCase(); })[0];
+        out.push('    -' + p.name + (p.type && !/^switch$/i.test(p.type) ? ' <' + p.type + '>' : ''), pk2 ? ind(s[pk2], 8) : '        (no .PARAMETER help for this one)');
+        if (sw('Full')) out.push('', '        Required?                    ' + (self.paramFlag(p, 'mandatory', null) ? 'true' : 'false'), '        Default value                ' + (p.def ? '(set)' : ''));
+        out.push('');
+      });
+      examples.forEach(function (k, i) { out.push('    -------------------------- EXAMPLE ' + (i + 1) + ' --------------------------', '', ind(s[k]), ''); });
+      if (s.NOTES) out.push('NOTES', ind(s.NOTES), '');
+    } else {
+      out.push('', 'REMARKS', '    To see the examples, type: "get-help ' + fn.name + ' -examples".', '    For more information, type: "get-help ' + fn.name + ' -detailed".', '    For technical information, type: "get-help ' + fn.name + ' -full".');
+    }
+    return out.join('\n');
+  };
+
+
+
+  // ---- writing to the Application event log, so monitoring can see a failed run ----
+  def('New-EventLog', 'Registers an event source, so a script can write to an event log under its own name (needs an elevated window).', function (b) {
+    var src = toStr(b.get('Source')), log = toStr(b.get('LogName') || 'Application');
+    this._evSources = this._evSources || {};
+    if (this._evSources[src.toLowerCase()]) throw new PSError('New-EventLog : The "' + src + '" source is already registered on the "localhost" computer.');
+    this._evSources[src.toLowerCase()] = log; return [];
+  });
+  def('Write-EventLog', 'Writes an entry to an event log, where monitoring tools can pick it up.', function (b) {
+    var src = toStr(b.get('Source')), log = toStr(b.get('LogName')).toLowerCase();
+    if (!(this._evSources || {})[src.toLowerCase()]) throw new PSError('Write-EventLog : The source name "' + src + '" does not exist on computer "localhost". Register it once with New-EventLog -LogName Application -Source ' + src + ' (in an elevated window).');
+    this._evWritten = this._evWritten || [];
+    this._evWritten.unshift({ log: log, source: src, id: Number(b.get('EventId') || 0), level: toStr(b.get('EntryType') || 'Information'), msg: toStr(b.get('Message')), time: new Date() });
+    return [];
+  });
+  var _sampleEvents = sampleEvents;
+  sampleEvents = function (log) {
+    var mine = (this && this._evWritten) || (sampleEvents._session && sampleEvents._session._evWritten) || [];
+    var base = _sampleEvents(log), top = base.length ? base[0].index : 1000;
+    return mine.filter(function (e) { return e.log === log; }).map(function (e, i) { return { index: top + mine.length - i, time: e.time, level: e.level, source: e.source, id: e.id, msg: e.msg }; }).concat(base);
+  };
+  ['get-eventlog', 'get-winevent'].forEach(function (cn) { var orig = COMMANDS[cn].impl; COMMANDS[cn].impl = function (b, input, ctx) { sampleEvents._session = this; try { return orig.call(this, b, input, ctx); } finally { sampleEvents._session = null; } }; });
+
+
+  // Each lab server has its own certificates: LAB-WEB01 (this computer) has the three in makeCerts,
+  // LAB-WEB02 and LAB-SQL01 have one each, so remote checks give different answers per server.
+  function remoteCerts(name) {
+    var now = new Date();
+    function add(d) { var x = new Date(now.getTime()); x.setDate(x.getDate() + d); return x; }
+    if (name === 'LAB-WEB02') return [{ __type: 'Cert', Thumbprint: '2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D5E', Subject: 'CN=lab-web02.lab.local', Issuer: 'CN=Lab Issuing CA', NotBefore: add(-315), NotAfter: add(50), HasPrivateKey: true, FriendlyName: 'Lab web certificate', SerialNumber: '6100000013ABCDEF', DnsNameList: ['lab-web02.lab.local', 'lab-web02'], EnhancedKeyUsageList: ['Server Authentication (1.3.6.1.5.5.7.3.1)'] }];
+    if (name === 'LAB-SQL01') return [{ __type: 'Cert', Thumbprint: '3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D5E6F', Subject: 'CN=lab-sql01.lab.local', Issuer: 'CN=Lab Issuing CA', NotBefore: add(-215), NotAfter: add(150), HasPrivateKey: true, FriendlyName: 'SQL Server certificate', SerialNumber: '6100000021ABCDEF', DnsNameList: ['lab-sql01.lab.local', 'lab-sql01'], EnhancedKeyUsageList: ['Server Authentication (1.3.6.1.5.5.7.3.1)'] }];
+    return null;
+  }
+  Object.defineProperty(Session.prototype, 'certs', {
+    configurable: true,
+    get: function () {
+      var c = this.vars ? toStr(this.vars['env:computername'] || '').toUpperCase() : '';
+      if (c && c !== COMPUTER) { this._remoteCerts = this._remoteCerts || {}; if (!this._remoteCerts[c]) this._remoteCerts[c] = remoteCerts(c); if (this._remoteCerts[c]) return this._remoteCerts[c]; }
+      return this._certs;
+    },
+    set: function (v) { this._certs = v; }
+  });
 
   var PSSim = {
     createSession: function (opts) { return new Session(opts); },

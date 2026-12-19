@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 8: Files and text · PowerShell Academy</title>
+<meta name="description" content="Day 8: Files and text">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-08.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li><li><a href="day-06.html"><span class="day">6</span>Errors, part 2</a></li><li><a href="day-07.html"><span class="day">7</span>Logging what you changed</a></li><li><a href="day-08.html" class="current" aria-current="page"><span class="day">8</span>Files and text</a></li><li><a href="day-09.html"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="day-10.html"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="day-11.html"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="day-12.html"><span class="day">12</span>One setting, many ways</a></li><li><a href="day-13.html"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="day-14.html"><span class="day">14</span>Credentials done right</a></li><li><a href="day-15.html"><span class="day">15</span>Remoting at scale</a></li><li><a href="day-16.html"><span class="day">16</span>Running scripts unattended</a></li><li><a href="day-17.html"><span class="day">17</span>Modules</a></li><li><a href="day-18.html"><span class="day">18</span>REST APIs</a></li><li><a href="day-19.html"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: scheduled certificate expiry report</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 8</div>
+<h1 id="day-8-files-and-text">Day 8: Files and text</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-08.html">Start the Day 8 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> read, write, add to and search text files, and avoid the encoding traps that break config files in Windows PowerShell 5.1.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="reading-get-content">Reading: Get-Content</h3>
+<p><code>Get-Content</code> reads a text file <strong>one line at a time</strong>, so you get an array of strings:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$lines</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span>
+<span class="nv">$lines</span><span class="p">.</span><span class="n">Count</span>            <span class="c"># how many lines</span>
+<span class="nv">$lines</span><span class="p">[</span><span class="n">0</span><span class="p">]</span>               <span class="c"># the first line</span>
+<span class="nv">$lines</span><span class="p">[-</span><span class="n">1</span><span class="p">]</span>              <span class="c"># the last line</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the first few lines</td>
+<td><code>Get-Content -Path $f -TotalCount 5</code></td>
+</tr>
+<tr>
+<td>the last few lines</td>
+<td><code>Get-Content -Path $f -Tail 5</code></td>
+</tr>
+<tr>
+<td>the whole file as one string</td>
+<td><code>Get-Content -Path $f -Raw</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>-Raw</code> matters when you're going to treat the file as one thing, like turning it into XML or JSON (Day 10) or searching across line breaks.</p>
+<h3 id="writing-set-content-add-content-out-file">Writing: Set-Content, Add-Content, Out-File</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Set-Content</code></td>
+<td>replaces the whole file with what you give it</td>
+</tr>
+<tr>
+<td><code>Add-Content</code></td>
+<td>adds lines to the end</td>
+</tr>
+<tr>
+<td><code>Out-File</code></td>
+<td>replaces the file with the <strong>formatted output</strong> you'd see on screen</td>
+</tr>
+</tbody>
+</table>
+<p>The difference between <code>Set-Content</code> and <code>Out-File</code> is easy to miss. <code>Set-Content</code> writes each object's own text, which for a service object is just its type name, <code>System.ServiceProcess.ServiceController</code>. <code>Out-File</code> writes what the screen would show, table headings and all. So pick the text you want first (<code>Select-Object -ExpandProperty Name</code>, or a string you build), then <code>Set-Content</code> it. For tables of data, use <code>Export-Csv</code>. For "save what I see", use <code>Out-File</code>.</p>
+<h3 id="the-encoding-trap">The encoding trap</h3>
+<p>Text is stored as bytes, and an <strong>encoding</strong> is the rule for turning letters into bytes. In Windows PowerShell 5.1, different commands use different encodings by default:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Default in 5.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Set-Content</code>, <code>Add-Content</code></td>
+<td>the old Windows "ANSI" code page</td>
+</tr>
+<tr>
+<td><code>Out-File</code>, <code>&gt;</code>, <code>&gt;&gt;</code></td>
+<td>UTF-16 ("Unicode"), two bytes per letter</td>
+</tr>
+<tr>
+<td><code>-Encoding UTF8</code></td>
+<td>UTF-8 <strong>with</strong> a BOM (three marker bytes at the start)</td>
+</tr>
+</tbody>
+</table>
+<p>Most tools are fine with all of these, but not all. A Linux tool, a Java app or some older programs choke on a BOM or on UTF-16, and a config file that looks right in Notepad can fail to load. When you change a file another program reads, keep the encoding it already had.</p>
+<p>You can see the first bytes of a file with <code>-Encoding Byte</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span> <span class="n">-Encoding</span> <span class="n">Byte</span> <span class="n">-TotalCount</span> <span class="n">3</span>       <span class="c"># 239 187 191: a UTF-8 BOM</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">appsettings</span><span class="p">.</span><span class="n">json</span> <span class="n">-Encoding</span> <span class="n">Byte</span> <span class="n">-TotalCount</span> <span class="n">3</span>  <span class="c"># 123 is '{': no BOM</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>First bytes</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>239 187 191</code></td>
+<td>UTF-8 with a BOM</td>
+</tr>
+<tr>
+<td><code>255 254</code></td>
+<td>UTF-16 (Unicode)</td>
+</tr>
+<tr>
+<td>anything else</td>
+<td>UTF-8 without a BOM, or ANSI</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>An app that can't read its config file after your change is an outage. Before you change a file, check its encoding, and write it back with the same one. PowerShell 7 has <code>-Encoding utf8NoBOM</code>; Windows PowerShell 5.1 doesn't, so on 5.1 a file that must have no BOM needs a different way to write it (on your lab VM, try <code>[System.IO.File]::WriteAllLines($path, $lines)</code>, which writes UTF-8 without a BOM).</p>
+</div>
+<h3 id="searching-select-string">Searching: Select-String</h3>
+<p><code>Select-String</code> is PowerShell's <code>grep</code> or <code>findstr</code>. It searches files for a pattern and tells you the file, the line number and the line:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\*.</span><span class="n">config</span> <span class="n">-Pattern</span> <span class="s1">'LogLevel'</span>
+</code></pre></div>
+<p>Each result is an object, so you can keep just the parts you want:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\*</span> <span class="n">-Pattern</span> <span class="s1">'LAB-SQL01'</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Filename</span><span class="p">,</span> <span class="n">LineNumber</span><span class="p">,</span> <span class="n">Line</span>
+</code></pre></div>
+<ul>
+<li><code>-SimpleMatch</code> searches for the exact text, with no pattern rules. Use it for text with dots or brackets, like an IP address.</li>
+<li><code>-CaseSensitive</code> stops it ignoring case.</li>
+<li><code>-List</code> gives only the first match in each file, which is quick for "which files mention this?".</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>gc</code>, <code>cat</code> and <code>type</code> are <code>Get-Content</code>. <code>sls</code> is <code>Select-String</code>. You'll also meet <code>findstr</code>, the old Windows program; it works, but gives text, not objects.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$lines</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span>
+<span class="nv">$lines</span><span class="p">.</span><span class="n">Count</span>
+<span class="nv">$lines</span><span class="p">[</span><span class="n">0</span><span class="p">]</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span> <span class="n">-TotalCount</span> <span class="n">3</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">demo</span><span class="p">.</span><span class="n">txt</span> <span class="n">-Value</span> <span class="s1">'first line'</span>
+<span class="nb">Add-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">demo</span><span class="p">.</span><span class="n">txt</span> <span class="n">-Value</span> <span class="s1">'second line'</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">demo</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span> <span class="p">|</span> <span class="nb">Out-File</span> <span class="n">-FilePath</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">screen</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">data</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">screen</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">data</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<p>The second file holds only <code>System.ServiceProcess.ServiceController</code>: the service's own text is its type name. Pick the text first:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span><span class="p">,</span> <span class="n">W32Time</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2"> is </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">data</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">data</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">screen</span><span class="p">.</span><span class="n">txt</span> <span class="n">-Encoding</span> <span class="n">Byte</span> <span class="n">-TotalCount</span> <span class="n">2</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">data</span><span class="p">.</span><span class="n">txt</span> <span class="n">-Encoding</span> <span class="n">Byte</span> <span class="n">-TotalCount</span> <span class="n">2</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span> <span class="n">-Encoding</span> <span class="n">Byte</span> <span class="n">-TotalCount</span> <span class="n">3</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\*</span> <span class="n">-Pattern</span> <span class="s1">'LAB-SQL01'</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Filename</span><span class="p">,</span> <span class="n">LineNumber</span><span class="p">,</span> <span class="n">Line</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 8 example: find which config files mention a value, and where.</span>
+
+<span class="cm">    Searches every file in a folder for some text and reports the file name,</span>
+<span class="cm">    line number and the line itself. Uses -SimpleMatch so dots and brackets</span>
+<span class="cm">    in the text are taken literally.</span>
+
+<span class="cm">    Example:</span>
+<span class="cm">        .\day-08-Find-ConfigValue.ps1 -Text '9988776655443322110099887766554433221100'</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="no">[string]</span><span class="nv">$Text</span><span class="p">,</span>
+
+    <span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$_</span> <span class="n">-PathType</span> <span class="n">Container</span> <span class="p">})]</span>
+    <span class="no">[string]</span><span class="nv">$Folder</span> <span class="p">=</span> <span class="s1">'C:\Lab\Config'</span>
+<span class="p">)</span>
+
+<span class="nv">$files</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Folder</span> <span class="o">-File</span>
+<span class="s2">"Searching </span><span class="p">$(</span><span class="nv">$files</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> files in $Folder for: $Text"</span>
+
+<span class="nv">$hits</span> <span class="p">=</span> <span class="nb">Select-String</span> <span class="n">-Path</span> <span class="nv">$files</span><span class="p">.</span><span class="n">FullName</span> <span class="n">-Pattern</span> <span class="nv">$Text</span> <span class="n">-SimpleMatch</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$hits</span><span class="p">)</span> <span class="p">{</span>
+    <span class="s2">"Not found in any file."</span>
+    <span class="k">return</span>
+<span class="p">}</span>
+
+<span class="nv">$hits</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Filename</span><span class="p">,</span> <span class="n">LineNumber</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Line'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Line</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="p">}</span> <span class="p">}</span>
+
+<span class="c"># Which files did NOT mention it? Often that's the more useful answer.</span>
+<span class="nv">$found</span>   <span class="p">=</span> <span class="nv">$hits</span><span class="p">.</span><span class="n">Filename</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span>
+<span class="nv">$missing</span> <span class="p">=</span> <span class="nv">$files</span><span class="p">.</span><span class="n">Name</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="n">-notin</span> <span class="nv">$found</span> <span class="p">}</span>
+<span class="s1">''</span>
+<span class="s2">"Found in </span><span class="p">$(@(</span><span class="nv">$found</span><span class="p">).</span><span class="n">Count</span><span class="p">)</span><span class="s2"> of </span><span class="p">$(</span><span class="nv">$files</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> files."</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$missing</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"Not in: </span><span class="p">$(</span><span class="nv">$missing</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<ul>
+<li><strong><code>Select-String</code></strong>: searches the files directly and tells you the line number. Best for "where is this?".</li>
+<li><strong><code>Get-Content</code> then <code>-match</code> or <code>Where-Object</code></strong>: reads the lines yourself, so you can do more with each one, like split it or compare it with the line before.</li>
+<li><strong>Read the file as data</strong> (<code>[xml]</code> or <code>ConvertFrom-Json</code>, Day 10): best when the file has structure and you want one setting by name, not by text.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Searching a folder of config files on every server is a one-liner with <code>Invoke-Command</code>: <code>Invoke-Command -ComputerName $servers -ScriptBlock { Select-String -Path 'C:\inetpub\wwwroot\web.config' -Pattern 'LogLevel' }</code>. The <code>PSComputerName</code> on each result tells you which server it came from.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-08.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Read <code>C:\Lab\Config\web1.config</code> three ways: all lines, the first 3, and as one string with <code>-Raw</code>. What does <code>.Count</code> give for each?</li>
+<li>Write a file with <code>Set-Content</code>, add two lines with <code>Add-Content</code>, and read it back.</li>
+<li>Save <code>Get-Service -Name Spooler</code> with <code>Out-File</code> and with <code>Set-Content</code>, read both files, then compare their first bytes with <code>-Encoding Byte</code>. Which one is UTF-16, and which one holds only a type name?</li>
+<li>Check the first bytes of <code>web1.config</code> and <code>appsettings.json</code>. Which one has a BOM?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-08-Find-ConfigValue.ps1</code>) to find the retired certificate's thumbprint, <code>9988776655443322110099887766554433221100</code>. Which files mention it, and which don't?</li>
+<li>Search <code>C:\Lab\WebLogs</code> for <code>ERROR</code> and list just the file name and line number of each hit.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between <code>Set-Content</code> and <code>Out-File</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>Set-Content</code> writes the text of each object. <code>Out-File</code> writes the formatted output you'd see on screen, and in 5.1 it uses UTF-16 by default.</p>
+</details>
+</li>
+<li>
+<p>What do the first three bytes <code>239 187 191</code> tell you?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The file is UTF-8 with a byte order mark (BOM).</p>
+</details>
+</li>
+<li>
+<p>When would you add <code>-SimpleMatch</code> to <code>Select-String</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>When you're searching for exact text that contains characters with special meaning in a pattern, like dots in an IP address or brackets.</p>
+</details>
+</li>
+<li>
+<p>Why check a config file's encoding before you change it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Because writing it back with a different encoding can stop the app that reads it from loading it, even though it looks the same in Notepad.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-08-Find-ConfigValue.ps1" download>Download this lesson&rsquo;s example script (day-08-Find-ConfigValue.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-08-Find-ConfigValue.ps1": "<#\n    Day 8 example: find which config files mention a value, and where.\n\n    Searches every file in a folder for some text and reports the file name,\n    line number and the line itself. Uses -SimpleMatch so dots and brackets\n    in the text are taken literally.\n\n    Example:\n        .\\day-08-Find-ConfigValue.ps1 -Text '9988776655443322110099887766554433221100'\n#>\nparam(\n    [Parameter(Mandatory)]\n    [string]$Text,\n\n    [ValidateScript({ Test-Path -Path $_ -PathType Container })]\n    [string]$Folder = 'C:\\Lab\\Config'\n)\n\n$files = Get-ChildItem -Path $Folder -File\n\"Searching $($files.Count) files in $Folder for: $Text\"\n\n$hits = Select-String -Path $files.FullName -Pattern $Text -SimpleMatch\n\nif (-not $hits) {\n    \"Not found in any file.\"\n    return\n}\n\n$hits | Select-Object -Property Filename, LineNumber, @{ Name = 'Line'; Expression = { $_.Line.Trim() } }\n\n# Which files did NOT mention it? Often that's the more useful answer.\n$found   = $hits.Filename | Sort-Object -Unique\n$missing = $files.Name | Where-Object { $_ -notin $found }\n''\n\"Found in $(@($found).Count) of $($files.Count) files.\"\nif ($missing) { \"Not in: $($missing -join ', ')\" }\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-07.html"><small>&larr; Previous</small>Day 7: Logging what you changed</a><a class="next" href="day-09.html"><small>Next &rarr;</small>Day 9: Regular expressions for admins</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

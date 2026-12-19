@@ -382,7 +382,7 @@
       var E = window.PSExplain;
       function after() { if (clearOnSuccess && source === 'script') { editor.value = ''; updateGutter(); } }
       if (!E) { doRun(code); return; }
-      var pre = E.checkStep(code, null, session());
+      var pre = E.checkStep(code, (plan && !plan.ways && stepIndex < plan.steps.length) ? currentStep() : null, session());
       if (!plan) {
         // Free editing works like the ISE: whatever you run, runs. A misspelled command gets a gentle hint.
         message(pre.kind === 'unknown' && pre.suggestion ? 'info' : '', pre.kind === 'unknown' && pre.suggestion ? 'PowerShell doesn\u2019t know ' + pre.name + '. Did you mean ' + pre.suggestion + '?' : '');

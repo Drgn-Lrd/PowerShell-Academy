@@ -116,8 +116,10 @@
     var full = resolveAlias(lc);
     if (full && full.toLowerCase() !== lc) { alias = typed; lc = full.toLowerCase(); }
     var known = paramNames(lc), named = {}, pos = [];
+    var splats = [];
     for (var i = 1; i < words.length; i++) {
       var w = words[i];
+      if (/^@[A-Za-z_]\w*$/.test(w)) { splats.push('$' + w.substr(1)); continue; }
       var m = /^-([A-Za-z][\w]*)(:(.*))?$/.exec(w);
       if (m && !/^-\d/.test(w)) {
         var given = m[1], name = given;
@@ -137,7 +139,7 @@
       if (named[p.toLowerCase()] === undefined && posUsed < pos.length) named[p.toLowerCase()] = pos[posUsed++];
     });
     var c = lookup(lc);
-    return { cmd: c ? c.name : (full || typed), lc: lc, typed: typed, alias: alias, named: named, extra: pos.slice(posUsed), ref: c };
+    return { cmd: c ? c.name : (full || typed), lc: lc, typed: typed, alias: alias, named: named, extra: pos.slice(posUsed), ref: c, splats: splats };
   }
 
   // ------------------------------------------------------------------
@@ -389,6 +391,7 @@
         return;
       }
       if (b.alias) s += ' (' + b.alias + ' is an alias for ' + b.cmd + ': the same command, spelled shorter.)';
+      if (b.splats && b.splats.length) s += ' It also takes the parameters stored in ' + b.splats.join(' and ') + ' (splatting: each key in the hashtable becomes a -Parameter, each value its value).';
       out.push(idx ? 'Then ' + s.charAt(0).toLowerCase() + s.slice(1) : s);
     });
     if (pipe.length > 1) {
@@ -695,7 +698,9 @@
     var defined = {};
     (code.match(/\b(?:function|filter)\s+([\w-]+)/gi) || []).forEach(function (m) { defined[m.replace(/^\w+\s+/, '').toLowerCase()] = true; });
     if (session && session.functions) Object.keys(session.functions).forEach(function (k) { defined[k] = true; });
-    for (var i = 0; i < cs.length; i++) {
+    // A step can deliberately run a name PowerShell won't find (to show a private helper stays hidden).
+    var expectsIt = step && step.cmd && !step.think && [step.cmd].concat(step.accept || []).some(function (a) { return canon(a, session) === canon(code, session); });
+    for (var i = 0; i < cs.length && !expectsIt; i++) {
       if (cs[i].full !== 'script' && !defined[String(cs[i].typed).toLowerCase()] && !knownCommand(cs[i].typed)) {
         return { kind: 'unknown', name: cs[i].typed, suggestion: closest(cs[i].typed) };
       }

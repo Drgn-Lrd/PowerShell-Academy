@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 14: Credentials done right · PowerShell Academy</title>
+<meta name="description" content="Day 14: Credentials done right">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-14.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li><li><a href="day-06.html"><span class="day">6</span>Errors, part 2</a></li><li><a href="day-07.html"><span class="day">7</span>Logging what you changed</a></li><li><a href="day-08.html"><span class="day">8</span>Files and text</a></li><li><a href="day-09.html"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="day-10.html"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="day-11.html"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="day-12.html"><span class="day">12</span>One setting, many ways</a></li><li><a href="day-13.html"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="day-14.html" class="current" aria-current="page"><span class="day">14</span>Credentials done right</a></li><li><a href="day-15.html"><span class="day">15</span>Remoting at scale</a></li><li><a href="day-16.html"><span class="day">16</span>Running scripts unattended</a></li><li><a href="day-17.html"><span class="day">17</span>Modules</a></li><li><a href="day-18.html"><span class="day">18</span>REST APIs</a></li><li><a href="day-19.html"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: scheduled certificate expiry report</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 14</div>
+<h1 id="day-14-credentials-done-right">Day 14: Credentials done right</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-14.html">Start the Day 14 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> pass credentials to commands without ever writing a password in a script, a log or a transcript, using <code>Get-Credential</code> and the SecretManagement module.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-problem">The problem</h3>
+<p>Sooner or later a script needs to run something as another account, or call an API that needs a key. The quick way is to type the password into the script. That password then lives in the file, in every copy and backup of it, in source control, and in any transcript of the window that ran it. Anyone who can read any of those can use the account.</p>
+<p>The rule: <strong>a password never appears as plain text in a script, a log, a transcript or a command line.</strong></p>
+<h3 id="pscredential-a-name-and-a-protected-password">PSCredential: a name and a protected password</h3>
+<p>A <code>PSCredential</code> object holds a user name and a password kept as a <code>SecureString</code>, which is encrypted in memory and doesn't print:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$cred</span> <span class="p">=</span> <span class="nb">Get-Credential</span> <span class="n">-UserName</span> <span class="s1">'LAB\svc-report'</span>
+<span class="nv">$cred</span>
+<span class="nv">$cred</span><span class="p">.</span><span class="n">UserName</span>
+<span class="nv">$cred</span><span class="p">.</span><span class="n">Password</span>
+</code></pre></div>
+<p><code>Get-Credential</code> opens a window for the password. (The practice console pretends you typed one.) Commands that run as another account take the object with <code>-Credential</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-Credential</span> <span class="nv">$cred</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nv">$env:COMPUTERNAME</span> <span class="p">}</span>
+</code></pre></div>
+<h3 id="asking-every-time-doesnt-work-unattended">Asking every time doesn't work unattended</h3>
+<p><code>Get-Credential</code> is fine when you're there to type. A scheduled script (Day 16) has nobody to type, so it needs the secret stored somewhere safe. That's what the <strong>SecretManagement</strong> module is for.</p>
+<h3 id="secretmanagement-and-secretstore">SecretManagement and SecretStore</h3>
+<p>Two modules from the PowerShell Gallery work together:</p>
+<ul>
+<li><strong>Microsoft.PowerShell.SecretManagement</strong> gives you the same commands whatever the storage: <code>Get-Secret</code>, <code>Set-Secret</code>, <code>Get-SecretInfo</code>.</li>
+<li><strong>Microsoft.PowerShell.SecretStore</strong> is one place to keep them: an encrypted vault in the user's profile, only readable by that user on that computer.</li>
+</ul>
+<p>Setting it up is a one-time job on your lab VM:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Install-Module</span> <span class="n">-Name</span> <span class="n">Microsoft</span><span class="p">.</span><span class="n">PowerShell</span><span class="p">.</span><span class="n">SecretManagement</span><span class="p">,</span> <span class="n">Microsoft</span><span class="p">.</span><span class="n">PowerShell</span><span class="p">.</span><span class="n">SecretStore</span> <span class="n">-Scope</span> <span class="n">CurrentUser</span>
+<span class="nb">Register-SecretVault</span> <span class="n">-Name</span> <span class="n">LabVault</span> <span class="n">-ModuleName</span> <span class="n">Microsoft</span><span class="p">.</span><span class="n">PowerShell</span><span class="p">.</span><span class="n">SecretStore</span> <span class="n">-DefaultVault</span>
+</code></pre></div>
+<p>The practice console already has a vault called <code>LabVault</code> with two secrets in it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-SecretVault</span>
+<span class="nb">Get-SecretInfo</span>
+</code></pre></div>
+<p><code>Get-SecretInfo</code> shows names and types, <strong>never</strong> the values. Reading one gives you a <code>SecureString</code> or a <code>PSCredential</code>, ready to pass to a command:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$svc</span> <span class="p">=</span> <span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabSvc</span>
+<span class="nv">$svc</span><span class="p">.</span><span class="n">UserName</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-Credential</span> <span class="nv">$svc</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nv">$env:COMPUTERNAME</span> <span class="p">}</span>
+</code></pre></div>
+<p>Saving one is <code>Set-Secret</code>. Give it a credential object, so the password is never typed on the command line:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Set-Secret</span> <span class="n">-Name</span> <span class="n">LabBackup</span> <span class="n">-Secret</span> <span class="p">(</span><span class="nb">Get-Credential</span> <span class="n">-UserName</span> <span class="s1">'LAB\svc-backup'</span><span class="p">)</span>
+<span class="nb">Get-SecretInfo</span>
+</code></pre></div>
+<h3 id="when-you-really-need-the-text">When you really need the text</h3>
+<p>Some things, like an API key in a web request header (Day 18), need the actual text. <code>Get-Secret -AsPlainText</code> gives it. Get it at the last moment, put it straight into the call, and never print it, log it or keep it in a variable longer than you need.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Things that leak passwords without anyone meaning to:</p>
+<ul>
+<li><code>Write-Host "Using password $pw"</code> or any line that prints it: it lands in transcripts and logs.</li>
+<li><code>$cred.GetNetworkCredential().Password</code> shows the plain text. It has rare uses; printing it isn't one.</li>
+<li><code>ConvertTo-SecureString 'P@ss' -AsPlainText -Force</code> in a script: the password is still in the file, just with extra steps.</li>
+<li>Passing a password as a command-line argument (<code>-Password Hunter2</code>): it's saved in your history and visible to other processes.</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>Old scripts store a password with <code>ConvertFrom-SecureString</code> into a text file and read it back with <code>ConvertTo-SecureString</code>. That file only works for the same user on the same computer, and it's a pattern to replace with SecretManagement when you meet it.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$cred</span> <span class="p">=</span> <span class="nb">Get-Credential</span> <span class="n">-UserName</span> <span class="s1">'LAB\svc-report'</span>
+<span class="nv">$cred</span>
+<span class="nv">$cred</span><span class="p">.</span><span class="n">Password</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-SecretVault</span>
+<span class="nb">Get-SecretInfo</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$svc</span> <span class="p">=</span> <span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabSvc</span>
+<span class="nv">$svc</span><span class="p">.</span><span class="n">UserName</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-Credential</span> <span class="nv">$svc</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="s2">"Running on $env:COMPUTERNAME"</span> <span class="p">}</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$key</span> <span class="p">=</span> <span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabApiKey</span>
+<span class="nv">$key</span>
+<span class="nv">$key</span><span class="p">.</span><span class="n">Length</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Set-Secret</span> <span class="n">-Name</span> <span class="n">LabBackup</span> <span class="n">-Secret</span> <span class="p">(</span><span class="nb">Get-Credential</span> <span class="n">-UserName</span> <span class="s1">'LAB\svc-backup'</span><span class="p">)</span>
+<span class="nb">Get-SecretInfo</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="nb">Type</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 14 example: a remote report that runs as a service account,</span>
+<span class="cm">    with no password anywhere in the script.</span>
+
+<span class="cm">    The credential comes from the SecretManagement vault. If it's missing,</span>
+<span class="cm">    the script stops with a message saying how to add it, instead of asking</span>
+<span class="cm">    for a password (which would hang a scheduled run).</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$SecretName</span> <span class="p">=</span> <span class="s1">'LabSvc'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$ServerFile</span> <span class="p">=</span> <span class="s1">'C:\Lab\servers.txt'</span>
+<span class="p">)</span>
+
+<span class="c"># Get the credential from the vault. -ErrorAction Stop so a missing secret is caught.</span>
+<span class="k">try</span> <span class="p">{</span>
+    <span class="nv">$cred</span> <span class="p">=</span> <span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="nv">$SecretName</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="p">}</span>
+<span class="k">catch</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="s2">"The secret '$SecretName' isn't in the vault. Add it once with: Set-Secret -Name $SecretName -Secret (Get-Credential)"</span>
+<span class="p">}</span>
+<span class="nb">Write-Verbose</span> <span class="s2">"Running as </span><span class="p">$(</span><span class="nv">$cred</span><span class="p">.</span><span class="n">UserName</span><span class="p">)</span><span class="s2">"</span>     <span class="c"># the user name is fine to log; the password never is</span>
+
+<span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$ServerFile</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="p">}</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="nv">$info</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-Credential</span> <span class="nv">$cred</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Spooler</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span><span class="p">).</span><span class="n">Status</span><span class="p">;</span> <span class="n">W32Time</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">W32Time</span><span class="p">).</span><span class="n">Status</span> <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="s1">'OK'</span><span class="p">;</span> <span class="n">Spooler</span> <span class="p">=</span> <span class="nv">$info</span><span class="p">.</span><span class="n">Spooler</span><span class="p">;</span> <span class="n">W32Time</span> <span class="p">=</span> <span class="nv">$info</span><span class="p">.</span><span class="n">W32Time</span> <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="s1">'Not reached'</span><span class="p">;</span> <span class="n">Spooler</span> <span class="p">=</span> <span class="s1">''</span><span class="p">;</span> <span class="n">W32Time</span> <span class="p">=</span> <span class="s1">''</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Where an unattended script's credentials can come from, best first:</p>
+<ul>
+<li><strong>No password at all</strong>: run the scheduled task as a group managed service account (gMSA, Day 16), whose password Windows looks after. Nothing to store.</li>
+<li><strong>SecretManagement</strong>, as here: one set of commands, and the vault can be SecretStore, or a company vault like Azure Key Vault or a password manager through its extension.</li>
+<li><strong>An encrypted file</strong> from <code>ConvertFrom-SecureString</code>: works, but only for one user on one computer, and easy to get wrong. Replace it when you can.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A script that can't find its secret should fail loudly with the fix in the message, as the example does. Never let an unattended script fall back to <code>Get-Credential</code>: it waits forever for someone to type, and the scheduled task just hangs.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-14.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the <code>Get-Credential</code> block. What does PowerShell show for the password, and why?</li>
+<li>List the vaults and the secrets in <code>LabVault</code>. Can you see any secret's value?</li>
+<li>Read <code>LabSvc</code> and use it with <code>Invoke-Command</code> against LAB-SQL01.</li>
+<li>Open <code>C:\Lab\Scripts\day-14-Old-Report.ps1</code> (a script with a password typed into it). Find the password line, then rewrite the script to use <code>Get-Secret -Name LabSvc</code> instead.</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-14-Get-ServiceReport.ps1</code>) with <code>-Verbose</code>. Then run it with <code>-SecretName Missing</code> and read the error.</li>
+<li>On your lab VM: install SecretManagement and SecretStore, register a vault, and store a credential in it.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Name three places a password typed into a script ends up.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any three of: the script file, its copies and backups, source control, transcripts of the window that ran it, and the console history if it was typed on the command line.</p>
+</details>
+</li>
+<li>
+<p>What does <code>Get-SecretInfo</code> show, and what doesn't it show?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It shows each secret's name and type. It never shows the values.</p>
+</details>
+</li>
+<li>
+<p>Why shouldn't an unattended script fall back to <code>Get-Credential</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Nobody is there to type, so it waits forever and the scheduled run hangs instead of failing with a clear message.</p>
+</details>
+</li>
+<li>
+<p>When is <code>Get-Secret -AsPlainText</code> the right thing to use?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Only when a command needs the actual text, like an API key in a request header. Get it at the last moment, pass it straight in, and never print or log it.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-14-Get-ServiceReport.ps1" download>Download this lesson&rsquo;s example script (day-14-Get-ServiceReport.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-14-Get-ServiceReport.ps1": "<#\n    Day 14 example: a remote report that runs as a service account,\n    with no password anywhere in the script.\n\n    The credential comes from the SecretManagement vault. If it's missing,\n    the script stops with a message saying how to add it, instead of asking\n    for a password (which would hang a scheduled run).\n#>\n[CmdletBinding()]\nparam(\n    [string]$SecretName = 'LabSvc',\n    [string]$ServerFile = 'C:\\Lab\\servers.txt'\n)\n\n# Get the credential from the vault. -ErrorAction Stop so a missing secret is caught.\ntry {\n    $cred = Get-Secret -Name $SecretName -ErrorAction Stop\n}\ncatch {\n    throw \"The secret '$SecretName' isn't in the vault. Add it once with: Set-Secret -Name $SecretName -Secret (Get-Credential)\"\n}\nWrite-Verbose \"Running as $($cred.UserName)\"     # the user name is fine to log; the password never is\n\n$servers = Get-Content -Path $ServerFile | Where-Object { $_.Trim() }\n\nforeach ($server in $servers) {\n    try {\n        $info = Invoke-Command -ComputerName $server -Credential $cred -ErrorAction Stop -ScriptBlock {\n            [pscustomobject]@{ Spooler = (Get-Service -Name Spooler).Status; W32Time = (Get-Service -Name W32Time).Status }\n        }\n        [pscustomobject]@{ Server = $server; Result = 'OK'; Spooler = $info.Spooler; W32Time = $info.W32Time }\n    }\n    catch {\n        [pscustomobject]@{ Server = $server; Result = 'Not reached'; Spooler = ''; W32Time = '' }\n    }\n}\n", "C:\\Lab\\Scripts\\day-14-Old-Report.ps1": "<#\n    Old weekly report. Works, but please fix before anyone else sees it.\n#>\n$user = 'LAB\\svc-report'\n$password = 'Hunter2-NOT-REAL'\n$secure = ConvertTo-SecureString $password -AsPlainText -Force\n$cred = New-Object System.Management.Automation.PSCredential($user, $secure)\n\nforeach ($s in Get-Content C:\\Lab\\servers.txt) {\n    try { Invoke-Command -ComputerName $s -Credential $cred -ScriptBlock { \"$env:COMPUTERNAME OK\" } -ErrorAction Stop }\n    catch { \"$s not reached\" }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-13.html"><small>&larr; Previous</small>Day 13: Scripts that change things safely</a><a class="next" href="day-15.html"><small>Next &rarr;</small>Day 15: Remoting at scale</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

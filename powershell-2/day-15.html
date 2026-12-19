@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 15: Remoting at scale · PowerShell Academy</title>
+<meta name="description" content="Day 15: Remoting at scale">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-15.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li><li><a href="day-06.html"><span class="day">6</span>Errors, part 2</a></li><li><a href="day-07.html"><span class="day">7</span>Logging what you changed</a></li><li><a href="day-08.html"><span class="day">8</span>Files and text</a></li><li><a href="day-09.html"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="day-10.html"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="day-11.html"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="day-12.html"><span class="day">12</span>One setting, many ways</a></li><li><a href="day-13.html"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="day-14.html"><span class="day">14</span>Credentials done right</a></li><li><a href="day-15.html" class="current" aria-current="page"><span class="day">15</span>Remoting at scale</a></li><li><a href="day-16.html"><span class="day">16</span>Running scripts unattended</a></li><li><a href="day-17.html"><span class="day">17</span>Modules</a></li><li><a href="day-18.html"><span class="day">18</span>REST APIs</a></li><li><a href="day-19.html"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: scheduled certificate expiry report</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 15</div>
+<h1 id="day-15-remoting-at-scale">Day 15: Remoting at scale</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-15.html">Start the Day 15 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> run one command on a whole list of servers at once, keep each result with its server name, and report every server that failed by its exact name.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="one-call-many-servers">One call, many servers</h3>
+<p>Month 1 looped over servers one at a time. <code>Invoke-Command</code> can take the whole list, and it talks to them <strong>in parallel</strong>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="p">(</span><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span><span class="p">).</span><span class="n">Status</span> <span class="p">}</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+</code></pre></div>
+<p>On a long list that's the difference between minutes and seconds: one server at a time waits for each answer, the list version asks them all together.</p>
+<h3 id="which-result-came-from-where">Which result came from where</h3>
+<p>Every object that comes back from <code>Invoke-Command</code> carries a <code>PSComputerName</code> property, the server it came from. Always keep it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span><span class="p">,</span> <span class="n">W32Time</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span>
+</code></pre></div>
+<p>Results come back in the order servers answer, not the order of your list, so sort by <code>PSComputerName</code> if you want them tidy.</p>
+<h3 id="throttling">Throttling</h3>
+<p>By default <code>Invoke-Command</code> talks to <strong>32</strong> servers at a time. <code>-ThrottleLimit</code> changes that:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ThrottleLimit</span> <span class="n">8</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nv">$env:COMPUTERNAME</span> <span class="p">}</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+</code></pre></div>
+<p>Go lower when the work is heavy (big searches, lots of data coming back) or the network is slow; higher only when the work is tiny. If a change script touches a service, a low limit also means fewer servers mid-change at any moment.</p>
+<h3 id="the-servers-that-didnt-answer">The servers that didn't answer</h3>
+<p>This is the part people skip, and the part that matters most. With a list, failures don't stop the run; they're non-terminating errors, one per server. Collect them with <code>-ErrorVariable</code>, and each one's <code>TargetObject</code> is the server name:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nv">$env:COMPUTERNAME</span> <span class="p">}</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-ErrorVariable</span> <span class="n">failed</span>
+<span class="nv">$failed</span><span class="p">.</span><span class="n">Count</span>
+<span class="nv">$failed</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">TargetObject</span> <span class="p">}</span>
+</code></pre></div>
+<p>There's a second check that catches what errors miss: compare the list you asked with the list that answered. Anything on the first and not the second is a server you can't say anything about.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$answered</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nv">$env:COMPUTERNAME</span> <span class="p">}</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+<span class="nv">$servers</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="n">-notin</span> <span class="nv">$answered</span> <span class="p">}</span>
+</code></pre></div>
+<p>A report that lists only the servers that answered quietly hides the ones that didn't. Give every name on the list a row, with <strong>Not reached</strong> for the missing ones.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>One command to every server is powerful both ways: a mistake also reaches every server at once. For anything that changes something, run it with <code>-WhatIf</code> first, then on one server, then on a few, and only then on the list. Keep <code>-ThrottleLimit</code> low for changes, so a bad change can be stopped before it's everywhere.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>icm</code> is <code>Invoke-Command</code>, and <code>-cn</code> is short for <code>-ComputerName</code>. You'll see <code>icm -cn (gc servers.txt) { ... }</code> in one-liners. In scripts, write it out.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span><span class="p">,</span> <span class="n">W32Time</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ThrottleLimit</span> <span class="n">2</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nv">$env:COMPUTERNAME</span> <span class="p">}</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-ErrorVariable</span> <span class="n">failed</span>
+<span class="s2">"Failed: </span><span class="p">$(</span><span class="nv">$failed</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2">"</span>
+<span class="nv">$failed</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">TargetObject</span> <span class="p">}</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$servers</span>  <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span>
+<span class="nv">$answered</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nv">$env:COMPUTERNAME</span> <span class="p">}</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+<span class="nv">$servers</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="n">-notin</span> <span class="nv">$answered</span> <span class="p">}</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 15 example: run the certificate check on every server at once,</span>
+<span class="cm">    and give a pass or fail for every exact server name on the list.</span>
+
+<span class="cm">    Pass: no certificate expired or inside -WarnDays.</span>
+<span class="cm">    Fail: at least one is. Not reached: the server didn't answer.</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$ServerFile</span> <span class="p">=</span> <span class="s1">'C:\Lab\servers.txt'</span><span class="p">,</span>
+    <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">365</span><span class="p">)]</span><span class="no">[int]</span><span class="nv">$WarnDays</span> <span class="p">=</span> <span class="n">60</span><span class="p">,</span>
+    <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">64</span><span class="p">)]</span><span class="no">[int]</span><span class="nv">$ThrottleLimit</span> <span class="p">=</span> <span class="n">16</span>
+<span class="p">)</span>
+
+<span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$ServerFile</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="p">}</span>
+
+<span class="c"># The check that runs ON each server. $using: hands it our local $WarnDays.</span>
+<span class="nv">$check</span> <span class="p">=</span> <span class="p">{</span>
+    <span class="nv">$now</span> <span class="p">=</span> <span class="nb">Get-Date</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$cert</span> <span class="k">in</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span><span class="p">)</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Subject</span>  <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">Subject</span>
+            <span class="n">DaysLeft</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="nv">$now</span><span class="p">).</span><span class="n">Days</span>
+            <span class="n">Problem</span>  <span class="p">=</span> <span class="p">(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="nv">$now</span><span class="p">).</span><span class="n">Days</span> <span class="o">-le</span> <span class="nv">$using</span><span class="p">:</span><span class="n">WarnDays</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$all</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ScriptBlock</span> <span class="nv">$check</span> <span class="n">-ThrottleLimit</span> <span class="nv">$ThrottleLimit</span> <span class="p">`</span>
+    <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-ErrorVariable</span> <span class="n">failed</span>
+
+<span class="c"># One row per server on the list, in the list's order.</span>
+<span class="nv">$report</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$mine</span> <span class="p">=</span> <span class="nv">$all</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">PSComputerName</span> <span class="o">-eq</span> <span class="nv">$server</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$mine</span> <span class="o">-and</span> <span class="p">(</span><span class="nv">$failed</span><span class="p">.</span><span class="n">TargetObject</span> <span class="o">-contains</span> <span class="nv">$server</span> <span class="o">-or</span> <span class="nv">$server</span> <span class="n">-notin</span> <span class="nv">$all</span><span class="p">.</span><span class="n">PSComputerName</span><span class="p">))</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="s1">'Not reached'</span><span class="p">;</span> <span class="n">Certs</span> <span class="p">=</span> <span class="n">0</span><span class="p">;</span> <span class="n">Problems</span> <span class="p">=</span> <span class="s1">''</span> <span class="p">}</span>
+        <span class="k">continue</span>
+    <span class="p">}</span>
+    <span class="nv">$bad</span> <span class="p">=</span> <span class="nv">$mine</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Problem</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Server</span>   <span class="p">=</span> <span class="nv">$server</span>
+        <span class="n">Result</span>   <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$bad</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Fail'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Pass'</span> <span class="p">}</span>
+        <span class="n">Certs</span>    <span class="p">=</span> <span class="p">@(</span><span class="nv">$mine</span><span class="p">).</span><span class="n">Count</span>
+        <span class="n">Problems</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$bad</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Subject</span><span class="p">)</span><span class="s2"> (</span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">DaysLeft</span><span class="p">)</span><span class="s2"> days)"</span> <span class="p">})</span> <span class="n">-join</span> <span class="s1">'; '</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$report</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+<span class="nv">$report</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">Result</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Count</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Running a check on a list of servers:</p>
+<ul>
+<li><strong><code>Invoke-Command -ComputerName $list</code></strong>: parallel, one call, results tagged with <code>PSComputerName</code>. The usual choice.</li>
+<li><strong>A <code>foreach</code> loop with <code>Invoke-Command</code> per server</strong>: slower, but you can handle each server's failure with <code>try</code>/<code>catch</code> (Day 6) and stop early.</li>
+<li><strong>Sessions with <code>New-PSSession</code></strong>: connect once, run several commands over the same connection, then <code>Remove-PSSession</code>. Worth it when you run more than one thing on each server.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>The output of this script is a pass or fail per exact server name, which is exactly what a scheduled report should send. Day 16 schedules it, and the capstone turns it into an HTML report.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-15.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first <strong>Try it</strong> block. Sort the results by <code>PSComputerName</code>. Which server is missing?</li>
+<li>Run the <code>-ErrorVariable</code> block. What is <code>TargetObject</code> on the failure?</li>
+<li>Run the "compare the lists" block. Why is this check worth having even when you collect errors?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-15-Invoke-CertCheck.ps1</code>). Which servers pass, which fail, and which weren't reached?</li>
+<li>Run it with <code>-WarnDays 20</code>. Which result changed, and why?</li>
+<li>On your lab VM: time <code>Invoke-Command</code> against your lab list with <code>Measure-Command</code>, then time a <code>foreach</code> loop doing the same thing.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>How do you know which server a result from <code>Invoke-Command</code> came from?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Every result carries a <code>PSComputerName</code> property with the server's name.</p>
+</details>
+</li>
+<li>
+<p>What does <code>-ThrottleLimit</code> control, and what's the default?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>How many servers <code>Invoke-Command</code> talks to at the same time. The default is 32.</p>
+</details>
+</li>
+<li>
+<p>How do you get the names of the servers that failed?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Collect the errors with <code>-ErrorVariable</code>, then read each one's <code>TargetObject</code>. Or compare the list you asked with the <code>PSComputerName</code> values that came back.</p>
+</details>
+</li>
+<li>
+<p>Why should a report give a row to servers that didn't answer?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Otherwise a missing server looks the same as a healthy one: it just isn't there. "Not reached" makes the gap visible so someone checks it.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-15-Invoke-CertCheck.ps1" download>Download this lesson&rsquo;s example script (day-15-Invoke-CertCheck.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-15-Invoke-CertCheck.ps1": "<#\n    Day 15 example: run the certificate check on every server at once,\n    and give a pass or fail for every exact server name on the list.\n\n    Pass: no certificate expired or inside -WarnDays.\n    Fail: at least one is. Not reached: the server didn't answer.\n#>\n[CmdletBinding()]\nparam(\n    [string]$ServerFile = 'C:\\Lab\\servers.txt',\n    [ValidateRange(1, 365)][int]$WarnDays = 60,\n    [ValidateRange(1, 64)][int]$ThrottleLimit = 16\n)\n\n$servers = Get-Content -Path $ServerFile | ForEach-Object { $_.Trim() } | Where-Object { $_ }\n\n# The check that runs ON each server. $using: hands it our local $WarnDays.\n$check = {\n    $now = Get-Date\n    foreach ($cert in Get-ChildItem -Path Cert:\\LocalMachine\\My) {\n        [pscustomobject]@{\n            Subject  = $cert.Subject\n            DaysLeft = ($cert.NotAfter - $now).Days\n            Problem  = ($cert.NotAfter - $now).Days -le $using:WarnDays\n        }\n    }\n}\n\n$all = Invoke-Command -ComputerName $servers -ScriptBlock $check -ThrottleLimit $ThrottleLimit `\n    -ErrorAction SilentlyContinue -ErrorVariable failed\n\n# One row per server on the list, in the list's order.\n$report = foreach ($server in $servers) {\n    $mine = $all | Where-Object PSComputerName -eq $server\n    if (-not $mine -and ($failed.TargetObject -contains $server -or $server -notin $all.PSComputerName)) {\n        [pscustomobject]@{ Server = $server; Result = 'Not reached'; Certs = 0; Problems = '' }\n        continue\n    }\n    $bad = $mine | Where-Object Problem\n    [pscustomobject]@{\n        Server   = $server\n        Result   = if ($bad) { 'Fail' } else { 'Pass' }\n        Certs    = @($mine).Count\n        Problems = ($bad | ForEach-Object { \"$($_.Subject) ($($_.DaysLeft) days)\" }) -join '; '\n    }\n}\n\n$report | Format-Table -AutoSize\n$report | Group-Object -Property Result | Select-Object -Property Name, Count\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-14.html"><small>&larr; Previous</small>Day 14: Credentials done right</a><a class="next" href="day-16.html"><small>Next &rarr;</small>Day 16: Running scripts unattended</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 12: One setting, many ways · PowerShell Academy</title>
+<meta name="description" content="Day 12: One setting, many ways">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-12.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Intermediate course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Scripts that take input</a></li><li><a href="day-02.html"><span class="day">2</span>Functions</a></li><li><a href="day-03.html"><span class="day">3</span>Advanced functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pipeline input to your functions</a></li><li><a href="day-05.html"><span class="day">5</span>Errors, part 1</a></li><li><a href="day-06.html"><span class="day">6</span>Errors, part 2</a></li><li><a href="day-07.html"><span class="day">7</span>Logging what you changed</a></li><li><a href="day-08.html"><span class="day">8</span>Files and text</a></li><li><a href="day-09.html"><span class="day">9</span>Regular expressions for admins</a></li><li><a href="day-10.html"><span class="day">10</span>XML, JSON and CSV</a></li><li><a href="day-11.html"><span class="day">11</span>Certificates with PowerShell</a></li><li><a href="day-12.html" class="current" aria-current="page"><span class="day">12</span>One setting, many ways</a></li><li><a href="day-13.html"><span class="day">13</span>Scripts that change things safely</a></li><li><a href="day-14.html"><span class="day">14</span>Credentials done right</a></li><li><a href="day-15.html"><span class="day">15</span>Remoting at scale</a></li><li><a href="day-16.html"><span class="day">16</span>Running scripts unattended</a></li><li><a href="day-17.html"><span class="day">17</span>Modules</a></li><li><a href="day-18.html"><span class="day">18</span>REST APIs</a></li><li><a href="day-19.html"><span class="day">19</span>Comments, help and readable code</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: scheduled certificate expiry report</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Intermediate</a> &rsaquo; Day 12</div>
+<h1 id="day-12-one-setting-many-ways">Day 12: One setting, many ways</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-12.html">Start the Day 12 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> change the same Windows setting from PowerShell three ways: a dedicated cmdlet, a built-in tool, and the registry, then read it back each way and know which one wins.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="three-doors-into-one-room">Three doors into one room</h3>
+<p>Most Windows settings live in one place underneath (often the registry), but there are several ways in:</p>
+<ol>
+<li><strong>A dedicated cmdlet</strong>, when one exists. It knows the rules for the setting, checks your value and gives you objects back. Always the first choice.</li>
+<li><strong>A built-in tool</strong> like <code>secedit</code>, <code>auditpol</code> or <code>tzutil</code>. Older, text in and text out, but they cover settings no cmdlet does, and they're on every server.</li>
+<li><strong>The registry directly</strong>, with <code>Get-ItemProperty</code> and <code>Set-ItemProperty</code>. Works for almost anything, but nothing checks your value, and some settings must not be written there by hand.</li>
+</ol>
+<h3 id="example-1-the-time-zone">Example 1: the time zone</h3>
+<p>The time zone has all three doors:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-TimeZone</span>                       <span class="c"># cmdlet</span>
+<span class="n">tzutil</span> <span class="p">/</span><span class="n">g</span>                          <span class="c"># built-in tool</span>
+<span class="nb">Get-ItemPropertyValue</span> <span class="n">-Path</span> <span class="n">HKLM</span><span class="p">:\</span><span class="n">SYSTEM</span><span class="p">\</span><span class="n">CurrentControlSet</span><span class="p">\</span><span class="n">Control</span><span class="p">\</span><span class="n">TimeZoneInformation</span> <span class="n">-Name</span> <span class="n">TimeZoneKeyName</span>   <span class="c"># registry</span>
+</code></pre></div>
+<p>To change it, use the cmdlet or the tool. <strong>Don't</strong> write the registry value by hand: Windows keeps several related values in step (the bias, the daylight rules), and changing one leaves the others wrong.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Set-TimeZone</span> <span class="n">-Id</span> <span class="s1">'Central Standard Time'</span>
+<span class="n">tzutil</span> <span class="p">/</span><span class="n">s</span> <span class="s2">"Eastern Standard Time"</span>
+</code></pre></div>
+<h3 id="example-2-the-logon-banner">Example 2: the logon banner</h3>
+<p>The logon banner (the "authorized use only" notice before sign-in) is a security setting with no dedicated cmdlet. Two doors are left.</p>
+<p><strong>The registry.</strong> It lives in two values under the <code>System</code> policies key:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$key</span> <span class="p">=</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'</span>
+<span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$key</span> <span class="n">-Name</span> <span class="n">LegalNoticeCaption</span><span class="p">,</span> <span class="n">LegalNoticeText</span>
+<span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$key</span> <span class="n">-Name</span> <span class="n">LegalNoticeCaption</span> <span class="n">-Value</span> <span class="s1">'Notice'</span>
+<span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$key</span> <span class="n">-Name</span> <span class="n">LegalNoticeText</span> <span class="n">-Value</span> <span class="s1">'Authorized use only. Activity is monitored.'</span>
+</code></pre></div>
+<p><strong><code>secedit</code></strong>, the security template tool. Export the current security policy to a file, change the lines you want, and apply it back:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">secedit</span> <span class="p">/</span><span class="n">export</span> <span class="p">/</span><span class="n">cfg</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">secpol</span><span class="p">.</span><span class="n">inf</span>
+<span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">secpol</span><span class="p">.</span><span class="n">inf</span> <span class="n">-Pattern</span> <span class="s1">'LegalNotice'</span>
+</code></pre></div>
+<p>In the exported file, <code>LegalNoticeText=7,</code> is followed by the text (<code>7</code> means a multi-line text value, and commas start new lines), and <code>LegalNoticeCaption=1,"Notice"</code> is a plain text value (<code>1</code>) in quotes. After editing the file:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">secedit</span> <span class="p">/</span><span class="n">configure</span> <span class="p">/</span><span class="n">db</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">secpol</span><span class="p">.</span><span class="n">sdb</span> <span class="p">/</span><span class="n">cfg</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">secpol</span><span class="p">.</span><span class="n">inf</span> <span class="p">/</span><span class="n">areas</span> <span class="n">SECURITYPOLICY</span>
+</code></pre></div>
+<p><code>/db</code> is a working database <code>secedit</code> needs; <code>/areas SECURITYPOLICY</code> limits the change to policy settings, so nothing else in the template is applied.</p>
+<h3 id="example-3-the-audit-policy">Example 3: the audit policy</h3>
+<p>The audit policy (what goes in the Security log) has its own tool, <code>auditpol</code>. Its settings live in a part of the system the registry door can't reach safely, so the tool is the way:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">auditpol</span> <span class="p">/</span><span class="n">get</span> <span class="p">/</span><span class="n">subcategory</span><span class="p">:</span><span class="s2">"Logon"</span>
+<span class="n">auditpol</span> <span class="p">/</span><span class="nb">set </span><span class="p">/</span><span class="n">subcategory</span><span class="p">:</span><span class="s2">"File System"</span> <span class="p">/</span><span class="n">success</span><span class="p">:</span><span class="n">enable</span> <span class="p">/</span><span class="n">failure</span><span class="p">:</span><span class="n">enable</span>
+</code></pre></div>
+<h3 id="which-one-wins">Which one wins?</h3>
+<p>If <strong>Group Policy</strong> sets the same thing, Group Policy wins. It re-applies on a schedule (about every 90 minutes, and at every restart), quietly putting back its own value over yours. So before changing a security setting by hand, check whether a policy owns it:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">gpresult</span> <span class="p">/</span><span class="nb">h </span><span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Reports</span><span class="p">\</span><span class="n">gp</span><span class="p">.</span><span class="n">html</span>     <span class="c"># which policies apply, and what they set</span>
+</code></pre></div>
+<p>That runs on your lab VM (the practice console doesn't simulate Group Policy). If a policy owns the setting, change the policy, not the server.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>These are security settings. Change them on a lab server first, read them back every way you can, and record the before and after values (Day 7). On a real server, a setting that a Group Policy also controls should only change through that policy, or your change will silently vanish.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p><code>gp</code> is <code>Get-ItemProperty</code>, and <code>sp</code> is <code>Set-ItemProperty</code>. <code>HKLM:\</code> and <code>Registry::HKEY_LOCAL_MACHINE\</code> are the same place. <code>reg query</code> and <code>reg add</code> are the old command-line registry tool, and you'll see them in old batch files.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-TimeZone</span>
+<span class="n">tzutil</span> <span class="p">/</span><span class="n">g</span>
+<span class="nb">Get-ItemPropertyValue</span> <span class="n">-Path</span> <span class="n">HKLM</span><span class="p">:\</span><span class="n">SYSTEM</span><span class="p">\</span><span class="n">CurrentControlSet</span><span class="p">\</span><span class="n">Control</span><span class="p">\</span><span class="n">TimeZoneInformation</span> <span class="n">-Name</span> <span class="n">TimeZoneKeyName</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Set-TimeZone</span> <span class="n">-Id</span> <span class="s1">'Central Standard Time'</span>
+<span class="n">tzutil</span> <span class="p">/</span><span class="n">g</span>
+<span class="n">tzutil</span> <span class="p">/</span><span class="n">s</span> <span class="s2">"Eastern Standard Time"</span>
+<span class="p">(</span><span class="nb">Get-TimeZone</span><span class="p">).</span><span class="n">Id</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$key</span> <span class="p">=</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'</span>
+<span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$key</span> <span class="n">-Name</span> <span class="n">LegalNoticeCaption</span><span class="p">,</span> <span class="n">LegalNoticeText</span>
+<span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$key</span> <span class="n">-Name</span> <span class="n">LegalNoticeCaption</span> <span class="n">-Value</span> <span class="s1">'Notice'</span>
+<span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$key</span> <span class="n">-Name</span> <span class="n">LegalNoticeText</span> <span class="n">-Value</span> <span class="s1">'Authorized use only. Activity is monitored.'</span>
+<span class="nb">Get-ItemPropertyValue</span> <span class="n">-Path</span> <span class="nv">$key</span> <span class="n">-Name</span> <span class="n">LegalNoticeText</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">secedit</span> <span class="p">/</span><span class="n">export</span> <span class="p">/</span><span class="n">cfg</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">secpol</span><span class="p">.</span><span class="n">inf</span>
+<span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">secpol</span><span class="p">.</span><span class="n">inf</span> <span class="n">-Pattern</span> <span class="s1">'LegalNotice'</span>
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">auditpol</span> <span class="p">/</span><span class="n">get</span> <span class="p">/</span><span class="n">subcategory</span><span class="p">:</span><span class="s2">"Logon"</span>
+<span class="n">auditpol</span> <span class="p">/</span><span class="n">get</span> <span class="p">/</span><span class="n">category</span><span class="p">:</span><span class="s2">"Object Access"</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Day 12 example: set the logon banner one of two ways, then read it back both ways.</span>
+
+<span class="cm">    -Method Registry writes the two registry values directly.</span>
+<span class="cm">    -Method Secedit exports the security policy, changes the two lines and applies it.</span>
+<span class="cm">    Either way, the script reads the banner back from the registry and from a fresh</span>
+<span class="cm">    secedit export, so you can see both doors agree.</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$Caption</span> <span class="p">=</span> <span class="s1">'Notice'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$Text</span> <span class="p">=</span> <span class="s1">'Authorized use only. Activity on this server is monitored.'</span><span class="p">,</span>
+    <span class="p">[</span><span class="k">ValidateSet</span><span class="p">(</span><span class="s1">'Registry'</span><span class="p">,</span> <span class="s1">'Secedit'</span><span class="p">)]</span>
+    <span class="no">[string]</span><span class="nv">$Method</span> <span class="p">=</span> <span class="s1">'Registry'</span>
+<span class="p">)</span>
+
+<span class="nv">$key</span> <span class="p">=</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'</span>
+<span class="nv">$inf</span> <span class="p">=</span> <span class="s1">'C:\Lab\secpol.inf'</span>
+
+<span class="nv">$before</span> <span class="p">=</span> <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$key</span> <span class="n">-Name</span> <span class="n">LegalNoticeCaption</span><span class="p">,</span> <span class="n">LegalNoticeText</span>
+<span class="s2">"Before: caption '</span><span class="p">$(</span><span class="nv">$before</span><span class="p">.</span><span class="n">LegalNoticeCaption</span><span class="p">)</span><span class="s2">', text '</span><span class="p">$(</span><span class="nv">$before</span><span class="p">.</span><span class="n">LegalNoticeText</span><span class="p">)</span><span class="s2">'"</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$env:COMPUTERNAME</span><span class="p">,</span> <span class="s2">"Set the logon banner with $Method"</span><span class="p">))</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$Method</span> <span class="o">-eq</span> <span class="s1">'Registry'</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$key</span> <span class="n">-Name</span> <span class="n">LegalNoticeCaption</span> <span class="n">-Value</span> <span class="nv">$Caption</span>
+        <span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$key</span> <span class="n">-Name</span> <span class="n">LegalNoticeText</span> <span class="n">-Value</span> <span class="nv">$Text</span>
+    <span class="p">}</span>
+    <span class="k">else</span> <span class="p">{</span>
+        <span class="n">secedit</span> <span class="p">/</span><span class="n">export</span> <span class="p">/</span><span class="n">cfg</span> <span class="nv">$inf</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+        <span class="c"># In the template, a comma starts a new line of the banner, so swap commas for semicolons.</span>
+        <span class="nv">$safeText</span> <span class="p">=</span> <span class="nv">$Text</span> <span class="o">-replace</span> <span class="s1">','</span><span class="p">,</span> <span class="s1">';'</span>
+        <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$inf</span><span class="p">)</span> <span class="p">`</span>
+            <span class="o">-replace</span> <span class="s1">'LegalNoticeCaption=1,.*'</span><span class="p">,</span> <span class="s2">"LegalNoticeCaption=1,""$Caption"""</span> <span class="p">`</span>
+            <span class="o">-replace</span> <span class="s1">'LegalNoticeText=7,.*'</span><span class="p">,</span> <span class="s2">"LegalNoticeText=7,$safeText"</span> <span class="p">|</span>
+            <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="nv">$inf</span>
+        <span class="n">secedit</span> <span class="p">/</span><span class="n">configure</span> <span class="p">/</span><span class="n">db</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">secpol</span><span class="p">.</span><span class="n">sdb</span> <span class="p">/</span><span class="n">cfg</span> <span class="nv">$inf</span> <span class="p">/</span><span class="n">areas</span> <span class="n">SECURITYPOLICY</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># Read it back both ways.</span>
+<span class="nv">$after</span> <span class="p">=</span> <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$key</span> <span class="n">-Name</span> <span class="n">LegalNoticeCaption</span><span class="p">,</span> <span class="n">LegalNoticeText</span>
+<span class="s2">"Registry now: caption '</span><span class="p">$(</span><span class="nv">$after</span><span class="p">.</span><span class="n">LegalNoticeCaption</span><span class="p">)</span><span class="s2">', text '</span><span class="p">$(</span><span class="nv">$after</span><span class="p">.</span><span class="n">LegalNoticeText</span><span class="p">)</span><span class="s2">'"</span>
+
+<span class="n">secedit</span> <span class="p">/</span><span class="n">export</span> <span class="p">/</span><span class="n">cfg</span> <span class="nv">$inf</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="s1">'secedit now:'</span>
+<span class="nb">Select-String</span> <span class="n">-Path</span> <span class="nv">$inf</span> <span class="n">-Pattern</span> <span class="s1">'LegalNotice'</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="s1">'  '</span> <span class="p">+</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Line</span><span class="p">.</span><span class="n">Split</span><span class="p">(</span><span class="s1">'\'</span><span class="p">)[-</span><span class="n">1</span><span class="p">]</span> <span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>This whole lesson is the box. For one setting:</p>
+<ul>
+<li><strong>The cmdlet</strong> (<code>Set-TimeZone</code>): checks your value, gives objects back, easy to read in a script. Use it when it exists.</li>
+<li><strong>The tool</strong> (<code>tzutil</code>, <code>secedit</code>, <code>auditpol</code>): on every server, and covers settings no cmdlet does, but it's text in and text out.</li>
+<li><strong>The registry</strong> (<code>Set-ItemProperty</code>): reaches almost anything and is easy to read back, but nothing checks the value, and some settings (like the time zone) must not be written there by hand.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Reading back is the part to automate. A function that reads a setting all three ways and reports whether they agree is a quick health check you can run on every server with <code>Invoke-Command</code>.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-12.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Read the time zone all three ways. Change it with <code>Set-TimeZone</code>, read it back with <code>tzutil /g</code> and the registry, then put it back with <code>tzutil /s</code>.</li>
+<li>Set the logon banner through the registry and read it back with <code>Get-ItemPropertyValue</code>.</li>
+<li>Export the security policy with <code>secedit</code> and find both banner lines. What do the <code>7,</code> and <code>1,</code> mean?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-12-Set-LogonBanner.ps1</code>) with <code>-Method Secedit -Text 'Lab use only.'</code>. Do the registry and <code>secedit</code> agree afterwards?</li>
+<li>Turn on success and failure auditing for <strong>File System</strong> with <code>auditpol</code>, and read it back.</li>
+<li>On your lab VM: run <code>gpresult /h</code> and check whether any Group Policy sets the logon banner. If one does, what happens to a change you make by hand?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why is a dedicated cmdlet the first choice when one exists?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It knows the setting's rules, checks your value, and gives objects back that are easy to read and test in a script.</p>
+</details>
+</li>
+<li>
+<p>Why shouldn't you set the time zone by writing <code>TimeZoneKeyName</code> in the registry?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Windows keeps several related values in step. Changing one by hand leaves the others wrong. <code>Set-TimeZone</code> or <code>tzutil</code> change them all together.</p>
+</details>
+</li>
+<li>
+<p>What does <code>/areas SECURITYPOLICY</code> do in <code>secedit /configure</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It applies only the policy settings from the template, so nothing else in it is changed.</p>
+</details>
+</li>
+<li>
+<p>A Group Policy sets the logon banner, and you change it by hand. What happens?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The next time Group Policy applies (about every 90 minutes, or at restart) it puts its own value back. Change the policy instead.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-2/day-12-Set-LogonBanner.ps1" download>Download this lesson&rsquo;s example script (day-12-Set-LogonBanner.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-12-Set-LogonBanner.ps1": "<#\n    Day 12 example: set the logon banner one of two ways, then read it back both ways.\n\n    -Method Registry writes the two registry values directly.\n    -Method Secedit exports the security policy, changes the two lines and applies it.\n    Either way, the script reads the banner back from the registry and from a fresh\n    secedit export, so you can see both doors agree.\n#>\n[CmdletBinding(SupportsShouldProcess)]\nparam(\n    [string]$Caption = 'Notice',\n    [string]$Text = 'Authorized use only. Activity on this server is monitored.',\n    [ValidateSet('Registry', 'Secedit')]\n    [string]$Method = 'Registry'\n)\n\n$key = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System'\n$inf = 'C:\\Lab\\secpol.inf'\n\n$before = Get-ItemProperty -Path $key -Name LegalNoticeCaption, LegalNoticeText\n\"Before: caption '$($before.LegalNoticeCaption)', text '$($before.LegalNoticeText)'\"\n\nif ($PSCmdlet.ShouldProcess($env:COMPUTERNAME, \"Set the logon banner with $Method\")) {\n    if ($Method -eq 'Registry') {\n        Set-ItemProperty -Path $key -Name LegalNoticeCaption -Value $Caption\n        Set-ItemProperty -Path $key -Name LegalNoticeText -Value $Text\n    }\n    else {\n        secedit /export /cfg $inf | Out-Null\n        # In the template, a comma starts a new line of the banner, so swap commas for semicolons.\n        $safeText = $Text -replace ',', ';'\n        (Get-Content -Path $inf) `\n            -replace 'LegalNoticeCaption=1,.*', \"LegalNoticeCaption=1,\"\"$Caption\"\"\" `\n            -replace 'LegalNoticeText=7,.*', \"LegalNoticeText=7,$safeText\" |\n            Set-Content -Path $inf\n        secedit /configure /db C:\\Lab\\secpol.sdb /cfg $inf /areas SECURITYPOLICY | Out-Null\n    }\n}\n\n# Read it back both ways.\n$after = Get-ItemProperty -Path $key -Name LegalNoticeCaption, LegalNoticeText\n\"Registry now: caption '$($after.LegalNoticeCaption)', text '$($after.LegalNoticeText)'\"\n\nsecedit /export /cfg $inf | Out-Null\n'secedit now:'\nSelect-String -Path $inf -Pattern 'LegalNotice' | ForEach-Object { '  ' + $_.Line.Split('\\')[-1] }\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-11.html"><small>&larr; Previous</small>Day 11: Certificates with PowerShell</a><a class="next" href="day-13.html"><small>Next &rarr;</small>Day 13: Scripts that change things safely</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>
