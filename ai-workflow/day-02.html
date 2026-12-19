@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 2: Rules first: what never goes in · PowerShell Academy</title>
+<meta name="description" content="Session 2: Rules first: what never goes in">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>AI course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>What AI is good and bad at</a></li><li><a href="day-02.html" class="current" aria-current="page"><span class="day">2</span>Rules first: what never goes in</a></li><li><a href="day-03.html"><span class="day">3</span>Reading and explaining scripts</a></li><li><a href="day-04.html"><span class="day">4</span>Writing scripts with AI</a></li><li><a href="day-05.html"><span class="day">5</span>Documentation and Redmine notes</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Troubleshooting</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Building the habit</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">AI</a> &rsaquo; Session 2</div>
+<h1 id="session-2-rules-first-what-never-goes-in">Session 2: Rules first: what never goes in</h1>
+<p><strong>Goal:</strong> know exactly what you may and may not put into an AI assistant, and how to clean up a script or log so it's safe to share.</p>
+<p><strong>Time:</strong> about 40 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="why-this-session-comes-before-everything-else">Why this session comes before everything else</h3>
+<p>Whatever you type or paste into an assistant leaves your hands. Depending on the tool, it may be stored, reviewed or used in ways you can't see. Once it's sent, you can't take it back. So the rules come before the tips.</p>
+<h3 id="rule-1-use-only-approved-tools-and-follow-the-policy">Rule 1: use only approved tools, and follow the policy</h3>
+<p>Use only the AI tools your organization has approved, in the way its policy says. Approval covers where the data goes, who can see it and how long it's kept. A free tool you found online has none of those answers.</p>
+<p>If you're not sure whether a tool or a use is allowed, ask before you use it, not after.</p>
+<h3 id="rule-2-some-things-never-go-in">Rule 2: some things never go in</h3>
+<p>Never paste any of these into an assistant, approved or not, unless your policy says otherwise in writing:</p>
+<table>
+<thead>
+<tr>
+<th>Never</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Secrets</strong></td>
+<td>passwords, API keys, private keys, connection strings with credentials, tokens, recovery codes</td>
+</tr>
+<tr>
+<td><strong>Real infrastructure details</strong></td>
+<td>real server names, IP addresses, internal URLs and domain names, network layouts</td>
+</tr>
+<tr>
+<td><strong>Controlled or classified information</strong></td>
+<td>anything marked controlled, sensitive or classified, or that you'd need clearance or a need-to-know to see</td>
+</tr>
+<tr>
+<td><strong>Personal data</strong></td>
+<td>names with personal details, contact information, HR or medical information about anyone</td>
+</tr>
+<tr>
+<td><strong>Certificate details</strong></td>
+<td>real thumbprints, serial numbers, private key files</td>
+</tr>
+</tbody>
+</table>
+<p>When in doubt, leave it out. The assistant almost never needs the real value to help you.</p>
+<h3 id="how-to-sanitize">How to sanitize</h3>
+<p><strong>Sanitizing</strong> means replacing real details with obvious placeholders before you share. Keep the shape (so the question still makes sense) and lose the facts.</p>
+<table>
+<thead>
+<tr>
+<th>Real</th>
+<th>Replace with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a real server name</td>
+<td><code>SERVER01</code>, <code>WEB01</code>, <code>SQL01</code></td>
+</tr>
+<tr>
+<td>an IP address</td>
+<td><code>10.0.0.1</code>, <code>192.0.2.10</code> (a range reserved for examples)</td>
+</tr>
+<tr>
+<td>a domain or URL</td>
+<td><code>example.internal</code>, <code>https://app.example.internal</code></td>
+</tr>
+<tr>
+<td>a username</td>
+<td><code>user1</code>, <code>svc-account</code></td>
+</tr>
+<tr>
+<td>a thumbprint</td>
+<td><code>AAAA...</code> or <code>&lt;THUMBPRINT&gt;</code></td>
+</tr>
+<tr>
+<td>a password or key</td>
+<td>delete it, or <code>&lt;REDACTED&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Then <strong>read the whole thing once more</strong> before sending. Comments, file paths, error messages and log lines are where real names hide.</p>
+<p>Keep your own mapping (<code>SERVER01</code> = the real name) on your side, so you can translate the answer back.</p>
+<h3 id="whats-usually-fine">What's usually fine</h3>
+<p>Generic questions are almost always fine: "How do I find expired certificates with PowerShell?", "What does <code>-ErrorAction Stop</code> do?", "Explain this regular expression." So is code you've sanitized, and course material like this site, which already uses made-up names.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>"It's an approved tool" doesn't mean "anything goes in". Approval sets where data may go; the never-list still applies inside an approved tool unless your policy explicitly says otherwise.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>PowerShell can help you sanitize. This replaces server names, IP addresses and thumbprint-like strings in a log line with placeholders:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$line</span> <span class="p">=</span> <span class="s1">'Error on LAB-WEB01 (10.10.20.21): cert 1A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D expired, user lab\test'</span>
+<span class="nv">$line</span> <span class="o">-replace</span> <span class="s1">'LAB-[A-Z]+\d+'</span><span class="p">,</span> <span class="s1">'SERVER01'</span> <span class="p">`</span>
+      <span class="o">-replace</span> <span class="s1">'\b\d{1,3}(\.\d{1,3}){3}\b'</span><span class="p">,</span> <span class="s1">'192.0.2.10'</span> <span class="p">`</span>
+      <span class="o">-replace</span> <span class="s1">'\b[0-9A-F]{40}\b'</span><span class="p">,</span> <span class="s1">'&lt;THUMBPRINT&gt;'</span> <span class="p">`</span>
+      <span class="o">-replace</span> <span class="s1">'\b[a-z]+\\[a-z0-9.-]+\b'</span><span class="p">,</span> <span class="s1">'DOMAIN\user1'</span>
+</code></pre></div>
+<p>Automated replacement catches the patterns you thought of. It doesn't catch the ones you didn't, so always read the result yourself too.</p>
+<h2 id="exercise">Exercise</h2>
+<ol>
+<li>Copy <code>C:\Lab\Scripts\Get-CertState.ps1</code> (or your Month 1 capstone) into a new file.</li>
+<li>Sanitize it: replace every server name, path that names a real system, address, thumbprint and username with placeholders from the table. Keep a private list of what you replaced.</li>
+<li>Read it again from the top, slowly, looking only for anything you missed. Check the comments.</li>
+<li>Do the same for 20 lines of a real error log from your lab VM.</li>
+<li>Swap with a colleague and check each other's sanitized files. Did either of you miss something?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does "approved tool" cover, and what doesn't it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It covers where the data goes, who can see it and how long it's kept. It doesn't mean any data may go in: the never-list still applies.</p>
+</details>
+</li>
+<li>
+<p>Name four kinds of thing that never go into an assistant.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any four of: secrets (passwords, keys), real server names and IP addresses, internal URLs, controlled or classified information, personal data, real certificate details.</p>
+</details>
+</li>
+<li>
+<p>Why read a sanitized file again by hand after using find-and-replace?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Automated replacement only catches the patterns you thought of. Real details hide in comments, paths and messages.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-01.html"><small>&larr; Previous</small>Session 1: What AI is good and bad at</a><a class="next" href="day-03.html"><small>Next &rarr;</small>Session 3: Reading and explaining scripts</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

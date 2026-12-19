@@ -22,9 +22,10 @@
 <div class="wb-host" data-workbench data-title="Practice console" data-guide-label="Things to try">
 <div class="wb-guide-src">
 <h2>Practice console</h2>
-<p>Type PowerShell in the box below and press <strong>Enter</strong>. The console on the right answers like a PowerShell window
-on a lab server, and the pane under it explains what the command does.</p>
-<p><strong>Things to try</strong> (click one to put it in the box, then press Enter):</p>
+<p>Type PowerShell in the script pane and press <strong>Run Script</strong> (F5), or <strong>Run Selection</strong> (F8) for just the line
+your cursor is on, as in the ISE. You can also type straight into the console pane under it and press Enter. The side pane explains
+what each command does.</p>
+<p><strong>Things to try</strong> (click one to put it in the script pane, then press Run Script):</p>
 <ul><li><a href="#" data-try="Get-Service | Where-Object Status -eq &#x27;Running&#x27;">Running services</a></li><li><a href="#" data-try="Get-Process | Sort-Object WorkingSet -Descending | Select-Object -First 5 Name, Id, WorkingSet">Top memory users</a></li><li><a href="#" data-try="Get-ChildItem Cert:\LocalMachine\My | Select-Object Subject, NotAfter, HasPrivateKey">Certificates and expiry</a></li><li><a href="#" data-try="Get-ChildItem C:\Lab -Recurse -File | Select-Object FullName, Length">Files in the lab folder</a></li><li><a href="#" data-try="$server = $env:COMPUTERNAME
 &quot;This is $server&quot;
 &#x27;This is $server&#x27;">Variables and strings</a></li><li><a href="#" data-try="$servers = Get-Content C:\Lab\servers.txt
@@ -36,10 +37,12 @@ foreach ($server in $servers) {
     Remove-Item -WhatIf">Preview a delete</a></li><li><a href="#" data-try="Get-Service | Where-Object { $_.Status -eq &#x27;Stopped&#x27; }
 gsv | ? Status -eq Stopped">Same command, different spelling</a></li></ul>
 <p><strong>What this is:</strong> a simulation written in JavaScript, not real PowerShell. It pretends to be a lab server called
-LAB-WEB01 and runs the commands from the Beginner course. Anything else gets a note saying to try it on your lab machine.
+LAB-WEB01 and runs the commands from the courses, including your own functions, try/catch and script signing. Anything it can't do
+gets a note saying to try it on your lab machine.
 Changes only touch the pretend server, and <strong>Reset lab</strong> puts it back.</p>
 <p><strong>The pretend server has:</strong> <code>C:\Lab</code> (Logs, Reports, Scripts, Source, servers.txt), <code>C:\Windows</code>,
-<code>C:\inetpub\logs</code>; three certificates in <code>Cert:\LocalMachine\My</code> (one fine, one expiring soon, one expired);
+<code>C:\inetpub\logs</code>; three certificates in <code>Cert:\LocalMachine\My</code> (one fine, one expiring soon, one expired)
+and a code signing certificate in <code>Cert:\CurrentUser\My</code>;
 and LAB-WEB01, LAB-WEB02 and LAB-SQL01 answer on the network. Any other name, like LAB-FAKE99, fails like a dead server.</p>
 </div>
 </div>

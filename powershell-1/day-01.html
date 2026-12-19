@@ -20,6 +20,7 @@
 <h2>Beginner course</h2>
 <ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
 <h2>Lessons</h2><ol><li><a href="day-01.html" class="current" aria-current="page"><span class="day">1</span>Why PowerShell, and why automate</a></li><li><a href="day-02.html"><span class="day">2</span>Setting up safely</a></li><li><a href="day-03.html"><span class="day">3</span>Commands are verbs and nouns</a></li><li><a href="day-04.html"><span class="day">4</span>Get-Help is your best friend</a></li><li><a href="day-05.html"><span class="day">5</span>Reading command syntax</a></li><li><a href="day-06.html"><span class="day">6</span>The pipeline passes objects, not text</a></li><li><a href="day-07.html"><span class="day">7</span>Get-Member shows what an object holds</a></li><li><a href="day-08.html"><span class="day">8</span>Select, sort and measure</a></li><li><a href="day-09.html"><span class="day">9</span>Filtering</a></li><li><a href="day-10.html"><span class="day">10</span>Formatting and output</a></li><li><a href="day-11.html"><span class="day">11</span>Providers and drives</a></li><li><a href="day-12.html"><span class="day">12</span>Files and folders</a></li><li><a href="day-13.html"><span class="day">13</span>Variables and strings</a></li><li><a href="day-14.html"><span class="day">14</span>Arrays and hashtables</a></li><li><a href="day-15.html"><span class="day">15</span>Comparisons and decisions</a></li><li><a href="day-16.html"><span class="day">16</span>Loops</a></li><li><a href="day-17.html"><span class="day">17</span>Your first script</a></li><li><a href="day-18.html"><span class="day">18</span>Reading someone else&#x27;s script</a></li><li><a href="day-19.html"><span class="day">19</span>Working with remote computers</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone: server inventory</a></li></ol>
+
 <details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
 <h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
 <li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
@@ -49,16 +50,50 @@
 <p>Open the Start menu, type <strong>PowerShell</strong> and pick <strong>Windows PowerShell</strong>. You get a blue window with a prompt like <code>PS C:\Users\you&gt;</code>. Type a command, press <strong>Enter</strong>, and it runs straight away. The console is quick for one-off commands, but nothing you type there is saved.</p>
 <p>To run as an administrator, right-click <strong>Windows PowerShell</strong> and pick <strong>Run as administrator</strong>. The title bar then starts with <strong>Administrator:</strong>. Day 2 explains when you need that, and why not to by default.</p>
 <p>To check which PowerShell you're in, type <code>$PSVersionTable.PSVersion</code> and press Enter. <code>Get-Host</code> shows the version too, along with the name of the program you typed it in, like ConsoleHost or Windows PowerShell ISE Host.</p>
+<h4 id="windows-terminal">Windows Terminal</h4>
+<p><strong>Windows Terminal</strong> is a newer window for the same shells. Its main advantage is tabs: one window can hold several sessions side by side, each running a different shell.</p>
+<p>The <strong>+</strong> button opens a new tab with your default shell. The small <strong>arrow</strong> next to it opens the menu in the picture below, which adds the rest:</p>
+<table>
+<thead>
+<tr>
+<th>Menu item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows PowerShell</strong> (Ctrl+Shift+1)</td>
+<td>A new tab running Windows PowerShell 5.1, the same shell as the console.</td>
+</tr>
+<tr>
+<td><strong>Command Prompt</strong> (Ctrl+Shift+2)</td>
+<td>A new tab running the old <code>cmd.exe</code>, for older tools and batch files.</td>
+</tr>
+<tr>
+<td><strong>Azure Cloud Shell</strong> (Ctrl+Shift+3)</td>
+<td>A shell in Microsoft's cloud. It doesn't reach your servers, so you won't use it here.</td>
+</tr>
+<tr>
+<td><strong>Settings</strong> (Ctrl+,)</td>
+<td>Pick the default shell, the start folder, fonts and colors.</td>
+</tr>
+<tr>
+<td><strong>Command palette</strong> (Ctrl+Shift+P)</td>
+<td>Search every Terminal action by name, like <em>split pane</em> or <em>rename tab</em>.</td>
+</tr>
+</tbody>
+</table>
+<p>Each entry in the list is a <strong>profile</strong>. If PowerShell 7 is installed, it adds its own profile to the list. Holding <strong>Alt</strong> while you pick a profile opens it as a split pane in the current tab instead of a new tab.</p>
 <figure class="shot" data-shot="day01-terminal.png">
 <img src="../images/day01-terminal.png" alt="Windows Terminal with a Windows PowerShell tab open and the new-tab menu listing Windows PowerShell, Command Prompt and Azure Cloud Shell" loading="lazy">
-<figcaption>Windows Terminal, the newer terminal app. The arrow next to + opens a new tab with a different shell, like Windows PowerShell or Command Prompt.</figcaption>
+<figcaption>Windows Terminal with its new-tab menu open: a profile for each shell (Windows PowerShell, Command Prompt, Azure Cloud Shell), then Settings and the Command palette, each with its shortcut.</figcaption>
 </figure>
 
 <h4 id="the-powershell-ise">The PowerShell ISE</h4>
 <p>The <strong>Windows PowerShell ISE</strong> (Integrated Scripting Environment) is also built into Windows. Open it from the Start menu (type <strong>ISE</strong>), or type <code>ise</code> in a PowerShell window. It's where our team does most of its PowerShell work, so this course leans on it. It has three parts:</p>
 <figure class="shot" data-shot="day01-ise.png">
 <img src="../images/day01-ise.png" alt="The Windows PowerShell ISE: an empty script pane on top, a blue console pane with a PS C:\&gt; prompt below, and the Commands add-on listing commands on the right" loading="lazy">
-<figcaption>The Windows PowerShell ISE: script pane on top, console pane underneath, Commands add-on on the right.</figcaption>
+<figcaption>The Windows PowerShell ISE set up the way this course uses it: the script pane on top (Untitled1.ps1), the blue console pane underneath, and the Commands add-on on the right, listing every command you can search and run.</figcaption>
 </figure>
 
 <table>
@@ -87,6 +122,12 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Make sure all three parts are showing.</strong> The ISE remembers its layout, so on a server someone else set up you may only see the console. Two settings bring everything back:</p>
+<ul>
+<li><strong>View &gt; Show Script Pane</strong> (or <strong>Ctrl+R</strong>) shows the script pane. The three layout buttons at the right end of the toolbar put it on top, on the right, or full size. <em>Top</em> matches the picture.</li>
+<li><strong>View &gt; Show Command Add-on</strong> shows the Commands add-on. Type part of a name in its <strong>Name</strong> box to filter the list, like <code>service</code>.</li>
+</ul>
+<p>If a pane is there but squeezed, drag the bar between the panes to resize it.</p>
 <p>The keys you'll use most in the ISE:</p>
 <table>
 <thead>

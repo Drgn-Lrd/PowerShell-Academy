@@ -210,8 +210,17 @@
         return { t: 'return', value: v };
       }
       if (kw === 'switch' && (this.isP('(', 1) || this.peek(1).t === 'dash')) return this.parseSwitch();
-      if (kw === 'function') throw new PSError('Functions are covered in Month 2. The practice console runs Beginner-level code only.', 'unsupported');
+      if ((kw === 'function' || kw === 'filter') && this.peek(1).t === 'word') return this.parseFunction();
       if (kw === 'param' && this.isP('(', 1)) return this.parseParam();
+      if (kw === 'try' && (this.isP('{', 1) || this.peek(1).t === 'nl')) return this.parseTry();
+      if (kw === 'throw') {
+        this.next();
+        var tv = (this.peek().t === 'nl' || this.peek().t === 'eof' || this.isP('}') || this.isP(';')) ? null : this.parsePipeline();
+        return { t: 'throw', value: tv };
+      }
+    }
+    if (this.isP('[') && this.peek(1).t === 'word' && /^cmdletbinding$/i.test(this.peek(1).v)) {
+      return { t: 'cmdletbinding', attrs: this.parseAttrs() };
     }
     // assignment?
     if (t.t === 'var') {
@@ -275,7 +284,127 @@
     this.expectP('}');
     return { t: 'switch', flags: flags, value: value, clauses: clauses, def: def };
   };
+
+  // ---- attributes, like [Parameter(Mandatory)] or [ValidateSet('A','B')] ----
+  Parser.prototype.isAttrStart = function () {
+    return this.isP('[') && this.peek(1).t === 'word' && !this.peek(1).member && this.isP('(', 2);
+  };
+  Parser.prototype.parseAttrs = function () {
+    var attrs = [];
+    for (;;) {
+      this.skipNlOnly();
+      if (!this.isAttrStart()) break;
+      this.next();
+      var name = this.next().v;
+      this.expectP('(');
+      var at = { name: name.toLowerCase(), named: {}, pos: [] };
+      this.skipNlOnly();
+      while (!this.isP(')')) {
+        var t = this.peek();
+        if (t.t === 'word' && !t.member && (this.isP('=', 1) || this.isP(',', 1) || this.isP(')', 1) || this.peek(1).t === 'nl')) {
+          this.next();
+          if (this.isP('=')) { this.next(); this.skipNlOnly(); at.named[t.v.toLowerCase()] = this.parseRange(); }
+          else at.named[t.v.toLowerCase()] = { t: 'bool', v: true };
+        } else {
+          var st = this.i, ex = this.parseRange();
+          if (ex.t === 'sb') ex.text = this.toks.slice(st + 1, this.i - 1).map(function (tk) { return tk.t === 'var' ? '$' + tk.v : tk.t === 'str' ? (tk.expand ? '"' + tk.v + '"' : "'" + tk.v + "'") : tk.t === 'dash' ? '-' + tk.v : tk.t === 'nl' ? '' : tk.v; }).join(' ').replace(/\s+/g, ' ').trim();
+          at.pos.push(ex);
+        }
+        this.skipNlOnly();
+        if (this.isP(',')) { this.next(); this.skipNlOnly(); }
+      }
+      this.expectP(')'); this.expectP(']');
+      attrs.push(at);
+    }
+    return attrs;
+  };
+  Parser.prototype.parseFunction = function () {
+    var kw = this.next().v.toLowerCase();
+    var nameTok = this.next();
+    var fn = { t: 'funcdef', name: nameTok.v, filter: kw === 'filter', attrs: [], params: [], body: null, blocks: null };
+    this.skipNlOnly();
+    if (this.isP('(')) { var pp = this.parseParamList(); fn.params = pp; }
+    this.skipNlOnly();
+    this.expectP('{');
+    this.skipNl();
+    fn.attrs = this.parseAttrs();
+    this.skipNl();
+    if (this.peek().t === 'word' && /^param$/i.test(this.peek().v) && this.isP('(', 1)) { this.next(); fn.params = this.parseParamList(); }
+    fn.params.forEach(function (pr) { if (pr.type && /^switch$/i.test(pr.type)) USER_SWITCHES[pr.name.toLowerCase()] = true; });
+    this.skipNl();
+    var pk = this.peek();
+    if (pk.t === 'word' && /^(begin|process|end)$/i.test(pk.v) && this.isP('{', 1)) {
+      fn.blocks = {};
+      while (this.peek().t === 'word' && /^(begin|process|end)$/i.test(this.peek().v) && this.isP('{', 1)) {
+        var bn = this.next().v.toLowerCase();
+        fn.blocks[bn] = this.parseBlock();
+        this.skipNl();
+      }
+      this.expectP('}');
+    } else {
+      fn.body = this.parseStatements('}');
+      this.expectP('}');
+    }
+    return fn;
+  };
+  Parser.prototype.parseParamList = function () {
+    this.expectP('(');
+    var params = [];
+    this.skipNl();
+    while (!this.isP(')')) {
+      var type = null, attrs = [];
+      for (;;) {
+        this.skipNl();
+        if (this.isAttrStart()) { attrs = attrs.concat(this.parseAttrs()); continue; }
+        if (this.peek().t === 'type') { type = this.next().v; continue; }
+        if (this.isP('[')) { // a type with brackets the tokenizer didn't catch
+          var depth = 0, tx = '';
+          do { var tk = this.next(); if (tk.t === 'p' && tk.v === '[') depth++; if (tk.t === 'p' && tk.v === ']') depth--; if (tk.t === 'eof') throw new PSError("Missing ']' in the param block."); if (depth > 0 && !(tk.t === 'p' && tk.v === '[' && depth === 1)) tx += tk.v; } while (depth > 0);
+          type = tx; continue;
+        }
+        break;
+      }
+      var v = this.next();
+      if (v.t !== 'var') throw new PSError('Each entry in param() needs a variable, like [int]$Days = 30.');
+      var dflt = null;
+      if (this.isP('=')) { this.next(); this.skipNlOnly(); dflt = this.parseRange(); }
+      params.push({ name: v.v, type: type, dflt: dflt, attrs: attrs });
+      this.skipNl();
+      if (this.isP(',')) { this.next(); this.skipNl(); }
+    }
+    this.expectP(')');
+    return params;
+  };
+  Parser.prototype.parseTry = function () {
+    this.next();
+    var tr = { t: 'try', body: this.parseBlock(), catches: [], fin: null };
+    for (;;) {
+      var save = this.i; this.skipNlOnly();
+      var t = this.peek();
+      if (t.t === 'word' && /^catch$/i.test(t.v)) {
+        this.next();
+        var types = [];
+        this.skipNlOnly();
+        while (this.peek().t === 'type' || this.isP('[')) {
+          if (this.peek().t === 'type') types.push(this.next().v);
+          else { var depth = 0, tx = ''; do { var tk = this.next(); if (tk.t === 'p' && tk.v === '[') depth++; else if (tk.t === 'p' && tk.v === ']') depth--; else tx += tk.v; } while (depth > 0); types.push(tx); }
+          this.skipNlOnly();
+          if (this.isP(',')) { this.next(); this.skipNlOnly(); }
+        }
+        tr.catches.push({ types: types, body: this.parseBlock() });
+        continue;
+      }
+      if (t.t === 'word' && /^finally$/i.test(t.v)) { this.next(); tr.fin = this.parseBlock(); break; }
+      this.i = save; break;
+    }
+    if (!tr.catches.length && !tr.fin) throw new PSError('The Try statement is missing its Catch or Finally block.');
+    return tr;
+  };
   Parser.prototype.parseParam = function () {
+    this.next();
+    return { t: 'param', params: this.parseParamList() };
+  };
+  Parser.prototype.parseParamOld = function () {
     this.next(); this.expectP('(');
     var params = [];
     this.skipNl();
@@ -339,10 +468,11 @@
     return { t: 'expr', e: this.parseExpr() };
   };
 
-  var SWITCHES = ('recurse force file directory whatif confirm descending quiet unique autosize notypeinformation sum average maximum minimum ' +
+  var SWITCHES = ('codesigningcert recurse force file directory whatif confirm descending quiet unique autosize notypeinformation sum average maximum minimum ' +
     'full examples online passthru verbose leaf parent wildcard regex showwindow detailed raw append casesensitive allmatches nonewline ' +
     'list asjob simplematch notmatch exact any wrap hidetableheaders').split(' ');
-  function isSwitch(name) { return SWITCHES.indexOf(name.toLowerCase()) >= 0; }
+  var USER_SWITCHES = {};
+  function isSwitch(name) { var l = name.toLowerCase(); return SWITCHES.indexOf(l) >= 0 || !!USER_SWITCHES[l]; }
 
   Parser.prototype.atArgEnd = function () {
     var t = this.peek();
@@ -407,7 +537,8 @@
       var op = this.next().v.toLowerCase(); this.skipNlOnly();
       if (op === 'replace') {
         var a = this.parseFormat(), b = { t: 'str', v: '', expand: false };
-        if (this.isP(',')) { this.next(); b = this.parseFormat(); }
+        if (a.t === 'array' && a.items.length === 2) { b = a.items[1]; a = a.items[0]; }
+        else if (this.isP(',')) { this.next(); b = this.parseFormat(); }
         l = { t: 'bin', op: 'replace', l: l, r: a, r2: b }; continue;
       }
       l = { t: 'bin', op: op, l: l, r: this.parseFormat() };
@@ -616,6 +747,9 @@
     }
     if (v.__type === 'FileInfo' || v.__type === 'DirectoryInfo') return v.FullName;
     if (v.__type === 'Version') return v.Major + '.' + v.Minor + '.' + v.Build + '.' + v.Revision;
+    if (v.__type === 'ErrorRecord') return v.Exception && v.Exception.Message !== undefined ? toStr(v.Exception.Message) : toStr(v.__msg);
+    if (v.__type === 'ErrorCategoryInfo') return v.__str;
+    if (v.__type === 'Exception') return 'System.Management.Automation.' + toStr(v.GetType) + ': ' + toStr(v.Message);
     if (v.__type === 'TypeInfo') return v.FullName;
     if (v.__type === 'Cert') return '[Subject]\n  ' + v.Subject;
     if (v.__type === 'Service') return 'System.ServiceProcess.ServiceController';
@@ -800,7 +934,7 @@
     'set-executionpolicy', 'unblock-file', 'start-transcript', 
     'install-windowsfeature', 'certutil', 'netstat', 'get-counter', 'get-scheduledtask', 'register-scheduledtask', 'get-netadapter', 'get-smbshare', 'get-acl', 'set-acl',
     'get-nettcpconnection', 'get-installedmodule', 'find-module', 'install-module', 'get-package', 'get-printer', 'get-job', 'receive-job', 'wait-job', 'remove-job', 'get-pssession',
-    'new-localuser', 'add-localgroupmember', 'remove-localgroupmember', 'get-iissite', 'get-iisapppool', 'get-website', 'get-webbinding', 'invoke-sqlcmd', 'get-psreadlineoption', 'out-printer', 'set-itemproperty', 'new-itemproperty', 'get-credential', 'start-job'];
+    'new-localuser', 'add-localgroupmember', 'remove-localgroupmember', 'get-iissite', 'get-iisapppool', 'get-website', 'get-webbinding', 'invoke-sqlcmd', 'get-psreadlineoption', 'out-printer', 'set-psbreakpoint', 'get-psbreakpoint', 'remove-psbreakpoint', 'register-argumentcompleter', 'export-modulemember', 'new-modulemanifest', 'set-itemproperty', 'new-itemproperty', 'get-credential', 'start-job'];
 
   // ======================================================================
   //  Session (interpreter state)
@@ -820,6 +954,9 @@
     this.services = makeServices();
     this.processes = makeProcesses();
     this.certs = makeCerts();
+    this.userCerts = [{ __type: 'Cert', Thumbprint: 'C0DE51C0DE51C0DE51C0DE51C0DE51C0DE51C0DE', Subject: 'CN=Test (Lab code signing)', Issuer: 'CN=Lab Issuing CA',
+      NotBefore: daysAgo(90, 9), NotAfter: (function () { var d = new Date(); d.setDate(d.getDate() + 275); return d; })(), HasPrivateKey: true, FriendlyName: 'Lab code signing',
+      SerialNumber: '61000000C0DE0001', EnhancedKeyUsageList: '{Code Signing (1.3.6.1.5.5.7.3.3)}', __codeSigning: true }];
     this.cwd = opts.cwd || 'C:\\Lab\\Scripts';
     this.out = [];
     this.lastExit = 0;
@@ -848,12 +985,44 @@
   // ---- output ----
   Session.prototype.emitText = function (text, cls) { this.out.push({ text: text, cls: cls || 'out' }); };
   Session.prototype.warn = function (msg) { this.emitText('WARNING: ' + msg, 'warn'); };
+  function errCategory(msg) {
+    if (/Cannot find path|does not exist|was not found|Cannot find/i.test(msg)) return ['ObjectNotFound', 'ItemNotFoundException', 'PathNotFound'];
+    if (/Access (to the path .*)?is denied|not authorized|unauthorized|elevated/i.test(msg)) return ['PermissionDenied', 'UnauthorizedAccessException', 'PermissionDenied'];
+    if (/Cannot validate argument|Cannot process argument transformation|does not belong to the set/i.test(msg)) return ['InvalidData', 'ParameterBindingValidationException', 'ParameterArgumentValidationError'];
+    if (/missing mandatory parameters|parameter cannot be found|positional parameter/i.test(msg)) return ['InvalidArgument', 'ParameterBindingException', 'NamedParameterNotFound'];
+    if (/not recognized as the name/i.test(msg)) return ['ObjectNotFound', 'CommandNotFoundException', 'CommandNotFoundException'];
+    return ['OperationStopped', 'RuntimeException', 'RuntimeException'];
+  }
+  Session.prototype.makeErrorRecord = function (msg, opts) {
+    opts = opts || {};
+    var bare = String(msg).replace(/^[A-Za-z]+-[A-Za-z]+ : /, '');
+    var cmdm = /^([A-Za-z]+-[A-Za-z]+) : /.exec(String(msg));
+    var cmd = opts.command || (cmdm ? cmdm[1] : this.currentCmd || '');
+    var cat = errCategory(bare);
+    if (opts.thrown) cat = ['OperationStopped', 'RuntimeException', bare];
+    var target = opts.target !== undefined ? opts.target : (/'([^']+)'/.exec(bare) || [])[1] || null;
+    var line = this.currentLine || '';
+    return { __type: 'ErrorRecord', __msg: msg,
+      Exception: { __type: 'Exception', Message: bare, GetType: cat[1] },
+      CategoryInfo: { __type: 'ErrorCategoryInfo', Category: cat[0], Activity: cmd, Reason: cat[1], TargetName: target === null ? '' : toStr(target), TargetType: target === null ? '' : 'String',
+        __str: cat[0] + ': (' + (target === null ? '' : toStr(target) + ':String') + ') [' + cmd + '], ' + cat[1] },
+      FullyQualifiedErrorId: opts.thrown ? bare : cat[2] + (cmd ? ',' + cmd : ''),
+      TargetObject: target,
+      InvocationInfo: { __type: 'InvocationInfo', MyCommand: cmd, ScriptLineNumber: 1, Line: line, PositionMessage: 'At line:1 char:1\n+ ' + line },
+      ScriptStackTrace: (this.fnStack && this.fnStack.length ? this.fnStack.slice().reverse().map(function (f) { return 'at ' + f + ', <No file>: line 1'; }).join('\n') + '\n' : '') + 'at <ScriptBlock>, <No file>: line 1' };
+  };
   Session.prototype.nonTerm = function (msg, ctx) {
-    var ea = ctx && ctx.errorAction ? ctx.errorAction.toLowerCase() : 'continue';
-    var rec = { __type: 'ErrorRecord', Exception: { __type: 'Exception', Message: msg }, TargetObject: ctx && ctx.target || null, __msg: msg };
+    if (!ctx && this.currentCtx) ctx = this.currentCtx;
+    else if (ctx && this.currentCtx && !ctx.errorAction) { ctx.errorAction = this.currentCtx.errorAction; if (!ctx.errorVariable) ctx.errorVariable = this.currentCtx.errorVariable; }
+    var ea = ctx && ctx.errorAction ? ctx.errorAction.toLowerCase() : toStr(this.getVar('erroractionpreference') || 'Continue').toLowerCase();
+    ea = { '0': 'silentlycontinue', '1': 'stop', '2': 'continue', '3': 'inquire', '4': 'ignore' }[ea] || ea;
+    this.errCount = (this.errCount || 0) + 1;
+    var rec = this.makeErrorRecord(msg, { target: ctx && ctx.target !== undefined ? ctx.target : undefined });
     this.vars['error'].unshift(rec);
     if (ctx && ctx.errorVariable) { var ev = this.vars[ctx.errorVariable.toLowerCase()]; if (!isArr(ev)) ev = []; ev.push(rec); this.vars[ctx.errorVariable.toLowerCase()] = ev; }
-    if (ea === 'stop') throw new PSError(msg);
+    if (ea === 'ignore') this.vars['error'].shift();
+    if (ea === 'stop') { var se = new PSError(msg); se.recorded = rec; throw se; }
+    if (ea === 'inquire') ea = 'continue';
     if (ea !== 'silentlycontinue' && ea !== 'ignore') this.emitText(msg, 'err');
   };
 
@@ -914,6 +1083,9 @@
   // ======================================================================
   Session.prototype.getVar = function (name) {
     var k = name.toLowerCase();
+    if (/^(script|global|local|private):/.test(k)) { var gk = k.replace(/^[a-z]+:/, ''); if (/^(script|global):/.test(k) && this.rootVars) return gk in this.rootVars ? this.rootVars[gk] : null; k = gk; }
+    if (k === '?') return this.lastOk !== false;
+    if (/^using:/.test(k)) { var uk = k.substr(6), uv = this.usingVars || this.vars; return uk in uv ? uv[uk] : null; }
     if (k === '_' || k === 'psitem') return this.vars['_'];
     if (k === 'lastexitcode') return this.lastExit;
     if (k === 'pwd') return this.cwd;
@@ -925,6 +1097,8 @@
     var k = name.toLowerCase();
     if (k === 'psitem') k = '_';
     if (k === 'true' || k === 'false' || k === 'null') throw new PSError('Cannot overwrite variable ' + name + ' because it is read-only or constant.');
+    if (/^(script|global):/.test(k)) { (this.rootVars || this.vars)[k.replace(/^[a-z]+:/, '')] = val; return; }
+    if (/^(local|private):/.test(k)) k = k.replace(/^[a-z]+:/, '');
     this.vars[k] = val;
   };
 
@@ -1066,6 +1240,18 @@
     }
     var o = this.evalExpr(e.o), n = e.name.toLowerCase();
     var args = e.args.map(function (a) { return self.evalExpr(a); });
+    if (o && o.__type === 'PSCmdlet') {
+      if (n === 'shouldprocess') {
+        var tgt = toStr(args[0]), act = args.length > 1 ? toStr(args[1]) : o.MyInvocation;
+        if (truthy(this.getVar('whatifpreference'))) { this.emitText('What if: Performing the operation "' + act + '" on target "' + tgt + '".', 'out'); return false; }
+        return true;
+      }
+      if (n === 'shouldcontinue') return true;
+      if (n === 'writeverbose') { if (/^continue$/i.test(toStr(this.getVar('verbosepreference')))) this.emitText('VERBOSE: ' + toStr(args[0]), 'warn'); return null; }
+      if (n === 'throwterminatingerror') { var tte = new PSError(args[0] && args[0].__type === 'ErrorRecord' ? args[0].Exception.Message : toStr(args[0])); throw tte; }
+    }
+    if (o && o.__type === 'ErrorRecord' && n === 'tostring') return o.Exception.Message;
+    if (o && o.__type === 'ErrorCategoryInfo' && n === 'tostring') return o.__str;
     if (n === 'gettype') return { __type: 'TypeInfo', Name: typeName(o).split('.').pop().replace(/^CimInstance#.*/, 'CimInstance'), FullName: typeName(o) };
     if (n === 'tostring') { if (isDate(o) && args.length) return fmtDate(o, toStr(args[0])); if (typeof o === 'number' && args.length) return formatOp('{0:' + args[0] + '}', [o]); return toStr(o); }
     if (n === 'equals') return eqVals(o, args[0]);
@@ -1182,7 +1368,16 @@
   // ---- statements ----
   Session.prototype.execBody = function (stmts) {
     var res = [];
-    for (var i = 0; i < stmts.length; i++) res = res.concat(toArr(this.execStmtCollect(stmts[i])));
+    for (var i = 0; i < stmts.length; i++) {
+      var before = this.errCount || 0;
+      try { res = res.concat(toArr(this.execStmtCollect(stmts[i]))); }
+      catch (ex) {
+        if (ex instanceof PSError) { ex.partial = res.concat(ex.partial || []); this.lastOk = false; }
+        else if (ex instanceof BreakSignal || ex instanceof ContinueSignal || ex instanceof ReturnSignal) ex.partial = res.concat(ex.partial || []);
+        throw ex;
+      }
+      if (stmts[i].t === 'pipe') this.lastOk = (this.errCount || 0) === before;
+    }
     return res;
   };
   Session.prototype.runBlockWith = function (sb, item) {
@@ -1223,7 +1418,7 @@
         for (var j = 0; j < coll.length; j++) {
           this.loopGuard(++count);
           this.setVar(s.v, coll[j]);
-          try { res = res.concat(this.execBody(s.body)); } catch (ex) { if (ex instanceof BreakSignal) break; if (ex instanceof ContinueSignal) continue; throw ex; }
+          try { res = res.concat(this.execBody(s.body)); } catch (ex) { if (ex instanceof BreakSignal) { res = res.concat(ex.partial || []); break; } if (ex instanceof ContinueSignal) { res = res.concat(ex.partial || []); continue; } throw ex; }
         }
         return res;
       }
@@ -1232,7 +1427,7 @@
         if (s.init) this.execStmtCollect(s.init);
         while (!s.cond || truthy(unwrap(this.execPipeline(s.cond)))) {
           this.loopGuard(++c);
-          try { out = out.concat(this.execBody(s.body)); } catch (ex2) { if (ex2 instanceof BreakSignal) break; if (!(ex2 instanceof ContinueSignal)) throw ex2; }
+          try { out = out.concat(this.execBody(s.body)); } catch (ex2) { if (ex2 instanceof BreakSignal) { out = out.concat(ex2.partial || []); break; } if (!(ex2 instanceof ContinueSignal)) throw ex2; out = out.concat(ex2.partial || []); }
           if (s.step) this.execStmtCollect(s.step);
         }
         return out;
@@ -1243,7 +1438,7 @@
           if (!first) { var cv = truthy(unwrap(this.execPipeline(s.cond))); if (s.until ? cv : !cv) break; }
           first = false;
           this.loopGuard(++c2);
-          try { o2 = o2.concat(this.execBody(s.body)); } catch (ex3) { if (ex3 instanceof BreakSignal) break; if (!(ex3 instanceof ContinueSignal)) throw ex3; }
+          try { o2 = o2.concat(this.execBody(s.body)); } catch (ex3) { if (ex3 instanceof BreakSignal) { o2 = o2.concat(ex3.partial || []); break; } if (!(ex3 instanceof ContinueSignal)) throw ex3; o2 = o2.concat(ex3.partial || []); }
           if (s.t === 'do') { var cv2 = truthy(unwrap(this.execPipeline(s.cond))); if (s.until ? cv2 : !cv2) break; }
         }
         return o2;
@@ -1281,6 +1476,44 @@
           selfP.setVar(pp.name, val);
         });
         return [];
+      }
+      case 'cmdletbinding': return [];
+      case '__script': return this.invokeFunction(s.fn, { name: 'Script', args: [] }, null);
+      case 'funcdef': {
+        this.functions = this.functions || {};
+        this.functions[s.name.toLowerCase()] = s;
+        return [];
+      }
+      case 'throw': {
+        var tvv = s.value ? unwrap(this.execPipeline(s.value)) : null;
+        var tmsg = tvv && tvv.__type === 'ErrorRecord' ? tvv.Exception.Message : (tvv === null ? 'ScriptHalted' : toStr(tvv));
+        var te = new PSError(tmsg); te.thrown = true;
+        if (tvv && tvv.__type === 'ErrorRecord') te.recorded = tvv;
+        throw te;
+      }
+      case 'try': {
+        var outT = [], pending = null;
+        try { outT = this.execBody(s.body); }
+        catch (ex) {
+          if (!(ex instanceof PSError) || ex.kind === 'unsupported') throw ex;
+          outT = ex.partial || [];
+          var rec = ex.recorded || this.makeErrorRecord(ex.message, { thrown: ex.thrown });
+          if (!ex.recorded) { this.vars['error'].unshift(rec); }
+          ex.recorded = rec;
+          var clause = null;
+          for (var ci2 = 0; ci2 < s.catches.length && !clause; ci2++) {
+            var cty = s.catches[ci2].types;
+            if (!cty.length) clause = s.catches[ci2];
+            else if (cty.some(function (ty) { ty = ty.toLowerCase(); var rn = toStr(rec.Exception.GetType).toLowerCase(); return ty.indexOf(rn) >= 0 || /(^|\.)(exception|runtimeexception)$/.test(ty) || /system\.exception/.test(ty); })) clause = s.catches[ci2];
+          }
+          if (clause) {
+            try { outT = outT.concat(this.runBlockWith({ body: clause.body }, rec)); }
+            catch (ex2) { pending = ex2; }
+          } else pending = ex;
+        }
+        if (s.fin) outT = outT.concat(this.execBody(s.fin));
+        if (pending) { if (pending instanceof PSError) pending.partial = outT.concat(pending.partial && pending !== null ? [] : []); throw pending; }
+        return outT;
       }
       case 'break': throw new BreakSignal();
       case 'continue': throw new ContinueSignal();
@@ -1349,10 +1582,23 @@
     if (posIndex !== undefined) return this.pos[posIndex];
     return undefined;
   };
-  Bound.prototype.sw = function (n) { var v = this.get(n); return v !== undefined && truthy(v); };
+  Bound.prototype.sw = function (n) {
+    var v = this.get(n);
+    if (v === undefined && /^whatif$/i.test(n)) return truthy(this.session.getVar('whatifpreference'));
+    return v !== undefined && truthy(v);
+  };
 
   Session.prototype.runCommand = function (el, input, isFirst) {
-    var name = el.name, lname = name.toLowerCase();
+    var name = el.name, lname = name.toLowerCase(), dotSourced = !!el.dot;
+    // dot-sourcing: ". C:\path\script.ps1" runs the script in this scope, so what it defines stays
+    if (name === '.' && el.args.length && !el.args[0].name) {
+      var dTarget = toStr(this.evalExpr(el.args[0].value));
+      el = { name: dTarget, args: el.args.slice(1), dot: true }; name = dTarget; lname = name.toLowerCase(); dotSourced = true;
+      if (!/\.ps1$/i.test(name)) {
+        if (this.functions && this.functions[lname]) return this.invokeFunction(this.functions[lname], el, input);
+        throw new PSError("The term '" + name + "' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.");
+      }
+    }
     // run a .ps1 from the pretend file system
     if (/\.ps1$/i.test(name)) {
       var nd = this.node(name);
@@ -1360,20 +1606,53 @@
       if (!nd) throw new PSError("The term '" + name + "' is not recognized as the name of a cmdlet, function, script file, or operable program.");
       if (this.depth > 5) throw new PSError('Scripts are calling each other too deeply.');
       this.depth++;
-      try { return this.runSub(nd.content); } catch (ex) { if (ex instanceof ReturnSignal) return ex.value || []; throw ex; } finally { this.depth--; }
+      // A script run by its path gets its own scope: its variables and functions are gone when it ends.
+      // Dot-sourced, it runs in the caller's scope and they stay.
+      var keepVars = this.vars, keepFns = this.functions, keepRoot = this.rootVars;
+      if (!dotSourced) { this.vars = Object.create(keepVars); this.functions = Object.create(keepFns || null); }
+      try {
+        var prog = new Parser(tokenize(nd.content || '')).parseProgram();
+        var lead = 0, sattrs = [];
+        while (lead < prog.length && prog[lead].t === 'cmdletbinding') { sattrs = sattrs.concat(prog[lead].attrs); lead++; }
+        if (lead < prog.length && prog[lead].t === 'param') {
+          var sfn = { t: 'funcdef', name: this.leafOf(nd.path), attrs: sattrs, params: prog[lead].params, body: prog.slice(lead + 1), blocks: null, script: true };
+          return this.invokeFunction(sfn, el, input);
+        }
+        if (el.args.length) { var sv = this.vars; sv['args'] = el.args.map(function (a) { return this.evalExpr(a.value); }, this); }
+        return this.runSub(nd.content);
+      } catch (ex) { if (ex instanceof ReturnSignal) return (ex.partial || []).concat(ex.value || []); throw ex; }
+      finally {
+        this.depth--;
+        if (!dotSourced) {
+          var made = this.functions, spath = nd.path; this.scriptDefined = this.scriptDefined || {};
+          Object.keys(made).forEach(function (fk) { this.scriptDefined[fk] = spath; }, this);
+          this.vars = keepVars; this.functions = keepFns; this.rootVars = keepRoot;
+        }
+      }
     }
+    if (this.functions && this.functions[lname]) return this.invokeFunction(this.functions[lname], el, input);
     if (ALIASES[lname]) { name = ALIASES[lname]; lname = name.toLowerCase(); }
+    if (this.functions && this.functions[lname]) return this.invokeFunction(this.functions[lname], el, input);
     var cmd = COMMANDS[lname];
     if (!cmd) {
       if (UNSUPPORTED.indexOf(lname) >= 0 || UNSUPPORTED.indexOf(lname.replace(/\.exe$/, '')) >= 0) throw new PSError(name + " works in real PowerShell, but not in this practice console. Try it on your lab machine.", 'unsupported');
       var ps7 = { 'get-uptime': '(Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime', 'test-json': 'ConvertFrom-Json (it errors if the text isn\'t JSON)', 'get-error': '$Error[0] | Format-List * -Force', 'foreach-object -parallel': 'a plain ForEach-Object' };
       if (ps7[lname]) throw new PSError("The term '" + name + "' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.\n" + name + " only exists in PowerShell 7. In Windows PowerShell 5.1, use " + ps7[lname] + " instead.");
-      throw new PSError("The term '" + name + "' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.");
+      var hintDot = this.scriptDefined && this.scriptDefined[lname] ? "\n" + name + " was defined inside " + this.scriptDefined[lname] + ", and a script run by its path forgets its functions when it ends. To keep them, dot-source it: . " + this.scriptDefined[lname] : '';
+      throw new PSError("The term '" + name + "' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again." + hintDot);
     }
     var b = new Bound(el.args, this, cmd.paramAliases);
-    var ctx = { errorAction: b.has('ErrorAction') ? toStr(b.get('ErrorAction')) : 'Continue', errorVariable: b.has('ErrorVariable') ? toStr(b.get('ErrorVariable')).replace(/^\+/, '') : null };
+    if (b.has('EA') && !b.has('ErrorAction')) b.named['erroraction'] = b.named[b.findKey('EA')];
+    var ctx = { errorAction: b.has('ErrorAction') ? toStr(b.get('ErrorAction')) : toStr(this.getVar('erroractionpreference') || 'Continue'), errorVariable: b.has('ErrorVariable') ? toStr(b.get('ErrorVariable')).replace(/^\+/, '') : null };
     if (ctx.errorVariable) this.vars[ctx.errorVariable.toLowerCase()] = [];
-    var res = cmd.impl.call(this, b, input === null ? null : flat(input), ctx);
+    var prevCmd = this.currentCmd, prevCtx = this.currentCtx; this.currentCmd = cmd.name; this.currentCtx = ctx;
+    var res;
+    try { res = cmd.impl.call(this, b, input === null ? null : flat(input), ctx); }
+    catch (cex) {
+      if (cex instanceof PSError && cex.kind !== 'unsupported' && !cex.recorded && !/^[A-Za-z]+-[A-Za-z]+ : /.test(cex.message) && /^[A-Za-z]+-[A-Za-z]+$/.test(cmd.name) && !/not recognized|practice console|needs /i.test(cex.message)) cex.message = cmd.name + ' : ' + cex.message;
+      throw cex;
+    }
+    finally { this.currentCmd = prevCmd; this.currentCtx = prevCtx; }
     return res === undefined || res === null ? [] : toArr(res);
   };
 
@@ -1483,7 +1762,7 @@
         }
         lines.push('');
       } else if (v.__type === 'Cert') {
-        lines = ['', '   PSParentPath: Microsoft.PowerShell.Security\\Certificate::LocalMachine\\My', ''].concat(renderTable(group, props, { autosize: true })).concat(['']);
+        lines = ['', '   PSParentPath: Microsoft.PowerShell.Security\\Certificate::' + (group[0].__codeSigning ? 'CurrentUser' : 'LocalMachine') + '\\My', ''].concat(renderTable(group, props, { autosize: true })).concat(['']);
       } else {
         lines = [''].concat(renderTable(group, props)).concat(['']);
       }
@@ -1588,8 +1867,20 @@
     this.emitText(parts.join(' '), cls); return [];
   });
   def('Write-Warning', 'Writes a warning message.', function (b) { this.warn(toStr(b.get('Message', 0))); return []; });
-  def('Write-Verbose', 'Writes text to the verbose stream.', function () { return []; });
-  def('Write-Error', 'Writes an error.', function (b) { this.nonTerm(toStr(b.get('Message', 0))); return []; });
+  def('Write-Verbose', 'Writes extra detail that only shows when you ask for it with -Verbose.', function (b) {
+    if (b.sw('Verbose') || /^continue$/i.test(toStr(this.getVar('verbosepreference')))) this.emitText('VERBOSE: ' + toStr(b.get('Message', 0)), 'warn');
+    return [];
+  });
+  def('Write-Debug', 'Writes debugging detail that only shows when you ask for it with -Debug.', function (b) {
+    if (b.sw('Debug') || /^(continue|inquire)$/i.test(toStr(this.getVar('debugpreference')))) this.emitText('DEBUG: ' + toStr(b.get('Message', 0)), 'warn');
+    return [];
+  });
+  def('Write-Error', 'Writes an error, without stopping the script (unless -ErrorAction Stop).', function (b, input, ctx) {
+    var m = toStr(b.get('Message', 0));
+    var who = this.fnStack && this.fnStack.length ? this.fnStack[this.fnStack.length - 1] : 'Write-Error';
+    this.nonTerm(who + ' : ' + m, ctx);
+    return [];
+  });
   def('Clear-Host', 'Clears the screen.', function () { this.out = [{ text: '', cls: 'clear' }]; return []; });
   def('Start-Sleep', 'Waits for a number of seconds.', function () { return []; });
   def('Out-Null', 'Hides the output instead of sending it down the pipeline.', function () { return []; });
@@ -1741,6 +2032,7 @@
           if (b.has('ExpiringInDays')) { var lim = new Date(); lim.setDate(lim.getDate() + Number(b.get('ExpiringInDays'))); cs = cs.filter(function (c) { return c.NotAfter <= lim && c.NotAfter >= new Date(); }); }
           out = out.concat(cs); return;
         }
+        if (/^cert:\\currentuser\\my$/.test(cp)) { out = out.concat(self.userCerts || []); return; }
         if (/^cert:\\(localmachine|currentuser)$/.test(cp)) { ['My', 'Root', 'CA', 'WebHosting', 'TrustedPublisher'].forEach(function (s) { out.push({ __type: 'PSCustomObject', Name: s }); }); return; }
         if (/^cert:\\(currentuser\\my|localmachine\\root|localmachine\\ca|localmachine\\webhosting)$/.test(cp)) return;
         self.nonTerm("Get-ChildItem : Cannot find path '" + p + "' because it does not exist."); return;
@@ -1768,7 +2060,7 @@
     if (b.sw('Directory')) items = items.filter(function (o) { return o.__type === 'DirectoryInfo'; });
     return items;
   }, { paramAliases: { r: 'recurse', ad: 'directory', af: 'file' } });
-  function ctxFor(b) { return { errorAction: b.has('ErrorAction') ? toStr(b.get('ErrorAction')) : 'Continue' }; }
+  function ctxFor(b) { return { errorAction: b.has('ErrorAction') ? toStr(b.get('ErrorAction')) : undefined }; }
 
   def('Get-Item', 'Gets one item, such as a file or folder.', function (b) {
     var p = b.get('Path', 0), self = this, out = [];
@@ -1898,7 +2190,7 @@
     return function (b, input) {
       var path = b.get('FilePath', 0); if (path === undefined) path = b.get('Path', 0);
       if (path === undefined) throw new PSError('Give a file path to write to.');
-      var vals = input || []; if (b.has('Value')) vals = toArr(b.get('Value')); if (b.has('InputObject')) vals = toArr(b.get('InputObject'));
+      var vals = input || []; if (b.has('Value')) vals = toArr(b.get('Value')); else if (!input && b.pos.length > 1) vals = toArr(b.get('', 1)); if (b.has('InputObject')) vals = toArr(b.get('InputObject'));
       var text = formatValues(this, vals).map(function (l) { return l.text; }).join('\r\n');
       if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "Write" on target "' + this.resolvePath(path) + '".'); return []; }
       this.writeFile(path, text + (text ? '\r\n' : ''), append || b.sw('Append'));
@@ -2042,7 +2334,7 @@
       var ok = LAB_SERVERS.indexOf(toStr(n).toLowerCase()) >= 0;
       if (b.sw('Quiet')) { out.push(ok); return; }
       if (!ok) { self.nonTerm('Test-Connection : Testing connection to computer \'' + n + '\' failed: No such host is known', ctxFor(b)); return; }
-      out.push({ __type: 'PSCustomObject', Source: COMPUTER, Destination: toStr(n).toUpperCase(), IPV4Address: '10.0.0.' + (11 + LAB_SERVERS.indexOf(toStr(n).toLowerCase())), Bytes: 32, 'Time(ms)': 1 });
+      out.push({ __type: 'PSCustomObject', Source: COMPUTER, Destination: toStr(n).toUpperCase(), IPV4Address: ipOf(n) || ('10.10.20.' + (21 + LAB_SERVERS.indexOf(toStr(n).toLowerCase()))), Bytes: 32, 'Time(ms)': 1 });
     });
     return out;
   });
@@ -2058,7 +2350,10 @@
     names.forEach(function (n) {
       var nm = toStr(n);
       if (LAB_SERVERS.indexOf(nm.toLowerCase()) < 0) { self.nonTerm('[' + nm + '] Connecting to remote server ' + nm + ' failed with the following error message : WinRM cannot process the request. The computer name could not be resolved.', { errorAction: ctxFor(b).errorAction, errorVariable: b.has('ErrorVariable') ? toStr(b.get('ErrorVariable')) : null, target: nm }); return; }
-      var res = self.execBody(sb.body);
+      var saved = self.vars, savedUsing = self.usingVars, remote = Object.create(saved), res;
+      remote['env:computername'] = nm.toUpperCase();
+      self.vars = remote; self.usingVars = saved;
+      try { res = self.execBody(sb.body); } finally { self.vars = saved; self.usingVars = savedUsing; }
       res.forEach(function (r) {
         if (isObj(r) && !r.__hash) { var c = {}; for (var k in r) c[k] = r[k]; c.PSComputerName = nm; if (c.__selected) c.__selected = c.__selected.concat(['PSComputerName']); else if (c.__type === 'PSCustomObject' || !DEFAULT_PROPS[c.__type]) { c.__type = 'PSCustomObject'; } out.push(c); }
         else out.push(r);
@@ -2079,6 +2374,8 @@
     Object.keys(COMMANDS).forEach(function (k) { var c = COMMANDS[k]; list.push({ __type: 'CommandInfo', CommandType: c.app ? 'Application' : 'Cmdlet', Name: c.app ? c.name + '.exe' : c.name, Version: c.app ? '10.0.20348.1' : '3.1.0.0', Source: c.app ? 'C:\\Windows\\system32\\' + c.name + '.exe' : (/item|content|path|location|childitem|service|process|computer|executionpolicy|psdrive|psprovider/i.test(c.noun) ? 'Microsoft.PowerShell.Management' : 'Microsoft.PowerShell.Utility'), Verb: c.app ? '' : c.verb, Noun: c.app ? '' : c.noun, __verb: c.verb, __noun: c.noun }); });
     ['robocopy', 'ipconfig', 'whoami', 'certutil', 'ping'].forEach(function (a) { list.push({ __type: 'CommandInfo', CommandType: 'Application', Name: a + '.exe', Version: '10.0.20348.1', Source: 'C:\\Windows\\system32\\' + a + '.exe', __verb: '', __noun: a }); });
     UNSUPPORTED.filter(function (u) { return /-/.test(u); }).forEach(function (u) { var nice = u.replace(/(^|-)([a-z])/g, function (m, d, c) { return d + c.toUpperCase(); }).replace('Pssession', 'PSSession').replace('Psremoting', 'PSRemoting').replace('Webrequest', 'WebRequest').replace('Restmethod', 'RestMethod').replace('Gridview', 'GridView').replace('Winevent', 'WinEvent').replace('Eventlog', 'EventLog').replace('Netipaddress', 'NetIPAddress').replace('Netconnection', 'NetConnection').replace('Windowsfeature', 'WindowsFeature').replace('Selfsignedcertificate', 'SelfSignedCertificate').replace('Executionpolicy', 'ExecutionPolicy').replace('Itemproperty', 'ItemProperty'); var m = /^([A-Za-z]+)-(.+)$/.exec(nice); if (!list.some(function (x) { return x.Name.toLowerCase() === u; })) list.push({ __type: 'CommandInfo', CommandType: 'Cmdlet', Name: nice, Version: '3.1.0.0', Source: 'Microsoft.PowerShell.Management', __verb: m[1], __noun: m[2] }); });
+    var fns = this.functions || {};
+    Object.keys(fns).forEach(function (k) { var f = fns[k], m = /^([A-Za-z]+)-(.+)$/.exec(f.name) || [null, '', f.name]; list = list.filter(function (x) { return x.Name.toLowerCase() !== k; }); list.push({ __type: 'CommandInfo', CommandType: 'Function', Name: f.name, Version: '', Source: '', Verb: m[1], Noun: m[2], __verb: m[1], __noun: m[2] }); });
     Object.keys(ALIASES).forEach(function (a) { if (a !== 'mkdir' && a !== 'md') list.push({ __type: 'CommandInfo', CommandType: 'Alias', Name: a + ' -> ' + ALIASES[a], Version: '', Source: '', __verb: '', __noun: '', __alias: a }); });
     if (name !== undefined) { var res = toArr(name).map(wildToRe); list = list.filter(function (c) { var n = c.__alias || c.Name.replace(/\.exe$/, ''); return res.some(function (r) { return r.test(n) || r.test(c.Name); }); }); if (!list.length) this.nonTerm("Get-Command : The term '" + toStr(name) + "' is not recognized as the name of a cmdlet, function, script file, or operable program."); }
     if (noun !== undefined) { var nr = wildToRe(noun); list = list.filter(function (c) { return c.CommandType !== 'Alias' && nr.test(c.__noun); }); }
@@ -2117,10 +2414,26 @@
     'get-help': { syntax: 'Get-Help [[-Name] <string>] [-Full] [-Examples] [-Parameter <string>] [-Online] [-ShowWindow] [<CommonParameters>]', examples: ['Get-Help Get-Service', 'Get-Help Get-Service -Examples', 'Get-Help about_Wildcards'] },
     'restart-computer': { syntax: 'Restart-Computer [[-ComputerName] <string[]>] [-Wait] [-Timeout <int>] [-For <WaitForServiceTypes>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]', examples: ['Restart-Computer -ComputerName LAB-WEB02 -Wait -For PowerShell'], params: { wait: 'Indicates that this cmdlet suppresses the PowerShell prompt and blocks the pipeline until all of the computers have restarted.' } }
   };
+
+  // Full parameter lists for a few cmdlets, so Get-Help -Parameter can say when a parameter doesn't exist.
+  var KNOWN_PARAMS = {
+    'get-service': 'name displayname computername dependentservices requiredservices include exclude inputobject',
+    'set-service': 'name displayname description startuptype status inputobject computername passthru whatif confirm',
+    'get-netipaddress': 'ipaddress interfaceindex interfacealias addressfamily type prefixlength prefixorigin suffixorigin addressstate validlifetime preferredlifetime skipassource associatedipinterface policystore includeallcompartments cimsession throttlelimit asjob',
+    'get-childitem': 'path literalpath filter include exclude recurse depth force name attributes directory file hidden readonly system',
+    'get-process': 'name id inputobject computername module fileversioninfo includeusername',
+    'get-item': 'path literalpath filter include exclude force credential stream',
+    'test-netconnection': 'computername port commontcpport traceroute hops informationlevel diagnoserouting constrainsourceaddress constraininterface',
+    'get-ciminstance': 'classname filter property namespace computername cimsession query querydialect keyonly shallow resourceuri operationtimeoutsec inputobject',
+    'remove-item': 'path literalpath filter include exclude recurse force credential stream whatif confirm',
+    'stop-service': 'name displayname inputobject force nowait include exclude passthru whatif confirm'
+  };
+  Object.keys(KNOWN_PARAMS).forEach(function (k) { KNOWN_PARAMS[k] = KNOWN_PARAMS[k].split(' '); });
   def('Get-Help', 'Shows help for a command or concept.', function (b) {
     var name = b.get('Name', 0);
     if (name === undefined) return 'TOPIC\n    Windows PowerShell Help System\n\nSHORT DESCRIPTION\n    Displays help about Windows PowerShell cmdlets and concepts.\n\n    Get-Help <CmdletName>     e.g.  Get-Help Get-Process\n    Get-Help <TopicName>      e.g.  Get-Help about_Wildcards\n    Get-Help <CmdletName> -Examples';
     var n = toStr(name), ln = n.toLowerCase();
+    if (this.functions && this.functions[ln]) return this.functionHelp(this.functions[ln]);
     if (ABOUT[ln]) return 'TOPIC\n    ' + n + '\n\n' + ABOUT[ln];
     if (/^about_/.test(ln)) return 'The practice console only has a few about topics: ' + Object.keys(ABOUT).join(', ') + '. Read ' + n + ' with Get-Help on your lab machine.';
     if (/[*?]/.test(n)) { var re = wildToRe(n); var hits = Object.keys(COMMANDS).filter(function (k) { return re.test(k); }).map(function (k) { return { __type: 'PSCustomObject', Name: COMMANDS[k].name, Category: 'Cmdlet', Synopsis: COMMANDS[k].synopsis }; }); Object.keys(ABOUT).forEach(function (a) { if (re.test(a)) hits.push({ __type: 'PSCustomObject', Name: a, Category: 'HelpFile', Synopsis: '' }); }); return hits; }
@@ -2137,6 +2450,8 @@
     if (!realName) throw new PSError("Get-Help : Get-Help could not find " + n + " in a help file in this session.");
     if (b.has('Parameter')) {
       var pn = toStr(b.get('Parameter')).toLowerCase();
+      var known = KNOWN_PARAMS[ln];
+      if (known && known.indexOf(pn) < 0 && !/[*?]/.test(pn)) throw new PSError('Get-Help : No parameter matches criteria ' + toStr(b.get('Parameter')) + '.');
       var txt = extra.params && extra.params[pn] ? extra.params[pn] : '(Detailed parameter help is available with Get-Help on your lab machine.)';
       return '\n-' + toStr(b.get('Parameter')) + '\n    ' + txt + '\n';
     }
@@ -2156,7 +2471,16 @@
     var nd = session.node(path);
     if (!nd) throw new PSError("Get-Help : Get-Help could not find " + path + " in a help file in this session.");
     var m = /^\s*(?:#[^\n]*\n\s*)*<#([\s\S]*?)#>/.exec(nd.content);
-    if (!m || !/^\s*\.[A-Z]/m.test(m[1])) return '\nNAME\n    ' + nd.path + '\n\nSYNOPSIS\n    (This script has no comment-based help block at the top, so Get-Help can only show its name.)\n';
+    var syn = '';
+    try {
+      var prog = new Parser(tokenize(nd.content || '')).parseProgram(), li = 0, at2 = [];
+      while (li < prog.length && prog[li].t === 'cmdletbinding') { at2 = at2.concat(prog[li].attrs); li++; }
+      if (li < prog.length && prog[li].t === 'param') {
+        var h = session.functionHelp({ name: nd.path, attrs: at2, params: prog[li].params });
+        var sm = /SYNTAX\n([\s\S]*?)\nALIASES/.exec(h); if (sm) syn = 'SYNTAX\n' + sm[1].replace(/\s+$/, '') + '\n\n';
+      }
+    } catch (e0) { syn = ''; }
+    if (!m || !/^\s*\.[A-Z]/m.test(m[1])) return '\nNAME\n    ' + nd.path + '\n\n' + syn + 'REMARKS\n    This script has no comment-based help block at the top, so Get-Help can only show its name' + (syn ? ' and parameters.' : '.') + '\n';
     var secs = {}, order = [], cur = null;
     m[1].split('\n').forEach(function (line) {
       var k = /^\s*\.([A-Za-z]+)\s*(.*)$/.exec(line);
@@ -2166,6 +2490,7 @@
     var body = function (k) { return secs[k].join('\n').replace(/^\s*\n|\s+$/g, '').split('\n').map(function (l) { return '    ' + l; }).join('\n'); };
     var out = ['', 'NAME', '    ' + nd.path, ''];
     if (secs.SYNOPSIS) out.push('SYNOPSIS', body('SYNOPSIS'), '');
+    if (syn) out.push(syn.replace(/\n+$/, ''), '');
     var exKeys = order.filter(function (k) { return k === 'EXAMPLE'; });
     var examples = []; order.forEach(function (k) { if (/^EXAMPLE/.test(k)) examples.push(k); });
     if (b.sw('Examples')) {
@@ -2243,13 +2568,28 @@
   });
   def('Select-String', 'Searches text and files for a pattern, like findstr or grep.', function (b, input) {
     var pat = toStr(b.get('Pattern', 0)), self = this, out = [], re;
-    try { re = new RegExp(b.sw('SimpleMatch') ? pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : pat, b.sw('CaseSensitive') ? '' : 'i'); } catch (e) { throw new PSError('That pattern is not a valid regular expression: ' + pat); }
+    var src = b.sw('SimpleMatch') ? pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : pat, flags = b.sw('CaseSensitive') ? '' : 'i';
+    try { re = new RegExp(src, flags); } catch (e) { throw new PSError('That pattern is not a valid regular expression: ' + pat); }
+    function matchesOf(line) {
+      var m = new RegExp(src, flags).exec(line);
+      if (!m) return [];
+      return [{ __type: 'PSCustomObject', Value: m[0], Index: m.index, Length: m[0].length, Groups: m.map(function (g, gi) { return { __type: 'PSCustomObject', Value: g === undefined ? '' : g, Name: String(gi), Success: g !== undefined }; }) }];
+    }
+    function searchNode(n) {
+      if (n.type !== 'file') return;
+      (n.content || '').replace(/\r\n/g, '\n').split('\n').forEach(function (line, i) {
+        if (re.test(line)) out.push({ __type: 'MatchInfo', Path: n.path, LineNumber: i + 1, Line: line, Filename: self.leafOf(n.path), Pattern: pat, Matches: matchesOf(line), __line: n.path + ':' + (i + 1) + ':' + line });
+      });
+    }
     var paths = b.has('Path') ? toArr(b.get('Path')) : (b.pos.length > 1 ? toArr(b.get('x', 1)) : null);
     if (paths) {
-      paths.forEach(function (p) { self.globNodes(p).forEach(function (n) { if (n.type !== 'file') return; n.content.replace(/\r\n/g, '\n').split('\n').forEach(function (line, i) { if (re.test(line)) out.push({ __type: 'MatchInfo', Path: n.path, LineNumber: i + 1, Line: line, Filename: self.leafOf(n.path), __line: n.path + ':' + (i + 1) + ':' + line }); }); }); });
+      paths.forEach(function (p) { self.globNodes(p).forEach(searchNode); });
       return out;
     }
-    (input || []).forEach(function (s) { var t = toStr(s); if (re.test(t)) out.push({ __type: 'MatchInfo', Line: t, LineNumber: 1, __line: t }); });
+    (input || []).forEach(function (s0) {
+      if (s0 && (s0.__type === 'FileInfo') && s0.FullName) { var nd = self.node(s0.FullName); if (nd) { searchNode(nd); return; } }
+      var t = toStr(s0); if (re.test(t)) out.push({ __type: 'MatchInfo', Line: t, LineNumber: 1, Pattern: pat, Matches: matchesOf(t), __line: t });
+    });
     return out;
   });
   def('Tee-Object', 'Saves output to a file or variable and also passes it on.', function (b, input) {
@@ -2409,7 +2749,7 @@
   }, { app: true });
   def('Resolve-DnsName', 'Looks up a name in DNS and returns its IP address.', function (b) {
     var name = toStr(b.get('Name', 0)), ip = ipOf(name);
-    if (!ip) throw new PSError('Resolve-DnsName : ' + name + ' : DNS name does not exist');
+    if (!ip) { this.nonTerm('Resolve-DnsName : ' + name + ' : DNS name does not exist', { target: name }); return []; }
     return { __type: 'DnsRecord', Name: name.toUpperCase().replace(/(\.LAB\.LOCAL)?$/, '.lab.local').replace('.LAB.LOCAL', '.lab.local'), Type: 'A', TTL: 1200, Section: 'Answer', IPAddress: ip };
   });
   def('nslookup', 'Looks up a name in DNS (an older program; its output is text).', function (b) {
@@ -2632,6 +2972,360 @@
     throw new PSError('Read-Host waits for you to type an answer' + (b.has('Prompt') || b.pos.length ? ' to "' + toStr(b.get('Prompt', 0)) + '"' : '') + '. The practice console can\'t pause for input, so set the value directly instead, like $name = \'LAB-WEB01\'. On your lab VM, Read-Host works normally.', 'unsupported');
   });
 
+
+
+  // ---- code signing (Expert Day 5) ----
+  function sigHash(text) {
+    var h = 5381; for (var i = 0; i < text.length; i++) { h = ((h << 5) + h + text.charCodeAt(i)) >>> 0; }
+    return ('00000000' + h.toString(16).toUpperCase()).slice(-8);
+  }
+  var SIG_START = '# SIG # Begin signature block', SIG_END = '# SIG # End signature block';
+  function splitSig(content) {
+    var i = content.indexOf(SIG_START);
+    if (i < 0) return { body: content, sig: null };
+    var j = content.indexOf(SIG_END, i), block = content.substring(i, j < 0 ? content.length : j), m = /# MIIx([0-9A-F]{8})\|([0-9A-F]{40})/.exec(block);
+    var after = j < 0 ? '' : content.substring(j + SIG_END.length).replace(/^\r?\n/, '');
+    return { body: (content.substring(0, i) + after).replace(/\s*$/, '\n'), sig: m ? { hash: m[1], thumb: m[2] } : { hash: '', thumb: '' } };
+  }
+  Session.prototype.sigStatus = function (nd) {
+    var self = this, parts = splitSig(nd.content || '');
+    var base = { __type: 'Signature', SignerCertificate: null, TimeStamperCertificate: null, Path: nd.path };
+    if (!parts.sig) { base.Status = 'NotSigned'; base.StatusMessage = 'The file ' + nd.path + ' is not digitally signed.'; return base; }
+    var cert = (this.userCerts || []).filter(function (c) { return c.Thumbprint === parts.sig.thumb; })[0] || null;
+    base.SignerCertificate = cert;
+    if (sigHash(parts.body.replace(/\s*$/, '\n')) !== parts.sig.hash) { base.Status = 'HashMismatch'; base.StatusMessage = 'The contents of file ' + nd.path + ' might have been changed by an unauthorized user or process, because the hash of the file does not match the hash stored in the digital signature.'; return base; }
+    base.Status = 'Valid'; base.StatusMessage = 'Signature verified.'; base.TimeStamperCertificate = self.__ts ? cert : null;
+    return base;
+  };
+  DEFAULT_PROPS.Signature = ['SignerCertificate', 'Status', 'StatusMessage', 'Path'];
+  def('Get-AuthenticodeSignature', 'Shows whether a script is signed, and whether it has changed since it was signed.', function (b) {
+    var self = this, out = [];
+    toArr(b.get('FilePath', 0) || b.get('LiteralPath')).forEach(function (p) {
+      var ns = self.globNodes(p);
+      if (!ns.length) { self.nonTerm("Get-AuthenticodeSignature : Cannot find path '" + self.resolvePath(p) + "' because it does not exist."); return; }
+      ns.forEach(function (nd) { if (nd.type === 'file') { var st = self.sigStatus(nd); st.SignerCertificate = st.SignerCertificate ? st.SignerCertificate.Thumbprint : ''; out.push(st); } });
+    });
+    return out;
+  });
+  def('Set-AuthenticodeSignature', 'Signs a script with a code signing certificate.', function (b) {
+    var self = this, cert = b.get('Certificate', 1), out = [];
+    if (isArr(cert)) cert = cert[0];
+    if (!cert || cert.__type !== 'Cert') throw new PSError("Set-AuthenticodeSignature : Cannot bind argument to parameter 'Certificate' because it is null. Get one first: $cert = Get-ChildItem Cert:\\CurrentUser\\My -CodeSigningCert");
+    if (!cert.__codeSigning) throw new PSError('Set-AuthenticodeSignature : Cannot sign code. The specified certificate is not suitable for code signing.');
+    var ts = b.has('TimestampServer');
+    toArr(b.get('FilePath', 0)).forEach(function (p) {
+      var ns = self.globNodes(p);
+      if (!ns.length) { self.nonTerm("Set-AuthenticodeSignature : Cannot find path '" + self.resolvePath(p) + "' because it does not exist."); return; }
+      ns.forEach(function (nd) {
+        if (b.sw('WhatIf')) { self.emitText('What if: Performing the operation "Set-AuthenticodeSignature" on target "' + nd.path + '".'); return; }
+        var body = splitSig(nd.content || '').body.replace(/\s*$/, '\n');
+        nd.content = body + SIG_START + '\n# MIIx' + sigHash(body) + '|' + cert.Thumbprint + '\n# ' + (ts ? 'timestamped ' : '') + 'signature data (made up for the practice console)\n' + SIG_END + '\n';
+        nd.mtime = new Date();
+        var st = self.sigStatus(nd); st.SignerCertificate = cert.Thumbprint; out.push(st);
+      });
+    });
+    return out;
+  });
+
+  // ======================================================================
+  //  Functions you write yourself (Month 2 onward)
+  // ======================================================================
+  var COMMON_PARAMS = { verbose: 'Verbose', debug: 'Debug', whatif: 'WhatIf', confirm: 'Confirm', erroraction: 'ErrorAction', ea: 'ErrorAction',
+    errorvariable: 'ErrorVariable', ev: 'ErrorVariable', warningaction: 'WarningAction', wa: 'WarningAction', outvariable: 'OutVariable', ov: 'OutVariable',
+    informationaction: 'InformationAction', ia: 'InformationAction', pipelinevariable: 'PipelineVariable' };
+  function attrOf(p, name) { for (var i = 0; i < (p.attrs || []).length; i++) if (p.attrs[i].name === name) return p.attrs[i]; return null; }
+  function attrsOf(p, name) { return (p.attrs || []).filter(function (a) { return a.name === name; }); }
+  function isAdvanced(fn) { return fn.attrs.some(function (a) { return a.name === 'cmdletbinding'; }) || fn.params.some(function (p) { return !!attrOf(p, 'parameter'); }); }
+
+  Session.prototype.attrVal = function (at, key, posIndex) {
+    if (!at) return undefined;
+    if (at.named[key] !== undefined) return this.evalExpr(at.named[key]);
+    if (posIndex !== undefined && at.pos[posIndex] !== undefined) return this.evalExpr(at.pos[posIndex]);
+    return undefined;
+  };
+  Session.prototype.paramFlag = function (p, key, set) {
+    // true if any [Parameter()] on p sets key (for the parameter set in use, when given)
+    var self = this;
+    return attrsOf(p, 'parameter').some(function (a) {
+      if (set) { var ps = self.attrVal(a, 'parametersetname'); if (ps !== undefined && toStr(ps).toLowerCase() !== set.toLowerCase()) return false; }
+      return truthy(self.attrVal(a, key));
+    });
+  };
+  Session.prototype.paramSets = function (p) {
+    var self = this, sets = [];
+    attrsOf(p, 'parameter').forEach(function (a) { var ps = self.attrVal(a, 'parametersetname'); sets.push(ps === undefined ? '__AllParameterSets' : toStr(ps)); });
+    return sets.length ? sets : ['__AllParameterSets'];
+  };
+  Session.prototype.findFnParam = function (fn, given) {
+    var g = given.toLowerCase(), self = this, exact = null, pref = [];
+    fn.params.forEach(function (p) {
+      var names = [p.name.toLowerCase()];
+      attrsOf(p, 'alias').forEach(function (a) { a.pos.forEach(function (x) { toArr(self.evalExpr(x)).forEach(function (n) { names.push(toStr(n).toLowerCase()); }); }); });
+      if (names.indexOf(g) >= 0) exact = p;
+      else if (names.some(function (n) { return n.indexOf(g) === 0; })) pref.push(p);
+    });
+    if (exact) return exact;
+    if (pref.length === 1) return pref[0];
+    if (pref.length > 1) throw new PSError(fn.name + " : Parameter cannot be processed because the parameter name '" + given + "' is ambiguous. Possible matches include: " + pref.map(function (p) { return '-' + p.name; }).join(' ') + '.');
+    return null;
+  };
+  Session.prototype.checkParamValue = function (fn, p, val) {
+    var self = this, items = isArr(val) ? val : [val], label = "Cannot validate argument on parameter '" + p.name + "'. ";
+    var pre = fn.name + ' : ';
+    if (attrOf(p, 'validatenotnullorempty') && (val === null || val === '' || (isArr(val) && !val.length)))
+      throw new PSError(pre + label + 'The argument is null or empty. Provide an argument that is not null or empty, and then try the command again.');
+    if (attrOf(p, 'validatenotnull') && val === null)
+      throw new PSError(pre + label + 'The argument is null. Provide a valid value for the argument, and then try the command again.');
+    var vs = attrOf(p, 'validateset');
+    if (vs) {
+      var allowed = []; vs.pos.forEach(function (x) { toArr(self.evalExpr(x)).forEach(function (a) { allowed.push(toStr(a)); }); });
+      items.forEach(function (it) {
+        if (!allowed.some(function (a) { return a.toLowerCase() === toStr(it).toLowerCase(); }))
+          throw new PSError(pre + label + 'The argument "' + toStr(it) + '" does not belong to the set "' + allowed.join(',') + '" specified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again.');
+      });
+    }
+    var vr = attrOf(p, 'validaterange');
+    if (vr) {
+      var lo = this.evalExpr(vr.pos[0]), hi = this.evalExpr(vr.pos[1]);
+      items.forEach(function (it) {
+        if (Number(it) < Number(lo)) throw new PSError(pre + label + 'The ' + toStr(it) + ' argument is less than the minimum allowed range of ' + toStr(lo) + '. Supply an argument that is greater than or equal to ' + toStr(lo) + ' and then try the command again.');
+        if (Number(it) > Number(hi)) throw new PSError(pre + label + 'The ' + toStr(it) + ' argument is greater than the maximum allowed range of ' + toStr(hi) + '. Supply an argument that is less than or equal to ' + toStr(hi) + ' and then try the command again.');
+      });
+    }
+    var vc = attrOf(p, 'validatecount');
+    if (vc) {
+      var cmin = Number(this.evalExpr(vc.pos[0])), cmax = Number(this.evalExpr(vc.pos[1]));
+      if (items.length < cmin || items.length > cmax) throw new PSError(pre + label + 'The parameter requires at least ' + cmin + ' value(s) and no more than ' + cmax + ' value(s) - ' + items.length + ' value(s) were provided.');
+    }
+    var vl = attrOf(p, 'validatelength');
+    if (vl) {
+      var lmin = Number(this.evalExpr(vl.pos[0])), lmax = Number(this.evalExpr(vl.pos[1]));
+      items.forEach(function (it) {
+        var L = toStr(it).length;
+        if (L < lmin) throw new PSError(pre + label + 'The character length of the ' + L + ' argument is too short. Specify an argument with a length that is greater than or equal to "' + lmin + '", and then try the command again.');
+        if (L > lmax) throw new PSError(pre + label + 'The character length of the ' + L + ' argument is too long. Shorten the character length of the argument so it is fewer than or equal to "' + lmax + '" characters, and then try the command again.');
+      });
+    }
+    var vp = attrOf(p, 'validatepattern');
+    if (vp) {
+      var pat = toStr(this.evalExpr(vp.pos[0])), re;
+      try { re = new RegExp(pat, 'i'); } catch (rx) { throw new PSError('The ValidatePattern pattern "' + pat + '" is not a valid regular expression.'); }
+      items.forEach(function (it) {
+        if (!re.test(toStr(it))) throw new PSError(pre + label + 'The argument "' + toStr(it) + '" does not match the "' + pat + '" pattern. Supply an argument that matches "' + pat + '" and try the command again.');
+      });
+    }
+    var vsc = attrOf(p, 'validatescript');
+    if (vsc) {
+      var sb = this.evalExpr(vsc.pos[0]); sb.__text = ' ' + (vsc.pos[0].text || '...') + ' ';
+      items.forEach(function (it) {
+        var ok = false;
+        try { ok = truthy(unwrap(self.runBlockWith(sb, it))); }
+        catch (vx) { if (!(vx instanceof PSError)) throw vx; if (vx.thrown) throw new PSError(pre + label + vx.message); ok = false; }
+        if (!ok) throw new PSError(pre + label + 'The "' + (sb.__text || ' ... ') + '" validation script for the argument with value "' + toStr(it) + '" did not return a result of True. Determine why the validation script failed, and then try the command again.');
+      });
+    }
+  };
+  Session.prototype.castParam = function (fn, p, val) {
+    if (!p.type || /^switch$/i.test(p.type) || val === null) return val;
+    try {
+      if (/\[\]$/.test(p.type)) { var et = p.type.replace(/\[\]$/, ''), self = this; return toArr(val).map(function (x) { return self.cast(et, x); }); }
+      return this.cast(p.type, val);
+    } catch (cx) {
+      if (!(cx instanceof PSError)) throw cx;
+      var tn = { int: 'System.Int32', string: 'System.String', datetime: 'System.DateTime', bool: 'System.Boolean', double: 'System.Double' }[p.type.toLowerCase()] || p.type;
+      throw new PSError(fn.name + " : Cannot process argument transformation on parameter '" + p.name + "'. Cannot convert value \"" + toStr(val) + '" to type "' + tn + '". Error: "Input string was not in a correct format."');
+    }
+  };
+
+
+  Session.prototype.functionHelp = function (fn) {
+    var self = this, sets = {};
+    fn.params.forEach(function (p) { self.paramSets(p).forEach(function (s0) { sets[s0] = true; }); });
+    var names = Object.keys(sets).filter(function (x) { return x !== '__AllParameterSets'; });
+    if (!names.length) names = ['__AllParameterSets'];
+    var adv = isAdvanced(fn);
+    function syntax(set) {
+      var parts = [fn.name];
+      fn.params.forEach(function (p) {
+        var ss = self.paramSets(p);
+        if (ss.indexOf('__AllParameterSets') < 0 && ss.indexOf(set) < 0 && set !== '__AllParameterSets') return;
+        var t = p.type ? (/^switch$/i.test(p.type) ? '' : ' <' + p.type + '>') : ' <Object>';
+        var piece = '-' + p.name + t;
+        parts.push(self.paramFlag(p, 'mandatory', set === '__AllParameterSets' ? null : set) ? piece : '[' + piece + ']');
+      });
+      if (adv) parts.push('[<CommonParameters>]');
+      return '    ' + parts.join(' ');
+    }
+    var lines = ['', 'NAME', '    ' + fn.name, '', 'SYNTAX'];
+    names.forEach(function (st) { lines.push(syntax(st)); lines.push(''); });
+    lines.push('ALIASES', '    None', '', 'REMARKS', '    ' + fn.name + ' is a function defined in this session. Add comment-based help', '    (a <# .SYNOPSIS ... #> block inside the function) to give it a description and examples.');
+    return lines.join('\n');
+  };
+  Session.prototype.invokeFunction = function (fn, el, input) {
+    var self = this, adv = isAdvanced(fn);
+    if ((this.fnStack || []).length > 40) throw new PSError('The function ' + fn.name + ' called itself too many times, so the practice console stopped it.');
+    // ---- sort out the arguments ----
+    var bound = {}, common = {}, extra = [], posNodes = [];
+    el.args.forEach(function (a) {
+      if (a.name === null) { posNodes.push(a.value); return; }
+      var p = self.findFnParam(fn, a.name);
+      if (p) { bound[p.name.toLowerCase()] = { p: p, val: self.evalExpr(a.value), sw: a.value && a.value.t === 'bool' }; return; }
+      var cn = COMMON_PARAMS[a.name.toLowerCase()];
+      if (!cn) { for (var k in COMMON_PARAMS) if (k.length > 2 && k.indexOf(a.name.toLowerCase()) === 0) { cn = COMMON_PARAMS[k]; break; } }
+      if (cn && adv) { common[cn] = self.evalExpr(a.value); return; }
+      if (adv) throw new PSError(fn.name + " : A parameter cannot be found that matches parameter name '" + a.name + "'.");
+      extra.push('-' + a.name); if (!(a.value && a.value.t === 'bool')) extra.push(self.evalExpr(a.value));
+    });
+    // switch given with a value that the parser took as a switch: fine. Positional:
+    var positional = fn.params.filter(function (p) { return !(p.type && /^switch$/i.test(p.type)); });
+    // explicit Position= ordering if given
+    var withPos = positional.filter(function (p) { return attrsOf(p, 'parameter').some(function (a) { return a.named.position !== undefined; }); });
+    if (withPos.length) positional = withPos.sort(function (x, y) { return Number(self.attrVal(attrOf(x, 'parameter'), 'position')) - Number(self.attrVal(attrOf(y, 'parameter'), 'position')); });
+    else if (adv && fn.attrs.some(function (a) { return a.name === 'cmdletbinding' && a.named.positionalbinding && !truthy(self.evalExpr(a.named.positionalbinding)); })) positional = [];
+    posNodes.forEach(function (nd) {
+      var target = positional.filter(function (p) { return !bound[p.name.toLowerCase()]; })[0];
+      var v = self.evalExpr(nd);
+      if (target) bound[target.name.toLowerCase()] = { p: target, val: v };
+      else if (adv) throw new PSError(fn.name + " : A positional parameter cannot be found that accepts argument '" + toStr(v) + "'.");
+      else extra.push(v);
+    });
+
+    // ---- parameter set ----
+    var cb = fn.attrs.filter(function (a) { return a.name === 'cmdletbinding'; })[0];
+    var defaultSet = cb ? this.attrVal(cb, 'defaultparametersetname') : undefined;
+    var allSets = {};
+    fn.params.forEach(function (p) { self.paramSets(p).forEach(function (s0) { if (s0 !== '__AllParameterSets') allSets[s0] = true; }); });
+    var setNames = Object.keys(allSets), setName = '__AllParameterSets';
+    var pipeItemsPeek = input === null ? null : flat(input);
+    if (setNames.length) {
+      var cands = setNames.filter(function (sn) {
+        return Object.keys(bound).every(function (k) { var ss = self.paramSets(bound[k].p); return ss.indexOf('__AllParameterSets') >= 0 || ss.map(function (x) { return x.toLowerCase(); }).indexOf(sn.toLowerCase()) >= 0; });
+      });
+      if (cands.length > 1 && pipeItemsPeek && pipeItemsPeek.length) {
+        var byPipe = cands.filter(function (sn) { return fn.params.some(function (p) { return self.paramFlag(p, 'valuefrompipeline', sn) && !bound[p.name.toLowerCase()]; }); });
+        if (byPipe.length) cands = byPipe;
+      }
+      if (cands.length > 1) {
+        var specific = cands.filter(function (sn) { return Object.keys(bound).some(function (k) { return self.paramSets(bound[k].p).map(function (x) { return x.toLowerCase(); }).indexOf(sn.toLowerCase()) >= 0; }); });
+        if (specific.length) cands = specific;
+      }
+      if (cands.length === 1) setName = cands[0];
+      else if (cands.length > 1 && defaultSet !== undefined && cands.map(function (x) { return x.toLowerCase(); }).indexOf(toStr(defaultSet).toLowerCase()) >= 0) setName = toStr(defaultSet);
+      else if (cands.length > 1) setName = cands[0];
+      else throw new PSError(fn.name + ' : Parameter set cannot be resolved using the specified named parameters. One or more parameters issued cannot be used together or an insufficient number of parameters were provided.');
+    }
+    function inSet(p) { var ss = self.paramSets(p); return ss.indexOf('__AllParameterSets') >= 0 || ss.map(function (x) { return x.toLowerCase(); }).indexOf(setName.toLowerCase()) >= 0; }
+
+    // ---- validate and cast what was given ----
+    Object.keys(bound).forEach(function (k) {
+      var b = bound[k], p = b.p;
+      if (p.type && /^switch$/i.test(p.type)) { b.val = truthy(b.val); return; }
+      b.val = self.castParam(fn, p, b.val);
+      self.checkParamValue(fn, p, b.val);
+    });
+
+    // ---- new scope ----
+    var parentVars = this.vars;
+    if (!this.rootVars || !(this.fnStack && this.fnStack.length)) this.rootVars = this.vars;
+    var scope = Object.create(parentVars);
+    scope['_'] = null;
+    this.vars = scope;
+    this.fnStack = this.fnStack || [];
+    this.fnStack.push(fn.name);
+    if (common.Verbose !== undefined) scope['verbosepreference'] = truthy(common.Verbose) ? 'Continue' : 'SilentlyContinue';
+    if (common.Debug !== undefined && truthy(common.Debug)) scope['debugpreference'] = 'Continue';
+    if (common.WhatIf !== undefined) scope['whatifpreference'] = truthy(common.WhatIf);
+    if (common.ErrorAction !== undefined) scope['erroractionpreference'] = toStr(common.ErrorAction);
+    if (common.ErrorVariable !== undefined) { this.rootVars[toStr(common.ErrorVariable).replace(/^\+/, '').toLowerCase()] = []; }
+    var psb = newHash();
+    var supportsSP = cb && truthy(this.attrVal(cb, 'supportsshouldprocess'));
+    scope['pscmdlet'] = adv ? { __type: 'PSCmdlet', ParameterSetName: setName, MyInvocation: fn.name } : null;
+    scope['myinvocation'] = { __type: 'InvocationInfo', MyCommand: { __type: 'PSCustomObject', Name: fn.name, CommandType: 'Function' }, InvocationName: el.name, Line: this.currentLine || '' };
+    scope['args'] = extra;
+    void supportsSP;
+    var errBefore = this.errCount || 0;
+
+    function setParam(p, val) { scope[p.name.toLowerCase()] = val; }
+    function bindDefaults() {
+      fn.params.forEach(function (p) {
+        var k = p.name.toLowerCase();
+        if (bound[k]) { setParam(p, bound[k].val); var bk = p.name; psb.__data[k] = bound[k].val; psb.__keys[k] = bk; return; }
+        var dv = p.dflt ? self.evalExpr(p.dflt) : (p.type && /^switch$/i.test(p.type) ? false : null);
+        if (dv !== null && p.type && !/^switch$/i.test(p.type)) dv = self.castParam(fn, p, dv);
+        setParam(p, dv);
+      });
+      scope['psboundparameters'] = psb;
+    }
+    function checkMandatory(pipeBound) {
+      var missing = fn.params.filter(function (p) {
+        var k = p.name.toLowerCase();
+        return inSet(p) && self.paramFlag(p, 'mandatory', setName === '__AllParameterSets' ? null : setName) && !bound[k] && !(pipeBound && pipeBound[k]);
+      }).map(function (p) { return p.name; });
+      if (missing.length) throw new PSError(fn.name + ' : Cannot process command because of one or more missing mandatory parameters: ' + missing.join(' ') + '.' +
+        '\n(In a real PowerShell window, it would prompt you to type ' + (missing.length > 1 ? 'them' : 'it') + '. Here, add -' + missing[0] + ' and a value.)');
+    }
+    function runPart(stmts, item, hasItem) {
+      if (!stmts) return [];
+      var saved = scope['_'];
+      if (hasItem) scope['_'] = item;
+      try { return self.execBody(stmts); }
+      catch (rex) { if (rex instanceof ReturnSignal) return (rex.partial || []).concat(rex.value || []); throw rex; }
+      finally { if (hasItem) scope['_'] = saved; }
+    }
+
+    var out = [];
+    try {
+      bindDefaults();
+      var items = input === null ? null : flat(input);
+      var pipeParams = fn.params.filter(function (p) { return inSet(p) && !bound[p.name.toLowerCase()] && self.paramFlag(p, 'valuefrompipeline', setName === '__AllParameterSets' ? null : setName); });
+      var propParams = fn.params.filter(function (p) { return inSet(p) && !bound[p.name.toLowerCase()] && self.paramFlag(p, 'valuefrompipelinebypropertyname', setName === '__AllParameterSets' ? null : setName); });
+      if (items && items.length && !pipeParams.length && !propParams.length && adv && !fn.blocks)
+        ; // advanced function without pipeline parameters: input is ignored, like PowerShell (with an error); keep it simple
+      var blocks = fn.blocks || { end: fn.body };
+      if (fn.filter) blocks = { process: fn.body };
+      if (!items || !items.length) {
+        checkMandatory(null);
+        scope['input'] = [];
+        out = out.concat(runPart(blocks.begin)).concat(runPart(blocks.process, null, false)).concat(runPart(blocks.end));
+      } else {
+        out = out.concat(runPart(blocks.begin));
+        scope['input'] = items;
+        if (blocks.process) {
+          items.forEach(function (it) {
+            var pb = {};
+            pipeParams.forEach(function (p) { var v = self.castParam(fn, p, it); self.checkParamValue(fn, p, v); setParam(p, v); pb[p.name.toLowerCase()] = true; });
+            propParams.forEach(function (p) {
+              if (pb[p.name.toLowerCase()]) return;
+              var names = [p.name]; attrsOf(p, 'alias').forEach(function (a) { a.pos.forEach(function (x) { toArr(self.evalExpr(x)).forEach(function (n) { names.push(toStr(n)); }); }); });
+              for (var ni = 0; ni < names.length; ni++) {
+                var pv = isObj(it) ? getProp(it, names[ni]) : undefined;
+                if (pv !== undefined && pv !== null) { pv = self.castParam(fn, p, pv); self.checkParamValue(fn, p, pv); setParam(p, pv); pb[p.name.toLowerCase()] = true; break; }
+              }
+            });
+            checkMandatory(pb);
+            out = out.concat(runPart(blocks.process, it, true));
+          });
+        } else {
+          var last = items[items.length - 1];
+          pipeParams.forEach(function (p) { setParam(p, self.castParam(fn, p, last)); });
+          checkMandatory(pipeParams.reduce(function (acc, p) { acc[p.name.toLowerCase()] = true; return acc; }, {}));
+        }
+        out = out.concat(runPart(blocks.end));
+      }
+    } catch (fx) {
+      if (fx instanceof PSError) fx.partial = out.concat(fx.partial || []);
+      throw fx;
+    } finally {
+      this.vars = parentVars;
+      this.fnStack.pop();
+      if (common.ErrorVariable !== undefined) {
+        var evn = toStr(common.ErrorVariable).replace(/^\+/, '').toLowerCase(), newErrs = this.vars['error'].slice(0, (this.errCount || 0) - errBefore);
+        (this.rootVars || this.vars)[evn] = newErrs;
+      }
+    }
+    return out;
+  };
+
   // ======================================================================
   //  Public API
   // ======================================================================
@@ -2642,15 +3336,33 @@
     var stmts;
     try { stmts = new Parser(tokenize(code)).parseProgram(); }
     catch (e) { if (e instanceof PSError) { this.emitText(e.message, e.kind === 'unsupported' ? 'note' : 'err'); return this.out; } throw e; }
+    this.currentLine = trimmed.split('\n')[0];
+    // A script pasted whole, starting with [CmdletBinding()] or param(): run it the way a .ps1 runs,
+    // so $PSCmdlet, -WhatIf support and parameter defaults all work.
+    var lead = 0, sattrs = [];
+    while (lead < stmts.length && stmts[lead].t === 'cmdletbinding') { sattrs = sattrs.concat(stmts[lead].attrs); lead++; }
+    if (lead < stmts.length && stmts[lead].t === 'param' && (sattrs.length || stmts[lead].params.some(function (p) { return p.attrs && p.attrs.length; }))) {
+      var sfn = { t: 'funcdef', name: 'Script', attrs: sattrs, params: stmts[lead].params, body: stmts.slice(lead + 1), blocks: null, script: true };
+      stmts = [{ t: '__script', fn: sfn }];
+    }
     for (var i = 0; i < stmts.length; i++) {
       try {
+        var before0 = this.errCount || 0;
         var vals = this.execStmtCollect(stmts[i]);
+        if (stmts[i].t === 'pipe' && stmts[i].elems.length) this.lastOk = (this.errCount || 0) === before0;
         var self = this;
         formatValues(this, vals).forEach(function (l) { self.out.push(l); });
       } catch (e2) {
-        if (e2 instanceof ReturnSignal) { var me = this; formatValues(this, e2.value || []).forEach(function (l) { me.out.push(l); }); break; }
+        if (e2 instanceof ReturnSignal) { var me = this; formatValues(this, (e2.partial || []).concat(e2.value || [])).forEach(function (l) { me.out.push(l); }); break; }
         if (e2 instanceof BreakSignal || e2 instanceof ContinueSignal) break;
-        if (e2 instanceof PSError) { this.emitText(e2.message, e2.kind === 'unsupported' ? 'note' : 'err'); if (e2.kind === 'unsupported') break; continue; }
+        if (e2 instanceof PSError) {
+          var me2 = this;
+          if (e2.partial && e2.partial.length) formatValues(this, e2.partial).forEach(function (l) { me2.out.push(l); });
+          if (e2.kind !== 'unsupported' && !e2.recorded) this.vars['error'].unshift(this.makeErrorRecord(e2.message, { thrown: e2.thrown }));
+          this.lastOk = false;
+          this.emitText(e2.message, e2.kind === 'unsupported' ? 'note' : 'err');
+          if (e2.kind === 'unsupported') break; continue;
+        }
         this.emitText('The practice console hit a problem running this line: ' + (e2 && e2.message ? e2.message : e2), 'err');
         break;
       }

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 3: Reading and explaining scripts · PowerShell Academy</title>
+<meta name="description" content="Session 3: Reading and explaining scripts">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>AI course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>What AI is good and bad at</a></li><li><a href="day-02.html"><span class="day">2</span>Rules first: what never goes in</a></li><li><a href="day-03.html" class="current" aria-current="page"><span class="day">3</span>Reading and explaining scripts</a></li><li><a href="day-04.html"><span class="day">4</span>Writing scripts with AI</a></li><li><a href="day-05.html"><span class="day">5</span>Documentation and Redmine notes</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Troubleshooting</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Building the habit</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">AI</a> &rsaquo; Session 3</div>
+<h1 id="session-3-reading-and-explaining-scripts">Session 3: Reading and explaining scripts</h1>
+<p><strong>Goal:</strong> use an assistant as a study partner: get a script explained line by line, ask good follow-up questions, and check the explanation against what the code really does.</p>
+<p><strong>Time:</strong> about 35 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-best-first-use-of-ai-for-admins">The best first use of AI for admins</h3>
+<p>Reading scripts is where an assistant helps most and risks least. You're not running anything it wrote. You're asking it to explain something you already have, and you can check every claim against the code and against <code>Get-Help</code>.</p>
+<p>It's also how the PowerShell courses stick. When a script uses something you haven't met yet, ask.</p>
+<h3 id="ask-for-the-explanation-you-need">Ask for the explanation you need</h3>
+<p>Vague questions get vague answers. Say what you want, at what depth, for whom:</p>
+<div class="language-text highlight"><pre><span></span><code>Explain this PowerShell script line by line for someone who has done a month of
+PowerShell. For each line, say what it does and why it might be written that way.
+Point out anything that changes the system, and anything that could fail.
+
+&lt;sanitized script here&gt;
+</code></pre></div>
+<p>Good follow-ups:</p>
+<ul>
+<li><em>"What does <code>$using:</code> mean on line 14?"</em></li>
+<li><em>"Why is there a <code>-ErrorAction Stop</code> here but not there?"</em></li>
+<li><em>"Rewrite line 20 without the aliases so I can read it."</em></li>
+<li><em>"What happens if the server list is empty?"</em></li>
+<li><em>"Which lines would I need to change to run this against a different folder?"</em></li>
+</ul>
+<h3 id="check-the-explanation">Check the explanation</h3>
+<p>The explanation can be wrong, especially about details. Three quick checks:</p>
+<ol>
+<li><strong>Compare with the comments.</strong> If the script has good comments, they're a second opinion written by a person who knew what they meant.</li>
+<li><strong>Check every cmdlet and parameter it mentions</strong> with <code>Get-Help</code>. "This parameter makes it recursive" is easy to verify.</li>
+<li><strong>Run the read-only parts in the lab</strong> and see if the output matches what the explanation said.</li>
+</ol>
+<p>When the explanation and the code disagree, the code wins. Ask the assistant about the disagreement: it's usually where you learn the most.</p>
+<h3 id="reading-other-peoples-style">Reading other people's style</h3>
+<p>Assistants are good at translating style. Paste a dense one-liner full of aliases and ask for it in full: <code>gci -r | ? {$_.Length -gt 1mb} | % {$_.FullName}</code> becomes the readable <code>Get-ChildItem -Recurse | Where-Object ...</code> version. That's exactly the skill the "Same command, different spelling" boxes build, with a helper.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Sanitize before you paste (Session 2). A script often holds more real detail than you notice: server names in comments, paths, account names, sometimes a password someone left in. Read it first.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Check an explanation an assistant gave. Suppose it said: <em>"<code>-Filter</code> and <code>Where-Object</code> do the same thing here, but <code>-Filter</code> is faster because the file system does the filtering."</em> Check it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Help</span> <span class="n">-Name</span> <span class="nb">Get-ChildItem</span> <span class="n">-Parameter</span> <span class="k">Filter</span>
+<span class="nb">Measure-Command</span> <span class="p">{</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Windows</span> <span class="n">-Recurse</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">log</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">}</span>
+<span class="nb">Measure-Command</span> <span class="p">{</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Windows</span> <span class="n">-Recurse</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Extension</span> <span class="o">-eq</span> <span class="s1">'.log'</span> <span class="p">}</span>
+</code></pre></div>
+<h2 id="exercise">Exercise</h2>
+<ol>
+<li>Take a script from PowerShell Month 1 (the Day 17 or Day 20 example works well). It already uses made-up names.</li>
+<li>Ask your approved assistant to explain it line by line, at your level.</li>
+<li>Compare its explanation with the comments in the script. Mark every place they agree, and every place they don't.</li>
+<li>Check two cmdlets or parameters it mentioned with <code>Get-Help</code>.</li>
+<li>Ask it one "what happens if" question (an empty list, a server that doesn't answer) and check the answer by running the read-only part in the lab.</li>
+<li>Ask it to rewrite one aliased one-liner from the Beginner course in full. Is the full version right?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why is explaining scripts a low-risk use of AI?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>You're not running anything it wrote, and every claim can be checked against the code, the comments and <code>Get-Help</code>.</p>
+</details>
+</li>
+<li>
+<p>When the explanation and the code disagree, which wins?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The code. Then ask about the disagreement, because it's usually where you learn something.</p>
+</details>
+</li>
+<li>
+<p>What should a good request for an explanation include?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>What you want explained, at what depth, for what level of reader, and what to point out (changes to the system, things that could fail).</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-02.html"><small>&larr; Previous</small>Session 2: Rules first: what never goes in</a><a class="next" href="day-04.html"><small>Next &rarr;</small>Session 4: Writing scripts with AI</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

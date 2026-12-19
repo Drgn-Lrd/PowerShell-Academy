@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 4: Writing scripts with AI · PowerShell Academy</title>
+<meta name="description" content="Session 4: Writing scripts with AI">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>AI course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>What AI is good and bad at</a></li><li><a href="day-02.html"><span class="day">2</span>Rules first: what never goes in</a></li><li><a href="day-03.html"><span class="day">3</span>Reading and explaining scripts</a></li><li><a href="day-04.html" class="current" aria-current="page"><span class="day">4</span>Writing scripts with AI</a></li><li><a href="day-05.html"><span class="day">5</span>Documentation and Redmine notes</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Troubleshooting</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Building the habit</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">AI</a> &rsaquo; Session 4</div>
+<h1 id="session-4-writing-scripts-with-ai">Session 4: Writing scripts with AI</h1>
+<p><strong>Goal:</strong> describe a script clearly enough that the first draft is close, then review it, test it in the lab and run it with <code>-WhatIf</code> before it ever touches a real server. The draft is the assistant's; the script you run is yours.</p>
+<p><strong>Time:</strong> about 45 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="describe-the-job-like-a-ticket">Describe the job like a ticket</h3>
+<p>The clearer the request, the better the draft. Write it the way you'd write a good ticket for a colleague:</p>
+<div class="language-text highlight"><pre><span></span><code>Write a Windows PowerShell 5.1 script that:
+- reads server names from a text file, one per line (path is a parameter)
+- for each server, gets the certificates in Cert:\LocalMachine\My that expire
+  within N days (N is a parameter, default 60, between 1 and 365)
+- outputs one object per certificate: server, subject, thumbprint, days left
+- reports servers that don't answer, by name, instead of skipping them
+- is read-only: it must not change anything
+- uses full cmdlet names, no aliases, and has comment-based help
+</code></pre></div>
+<p>That request names the <strong>version</strong> (5.1, not 7), the <strong>inputs</strong> and their limits, the <strong>output</strong>, what to do on <strong>failure</strong>, the <strong>safety</strong> rule, and the <strong>style</strong>. Each one you leave out is a guess the assistant makes for you.</p>
+<p>For a script that <strong>changes</strong> something, add: <em>"Support -WhatIf and -Confirm with SupportsShouldProcess, and back up anything before changing it."</em></p>
+<h3 id="the-draft-is-yours-now">The draft is yours now</h3>
+<p>Whatever the assistant writes, <strong>you</strong> are the one who runs it, signs it and answers for it. So review it as if a new colleague wrote it:</p>
+<ol>
+<li><strong>Read every line.</strong> If you can't explain a line, ask (Session 3) or remove it.</li>
+<li><strong>Check every cmdlet and parameter</strong> exists in 5.1 (<code>Get-Command</code>, <code>Get-Help</code>). Made-up parameters are the most common mistake.</li>
+<li><strong>Check the safety rules</strong> you asked for are really there: <code>-WhatIf</code> support, no deletes outside the path, no hard-coded credentials.</li>
+<li><strong>Check the edge cases:</strong> an empty list, a server that's down, a file that's missing, a value at the limit.</li>
+<li><strong>Run it in the lab</strong>, read-only parts first, changes with <code>-WhatIf</code> first.</li>
+</ol>
+<p>The Expert course's review checklist (Month 3) is the full version of this list.</p>
+<h3 id="improve-it-by-asking-not-by-accepting">Improve it by asking, not by accepting</h3>
+<p>When something's wrong, say what and ask for a fix: <em>"Line 18 uses Get-CimInstance with a parameter that doesn't exist in 5.1. Fix it, and keep everything else the same."</em> Then check the fix the same way. Don't paste error messages from real servers without sanitizing them (Session 2).</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Never run AI-written code on a production server without reading and testing it first, and never give it more rights than it needs. A draft that "looks right" and deletes from the wrong path is the classic failure. Read it, run it in the lab, run it with <code>-WhatIf</code>, then decide.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Here's a draft an assistant might write for "list stopped automatic services". It has two problems. Run it, then check it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">StartType</span> <span class="o">-eq</span> <span class="s1">'Automatic'</span> <span class="o">-and</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Stopped'</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">DisplayName</span><span class="p">,</span> <span class="n">Status</span><span class="p">,</span> <span class="n">StartType</span>
+<span class="nb">Get-Help</span> <span class="n">-Name</span> <span class="nb">Get-Service</span> <span class="n">-Parameter</span> <span class="n">StartupType</span>
+<span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span> <span class="p">|</span> <span class="nb">Get-Member</span> <span class="n">-Name</span> <span class="n">StartType</span>
+</code></pre></div>
+<p>The first command works. But suppose the draft had used <code>Get-Service -StartupType Automatic</code>: the help check above shows <code>Get-Service</code> has no such parameter, even though <code>Set-Service</code> does. That's the kind of mix-up to catch before running anything.</p>
+<h2 id="exercise">Exercise</h2>
+<ol>
+<li>Write a request for a small <strong>read-only</strong> report script, using the template in the reading: server list from a file, one check per server, one object per result, failures reported by name.</li>
+<li>Ask your approved assistant for the script.</li>
+<li>Review it with the five steps. Write down every problem you find, even small ones.</li>
+<li>Ask for fixes to the problems, one message at a time, and check each fix.</li>
+<li>Run it in the lab against the lab server list. Does it report the server that doesn't answer?</li>
+<li>Compare the final script with the Month 2 lessons: does it use parameters with validation, <code>[CmdletBinding()]</code>, and <code>Write-Verbose</code>? If not, add them yourself.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Name four things a good script request should state.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any four of: the PowerShell version, the inputs and their limits, the output, what to do on failure, the safety rules (read-only or -WhatIf), the style (full names, help).</p>
+</details>
+</li>
+<li>
+<p>Who is responsible for a script an assistant drafted?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>You are: the person who reviews it, runs it and signs it.</p>
+</details>
+</li>
+<li>
+<p>What's the most common mistake in AI-written PowerShell, and how do you catch it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Made-up cmdlets or parameters, or ones from a different version. <code>Get-Command</code> and <code>Get-Help -Parameter</code> catch them.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-03.html"><small>&larr; Previous</small>Session 3: Reading and explaining scripts</a><a class="next" href="day-05.html"><small>Next &rarr;</small>Session 5: Documentation and Redmine notes</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

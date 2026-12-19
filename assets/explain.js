@@ -315,6 +315,7 @@
       case 'clear-host': return 'Clears the screen.';
       case 'get-alias': return P('Definition') !== undefined ? 'Lists the aliases for ' + txt(P('Definition')) + '.' : P('Name') !== undefined ? 'Shows which command the alias ' + txt(P('Name')) + ' runs.' : 'Lists every alias.';
     }
+    if (session && session.functions && session.functions[lc]) return 'Runs ' + b.cmd + ', a function defined in this session' + (idx > 0 ? ', with the objects from the pipeline as its input' : '') + '.';
     if (b.ref) return b.ref.desc;
     if (sim().unsupported && sim().unsupported.indexOf(lc) >= 0) return b.cmd + ' works on a real machine, but this practice console does not run it. Try it on your lab VM.';
     if (sim().hasCommand && sim().hasCommand(lc)) return 'Runs ' + b.cmd + '.';
@@ -341,6 +342,9 @@
     if (/^\.[A-Z]{3,}/.test(first[0] || '')) return { lines: ['A comment-based help keyword (' + first[0] + '). It belongs inside a <# #> block at the top of a script or function, where Get-Help reads it.'], notes: notes };
     var kwm = /^(param|if|foreach|for|while|switch|function|try|do|else|elseif|return)(?![\w-])/i.exec(first[0] || '');
     var kw = kwm ? kwm[1].toLowerCase() : (first[0] || '').toLowerCase();
+    if (first[0] === '.' && first[1]) {
+      return { lines: ['Dot-sources the script ' + unquote(first[1]) + ': runs it in this scope, so the functions and variables it makes are still there when it ends. Run by its path alone, a script forgets them.'], notes: notes };
+    }
     if (/\.ps1$/i.test(first[0]) || /^\.\\/.test(first[0]) || (first[0] === '&' && first[1])) {
       var script = first[0] === '&' ? first[1] : first[0];
       return { lines: ['Runs the script ' + unquote(script) + (first.length > (first[0] === '&' ? 2 : 1) ? ', passing it the values after its name' : '') + '. A script runs top to bottom, like typing each line yourself.'], notes: notes };
@@ -574,7 +578,7 @@
     return t.toLowerCase().replace(/\\$/, '').replace(/,\s+/g, ',');
   }
 
-  function firstWord(words) { return words[0] === '&' ? words.slice(1) : words; }
+  function firstWord(words) { return (words[0] === '&' || (words[0] === '.' && words.length > 1)) ? words.slice(1) : words; }
 
   function canonElem(words, session) {
     words = firstWord(words);
@@ -688,8 +692,11 @@
     var perr = sim().parseCheck ? sim().parseCheck(code) : null;
     if (perr) return { kind: 'syntax', message: perr };
     var cs = commandsIn(code);
+    var defined = {};
+    (code.match(/\b(?:function|filter)\s+([\w-]+)/gi) || []).forEach(function (m) { defined[m.replace(/^\w+\s+/, '').toLowerCase()] = true; });
+    if (session && session.functions) Object.keys(session.functions).forEach(function (k) { defined[k] = true; });
     for (var i = 0; i < cs.length; i++) {
-      if (cs[i].full !== 'script' && !knownCommand(cs[i].typed)) {
+      if (cs[i].full !== 'script' && !defined[String(cs[i].typed).toLowerCase()] && !knownCommand(cs[i].typed)) {
         return { kind: 'unknown', name: cs[i].typed, suggestion: closest(cs[i].typed) };
       }
     }
@@ -701,6 +708,8 @@
       var rt = resolvedText(code);
       matched = step.require.every(function (r) { return new RegExp(r, 'i').test(rt); });
     }
+    if (matched && /^\s*\.\s/.test(step.cmd) && !/^\s*\.\s/.test(code))
+      return { kind: 'close', message: 'Right script, but this step dot-sources it. Put a dot and a space in front (. ' + unquote(commandsIn(step.cmd)[0].typed) + ') so the functions it defines are still there when it ends.' };
     if (matched && step.aliases) {
       var expected = commandsIn(step.cmd)[0], got = cs[0];
       if (got && expected && got.typed.toLowerCase() !== expected.typed.toLowerCase())

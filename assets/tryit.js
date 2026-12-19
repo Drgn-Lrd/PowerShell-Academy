@@ -44,9 +44,17 @@
     return !q && depth <= 0 && !/[|`]$/.test(t);
   }
 
+  // A lesson page can carry the example scripts its Try it blocks run.
+  function pageSessionOpts() {
+    var pf = document.getElementById('page-files');
+    if (!pf) return null;
+    try { return { files: JSON.parse(pf.textContent) }; } catch (e) { return null; }
+  }
+
   function buildWorkbench(opts) {
     opts = opts || {};
     var holder = opts.shared ? shared : { session: null };
+    if (opts.shared && !opts.sessionOpts) opts.sessionOpts = pageSessionOpts();
     if (!holder.session) holder.session = window.PSSim.createSession(opts.sessionOpts);
     var plan = opts.plan || null;
     var initial = opts.code || '';
@@ -773,6 +781,7 @@
       var text = code.textContent;
       // Skip snippets that aren't runnable code: help-block fragments and console transcripts.
       if (/^\s*\.[A-Z]{3,}/.test(text) || /^\s*(\[[^\]]+\]: )?PS [A-Z]:\\[^>]*>/m.test(text)) return;
+      if (block.classList.contains('no-try')) return;
       var b = btn('tryit-open-btn', 'Try it yourself \u203A');
       b.addEventListener('click', function () { openOverlay(code.textContent.replace(/\n$/, '')); });
       block.parentNode.insertBefore(b, block.nextSibling);
@@ -790,6 +799,10 @@
       if (pj) {
         try { plan = JSON.parse(pj.textContent); } catch (e) { plan = null; }
         if (plan) sessionOpts = { user: plan.user, cwd: plan.start, files: plan.files };
+      }
+      var sj = host.querySelector('script.wb-session');
+      if (!plan && sj) {
+        try { var so = JSON.parse(sj.textContent); sessionOpts = { user: so.user, cwd: so.start, files: so.files }; } catch (e2) { sessionOpts = null; }
       }
       var wb = buildWorkbench({
         guide: guide, guideLabel: host.getAttribute('data-guide-label') || 'Lab steps',

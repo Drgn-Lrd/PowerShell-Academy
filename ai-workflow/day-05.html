@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 5: Documentation and Redmine notes · PowerShell Academy</title>
+<meta name="description" content="Session 5: Documentation and Redmine notes">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>AI course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>What AI is good and bad at</a></li><li><a href="day-02.html"><span class="day">2</span>Rules first: what never goes in</a></li><li><a href="day-03.html"><span class="day">3</span>Reading and explaining scripts</a></li><li><a href="day-04.html"><span class="day">4</span>Writing scripts with AI</a></li><li><a href="day-05.html" class="current" aria-current="page"><span class="day">5</span>Documentation and Redmine notes</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Troubleshooting</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Building the habit</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">AI</a> &rsaquo; Session 5</div>
+<h1 id="session-5-documentation-and-redmine-notes">Session 5: Documentation and Redmine notes</h1>
+<p><strong>Goal:</strong> turn your rough notes into clear ticket notes, close-out summaries and how-to pages, quickly, while keeping the exact server names and facts yours.</p>
+<p><strong>Time:</strong> about 35 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="writing-is-where-ai-saves-the-most-admin-time">Writing is where AI saves the most admin time</h3>
+<p>After a long change, the notes are scattered: a few lines in a text file, a transcript, some command output. Turning them into a clear ticket note takes time, and that's exactly when people write "done" and move on. An assistant is very good at the turning-into-prose part. You stay responsible for the facts.</p>
+<h3 id="what-you-write-and-what-it-writes">What you write, and what it writes</h3>
+<table>
+<thead>
+<tr>
+<th>You write (always)</th>
+<th>It can draft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The exact server names, from your own list</td>
+<td>The wording around them</td>
+</tr>
+<tr>
+<td>What was actually done and found</td>
+<td>A clear order and structure</td>
+</tr>
+<tr>
+<td>The real results and error text</td>
+<td>A short summary at the top</td>
+</tr>
+<tr>
+<td>What's still left, and who has it</td>
+<td>A friendlier version for a non-technical reader</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The server list comes from you, never from the assistant.</strong> It will happily write "applied to all web servers" when your notes listed four names; that's exactly the vague wording the Sysadmin course trains out. Put the names in yourself, from your checklist (Sysadmin Day 3).</p>
+<h3 id="a-good-request">A good request</h3>
+<p>Sanitize first (Session 2), using placeholders for servers. Then:</p>
+<div class="language-text highlight"><pre><span></span><code>Turn these rough notes into a Redmine close-out note. Keep it short.
+Structure: one-line summary, then What was done, Result per server, Follow-up.
+Keep the placeholders SERVER01..SERVER04 exactly as they are, one per line,
+with the result I gave for each. Don't add anything that isn't in my notes.
+
+Notes:
+10:40 started, cert renewal per change 1234
+SERVER01 bound new cert ok, 200
+SERVER02 ok 200
+SERVER03 bind failed - old cert still served, private key perms? fixed, rebound, 200 at 11:20
+SERVER04 not reached, offline for hardware, reassigned to J
+</code></pre></div>
+<p><em>"Don't add anything that isn't in my notes"</em> matters: assistants like to fill gaps with plausible detail. Then swap the placeholders back for the real names yourself, and check every line against what really happened.</p>
+<h3 id="other-writing-it-helps-with">Other writing it helps with</h3>
+<ul>
+<li><strong>Runbooks and how-to pages</strong> (Sysadmin Day 5): give it your steps and the ticket history, ask for symptoms, cause, steps and a check.</li>
+<li><strong>Change summaries</strong> for a manager or a change board: same facts, shorter, less jargon.</li>
+<li><strong>Commit messages and script comments</strong>: describe what changed and why.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Never paste a whole ticket, transcript or log without sanitizing it: they're full of real names, addresses and sometimes secrets. And never let an assistant invent or "tidy" the server list: a list it wrote can't be trusted as a record of what was done.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Before asking for a write-up, pull your facts together in one place. This gathers a result per server from a check, as text you can paste into your notes:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span>
+<span class="nv">$lines</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$s</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$ok</span> <span class="p">=</span> <span class="nb">Test-Connection</span> <span class="n">-ComputerName</span> <span class="nv">$s</span> <span class="n">-Count</span> <span class="n">1</span> <span class="n">-Quiet</span>
+    <span class="nv">$result</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$ok</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'reached'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'NOT reached'</span> <span class="p">}</span>
+    <span class="s2">"$s $result"</span>
+<span class="p">}</span>
+<span class="nv">$lines</span>
+</code></pre></div>
+<p>Those lines are your facts. The assistant can make the note around them read well; the lines themselves stay exactly as the check produced them.</p>
+<h2 id="exercise">Exercise</h2>
+<ol>
+<li>Write rough notes for a pretend change on the four lab servers (or use the notes in the reading).</li>
+<li>Sanitize them: placeholders for servers and anything else real.</li>
+<li>Ask your approved assistant for a close-out note with the structure in the reading, keeping the placeholders exactly.</li>
+<li>Check the draft line by line against your notes. Did it add anything that wasn't there? Did it merge or drop any server?</li>
+<li>Put the real names back from your own list, then post the note to a lab Redmine issue.</li>
+<li>Ask for a three-line version of the same note for a manager. What did it leave out, and is that OK for that reader?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What should always come from you, never from the assistant?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The exact server names and the real facts: what was done, the results, the errors, and what's still open.</p>
+</details>
+</li>
+<li>
+<p>Why add "don't add anything that isn't in my notes" to the request?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Assistants fill gaps with plausible detail. A ticket note must only contain what really happened.</p>
+</details>
+</li>
+<li>
+<p>What do you check before posting an AI-drafted note?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Every line against your own notes, every server name against your checklist, and that nothing was added, merged or dropped.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-04.html"><small>&larr; Previous</small>Session 4: Writing scripts with AI</a><a class="next" href="index.html#tour-6"><small>Coming next &rarr;</small>Session 6 is planned: see what&rsquo;s coming</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

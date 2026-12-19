@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 1: What AI is good and bad at · PowerShell Academy</title>
+<meta name="description" content="Session 1: What AI is good and bad at">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><a href="../powershell-1/index.html">Beginner course</a><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>AI course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html" class="current" aria-current="page"><span class="day">1</span>What AI is good and bad at</a></li><li><a href="day-02.html"><span class="day">2</span>Rules first: what never goes in</a></li><li><a href="day-03.html"><span class="day">3</span>Reading and explaining scripts</a></li><li><a href="day-04.html"><span class="day">4</span>Writing scripts with AI</a></li><li><a href="day-05.html"><span class="day">5</span>Documentation and Redmine notes</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Troubleshooting</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Building the habit</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">AI</a> &rsaquo; Session 1</div>
+<h1 id="session-1-what-ai-is-good-and-bad-at">Session 1: What AI is good and bad at</h1>
+<p><strong>Goal:</strong> know where an AI assistant saves you real time, where it fails, and the one habit that keeps its mistakes out of your work: check before you trust.</p>
+<p><strong>Time:</strong> about 30 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="what-an-assistant-is">What an assistant is</h3>
+<p>An AI assistant is a program that writes text by predicting what's likely to come next, based on a huge amount of text it learned from. That makes it very good at producing text that <em>sounds</em> right. Most of the time, it also <em>is</em> right. Sometimes it isn't, and it sounds exactly as confident either way.</p>
+<p>Everything in this course follows from that one fact.</p>
+<h3 id="where-it-saves-real-time">Where it saves real time</h3>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Why it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Explaining code</strong></td>
+<td>"What does this line do?" is answered in seconds, in plain words, at whatever depth you ask for.</td>
+</tr>
+<tr>
+<td><strong>First drafts</strong></td>
+<td>A script outline, a ticket note, an email: a draft to edit is faster than a blank page.</td>
+</tr>
+<tr>
+<td><strong>Summaries</strong></td>
+<td>A long log, a vendor's release notes, a thread of emails, cut down to what matters.</td>
+</tr>
+<tr>
+<td><strong>Rewording</strong></td>
+<td>Making a rough note clear, shorter, or friendlier for a different reader.</td>
+</tr>
+<tr>
+<td><strong>Ideas and checklists</strong></td>
+<td>"What should I check before changing a certificate on IIS?" gives you a list to compare with your own.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="where-it-fails">Where it fails</h3>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>What it looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Made-up commands and parameters</strong></td>
+<td><code>Get-IISCertificateBinding -Expired</code> looks like a real cmdlet and isn't. A real cmdlet with a parameter it doesn't have is even easier to miss.</td>
+</tr>
+<tr>
+<td><strong>Outdated facts</strong></td>
+<td>It learned from text up to a date. Newer versions, changed defaults and new security advice may be missing.</td>
+</tr>
+<tr>
+<td><strong>Confident wrong answers</strong></td>
+<td>No warning sign, no hesitation. The wrong answer reads just like the right one.</td>
+</tr>
+<tr>
+<td><strong>Your environment</strong></td>
+<td>It doesn't know your servers, your policies, your naming or your history, unless you tell it, and Session 2 limits what you may tell it.</td>
+</tr>
+<tr>
+<td><strong>Context it was never given</strong></td>
+<td>Ask a vague question, get a generic answer that may not fit your situation at all.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="check-before-you-trust">Check before you trust</h3>
+<p>The habit that makes AI safe to use: <strong>treat every answer as a draft from a fast, well-read colleague who has never seen your environment and sometimes makes things up.</strong> You'd check that colleague's work. Check the assistant's.</p>
+<p>For PowerShell, checking is quick, because PowerShell documents itself:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Command</span> <span class="n">-Name</span> <span class="nb">Get-NetIPAddress</span>
+<span class="nb">Get-Help</span> <span class="n">-Name</span> <span class="nb">Get-NetIPAddress</span> <span class="n">-Parameter</span> <span class="n">AddressFamily</span>
+</code></pre></div>
+<p>If <code>Get-Command</code> can't find it, the command doesn't exist (or isn't installed). If <code>Get-Help -Parameter</code> can't find the parameter, the parameter doesn't exist. Thirty seconds of checking beats an afternoon of "why doesn't this work?".</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>An assistant's script can be wrong in ways that do damage: the wrong path in a delete, a missing <code>-WhatIf</code>, a loop over more servers than you meant. Never run AI-written code you haven't read and understood, and run it in the lab first, with <code>-WhatIf</code> where it changes things. Sessions 2 and 4 cover this properly.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Checking a command an assistant suggested. Pretend it told you to use these:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Command</span> <span class="n">-Name</span> <span class="nb">Get-NetIPAddress</span>
+<span class="nb">Get-Command</span> <span class="n">-Name</span> <span class="nb">Get-NetIPConfigurationDetail</span>
+<span class="nb">Get-Help</span> <span class="n">-Name</span> <span class="nb">Get-Service</span> <span class="n">-Parameter</span> <span class="n">ComputerName</span>
+<span class="nb">Get-Help</span> <span class="n">-Name</span> <span class="nb">Get-Service</span> <span class="n">-Parameter</span> <span class="n">Server</span>
+</code></pre></div>
+<p>One command is real and one isn't; one parameter is real and one isn't. The help tells you which.</p>
+<h2 id="exercise">Exercise</h2>
+<ol>
+<li>Ask your organization's approved AI assistant: <em>"Give me a PowerShell command that lists the services set to start automatically that aren't running."</em></li>
+<li>For every command in the answer, run <code>Get-Command</code> on it. For every parameter, run <code>Get-Help &lt;command&gt; -Parameter &lt;name&gt;</code>.</li>
+<li>Run the command in the lab. Does it do what was asked?</li>
+<li>Ask a follow-up that needs knowledge of your environment, like <em>"Which of our servers run IIS?"</em> Notice that it can't know, and how it answers anyway.</li>
+<li>Write down one thing the assistant did well and one thing you had to check or fix.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why does an assistant sound equally confident when it's wrong?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It writes text that's likely to come next, not text it has checked. A wrong answer is written the same way as a right one.</p>
+</details>
+</li>
+<li>
+<p>Name three jobs where an assistant reliably saves time.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any three of: explaining code, first drafts, summaries, rewording, ideas and checklists.</p>
+</details>
+</li>
+<li>
+<p>How do you check whether a cmdlet and its parameters are real?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>Get-Command &lt;name&gt;</code> for the cmdlet, and <code>Get-Help &lt;name&gt; -Parameter &lt;parameter&gt;</code> for each parameter.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="index.html"><small>&larr; Back</small>Course overview</a><a class="next" href="day-02.html"><small>Next &rarr;</small>Session 2: Rules first: what never goes in</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

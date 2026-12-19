@@ -115,6 +115,12 @@ img { max-width: 100%; }
 .admonition.tip .admonition-title::before { content: "Aa  "; font-size: .85em; }
 .admonition.warning { border-left-color: var(--warn); background: color-mix(in srgb, var(--panel) 92%, var(--warn)); }
 .admonition.warning .admonition-title::before { content: "\26A0  "; }
+.admonition.example { border-left-color: var(--steel); }
+.admonition.example .admonition-title::before { content: "\2462  "; }
+.admonition.abstract { border-left-color: var(--note); background: color-mix(in srgb, var(--panel) 94%, var(--note)); }
+.admonition.abstract .admonition-title::before { content: "\270E  "; }
+.admonition.success { border-left-color: var(--ok); }
+.admonition.success .admonition-title::before { content: "\2611  "; }
 details.question { border-left-color: var(--question); padding: 8px 16px; }
 details.question summary { cursor: pointer; font-weight: 600; color: var(--ok); }
 details.question[open] summary { margin-bottom: 6px; }
@@ -237,7 +243,7 @@ body.tryit-open { overflow: hidden; }
 .wb-menu li.sel { background: var(--accent); color: var(--accent-ink); }
 .wb-menu li.sel .kind { color: inherit; }
 .wb-menu .wb-menu-head { cursor: default; font: .75rem var(--sans); color: var(--muted); }
-.wb-page { height: 720px; max-height: 82vh; }
+.wb-page { height: calc(100vh - 190px); min-height: 520px; }
 .ps-prompt { color: #9ec1ff; }
 .ps-echo { color: #ffffff; font-weight: 600; }
 .ps-err { color: #ff8a8a; }
@@ -254,6 +260,8 @@ body.lab-page .site-footer { display: none; }
 .lab-bar a.btn { padding: 5px 12px; font-size: .88rem; }
 .lab-main { flex: 1; min-height: 0; display: flex; padding: 8px; }
 .lab-main .wb { border-radius: 8px; }
+.lab-main > .wb-host { flex: 1; display: flex; min-height: 0; min-width: 0; }
+.lab-main > .wb-host > .wb { flex: 1; height: auto; }
 .lab-open { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--raised); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 8px 0 14px; }
 .lab-open p { margin: 0; color: var(--muted); font-size: .92rem; }
 @media (max-width: 900px) {
@@ -330,8 +338,8 @@ body.lab-page .site-footer { display: none; }
 
 /* ---- ISE layout: script pane over console pane, info on the side ---- */
 .wb-ise .wb-grid { grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); }
-.wb-ise .wb-col-main .wb-script { flex: 1 1 48%; }
-.wb-ise .wb-col-main .wb-console { flex: 1 1 52%; }
+.wb-ise .wb-col-main .wb-script { flex: 1 1 0; min-height: 0; }
+.wb-ise .wb-col-main .wb-console { flex: 2 1 0; min-height: 0; }
 .wb-ise .wb-col-side .wb-guide { flex: 1 1 58%; max-height: none; }
 .wb-ise .wb-col-side .wb-explain { flex: 1 1 42%; }
 .wb-script { position: relative; }
@@ -373,3 +381,32 @@ figure.shot figcaption { font-size: .9em; color: var(--muted); margin-top: 6px; 
   border: 2px dashed var(--border); border-radius: 8px; background: var(--panel); color: var(--muted); }
 .shot-label { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .8em; }
 .shot-what { max-width: 36em; }
+
+/* "See what's planned" tour */
+.tour-overlay { position: fixed; inset: 0; z-index: 1100; display: none; align-items: center; justify-content: center; padding: 3vh 3vw; background: var(--overlay); }
+.tour-overlay.show { display: flex; }
+body.tour-open-body { overflow: hidden; }
+.tour-card { width: min(680px, 100%); max-height: 94vh; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.35); overflow: hidden; }
+.tour-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--raised); }
+.tour-heading { font-weight: 700; flex: 1; }
+.tour-close { border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 6px; padding: 3px 9px; cursor: pointer; font-size: .9rem; }
+.tour-body { padding: 18px 22px 20px; overflow: auto; flex: 1; }
+.tour-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.tour-count { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tour-title { margin: 0 0 12px; font-size: 1.35rem; }
+.tour-label { font-size: .74rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-top: 12px; }
+.tour-body p { margin: 4px 0 8px; }
+.tour-body code { font-family: var(--mono); font-size: .88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.tour-open { margin-top: 10px; }
+.tour-note { font-style: italic; margin-top: 14px; }
+.tour-foot { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--border); background: var(--raised); }
+.tour-foot .btn { padding: 6px 14px; }
+.tour-foot button:disabled { opacity: .45; cursor: default; }
+.tour-dots { flex: 1; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+.tour-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--steel); background: transparent; padding: 0; cursor: pointer; }
+.tour-dot.ready { background: var(--ok-soft); border-color: var(--ok); }
+.tour-dot.current { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
+.plan-table td:first-child { width: 3.5em; color: var(--muted); }
+.plan-table td:last-child { width: 7em; }
+.side-planned a { color: var(--muted); }
+button.btn { font: inherit; font-weight: 600; cursor: pointer; }
