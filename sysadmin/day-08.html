@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 8: Services, processes and event logs · PowerShell Academy</title>
+<meta name="description" content="Day 8: Services, processes and event logs">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-08.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Sysadmin course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Three ways, and why tickets matter</a></li><li><a href="day-02.html"><span class="day">2</span>A good ticket, in any system</a></li><li><a href="day-03.html"><span class="day">3</span>Exact server names, not groups or locations</a></li><li><a href="day-04.html"><span class="day">4</span>Evidence: screenshots, scripts and logs</a></li><li><a href="day-05.html"><span class="day">5</span>Finding past fixes</a></li><li><a href="day-06.html"><span class="day">6</span>Cause and effect</a></li><li><a href="day-07.html"><span class="day">7</span>Windows Server 2022, three ways</a></li><li><a href="day-08.html" class="current" aria-current="page"><span class="day">8</span>Services, processes and event logs</a></li><li><a href="day-09.html"><span class="day">9</span>Patching and reboots</a></li><li><a href="day-10.html"><span class="day">10</span>Security baseline, three ways</a></li><li><a href="day-11.html"><span class="day">11</span>Moving files between servers</a></li><li><a href="day-12.html"><span class="day">12</span>IIS 10 fundamentals</a></li><li><a href="day-13.html"><span class="day">13</span>Certificates and HTTPS in IIS</a></li><li><a href="day-14.html"><span class="day">14</span>IIS troubleshooting</a></li><li><a href="day-15.html"><span class="day">15</span>SQL Server 2022 for admins</a></li><li><a href="day-16.html"><span class="day">16</span>SQL health checks and backups</a></li><li><a href="day-17.html"><span class="day">17</span>Automating ticket notes</a></li><li><a href="day-18.html"><span class="day">18</span>SolarWinds: from alert to fix</a></li><li><a href="day-19.html"><span class="day">19</span>One health check for every server</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Sysadmin</a> &rsaquo; Day 8</div>
+<h1 id="day-8-services-processes-and-event-logs">Day 8: Services, processes and event logs</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-08.html">Start the Day 8 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> check services and processes on many servers at once, read event logs with filters, and know the event IDs that explain most outages.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="services-and-processes-on-many-servers">Services and processes on many servers</h3>
+<p>You met <code>Get-Service</code> and <code>Get-Process</code> in the Beginner course. On the job, the question is usually about several servers: "Is W3SVC running on every web server?" Two ways to ask:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">MachineName</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span> <span class="p">{</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span>
+</code></pre></div>
+<p><code>-ComputerName</code> on <code>Get-Service</code> is quick but limited. <code>Invoke-Command</code> runs anything on each server and adds <code>PSComputerName</code>, so it works for every check in this course.</p>
+<p>A service's <strong>StartType</strong> matters as much as its status: an Automatic service that's Stopped is a problem; a Manual one that's Stopped is usually normal.</p>
+<h3 id="event-logs-where-windows-explains-itself">Event logs: where Windows explains itself</h3>
+<p>Most outages leave a trail in the <strong>System</strong> and <strong>Application</strong> logs. <code>Get-WinEvent</code> reads them, and <code>-FilterHashtable</code> makes the server do the filtering, which is much faster than piping everything through <code>Where-Object</code>:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'System'</span><span class="p">;</span> <span class="n">Id</span> <span class="p">=</span> <span class="n">7031</span><span class="p">,</span> <span class="n">7034</span><span class="p">;</span> <span class="n">StartTime</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="n">1</span><span class="p">)</span> <span class="p">}</span>
+<span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'Application'</span><span class="p">;</span> <span class="n">ProviderName</span> <span class="p">=</span> <span class="s1">'LabAgent'</span> <span class="p">}</span> <span class="n">-MaxEvents</span> <span class="n">5</span>
+<span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'System'</span><span class="p">;</span> <span class="n">Level</span> <span class="p">=</span> <span class="n">1</span><span class="p">,</span> <span class="n">2</span> <span class="p">}</span> <span class="n">-MaxEvents</span> <span class="n">20</span>     <span class="c"># critical and errors</span>
+</code></pre></div>
+<p>Keys you'll use: <code>LogName</code>, <code>Id</code>, <code>ProviderName</code>, <code>Level</code> (1 critical, 2 error, 3 warning, 4 information), <code>StartTime</code> and <code>EndTime</code>. Add <code>-ComputerName</code> to read another server's log.</p>
+<h3 id="event-ids-worth-knowing">Event IDs worth knowing</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Log</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7031, 7034</td>
+<td>System</td>
+<td>A service stopped unexpectedly (7031 also says what recovery will do)</td>
+</tr>
+<tr>
+<td>7000, 7023, 7024</td>
+<td>System</td>
+<td>A service failed to start, or stopped with an error</td>
+</tr>
+<tr>
+<td>7036</td>
+<td>System</td>
+<td>A service changed state (started or stopped): normal, but useful in a timeline</td>
+</tr>
+<tr>
+<td>6005, 6006</td>
+<td>System</td>
+<td>The event log service started or stopped: boot and clean shutdown</td>
+</tr>
+<tr>
+<td>6008</td>
+<td>System</td>
+<td>The previous shutdown was unexpected (a crash or power loss)</td>
+</tr>
+<tr>
+<td>1074</td>
+<td>System</td>
+<td>Someone or something asked for a restart, and why</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>Application</td>
+<td>An application crashed (names the program)</td>
+</tr>
+<tr>
+<td>4624, 4625</td>
+<td>Security</td>
+<td>A logon succeeded or failed (reading Security needs Run as administrator)</td>
+</tr>
+<tr>
+<td>5002, 5011</td>
+<td>System</td>
+<td>IIS: an app pool was disabled after failures, or its process died</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Service Control Manager</strong> event tells you <em>that</em> a service stopped. The application's own events, usually in the Application log under its own name, tell you <em>why</em>. Read both.</p>
+<h3 id="a-method-that-works">A method that works</h3>
+<ol>
+<li><strong>What does monitoring or the user say, and since when?</strong></li>
+<li><strong>What state is the thing in now?</strong> <code>Get-Service</code>, <code>Get-Process</code>.</li>
+<li><strong>What do the logs say around that time?</strong> System first, then Application, filtered by time and provider.</li>
+<li><strong>What changed just before?</strong> Day 6's timeline.</li>
+<li><strong>Fix, then check again</strong>, and note the event IDs and text in the ticket.</li>
+</ol>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>Paste the event ID, source, time and message text of the events that explain the problem, as text in a code block. "Event 7031 from Service Control Manager at 10:15: The Lab Monitoring Agent service terminated unexpectedly" is searchable; "the service crashed" isn't.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Event logs are per server. Say which server each event came from, and check the same log on the other servers in the group: one server with the problem and one without tells you a lot.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Failed logons (4625) in bursts, new services you didn't install, and logs that were cleared (event 1102 in Security) are security events, not just noise. Report them the way your security team asks, before you troubleshoot further.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Monitoring says the Lab Monitoring Agent on LAB-WEB01 keeps dropping out (ticket #101). What state is it in, and is it set to start automatically?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">LabAgent</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span><span class="p">,</span> <span class="n">StartType</span>
+</code></pre></div>
+<p>Is it running on the other servers?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span><span class="p">,</span> <span class="n">LAB-SQL01</span> <span class="p">{</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">LabAgent</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span>
+</code></pre></div>
+<p>What did Windows record? Service crashes first, then the agent's own messages:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'System'</span><span class="p">;</span> <span class="n">Id</span> <span class="p">=</span> <span class="n">7031</span><span class="p">,</span> <span class="n">7034</span><span class="p">,</span> <span class="n">7000</span><span class="p">,</span> <span class="n">7024</span> <span class="p">}</span> <span class="n">-MaxEvents</span> <span class="n">5</span> <span class="p">|</span>
+    <span class="nb">Format-List</span> <span class="n">-Property</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">Id</span><span class="p">,</span> <span class="n">ProviderName</span><span class="p">,</span> <span class="n">Message</span>
+<span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'Application'</span><span class="p">;</span> <span class="n">ProviderName</span> <span class="p">=</span> <span class="s1">'LabAgent'</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Format-List</span> <span class="n">-Property</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Message</span>
+</code></pre></div>
+<p>The agent's own events say what's wrong. Check its folder:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">ProgramData</span><span class="p">\</span><span class="n">LabAgent</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">ProgramData</span><span class="p">\</span><span class="n">LabAgent</span><span class="p">\</span><span class="n">README</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Sysadmin Day 8 example: why does this service keep stopping?</span>
+
+<span class="cm">    For each server: the service's state, then its crash events from the</span>
+<span class="cm">    System log and the latest error events from the Application log in the</span>
+<span class="cm">    last day, one row each, so the ticket gets the event IDs and text.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="no">[string]</span><span class="nv">$ServiceName</span><span class="p">,</span>
+
+    <span class="c"># The source name the program uses in the Application log, if different.</span>
+    <span class="no">[string]</span><span class="nv">$ProviderName</span> <span class="p">=</span> <span class="nv">$ServiceName</span><span class="p">,</span>
+
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-WEB01'</span><span class="p">),</span>
+
+    <span class="no">[int]</span><span class="nv">$Hours</span> <span class="p">=</span> <span class="n">24</span>
+<span class="p">)</span>
+
+<span class="nv">$since</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddHours</span><span class="p">(-</span><span class="nv">$Hours</span><span class="p">)</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$svc</span> <span class="p">=</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="nv">$ServiceName</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Time</span> <span class="p">=</span> <span class="nb">Get-Date</span><span class="p">;</span> <span class="n">Source</span> <span class="p">=</span> <span class="s1">'Service'</span><span class="p">;</span> <span class="n">Id</span> <span class="p">=</span> <span class="s1">''</span><span class="p">;</span> <span class="n">Message</span> <span class="p">=</span> <span class="s2">"State: </span><span class="p">$(</span><span class="nv">$svc</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span><span class="s2">, start type: </span><span class="p">$(</span><span class="nv">$svc</span><span class="p">.</span><span class="n">StartType</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+
+    <span class="c"># Crashes and failed starts recorded by the Service Control Manager.</span>
+    <span class="nb">Get-WinEvent</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span>
+        <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'System'</span><span class="p">;</span> <span class="n">Id</span> <span class="p">=</span> <span class="n">7031</span><span class="p">,</span> <span class="n">7034</span><span class="p">,</span> <span class="n">7000</span><span class="p">,</span> <span class="n">7023</span><span class="p">,</span> <span class="n">7024</span><span class="p">;</span> <span class="n">StartTime</span> <span class="p">=</span> <span class="nv">$since</span>
+    <span class="p">}</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Time</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">TimeCreated</span><span class="p">;</span> <span class="n">Source</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">ProviderName</span><span class="p">;</span> <span class="n">Id</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Id</span><span class="p">;</span> <span class="n">Message</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Message</span> <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c"># The program's own errors usually say why.</span>
+    <span class="nb">Get-WinEvent</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span>
+        <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'Application'</span><span class="p">;</span> <span class="n">ProviderName</span> <span class="p">=</span> <span class="nv">$ProviderName</span><span class="p">;</span> <span class="n">Level</span> <span class="p">=</span> <span class="n">2</span><span class="p">;</span> <span class="n">StartTime</span> <span class="p">=</span> <span class="nv">$since</span>
+    <span class="p">}</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Time</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">TimeCreated</span><span class="p">;</span> <span class="n">Source</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">ProviderName</span><span class="p">;</span> <span class="n">Id</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Id</span><span class="p">;</span> <span class="n">Message</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Message</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Reading why a service stopped:</p>
+<ul>
+<li><strong>Click:</strong> Services console (status, start type, Recovery tab) and Event Viewer with a filter on the System log for 7031 and the program's own source.</li>
+<li><strong>Command:</strong> <code>Get-Service</code> and <code>Get-WinEvent -FilterHashtable</code>, as in <strong>Try it</strong>.</li>
+<li><strong>At scale:</strong> a script like the example across every server in the group, so you see at once whether it's one server or all of them.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>The same filtered query, run every morning across the server list and saved to a dated file, catches a service that crashes and recovers overnight before anyone notices it's flaky.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-08.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first two <strong>Try it</strong> blocks. On which servers is LabAgent running, and where isn't it?</li>
+<li>Run the event log block. Which event IDs did you find, and what does the agent's own event say is missing?</li>
+<li>Look in <code>C:\ProgramData\LabAgent</code>. What's there, and what does the README say?</li>
+<li>
+<p>Fix it: restore the config from the last good copy, start the service, and check it stays running:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">ProgramData</span><span class="p">\</span><span class="n">LabAgent</span><span class="p">\</span><span class="n">agent</span><span class="p">.</span><span class="n">config</span><span class="p">.</span><span class="n">bak</span> <span class="n">-Destination</span> <span class="n">C</span><span class="p">:\</span><span class="n">ProgramData</span><span class="p">\</span><span class="n">LabAgent</span><span class="p">\</span><span class="n">agent</span><span class="p">.</span><span class="n">config</span>
+<span class="nb">Start-Service</span> <span class="n">-Name</span> <span class="n">LabAgent</span>
+<span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">LabAgent</span>
+</code></pre></div>
+</li>
+<li>
+<p>Run the example script (<code>C:\Lab\Scripts\day-08-Get-ServiceCrash.ps1 -ServiceName LabAgent</code>) and read the rows it gives.</p>
+</li>
+<li>Write the note for ticket #101: the event IDs and text, the cause (what removed the config), the fix and the check, with the server name.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why is a Stopped service with StartType Automatic a problem, when a Stopped Manual one usually isn't?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Automatic means it's supposed to run all the time. Manual services start only when needed, so Stopped is often normal.</p>
+</details>
+</li>
+<li>
+<p>Why use <code>-FilterHashtable</code> instead of <code>Get-WinEvent | Where-Object</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The server filters the log before sending anything back, which is much faster, especially on big logs or remote servers.</p>
+</details>
+</li>
+<li>
+<p>Event 7031 says a service stopped. Where do you look for why?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The program's own events, usually in the Application log under its own source name, around the same time.</p>
+</details>
+</li>
+<li>
+<p>What does event 6008 mean?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The previous shutdown was unexpected: a crash, power loss or hard reset, not a clean restart.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sysadmin/day-08-Get-ServiceCrash.ps1" download>Download this lesson&rsquo;s example script (day-08-Get-ServiceCrash.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-08-Get-ServiceCrash.ps1": "<#\n    Sysadmin Day 8 example: why does this service keep stopping?\n\n    For each server: the service's state, then its crash events from the\n    System log and the latest error events from the Application log in the\n    last day, one row each, so the ticket gets the event IDs and text.\n#>\nparam(\n    [Parameter(Mandatory)]\n    [string]$ServiceName,\n\n    # The source name the program uses in the Application log, if different.\n    [string]$ProviderName = $ServiceName,\n\n    [string[]]$ComputerName = @('LAB-WEB01'),\n\n    [int]$Hours = 24\n)\n\n$since = (Get-Date).AddHours(-$Hours)\n\nforeach ($server in $ComputerName) {\n    $svc = Get-Service -Name $ServiceName -ComputerName $server -ErrorAction SilentlyContinue\n    [pscustomobject]@{ Server = $server; Time = Get-Date; Source = 'Service'; Id = ''; Message = \"State: $($svc.Status), start type: $($svc.StartType)\" }\n\n    # Crashes and failed starts recorded by the Service Control Manager.\n    Get-WinEvent -ComputerName $server -ErrorAction SilentlyContinue -FilterHashtable @{\n        LogName = 'System'; Id = 7031, 7034, 7000, 7023, 7024; StartTime = $since\n    } | ForEach-Object {\n        [pscustomobject]@{ Server = $server; Time = $_.TimeCreated; Source = $_.ProviderName; Id = $_.Id; Message = $_.Message }\n    }\n\n    # The program's own errors usually say why.\n    Get-WinEvent -ComputerName $server -ErrorAction SilentlyContinue -FilterHashtable @{\n        LogName = 'Application'; ProviderName = $ProviderName; Level = 2; StartTime = $since\n    } | ForEach-Object {\n        [pscustomobject]@{ Server = $server; Time = $_.TimeCreated; Source = $_.ProviderName; Id = $_.Id; Message = $_.Message }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-07.html"><small>&larr; Previous</small>Day 7: Windows Server 2022, three ways</a><a class="next" href="day-09.html"><small>Next &rarr;</small>Day 9: Patching and reboots</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

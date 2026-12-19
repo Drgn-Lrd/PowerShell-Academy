@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 17: Automating ticket notes · PowerShell Academy</title>
+<meta name="description" content="Day 17: Automating ticket notes">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-17.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Sysadmin course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Three ways, and why tickets matter</a></li><li><a href="day-02.html"><span class="day">2</span>A good ticket, in any system</a></li><li><a href="day-03.html"><span class="day">3</span>Exact server names, not groups or locations</a></li><li><a href="day-04.html"><span class="day">4</span>Evidence: screenshots, scripts and logs</a></li><li><a href="day-05.html"><span class="day">5</span>Finding past fixes</a></li><li><a href="day-06.html"><span class="day">6</span>Cause and effect</a></li><li><a href="day-07.html"><span class="day">7</span>Windows Server 2022, three ways</a></li><li><a href="day-08.html"><span class="day">8</span>Services, processes and event logs</a></li><li><a href="day-09.html"><span class="day">9</span>Patching and reboots</a></li><li><a href="day-10.html"><span class="day">10</span>Security baseline, three ways</a></li><li><a href="day-11.html"><span class="day">11</span>Moving files between servers</a></li><li><a href="day-12.html"><span class="day">12</span>IIS 10 fundamentals</a></li><li><a href="day-13.html"><span class="day">13</span>Certificates and HTTPS in IIS</a></li><li><a href="day-14.html"><span class="day">14</span>IIS troubleshooting</a></li><li><a href="day-15.html"><span class="day">15</span>SQL Server 2022 for admins</a></li><li><a href="day-16.html"><span class="day">16</span>SQL health checks and backups</a></li><li><a href="day-17.html" class="current" aria-current="page"><span class="day">17</span>Automating ticket notes</a></li><li><a href="day-18.html"><span class="day">18</span>SolarWinds: from alert to fix</a></li><li><a href="day-19.html"><span class="day">19</span>One health check for every server</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Sysadmin</a> &rsaquo; Day 17</div>
+<h1 id="day-17-automating-ticket-notes">Day 17: Automating ticket notes</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-17.html">Start the Day 17 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> have scripts write their own change log and post their results to a ticket, through the Redmine REST API, with the API key kept out of the script.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="scripts-that-document-themselves">Scripts that document themselves</h3>
+<p>The notes people skip are the ones a script can write: what it checked, on which servers, what it found, what it changed. Two habits make that automatic:</p>
+<ul>
+<li><strong>The script writes its own log</strong> (Day 4): each step, each server by name, the result, into a dated file.</li>
+<li><strong>The script posts to the ticket</strong>: a short summary in a note, with the log or CSV attached. The ticket then has the evidence the moment the work finishes, written the same way every time.</li>
+</ul>
+<h3 id="the-redmine-rest-api">The Redmine REST API</h3>
+<p>Redmine has a REST API: web addresses that return and accept JSON. Your admin has to enable it (<strong>Administration &gt; Settings &gt; API &gt; Enable REST web service</strong>). Each user has an <strong>API key</strong> (<strong>My account &gt; API access key</strong>) that acts as them, so treat it like a password.</p>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>Method and address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read an issue (with notes and attachments)</td>
+<td><code>GET /issues/96.json?include=journals,attachments</code></td>
+</tr>
+<tr>
+<td>List your open issues</td>
+<td><code>GET /issues.json?assigned_to_id=me</code></td>
+</tr>
+<tr>
+<td>Search</td>
+<td><code>GET /search.json?q=disk</code></td>
+</tr>
+<tr>
+<td>Create an issue</td>
+<td><code>POST /issues.json</code> with <code>{"issue":{"project_id":"lab","subject":"..."}}</code></td>
+</tr>
+<tr>
+<td>Add a note, change status</td>
+<td><code>PUT /issues/96.json</code> with <code>{"issue":{"notes":"...","status_id":5}}</code></td>
+</tr>
+<tr>
+<td>Upload a file</td>
+<td><code>POST /uploads.json</code> with the file's bytes; it returns a <strong>token</strong></td>
+</tr>
+<tr>
+<td>Attach the upload</td>
+<td><code>PUT /issues/96.json</code> with <code>"uploads":[{"token":"...","filename":"...","content_type":"..."}]</code></td>
+</tr>
+</tbody>
+</table>
+<p>The key goes in an <code>X-Redmine-API-Key</code> header. Bodies are JSON with <code>-ContentType 'application/json'</code>. A successful <code>PUT</code> returns nothing (HTTP 204), which is normal.</p>
+<p>Status IDs depend on your Redmine setup; <code>GET /issue_statuses.json</code> lists them. In this lab, 2 is In Progress and 5 is Closed.</p>
+<h3 id="keep-the-key-out-of-the-script">Keep the key out of the script</h3>
+<p>The Intermediate course's credentials lesson applies here. The key lives in a vault, and the script reads it just before the call:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$key</span> <span class="p">=</span> <span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabRedmineKey</span> <span class="n">-AsPlainText</span>
+<span class="nv">$headers</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'X-Redmine-API-Key'</span> <span class="p">=</span> <span class="nv">$key</span> <span class="p">}</span>
+</code></pre></div>
+<p>Never type the key into the script, a scheduled task's arguments, or a ticket. A script that holds a key can be copied, emailed and committed by mistake; a vault entry can't.</p>
+<h3 id="uploading-a-file-takes-two-calls">Uploading a file takes two calls</h3>
+<ol>
+<li><code>POST</code> the file's bytes to <code>/uploads.json</code> with <code>-InFile</code> and <code>-ContentType 'application/octet-stream'</code>. The answer holds a token.</li>
+<li><code>PUT</code> the issue with a note and an <code>uploads</code> list that names the token and the file name.</li>
+</ol>
+<p>Build the JSON with <code>ConvertTo-Json -Depth 4</code>: the default depth (2) flattens the nested <code>uploads</code> list.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>A script's note should read like a person's: what ran, on which servers by name, the result in a line or two, and which file is attached. Start it with the script's name, so the reader knows it was automated.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Post one line per server in the note, not "3 servers checked". The ticket is then a checklist the next person can read without opening the attachment.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>An API key acts as you, with all your rights. Keep it in a vault, use a dedicated account with only the projects it needs for unattended scripts, and change the key if it ever lands in a file, a ticket or a chat.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Read the key from the vault and list your open issues:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$key</span> <span class="p">=</span> <span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabRedmineKey</span> <span class="n">-AsPlainText</span>
+<span class="nv">$headers</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'X-Redmine-API-Key'</span> <span class="p">=</span> <span class="nv">$key</span> <span class="p">}</span>
+<span class="p">(</span><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'http://lab-redmine/issues.json?assigned_to_id=me'</span> <span class="n">-Headers</span> <span class="nv">$headers</span><span class="p">).</span><span class="n">issues</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">subject</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'status'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">status</span><span class="p">.</span><span class="n">name</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<p>What does the API say without the key?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'http://lab-redmine/issues.json'</span>
+</code></pre></div>
+<p>Add a note to the weekly health check issue (#96):</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$body</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">issue</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">notes</span> <span class="p">=</span> <span class="s2">"Test note from PowerShell on $env:COMPUTERNAME."</span> <span class="p">}</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">4</span>
+<span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'http://lab-redmine/issues/96.json'</span> <span class="n">-Method</span> <span class="n">Put</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="n">-Body</span> <span class="nv">$body</span> <span class="n">-ContentType</span> <span class="s1">'application/json'</span>
+</code></pre></div>
+<p>Upload a file and attach it, then read the issue back to check:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span><span class="p">,</span> <span class="n">WAS</span><span class="p">,</span> <span class="n">LabAgent</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span> <span class="p">|</span> <span class="nb">Export-Csv</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">services</span><span class="p">.</span><span class="n">csv</span> <span class="n">-NoTypeInformation</span>
+<span class="nv">$up</span> <span class="p">=</span> <span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'http://lab-redmine/uploads.json?filename=services.csv'</span> <span class="n">-Method</span> <span class="n">Post</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="n">-InFile</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">services</span><span class="p">.</span><span class="n">csv</span> <span class="n">-ContentType</span> <span class="s1">'application/octet-stream'</span>
+<span class="nv">$body</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">issue</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">notes</span> <span class="p">=</span> <span class="s1">'Service states attached.'</span><span class="p">;</span> <span class="n">uploads</span> <span class="p">=</span> <span class="p">@(@{</span> <span class="n">token</span> <span class="p">=</span> <span class="nv">$up</span><span class="p">.</span><span class="n">upload</span><span class="p">.</span><span class="n">token</span><span class="p">;</span> <span class="n">filename</span> <span class="p">=</span> <span class="s1">'services.csv'</span><span class="p">;</span> <span class="n">content_type</span> <span class="p">=</span> <span class="s1">'text/csv'</span> <span class="p">})</span> <span class="p">}</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">4</span>
+<span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'http://lab-redmine/issues/96.json'</span> <span class="n">-Method</span> <span class="n">Put</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="n">-Body</span> <span class="nv">$body</span> <span class="n">-ContentType</span> <span class="s1">'application/json'</span>
+<span class="nv">$issue</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'http://lab-redmine/issues/96.json?include=journals,attachments'</span> <span class="n">-Headers</span> <span class="nv">$headers</span><span class="p">).</span><span class="n">issue</span>
+<span class="nv">$issue</span><span class="p">.</span><span class="n">journals</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'by'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">user</span><span class="p">.</span><span class="n">name</span> <span class="p">}</span> <span class="p">},</span> <span class="n">notes</span>
+<span class="nv">$issue</span><span class="p">.</span><span class="n">attachments</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">filename</span><span class="p">,</span> <span class="n">filesize</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Sysadmin Day 17 example: post a note (and a file) to a Redmine issue.</span>
+
+<span class="cm">    Reads the API key from the vault just before the call, adds the note,</span>
+<span class="cm">    and attaches a file if you give one. Other scripts can call this at</span>
+<span class="cm">    the end of their work so the ticket gets the results automatically.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="no">[int]</span><span class="nv">$IssueId</span><span class="p">,</span>
+
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="no">[string]</span><span class="nv">$Note</span><span class="p">,</span>
+
+    <span class="c"># Optional: a file to attach, like a CSV or log.</span>
+    <span class="no">[string]</span><span class="nv">$AttachPath</span><span class="p">,</span>
+
+    <span class="no">[string]</span><span class="nv">$RedmineUrl</span> <span class="p">=</span> <span class="s1">'http://lab-redmine'</span>
+<span class="p">)</span>
+
+<span class="c"># The key never appears in this file: it comes from the vault.</span>
+<span class="nv">$headers</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'X-Redmine-API-Key'</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabRedmineKey</span> <span class="n">-AsPlainText</span><span class="p">)</span> <span class="p">}</span>
+
+<span class="nv">$issue</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">notes</span> <span class="p">=</span> <span class="nv">$Note</span> <span class="p">}</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$AttachPath</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$fileName</span> <span class="p">=</span> <span class="nb">Split-Path</span> <span class="n">-Path</span> <span class="nv">$AttachPath</span> <span class="n">-Leaf</span>
+    <span class="nv">$upload</span> <span class="p">=</span> <span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s2">"$RedmineUrl/uploads.json?filename=$fileName"</span> <span class="n">-Method</span> <span class="n">Post</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="p">`</span>
+        <span class="n">-InFile</span> <span class="nv">$AttachPath</span> <span class="n">-ContentType</span> <span class="s1">'application/octet-stream'</span>
+    <span class="nv">$issue</span><span class="p">.</span><span class="n">uploads</span> <span class="p">=</span> <span class="p">@(@{</span> <span class="n">token</span> <span class="p">=</span> <span class="nv">$upload</span><span class="p">.</span><span class="n">upload</span><span class="p">.</span><span class="n">token</span><span class="p">;</span> <span class="n">filename</span> <span class="p">=</span> <span class="nv">$fileName</span><span class="p">;</span> <span class="n">content_type</span> <span class="p">=</span> <span class="s1">'application/octet-stream'</span> <span class="p">})</span>
+<span class="p">}</span>
+
+<span class="nv">$body</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">issue</span> <span class="p">=</span> <span class="nv">$issue</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">4</span>
+<span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s2">"$RedmineUrl/issues/$IssueId.json"</span> <span class="n">-Method</span> <span class="n">Put</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="n">-Body</span> <span class="nv">$body</span> <span class="n">-ContentType</span> <span class="s1">'application/json'</span>
+
+<span class="c"># Read it back, so the script reports what the ticket really holds.</span>
+<span class="nv">$check</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s2">"$RedmineUrl/issues/$IssueId.json?include=journals,attachments"</span> <span class="n">-Headers</span> <span class="nv">$headers</span><span class="p">).</span><span class="n">issue</span>
+<span class="no">[pscustomobject]</span><span class="p">@{</span>
+    <span class="n">Issue</span>       <span class="p">=</span> <span class="nv">$IssueId</span>
+    <span class="n">Notes</span>       <span class="p">=</span> <span class="nv">$check</span><span class="p">.</span><span class="n">journals</span><span class="p">.</span><span class="n">Count</span>
+    <span class="n">Attachments</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$check</span><span class="p">.</span><span class="n">attachments</span><span class="p">.</span><span class="n">filename</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span>
+    <span class="n">LastNote</span>    <span class="p">=</span> <span class="p">(</span><span class="nv">$check</span><span class="p">.</span><span class="n">journals</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Last</span> <span class="n">1</span><span class="p">).</span><span class="n">notes</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Getting results into a ticket:</p>
+<ul>
+<li><strong>Click:</strong> copy the output, paste it into a note, attach the file in the browser.</li>
+<li><strong>Command:</strong> <code>Invoke-RestMethod</code> to the Redmine API, as in <strong>Try it</strong>.</li>
+<li><strong>At scale:</strong> every check script ends by calling a helper like the example, so each run posts its own results to its ticket.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>The weekly health check (Day 19) ends by posting one line per server and its CSV to the same issue each week. The issue becomes a history anyone can read, and nobody has to remember to paste it.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-17.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first <strong>Try it</strong> block. Which issues are assigned to you?</li>
+<li>Run the call without the key. What status does it return, and what does that tell you?</li>
+<li>Add a note to #96, then upload <code>services.csv</code> and attach it. Read the issue back: is your note and the file there?</li>
+<li>Run the example script: <code>C:\Lab\Scripts\day-17-Add-TicketNote.ps1 -IssueId 96 -Note 'day-17-Add-TicketNote.ps1: LAB-WEB01 services checked.' -AttachPath C:\Lab\Notes\services.csv</code>.</li>
+<li>Search Redmine for <code>disk</code> through the API (<code>http://lab-redmine/search.json?q=disk</code>). What did you find?</li>
+<li>Open the example script and check: where does the key come from, and could it leak into the ticket?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>How does a script prove who it is to the Redmine API?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>With the user's API key in an X-Redmine-API-Key header. The key acts as that user.</p>
+</details>
+</li>
+<li>
+<p>Why read the key from a vault instead of the script?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Scripts get copied, emailed and committed. A key in the script leaks with it; a vault entry stays with the account that can read it.</p>
+</details>
+</li>
+<li>
+<p>Why does uploading a file take two calls?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The first sends the bytes and gets back a token; the second attaches that token to the issue, with a note.</p>
+</details>
+</li>
+<li>
+<p>Why use <code>ConvertTo-Json -Depth 4</code> for the body?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The default depth of 2 flattens nested parts like the uploads list into text, and Redmine rejects or ignores them.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sysadmin/day-17-Add-TicketNote.ps1" download>Download this lesson&rsquo;s example script (day-17-Add-TicketNote.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-17-Add-TicketNote.ps1": "<#\n    Sysadmin Day 17 example: post a note (and a file) to a Redmine issue.\n\n    Reads the API key from the vault just before the call, adds the note,\n    and attaches a file if you give one. Other scripts can call this at\n    the end of their work so the ticket gets the results automatically.\n#>\nparam(\n    [Parameter(Mandatory)]\n    [int]$IssueId,\n\n    [Parameter(Mandatory)]\n    [string]$Note,\n\n    # Optional: a file to attach, like a CSV or log.\n    [string]$AttachPath,\n\n    [string]$RedmineUrl = 'http://lab-redmine'\n)\n\n# The key never appears in this file: it comes from the vault.\n$headers = @{ 'X-Redmine-API-Key' = (Get-Secret -Name LabRedmineKey -AsPlainText) }\n\n$issue = @{ notes = $Note }\n\nif ($AttachPath) {\n    $fileName = Split-Path -Path $AttachPath -Leaf\n    $upload = Invoke-RestMethod -Uri \"$RedmineUrl/uploads.json?filename=$fileName\" -Method Post -Headers $headers `\n        -InFile $AttachPath -ContentType 'application/octet-stream'\n    $issue.uploads = @(@{ token = $upload.upload.token; filename = $fileName; content_type = 'application/octet-stream' })\n}\n\n$body = @{ issue = $issue } | ConvertTo-Json -Depth 4\nInvoke-RestMethod -Uri \"$RedmineUrl/issues/$IssueId.json\" -Method Put -Headers $headers -Body $body -ContentType 'application/json'\n\n# Read it back, so the script reports what the ticket really holds.\n$check = (Invoke-RestMethod -Uri \"$RedmineUrl/issues/$IssueId.json?include=journals,attachments\" -Headers $headers).issue\n[pscustomobject]@{\n    Issue       = $IssueId\n    Notes       = $check.journals.Count\n    Attachments = ($check.attachments.filename -join ', ')\n    LastNote    = ($check.journals | Select-Object -Last 1).notes\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-16.html"><small>&larr; Previous</small>Day 16: SQL health checks and backups</a><a class="next" href="day-18.html"><small>Next &rarr;</small>Day 18: SolarWinds: from alert to fix</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

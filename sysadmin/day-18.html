@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 18: SolarWinds: from alert to fix · PowerShell Academy</title>
+<meta name="description" content="Day 18: SolarWinds: from alert to fix">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-18.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Sysadmin course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Three ways, and why tickets matter</a></li><li><a href="day-02.html"><span class="day">2</span>A good ticket, in any system</a></li><li><a href="day-03.html"><span class="day">3</span>Exact server names, not groups or locations</a></li><li><a href="day-04.html"><span class="day">4</span>Evidence: screenshots, scripts and logs</a></li><li><a href="day-05.html"><span class="day">5</span>Finding past fixes</a></li><li><a href="day-06.html"><span class="day">6</span>Cause and effect</a></li><li><a href="day-07.html"><span class="day">7</span>Windows Server 2022, three ways</a></li><li><a href="day-08.html"><span class="day">8</span>Services, processes and event logs</a></li><li><a href="day-09.html"><span class="day">9</span>Patching and reboots</a></li><li><a href="day-10.html"><span class="day">10</span>Security baseline, three ways</a></li><li><a href="day-11.html"><span class="day">11</span>Moving files between servers</a></li><li><a href="day-12.html"><span class="day">12</span>IIS 10 fundamentals</a></li><li><a href="day-13.html"><span class="day">13</span>Certificates and HTTPS in IIS</a></li><li><a href="day-14.html"><span class="day">14</span>IIS troubleshooting</a></li><li><a href="day-15.html"><span class="day">15</span>SQL Server 2022 for admins</a></li><li><a href="day-16.html"><span class="day">16</span>SQL health checks and backups</a></li><li><a href="day-17.html"><span class="day">17</span>Automating ticket notes</a></li><li><a href="day-18.html" class="current" aria-current="page"><span class="day">18</span>SolarWinds: from alert to fix</a></li><li><a href="day-19.html"><span class="day">19</span>One health check for every server</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Sysadmin</a> &rsaquo; Day 18</div>
+<h1 id="day-18-solarwinds-from-alert-to-fix">Day 18: SolarWinds: from alert to fix</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-18.html">Start the Day 18 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> work an alert from start to finish: read it, check its history, search past tickets, open a ticket, investigate, fix with notes, check the alert clears, and close with proof.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 35 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="what-you-do-in-solarwinds-and-what-you-dont">What you do in SolarWinds (and what you don't)</h3>
+<p>In this course SolarWinds is a <strong>monitoring</strong> tool: it watches servers and services and tells you when something is wrong. You read dashboards, acknowledge alerts and look at a node's history. You don't change SolarWinds itself: adding nodes, editing alert rules or thresholds is for its administrators.</p>
+<ul>
+<li><strong>Dashboards and the node list</strong> show what's up, down or warning, by colour and status.</li>
+<li><strong>An alert</strong> says what crossed a threshold, on which node, and when. "Volume C:\ on LAB-WEB02 over 90% used."</li>
+<li><strong>Acknowledging</strong> an alert tells everyone you're on it, so two people don't work the same problem. Add a note with the ticket number.</li>
+<li><strong>A node's details page</strong> shows its history: when the problem started, whether it's happened before, what else changed at the same time (CPU, memory, other volumes).</li>
+</ul>
+<h3 id="the-loop">The loop</h3>
+<ol>
+<li><strong>Read the alert.</strong> What, where, since when. Copy the alert text into the ticket.</li>
+<li><strong>Acknowledge it</strong> with your name and the ticket number.</li>
+<li><strong>Search first</strong> (Day 5): past tickets for the same server and symptom. A closed ticket may already have the fix.</li>
+<li><strong>Open the ticket</strong> with the exact server name and the alert text.</li>
+<li><strong>Investigate</strong> with the toolbox (Days 1 and 8): is the server up, what's the state now, what do the logs say?</li>
+<li><strong>Change, with notes</strong> at each step (Day 2), and <code>-WhatIf</code> before anything that deletes.</li>
+<li><strong>Verify</strong> on the server <em>and</em> in SolarWinds: the alert clears when the next poll sees the fix, usually within a few minutes.</li>
+<li><strong>Close</strong> with cause, fix and proof (Day 6), and a prevention step if the same thing could happen again.</li>
+</ol>
+<p>The alert clearing is the proof the monitoring sees what you see. If it doesn't clear, the fix didn't work, or you fixed a different thing.</p>
+<h3 id="a-disk-alert-step-by-step">A disk alert, step by step</h3>
+<p>A full disk is the most common alert there is. The questions are always the same:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="p">{</span> <span class="nb">Get-PSDrive</span> <span class="n">C</span> <span class="p">}</span>                         <span class="c"># how full, now?</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="p">{</span>
+    <span class="nb">Get-ChildItem</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">logs</span><span class="p">\</span><span class="n">LogFiles</span> <span class="n">-Recurse</span> <span class="o">-File</span> <span class="p">|</span>
+        <span class="nb">Measure-Object</span> <span class="n">-Property</span> <span class="n">Length</span> <span class="n">-Sum</span>                                       <span class="c"># is it the IIS logs?</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Find what grew, check the retention rule (what may be deleted, and after how long), preview the cleanup with <code>-WhatIf</code>, then run it. And ask why it grew: a missing cleanup task is a process gap worth a prevention step.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>The alert text and time, the acknowledgement, the past tickets you found, each step with the server name, the before and after numbers (percent used), the time the alert cleared, and the prevention step.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Alerts name one node. When you fix the cause, check the other servers in the group too: if LAB-WEB02 was missing its cleanup task, is LAB-WEB01's still there? Note each server by name.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Don't silence or "unmanage" a node to make an alert go away; that's for planned maintenance, by the people who own SolarWinds. Before deleting files to free space, check what they are: deleting logs your security team needs, or that are under a retention rule, is its own incident.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The alert, as it arrived by email:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Alerts</span><span class="p">\</span><span class="n">LAB-WEB02-disk</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<p>Has this happened before? Search past tickets first:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$headers</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'X-Redmine-API-Key'</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabRedmineKey</span> <span class="n">-AsPlainText</span><span class="p">)</span> <span class="p">}</span>
+<span class="p">(</span><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'http://lab-redmine/search.json?q=disk'</span> <span class="n">-Headers</span> <span class="nv">$headers</span><span class="p">).</span><span class="n">results</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">title</span>
+<span class="p">(</span><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'http://lab-redmine/issues/91.json?include=journals'</span> <span class="n">-Headers</span> <span class="nv">$headers</span><span class="p">).</span><span class="n">issue</span><span class="p">.</span><span class="n">journals</span><span class="p">.</span><span class="n">notes</span>
+</code></pre></div>
+<p>How full is it now, and is it the IIS logs again?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nv">$d</span> <span class="p">=</span> <span class="nb">Get-PSDrive</span> <span class="n">-Name</span> <span class="n">C</span>
+    <span class="s2">"C: is </span><span class="p">$(</span><span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$d</span><span class="p">.</span><span class="n">Used</span> <span class="p">/</span> <span class="p">(</span><span class="nv">$d</span><span class="p">.</span><span class="n">Used</span> <span class="p">+</span> <span class="nv">$d</span><span class="p">.</span><span class="n">Free</span><span class="p">)</span> <span class="p">*</span> <span class="n">100</span><span class="p">))</span><span class="s2">% used, </span><span class="p">$(</span><span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$d</span><span class="p">.</span><span class="n">Free</span> <span class="p">/</span> <span class="n">1GB</span><span class="p">,</span> <span class="n">1</span><span class="p">))</span><span class="s2"> GB free"</span>
+    <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">logs</span><span class="p">\</span><span class="n">LogFiles</span> <span class="n">-Recurse</span> <span class="o">-File</span> <span class="p">|</span>
+        <span class="nb">Measure-Object</span> <span class="n">-Property</span> <span class="n">Length</span> <span class="n">-Sum</span> <span class="p">|</span>
+        <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Count</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'GB'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Sum</span> <span class="p">/</span> <span class="n">1GB</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span> <span class="p">}</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>How much is older than the 30-day retention rule? Preview the cleanup:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nv">$old</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">logs</span><span class="p">\</span><span class="n">LogFiles</span> <span class="n">-Recurse</span> <span class="o">-File</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">LastWriteTime</span> <span class="o">-lt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="n">30</span><span class="p">)</span>
+    <span class="nv">$old</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">3</span> <span class="p">|</span> <span class="nb">Remove-Item</span> <span class="n">-WhatIf</span>
+    <span class="s2">"</span><span class="p">$(</span><span class="nv">$old</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> files, </span><span class="p">$(</span><span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">((</span><span class="nv">$old</span> <span class="p">|</span> <span class="nb">Measure-Object</span> <span class="n">-Property</span> <span class="n">Length</span> <span class="n">-Sum</span><span class="p">).</span><span class="n">Sum</span> <span class="p">/</span> <span class="n">1GB</span><span class="p">,</span> <span class="n">1</span><span class="p">))</span><span class="s2"> GB older than 30 days"</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Sysadmin Day 18 example: disk check for an alert, before and after.</span>
+
+<span class="cm">    For each server: percent used on C:, free GB, and the size of the IIS</span>
+<span class="cm">    log folders and how much of that is older than the retention limit.</span>
+<span class="cm">    Run it before the fix and after, and paste both into the ticket.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">),</span>
+
+    <span class="no">[int]</span><span class="nv">$RetentionDays</span> <span class="p">=</span> <span class="n">30</span>
+<span class="p">)</span>
+
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$ComputerName</span> <span class="n">-ArgumentList</span> <span class="nv">$RetentionDays</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="nv">$Days</span><span class="p">)</span>
+    <span class="nv">$drive</span> <span class="p">=</span> <span class="nb">Get-PSDrive</span> <span class="n">-Name</span> <span class="n">C</span>
+    <span class="nv">$logs</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">logs</span><span class="p">\</span><span class="n">LogFiles</span> <span class="n">-Recurse</span> <span class="o">-File</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+    <span class="nv">$old</span> <span class="p">=</span> <span class="nv">$logs</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">LastWriteTime</span> <span class="o">-lt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="nv">$Days</span><span class="p">)</span>
+
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Server</span>   <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span>
+        <span class="n">PctUsed</span>  <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$drive</span><span class="p">.</span><span class="n">Used</span> <span class="p">/</span> <span class="p">(</span><span class="nv">$drive</span><span class="p">.</span><span class="n">Used</span> <span class="p">+</span> <span class="nv">$drive</span><span class="p">.</span><span class="n">Free</span><span class="p">)</span> <span class="p">*</span> <span class="n">100</span><span class="p">)</span>
+        <span class="n">LogsGB</span>   <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">((</span><span class="nv">$logs</span> <span class="p">|</span> <span class="nb">Measure-Object</span> <span class="n">-Property</span> <span class="n">Length</span> <span class="n">-Sum</span><span class="p">).</span><span class="n">Sum</span> <span class="p">/</span> <span class="n">1GB</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span>
+        <span class="n">OldLogGB</span> <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">((</span><span class="nv">$old</span> <span class="p">|</span> <span class="nb">Measure-Object</span> <span class="n">-Property</span> <span class="n">Length</span> <span class="n">-Sum</span><span class="p">).</span><span class="n">Sum</span> <span class="p">/</span> <span class="n">1GB</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Server</span><span class="p">,</span> <span class="n">PctUsed</span><span class="p">,</span> <span class="n">LogsGB</span><span class="p">,</span> <span class="n">OldLogGB</span>
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Working a disk alert:</p>
+<ul>
+<li><strong>Click:</strong> SolarWinds node page for the history, then File Explorer (or a tool like TreeSize) on the server to find what grew.</li>
+<li><strong>Command:</strong> <code>Get-PSDrive</code>, <code>Get-ChildItem | Measure-Object</code>, and a <code>-WhatIf</code> cleanup through <code>Invoke-Command</code>.</li>
+<li><strong>At scale:</strong> a check like the example on every server in the group, and a scheduled cleanup task on each so the alert doesn't come back.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>The fix for a full disk takes minutes; the alert keeps coming back until a scheduled task does the cleanup on every server. The Beginner course's <code>Clear-OldIisLogs.ps1</code> and the Intermediate course's scheduled tasks lesson are exactly that prevention step.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-18.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Read the alert. Which server, what threshold, and since when?</li>
+<li>On your lab SolarWinds (or in your head, if you don't have one): acknowledge the alert with a note "Working it, ticket to follow", and look at the node's volume history.</li>
+<li>Search past tickets. What did ticket #91 find, fix and follow up on?</li>
+<li>
+<p>Open a ticket through the API:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$body</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">issue</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">project_id</span> <span class="p">=</span> <span class="s1">'lab'</span><span class="p">;</span> <span class="n">subject</span> <span class="p">=</span> <span class="s1">'LAB-WEB02: C: over 90% (SolarWinds volume alert)'</span><span class="p">;</span> <span class="n">description</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Alerts</span><span class="p">\</span><span class="n">LAB-WEB02-disk</span><span class="p">.</span><span class="n">txt</span> <span class="n">-Raw</span><span class="p">)</span> <span class="p">}</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">4</span>
+<span class="nv">$new</span> <span class="p">=</span> <span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'http://lab-redmine/issues.json'</span> <span class="n">-Method</span> <span class="n">Post</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="n">-Body</span> <span class="nv">$body</span> <span class="n">-ContentType</span> <span class="s1">'application/json'</span>
+<span class="nv">$new</span><span class="p">.</span><span class="n">issue</span><span class="p">.</span><span class="n">id</span>
+</code></pre></div>
+</li>
+<li>
+<p>Run the investigation blocks and the example script (<code>C:\Lab\Scripts\day-18-Get-DiskAlertCheck.ps1</code>). Save its output.</p>
+</li>
+<li>Clean up logs older than 30 days on LAB-WEB02 (preview first, then without <code>-WhatIf</code>), and run the example script again.</li>
+<li>Post a note to your new ticket with the before and after numbers, then close it with <code>status_id = 5</code> and the cause, fix and prevention in the note.</li>
+<li>On your lab SolarWinds: check the alert cleared after the next poll, and note the time in the ticket.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why acknowledge an alert?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So everyone knows someone is working it, and two people don't work the same problem. The note links it to the ticket.</p>
+</details>
+</li>
+<li>
+<p>Why search past tickets before investigating?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The same problem may have been fixed before, with the cause, the fix and a follow-up already written down.</p>
+</details>
+</li>
+<li>
+<p>What proves the fix worked, besides the server itself?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The alert clears in SolarWinds after its next poll. If it doesn't, the fix didn't work or fixed something else.</p>
+</details>
+</li>
+<li>
+<p>What isn't your job in SolarWinds in this course?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Administering it: adding or unmanaging nodes, changing alert rules or thresholds. You monitor and respond.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sysadmin/day-18-Get-DiskAlertCheck.ps1" download>Download this lesson&rsquo;s example script (day-18-Get-DiskAlertCheck.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-18-Get-DiskAlertCheck.ps1": "<#\n    Sysadmin Day 18 example: disk check for an alert, before and after.\n\n    For each server: percent used on C:, free GB, and the size of the IIS\n    log folders and how much of that is older than the retention limit.\n    Run it before the fix and after, and paste both into the ticket.\n#>\nparam(\n    [string[]]$ComputerName = @('LAB-WEB01', 'LAB-WEB02'),\n\n    [int]$RetentionDays = 30\n)\n\nInvoke-Command -ComputerName $ComputerName -ArgumentList $RetentionDays -ScriptBlock {\n    param($Days)\n    $drive = Get-PSDrive -Name C\n    $logs = Get-ChildItem -Path C:\\inetpub\\logs\\LogFiles -Recurse -File -ErrorAction SilentlyContinue\n    $old = $logs | Where-Object LastWriteTime -lt (Get-Date).AddDays(-$Days)\n\n    [pscustomobject]@{\n        Server   = $env:COMPUTERNAME\n        PctUsed  = [math]::Round($drive.Used / ($drive.Used + $drive.Free) * 100)\n        LogsGB   = [math]::Round(($logs | Measure-Object -Property Length -Sum).Sum / 1GB, 1)\n        OldLogGB = [math]::Round(($old | Measure-Object -Property Length -Sum).Sum / 1GB, 1)\n    }\n} | Select-Object -Property Server, PctUsed, LogsGB, OldLogGB\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-17.html"><small>&larr; Previous</small>Day 17: Automating ticket notes</a><a class="next" href="day-19.html"><small>Next &rarr;</small>Day 19: One health check for every server</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

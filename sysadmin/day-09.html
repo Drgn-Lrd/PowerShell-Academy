@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 9: Patching and reboots · PowerShell Academy</title>
+<meta name="description" content="Day 9: Patching and reboots">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-09.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Sysadmin course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Three ways, and why tickets matter</a></li><li><a href="day-02.html"><span class="day">2</span>A good ticket, in any system</a></li><li><a href="day-03.html"><span class="day">3</span>Exact server names, not groups or locations</a></li><li><a href="day-04.html"><span class="day">4</span>Evidence: screenshots, scripts and logs</a></li><li><a href="day-05.html"><span class="day">5</span>Finding past fixes</a></li><li><a href="day-06.html"><span class="day">6</span>Cause and effect</a></li><li><a href="day-07.html"><span class="day">7</span>Windows Server 2022, three ways</a></li><li><a href="day-08.html"><span class="day">8</span>Services, processes and event logs</a></li><li><a href="day-09.html" class="current" aria-current="page"><span class="day">9</span>Patching and reboots</a></li><li><a href="day-10.html"><span class="day">10</span>Security baseline, three ways</a></li><li><a href="day-11.html"><span class="day">11</span>Moving files between servers</a></li><li><a href="day-12.html"><span class="day">12</span>IIS 10 fundamentals</a></li><li><a href="day-13.html"><span class="day">13</span>Certificates and HTTPS in IIS</a></li><li><a href="day-14.html"><span class="day">14</span>IIS troubleshooting</a></li><li><a href="day-15.html"><span class="day">15</span>SQL Server 2022 for admins</a></li><li><a href="day-16.html"><span class="day">16</span>SQL health checks and backups</a></li><li><a href="day-17.html"><span class="day">17</span>Automating ticket notes</a></li><li><a href="day-18.html"><span class="day">18</span>SolarWinds: from alert to fix</a></li><li><a href="day-19.html"><span class="day">19</span>One health check for every server</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Sysadmin</a> &rsaquo; Day 9</div>
+<h1 id="day-9-patching-and-reboots">Day 9: Patching and reboots</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-09.html">Start the Day 9 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> see the update state of every server by name, find the ones waiting for a reboot, and plan reboots so nothing is missed.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="three-questions-for-every-patch-cycle">Three questions for every patch cycle</h3>
+<ol>
+<li><strong>What's installed on each server?</strong> The newest update and when it went in.</li>
+<li><strong>Which servers are waiting for a reboot?</strong> An update isn't finished until the server restarts.</li>
+<li><strong>When did each server last restart?</strong> A server that hasn't rebooted since the last patch day isn't fully patched, whatever the console says.</li>
+</ol>
+<p>Answer them for every server on the list, by name. "Patching is done" means every name has a row that says so.</p>
+<h3 id="whats-installed-get-hotfix">What's installed: Get-HotFix</h3>
+<p><code>Get-HotFix</code> lists the Windows updates installed (by KB number), with the date:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Get-HotFix</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">InstalledOn</span> <span class="n">-Descending</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">5</span>
+<span class="nb">Get-HotFix</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span><span class="p">,</span> <span class="n">LAB-SQL01</span>
+<span class="nb">Get-HotFix</span> <span class="n">-Id</span> <span class="n">KB5035857</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span>      <span class="c"># is this one there?</span>
+</code></pre></div>
+<p>It shows updates Windows records as hotfixes, which covers the monthly cumulative updates. Your patching tool (WSUS, SCCM or another) has the full picture and the approvals; <code>Get-HotFix</code> is a quick independent check on the server itself.</p>
+<h3 id="waiting-for-a-reboot">Waiting for a reboot</h3>
+<p>Windows doesn't have one "reboot pending" switch. Three places in the registry are the usual signs:</p>
+<table>
+<thead>
+<tr>
+<th>Key or value</th>
+<th>Set by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending</code></td>
+<td>Windows updates and features</td>
+</tr>
+<tr>
+<td><code>HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired</code></td>
+<td>Windows Update</td>
+</tr>
+<tr>
+<td><code>PendingFileRenameOperations</code> under <code>HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager</code></td>
+<td>Installers that replace files in use</td>
+</tr>
+</tbody>
+</table>
+<p>If any of them is there, the server needs a restart. <code>Test-Path</code> checks a key; <code>Get-ItemProperty</code> checks a value.</p>
+<h3 id="when-it-last-restarted">When it last restarted</h3>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="p">(</span><span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_OperatingSystem</span><span class="p">).</span><span class="n">LastBootUpTime</span>
+</code></pre></div>
+<p>Compare it with the date of the newest update: last boot <em>before</em> the update means the update is waiting.</p>
+<h3 id="planning-reboots">Planning reboots</h3>
+<ul>
+<li><strong>One at a time in a group.</strong> Two web servers behind a load balancer stay up if you restart one, check it, then the other.</li>
+<li><strong>Order matters.</strong> Restart a SQL server when the apps that use it are quiet, and check the apps afterward.</li>
+<li><strong>Every name on the list.</strong> Build the plan from the report: server, update state, pending reboot, window, who checks it.</li>
+<li><strong>Check after.</strong> It answers, its services started, its sites and databases work, and the reboot-pending signs are gone.</li>
+</ul>
+<p><code>Restart-Computer -ComputerName LAB-WEB02 -WhatIf</code> shows what it would do. Real restarts follow your change process.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>Attach the per-server patch report from before and after the patch window: last update, installed on, last boot, reboot pending. The "after" report is the proof that every server is done.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>A patch ticket that says "web servers patched" can't be checked. A table with LAB-WEB01, LAB-WEB02 and LAB-SQL01 each marked can, and it shows the one that still needs a reboot.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>An update that's installed but waiting for a reboot doesn't protect the server yet. Treat "reboot pending" as "not patched" when you report, and don't leave it waiting for weeks.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The newest updates on this server:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-HotFix</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">InstalledOn</span> <span class="n">-Descending</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">3</span>
+</code></pre></div>
+<p>The newest update on each lab server. Is one behind?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-HotFix</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span><span class="p">,</span> <span class="n">LAB-SQL01</span> <span class="p">|</span>
+    <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">Source</span> <span class="p">|</span>
+    <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="nb">Group </span><span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">InstalledOn</span> <span class="n">-Descending</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Source</span><span class="p">,</span> <span class="n">HotFixID</span><span class="p">,</span> <span class="n">InstalledOn</span>
+</code></pre></div>
+<p>Which servers are waiting for a reboot, and when did each last restart?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span><span class="p">,</span> <span class="n">LAB-SQL01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Server</span>        <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span>
+        <span class="n">RebootPending</span> <span class="p">=</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending'</span>
+        <span class="n">LastBoot</span>      <span class="p">=</span> <span class="p">(</span><span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_OperatingSystem</span><span class="p">).</span><span class="n">LastBootUpTime</span>
+    <span class="p">}</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Server</span><span class="p">,</span> <span class="n">RebootPending</span><span class="p">,</span> <span class="n">LastBoot</span>
+</code></pre></div>
+<p>See what a restart would do, without doing it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Restart-Computer</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="n">-WhatIf</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Sysadmin Day 9 example: a patch status report, one row per server.</span>
+
+<span class="cm">    For each server: the newest update and when it was installed, the last</span>
+<span class="cm">    restart, and whether any of the three reboot-pending signs is set.</span>
+<span class="cm">    Run it before and after the patch window and attach both CSV files.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">,</span> <span class="s1">'LAB-SQL01'</span><span class="p">),</span>
+
+    <span class="no">[string]</span><span class="nv">$OutFile</span> <span class="p">=</span> <span class="s2">"C:\Lab\Notes\patch-status-</span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd_HHmm'</span><span class="p">)</span><span class="s2">.csv"</span>
+<span class="p">)</span>
+
+<span class="nv">$rows</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+            <span class="nv">$newest</span> <span class="p">=</span> <span class="nb">Get-HotFix</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">InstalledOn</span> <span class="n">-Descending</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span>
+            <span class="nv">$cv</span> <span class="p">=</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion'</span>
+            <span class="nv">$pending</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="s2">"$cv\Component Based Servicing\RebootPending"</span><span class="p">)</span> <span class="o">-or</span>
+                       <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="s2">"$cv\WindowsUpdate\Auto Update\RebootRequired"</span><span class="p">)</span>
+            <span class="nv">$boot</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_OperatingSystem</span><span class="p">).</span><span class="n">LastBootUpTime</span>
+
+            <span class="no">[pscustomobject]</span><span class="p">@{</span>
+                <span class="n">Server</span>        <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span>
+                <span class="n">NewestUpdate</span>  <span class="p">=</span> <span class="nv">$newest</span><span class="p">.</span><span class="n">HotFixID</span>
+                <span class="n">InstalledOn</span>   <span class="p">=</span> <span class="nv">$newest</span><span class="p">.</span><span class="n">InstalledOn</span>
+                <span class="n">LastBoot</span>      <span class="p">=</span> <span class="nv">$boot</span>
+                <span class="n">RebootPending</span> <span class="p">=</span> <span class="nv">$pending</span> <span class="o">-or</span> <span class="p">(</span><span class="nv">$boot</span> <span class="o">-lt</span> <span class="nv">$newest</span><span class="p">.</span><span class="n">InstalledOn</span><span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">NewestUpdate</span> <span class="p">=</span> <span class="s1">'NOT REACHED'</span><span class="p">;</span> <span class="n">InstalledOn</span> <span class="p">=</span> <span class="nv">$null</span><span class="p">;</span> <span class="n">LastBoot</span> <span class="p">=</span> <span class="nv">$null</span><span class="p">;</span> <span class="n">RebootPending</span> <span class="p">=</span> <span class="nv">$null</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$rows</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Server</span><span class="p">,</span> <span class="n">NewestUpdate</span><span class="p">,</span> <span class="n">InstalledOn</span><span class="p">,</span> <span class="n">LastBoot</span><span class="p">,</span> <span class="n">RebootPending</span> <span class="p">|</span>
+    <span class="nb">Export-Csv</span> <span class="n">-Path</span> <span class="nv">$OutFile</span> <span class="n">-NoTypeInformation</span>
+<span class="nv">$rows</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">Server</span><span class="p">,</span> <span class="n">NewestUpdate</span><span class="p">,</span> <span class="n">InstalledOn</span><span class="p">,</span> <span class="n">LastBoot</span><span class="p">,</span> <span class="n">RebootPending</span> <span class="n">-AutoSize</span>
+<span class="nb">Write-Output</span> <span class="s2">"Saved $OutFile"</span>
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Checking patch state:</p>
+<ul>
+<li><strong>Click:</strong> Settings &gt; Windows Update on each server, or the patching tool's console.</li>
+<li><strong>Command:</strong> <code>Get-HotFix</code>, the reboot-pending keys and <code>LastBootUpTime</code> on one server.</li>
+<li><strong>At scale:</strong> the example script across the whole list, saved as a CSV for the ticket.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Run the report the morning after every patch window. Any row with RebootPending True, an old NewestUpdate or NOT REACHED is the next ticket, with the server named.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-09.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first two <strong>Try it</strong> blocks. Which server is behind on updates, and by which KB?</li>
+<li>Run the third block. Which server is waiting for a reboot, and how can you tell from LastBoot alone?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-09-Get-PatchStatus.ps1</code>) and open the CSV it saved.</li>
+<li>Write a reboot plan for the three lab servers: order, one at a time, and the check after each.</li>
+<li>Preview a restart of the server that needs one with <code>-WhatIf</code>.</li>
+<li>On your lab Redmine: open a patching issue with the before report attached and a checklist with one line per server.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why isn't an installed update enough?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Many updates replace files in use and only take effect after a restart. Until then the server isn't protected.</p>
+</details>
+</li>
+<li>
+<p>Name two places that show a reboot is pending.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The Component Based Servicing\RebootPending key, the WindowsUpdate\Auto Update\RebootRequired key, or the PendingFileRenameOperations value under Session Manager.</p>
+</details>
+</li>
+<li>
+<p>How can LastBootUpTime show a pending reboot on its own?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>If the last boot is older than the newest update, the update went in after the last restart, so it's waiting for one.</p>
+</details>
+</li>
+<li>
+<p>Why restart web servers in a group one at a time?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The others keep serving while one restarts, and you can check each one before moving on.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sysadmin/day-09-Get-PatchStatus.ps1" download>Download this lesson&rsquo;s example script (day-09-Get-PatchStatus.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-09-Get-PatchStatus.ps1": "<#\n    Sysadmin Day 9 example: a patch status report, one row per server.\n\n    For each server: the newest update and when it was installed, the last\n    restart, and whether any of the three reboot-pending signs is set.\n    Run it before and after the patch window and attach both CSV files.\n#>\nparam(\n    [string[]]$ComputerName = @('LAB-WEB01', 'LAB-WEB02', 'LAB-SQL01'),\n\n    [string]$OutFile = \"C:\\Lab\\Notes\\patch-status-$(Get-Date -Format 'yyyy-MM-dd_HHmm').csv\"\n)\n\n$rows = foreach ($server in $ComputerName) {\n    try {\n        Invoke-Command -ComputerName $server -ErrorAction Stop -ScriptBlock {\n            $newest = Get-HotFix | Sort-Object -Property InstalledOn -Descending | Select-Object -First 1\n            $cv = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion'\n            $pending = (Test-Path -Path \"$cv\\Component Based Servicing\\RebootPending\") -or\n                       (Test-Path -Path \"$cv\\WindowsUpdate\\Auto Update\\RebootRequired\")\n            $boot = (Get-CimInstance -ClassName Win32_OperatingSystem).LastBootUpTime\n\n            [pscustomobject]@{\n                Server        = $env:COMPUTERNAME\n                NewestUpdate  = $newest.HotFixID\n                InstalledOn   = $newest.InstalledOn\n                LastBoot      = $boot\n                RebootPending = $pending -or ($boot -lt $newest.InstalledOn)\n            }\n        }\n    }\n    catch {\n        [pscustomobject]@{ Server = $server; NewestUpdate = 'NOT REACHED'; InstalledOn = $null; LastBoot = $null; RebootPending = $null }\n    }\n}\n\n$rows | Select-Object -Property Server, NewestUpdate, InstalledOn, LastBoot, RebootPending |\n    Export-Csv -Path $OutFile -NoTypeInformation\n$rows | Format-Table -Property Server, NewestUpdate, InstalledOn, LastBoot, RebootPending -AutoSize\nWrite-Output \"Saved $OutFile\"\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-08.html"><small>&larr; Previous</small>Day 8: Services, processes and event logs</a><a class="next" href="day-10.html"><small>Next &rarr;</small>Day 10: Security baseline, three ways</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

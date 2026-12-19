@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 15: SQL Server 2022 for admins · PowerShell Academy</title>
+<meta name="description" content="Day 15: SQL Server 2022 for admins">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-15.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Sysadmin course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Three ways, and why tickets matter</a></li><li><a href="day-02.html"><span class="day">2</span>A good ticket, in any system</a></li><li><a href="day-03.html"><span class="day">3</span>Exact server names, not groups or locations</a></li><li><a href="day-04.html"><span class="day">4</span>Evidence: screenshots, scripts and logs</a></li><li><a href="day-05.html"><span class="day">5</span>Finding past fixes</a></li><li><a href="day-06.html"><span class="day">6</span>Cause and effect</a></li><li><a href="day-07.html"><span class="day">7</span>Windows Server 2022, three ways</a></li><li><a href="day-08.html"><span class="day">8</span>Services, processes and event logs</a></li><li><a href="day-09.html"><span class="day">9</span>Patching and reboots</a></li><li><a href="day-10.html"><span class="day">10</span>Security baseline, three ways</a></li><li><a href="day-11.html"><span class="day">11</span>Moving files between servers</a></li><li><a href="day-12.html"><span class="day">12</span>IIS 10 fundamentals</a></li><li><a href="day-13.html"><span class="day">13</span>Certificates and HTTPS in IIS</a></li><li><a href="day-14.html"><span class="day">14</span>IIS troubleshooting</a></li><li><a href="day-15.html" class="current" aria-current="page"><span class="day">15</span>SQL Server 2022 for admins</a></li><li><a href="day-16.html"><span class="day">16</span>SQL health checks and backups</a></li><li><a href="day-17.html"><span class="day">17</span>Automating ticket notes</a></li><li><a href="day-18.html"><span class="day">18</span>SolarWinds: from alert to fix</a></li><li><a href="day-19.html"><span class="day">19</span>One health check for every server</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Sysadmin</a> &rsaquo; Day 15</div>
+<h1 id="day-15-sql-server-2022-for-admins">Day 15: SQL Server 2022 for admins</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-15.html">Start the Day 15 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> connect to SQL Server safely, and run the everyday admin checks both in SSMS and with PowerShell's <code>Invoke-Sqlcmd</code>.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="two-tools-same-server">Two tools, same server</h3>
+<ul>
+<li><strong>SSMS</strong> (SQL Server Management Studio) is the console: Object Explorer for databases, logins, jobs and logs, and a query window. Best for looking around and one-off queries.</li>
+<li><strong>The SqlServer PowerShell module</strong> gives <code>Invoke-Sqlcmd</code> and friends. It runs a query and returns rows as objects, so the same check can run against many servers and go straight into a report or a ticket.</li>
+</ul>
+<p>You don't need to be a database developer for either. An admin needs a handful of read-only queries and to know where to look, and this lesson keeps to those. Install the module once per admin machine with <code>Install-Module SqlServer</code> (or from your internal repository).</p>
+<h3 id="connecting-names-encryption-and-certificates">Connecting: names, encryption and certificates</h3>
+<p>Recent versions of the SqlServer module (22 and later) and SSMS 20 and later <strong>encrypt connections by default</strong> and check the server's certificate, like a browser does. That's good, and it means:</p>
+<ul>
+<li><strong>Connect by the name on the certificate.</strong> LAB-SQL01's certificate names <code>lab-sql01.lab.local</code> and <code>lab-sql01</code>. Connecting by IP address fails with "The target principal name is incorrect", because the certificate doesn't name the IP.</li>
+<li><strong>The certificate must be trusted.</strong> Lab and internal CAs are usually trusted on domain machines already.</li>
+<li><strong><code>-TrustServerCertificate</code></strong> (or "Trust server certificate" in SSMS) skips the check. It's for a throwaway lab, never a habit: it accepts any certificate, including an attacker's. If you need it to connect, the real fix is the certificate or the name you're using.</li>
+</ul>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT @@VERSION'</span>                  <span class="c"># encrypted, certificate checked</span>
+<span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Database</span> <span class="n">msdb</span> <span class="n">-Query</span> <span class="s1">'SELECT ...'</span>          <span class="c"># pick the database</span>
+<span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-InputFile</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">SQL</span><span class="p">\</span><span class="n">check</span><span class="p">.</span><span class="n">sql</span>            <span class="c"># a saved query</span>
+</code></pre></div>
+<p><code>Invoke-Sqlcmd</code> uses your Windows login by default (integrated security), which is what you want: no passwords in scripts.</p>
+<h3 id="the-everyday-admin-queries">The everyday admin queries</h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Query</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What version and edition?</td>
+<td><code>SELECT @@VERSION</code></td>
+</tr>
+<tr>
+<td>Which databases, are they online, what recovery model?</td>
+<td><code>SELECT name, state_desc, recovery_model_desc FROM sys.databases</code></td>
+</tr>
+<tr>
+<td>How much space is left on the data drives?</td>
+<td><code>sys.dm_os_volume_stats</code> joined to <code>sys.master_files</code></td>
+</tr>
+<tr>
+<td>Who can log in?</td>
+<td><code>SELECT name, type_desc, is_disabled FROM sys.server_principals WHERE type IN ('S','U','G')</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>recovery model</strong> matters for backups (Day 16): FULL means you also need log backups; SIMPLE means you can only restore to the last full or differential backup.</p>
+<p>In SSMS: Object Explorer &gt; the server &gt; <strong>Databases</strong> shows each database's state; right-click &gt; <strong>Properties</strong> &gt; <strong>Options</strong> shows its recovery model; <strong>Security</strong> &gt; <strong>Logins</strong> lists logins.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>Paste the query you ran and its results as text, with the server name. For a check you'll repeat, attach the <code>.sql</code> file or the script, so the next person runs exactly the same thing.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Use the exact server and instance name (<code>LAB-SQL01</code>, or <code>LAB-SQL01\INSTANCE</code> for a named instance). "The SQL server" is not enough when there are several, and a named instance is a different server as far as your query is concerned.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Stay read-only unless the change is the job: the admin queries here only read system views. Use Windows logins, not SQL logins with passwords in scripts. Don't turn off certificate checks to make a connection work.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Which version and edition is LAB-SQL01 running?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT @@VERSION'</span> <span class="p">|</span> <span class="nb">Format-List</span>
+</code></pre></div>
+<p>Connect by IP instead of name. Why does it fail?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">192</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">2</span><span class="p">.</span><span class="n">30</span> <span class="n">-Query</span> <span class="s1">'SELECT 1'</span>
+</code></pre></div>
+<p>Which databases are there, and which recovery model does each use?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT name, state_desc, recovery_model_desc FROM sys.databases'</span>
+</code></pre></div>
+<p>How much space is left on the drives the databases live on?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$q</span> <span class="p">=</span> <span class="sh">@'</span>
+<span class="sh">SELECT DISTINCT vs.volume_mount_point AS Drive,</span>
+<span class="sh">       CAST(vs.total_bytes / 1073741824.0 AS decimal(10,2)) AS TotalGB,</span>
+<span class="sh">       CAST(vs.available_bytes / 1073741824.0 AS decimal(10,2)) AS FreeGB,</span>
+<span class="sh">       CAST(vs.available_bytes * 100.0 / vs.total_bytes AS decimal(5,1)) AS PctFree</span>
+<span class="sh">FROM sys.master_files AS mf</span>
+<span class="sh">CROSS APPLY sys.dm_os_volume_stats(mf.database_id, mf.file_id) AS vs</span>
+<span class="sh">'@</span>
+<span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="nv">$q</span>
+</code></pre></div>
+<p>Who can log in, and which logins are disabled?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"SELECT name, type_desc, is_disabled FROM sys.server_principals WHERE type IN ('S','U','G')"</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Sysadmin Day 15 example: the everyday SQL checks, as one report.</span>
+
+<span class="cm">    Runs read-only queries against each SQL server: version, databases</span>
+<span class="cm">    that aren't ONLINE, and data drives under the free-space limit.</span>
+<span class="cm">    One row per finding, plus an OK row when a server has none.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string[]]</span><span class="nv">$ServerInstance</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-SQL01'</span><span class="p">),</span>
+
+    <span class="no">[int]</span><span class="nv">$MinPctFree</span> <span class="p">=</span> <span class="n">25</span>
+<span class="p">)</span>
+
+<span class="nv">$diskQuery</span> <span class="p">=</span> <span class="sh">@'</span>
+<span class="sh">SELECT DISTINCT vs.volume_mount_point AS Drive,</span>
+<span class="sh">       CAST(vs.available_bytes * 100.0 / vs.total_bytes AS decimal(5,1)) AS PctFree</span>
+<span class="sh">FROM sys.master_files AS mf</span>
+<span class="sh">CROSS APPLY sys.dm_os_volume_stats(mf.database_id, mf.file_id) AS vs</span>
+<span class="sh">'@</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$ServerInstance</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$findings</span> <span class="p">=</span> <span class="p">@()</span>
+    <span class="nv">$version</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$server</span> <span class="n">-Query</span> <span class="s1">'SELECT @@VERSION'</span><span class="p">).</span><span class="n">Column1</span>
+    <span class="nv">$edition</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$version</span> <span class="n">-split</span> <span class="s1">' - '</span><span class="p">)[</span><span class="n">0</span><span class="p">]</span>
+
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$db</span> <span class="k">in</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$server</span> <span class="n">-Query</span> <span class="s1">'SELECT name, state_desc, recovery_model_desc FROM sys.databases'</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$db</span><span class="p">.</span><span class="n">state_desc</span> <span class="o">-ne</span> <span class="s1">'ONLINE'</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$findings</span> <span class="p">+=</span> <span class="s2">"Database </span><span class="p">$(</span><span class="nv">$db</span><span class="p">.</span><span class="n">name</span><span class="p">)</span><span class="s2"> is </span><span class="p">$(</span><span class="nv">$db</span><span class="p">.</span><span class="n">state_desc</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$drive</span> <span class="k">in</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$server</span> <span class="n">-Query</span> <span class="nv">$diskQuery</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$drive</span><span class="p">.</span><span class="n">PctFree</span> <span class="o">-lt</span> <span class="nv">$MinPctFree</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$findings</span> <span class="p">+=</span> <span class="s2">"Drive </span><span class="p">$(</span><span class="nv">$drive</span><span class="p">.</span><span class="n">Drive</span><span class="p">)</span><span class="s2"> has </span><span class="p">$(</span><span class="nv">$drive</span><span class="p">.</span><span class="n">PctFree</span><span class="p">)</span><span class="s2">% free (limit $MinPctFree%)"</span> <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$findings</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$findings</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'OK'</span><span class="p">)</span> <span class="p">}</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$f</span> <span class="k">in</span> <span class="nv">$findings</span><span class="p">)</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Version</span> <span class="p">=</span> <span class="nv">$edition</span><span class="p">;</span> <span class="n">Finding</span> <span class="p">=</span> <span class="nv">$f</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Checking a SQL server:</p>
+<ul>
+<li><strong>Click:</strong> SSMS Object Explorer: database states, properties, logins, and the disk usage reports.</li>
+<li><strong>Command:</strong> <code>Invoke-Sqlcmd</code> with the queries in <strong>Try it</strong>.</li>
+<li><strong>At scale:</strong> the same queries in a script against every SQL server by name, like the example, with results saved for the ticket.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>The checks in SSMS take a few minutes of clicking per server. The same queries in a script take seconds for every server, and the results are the same format every time, which makes changes easy to spot.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-15.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first <strong>Try it</strong> block. Which version and cumulative update (CU) is the server on?</li>
+<li>Run the IP block. What does the error say, and what's the right fix?</li>
+<li>Run the databases block. Which databases use the FULL recovery model?</li>
+<li>Run the disk block. Which drive is closest to full?</li>
+<li>Run the logins block. Which login is disabled, and why is that a good thing?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-15-Invoke-SqlCheck.ps1</code>). What does it find?</li>
+<li>On your lab VM: run the same three checks (version, databases, logins) in SSMS, and compare with the PowerShell results.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why does connecting by IP address fail with encryption on?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The server's certificate names the server by host name, not by IP. The client checks the name it connected to against the certificate and they don't match.</p>
+</details>
+</li>
+<li>
+<p>When is <code>-TrustServerCertificate</code> acceptable?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Only in a throwaway lab. It accepts any certificate. On real servers, fix the certificate or connect by the name it carries.</p>
+</details>
+</li>
+<li>
+<p>What does the recovery model tell you?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>How the database can be restored: FULL needs log backups and allows restoring to a point in time; SIMPLE restores only to the last full or differential backup.</p>
+</details>
+</li>
+<li>
+<p>Why use Windows logins in scripts?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No passwords to store in the script; access follows the account running it and can be removed in one place.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sysadmin/day-15-Invoke-SqlCheck.ps1" download>Download this lesson&rsquo;s example script (day-15-Invoke-SqlCheck.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-15-Invoke-SqlCheck.ps1": "<#\n    Sysadmin Day 15 example: the everyday SQL checks, as one report.\n\n    Runs read-only queries against each SQL server: version, databases\n    that aren't ONLINE, and data drives under the free-space limit.\n    One row per finding, plus an OK row when a server has none.\n#>\nparam(\n    [string[]]$ServerInstance = @('LAB-SQL01'),\n\n    [int]$MinPctFree = 25\n)\n\n$diskQuery = @'\nSELECT DISTINCT vs.volume_mount_point AS Drive,\n       CAST(vs.available_bytes * 100.0 / vs.total_bytes AS decimal(5,1)) AS PctFree\nFROM sys.master_files AS mf\nCROSS APPLY sys.dm_os_volume_stats(mf.database_id, mf.file_id) AS vs\n'@\n\nforeach ($server in $ServerInstance) {\n    $findings = @()\n    $version = (Invoke-Sqlcmd -ServerInstance $server -Query 'SELECT @@VERSION').Column1\n    $edition = ($version -split ' - ')[0]\n\n    foreach ($db in Invoke-Sqlcmd -ServerInstance $server -Query 'SELECT name, state_desc, recovery_model_desc FROM sys.databases') {\n        if ($db.state_desc -ne 'ONLINE') { $findings += \"Database $($db.name) is $($db.state_desc)\" }\n    }\n    foreach ($drive in Invoke-Sqlcmd -ServerInstance $server -Query $diskQuery) {\n        if ($drive.PctFree -lt $MinPctFree) { $findings += \"Drive $($drive.Drive) has $($drive.PctFree)% free (limit $MinPctFree%)\" }\n    }\n\n    if (-not $findings) { $findings = @('OK') }\n    foreach ($f in $findings) {\n        [pscustomobject]@{ Server = $server; Version = $edition; Finding = $f }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-14.html"><small>&larr; Previous</small>Day 14: IIS troubleshooting</a><a class="next" href="day-16.html"><small>Next &rarr;</small>Day 16: SQL health checks and backups</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

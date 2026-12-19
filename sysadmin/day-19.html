@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 19: One health check for every server · PowerShell Academy</title>
+<meta name="description" content="Day 19: One health check for every server">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-19.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Sysadmin course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Three ways, and why tickets matter</a></li><li><a href="day-02.html"><span class="day">2</span>A good ticket, in any system</a></li><li><a href="day-03.html"><span class="day">3</span>Exact server names, not groups or locations</a></li><li><a href="day-04.html"><span class="day">4</span>Evidence: screenshots, scripts and logs</a></li><li><a href="day-05.html"><span class="day">5</span>Finding past fixes</a></li><li><a href="day-06.html"><span class="day">6</span>Cause and effect</a></li><li><a href="day-07.html"><span class="day">7</span>Windows Server 2022, three ways</a></li><li><a href="day-08.html"><span class="day">8</span>Services, processes and event logs</a></li><li><a href="day-09.html"><span class="day">9</span>Patching and reboots</a></li><li><a href="day-10.html"><span class="day">10</span>Security baseline, three ways</a></li><li><a href="day-11.html"><span class="day">11</span>Moving files between servers</a></li><li><a href="day-12.html"><span class="day">12</span>IIS 10 fundamentals</a></li><li><a href="day-13.html"><span class="day">13</span>Certificates and HTTPS in IIS</a></li><li><a href="day-14.html"><span class="day">14</span>IIS troubleshooting</a></li><li><a href="day-15.html"><span class="day">15</span>SQL Server 2022 for admins</a></li><li><a href="day-16.html"><span class="day">16</span>SQL health checks and backups</a></li><li><a href="day-17.html"><span class="day">17</span>Automating ticket notes</a></li><li><a href="day-18.html"><span class="day">18</span>SolarWinds: from alert to fix</a></li><li><a href="day-19.html" class="current" aria-current="page"><span class="day">19</span>One health check for every server</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Sysadmin</a> &rsaquo; Day 19</div>
+<h1 id="day-19-one-health-check-for-every-server">Day 19: One health check for every server</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-19.html">Start the Day 19 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> one script that checks services, disk, certificates, IIS and SQL on every server, gives PASS or FAIL per server by exact name, and drops its results straight into a ticket.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 35 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="why-one-script">Why one script</h3>
+<p>Over the last two weeks you checked services (Day 8), disks (Day 18), certificates (Day 13), IIS (Day 12) and SQL (Day 16), each on its own. A morning check by hand across every server means a dozen windows and an hour. One script that runs all of them, the same way, against every server by name, takes a minute and gives a table you can trust.</p>
+<h3 id="checks-depend-on-the-servers-job">Checks depend on the server's job</h3>
+<p>A SQL server doesn't run IIS, and a web server doesn't run SQL Agent. The script needs to know each server's <strong>role</strong>, from a list you keep (a CSV, a hashtable, your inventory):</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every server</td>
+<td>Answers on WinRM, required services running (WinRM, LabAgent), C: free space, certificates in use not expiring soon</td>
+</tr>
+<tr>
+<td>Web</td>
+<td>W3SVC and WAS running, every app pool started, https certificates bound to sites</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>MSSQLSERVER and SQLSERVERAGENT running, a test query works, every database backed up within the limit</td>
+</tr>
+</tbody>
+</table>
+<h3 id="design-rules-for-a-check-script">Design rules for a check script</h3>
+<ul>
+<li><strong>One row per server per check</strong>, with Server, Check, Result and Detail. Easy to sort, filter, export and paste.</li>
+<li><strong>Exact server names</strong> in every row. A server that doesn't answer gets a FAIL row saying so, never silence.</li>
+<li><strong>Limits as parameters</strong> (free space, certificate days, backup hours), so the next person can see and change them.</li>
+<li><strong>Read-only.</strong> A health check reports; fixing is a separate, deliberate step with its own ticket.</li>
+<li><strong>A summary per server</strong> for the ticket ("LAB-WEB02: FAIL (2): disk, app pool LabAppPool"), with the full table attached.</li>
+</ul>
+<h3 id="from-script-to-ticket">From script to ticket</h3>
+<p>The end of the script is the Day 17 pattern: save the table as a CSV, write one line per server as the note, and post both to the weekly health check issue. Run it from a scheduled task (Intermediate course) and the ticket fills itself every week.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>One line per server in the note (PASS, or FAIL with what failed), the CSV attached, and a new ticket (or a link to an existing one) for each FAIL. The health check issue records the checks; the problem tickets record the fixes.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>The server list is the heart of the check. A server missing from the list is never checked, so keep the list current: when a server is built or retired, update the list in the same change.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>The script runs with your rights on every server, so keep it read-only and signed (Expert course), store it where only admins can change it, and keep the Redmine key in the vault.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Required services by role, on each server:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$roles</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'LAB-WEB01'</span> <span class="p">=</span> <span class="s1">'Web'</span><span class="p">;</span> <span class="s1">'LAB-WEB02'</span> <span class="p">=</span> <span class="s1">'Web'</span><span class="p">;</span> <span class="s1">'LAB-SQL01'</span> <span class="p">=</span> <span class="s1">'SQL'</span> <span class="p">}</span>
+<span class="nv">$needed</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'Web'</span> <span class="p">=</span> <span class="s1">'WinRM'</span><span class="p">,</span> <span class="s1">'LabAgent'</span><span class="p">,</span> <span class="s1">'W3SVC'</span><span class="p">,</span> <span class="s1">'WAS'</span><span class="p">;</span> <span class="s1">'SQL'</span> <span class="p">=</span> <span class="s1">'WinRM'</span><span class="p">,</span> <span class="s1">'LabAgent'</span><span class="p">,</span> <span class="s1">'MSSQLSERVER'</span><span class="p">,</span> <span class="s1">'SQLSERVERAGENT'</span> <span class="p">}</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$roles</span><span class="p">.</span><span class="n">Keys</span> <span class="p">|</span> <span class="nb">Sort-Object</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Get-Service</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-Name</span> <span class="nv">$needed</span><span class="p">[</span><span class="nv">$roles</span><span class="p">[</span><span class="nv">$server</span><span class="p">]]</span> <span class="p">|</span>
+        <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">MachineName</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>C: free space on each server:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span><span class="p">,</span> <span class="n">LAB-SQL01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nv">$d</span> <span class="p">=</span> <span class="nb">Get-PSDrive</span> <span class="n">-Name</span> <span class="n">C</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span><span class="p">;</span> <span class="n">PctFree</span> <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$d</span><span class="p">.</span><span class="n">Free</span> <span class="p">/</span> <span class="p">(</span><span class="nv">$d</span><span class="p">.</span><span class="n">Used</span> <span class="p">+</span> <span class="nv">$d</span><span class="p">.</span><span class="n">Free</span><span class="p">)</span> <span class="p">*</span> <span class="n">100</span><span class="p">)</span> <span class="p">}</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Server</span><span class="p">,</span> <span class="n">PctFree</span>
+</code></pre></div>
+<p>App pools on the web servers:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-IISAppPool</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">State</span>
+</code></pre></div>
+<p>Run the whole health check:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">19-Invoke-HealthCheck</span><span class="p">.</span><span class="n">ps1</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Sysadmin Day 19 example: one health check for every server.</span>
+
+<span class="cm">    Checks each server by its role: services, C: free space, certificates</span>
+<span class="cm">    in use, IIS app pools (web) and SQL backups (SQL). One row per server</span>
+<span class="cm">    per check, PASS or FAIL, plus a summary line per server.</span>
+<span class="cm">    With -TicketId it posts the summary and the CSV to that Redmine issue.</span>
+<span class="cm">    It only reads; it changes nothing on the servers.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="c"># Each server's role decides which checks run.</span>
+    <span class="no">[hashtable]</span><span class="nv">$Roles</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'LAB-WEB01'</span> <span class="p">=</span> <span class="s1">'Web'</span><span class="p">;</span> <span class="s1">'LAB-WEB02'</span> <span class="p">=</span> <span class="s1">'Web'</span><span class="p">;</span> <span class="s1">'LAB-SQL01'</span> <span class="p">=</span> <span class="s1">'SQL'</span> <span class="p">},</span>
+
+    <span class="no">[int]</span><span class="nv">$MinPctFree</span> <span class="p">=</span> <span class="n">15</span><span class="p">,</span>
+    <span class="no">[int]</span><span class="nv">$MinCertDays</span> <span class="p">=</span> <span class="n">30</span><span class="p">,</span>
+    <span class="no">[int]</span><span class="nv">$MaxBackupHours</span> <span class="p">=</span> <span class="n">26</span><span class="p">,</span>
+
+    <span class="no">[int]</span><span class="nv">$TicketId</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$OutFile</span> <span class="p">=</span> <span class="s2">"C:\Lab\Notes\health-</span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd_HHmm'</span><span class="p">)</span><span class="s2">.csv"</span>
+<span class="p">)</span>
+
+<span class="nv">$needed</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="n">Web</span> <span class="p">=</span> <span class="s1">'WinRM'</span><span class="p">,</span> <span class="s1">'LabAgent'</span><span class="p">,</span> <span class="s1">'W3SVC'</span><span class="p">,</span> <span class="s1">'WAS'</span>
+    <span class="n">SQL</span> <span class="p">=</span> <span class="s1">'WinRM'</span><span class="p">,</span> <span class="s1">'LabAgent'</span><span class="p">,</span> <span class="s1">'MSSQLSERVER'</span><span class="p">,</span> <span class="s1">'SQLSERVERAGENT'</span>
+<span class="p">}</span>
+
+<span class="k">function</span> <span class="nb">New-Row</span> <span class="p">(</span><span class="nv">$Server</span><span class="p">,</span> <span class="nv">$Check</span><span class="p">,</span> <span class="nv">$Ok</span><span class="p">,</span> <span class="nv">$Detail</span><span class="p">)</span> <span class="p">{</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$Server</span><span class="p">;</span> <span class="n">Check</span> <span class="p">=</span> <span class="nv">$Check</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$Ok</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'PASS'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'FAIL'</span> <span class="p">};</span> <span class="n">Detail</span> <span class="p">=</span> <span class="nv">$Detail</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$rows</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$Roles</span><span class="p">.</span><span class="n">Keys</span> <span class="p">|</span> <span class="nb">Sort-Object</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$role</span> <span class="p">=</span> <span class="nv">$Roles</span><span class="p">[</span><span class="nv">$server</span><span class="p">]</span>
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="nv">$facts</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="n">-ArgumentList</span> <span class="nv">$role</span><span class="p">,</span> <span class="nv">$needed</span><span class="p">[</span><span class="nv">$role</span><span class="p">]</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+            <span class="k">param</span><span class="p">(</span><span class="nv">$Role</span><span class="p">,</span> <span class="nv">$Services</span><span class="p">)</span>
+            <span class="nv">$drive</span> <span class="p">=</span> <span class="nb">Get-PSDrive</span> <span class="n">-Name</span> <span class="n">C</span>
+            <span class="nv">$certs</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$Role</span> <span class="o">-eq</span> <span class="s1">'Web'</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nv">$hashes</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-WebBinding</span> <span class="n">-Protocol</span> <span class="n">https</span><span class="p">).</span><span class="n">certificateHash</span>
+                <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Thumbprint</span> <span class="n">-in</span> <span class="nv">$hashes</span>
+            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">HasPrivateKey</span>
+            <span class="p">}</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span>
+                <span class="n">Services</span> <span class="p">=</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="nv">$Services</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span>
+                <span class="n">PctFree</span>  <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$drive</span><span class="p">.</span><span class="n">Free</span> <span class="p">/</span> <span class="p">(</span><span class="nv">$drive</span><span class="p">.</span><span class="n">Used</span> <span class="p">+</span> <span class="nv">$drive</span><span class="p">.</span><span class="n">Free</span><span class="p">)</span> <span class="p">*</span> <span class="n">100</span><span class="p">)</span>
+                <span class="n">Certs</span>    <span class="p">=</span> <span class="nv">$certs</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Subject</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Days'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)).</span><span class="n">Days</span> <span class="p">}</span> <span class="p">}</span>
+                <span class="n">Pools</span>    <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$Role</span> <span class="o">-eq</span> <span class="s1">'Web'</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Get-IISAppPool</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">State</span> <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span>
+        <span class="nb">New-Row</span> <span class="nv">$server</span> <span class="s1">'Reachable'</span> <span class="nv">$false</span> <span class="s1">'Did not answer on WinRM'</span>
+        <span class="k">continue</span>
+    <span class="p">}</span>
+
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$svc</span> <span class="k">in</span> <span class="nv">$facts</span><span class="p">.</span><span class="n">Services</span><span class="p">)</span> <span class="p">{</span> <span class="nb">New-Row</span> <span class="nv">$server</span> <span class="s2">"Service </span><span class="p">$(</span><span class="nv">$svc</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span> <span class="p">(</span><span class="nv">$svc</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Running'</span><span class="p">)</span> <span class="nv">$svc</span><span class="p">.</span><span class="n">Status</span> <span class="p">}</span>
+    <span class="nb">New-Row</span> <span class="nv">$server</span> <span class="s1">'Disk C:'</span> <span class="p">(</span><span class="nv">$facts</span><span class="p">.</span><span class="n">PctFree</span> <span class="o">-ge</span> <span class="nv">$MinPctFree</span><span class="p">)</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$facts</span><span class="p">.</span><span class="n">PctFree</span><span class="p">)</span><span class="s2">% free"</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$cert</span> <span class="k">in</span> <span class="nv">$facts</span><span class="p">.</span><span class="n">Certs</span><span class="p">)</span> <span class="p">{</span> <span class="nb">New-Row</span> <span class="nv">$server</span> <span class="s2">"Cert </span><span class="p">$(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">Subject</span><span class="p">)</span><span class="s2">"</span> <span class="p">(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">Days</span> <span class="o">-ge</span> <span class="nv">$MinCertDays</span><span class="p">)</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">Days</span><span class="p">)</span><span class="s2"> days left"</span> <span class="p">}</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$pool</span> <span class="k">in</span> <span class="nv">$facts</span><span class="p">.</span><span class="n">Pools</span><span class="p">)</span> <span class="p">{</span> <span class="nb">New-Row</span> <span class="nv">$server</span> <span class="s2">"App pool </span><span class="p">$(</span><span class="nv">$pool</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span> <span class="p">(</span><span class="nv">$pool</span><span class="p">.</span><span class="n">State</span> <span class="o">-eq</span> <span class="s1">'Started'</span><span class="p">)</span> <span class="nv">$pool</span><span class="p">.</span><span class="n">State</span> <span class="p">}</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$role</span> <span class="o">-eq</span> <span class="s1">'SQL'</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$q</span> <span class="p">=</span> <span class="s2">"SELECT d.name AS DatabaseName, DATEDIFF(hour, MAX(b.backup_finish_date), GETDATE()) AS HoursSinceFull FROM sys.databases d LEFT JOIN msdb.dbo.backupset b ON b.database_name = d.name AND b.type = 'D' WHERE d.name &lt;&gt; 'tempdb' GROUP BY d.name"</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$db</span> <span class="k">in</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$server</span> <span class="n">-Database</span> <span class="n">msdb</span> <span class="n">-Query</span> <span class="nv">$q</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nb">New-Row</span> <span class="nv">$server</span> <span class="s2">"Backup </span><span class="p">$(</span><span class="nv">$db</span><span class="p">.</span><span class="n">DatabaseName</span><span class="p">)</span><span class="s2">"</span> <span class="p">(</span><span class="nv">$db</span><span class="p">.</span><span class="n">HoursSinceFull</span> <span class="o">-le</span> <span class="nv">$MaxBackupHours</span><span class="p">)</span> <span class="s2">"last full </span><span class="p">$(</span><span class="nv">$db</span><span class="p">.</span><span class="n">HoursSinceFull</span><span class="p">)</span><span class="s2"> hours ago"</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$rows</span> <span class="p">|</span> <span class="nb">Export-Csv</span> <span class="n">-Path</span> <span class="nv">$OutFile</span> <span class="n">-NoTypeInformation</span>
+
+<span class="c"># One line per server for the ticket.</span>
+<span class="nv">$summary</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$group</span> <span class="k">in</span> <span class="nv">$rows</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">Server</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$fails</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$group</span><span class="p">.</span><span class="nb">Group </span><span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Result</span> <span class="o">-eq</span> <span class="s1">'FAIL'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$fails</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$group</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">: FAIL (</span><span class="p">$(</span><span class="nv">$fails</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2">): "</span> <span class="p">+</span> <span class="p">(</span><span class="nv">$fails</span><span class="p">.</span><span class="n">Check</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$group</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">: PASS"</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$TicketId</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$headers</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'X-Redmine-API-Key'</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabRedmineKey</span> <span class="n">-AsPlainText</span><span class="p">)</span> <span class="p">}</span>
+    <span class="nv">$name</span> <span class="p">=</span> <span class="nb">Split-Path</span> <span class="n">-Path</span> <span class="nv">$OutFile</span> <span class="n">-Leaf</span>
+    <span class="nv">$up</span> <span class="p">=</span> <span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s2">"http://lab-redmine/uploads.json?filename=$name"</span> <span class="n">-Method</span> <span class="n">Post</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="n">-InFile</span> <span class="nv">$OutFile</span> <span class="n">-ContentType</span> <span class="s1">'application/octet-stream'</span>
+    <span class="nv">$note</span> <span class="p">=</span> <span class="s2">"day-19-Invoke-HealthCheck.ps1 results:</span><span class="se">`r`n</span><span class="s2">"</span> <span class="p">+</span> <span class="p">(</span><span class="nv">$summary</span> <span class="n">-join</span> <span class="s2">"</span><span class="se">`r`n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nv">$body</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">issue</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">notes</span> <span class="p">=</span> <span class="nv">$note</span><span class="p">;</span> <span class="n">uploads</span> <span class="p">=</span> <span class="p">@(@{</span> <span class="n">token</span> <span class="p">=</span> <span class="nv">$up</span><span class="p">.</span><span class="n">upload</span><span class="p">.</span><span class="n">token</span><span class="p">;</span> <span class="n">filename</span> <span class="p">=</span> <span class="nv">$name</span><span class="p">;</span> <span class="n">content_type</span> <span class="p">=</span> <span class="s1">'text/csv'</span> <span class="p">})</span> <span class="p">}</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">4</span>
+    <span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s2">"http://lab-redmine/issues/$TicketId.json"</span> <span class="n">-Method</span> <span class="n">Put</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="n">-Body</span> <span class="nv">$body</span> <span class="n">-ContentType</span> <span class="s1">'application/json'</span>
+<span class="p">}</span>
+
+<span class="nv">$summary</span>
+<span class="nv">$rows</span>
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>A morning health check:</p>
+<ul>
+<li><strong>Click:</strong> SolarWinds dashboards, plus a look at each server's services, disks, IIS Manager and SSMS.</li>
+<li><strong>Command:</strong> each check from <strong>Try it</strong>, one at a time.</li>
+<li><strong>At scale:</strong> the example script from a scheduled task, posting to the weekly ticket.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>This is where the course has been heading: one script, every server by name, the same checks every time, the results in the ticket without anyone pasting them. Monitoring tells you when something breaks; a health check like this tells you what's about to.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-19.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first three <strong>Try it</strong> blocks. Which service, disk or pool is a problem, and on which server?</li>
+<li>Run the whole health check. Which servers FAIL, and on which checks?</li>
+<li>For each FAIL, find the lesson that fixes it (the LabAgent config from Day 8, the disk from Day 18, the stale backup from Day 16, the stopped pool from Day 20).</li>
+<li>Fix the LabAgent on LAB-WEB01 (Day 8, lab step 4) and run the health check again. Which row changed?</li>
+<li>Run it with <code>-TicketId 96</code> to post the results, then read issue #96 back through the API.</li>
+<li>Add a server role or a check of your own (for example, the Day 10 baseline settings), and run it again.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why does each server need a role in the health check?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Different servers run different services. Checking for W3SVC on a SQL server, or SQL Agent on a web server, gives false failures.</p>
+</details>
+</li>
+<li>
+<p>What should happen when a server doesn't answer?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It gets a FAIL row saying it didn't answer. A silent skip is how a server goes unchecked.</p>
+</details>
+</li>
+<li>
+<p>Why keep the health check read-only?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It runs on every server with your rights. Fixes are deliberate changes with their own tickets, not side effects of a report.</p>
+</details>
+</li>
+<li>
+<p>What goes in the ticket?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>One line per server (PASS, or FAIL with what failed), the full CSV attached, and a separate ticket for each problem found.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sysadmin/day-19-Invoke-HealthCheck.ps1" download>Download this lesson&rsquo;s example script (day-19-Invoke-HealthCheck.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-18.html"><small>&larr; Previous</small>Day 18: SolarWinds: from alert to fix</a><a class="next" href="day-20.html"><small>Next &rarr;</small>Day 20: Capstone</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

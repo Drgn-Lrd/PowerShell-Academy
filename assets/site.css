@@ -67,6 +67,17 @@ img { max-width: 100%; }
 .site-nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .site-nav a { color: var(--header-link); text-decoration: none; padding: 6px 10px; border-radius: 6px; font-size: .95rem; }
 .site-nav a:hover, .site-nav a.active { background: var(--raised); color: var(--header-ink); }
+.nav-menu { position: relative; }
+.nav-menu-btn { font: inherit; font-size: .95rem; color: var(--header-link); background: transparent; border: 0; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+.nav-menu-btn:hover, .nav-menu.open .nav-menu-btn, .nav-menu.active .nav-menu-btn { background: var(--raised); color: var(--header-ink); }
+.nav-menu-btn .caret { font-size: .7rem; margin-left: 2px; }
+.nav-menu-list { display: none; position: absolute; top: calc(100% + 4px); left: 0; z-index: 50; min-width: 300px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 6px; }
+.nav-menu.open .nav-menu-list { display: block; }
+.site-nav .nav-menu-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; color: var(--text); padding: 8px 10px; }
+.site-nav .nav-menu-list a:hover, .site-nav .nav-menu-list a:focus { background: var(--raised); color: var(--text); outline: none; }
+.nav-menu-list .nm-note { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+@media (hover: hover) and (min-width: 721px) { .nav-menu:hover .nav-menu-list { display: block; } }
+@media (max-width: 720px) { .nav-menu-list { position: fixed; left: 12px; right: 12px; top: auto; min-width: 0; } }
 
 /* ---- layout ---- */
 .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 20px 60px; }

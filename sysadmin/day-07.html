@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 7: Windows Server 2022, three ways · PowerShell Academy</title>
+<meta name="description" content="Day 7: Windows Server 2022, three ways">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-07.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Sysadmin course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Three ways, and why tickets matter</a></li><li><a href="day-02.html"><span class="day">2</span>A good ticket, in any system</a></li><li><a href="day-03.html"><span class="day">3</span>Exact server names, not groups or locations</a></li><li><a href="day-04.html"><span class="day">4</span>Evidence: screenshots, scripts and logs</a></li><li><a href="day-05.html"><span class="day">5</span>Finding past fixes</a></li><li><a href="day-06.html"><span class="day">6</span>Cause and effect</a></li><li><a href="day-07.html" class="current" aria-current="page"><span class="day">7</span>Windows Server 2022, three ways</a></li><li><a href="day-08.html"><span class="day">8</span>Services, processes and event logs</a></li><li><a href="day-09.html"><span class="day">9</span>Patching and reboots</a></li><li><a href="day-10.html"><span class="day">10</span>Security baseline, three ways</a></li><li><a href="day-11.html"><span class="day">11</span>Moving files between servers</a></li><li><a href="day-12.html"><span class="day">12</span>IIS 10 fundamentals</a></li><li><a href="day-13.html"><span class="day">13</span>Certificates and HTTPS in IIS</a></li><li><a href="day-14.html"><span class="day">14</span>IIS troubleshooting</a></li><li><a href="day-15.html"><span class="day">15</span>SQL Server 2022 for admins</a></li><li><a href="day-16.html"><span class="day">16</span>SQL health checks and backups</a></li><li><a href="day-17.html"><span class="day">17</span>Automating ticket notes</a></li><li><a href="day-18.html"><span class="day">18</span>SolarWinds: from alert to fix</a></li><li><a href="day-19.html"><span class="day">19</span>One health check for every server</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Sysadmin</a> &rsaquo; Day 7</div>
+<h1 id="day-7-windows-server-2022-three-ways">Day 7: Windows Server 2022, three ways</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-07.html">Start the Day 7 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> add a role or feature the right way for the job (Server Manager, PowerShell or DISM), and report which servers have it, by exact name.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="roles-role-services-and-features">Roles, role services and features</h3>
+<p>Windows Server keeps optional parts switched off until you need them:</p>
+<ul>
+<li>A <strong>role</strong> is a big job the server does: <strong>Web Server (IIS)</strong>, <strong>File and Storage Services</strong>.</li>
+<li>A <strong>role service</strong> is a piece of a role: <strong>Tracing</strong> and <strong>HTTP Logging</strong> are role services of IIS.</li>
+<li>A <strong>feature</strong> supports the server rather than serving users: <strong>Windows Server Backup</strong>, <strong>Telnet Client</strong>, <strong>SMB 1.0</strong>.</li>
+</ul>
+<p>Fewer installed parts means fewer things to patch and fewer ways in. That's why a security baseline (Day 10) checks for features that shouldn't be there, like SMB 1.0.</p>
+<h3 id="the-click-way-server-manager">The click way: Server Manager</h3>
+<p><strong>Server Manager</strong> &gt; <strong>Manage</strong> &gt; <strong>Add Roles and Features</strong> walks you through it: pick the server, tick the role or feature, accept anything it depends on, then <strong>Install</strong>. <strong>Remove Roles and Features</strong> is on the same menu. It's the easiest way to explore what exists, and Server Manager can manage other servers you've added to it.</p>
+<p>It's the slowest way to do the same change on many servers, and the hardest to prove afterward: there's no record of what you ticked unless you take screenshots.</p>
+<h3 id="the-command-way-powershell">The command way: PowerShell</h3>
+<p>The <strong>ServerManager</strong> module ships with Windows Server:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Get-WindowsFeature</span>                                  <span class="c"># everything, with [X] for installed</span>
+<span class="nb">Get-WindowsFeature</span> <span class="n">-Name</span> <span class="n">Web</span><span class="p">-*</span>                      <span class="c"># just the IIS parts</span>
+<span class="nb">Install-WindowsFeature</span> <span class="n">-Name</span> <span class="n">Web-Http-Tracing</span>       <span class="c"># add one</span>
+<span class="nb">Install-WindowsFeature</span> <span class="n">-Name</span> <span class="n">Web-Http-Tracing</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span>   <span class="c"># on another server</span>
+<span class="nb">Uninstall-WindowsFeature</span> <span class="n">-Name</span> <span class="n">FS-SMB1</span>              <span class="c"># remove one</span>
+</code></pre></div>
+<p>Feature names (like <code>Web-Http-Tracing</code>) are the short names; the display name (<code>Tracing</code>) is what Server Manager shows. <code>Install-WindowsFeature</code> tells you whether a restart is needed, which goes in the ticket. Add <code>-WhatIf</code> to see what it would do first.</p>
+<h3 id="the-other-command-way-dism">The other command way: DISM</h3>
+<p><strong>DISM</strong> (Deployment Image Servicing and Management) works on Windows features too. It's handy on Server Core, in recovery, and for images, and it uses <em>different names</em>:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">dism</span> <span class="p">/</span><span class="n">online</span> <span class="p">/</span><span class="nb">get-features</span> <span class="p">/</span><span class="n">format</span><span class="p">:</span><span class="n">table</span>
+<span class="n">dism</span> <span class="p">/</span><span class="n">online</span> <span class="p">/</span><span class="nb">get-featureinfo</span> <span class="p">/</span><span class="n">featurename</span><span class="p">:</span><span class="n">IIS-HttpTracing</span>
+<span class="n">dism</span> <span class="p">/</span><span class="n">online</span> <span class="p">/</span><span class="nb">enable-feature</span> <span class="p">/</span><span class="n">featurename</span><span class="p">:</span><span class="n">IIS-HttpTracing</span> <span class="p">/</span><span class="n">all</span>
+</code></pre></div>
+<p><code>Web-Http-Tracing</code> in PowerShell is <code>IIS-HttpTracing</code> in DISM. <code>/all</code> also enables anything it depends on. DISM's output is text, so it's harder to use in a script than objects from <code>Get-WindowsFeature</code>.</p>
+<h3 id="at-scale-check-every-server-by-name">At scale: check every server by name</h3>
+<p>The question that matters after a change is "which servers have it now?", answered for every name on the list:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span><span class="p">)</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nb">Get-WindowsFeature</span> <span class="n">-Name</span> <span class="n">Web-Http-Tracing</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">InstallState</span>
+</code></pre></div>
+<p>A table with one row per server is something you can paste into a ticket and tick off.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>Note which way you used, the exact feature name, each server by name, and whether it needed a restart. Paste the per-server table from after the change as proof.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>"Installed Tracing on the web servers" can't be checked. "Installed Web-Http-Tracing on LAB-WEB02 (LAB-WEB01 already had it); LAB-SQL01 not a web server, skipped" can.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Install only what the server's job needs, and remove what it doesn't. Each feature adds code to patch. If a baseline (STIG or CIS) says a feature must be off, a change that adds it needs approval first.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>What IIS parts are on this server (LAB-WEB01)?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-WindowsFeature</span> <span class="n">-Name</span> <span class="n">Web</span><span class="p">-*</span>
+</code></pre></div>
+<p>Is the Tracing role service (used for Failed Request Tracing on Day 14) on every lab server?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span><span class="p">,</span> <span class="n">LAB-SQL01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nb">Get-WindowsFeature</span> <span class="n">-Name</span> <span class="n">Web-Http-Tracing</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">InstallState</span>
+</code></pre></div>
+<p>Look at it the DISM way. Same feature, different name:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">dism</span> <span class="p">/</span><span class="n">online</span> <span class="p">/</span><span class="nb">get-featureinfo</span> <span class="p">/</span><span class="n">featurename</span><span class="p">:</span><span class="n">IIS-HttpTracing</span>
+</code></pre></div>
+<p>Preview adding it to LAB-WEB02, then add it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Install-WindowsFeature</span> <span class="n">-Name</span> <span class="n">Web-Http-Tracing</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="n">-WhatIf</span>
+<span class="nb">Install-WindowsFeature</span> <span class="n">-Name</span> <span class="n">Web-Http-Tracing</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Sysadmin Day 7 example: which servers have a feature?</span>
+
+<span class="cm">    Asks every server on the list for one feature and reports one row per</span>
+<span class="cm">    server, by exact name, including servers that didn't answer.</span>
+<span class="cm">    Paste the output into the ticket before and after a change.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="c"># The short feature name, like Web-Http-Tracing (not the display name).</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="no">[string]</span><span class="nv">$Name</span><span class="p">,</span>
+
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="nv">$feature</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+            <span class="k">param</span><span class="p">(</span><span class="nv">$FeatureName</span><span class="p">)</span>
+            <span class="nb">Get-WindowsFeature</span> <span class="n">-Name</span> <span class="nv">$FeatureName</span>
+        <span class="p">}</span> <span class="n">-ArgumentList</span> <span class="nv">$Name</span>
+
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Server</span>  <span class="p">=</span> <span class="nv">$server</span>
+            <span class="n">Feature</span> <span class="p">=</span> <span class="nv">$Name</span>
+            <span class="n">State</span>   <span class="p">=</span> <span class="nv">$feature</span><span class="p">.</span><span class="n">InstallState</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span>
+        <span class="c"># A server that didn't answer is a finding, not something to skip.</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Server</span>  <span class="p">=</span> <span class="nv">$server</span>
+            <span class="n">Feature</span> <span class="p">=</span> <span class="nv">$Name</span>
+            <span class="n">State</span>   <span class="p">=</span> <span class="s1">'NOT REACHED'</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Adding a role or feature:</p>
+<ul>
+<li><strong>Click:</strong> Server Manager &gt; Add Roles and Features. Best for exploring and one-off changes.</li>
+<li><strong>Command:</strong> <code>Install-WindowsFeature</code> (or <code>dism /online /enable-feature</code>), with <code>-WhatIf</code> first.</li>
+<li><strong>At scale:</strong> <code>Invoke-Command</code> or <code>-ComputerName</code> across the server list, then a per-server report like the example.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Run the report before and after. The "before" shows exactly which servers needed the change; the "after" proves every one got it. Two tables in the ticket beat a sentence that says "done".</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-07.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first two <strong>Try it</strong> blocks. Which lab servers have Web-Http-Tracing, and which don't?</li>
+<li>Run the DISM block. What's the DISM name for the feature, and what state is it in on LAB-WEB01?</li>
+<li>Preview and then add Web-Http-Tracing to LAB-WEB02. Did it need a restart?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-07-Get-FeatureReport.ps1 -Name Web-Http-Tracing</code>). Which server could it not reach, and why does that matter?</li>
+<li>On your lab VM: add a feature with Server Manager, then remove it with <code>Uninstall-WindowsFeature</code>, and check with <code>Get-WindowsFeature</code> each time.</li>
+<li>Write the ticket note for step 3: the way you used, the feature, each server by name and the result.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between a feature's name and its display name?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The name (Web-Http-Tracing) is what PowerShell uses; the display name (Tracing) is what Server Manager shows. DISM uses a third name (IIS-HttpTracing).</p>
+</details>
+</li>
+<li>
+<p>Why report "NOT REACHED" instead of skipping a server?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A server that didn't answer hasn't been checked or changed. Skipping it is how a server gets missed.</p>
+</details>
+</li>
+<li>
+<p>When is DISM the better choice?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>On Server Core, in recovery, or when working on Windows images. For everyday checks across servers, Get-WindowsFeature gives objects that are easier to report on.</p>
+</details>
+</li>
+<li>
+<p>Why install only the features a server's job needs?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Every installed part is more code to patch and more ways in. Baselines check for features that shouldn't be there.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sysadmin/day-07-Get-FeatureReport.ps1" download>Download this lesson&rsquo;s example script (day-07-Get-FeatureReport.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-07-Get-FeatureReport.ps1": "<#\n    Sysadmin Day 7 example: which servers have a feature?\n\n    Asks every server on the list for one feature and reports one row per\n    server, by exact name, including servers that didn't answer.\n    Paste the output into the ticket before and after a change.\n#>\nparam(\n    # The short feature name, like Web-Http-Tracing (not the display name).\n    [Parameter(Mandatory)]\n    [string]$Name,\n\n    [string[]]$ComputerName = (Get-Content -Path C:\\Lab\\servers.txt)\n)\n\nforeach ($server in $ComputerName) {\n    try {\n        $feature = Invoke-Command -ComputerName $server -ErrorAction Stop -ScriptBlock {\n            param($FeatureName)\n            Get-WindowsFeature -Name $FeatureName\n        } -ArgumentList $Name\n\n        [pscustomobject]@{\n            Server  = $server\n            Feature = $Name\n            State   = $feature.InstallState\n        }\n    }\n    catch {\n        # A server that didn't answer is a finding, not something to skip.\n        [pscustomobject]@{\n            Server  = $server\n            Feature = $Name\n            State   = 'NOT REACHED'\n        }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-06.html"><small>&larr; Previous</small>Day 6: Cause and effect</a><a class="next" href="day-08.html"><small>Next &rarr;</small>Day 8: Services, processes and event logs</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

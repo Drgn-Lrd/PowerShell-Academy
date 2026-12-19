@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 10: Security baseline, three ways · PowerShell Academy</title>
+<meta name="description" content="Day 10: Security baseline, three ways">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-10.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Sysadmin course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Three ways, and why tickets matter</a></li><li><a href="day-02.html"><span class="day">2</span>A good ticket, in any system</a></li><li><a href="day-03.html"><span class="day">3</span>Exact server names, not groups or locations</a></li><li><a href="day-04.html"><span class="day">4</span>Evidence: screenshots, scripts and logs</a></li><li><a href="day-05.html"><span class="day">5</span>Finding past fixes</a></li><li><a href="day-06.html"><span class="day">6</span>Cause and effect</a></li><li><a href="day-07.html"><span class="day">7</span>Windows Server 2022, three ways</a></li><li><a href="day-08.html"><span class="day">8</span>Services, processes and event logs</a></li><li><a href="day-09.html"><span class="day">9</span>Patching and reboots</a></li><li><a href="day-10.html" class="current" aria-current="page"><span class="day">10</span>Security baseline, three ways</a></li><li><a href="day-11.html"><span class="day">11</span>Moving files between servers</a></li><li><a href="day-12.html"><span class="day">12</span>IIS 10 fundamentals</a></li><li><a href="day-13.html"><span class="day">13</span>Certificates and HTTPS in IIS</a></li><li><a href="day-14.html"><span class="day">14</span>IIS troubleshooting</a></li><li><a href="day-15.html"><span class="day">15</span>SQL Server 2022 for admins</a></li><li><a href="day-16.html"><span class="day">16</span>SQL health checks and backups</a></li><li><a href="day-17.html"><span class="day">17</span>Automating ticket notes</a></li><li><a href="day-18.html"><span class="day">18</span>SolarWinds: from alert to fix</a></li><li><a href="day-19.html"><span class="day">19</span>One health check for every server</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Sysadmin</a> &rsaquo; Day 10</div>
+<h1 id="day-10-security-baseline-three-ways">Day 10: Security baseline, three ways</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-10.html">Start the Day 10 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> check baseline settings on every server by name, fix a failing one the right way for the job, and record which servers pass.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="what-a-baseline-is">What a baseline is</h3>
+<p>A <strong>security baseline</strong> is the list of settings every server of a kind must have. You don't write it from scratch:</p>
+<ul>
+<li><strong>DISA STIGs</strong> (Security Technical Implementation Guides) are public, detailed and common in government and defense work. Each rule has an ID, a check and a fix.</li>
+<li><strong>CIS Benchmarks</strong> from the Center for Internet Security cover the same ground with their own numbering.</li>
+<li><strong>Microsoft's security baselines</strong> come as Group Policy objects you can import.</li>
+</ul>
+<p>Your organization picks one and adds its own decisions. Your job is to check servers against it, fix what fails, and prove which servers pass.</p>
+<p>Two examples this lesson uses, both under <code>HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Registry value</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interactive logon: Don't display last signed-in</td>
+<td><code>DontDisplayLastUserName</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Interactive logon: Machine inactivity limit</td>
+<td><code>InactivityTimeoutSecs</code></td>
+<td>900 or less</td>
+</tr>
+</tbody>
+</table>
+<p>Many baselines also say SMB 1.0 must be removed, which is a Windows feature (Day 7): <code>FS-SMB1</code>.</p>
+<h3 id="where-a-setting-really-lives">Where a setting really lives</h3>
+<p>Most security policy settings end up as a registry value or in the local security database. You can reach the same setting several ways:</p>
+<ul>
+<li><strong>The click way:</strong> <code>secpol.msc</code> (Local Security Policy) &gt; Local Policies &gt; Security Options, on one server.</li>
+<li><strong>The command way:</strong> read and set the registry value, or export and apply a security template with <code>secedit</code>.</li>
+<li><strong>At scale:</strong> <strong>Group Policy</strong>, set once in a GPO linked to the servers' OU, applied by every server and re-applied every 90 minutes or so.</li>
+</ul>
+<p>If a GPO sets a value, a local fix won't last: Group Policy puts its value back. Check with <code>gpresult /h report.html</code> which GPOs apply, and fix it in the GPO, through your change process.</p>
+<h3 id="check-every-server-by-name">Check every server, by name</h3>
+<p>A baseline check is only useful as a table: each server, each setting, the value found, pass or fail. A blank value (the setting isn't there at all) is a fail, not a pass.</p>
+<h3 id="fixing-a-failing-setting">Fixing a failing setting</h3>
+<p>Pick the way that fits the job:</p>
+<ul>
+<li><strong>One server, confirming by eye:</strong> secpol.msc.</li>
+<li><strong>One or a few servers, scripted and repeatable:</strong> <code>Set-ItemProperty</code> through <code>Invoke-Command</code>, or a <code>secedit</code> template.</li>
+<li><strong>Every server, kept that way:</strong> the GPO. That's the right answer for anything in the baseline; the other two are for testing, emergencies and servers outside the domain.</li>
+</ul>
+<p>Then run the check again. The "after" table is the proof.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>Attach the baseline table from before and after, name the rule IDs (STIG or CIS) the settings come from, say which way you fixed each failing server, and say whether a GPO owns the setting.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>"Baseline applied to the SQL servers" can't be checked. "DontDisplayLastUserName: LAB-SQL01 was 0, set to 1; LAB-WEB01 and LAB-WEB02 already 1" can.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Test a baseline change on one lab server first: some settings (like removing SMB 1.0 or tightening authentication) can break old applications. Never loosen a baseline setting to make something work without a documented exception.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The baseline file this lab uses:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Baseline</span><span class="p">\</span><span class="n">baseline</span><span class="p">.</span><span class="n">csv</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">Setting</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Expected</span>
+</code></pre></div>
+<p>Check one setting on every lab server:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span><span class="p">,</span> <span class="n">LAB-SQL01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nv">$key</span> <span class="p">=</span> <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="n">HKLM</span><span class="p">:\</span><span class="n">SOFTWARE</span><span class="p">\</span><span class="n">Microsoft</span><span class="p">\</span><span class="n">Windows</span><span class="p">\</span><span class="n">CurrentVersion</span><span class="p">\</span><span class="n">Policies</span><span class="p">\</span><span class="n">System</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Server</span>                  <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span>
+        <span class="n">DontDisplayLastUserName</span> <span class="p">=</span> <span class="nv">$key</span><span class="p">.</span><span class="n">DontDisplayLastUserName</span>
+        <span class="n">InactivityTimeoutSecs</span>   <span class="p">=</span> <span class="nv">$key</span><span class="p">.</span><span class="n">InactivityTimeoutSecs</span>
+    <span class="p">}</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Server</span><span class="p">,</span> <span class="n">DontDisplayLastUserName</span><span class="p">,</span> <span class="n">InactivityTimeoutSecs</span>
+</code></pre></div>
+<p>Which server still has SMB 1.0?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span><span class="p">,</span> <span class="n">LAB-SQL01</span> <span class="p">{</span> <span class="nb">Get-WindowsFeature</span> <span class="n">-Name</span> <span class="n">FS-SMB1</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">InstallState</span>
+</code></pre></div>
+<p>Fix the first failing setting the command way, on the one server that fails:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="n">HKLM</span><span class="p">:\</span><span class="n">SOFTWARE</span><span class="p">\</span><span class="n">Microsoft</span><span class="p">\</span><span class="n">Windows</span><span class="p">\</span><span class="n">CurrentVersion</span><span class="p">\</span><span class="n">Policies</span><span class="p">\</span><span class="n">System</span> <span class="n">-Name</span> <span class="n">DontDisplayLastUserName</span> <span class="n">-Value</span> <span class="n">1</span>
+    <span class="nb">Get-ItemPropertyValue</span> <span class="n">-Path</span> <span class="n">HKLM</span><span class="p">:\</span><span class="n">SOFTWARE</span><span class="p">\</span><span class="n">Microsoft</span><span class="p">\</span><span class="n">Windows</span><span class="p">\</span><span class="n">CurrentVersion</span><span class="p">\</span><span class="n">Policies</span><span class="p">\</span><span class="n">System</span> <span class="n">-Name</span> <span class="n">DontDisplayLastUserName</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Fix the second one with a security template, the way you'd apply many settings at once:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="n">secedit</span> <span class="p">/</span><span class="n">export</span> <span class="p">/</span><span class="n">cfg</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">before</span><span class="p">.</span><span class="n">inf</span> <span class="p">/</span><span class="n">areas</span> <span class="n">SECURITYPOLICY</span>
+    <span class="nv">$fix</span> <span class="p">=</span> <span class="p">@(</span>
+        <span class="s1">'[Unicode]'</span><span class="p">,</span> <span class="s1">'Unicode=yes'</span><span class="p">,</span> <span class="s1">'[Registry Values]'</span><span class="p">,</span>
+        <span class="s1">'MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\System\InactivityTimeoutSecs=4,900'</span><span class="p">,</span>
+        <span class="s1">'[Version]'</span><span class="p">,</span> <span class="s1">'signature="$CHICAGO$"'</span><span class="p">,</span> <span class="s1">'Revision=1'</span>
+    <span class="p">)</span>
+    <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">fix</span><span class="p">.</span><span class="n">inf</span> <span class="n">-Value</span> <span class="nv">$fix</span>
+    <span class="n">secedit</span> <span class="p">/</span><span class="n">configure</span> <span class="p">/</span><span class="n">db</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">fix</span><span class="p">.</span><span class="n">sdb</span> <span class="p">/</span><span class="n">cfg</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">fix</span><span class="p">.</span><span class="n">inf</span> <span class="p">/</span><span class="n">areas</span> <span class="n">SECURITYPOLICY</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Sysadmin Day 10 example: check a baseline on every server.</span>
+
+<span class="cm">    Reads the baseline from a CSV (Setting, Path, Name, Expected) and checks</span>
+<span class="cm">    each registry value on each server. One row per server per setting:</span>
+<span class="cm">    the value found and PASS or FAIL. A missing value is a FAIL.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$BaselinePath</span> <span class="p">=</span> <span class="s1">'C:\Lab\Baseline\baseline.csv'</span><span class="p">,</span>
+
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">,</span> <span class="s1">'LAB-SQL01'</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="nv">$baseline</span> <span class="p">=</span> <span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="nv">$BaselinePath</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$rule</span> <span class="k">in</span> <span class="nv">$baseline</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$found</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ArgumentList</span> <span class="nv">$rule</span><span class="p">.</span><span class="n">Path</span><span class="p">,</span> <span class="nv">$rule</span><span class="p">.</span><span class="n">Name</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+            <span class="k">param</span><span class="p">(</span><span class="nv">$Path</span><span class="p">,</span> <span class="nv">$Name</span><span class="p">)</span>
+            <span class="p">(</span><span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span><span class="p">).</span><span class="nv">$Name</span>
+        <span class="p">}</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$null</span> <span class="o">-eq</span> <span class="nv">$found</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$result</span> <span class="p">=</span> <span class="s1">'FAIL (missing)'</span> <span class="p">}</span>
+        <span class="k">elseif</span> <span class="p">(</span><span class="s2">"$found"</span> <span class="o">-eq</span> <span class="nv">$rule</span><span class="p">.</span><span class="n">Expected</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$result</span> <span class="p">=</span> <span class="s1">'PASS'</span> <span class="p">}</span>
+        <span class="k">else</span> <span class="p">{</span> <span class="nv">$result</span> <span class="p">=</span> <span class="s1">'FAIL'</span> <span class="p">}</span>
+
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Server</span>  <span class="p">=</span> <span class="nv">$server</span>
+            <span class="n">Setting</span> <span class="p">=</span> <span class="nv">$rule</span><span class="p">.</span><span class="n">Name</span>
+            <span class="n">Found</span>   <span class="p">=</span> <span class="nv">$found</span>
+            <span class="n">Result</span>  <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$result</span> <span class="o">-eq</span> <span class="s1">'PASS'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'PASS'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s2">"$result, expected </span><span class="p">$(</span><span class="nv">$rule</span><span class="p">.</span><span class="n">Expected</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Setting a baseline value:</p>
+<ul>
+<li><strong>Click:</strong> secpol.msc &gt; Security Options on the server, then check it took.</li>
+<li><strong>Command:</strong> <code>Set-ItemProperty</code> through <code>Invoke-Command</code>, or a <code>secedit</code> template applied with <code>/configure</code>.</li>
+<li><strong>At scale:</strong> a Group Policy object linked to the servers' OU, so every server gets it and keeps it.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A baseline check that runs weekly and saves its table catches drift: the server someone changed by hand, the new server that missed the GPO, the setting an install quietly turned back.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-10.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the <strong>Try it</strong> blocks up to the SMB 1.0 check. List each failing server and setting, by name.</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-10-Test-Baseline.ps1</code>) and save its output to <code>C:\Lab\Notes\baseline-before.csv</code> with <code>Export-Csv</code>.</li>
+<li>Fix DontDisplayLastUserName on LAB-SQL01 the command way (the fourth block).</li>
+<li>Fix InactivityTimeoutSecs on LAB-WEB02 with the security template (the fifth block).</li>
+<li>Remove SMB 1.0 from LAB-SQL01 with <code>Uninstall-WindowsFeature -Name FS-SMB1 -ComputerName LAB-SQL01</code>. Does it need a restart?</li>
+<li>Run the example script again and save <code>baseline-after.csv</code>. Every row should be PASS.</li>
+<li>On your lab VM: open secpol.msc and find both settings under Security Options, the click way.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why is a missing value a FAIL?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The baseline says the setting must be there with a value. Missing means Windows uses its default, which usually isn't what the baseline wants.</p>
+</details>
+</li>
+<li>
+<p>If a GPO sets a value, why won't a local fix last?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Group Policy re-applies its settings regularly, so it puts its own value back. Fix it in the GPO instead.</p>
+</details>
+</li>
+<li>
+<p>Which way is right for keeping a baseline on every server?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Group Policy. The command ways are for testing, emergencies and servers outside the domain; the click way is for one server.</p>
+</details>
+</li>
+<li>
+<p>What goes in the ticket?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The before and after tables, the rule IDs the settings come from, which way each server was fixed, and whether a GPO owns the setting.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sysadmin/day-10-Test-Baseline.ps1" download>Download this lesson&rsquo;s example script (day-10-Test-Baseline.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-10-Test-Baseline.ps1": "<#\n    Sysadmin Day 10 example: check a baseline on every server.\n\n    Reads the baseline from a CSV (Setting, Path, Name, Expected) and checks\n    each registry value on each server. One row per server per setting:\n    the value found and PASS or FAIL. A missing value is a FAIL.\n#>\nparam(\n    [string]$BaselinePath = 'C:\\Lab\\Baseline\\baseline.csv',\n\n    [string[]]$ComputerName = @('LAB-WEB01', 'LAB-WEB02', 'LAB-SQL01')\n)\n\n$baseline = Import-Csv -Path $BaselinePath\n\nforeach ($server in $ComputerName) {\n    foreach ($rule in $baseline) {\n        $found = Invoke-Command -ComputerName $server -ArgumentList $rule.Path, $rule.Name -ScriptBlock {\n            param($Path, $Name)\n            (Get-ItemProperty -Path $Path -ErrorAction SilentlyContinue).$Name\n        }\n\n        if ($null -eq $found) { $result = 'FAIL (missing)' }\n        elseif (\"$found\" -eq $rule.Expected) { $result = 'PASS' }\n        else { $result = 'FAIL' }\n\n        [pscustomobject]@{\n            Server  = $server\n            Setting = $rule.Name\n            Found   = $found\n            Result  = if ($result -eq 'PASS') { 'PASS' } else { \"$result, expected $($rule.Expected)\" }\n        }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-09.html"><small>&larr; Previous</small>Day 9: Patching and reboots</a><a class="next" href="day-11.html"><small>Next &rarr;</small>Day 11: Moving files between servers</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

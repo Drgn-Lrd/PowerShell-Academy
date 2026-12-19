@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 13: Certificates and HTTPS in IIS · PowerShell Academy</title>
+<meta name="description" content="Day 13: Certificates and HTTPS in IIS">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-13.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Sysadmin course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Three ways, and why tickets matter</a></li><li><a href="day-02.html"><span class="day">2</span>A good ticket, in any system</a></li><li><a href="day-03.html"><span class="day">3</span>Exact server names, not groups or locations</a></li><li><a href="day-04.html"><span class="day">4</span>Evidence: screenshots, scripts and logs</a></li><li><a href="day-05.html"><span class="day">5</span>Finding past fixes</a></li><li><a href="day-06.html"><span class="day">6</span>Cause and effect</a></li><li><a href="day-07.html"><span class="day">7</span>Windows Server 2022, three ways</a></li><li><a href="day-08.html"><span class="day">8</span>Services, processes and event logs</a></li><li><a href="day-09.html"><span class="day">9</span>Patching and reboots</a></li><li><a href="day-10.html"><span class="day">10</span>Security baseline, three ways</a></li><li><a href="day-11.html"><span class="day">11</span>Moving files between servers</a></li><li><a href="day-12.html"><span class="day">12</span>IIS 10 fundamentals</a></li><li><a href="day-13.html" class="current" aria-current="page"><span class="day">13</span>Certificates and HTTPS in IIS</a></li><li><a href="day-14.html"><span class="day">14</span>IIS troubleshooting</a></li><li><a href="day-15.html"><span class="day">15</span>SQL Server 2022 for admins</a></li><li><a href="day-16.html"><span class="day">16</span>SQL health checks and backups</a></li><li><a href="day-17.html"><span class="day">17</span>Automating ticket notes</a></li><li><a href="day-18.html"><span class="day">18</span>SolarWinds: from alert to fix</a></li><li><a href="day-19.html"><span class="day">19</span>One health check for every server</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Sysadmin</a> &rsaquo; Day 13</div>
+<h1 id="day-13-certificates-and-https-in-iis">Day 13: Certificates and HTTPS in IIS</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-13.html">Start the Day 13 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> see which certificate each https site serves and when it expires, renew and bind a certificate, prove the new one is in use, and know why config files that hold thumbprints need checking too.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-pieces">The pieces</h3>
+<ul>
+<li>The <strong>certificate store</strong>: web server certificates live in <code>Cert:\LocalMachine\My</code> ("Personal" in the Certificates console, <code>certlm.msc</code>). Each has a <strong>thumbprint</strong>, a 40-character fingerprint that identifies it exactly.</li>
+<li>The <strong>private key</strong>: a web server certificate is only useful with its private key (<code>HasPrivateKey</code> True). The app pool's identity needs permission to read it; in <code>certlm.msc</code> that's <strong>All Tasks &gt; Manage Private Keys</strong>.</li>
+<li>The <strong>https binding</strong> in IIS points at one certificate by thumbprint. With <strong>SNI</strong> (Server Name Indication, <code>sslFlags</code> 1) several https sites can share port 443, each with its own certificate chosen by host name.</li>
+</ul>
+<h3 id="getting-a-certificate-certreq">Getting a certificate: certreq</h3>
+<p>Your certificate authority (CA) issues certificates from a <strong>request</strong>. <code>certreq</code> builds the request from a small <code>.inf</code> file, on the server that will use it, so the private key never leaves it:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="c"># request.inf</span>
+<span class="no">[NewRequest]</span>
+<span class="n">Subject</span> <span class="p">=</span> <span class="s2">"CN=lab-web01.lab.local"</span>
+<span class="n">KeyLength</span> <span class="p">=</span> <span class="n">2048</span>
+<span class="n">Exportable</span> <span class="p">=</span> <span class="n">FALSE</span>
+<span class="n">MachineKeySet</span> <span class="p">=</span> <span class="n">TRUE</span>
+<span class="no">[Extensions]</span>
+<span class="n">2</span><span class="p">.</span><span class="n">5</span><span class="p">.</span><span class="n">29</span><span class="p">.</span><span class="n">17</span> <span class="p">=</span> <span class="s2">"{text}"</span>
+<span class="n">_continue_</span> <span class="p">=</span> <span class="s2">"dns=lab-web01.lab.local&amp;dns=lab-web01"</span>
+
+<span class="n">certreq</span> <span class="n">-new</span> <span class="n">request</span><span class="p">.</span><span class="n">inf</span> <span class="n">lab-web01</span><span class="p">.</span><span class="n">req</span>      <span class="c"># send lab-web01.req to the CA</span>
+<span class="n">certreq</span> <span class="n">-accept</span> <span class="n">lab-web01</span><span class="p">.</span><span class="n">cer</span>               <span class="c"># install what the CA sends back</span>
+</code></pre></div>
+<p>Sometimes the certificate arrives as a <code>.pfx</code> file (certificate and private key together, protected by a password). <code>Import-PfxCertificate</code> puts it in the store. Keep the password in a vault, not in a script.</p>
+<h3 id="which-certificate-is-a-site-actually-serving">Which certificate is a site actually serving?</h3>
+<p>Three places should agree:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Get-WebBinding</span> <span class="n">-Name</span> <span class="n">LabApp</span> <span class="n">-Protocol</span> <span class="n">https</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">bindingInformation</span><span class="p">,</span> <span class="n">certificateHash</span>
+<span class="n">netsh</span> <span class="n">http</span> <span class="n">show</span> <span class="n">sslcert</span> <span class="n">hostnameport</span><span class="p">=</span><span class="n">lab-web01</span><span class="p">.</span><span class="n">lab</span><span class="p">.</span><span class="k">local:</span><span class="n">443</span>
+<span class="nb">Get-ChildItem</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Thumbprint</span> <span class="o">-eq</span> <span class="nv">$hash</span>
+</code></pre></div>
+<p><code>netsh http show sslcert</code> shows what the server's HTTP.sys really hands to browsers. If it disagrees with IIS Manager, <code>netsh</code> wins.</p>
+<h3 id="renewing-and-binding">Renewing and binding</h3>
+<ol>
+<li>Get the new certificate into <code>Cert:\LocalMachine\My</code> (certreq or <code>Import-PfxCertificate</code>), and check its subject, names, expiry and private key.</li>
+<li>Point the https binding at the new thumbprint: <strong>IIS Manager</strong> &gt; site &gt; Bindings &gt; Edit &gt; pick the certificate, or in PowerShell <code>(Get-WebBinding -Name LabApp -Protocol https).AddSslCertificate($thumbprint, 'My')</code>.</li>
+<li>Prove it: <code>netsh http show sslcert</code> shows the new hash, and the site answers over https.</li>
+<li>Remove the old certificate only after every server and app has moved off it.</li>
+</ol>
+<h3 id="the-thumbprint-in-config-files">The thumbprint in config files</h3>
+<p>Some applications don't ask IIS for the certificate: they keep the thumbprint in their own config file (<code>appsettings.json</code>, <code>web.config</code>, a service's XML) to sign tokens or call other systems. After a renewal, those files still point at the <strong>old</strong> thumbprint until someone changes them.</p>
+<p>Hand-typing a 40-character hex value into several files on several servers is exactly where outages come from: one wrong character, one file missed, one hidden space copied from the Certificates console. A short script that <em>finds</em> every file still holding the old thumbprint (and a script that changes them all the same way) removes those mistakes. Today you'll write the finding part; the change itself is a careful, tested change with its own ticket.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For a renewal: the old and new thumbprints, the new expiry, each server and site by name, the <code>netsh</code> output after the change, and the list of config files checked for the old thumbprint, with the result.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Certificates expire per server. "Renewed the LabApp certificate" can't be checked; "LAB-WEB01 LabApp https now 4D5E…6F70, expires next year; LAB-WEB02 still on its own certificate with about 50 days left, renewal ticket opened" can.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Treat private keys and <code>.pfx</code> passwords as secrets: request with non-exportable keys where you can, keep pfx files off shared folders, and keep their passwords in a vault. Never paste a private key or pfx password into a ticket.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Which certificate does LabApp's https binding use, and when does it expire?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$hash</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-WebBinding</span> <span class="n">-Name</span> <span class="n">LabApp</span> <span class="n">-Protocol</span> <span class="n">https</span><span class="p">).</span><span class="n">certificateHash</span>
+<span class="nv">$hash</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span>
+    <span class="nb">Where-Object</span> <span class="n">Thumbprint</span> <span class="o">-eq</span> <span class="nv">$hash</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Subject</span><span class="p">,</span> <span class="n">NotAfter</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'DaysLeft'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)).</span><span class="n">Days</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<p>What does HTTP.sys say it serves?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">netsh</span> <span class="n">http</span> <span class="n">show</span> <span class="n">sslcert</span> <span class="n">hostnameport</span><span class="p">=</span><span class="n">lab-web01</span><span class="p">.</span><span class="n">lab</span><span class="p">.</span><span class="k">local:</span><span class="n">443</span>
+</code></pre></div>
+<p>Import the renewed certificate (its password is in the vault) and check it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$pw</span>  <span class="p">=</span> <span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabPfxPassword</span>
+<span class="nv">$new</span> <span class="p">=</span> <span class="nb">Import-PfxCertificate</span> <span class="n">-FilePath</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Certs</span><span class="p">\</span><span class="n">lab-web01</span><span class="p">-</span><span class="n">2027</span><span class="p">.</span><span class="n">pfx</span> <span class="n">-CertStoreLocation</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="n">-Password</span> <span class="nv">$pw</span>
+<span class="nv">$new</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Thumbprint</span><span class="p">,</span> <span class="n">Subject</span><span class="p">,</span> <span class="n">NotAfter</span><span class="p">,</span> <span class="n">HasPrivateKey</span>
+</code></pre></div>
+<p>Bind it, then prove the site serves it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$binding</span> <span class="p">=</span> <span class="nb">Get-WebBinding</span> <span class="n">-Name</span> <span class="n">LabApp</span> <span class="n">-Protocol</span> <span class="n">https</span>
+<span class="nv">$binding</span><span class="p">.</span><span class="n">AddSslCertificate</span><span class="p">(</span><span class="nv">$new</span><span class="p">.</span><span class="n">Thumbprint</span><span class="p">,</span> <span class="s1">'My'</span><span class="p">)</span>
+<span class="n">netsh</span> <span class="n">http</span> <span class="n">show</span> <span class="n">sslcert</span> <span class="n">hostnameport</span><span class="p">=</span><span class="n">lab-web01</span><span class="p">.</span><span class="n">lab</span><span class="p">.</span><span class="k">local:</span><span class="n">443</span>
+<span class="p">(</span><span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="n">https</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">.</span><span class="n">lab</span><span class="p">.</span><span class="n">local</span><span class="p">/</span> <span class="n">-UseBasicParsing</span><span class="p">).</span><span class="n">StatusCode</span>
+</code></pre></div>
+<p>Which config files still hold the old thumbprint?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">LabApp</span><span class="p">\*.</span><span class="n">json</span><span class="p">,</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">LabApp</span><span class="p">\*.</span><span class="n">config</span> <span class="n">-Pattern</span> <span class="nv">$hash</span> <span class="n">-SimpleMatch</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Path</span><span class="p">,</span> <span class="n">LineNumber</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Sysadmin Day 13 example: what certificate does each server's site serve?</span>
+
+<span class="cm">    For each server: the https binding's thumbprint, the certificate's</span>
+<span class="cm">    subject and days left, and whether any of the app's config files still</span>
+<span class="cm">    point at a different thumbprint. It changes nothing.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$SiteName</span> <span class="p">=</span> <span class="s1">'LabApp'</span><span class="p">,</span>
+
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">),</span>
+
+    <span class="c"># Where the app keeps config files that might hold a thumbprint.</span>
+    <span class="no">[string]</span><span class="nv">$ConfigFolder</span> <span class="p">=</span> <span class="s1">'C:\inetpub\LabApp'</span>
+<span class="p">)</span>
+
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$ComputerName</span> <span class="n">-ArgumentList</span> <span class="nv">$SiteName</span><span class="p">,</span> <span class="nv">$ConfigFolder</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="nv">$Site</span><span class="p">,</span> <span class="nv">$Folder</span><span class="p">)</span>
+
+    <span class="nv">$binding</span> <span class="p">=</span> <span class="nb">Get-WebBinding</span> <span class="n">-Name</span> <span class="nv">$Site</span> <span class="n">-Protocol</span> <span class="n">https</span>
+    <span class="nv">$cert</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Thumbprint</span> <span class="o">-eq</span> <span class="nv">$binding</span><span class="p">.</span><span class="n">certificateHash</span>
+
+    <span class="c"># Any 40-character hex value in the config files that isn't the bound one.</span>
+    <span class="nv">$stale</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Folder</span> <span class="n">-Recurse</span> <span class="o">-File</span> <span class="n">-Include</span> <span class="p">*.</span><span class="n">json</span><span class="p">,</span> <span class="p">*.</span><span class="n">config</span> <span class="p">|</span>
+        <span class="nb">Select-String</span> <span class="n">-Pattern</span> <span class="s1">'[0-9A-Fa-f]{40}'</span> <span class="n">-AllMatches</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Matches</span><span class="p">.</span><span class="n">Value</span> <span class="o">-notcontains</span> <span class="nv">$binding</span><span class="p">.</span><span class="n">certificateHash</span> <span class="p">}</span> <span class="p">|</span>
+        <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nb">Split-Path</span> <span class="n">-Path</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Path</span> <span class="n">-Leaf</span> <span class="p">}</span>
+
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Server</span>   <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span>
+        <span class="n">Subject</span>  <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">Subject</span>
+        <span class="n">DaysLeft</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)).</span><span class="n">Days</span>
+        <span class="n">Config</span>   <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$stale</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Old thumbprint in: '</span> <span class="p">+</span> <span class="p">(</span><span class="nv">$stale</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Matches the binding'</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Server</span><span class="p">,</span> <span class="n">Subject</span><span class="p">,</span> <span class="n">DaysLeft</span><span class="p">,</span> <span class="n">Config</span>
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Binding a renewed certificate:</p>
+<ul>
+<li><strong>Click:</strong> IIS Manager &gt; site &gt; Bindings &gt; Edit &gt; choose the certificate.</li>
+<li><strong>Command:</strong> <code>AddSslCertificate</code> on the binding from <code>Get-WebBinding</code>, or <code>New-IISSiteBinding -CertificateThumbPrint</code>.</li>
+<li><strong>At scale:</strong> a script run on every server that imports, binds and checks with <code>netsh</code>, followed by the example's report to prove every server serves the new certificate.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>The report above, run weekly against every web server, gives you the days left per server long before monitoring complains, and it catches the config file still pointing at last year's thumbprint before the app breaks.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-13.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first two <strong>Try it</strong> blocks. Which certificate is bound, how many days does it have, and does <code>netsh</code> agree?</li>
+<li>Import the renewed certificate. What are its thumbprint and expiry, and does it have its private key?</li>
+<li>Bind it and prove it with <code>netsh</code> and a request over https.</li>
+<li>Run the config check. Which file still holds the old thumbprint, and on which line?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-13-Test-SiteCertificate.ps1</code>). How many days does LAB-WEB02's certificate have, and what does it say about each server's config?</li>
+<li>On your lab VM: open <code>certlm.msc</code>, find the certificate, and look at Manage Private Keys.</li>
+<li>Write the renewal note: old and new thumbprints, expiry, server and site, the <code>netsh</code> proof, the config file to update (as its own change), and a follow-up for LAB-WEB02.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does <code>netsh http show sslcert</code> tell you that IIS Manager might not?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Which certificate HTTP.sys is really serving for each https binding. If it disagrees with IIS Manager, it's the one browsers get.</p>
+</details>
+</li>
+<li>
+<p>What does SNI let you do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Run several https sites on the same port 443, each with its own certificate chosen by host name.</p>
+</details>
+</li>
+<li>
+<p>Why check config files after a renewal?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Some apps keep the thumbprint in their own config files. Those still point at the old certificate until they're changed, and the app breaks when the old one expires or is removed.</p>
+</details>
+</li>
+<li>
+<p>Why prefer a script to typing thumbprints by hand?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A 40-character value typed into several files on several servers is easy to get wrong or miss. A script finds every file and treats them all the same way.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sysadmin/day-13-Test-SiteCertificate.ps1" download>Download this lesson&rsquo;s example script (day-13-Test-SiteCertificate.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-13-Test-SiteCertificate.ps1": "<#\n    Sysadmin Day 13 example: what certificate does each server's site serve?\n\n    For each server: the https binding's thumbprint, the certificate's\n    subject and days left, and whether any of the app's config files still\n    point at a different thumbprint. It changes nothing.\n#>\nparam(\n    [string]$SiteName = 'LabApp',\n\n    [string[]]$ComputerName = @('LAB-WEB01', 'LAB-WEB02'),\n\n    # Where the app keeps config files that might hold a thumbprint.\n    [string]$ConfigFolder = 'C:\\inetpub\\LabApp'\n)\n\nInvoke-Command -ComputerName $ComputerName -ArgumentList $SiteName, $ConfigFolder -ScriptBlock {\n    param($Site, $Folder)\n\n    $binding = Get-WebBinding -Name $Site -Protocol https\n    $cert = Get-ChildItem -Path Cert:\\LocalMachine\\My | Where-Object Thumbprint -eq $binding.certificateHash\n\n    # Any 40-character hex value in the config files that isn't the bound one.\n    $stale = Get-ChildItem -Path $Folder -Recurse -File -Include *.json, *.config |\n        Select-String -Pattern '[0-9A-Fa-f]{40}' -AllMatches |\n        Where-Object { $_.Matches.Value -notcontains $binding.certificateHash } |\n        ForEach-Object { Split-Path -Path $_.Path -Leaf }\n\n    [pscustomobject]@{\n        Server   = $env:COMPUTERNAME\n        Subject  = $cert.Subject\n        DaysLeft = ($cert.NotAfter - (Get-Date)).Days\n        Config   = if ($stale) { 'Old thumbprint in: ' + ($stale -join ', ') } else { 'Matches the binding' }\n    }\n} | Select-Object -Property Server, Subject, DaysLeft, Config\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-12.html"><small>&larr; Previous</small>Day 12: IIS 10 fundamentals</a><a class="next" href="day-14.html"><small>Next &rarr;</small>Day 14: IIS troubleshooting</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

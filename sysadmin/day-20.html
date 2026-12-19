@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 20: Capstone · PowerShell Academy</title>
+<meta name="description" content="Day 20: Capstone">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-20.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Sysadmin course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Three ways, and why tickets matter</a></li><li><a href="day-02.html"><span class="day">2</span>A good ticket, in any system</a></li><li><a href="day-03.html"><span class="day">3</span>Exact server names, not groups or locations</a></li><li><a href="day-04.html"><span class="day">4</span>Evidence: screenshots, scripts and logs</a></li><li><a href="day-05.html"><span class="day">5</span>Finding past fixes</a></li><li><a href="day-06.html"><span class="day">6</span>Cause and effect</a></li><li><a href="day-07.html"><span class="day">7</span>Windows Server 2022, three ways</a></li><li><a href="day-08.html"><span class="day">8</span>Services, processes and event logs</a></li><li><a href="day-09.html"><span class="day">9</span>Patching and reboots</a></li><li><a href="day-10.html"><span class="day">10</span>Security baseline, three ways</a></li><li><a href="day-11.html"><span class="day">11</span>Moving files between servers</a></li><li><a href="day-12.html"><span class="day">12</span>IIS 10 fundamentals</a></li><li><a href="day-13.html"><span class="day">13</span>Certificates and HTTPS in IIS</a></li><li><a href="day-14.html"><span class="day">14</span>IIS troubleshooting</a></li><li><a href="day-15.html"><span class="day">15</span>SQL Server 2022 for admins</a></li><li><a href="day-16.html"><span class="day">16</span>SQL health checks and backups</a></li><li><a href="day-17.html"><span class="day">17</span>Automating ticket notes</a></li><li><a href="day-18.html"><span class="day">18</span>SolarWinds: from alert to fix</a></li><li><a href="day-19.html"><span class="day">19</span>One health check for every server</a></li><li><a href="day-20.html" class="current" aria-current="page"><span class="day">20</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Sysadmin</a> &rsaquo; Day 20</div>
+<h1 id="day-20-capstone">Day 20: Capstone</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-20.html">Start the Day 20 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> run a simulated incident on the lab servers from alert to close: search past tickets, open a ticket with an exact-name checklist, attach evidence and the scripts you run, make the change the right way for the job, verify per server, write the cause and effect, and close with proof a coworker could find and reuse.</p>
+<p><strong>Time:</strong> about 10 minutes reading, 50 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-incident">The incident</h3>
+<p>At 07:42 SolarWinds sent this alert. Users of LabApp say some requests fail and some work:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">Alert</span><span class="p">:</span>      <span class="n">HTTP</span> <span class="n">monitor</span> <span class="s2">"LabApp"</span> <span class="n">is</span> <span class="n">down</span>
+<span class="n">Node</span><span class="p">:</span>       <span class="n">LAB-WEB02</span>
+<span class="n">Check</span><span class="p">:</span>      <span class="n">GET</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web02</span><span class="p">:</span><span class="n">8080</span><span class="p">/</span>  <span class="n">expected</span> <span class="n">200</span><span class="p">,</span> <span class="n">got</span> <span class="n">503</span>
+<span class="n">Note</span><span class="p">:</span>       <span class="n">LabApp</span> <span class="n">on</span> <span class="n">LAB-WEB01</span> <span class="n">is</span> <span class="n">up</span><span class="p">.</span>
+</code></pre></div>
+<p>LabApp runs on two web servers behind a load balancer: LAB-WEB01 and LAB-WEB02. Half the users land on each, which is why "some fail and some work".</p>
+<h3 id="what-a-finished-ticket-looks-like">What a finished ticket looks like</h3>
+<p>By the end, the ticket should let a coworker who wasn't there answer every question without asking you:</p>
+<ul>
+<li>[ ] <strong>The alert</strong>, copied as text, and the time it was acknowledged.</li>
+<li>[ ] <strong>What you searched for</strong> and what you found (Day 5).</li>
+<li>[ ] <strong>A checklist with each web server by name</strong>, ticked with the result.</li>
+<li>[ ] <strong>Evidence as text</strong>: event IDs and messages, the failing setting, the HTTP status before and after (Days 4 and 8).</li>
+<li>[ ] <strong>The script you ran</strong>, attached, and its output (Day 17).</li>
+<li>[ ] <strong>The change, made the right way for the job</strong> (Day 1): here, a careful script with <code>-WhatIf</code> across both web servers, rather than hand-editing one file.</li>
+<li>[ ] <strong>Verification per server</strong>: each one returns 200, and the alert cleared.</li>
+<li>[ ] <strong>Cause and effect</strong> (Day 6): what changed, what it caused, the effect, the fix and the prevention step.</li>
+<li>[ ] <strong>A searchable title</strong>, closed with the fix in plain words.</li>
+</ul>
+<h3 id="how-youll-work-it">How you'll work it</h3>
+<p>Follow the alert loop from Day 18. The lab steps walk you through it, but try to predict each next step before you read it. When you're done, read your ticket back through the API as if you were the next person on call.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>The capstone <em>is</em> the ticket. Write each note as you go, not at the end: notes written afterward leave out the step that didn't work, which is often the most useful part.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>The alert names one server. The fix is only done when every server that runs LabApp has been checked and verified by name, including the one that was working.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>The fix touches a config file the app reads at start. Keep a copy before you change it, change only the one setting, and don't paste connection strings or other secrets from config files into the ticket: name the setting and its new value.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The alert, the past tickets, and the state of the app pool:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Alerts</span><span class="p">\</span><span class="n">LAB-WEB02-LabApp</span><span class="p">.</span><span class="n">txt</span>
+<span class="nv">$headers</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'X-Redmine-API-Key'</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabRedmineKey</span> <span class="n">-AsPlainText</span><span class="p">)</span> <span class="p">}</span>
+<span class="p">(</span><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'http://lab-redmine/search.json?q=LabApp 503'</span> <span class="n">-Headers</span> <span class="nv">$headers</span><span class="p">).</span><span class="n">results</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">title</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-IISAppPool</span> <span class="n">-Name</span> <span class="n">LabAppPool</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">State</span>
+</code></pre></div>
+<p>What do the logs on LAB-WEB02 say?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'System'</span><span class="p">;</span> <span class="n">ProviderName</span> <span class="p">=</span> <span class="s1">'Microsoft-Windows-WAS'</span> <span class="p">}</span> <span class="n">-MaxEvents</span> <span class="n">3</span> <span class="p">|</span>
+    <span class="nb">Format-List</span> <span class="n">-Property</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Message</span>
+<span class="nb">Get-WinEvent</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'Application'</span><span class="p">;</span> <span class="n">ProviderName</span> <span class="p">=</span> <span class="s1">'LabApp'</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Format-List</span> <span class="n">-Property</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Message</span>
+</code></pre></div>
+<h2 id="reference-solution">Reference solution</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    Sysadmin Day 20 reference: check (and with -Fix, repair) LabApp's</span>
+<span class="cm">    database setting on every web server.</span>
+
+<span class="cm">    For each server: the database name in appsettings.json, the app pool</span>
+<span class="cm">    state and the HTTP status of the site. With -Fix it backs the file up,</span>
+<span class="cm">    corrects the setting, starts the pool and checks the site again.</span>
+<span class="cm">    Supports -WhatIf, so the change can be previewed per server.</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">),</span>
+
+    <span class="no">[string]</span><span class="nv">$ExpectedDatabase</span> <span class="p">=</span> <span class="s1">'LabApp'</span><span class="p">,</span>
+
+    <span class="no">[switch]</span><span class="nv">$Fix</span>
+<span class="p">)</span>
+
+<span class="nv">$path</span> <span class="p">=</span> <span class="s1">'C:\inetpub\LabApp\appsettings.json'</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$before</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ArgumentList</span> <span class="nv">$path</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+        <span class="k">param</span><span class="p">(</span><span class="nv">$Path</span><span class="p">)</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Database</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span><span class="p">).</span><span class="n">Database</span><span class="p">.</span><span class="n">Name</span>
+            <span class="n">Pool</span>     <span class="p">=</span> <span class="p">(</span><span class="nb">Get-WebAppPoolState</span> <span class="n">-Name</span> <span class="n">LabAppPool</span><span class="p">).</span><span class="n">Value</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$Fix</span> <span class="o">-and</span> <span class="nv">$before</span><span class="p">.</span><span class="n">Database</span> <span class="o">-ne</span> <span class="nv">$ExpectedDatabase</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$server</span><span class="p">,</span> <span class="s2">"Set Database.Name to '$ExpectedDatabase' in $path and start LabAppPool"</span><span class="p">))</span> <span class="p">{</span>
+            <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ArgumentList</span> <span class="nv">$path</span><span class="p">,</span> <span class="nv">$ExpectedDatabase</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+                <span class="k">param</span><span class="p">(</span><span class="nv">$Path</span><span class="p">,</span> <span class="nv">$Name</span><span class="p">)</span>
+                <span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Destination</span> <span class="s2">"$Path.before-fix"</span> <span class="n">-Force</span>
+                <span class="nv">$settings</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+                <span class="nv">$settings</span><span class="p">.</span><span class="n">Database</span><span class="p">.</span><span class="n">Name</span> <span class="p">=</span> <span class="nv">$Name</span>
+                <span class="nv">$settings</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">5</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span>
+                <span class="nb">Start-WebAppPool</span> <span class="n">-Name</span> <span class="n">LabAppPool</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="nv">$status</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="s2">"http://</span><span class="p">$(</span><span class="nv">$server</span><span class="p">)</span><span class="s2">:8080/"</span> <span class="n">-UseBasicParsing</span><span class="p">).</span><span class="n">StatusCode</span>
+    <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span>
+        <span class="nv">$status</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span>
+    <span class="p">}</span>
+
+    <span class="nv">$after</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ArgumentList</span> <span class="nv">$path</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+        <span class="k">param</span><span class="p">(</span><span class="nv">$Path</span><span class="p">)</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Database</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span><span class="p">).</span><span class="n">Database</span><span class="p">.</span><span class="n">Name</span>
+            <span class="n">Pool</span>     <span class="p">=</span> <span class="p">(</span><span class="nb">Get-WebAppPoolState</span> <span class="n">-Name</span> <span class="n">LabAppPool</span><span class="p">).</span><span class="n">Value</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Server</span>   <span class="p">=</span> <span class="nv">$server</span>
+        <span class="n">Database</span> <span class="p">=</span> <span class="nv">$after</span><span class="p">.</span><span class="n">Database</span>
+        <span class="n">Pool</span>     <span class="p">=</span> <span class="nv">$after</span><span class="p">.</span><span class="n">Pool</span>
+        <span class="n">Http</span>     <span class="p">=</span> <span class="s2">"$status"</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Fixing a setting on load-balanced servers:</p>
+<ul>
+<li><strong>Click:</strong> RDP to the broken server, edit the file in Notepad, start the pool in IIS Manager. Quick, and the easiest way to fix one server and forget to check the other.</li>
+<li><strong>Command:</strong> <code>Invoke-Command</code> with the edit and <code>Start-WebAppPool</code> on the one server.</li>
+<li><strong>At scale:</strong> a script like the reference that checks every web server by name, previews with <code>-WhatIf</code>, fixes only the ones that are wrong, and reports the HTTP status of each.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Ticket #88 already said what would prevent this: compare the config on every web server after each deployment. The reference script without <code>-Fix</code> is that comparison. Add it to the deployment checklist (or the Day 19 health check), and this incident becomes a FAIL row the morning it happens, not an outage.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-20.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<p>Work the incident end to end. Write a ticket note at each step.</p>
+<ol>
+<li><strong>Read the alert</strong> (first <strong>Try it</strong> block). On your lab SolarWinds, acknowledge it with "Working it, ticket to follow".</li>
+<li><strong>Search first.</strong> Read the closed ticket the search finds, including its notes: <code>(Invoke-RestMethod -Uri 'http://lab-redmine/issues/88.json?include=journals' -Headers $headers).issue.journals.notes</code>.</li>
+<li>
+<p><strong>Open the ticket</strong> with a searchable title and a per-server checklist:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$description</span> <span class="p">=</span> <span class="s2">"Alert: LabApp HTTP monitor down on LAB-WEB02 (503), LAB-WEB01 up.</span><span class="se">`r`n</span><span class="s2">Checklist:</span><span class="se">`r`n</span><span class="s2">[ ] LAB-WEB01</span><span class="se">`r`n</span><span class="s2">[ ] LAB-WEB02"</span>
+<span class="nv">$body</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">issue</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">project_id</span> <span class="p">=</span> <span class="s1">'lab'</span><span class="p">;</span> <span class="n">subject</span> <span class="p">=</span> <span class="s1">'LAB-WEB02: LabApp 503, LabAppPool disabled (SolarWinds HTTP monitor)'</span><span class="p">;</span> <span class="n">description</span> <span class="p">=</span> <span class="nv">$description</span> <span class="p">}</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">4</span>
+<span class="nv">$ticket</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'http://lab-redmine/issues.json'</span> <span class="n">-Method</span> <span class="n">Post</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="n">-Body</span> <span class="nv">$body</span> <span class="n">-ContentType</span> <span class="s1">'application/json'</span><span class="p">).</span><span class="n">issue</span><span class="p">.</span><span class="n">id</span>
+<span class="nv">$ticket</span>
+</code></pre></div>
+</li>
+<li>
+<p><strong>Investigate</strong> (the second <strong>Try it</strong> block). Note the event IDs and the message that names the cause.</p>
+</li>
+<li><strong>Try the quick fix</strong> and see why it isn't one: start the pool on LAB-WEB02, request the site, and check the pool again. What happened, and why?</li>
+<li><strong>Find the difference</strong> between the two servers: <code>Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02 { (Get-Content C:\inetpub\LabApp\appsettings.json -Raw | ConvertFrom-Json).Database.Name }</code>.</li>
+<li><strong>Run the reference script</strong> without <code>-Fix</code>, then with <code>-Fix -WhatIf</code>, then with <code>-Fix</code> (<code>C:\Lab\Scripts\day-20-Repair-LabAppConfig.ps1</code>). Every server should end with Http 200.</li>
+<li><strong>Verify and attach</strong>: post a note with the script's output and attach the script itself, using <code>C:\Lab\Scripts\day-17-Add-TicketNote.ps1 -IssueId $ticket -Note '...' -AttachPath C:\Lab\Scripts\day-20-Repair-LabAppConfig.ps1</code>.</li>
+<li><strong>Check monitoring</strong>: on your lab SolarWinds, confirm the alert cleared and note the time.</li>
+<li><strong>Close it</strong> with the cause and effect: what changed (the deploy job wrote a mistyped database name on LAB-WEB02), what it caused (LabApp couldn't open its database, IIS disabled LabAppPool, 503 for half the users), the fix (per server), and the prevention (compare config on every web server after each deployment). Set <code>status_id = 5</code>.</li>
+<li><strong>Read it back</strong> as the next person: <code>(Invoke-RestMethod -Uri "http://lab-redmine/issues/$($ticket).json?include=journals,attachments" -Headers $headers).issue</code>. Could someone find this ticket by searching "LabApp 503" next time? Is anything missing?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why did starting the app pool not fix the problem?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The cause was still there: LabApp couldn't open its database, so its worker process kept failing and IIS disabled the pool again after the next requests.</p>
+</details>
+</li>
+<li>
+<p>Why check LAB-WEB01 when it was working?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Every server that runs the app is in scope. Checking it by name proves it's fine, and comparing it with the broken one is how the difference was found.</p>
+</details>
+</li>
+<li>
+<p>Why use a script with <code>-WhatIf</code> for a one-line config change?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It treats every server the same way, shows exactly what it would change before it does, keeps a backup, and reports a result per server. Hand edits on load-balanced servers are how one gets missed.</p>
+</details>
+</li>
+<li>
+<p>What makes this ticket reusable next time?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A searchable title with the server, symptom and status code; the evidence as text; the script attached; per-server verification; and a closing note with the cause, fix and prevention in plain words.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sysadmin/day-20-Repair-LabAppConfig.ps1" download>Download this lesson&rsquo;s example script (day-20-Repair-LabAppConfig.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-17-Add-TicketNote.ps1": "<#\n    Sysadmin Day 17 example: post a note (and a file) to a Redmine issue.\n\n    Reads the API key from the vault just before the call, adds the note,\n    and attaches a file if you give one. Other scripts can call this at\n    the end of their work so the ticket gets the results automatically.\n#>\nparam(\n    [Parameter(Mandatory)]\n    [int]$IssueId,\n\n    [Parameter(Mandatory)]\n    [string]$Note,\n\n    # Optional: a file to attach, like a CSV or log.\n    [string]$AttachPath,\n\n    [string]$RedmineUrl = 'http://lab-redmine'\n)\n\n# The key never appears in this file: it comes from the vault.\n$headers = @{ 'X-Redmine-API-Key' = (Get-Secret -Name LabRedmineKey -AsPlainText) }\n\n$issue = @{ notes = $Note }\n\nif ($AttachPath) {\n    $fileName = Split-Path -Path $AttachPath -Leaf\n    $upload = Invoke-RestMethod -Uri \"$RedmineUrl/uploads.json?filename=$fileName\" -Method Post -Headers $headers `\n        -InFile $AttachPath -ContentType 'application/octet-stream'\n    $issue.uploads = @(@{ token = $upload.upload.token; filename = $fileName; content_type = 'application/octet-stream' })\n}\n\n$body = @{ issue = $issue } | ConvertTo-Json -Depth 4\nInvoke-RestMethod -Uri \"$RedmineUrl/issues/$IssueId.json\" -Method Put -Headers $headers -Body $body -ContentType 'application/json'\n\n# Read it back, so the script reports what the ticket really holds.\n$check = (Invoke-RestMethod -Uri \"$RedmineUrl/issues/$IssueId.json?include=journals,attachments\" -Headers $headers).issue\n[pscustomobject]@{\n    Issue       = $IssueId\n    Notes       = $check.journals.Count\n    Attachments = ($check.attachments.filename -join ', ')\n    LastNote    = ($check.journals | Select-Object -Last 1).notes\n}\n", "C:\\Lab\\Scripts\\day-20-Repair-LabAppConfig.ps1": "<#\n    Sysadmin Day 20 reference: check (and with -Fix, repair) LabApp's\n    database setting on every web server.\n\n    For each server: the database name in appsettings.json, the app pool\n    state and the HTTP status of the site. With -Fix it backs the file up,\n    corrects the setting, starts the pool and checks the site again.\n    Supports -WhatIf, so the change can be previewed per server.\n#>\n[CmdletBinding(SupportsShouldProcess)]\nparam(\n    [string[]]$ComputerName = @('LAB-WEB01', 'LAB-WEB02'),\n\n    [string]$ExpectedDatabase = 'LabApp',\n\n    [switch]$Fix\n)\n\n$path = 'C:\\inetpub\\LabApp\\appsettings.json'\n\nforeach ($server in $ComputerName) {\n    $before = Invoke-Command -ComputerName $server -ArgumentList $path -ScriptBlock {\n        param($Path)\n        [pscustomobject]@{\n            Database = (Get-Content -Path $Path -Raw | ConvertFrom-Json).Database.Name\n            Pool     = (Get-WebAppPoolState -Name LabAppPool).Value\n        }\n    }\n\n    if ($Fix -and $before.Database -ne $ExpectedDatabase) {\n        if ($PSCmdlet.ShouldProcess($server, \"Set Database.Name to '$ExpectedDatabase' in $path and start LabAppPool\")) {\n            Invoke-Command -ComputerName $server -ArgumentList $path, $ExpectedDatabase -ScriptBlock {\n                param($Path, $Name)\n                Copy-Item -Path $Path -Destination \"$Path.before-fix\" -Force\n                $settings = Get-Content -Path $Path -Raw | ConvertFrom-Json\n                $settings.Database.Name = $Name\n                $settings | ConvertTo-Json -Depth 5 | Set-Content -Path $Path\n                Start-WebAppPool -Name LabAppPool\n            }\n        }\n    }\n\n    try {\n        $status = (Invoke-WebRequest -Uri \"http://$($server):8080/\" -UseBasicParsing).StatusCode\n    }\n    catch {\n        $status = $_.Exception.Message\n    }\n\n    $after = Invoke-Command -ComputerName $server -ArgumentList $path -ScriptBlock {\n        param($Path)\n        [pscustomobject]@{\n            Database = (Get-Content -Path $Path -Raw | ConvertFrom-Json).Database.Name\n            Pool     = (Get-WebAppPoolState -Name LabAppPool).Value\n        }\n    }\n\n    [pscustomobject]@{\n        Server   = $server\n        Database = $after.Database\n        Pool     = $after.Pool\n        Http     = \"$status\"\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-19.html"><small>&larr; Previous</small>Day 19: One health check for every server</a><a class="next" href="../index.html"><small>Finished &rarr;</small>Back to all courses</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>
