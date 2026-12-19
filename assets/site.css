@@ -327,3 +327,49 @@ body.lab-page .site-footer { display: none; }
 .brand-text small { font-weight: 400; font-size: .74rem; color: var(--header-link); }
 @media (max-width: 700px) { .brand-text small { display: none; } }
 .hero .tagline { font-size: 1.15rem; font-weight: 600; color: var(--accent); margin: -4px 0 14px; }
+
+/* ---- ISE layout: script pane over console pane, info on the side ---- */
+.wb-ise .wb-grid { grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); }
+.wb-ise .wb-col-main .wb-script { flex: 1 1 48%; }
+.wb-ise .wb-col-main .wb-console { flex: 1 1 52%; }
+.wb-ise .wb-col-side .wb-guide { flex: 1 1 58%; max-height: none; }
+.wb-ise .wb-col-side .wb-explain { flex: 1 1 42%; }
+.wb-script { position: relative; }
+.wb-runbar { flex: none; display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--raised); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.wb-runbar button { font: 600 .84rem var(--sans); border-radius: 5px; padding: 4px 11px; cursor: pointer; border: 1px solid var(--border); background: var(--panel); color: var(--text); }
+.wb-runbar button:hover { border-color: var(--steel); }
+.wb-runbar .wb-run { background: var(--ok); border-color: var(--ok); color: #fff; }
+.wb-runbar-label { margin-left: auto; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.wb-edwrap { flex: 1; display: flex; min-height: 0; background: var(--editor-bg); }
+.wb-gutter { flex: none; margin: 0; padding: 10px 8px 10px 10px; min-width: 2.6em; text-align: right; color: var(--muted); opacity: .7; font: .9rem/1.55 var(--mono); overflow: hidden; user-select: none; border-right: 1px solid var(--border); background: var(--panel); }
+.wb-ise .wb-editor { flex: 1; padding: 10px 12px; font: .9rem/1.55 var(--mono); white-space: pre; overflow: auto; background: var(--editor-bg); min-height: 0; }
+.wb-ise .wb-editor:focus { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent); }
+.wb-ise .wb-menu { bottom: auto; top: 44px; }
+.wb-output { flex: 1; overflow: auto; padding: 8px 12px; background: var(--console-bg); color: var(--console-ink); font: .86rem/1.45 var(--mono); min-height: 0; cursor: text; white-space: normal; margin: 0; }
+.wb-outlog { margin: 0; white-space: pre; font: inherit; color: inherit; background: none; }
+.wb-conrow { display: flex; align-items: baseline; white-space: pre; }
+.wb-coninput { flex: 1; min-width: 4ch; border: 0; outline: none; background: transparent; color: #ffffff; font: inherit; padding: 0; caret-color: #ffffff; }
+.wb-ise .ps-prompt { color: #eef2f8; }
+.wb-ise .ps-echo { color: #ffffff; font-weight: 400; }
+.ps-banner { color: #eef2f8; }
+.wb-ise .wb-console .wb-label { background: var(--panel); }
+@media (max-width: 900px) {
+  .wb-ise .wb-grid { display: flex; flex-direction: column; }
+  .wb-ise .wb-col { display: contents; }
+  .wb-ise .wb-guide { order: 1; }
+  .wb-ise .wb-script { order: 2; min-height: 220px; }
+  .wb-ise .wb-console { order: 3; min-height: 260px; }
+  .wb-ise .wb-explain { order: 4; }
+  .wb-ise .wb-output { min-height: 220px; }
+  .tryit-overlay .wb { min-height: 100%; height: auto; }
+}
+.wb-msg.info { background: color-mix(in srgb, var(--panel) 90%, var(--steel)); border-left: 4px solid var(--steel); }
+
+/* Screenshots, and the spot a screenshot will go */
+figure.shot { margin: 18px 0; }
+figure.shot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+figure.shot figcaption { font-size: .9em; color: var(--muted); margin-top: 6px; }
+.shot-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 170px; padding: 18px; text-align: center;
+  border: 2px dashed var(--border); border-radius: 8px; background: var(--panel); color: var(--muted); }
+.shot-label { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .8em; }
+.shot-what { max-width: 36em; }

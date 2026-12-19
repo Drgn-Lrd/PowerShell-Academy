@@ -28,74 +28,7 @@
 <h2>What it will cover</h2>
 <p>you can run a change or fix a problem across many servers from ticket to close-out: do the work the right way for the job (click, command or at scale), document every change against exact server names, attach the evidence, and leave a ticket the next person can find and learn from.</p>
 <ol class="plan-list">
-<li><strong>Day 1: Three ways, and why tickets matter
-- <strong>Covers:</strong> the click way, the command way and the at-scale way, and when each fits; why good tickets and exact server names matter; how documenting well is a little tedious now but lowers your workload over time.
-- <strong>Lab:</strong> read a sample incident where a missed server and a vague ticket turned a 10-minute fix into a day, and list what would have caught it.
-
-## Day 2: A good ticket, in any system
-- <strong>Covers:</strong> open the ticket before you start; one note at every change (what, where, when, result); status, assignee and watchers; closing with proof. In Redmine: issues, trackers, statuses, notes (journals), watchers and the Activity view.
-- <strong>Lab:</strong> run a pretend change on a lab Redmine issue and leave a note at every step.
-
-## Day 3: Exact server names, not groups or locations
-
-
-## Day 4: Evidence: screenshots, scripts and logs
-- <strong>Covers:</strong> attaching screenshots of errors, the PowerShell script you ran and its output or log; why the exact error text belongs in the note as text, not only in a picture. In Redmine: attaching files, pasting images, showing an attached image inline, and code blocks for commands and output.
-- <strong>Lab:</strong> reproduce a planted error, capture a screenshot, and attach it with the script and log to a ticket.
-
-## Day 5: Finding past fixes
-- <strong>Covers:</strong> writing titles and notes so the next person can find them by symptom, error code or server; searching before you start; linking related tickets; turning a repeat fix into a how-to page. In Redmine: search, issue filters and saved queries, related issues, and the project wiki.
-- <strong>Lab:</strong> search a seeded lab Redmine for an error, find the old fix, link the tickets, and write a wiki how-to.
-
-## Day 6: Cause and effect
-- <strong>Covers:</strong> recording the cause, not just &quot;fixed on this server&quot;; a simple timeline and &quot;five whys&quot;; what changed, what it caused, the fix and how to stop it happening again; when an analysis is worth it and when a short note is enough.
-- <strong>Lab:</strong> write a cause-and-effect analysis for a planted fault and attach it to the ticket.
-
-## Day 7: Windows Server 2022, three ways
-
-
-## Day 8: Services, processes and event logs
-
-
-## Day 9: Patching and reboots
-
-
-## Day 10: Security baseline, three ways
-
-
-## Day 11: Moving files between servers
-- <strong>Covers:</strong> the three ways to copy: drag and drop over a share, <code>Copy-Item</code> through a remote session, and robocopy for large or interrupted jobs (restartable mode, retries, logs, and why <code>/MIR</code> deserves care); verifying every file with <code>Get-FileHash</code> on both ends.
-- <strong>Lab:</strong> push a large folder to two lab servers all three ways, interrupt the robocopy and resume it, then prove every copy matches by hash and attach the log to the ticket.
-
-## Day 12: IIS 10 fundamentals
-
-
-## Day 13: Certificates and HTTPS in IIS
-- <strong>Covers:</strong> the certificate store, certreq, private key permissions and expiry tracking; HTTPS bindings and SNI; checking which certificate a site actually serves; why some apps also keep the thumbprint in config files, and how hand-typing a 40-character value into each one causes outages that a short script prevents.
-- <strong>Lab:</strong> renew a lab site&#x27;s certificate, bind it, prove the new one is served, and document each server in the ticket.
-
-## Day 14: IIS troubleshooting
-
-
-## Day 15: SQL Server 2022 for admins
-
-
-## Day 16: SQL health checks and backups
-
-
-## Day 17: Automating ticket notes
-- <strong>Covers:</strong> scripts that write their own change log; attaching script output to tickets automatically. In Redmine: the REST API to create issues, add notes and upload attachments, with the API key kept out of the script.
-- <strong>Lab:</strong> have your health check post its per-server results and log file to a lab ticket.
-
-## Day 18: SolarWinds: from alert to fix
-- <strong>Covers:</strong> reading dashboards and alerts, acknowledging an alert, checking a node&#x27;s status and history; the loop from alert to ticket, investigate, change (noted), verify the alert clears, close. No SolarWinds administration.
-- <strong>Lab:</strong> run the full loop on a planted fault, searching past tickets first.
-
-## Day 19: One health check for every server
-
-
-## Day 20: Capstone
-- <strong>Run:</strong> a simulated incident and fix on lab servers from start to finish: search for past tickets, open a ticket with an exact-name checklist, attach screenshots and the scripts you run, make the change the right way for the job, verify per server, write the cause and effect, and close with proof that a coworker could find and reuse.</strong><br><span class="muted"></span></li>
+<li><strong>Day 1: Three ways, and why tickets matter</strong><br><span class="muted">the click way, the command way and the at-scale way, and when each fits; the everyday toolbox (whoami, ping, ipconfig, nslookup and Test-NetConnection) used on every ticket; why good tickets and exact server names matter; how documenting well is a little tedious now but lowers your workload over time.</span></li><li><strong>Day 2: A good ticket, in any system</strong><br><span class="muted">open the ticket before you start; one note at every change (what, where, when, result); status, assignee and watchers; closing with proof. In Redmine: issues, trackers, statuses, notes (journals), watchers and the Activity view.</span></li><li><strong>Day 3: Exact server names, not groups or locations</strong><br><span class="muted">why &quot;all the web servers&quot; or &quot;the east site&quot; can&#x27;t be checked off and exact names can; building a per-server checklist from a list file; ticking each name with its result; spotting the server that was missed.</span></li><li><strong>Day 4: Evidence: screenshots, scripts and logs</strong><br><span class="muted">attaching screenshots of errors, the PowerShell script you ran and its output or log; why the exact error text belongs in the note as text, not only in a picture. In Redmine: attaching files, pasting images, showing an attached image inline, and code blocks for commands and output.</span></li><li><strong>Day 5: Finding past fixes</strong><br><span class="muted">writing titles and notes so the next person can find them by symptom, error code or server; searching before you start; linking related tickets; turning a repeat fix into a how-to page. In Redmine: search, issue filters and saved queries, related issues, and the project wiki.</span></li><li><strong>Day 6: Cause and effect</strong><br><span class="muted">recording the cause, not just &quot;fixed on this server&quot;; a simple timeline and &quot;five whys&quot;; what changed, what it caused, the fix and how to stop it happening again; when an analysis is worth it and when a short note is enough.</span></li><li><strong>Day 7: Windows Server 2022, three ways</strong><br><span class="muted">roles and features three ways: Server Manager, <code>Get-WindowsFeature</code> and <code>Install-WindowsFeature</code>, and DISM; checking what&#x27;s installed on every server in a list.</span></li><li><strong>Day 8: Services, processes and event logs</strong><br><span class="muted"><code>Get-Service</code> and <code>Get-Process</code> on many servers, <code>Get-WinEvent</code> with filters, and the common event IDs worth knowing (service crashes, unexpected shutdowns, failed logons).</span></li><li><strong>Day 9: Patching and reboots</strong><br><span class="muted">update state with <code>Get-HotFix</code>, finding pending reboots, a patch status table for every server, and planning reboots so nothing is missed.</span></li><li><strong>Day 10: Security baseline, three ways</strong><br><span class="muted">checking and setting a baseline setting through the GUI, secpol and Group Policy, the registry and PowerShell; using the public STIGs and CIS benchmarks as reference; recording which servers pass.</span></li><li><strong>Day 11: Moving files between servers</strong><br><span class="muted">the three ways to copy: drag and drop over a share, <code>Copy-Item</code> through a remote session, and robocopy for large or interrupted jobs (restartable mode, retries, logs, and why <code>/MIR</code> deserves care); verifying every file with <code>Get-FileHash</code> on both ends.</span></li><li><strong>Day 12: IIS 10 fundamentals</strong><br><span class="muted">sites, application pools and bindings in IIS Manager, with appcmd, and with PowerShell (<code>Get-IISSite</code>, <code>Get-IISAppPool</code>); what each piece does and where the settings live.</span></li><li><strong>Day 13: Certificates and HTTPS in IIS</strong><br><span class="muted">the certificate store, certreq, private key permissions and expiry tracking; HTTPS bindings and SNI; checking which certificate a site actually serves; why some apps also keep the thumbprint in config files, and how hand-typing a 40-character value into each one causes outages that a short script prevents.</span></li><li><strong>Day 14: IIS troubleshooting</strong><br><span class="muted">reading IIS logs and HTTP status codes, Failed Request Tracing, and when to recycle an app pool instead of running iisreset.</span></li><li><strong>Day 15: SQL Server 2022 for admins</strong><br><span class="muted">SSMS next to the SqlServer PowerShell module (<code>Invoke-Sqlcmd</code>), connecting with encryption, and the everyday admin queries.</span></li><li><strong>Day 16: SQL health checks and backups</strong><br><span class="muted">last backup times, disk space, failed SQL Agent jobs and logins; why a backup only counts once a test restore works.</span></li><li><strong>Day 17: Automating ticket notes</strong><br><span class="muted">scripts that write their own change log; attaching script output to tickets automatically. In Redmine: the REST API to create issues, add notes and upload attachments, with the API key kept out of the script.</span></li><li><strong>Day 18: SolarWinds: from alert to fix</strong><br><span class="muted">reading dashboards and alerts, acknowledging an alert, checking a node&#x27;s status and history; the loop from alert to ticket, investigate, change (noted), verify the alert clears, close. No SolarWinds administration.</span></li><li><strong>Day 19: One health check for every server</strong><br><span class="muted">one script that checks services, disk, certificates, IIS and SQL, and gives pass or fail per server by exact name; output that drops straight into a ticket.</span></li><li><strong>Day 20: Capstone</strong><br><span class="muted"></span></li>
 </ol>
 <p><a class="btn btn-ghost" href="../index.html">&larr; Back to all courses</a></p>
 </div>

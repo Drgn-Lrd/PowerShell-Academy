@@ -28,11 +28,97 @@
 <article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Beginner</a> &rsaquo; Day 1</div>
 <h1 id="day-1-why-powershell-and-why-automate">Day 1: Why PowerShell, and why automate</h1>
 <div class="lesson-start"><a class="btn btn-primary" href="lab-01.html">Start the Day 1 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
-<p><strong>Goal:</strong> know what PowerShell is, and see why doing a job with a command beats doing it by hand.</p>
-<p><strong>Time:</strong> about 15 minutes reading, 20 minutes lab.</p>
+<p><strong>Goal:</strong> know what PowerShell is, find your way around the console, the ISE and the terminal, and see why doing a job with a command beats doing it by hand.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 20 minutes lab.</p>
 <h2 id="read">Read</h2>
 <p>PowerShell is two things at once. It's a <strong>shell</strong>, a window where you type commands and see results, like the old Command Prompt. It's also a <strong>scripting language</strong>, so you can save those commands in a file and run them again tomorrow, on fifty servers, exactly the same way.</p>
 <p>The big difference from older shells is that PowerShell commands hand back <strong>objects</strong>, not lines of text. When you ask for a list of services, you don't get a block of words to squint at. You get a list of service objects, and each one knows its name, its status and how it starts. That makes it easy to sort, filter and report on them. You'll see why that matters on Day 6.</p>
+<h3 id="meet-your-tools-the-terminal-the-console-and-the-ise">Meet your tools: the terminal, the console and the ISE</h3>
+<p>Three words get mixed up a lot, so here's what each one means.</p>
+<ul>
+<li>The <strong>terminal</strong> is the window you type into. On Windows Server 2022 that's the classic console window. <strong>Windows Terminal</strong> is a newer terminal app with tabs; it comes with Windows 11 and can be added to servers, but you don't need it for this course.</li>
+<li>The <strong>shell</strong> is the program running inside that window and reading what you type. It might be the old Command Prompt (<code>cmd.exe</code>) or PowerShell. The prompt tells you which: <code>C:\&gt;</code> is Command Prompt, <code>PS C:\&gt;</code> is PowerShell.</li>
+<li><strong>PowerShell</strong> is the shell you'll use. Windows PowerShell 5.1 is built into every Windows Server 2022 machine; Day 2 covers the newer PowerShell 7.</li>
+</ul>
+<h4 id="the-powershell-console">The PowerShell console</h4>
+<figure class="shot" data-shot="day01-console.png">
+<img src="../images/day01-console.png" alt="The Windows PowerShell 5.1 console: a blue window showing the version banner and a PS C:\&gt; prompt" loading="lazy">
+<figcaption>The Windows PowerShell 5.1 console. The PS at the start of the prompt tells you it's PowerShell, not Command Prompt.</figcaption>
+</figure>
+
+<p>Open the Start menu, type <strong>PowerShell</strong> and pick <strong>Windows PowerShell</strong>. You get a blue window with a prompt like <code>PS C:\Users\you&gt;</code>. Type a command, press <strong>Enter</strong>, and it runs straight away. The console is quick for one-off commands, but nothing you type there is saved.</p>
+<p>To run as an administrator, right-click <strong>Windows PowerShell</strong> and pick <strong>Run as administrator</strong>. The title bar then starts with <strong>Administrator:</strong>. Day 2 explains when you need that, and why not to by default.</p>
+<p>To check which PowerShell you're in, type <code>$PSVersionTable.PSVersion</code> and press Enter. <code>Get-Host</code> shows the version too, along with the name of the program you typed it in, like ConsoleHost or Windows PowerShell ISE Host.</p>
+<figure class="shot" data-shot="day01-terminal.png">
+<img src="../images/day01-terminal.png" alt="Windows Terminal with a Windows PowerShell tab open and the new-tab menu listing Windows PowerShell, Command Prompt and Azure Cloud Shell" loading="lazy">
+<figcaption>Windows Terminal, the newer terminal app. The arrow next to + opens a new tab with a different shell, like Windows PowerShell or Command Prompt.</figcaption>
+</figure>
+
+<h4 id="the-powershell-ise">The PowerShell ISE</h4>
+<p>The <strong>Windows PowerShell ISE</strong> (Integrated Scripting Environment) is also built into Windows. Open it from the Start menu (type <strong>ISE</strong>), or type <code>ise</code> in a PowerShell window. It's where our team does most of its PowerShell work, so this course leans on it. It has three parts:</p>
+<figure class="shot" data-shot="day01-ise.png">
+<img src="../images/day01-ise.png" alt="The Windows PowerShell ISE: an empty script pane on top, a blue console pane with a PS C:\&gt; prompt below, and the Commands add-on listing commands on the right" loading="lazy">
+<figcaption>The Windows PowerShell ISE: script pane on top, console pane underneath, Commands add-on on the right.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Where</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Script pane</strong></td>
+<td>Top</td>
+<td>Write and save scripts (<code>.ps1</code> files). <strong>Enter</strong> just starts a new line: nothing runs until you run it.</td>
+</tr>
+<tr>
+<td><strong>Console pane</strong></td>
+<td>Bottom</td>
+<td>A PowerShell prompt, like the console. Commands typed here run when you press Enter, and a script's output shows here.</td>
+</tr>
+<tr>
+<td><strong>Commands add-on</strong></td>
+<td>Right side</td>
+<td>Search for a command, fill in its parameters in a form, then insert or run it. Day 3 covers it.</td>
+</tr>
+</tbody>
+</table>
+<p>The keys you'll use most in the ISE:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F5</strong></td>
+<td>Run the whole script in the script pane</td>
+</tr>
+<tr>
+<td><strong>F8</strong></td>
+<td>Run only the selected text, or the line the cursor is on</td>
+</tr>
+<tr>
+<td><strong>Ctrl+Space</strong></td>
+<td>Show the list of matching commands, parameters or paths (IntelliSense)</td>
+</tr>
+<tr>
+<td><strong>Ctrl+S</strong></td>
+<td>Save the script</td>
+</tr>
+</tbody>
+</table>
+<p>The ISE only works with Windows PowerShell 5.1 and isn't getting new features. Microsoft points new work toward Visual Studio Code, which Day 2 mentions. The ISE is still on every server, though, and it's a comfortable place to learn.</p>
+<div class="admonition tip">
+<p class="admonition-title">The Try it panes on this site</p>
+<p>Every <strong>Try it yourself</strong> button opens a practice pane laid out like the ISE: a script pane on top with <strong>Run Script</strong> (F5) and <strong>Run Selection</strong> (F8) above it, a console pane underneath where you can also type at the prompt, and a side pane that explains what your code does. It's a simulation of a lab server, not real PowerShell, so nothing you do there touches a real machine.</p>
+</div>
 <h3 id="the-cost-of-doing-it-by-hand">The cost of doing it by hand</h3>
 <p>Think about a job you've done more than once: checking a setting on every server, copying files to several machines, or pasting the same value into several config files. Doing it by hand has three hidden costs.</p>
 <ol>
@@ -117,6 +203,7 @@
 <div class="lab-open"><a class="btn btn-primary" href="lab-01.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
 <p>On your lab machine:</p>
 <ol>
+<li><strong>Find your tools.</strong> Open the PowerShell console from the Start menu and check the prompt starts with <code>PS</code>. Then open the ISE and find the script pane, the console pane and the Commands add-on (if the add-on is hidden, open <strong>View, Show Command Add-on</strong>).</li>
 <li><strong>By hand.</strong> Start a timer. Open <code>services.msc</code>. Write down the Status of these three services: Print Spooler, Windows Update and Windows Time. Stop the timer.</li>
 <li><strong>With a command.</strong> Start the timer again. In PowerShell, run:
     <div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span><span class="p">,</span> <span class="n">wuauserv</span><span class="p">,</span> <span class="n">W32Time</span>
