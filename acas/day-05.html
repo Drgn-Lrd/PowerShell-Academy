@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5: Credentialed scans · PowerShell Academy</title>
+<meta name="description" content="Day 5: Credentialed scans">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-05.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>ACAS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html" class="current" aria-current="page"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html"><span class="day">15</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">ACAS</a> &rsaquo; Day 5</div>
+<h1 id="day-5-credentialed-scans">Day 5: Credentialed scans</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-05.html">Start the Day 5 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> know why an uncredentialed scan misses most of what matters, check that each server is ready for a credentialed scan, and fix the setting that would make it fail.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="from-outside-or-from-inside">From outside, or from inside</h3>
+<p>An <strong>uncredentialed</strong> scan sees a server the way an attacker on the network would: which ports answer, what the services say about themselves, which TLS versions and ciphers they offer. That's useful, but it can't see installed updates, program versions, registry settings or local policies.</p>
+<p>A <strong>credentialed</strong> scan logs in with an account and reads all of that. On Windows it connects over SMB, reads the registry and the file versions, and asks WMI. Most findings that matter (missing patches, old software, STIG settings) only show up in a credentialed scan. A server that was scanned without credentials isn't "clean"; it's unknown.</p>
+<h3 id="what-windows-needs">What Windows needs</h3>
+<p>For a credentialed scan of a Windows server, in general:</p>
+<ul>
+<li><strong>An account with administrator rights</strong> on the server, usually a domain account made for scanning and in the local Administrators group (often through a group policy). The account and its password are stored in Tenable.sc as a <strong>credential</strong>, by the ACAS team. You never put them in a script.</li>
+<li><strong>SMB (TCP 445) reachable</strong> from the scanner, through any firewalls.</li>
+<li><strong>The administrative shares</strong> (<code>C$</code>, <code>ADMIN$</code>) available.</li>
+<li><strong>The Remote Registry service</strong> able to run. Many baselines set it to Manual or Disabled. A scan policy can be set to start it during the scan and stop it afterward, but it can't start a service that's <strong>Disabled</strong>.</li>
+<li><strong>WMI</strong> reachable, for some checks.</li>
+</ul>
+<p>Local accounts add another catch (User Account Control filters their admin rights over the network), which is one reason domain scan accounts are the norm.</p>
+<p>Tenable's documentation has the full list for each Windows version. Your ACAS team will have its own version for your network.</p>
+<h3 id="check-before-you-scan">Check before you scan</h3>
+<p>The cheapest scan problem to fix is one you find before the scan. A readiness check for each server answers: does port 445 answer, can the admin share be reached, and is Remote Registry in a state the scan can use? Run it after a build, after a hardening change, and when a scan comes back uncredentialed (Day 6).</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Checking Remote Registry on a server:</p>
+<ul>
+<li><strong>Click:</strong> Services (<code>services.msc</code>) on the server, or connected to it from your workstation: find <strong>Remote Registry</strong>, read its Status and Startup type.</li>
+<li><strong>Command:</strong> <code>Get-Service -Name RemoteRegistry -ComputerName LAB-WEB02 | Select-Object MachineName, Status, StartType</code>.</li>
+<li><strong>At scale:</strong> a readiness check like today's example script over every server in the inventory, before every scan window.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>A readiness fix is a change on a server: the server name, the setting before and after (Remote Registry Disabled, now Automatic and Running), who asked for it (the scan finding or the ACAS team), and the scan that confirmed it worked.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>One server with Remote Registry disabled is enough to leave a hole in the results. Check every server by name; don't assume a group policy reached all of them.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>The scan account is powerful: an admin on every server. It belongs to the ACAS team, its password is stored only in Tenable.sc, and nobody uses it to log in interactively. If your baseline disables Remote Registry on purpose, don't just turn it back on: agree the right setting with whoever owns the baseline (Manual, with the policy starting it during scans, is common).</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Does SMB answer on each lab server, and can you reach the admin share?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$servers</span> <span class="p">=</span> <span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">,</span> <span class="s1">'LAB-SQL01'</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Server</span>     <span class="p">=</span> <span class="nv">$server</span>
+        <span class="n">Port445</span>    <span class="p">=</span> <span class="p">(</span><span class="nb">Test-NetConnection</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-Port</span> <span class="n">445</span><span class="p">).</span><span class="n">TcpTestSucceeded</span>
+        <span class="n">AdminShare</span> <span class="p">=</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="s2">"\\$server\C$"</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>What state is Remote Registry in, on each one?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">RemoteRegistry</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span><span class="p">,</span> <span class="n">LAB-SQL01</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">MachineName</span><span class="p">,</span> <span class="n">Status</span><span class="p">,</span> <span class="n">StartType</span>
+</code></pre></div>
+<p>LAB-WEB02's is disabled, so no scan can start it. Try starting it as it is:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Start-Service</span> <span class="n">-Name</span> <span class="n">RemoteRegistry</span> <span class="p">}</span>
+</code></pre></div>
+<p>What does the scan say about LAB-WEB02? These two plugins only appear when the scan couldn't read the registry:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
+<span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'26917,21745'</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">pluginID</span><span class="p">,</span> <span class="n">pluginName</span>
+</code></pre></div>
+<p>Set it to start automatically, and start it. Preview first:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Set-Service</span> <span class="n">-Name</span> <span class="n">RemoteRegistry</span> <span class="n">-StartupType</span> <span class="n">Automatic</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="n">-WhatIf</span>
+<span class="nb">Set-Service</span> <span class="n">-Name</span> <span class="n">RemoteRegistry</span> <span class="n">-StartupType</span> <span class="n">Automatic</span> <span class="n">-Status</span> <span class="n">Running</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span>
+<span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">RemoteRegistry</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">MachineName</span><span class="p">,</span> <span class="n">Status</span><span class="p">,</span> <span class="n">StartType</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    ACAS Day 5 example: is each server ready for a credentialed scan?</span>
+
+<span class="cm">    For every server: does TCP 445 answer, can the C$ share be reached, and</span>
+<span class="cm">    what state is Remote Registry in. READY means a credentialed scan should</span>
+<span class="cm">    be able to log in and read the registry. Attach the output to the ticket.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">ACAS</span><span class="p">\</span><span class="n">inventory</span><span class="p">.</span><span class="n">csv</span><span class="p">).</span><span class="n">Name</span>
+<span class="p">)</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$smb</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Test-NetConnection</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-Port</span> <span class="n">445</span><span class="p">).</span><span class="n">TcpTestSucceeded</span>
+    <span class="nv">$share</span> <span class="p">=</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="s2">"\\$server\C$"</span>
+    <span class="nv">$rr</span> <span class="p">=</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">RemoteRegistry</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+
+    <span class="c"># The scan can use Remote Registry if it's running, or if it's allowed to start it</span>
+    <span class="nv">$rrOk</span> <span class="p">=</span> <span class="nv">$rr</span> <span class="o">-and</span> <span class="p">(</span><span class="nv">$rr</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Running'</span><span class="p">)</span>
+
+    <span class="nv">$problems</span> <span class="p">=</span> <span class="p">@()</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$smb</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$problems</span> <span class="p">+=</span> <span class="s1">'port 445 closed'</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$share</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$problems</span> <span class="p">+=</span> <span class="s1">'C$ not reachable'</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$rr</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$problems</span> <span class="p">+=</span> <span class="s1">'Remote Registry not found'</span> <span class="p">}</span>
+    <span class="k">elseif</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$rrOk</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$problems</span> <span class="p">+=</span> <span class="s2">"Remote Registry </span><span class="p">$(</span><span class="nv">$rr</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span><span class="s2">, </span><span class="p">$(</span><span class="nv">$rr</span><span class="p">.</span><span class="n">StartType</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span>
+        <span class="n">Ready</span>  <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$problems</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'NO'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'READY'</span> <span class="p">}</span>
+        <span class="n">Why</span>    <span class="p">=</span> <span class="nv">$problems</span> <span class="n">-join</span> <span class="s1">'; '</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-05.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Check port 445 and the C$ share on each lab server.</li>
+<li>Check Remote Registry on each lab server. Which one can't a scan use, and why?</li>
+<li>Find the scan's evidence for the same problem: plugins 26917 and 21745. Which host has them?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-05-Test-ScanReadiness.ps1</code>) and save the output.</li>
+<li>Try to start Remote Registry on LAB-WEB02 as it is. Read the error.</li>
+<li>Fix it: preview, then set Remote Registry on LAB-WEB02 to Automatic and start it.</li>
+<li>Run the example script again. Every server should be READY.</li>
+<li>Write the ticket note: the server, the setting before and after, the readiness check before and after, and that tomorrow's lesson confirms it with a scan.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Name three things an uncredentialed scan can't see.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Installed updates, program versions, and registry and local policy settings (STIG settings).</p>
+</details>
+</li>
+<li>
+<p>Why can't a scan policy fix a disabled Remote Registry service by itself?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A policy can start the service during the scan if it's set to Manual, but nothing can start a service whose startup type is Disabled.</p>
+</details>
+</li>
+<li>
+<p>Where should the scan account's password be kept?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Only in Tenable.sc, as a credential managed by the ACAS team. Never in a script, a ticket or a file.</p>
+</details>
+</li>
+<li>
+<p>What does READY in the example script check?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>That TCP 445 answers, the C$ share can be reached, and Remote Registry is running.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/acas/day-05-Test-ScanReadiness.ps1" download>Download this lesson&rsquo;s example script (day-05-Test-ScanReadiness.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-05-Test-ScanReadiness.ps1": "<#\n    ACAS Day 5 example: is each server ready for a credentialed scan?\n\n    For every server: does TCP 445 answer, can the C$ share be reached, and\n    what state is Remote Registry in. READY means a credentialed scan should\n    be able to log in and read the registry. Attach the output to the ticket.\n#>\nparam(\n    [string[]]$ComputerName = (Import-Csv -Path C:\\Lab\\ACAS\\inventory.csv).Name\n)\n\nforeach ($server in $ComputerName) {\n    $smb = (Test-NetConnection -ComputerName $server -Port 445).TcpTestSucceeded\n    $share = Test-Path -Path \"\\\\$server\\C$\"\n    $rr = Get-Service -Name RemoteRegistry -ComputerName $server -ErrorAction SilentlyContinue\n\n    # The scan can use Remote Registry if it's running, or if it's allowed to start it\n    $rrOk = $rr -and ($rr.Status -eq 'Running')\n\n    $problems = @()\n    if (-not $smb) { $problems += 'port 445 closed' }\n    if (-not $share) { $problems += 'C$ not reachable' }\n    if (-not $rr) { $problems += 'Remote Registry not found' }\n    elseif (-not $rrOk) { $problems += \"Remote Registry $($rr.Status), $($rr.StartType)\" }\n\n    [pscustomobject]@{\n        Server = $server\n        Ready  = if ($problems) { 'NO' } else { 'READY' }\n        Why    = $problems -join '; '\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-04.html"><small>&larr; Previous</small>Day 4: Scan policies and plugins</a><a class="next" href="day-06.html"><small>Next &rarr;</small>Day 6: Proving the scan was credentialed</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

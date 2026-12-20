@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 11: STIG compliance scans · PowerShell Academy</title>
+<meta name="description" content="Day 11: STIG compliance scans">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-11.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>ACAS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html" class="current" aria-current="page"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html"><span class="day">15</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">ACAS</a> &rsaquo; Day 11</div>
+<h1 id="day-11-stig-compliance-scans">Day 11: STIG compliance scans</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-11.html">Start the Day 11 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> read a compliance scan's results, find the failed checks on a server, fix one three ways, and prove it with a compliance re-scan.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 35 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="stigs-scap-and-audit-files">STIGs, SCAP and audit files</h3>
+<p>A <strong>STIG</strong> (Security Technical Implementation Guide) is DISA's configuration standard for a product: Windows Server 2022, IIS 10, SQL Server 2022 and many more each have one. Each STIG is a list of <strong>checks</strong>, and each check says what to look at, what the right value is, and how to fix it. Real STIG checks have IDs like <code>WN22-SO-000070</code> and a vulnerability ID (<code>V-</code>) and a severity category: <strong>CAT I</strong> (high), <strong>CAT II</strong> (medium), <strong>CAT III</strong> (low).</p>
+<p>ACAS checks STIG settings with a compliance scan: a policy that runs <strong>audit files</strong> (Tenable's format) or <strong>SCAP</strong> content (the government's standard format) against each server. It needs credentials, like any check that reads settings.</p>
+<p>Not every check can be scanned. Some need a person to look ("is there a documented procedure for..."); those are <strong>manual</strong> checks, and they're recorded in the system's checklist with <strong>STIG Viewer</strong>, not by ACAS.</p>
+<h3 id="reading-the-results">Reading the results</h3>
+<p>Each compliance check shows up as its own result:</p>
+<ul>
+<li><strong>Passed:</strong> the setting matches.</li>
+<li><strong>Failed:</strong> it doesn't. The output shows the <strong>remote value</strong> (what the server has) and the <strong>policy value</strong> (what the STIG wants).</li>
+<li><strong>Warning</strong> or <strong>manual:</strong> the scan couldn't decide; someone has to look.</li>
+</ul>
+<p>The checks in the lab are made up and labeled <code>LABSTIG-</code>; they show the idea without copying any real STIG.</p>
+<h3 id="fix-it-the-right-way">Fix it the right way</h3>
+<p>A failed setting on one server is usually a symptom: the group policy didn't apply, or the server was built from an old image. Fix the server, then ask why it was wrong. If the right fix is a group policy change, that's the at-scale way, and it's someone's change to make with its own ticket.</p>
+<p>Some fixes need a restart (removing a Windows feature like SMB 1.0, for example). Plan them into a window.</p>
+<p>This is the same idea as the Sysadmin course's baseline lesson (Day 10), with ACAS doing the checking.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Setting "Do not display last user name" on a server:</p>
+<ul>
+<li><strong>Click:</strong> Local Security Policy (<code>secpol.msc</code>) on the server: Security Settings &gt; Local Policies &gt; Security Options &gt; <strong>Interactive logon: Don't display last signed-in</strong> = Enabled. Or the same setting in the group policy that applies to the server.</li>
+<li><strong>Command:</strong> <code>Set-ItemProperty</code> on <code>HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System</code>, name <code>DontDisplayLastUserName</code>, value 1, through <code>Invoke-Command</code>.</li>
+<li><strong>At scale:</strong> the group policy for the server's OU, so every server gets it and keeps it; or a script over every server that the compliance scan says failed.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>The check ID and title, each server by name with its remote value before, the change and how you made it, any restart, and the compliance scan result after, showing PASSED for each server.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Compliance is per server. "We fixed the inactivity limit" means each server by name now shows PASSED in a compliance scan result.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Don't turn a STIG setting off to make an application work without going through your organization's process: that's a deviation, and it needs approval and a record. And don't fix settings locally on a server that gets them from group policy: the policy will put them back, or worse, hide that the policy is wrong.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Failed compliance checks, everywhere:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
+<span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'21156'</span><span class="p">;</span> <span class="n">severity</span> <span class="p">=</span> <span class="s1">'3'</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">pluginName</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'LastSeen'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nb">ConvertFrom-AcasTime</span> <span class="nv">$_</span><span class="p">.</span><span class="n">lastSeen</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<p>The detail for one, with the remote and policy values:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$check</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'21156'</span><span class="p">;</span> <span class="n">pluginName</span> <span class="p">=</span> <span class="s1">'LABSTIG-0020'</span><span class="p">;</span> <span class="n">severity</span> <span class="p">=</span> <span class="s1">'3'</span> <span class="p">}</span>
+<span class="nv">$check</span><span class="p">.</span><span class="n">pluginText</span>
+</code></pre></div>
+<p>Those results are from before LAB-SQL01 was rebuilt. Fix the asset list first (Day 3), so the server can be scanned at its new address:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s1">'asset/11'</span> <span class="n">-Method</span> <span class="n">PATCH</span> <span class="n">-Body</span> <span class="p">@{</span> <span class="n">definedIPs</span> <span class="p">=</span> <span class="s1">'10.10.20.21,10.10.20.22,10.10.20.31'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">name</span><span class="p">,</span> <span class="n">definedIPs</span>
+</code></pre></div>
+<p>Check the setting on the server:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'</span> <span class="n">-Name</span> <span class="n">DontDisplayLastUserName</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">DontDisplayLastUserName</span>
+</code></pre></div>
+<p>Fix it the command way:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'</span> <span class="n">-Name</span> <span class="n">DontDisplayLastUserName</span> <span class="n">-Value</span> <span class="n">1</span>
+    <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'</span> <span class="n">-Name</span> <span class="n">DontDisplayLastUserName</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">DontDisplayLastUserName</span>
+</code></pre></div>
+<p>Re-scan just LAB-SQL01 with the compliance policy:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$scan</span> <span class="p">=</span> <span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="n">scan</span> <span class="n">-Method</span> <span class="n">POST</span> <span class="n">-Body</span> <span class="p">@{</span>
+    <span class="n">name</span> <span class="p">=</span> <span class="s1">'STIG re-scan LAB-SQL01 (Test)'</span><span class="p">;</span> <span class="nb">type </span><span class="p">=</span> <span class="s1">'policy'</span><span class="p">;</span> <span class="n">policy</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="s1">'23'</span> <span class="p">};</span> <span class="n">credentials</span> <span class="p">=</span> <span class="p">@(</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="s1">'41'</span> <span class="p">}</span> <span class="p">)</span>
+    <span class="n">ipList</span> <span class="p">=</span> <span class="s1">'10.10.20.31'</span><span class="p">;</span> <span class="n">repository</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="s1">'1'</span> <span class="p">};</span> <span class="n">schedule</span> <span class="p">=</span> <span class="p">@{</span> <span class="nb">type </span><span class="p">=</span> <span class="s1">'template'</span> <span class="p">}</span>
+<span class="p">}</span>
+<span class="nv">$resultId</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s2">"scan/</span><span class="p">$(</span><span class="nv">$scan</span><span class="p">.</span><span class="n">id</span><span class="p">)</span><span class="s2">/launch"</span> <span class="n">-Method</span> <span class="n">POST</span><span class="p">).</span><span class="n">scanResult</span><span class="p">.</span><span class="n">id</span>
+<span class="nb">Get-AcasVuln</span> <span class="n">-ScanResultId</span> <span class="nv">$resultId</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'21156'</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">pluginName</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Result'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">severity</span><span class="p">.</span><span class="n">id</span> <span class="o">-eq</span> <span class="s1">'0'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'PASSED'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'FAILED'</span> <span class="p">}</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    ACAS Day 11 example: failed compliance checks, by server.</span>
+
+<span class="cm">    Lists every failed check with the server (and the address it was scanned</span>
+<span class="cm">    at), the check, the remote value and the policy value, from the cumulative</span>
+<span class="cm">    results or one scan result. Use it as the checklist for the fix ticket.</span>
+<span class="cm">    In the cumulative view, results for an old address stay until they age out.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$ScanResultId</span>
+<span class="p">)</span>
+
+<span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
+
+<span class="nv">$query</span> <span class="p">=</span> <span class="p">@{</span> <span class="k">Filter</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'21156'</span><span class="p">;</span> <span class="n">severity</span> <span class="p">=</span> <span class="s1">'3,4'</span> <span class="p">}</span> <span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$ScanResultId</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$query</span><span class="p">.</span><span class="n">ScanResultId</span> <span class="p">=</span> <span class="nv">$ScanResultId</span> <span class="p">}</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$row</span> <span class="k">in</span> <span class="nb">Get-AcasVuln</span> <span class="nv">@query</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$lines</span> <span class="p">=</span> <span class="nv">$row</span><span class="p">.</span><span class="n">pluginText</span> <span class="n">-split</span> <span class="s2">"</span><span class="se">`n</span><span class="s2">"</span>
+    <span class="c"># -match on an array hands back an array; [string] turns the one line into text</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Server</span> <span class="p">=</span> <span class="s1">'{0} ({1})'</span> <span class="o">-f</span> <span class="nv">$row</span><span class="p">.</span><span class="n">dnsName</span><span class="p">.</span><span class="n">Split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)[</span><span class="n">0</span><span class="p">].</span><span class="n">ToUpper</span><span class="p">(),</span> <span class="nv">$row</span><span class="p">.</span><span class="n">ip</span>
+        <span class="n">Check</span>  <span class="p">=</span> <span class="nv">$row</span><span class="p">.</span><span class="n">pluginName</span><span class="p">.</span><span class="n">Split</span><span class="p">(</span><span class="s1">':'</span><span class="p">)[</span><span class="n">0</span><span class="p">]</span>
+        <span class="n">Remote</span> <span class="p">=</span> <span class="no">[string]</span><span class="p">((</span><span class="nv">$lines</span> <span class="o">-match</span> <span class="s1">'^Remote value:'</span><span class="p">)</span> <span class="o">-replace</span> <span class="s1">'^Remote value:\s*'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+        <span class="n">Policy</span> <span class="p">=</span> <span class="no">[string]</span><span class="p">((</span><span class="nv">$lines</span> <span class="o">-match</span> <span class="s1">'^Policy value:'</span><span class="p">)</span> <span class="o">-replace</span> <span class="s1">'^Policy value:\s*'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-11.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>List the failed compliance checks. Which server has them, and when was it last scanned?</li>
+<li>Read LABSTIG-0020's output. What's the remote value and the policy value?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-11-Get-ComplianceFailures.ps1</code>) for the checklist.</li>
+<li>Fix the asset list so LAB-SQL01 is scanned at its new address (Day 3).</li>
+<li>Fix LABSTIG-0020 on LAB-SQL01 the command way, and check the value.</li>
+<li>
+<p>LABSTIG-0030 wants SMB 1.0 removed. Preview it, and read whether it needs a restart:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Uninstall-WindowsFeature</span> <span class="n">-Name</span> <span class="n">FS-SMB1</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-WhatIf</span>
+</code></pre></div>
+<p>Remove it for real (it's a lab; on a real server this waits for a window).
+7. Re-scan LAB-SQL01 with the compliance policy, and run the example script for the new scan result. What's left?
+8. Write the ticket note, with the click way and the at-scale way you'd use on a real network for each check.</p>
+</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between a passed, a failed and a manual check?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Passed matches the policy value; failed doesn't, and shows the remote and policy values; manual can't be decided by a scan and needs a person, recorded in the checklist.</p>
+</details>
+</li>
+<li>
+<p>Why does a compliance scan need credentials?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It reads settings (registry, policies, features) that can only be seen by logging in.</p>
+</details>
+</li>
+<li>
+<p>Why might fixing a setting locally be the wrong fix?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>If the server gets the setting from group policy, the policy will put it back, or the real problem (the policy not applying) stays hidden.</p>
+</details>
+</li>
+<li>
+<p>What's a STIG CAT I?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The highest severity category of STIG check.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/acas/day-11-Get-ComplianceFailures.ps1" download>Download this lesson&rsquo;s example script (day-11-Get-ComplianceFailures.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-11-Get-ComplianceFailures.ps1": "<#\n    ACAS Day 11 example: failed compliance checks, by server.\n\n    Lists every failed check with the server (and the address it was scanned\n    at), the check, the remote value and the policy value, from the cumulative\n    results or one scan result. Use it as the checklist for the fix ticket.\n    In the cumulative view, results for an old address stay until they age out.\n#>\nparam(\n    [string]$ScanResultId\n)\n\n. C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1\n\n$query = @{ Filter = @{ pluginID = '21156'; severity = '3,4' } }\nif ($ScanResultId) { $query.ScanResultId = $ScanResultId }\n\nforeach ($row in Get-AcasVuln @query) {\n    $lines = $row.pluginText -split \"`n\"\n    # -match on an array hands back an array; [string] turns the one line into text\n    [pscustomobject]@{\n        Server = '{0} ({1})' -f $row.dnsName.Split('.')[0].ToUpper(), $row.ip\n        Check  = $row.pluginName.Split(':')[0]\n        Remote = [string](($lines -match '^Remote value:') -replace '^Remote value:\\s*', '')\n        Policy = [string](($lines -match '^Policy value:') -replace '^Policy value:\\s*', '')\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-10.html"><small>&larr; Previous</small>Day 10: Patches, IAVMs and what to fix first</a><a class="next" href="day-12.html"><small>Next &rarr;</small>Day 12: Fix, re-scan, verify</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

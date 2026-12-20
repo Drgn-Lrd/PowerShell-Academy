@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5: HTTPS done properly · PowerShell Academy</title>
+<meta name="description" content="Day 5: HTTPS done properly">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-05.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>IIS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>How IIS handles a request</a></li><li><a href="day-02.html"><span class="day">2</span>applicationHost.config and web.config, in depth</a></li><li><a href="day-03.html"><span class="day">3</span>App pools: identity, recycling and health</a></li><li><a href="day-04.html"><span class="day">4</span>Bindings, host names and SNI at scale</a></li><li><a href="day-05.html" class="current" aria-current="page"><span class="day">5</span>HTTPS done properly</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Authentication and authorization</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Hardening IIS</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>URL Rewrite and ARR</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Deploying sites to many servers</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Logging and log analysis</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Failed Request Tracing and deeper troubleshooting</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>Performance</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Backup, restore and rebuild</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>IIS configuration as code</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">IIS</a> &rsaquo; Day 5</div>
+<h1 id="day-5-https-done-properly">Day 5: HTTPS done properly</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-05.html">Start the Day 5 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> check and set which TLS versions and ciphers a Windows web server offers, send users to HTTPS and keep them there, and check every server against a baseline.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="tls-is-a-windows-setting-not-an-iis-one">TLS is a Windows setting, not an IIS one</h3>
+<p>IIS doesn't choose TLS versions or ciphers: <strong>SCHANNEL</strong>, the Windows security provider, does, for every service on the server that uses it (IIS, RDP, SQL Server's encryption, and others). The settings are in the registry under</p>
+<p><code>HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL</code></p>
+<ul>
+<li><code>Protocols\&lt;version&gt;\Server</code> with <code>Enabled</code> and <code>DisabledByDefault</code>, for TLS 1.0, TLS 1.1, TLS 1.2 and TLS 1.3 (and the old SSL 2.0 and 3.0).</li>
+<li><code>Ciphers\&lt;cipher&gt;</code> with <code>Enabled</code>, for things like <code>Triple DES 168</code> and <code>RC4 128/128</code>.</li>
+<li>The <strong>cipher suite order</strong> is a group policy setting (SSL Cipher Suite Order), or <code>Get-TlsCipherSuite</code> and <code>Disable-TlsCipherSuite</code> in PowerShell.</li>
+</ul>
+<p>A missing key means Windows uses its built-in default for that version, which depends on the Windows build. So "the key isn't there" doesn't mean "it's off". Your baseline (the DISA STIG for IIS and Windows, Day 7 of this course) says what each should be, and the ACAS course's Day 12 showed how a scan finds the gaps.</p>
+<p>Changes take effect after a <strong>restart</strong>, and they affect every TLS service on the server, so test old clients (monitoring tools, scripts, partner systems) before turning a version off.</p>
+<h3 id="keep-users-on-https">Keep users on HTTPS</h3>
+<ul>
+<li><strong>Redirect</strong> HTTP to HTTPS: an HTTP binding whose only job is to send a 301 to the HTTPS address. In IIS that's the URL Rewrite module or the HTTP Redirect feature.</li>
+<li><strong>HSTS</strong> (HTTP Strict Transport Security) tells browsers to use HTTPS for this host name from now on, even if someone types <code>http://</code>. IIS 10 on Windows Server 2022 has an HSTS setting on each site (max-age, include subdomains, redirect HTTP to HTTPS). Turn it on only once HTTPS works everywhere on that host name: browsers remember it.</li>
+<li><strong>Require SSL</strong> on the site, so nothing is served over plain HTTP by mistake.</li>
+</ul>
+<h3 id="a-baseline-checked-by-script">A baseline, checked by script</h3>
+<p>Write down the settings once (which protocols on and off, which ciphers off), then check every server against it. It's the same pattern as the Sysadmin course's baseline lesson, for SCHANNEL.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Turning off TLS 1.0 and TLS 1.1 on a web server:</p>
+<ul>
+<li><strong>Click:</strong> <code>regedit</code> (or a tool your organization approves) under the SCHANNEL Protocols key, then a restart.</li>
+<li><strong>Command:</strong> <code>New-Item</code> and <code>New-ItemProperty</code> for <code>TLS 1.0\Server</code> and <code>TLS 1.1\Server</code>, <code>Enabled</code> = 0 and <code>DisabledByDefault</code> = 1, through <code>Invoke-Command</code>.</li>
+<li><strong>At scale:</strong> a group policy (or your configuration tool) that sets them on every web server, and today's example script to prove each server matches.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>The baseline you checked against, each server by name with its values before and after, the restart time, and the proof after: the baseline check, plus an external test (a re-scan, Day 12 of the ACAS course, or a TLS test tool).</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>A load balancer can hide a server with the old settings: users only hit it sometimes. Check each server directly, by name.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Reading a dozen registry values on each server by hand is how one gets missed. A baseline script reads them all, everywhere, the same way.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Don't turn on HSTS for a host name until every page and every service on it works over HTTPS, and start with a short max-age: browsers enforce it for as long as you say. Never fix a certificate or TLS error by turning HTTPS off.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The protocol and cipher keys on this server (no output means the key isn't there, so Windows uses its default):</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$base</span> <span class="p">=</span> <span class="s1">'HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL'</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$version</span> <span class="k">in</span> <span class="s1">'TLS 1.0'</span><span class="p">,</span> <span class="s1">'TLS 1.1'</span><span class="p">,</span> <span class="s1">'TLS 1.2'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$key</span> <span class="p">=</span> <span class="s2">"$base\Protocols\$version\Server"</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Protocol</span> <span class="p">=</span> <span class="nv">$version</span>
+        <span class="n">KeySet</span>   <span class="p">=</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$key</span>
+        <span class="n">Enabled</span>  <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$key</span><span class="p">)</span> <span class="p">{</span> <span class="p">(</span><span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$key</span><span class="p">).</span><span class="n">Enabled</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'(default)'</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The baseline, written down once:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="sh">@'</span>
+<span class="sh">Path,Name,Expected</span>
+<span class="sh">Protocols\TLS 1.0\Server,Enabled,0</span>
+<span class="sh">Protocols\TLS 1.1\Server,Enabled,0</span>
+<span class="sh">Protocols\TLS 1.2\Server,Enabled,1</span>
+<span class="sh">Ciphers\Triple DES 168,Enabled,0</span>
+<span class="sh">'@</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">schannel-baseline</span><span class="p">.</span><span class="n">csv</span>
+<span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">schannel-baseline</span><span class="p">.</span><span class="n">csv</span>
+</code></pre></div>
+<p>Set TLS 1.0 and 1.1 off and TLS 1.2 on, on LAB-WEB01:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nv">$base</span> <span class="p">=</span> <span class="s1">'HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols'</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$version</span> <span class="k">in</span> <span class="s1">'TLS 1.0'</span><span class="p">,</span> <span class="s1">'TLS 1.1'</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">New-Item</span> <span class="n">-Path</span> <span class="s2">"$base\$version\Server"</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+        <span class="nb">New-ItemProperty</span> <span class="n">-Path</span> <span class="s2">"$base\$version\Server"</span> <span class="n">-Name</span> <span class="n">Enabled</span> <span class="n">-Value</span> <span class="n">0</span> <span class="n">-PropertyType</span> <span class="n">DWord</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+        <span class="nb">New-ItemProperty</span> <span class="n">-Path</span> <span class="s2">"$base\$version\Server"</span> <span class="n">-Name</span> <span class="n">DisabledByDefault</span> <span class="n">-Value</span> <span class="n">1</span> <span class="n">-PropertyType</span> <span class="n">DWord</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+    <span class="p">}</span>
+    <span class="nb">New-Item</span> <span class="n">-Path</span> <span class="s2">"$base\TLS 1.2\Server"</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+    <span class="nb">New-ItemProperty</span> <span class="n">-Path</span> <span class="s2">"$base\TLS 1.2\Server"</span> <span class="n">-Name</span> <span class="n">Enabled</span> <span class="n">-Value</span> <span class="n">1</span> <span class="n">-PropertyType</span> <span class="n">DWord</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+    <span class="nb">New-ItemProperty</span> <span class="n">-Path</span> <span class="s2">"$base\TLS 1.2\Server"</span> <span class="n">-Name</span> <span class="n">DisabledByDefault</span> <span class="n">-Value</span> <span class="n">0</span> <span class="n">-PropertyType</span> <span class="n">DWord</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Check both servers against the baseline:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">05-Test-SchannelBaseline</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    IIS Day 5 example: check SCHANNEL settings against a baseline.</span>
+
+<span class="cm">    The baseline CSV has Path (under the SCHANNEL key), Name and Expected.</span>
+<span class="cm">    For each server and each line: the value now (or "not set", meaning the</span>
+<span class="cm">    Windows default) and PASS or FAIL. A missing key fails, because the</span>
+<span class="cm">    default isn't something you can show an assessor.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">),</span>
+
+    <span class="no">[string]</span><span class="nv">$BaselinePath</span> <span class="p">=</span> <span class="s1">'C:\Lab\Notes\schannel-baseline.csv'</span>
+<span class="p">)</span>
+
+<span class="nv">$baseline</span> <span class="p">=</span> <span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="nv">$BaselinePath</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span>
+
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$ComputerName</span> <span class="n">-ArgumentList</span> <span class="nv">$baseline</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="nv">$Json</span><span class="p">)</span>
+    <span class="nv">$root</span> <span class="p">=</span> <span class="s1">'HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL'</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$line</span> <span class="k">in</span> <span class="p">(</span><span class="nv">$Json</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span><span class="p">))</span> <span class="p">{</span>
+        <span class="nv">$key</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$root</span> <span class="n">-ChildPath</span> <span class="nv">$line</span><span class="p">.</span><span class="n">Path</span>
+        <span class="nv">$value</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$key</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Get-ItemPropertyValue</span> <span class="n">-Path</span> <span class="nv">$key</span> <span class="n">-Name</span> <span class="nv">$line</span><span class="p">.</span><span class="n">Name</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">}</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Server</span>  <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span>
+            <span class="n">Setting</span> <span class="p">=</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$line</span><span class="p">.</span><span class="n">Path</span><span class="p">)</span><span class="s2">\</span><span class="p">$(</span><span class="nv">$line</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span>
+            <span class="n">Value</span>   <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$null</span> <span class="o">-eq</span> <span class="nv">$value</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'not set'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="nv">$value</span> <span class="p">}</span>
+            <span class="n">Result</span>  <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="s2">"$value"</span> <span class="o">-eq</span> <span class="nv">$line</span><span class="p">.</span><span class="n">Expected</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'PASS'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'FAIL'</span> <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Server</span><span class="p">,</span> <span class="n">Setting</span><span class="p">,</span> <span class="n">Value</span><span class="p">,</span> <span class="n">Result</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-05.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Read the TLS protocol keys on LAB-WEB01. Which are set, and which use the Windows default?</li>
+<li>Write the SCHANNEL baseline from Try it.</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-05-Test-SchannelBaseline.ps1</code>) for both web servers. How many FAILs, and why do missing keys fail?</li>
+<li>Set the protocols on LAB-WEB01 as in Try it, and turn off Triple DES 168 too.</li>
+<li>Make LAB-WEB02 match, through <code>Invoke-Command</code>.</li>
+<li>Run the baseline check again. Everything should PASS. What still has to happen on a real server before the change takes effect?</li>
+<li>On your lab VM: turn on HSTS for a test site in IIS Manager (the site's <strong>HSTS</strong> settings), with a short max-age, and check the <code>Strict-Transport-Security</code> header with <code>Invoke-WebRequest</code>.</li>
+<li>Write the ticket note: the baseline, each server before and after, the restart, and the external check you'd run.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Which part of Windows decides the TLS versions IIS offers?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>SCHANNEL, through registry settings that apply to every service on the server that uses it.</p>
+</details>
+</li>
+<li>
+<p>What does a missing SCHANNEL Protocols key mean?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Windows uses its built-in default for that version, which depends on the Windows build. It doesn't mean the version is off.</p>
+</details>
+</li>
+<li>
+<p>Why turn on HSTS only after HTTPS works everywhere on the host name?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Browsers remember it for the max-age and refuse plain HTTP to that host name, so anything that only works over HTTP breaks.</p>
+</details>
+</li>
+<li>
+<p>What else does turning off a TLS version on a server affect?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Every service on that server that uses SCHANNEL, and every client that can only speak the old version, so test first and restart in a window.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/iis-admin/day-05-Test-SchannelBaseline.ps1" download>Download this lesson&rsquo;s example script (day-05-Test-SchannelBaseline.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-05-Test-SchannelBaseline.ps1": "<#\n    IIS Day 5 example: check SCHANNEL settings against a baseline.\n\n    The baseline CSV has Path (under the SCHANNEL key), Name and Expected.\n    For each server and each line: the value now (or \"not set\", meaning the\n    Windows default) and PASS or FAIL. A missing key fails, because the\n    default isn't something you can show an assessor.\n#>\nparam(\n    [string[]]$ComputerName = @('LAB-WEB01', 'LAB-WEB02'),\n\n    [string]$BaselinePath = 'C:\\Lab\\Notes\\schannel-baseline.csv'\n)\n\n$baseline = Import-Csv -Path $BaselinePath | ConvertTo-Json\n\nInvoke-Command -ComputerName $ComputerName -ArgumentList $baseline -ScriptBlock {\n    param($Json)\n    $root = 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL'\n    foreach ($line in ($Json | ConvertFrom-Json)) {\n        $key = Join-Path -Path $root -ChildPath $line.Path\n        $value = if (Test-Path -Path $key) { Get-ItemPropertyValue -Path $key -Name $line.Name -ErrorAction SilentlyContinue }\n        [pscustomobject]@{\n            Server  = $env:COMPUTERNAME\n            Setting = \"$($line.Path)\\$($line.Name)\"\n            Value   = if ($null -eq $value) { 'not set' } else { $value }\n            Result  = if (\"$value\" -eq $line.Expected) { 'PASS' } else { 'FAIL' }\n        }\n    }\n} | Select-Object -Property Server, Setting, Value, Result\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-04.html"><small>&larr; Previous</small>Day 4: Bindings, host names and SNI at scale</a><a class="next" href="index.html#tour-6"><small>Coming next &rarr;</small>Day 6 is planned: see what&rsquo;s coming</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

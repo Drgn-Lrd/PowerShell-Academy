@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1: A SQL Server from the outside · PowerShell Academy</title>
+<meta name="description" content="Day 1: A SQL Server from the outside">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-01.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>SQL course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html" class="current" aria-current="page"><span class="day">1</span>A SQL Server from the outside</a></li><li><a href="day-02.html"><span class="day">2</span>Reading the logs</a></li><li><a href="day-03.html"><span class="day">3</span>Connection problems</a></li><li><a href="day-04.html"><span class="day">4</span>Logins, users and permissions</a></li><li><a href="day-05.html"><span class="day">5</span>Backups that work</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Restores you&#x27;ve practiced</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Disk space and file growth</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>SQL Agent jobs</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Blocking and slow queries, without writing queries</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Index and statistics maintenance</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Corruption and DBCC CHECKDB</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>Patching SQL Server</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Hardening and compliance</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Health checks at scale</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">SQL</a> &rsaquo; Day 1</div>
+<h1 id="day-1-a-sql-server-from-the-outside">Day 1: A SQL Server from the outside</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-01.html">Start the Day 1 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> check a SQL Server's services, port and connection from another server, and find its version, its error log and where its files live, before you touch anything.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-pieces">The pieces</h3>
+<p>A SQL Server install is several Windows services and a set of folders:</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL Server (MSSQLSERVER)</td>
+<td><code>MSSQLSERVER</code></td>
+<td>The database engine. A named instance shows as <code>MSSQL$&lt;name&gt;</code>.</td>
+</tr>
+<tr>
+<td>SQL Server Agent</td>
+<td><code>SQLSERVERAGENT</code></td>
+<td>Runs scheduled jobs: backups, maintenance, loads.</td>
+</tr>
+<tr>
+<td>SQL Server Browser</td>
+<td><code>SQLBrowser</code></td>
+<td>Tells clients which port a named instance is on. Often disabled when there are only default instances.</td>
+</tr>
+</tbody>
+</table>
+<p>The default instance listens on <strong>TCP 1433</strong>. Named instances use another port, fixed or dynamic. <strong>SQL Server Configuration Manager</strong> sets the port, the protocols and the service accounts; use it (not the Services console) to change a SQL service account, because it also sets the rights the account needs.</p>
+<h3 id="where-things-live">Where things live</h3>
+<ul>
+<li>The <strong>program and system databases</strong> under <code>C:\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER\MSSQL</code> (16 is SQL Server 2022): <code>DATA</code> for master, model and msdb, <code>Log</code> for the <strong>error log</strong>, <code>Backup</code> by default.</li>
+<li><strong>User databases and tempdb</strong> wherever the install put them. Good practice puts data files, log files and tempdb on their own drives (in the lab, <code>D:\SQLData</code> and <code>D:\SQLLogs</code>).</li>
+<li>Each database has at least one data file (<code>.mdf</code>) and one log file (<code>.ldf</code>).</li>
+</ul>
+<p><code>sys.master_files</code> lists every file of every database; <code>SERVERPROPERTY</code> answers questions like the version, edition and error log path.</p>
+<h3 id="the-database-is-down-what-to-check-first">"The database is down": what to check first</h3>
+<p>Work from the outside in, and stop at the first thing that's wrong:</p>
+<ol>
+<li><strong>Name:</strong> does the server's name resolve to the right address?</li>
+<li><strong>Network:</strong> does port 1433 answer from where the app runs?</li>
+<li><strong>Service:</strong> is <code>MSSQLSERVER</code> running? Is the Agent?</li>
+<li><strong>Login:</strong> can you connect and run <code>SELECT 1</code>?</li>
+<li><strong>Database:</strong> is the database online?</li>
+<li><strong>Logs:</strong> what does the error log say (Day 2)?</li>
+</ol>
+<p>Each step has its own error message, and the message tells you which step failed (Day 3).</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Checking a SQL Server's services and version:</p>
+<ul>
+<li><strong>Click:</strong> SQL Server Configuration Manager on the server for the services and port; SSMS <strong>Connect</strong> and the server's <strong>Properties</strong> for version and edition.</li>
+<li><strong>Command:</strong> <code>Get-Service -ComputerName</code>, <code>Test-NetConnection -Port 1433</code>, and <code>Invoke-Sqlcmd</code> with <code>SERVERPROPERTY</code>.</li>
+<li><strong>At scale:</strong> today's example script on every SQL Server in the inventory, saved as the starting point for any SQL ticket.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>Start every SQL ticket with the facts: instance name, version and update level, service states, port, and where the error log is. It saves the next person the same ten minutes.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Name the instance exactly: <code>LAB-SQL01</code> (default instance) or <code>LAB-SQL01\REPORTS</code> (named instance). "The SQL box" could be several.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>The six checks are the same for every SQL problem. A script that runs them in order tells you in seconds which one fails.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Connect with your own Windows account, never with <code>sa</code> or an application's SQL login. Look before you change: restarting the engine disconnects every user and app.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The SQL services on LAB-SQL01:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-Name</span> <span class="n">MSSQLSERVER</span><span class="p">,</span> <span class="n">SQLSERVERAGENT</span><span class="p">,</span> <span class="n">SQLBrowser</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">MachineName</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span><span class="p">,</span> <span class="n">StartType</span>
+</code></pre></div>
+<p>Name and network, from here:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Resolve-DnsName</span> <span class="n">-Name</span> <span class="n">LAB-SQL01</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">IPAddress</span>
+<span class="nb">Test-NetConnection</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-Port</span> <span class="n">1433</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">ComputerName</span><span class="p">,</span> <span class="n">RemoteAddress</span><span class="p">,</span> <span class="n">TcpTestSucceeded</span>
+</code></pre></div>
+<p>A login, and the simplest query there is:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT 1'</span>
+<span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT @@SERVERNAME'</span>
+</code></pre></div>
+<p>Version, edition and where the error log is:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"SELECT SERVERPROPERTY('ProductVersion') AS Version, SERVERPROPERTY('ProductUpdateLevel') AS UpdateLevel, SERVERPROPERTY('Edition') AS Edition, SERVERPROPERTY('ErrorLogFileName') AS ErrorLog"</span> <span class="p">|</span>
+    <span class="nb">Format-List</span>
+</code></pre></div>
+<p>Every database file and where it lives:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT DB_NAME(database_id) AS [Database], name AS LogicalName, type_desc AS Type, physical_name AS PhysicalName, size / 128 AS SizeMB FROM sys.master_files'</span> <span class="p">|</span>
+    <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+</code></pre></div>
+<p>And the files themselves, through the admin share:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="s1">'\\LAB-SQL01\D$\SQLData'</span><span class="p">,</span> <span class="s1">'\\LAB-SQL01\D$\SQLLogs'</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">FullName</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'MB'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Length</span> <span class="p">/</span> <span class="n">1MB</span><span class="p">)</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    SQL Day 1 example: the facts about a SQL Server, checked from outside in.</span>
+
+<span class="cm">    For each instance: does the name resolve, does the port answer, are the</span>
+<span class="cm">    services running, can we log in, and the version, edition and error log</span>
+<span class="cm">    path. Stops at the first step that fails and says which one, because the</span>
+<span class="cm">    later steps can't work without it.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string[]]</span><span class="nv">$ServerInstance</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-SQL01'</span><span class="p">),</span>
+
+    <span class="no">[int]</span><span class="nv">$Port</span> <span class="p">=</span> <span class="n">1433</span>
+<span class="p">)</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$instance</span> <span class="k">in</span> <span class="nv">$ServerInstance</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$server</span> <span class="p">=</span> <span class="nv">$instance</span><span class="p">.</span><span class="n">Split</span><span class="p">(</span><span class="s1">'\'</span><span class="p">)[</span><span class="n">0</span><span class="p">]</span>
+    <span class="nv">$result</span> <span class="p">=</span> <span class="no">[ordered]</span><span class="p">@{</span> <span class="n">Instance</span> <span class="p">=</span> <span class="nv">$instance</span><span class="p">;</span> <span class="n">Step</span> <span class="p">=</span> <span class="s1">''</span><span class="p">;</span> <span class="n">Detail</span> <span class="p">=</span> <span class="s1">''</span> <span class="p">}</span>
+
+    <span class="nv">$ip</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Resolve-DnsName</span> <span class="n">-Name</span> <span class="nv">$server</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span><span class="p">).</span><span class="n">IPAddress</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$ip</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$result</span><span class="p">.</span><span class="n">Step</span> <span class="p">=</span> <span class="s1">'FAIL: name'</span><span class="p">;</span> <span class="nv">$result</span><span class="p">.</span><span class="n">Detail</span> <span class="p">=</span> <span class="s2">"$server doesn't resolve"</span><span class="p">;</span> <span class="no">[pscustomobject]</span><span class="nv">$result</span><span class="p">;</span> <span class="k">continue</span> <span class="p">}</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-NetConnection</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-Port</span> <span class="nv">$Port</span><span class="p">).</span><span class="n">TcpTestSucceeded</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$result</span><span class="p">.</span><span class="n">Step</span> <span class="p">=</span> <span class="s1">'FAIL: network'</span><span class="p">;</span> <span class="nv">$result</span><span class="p">.</span><span class="n">Detail</span> <span class="p">=</span> <span class="s2">"$ip port $Port doesn't answer"</span><span class="p">;</span> <span class="no">[pscustomobject]</span><span class="nv">$result</span><span class="p">;</span> <span class="k">continue</span>
+    <span class="p">}</span>
+
+    <span class="c"># A named instance's services are MSSQL$&lt;name&gt; and SQLAgent$&lt;name&gt;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$instance</span> <span class="o">-like</span> <span class="s1">'*\*'</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$name</span> <span class="p">=</span> <span class="nv">$instance</span><span class="p">.</span><span class="n">Split</span><span class="p">(</span><span class="s1">'\'</span><span class="p">)[</span><span class="n">1</span><span class="p">];</span> <span class="nv">$svc</span> <span class="p">=</span> <span class="s2">"MSSQL</span><span class="se">`$</span><span class="s2">$name"</span><span class="p">;</span> <span class="nv">$agentSvc</span> <span class="p">=</span> <span class="s2">"SQLAgent</span><span class="se">`$</span><span class="s2">$name"</span> <span class="p">}</span>
+    <span class="k">else</span> <span class="p">{</span> <span class="nv">$svc</span> <span class="p">=</span> <span class="s1">'MSSQLSERVER'</span><span class="p">;</span> <span class="nv">$agentSvc</span> <span class="p">=</span> <span class="s1">'SQLSERVERAGENT'</span> <span class="p">}</span>
+    <span class="nv">$engine</span> <span class="p">=</span> <span class="nb">Get-Service</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-Name</span> <span class="nv">$svc</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+    <span class="nv">$agent</span> <span class="p">=</span> <span class="nb">Get-Service</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-Name</span> <span class="nv">$agentSvc</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$engine</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$result</span><span class="p">.</span><span class="n">Step</span> <span class="p">=</span> <span class="s1">'FAIL: service'</span><span class="p">;</span> <span class="nv">$result</span><span class="p">.</span><span class="n">Detail</span> <span class="p">=</span> <span class="s2">"no service $svc on $server"</span><span class="p">;</span> <span class="no">[pscustomobject]</span><span class="nv">$result</span><span class="p">;</span> <span class="k">continue</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$engine</span><span class="p">.</span><span class="n">Status</span> <span class="o">-ne</span> <span class="s1">'Running'</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$result</span><span class="p">.</span><span class="n">Step</span> <span class="p">=</span> <span class="s1">'FAIL: service'</span><span class="p">;</span> <span class="nv">$result</span><span class="p">.</span><span class="n">Detail</span> <span class="p">=</span> <span class="s2">"$svc is </span><span class="p">$(</span><span class="nv">$engine</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span><span class="s2">"</span><span class="p">;</span> <span class="no">[pscustomobject]</span><span class="nv">$result</span><span class="p">;</span> <span class="k">continue</span> <span class="p">}</span>
+
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="nv">$facts</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$instance</span> <span class="n">-Query</span> <span class="s2">"SELECT SERVERPROPERTY('ProductVersion') AS Version, SERVERPROPERTY('ProductUpdateLevel') AS UpdateLevel, SERVERPROPERTY('Edition') AS Edition, SERVERPROPERTY('ErrorLogFileName') AS ErrorLog"</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+    <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span> <span class="nv">$result</span><span class="p">.</span><span class="n">Step</span> <span class="p">=</span> <span class="s1">'FAIL: login'</span><span class="p">;</span> <span class="nv">$result</span><span class="p">.</span><span class="n">Detail</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">;</span> <span class="no">[pscustomobject]</span><span class="nv">$result</span><span class="p">;</span> <span class="k">continue</span> <span class="p">}</span>
+
+    <span class="nv">$result</span><span class="p">.</span><span class="n">Step</span> <span class="p">=</span> <span class="s1">'OK'</span>
+    <span class="nv">$result</span><span class="p">.</span><span class="n">Detail</span> <span class="p">=</span> <span class="s2">"$ip, </span><span class="p">$(</span><span class="nv">$facts</span><span class="p">.</span><span class="n">Version</span><span class="p">)</span><span class="s2"> </span><span class="p">$(</span><span class="nv">$facts</span><span class="p">.</span><span class="n">UpdateLevel</span><span class="p">)</span><span class="s2">, </span><span class="p">$(</span><span class="nv">$facts</span><span class="p">.</span><span class="n">Edition</span><span class="p">)</span><span class="s2">, Agent </span><span class="p">$(</span><span class="nv">$agent</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span><span class="s2">, log </span><span class="p">$(</span><span class="nv">$facts</span><span class="p">.</span><span class="n">ErrorLog</span><span class="p">)</span><span class="s2">"</span>
+    <span class="no">[pscustomobject]</span><span class="nv">$result</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-01.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Check the three SQL services on LAB-SQL01. Which one is disabled, and does it matter for a default instance?</li>
+<li>Resolve the name and test port 1433. What address does LAB-SQL01 have?</li>
+<li>Log in with <code>SELECT 1</code>, and check the server's name.</li>
+<li>Find the version, update level, edition and error log path.</li>
+<li>List the database files. Which drive holds the data, which holds the logs, and which database has the biggest log file?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-01-Get-SqlFacts.ps1</code>). Then run it for <code>LAB-SQL01</code>, <code>LAB-SQL1</code> (a typo) and <code>LAB-SQL01\REPORTS</code> (an instance that doesn't exist). Which step does each stop at?</li>
+<li>Write the opening facts for a SQL ticket on LAB-SQL01, from the script's output.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the service name of a default SQL Server instance, and of a named instance called REPORTS?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>MSSQLSERVER for the default instance, and MSSQL$REPORTS for the named one.</p>
+</details>
+</li>
+<li>
+<p>Why change a SQL service account in Configuration Manager instead of the Services console?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Configuration Manager also gives the new account the rights SQL Server needs (folders, registry, permissions); the Services console doesn't.</p>
+</details>
+</li>
+<li>
+<p>Which query lists every database's files and where they are?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>SELECT ... FROM sys.master_files.</p>
+</details>
+</li>
+<li>
+<p>In what order do you check "the database is down"?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Name, network, service, login, database, then the logs.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sql-troubleshooting/day-01-Get-SqlFacts.ps1" download>Download this lesson&rsquo;s example script (day-01-Get-SqlFacts.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-01-Get-SqlFacts.ps1": "<#\n    SQL Day 1 example: the facts about a SQL Server, checked from outside in.\n\n    For each instance: does the name resolve, does the port answer, are the\n    services running, can we log in, and the version, edition and error log\n    path. Stops at the first step that fails and says which one, because the\n    later steps can't work without it.\n#>\nparam(\n    [string[]]$ServerInstance = @('LAB-SQL01'),\n\n    [int]$Port = 1433\n)\n\nforeach ($instance in $ServerInstance) {\n    $server = $instance.Split('\\')[0]\n    $result = [ordered]@{ Instance = $instance; Step = ''; Detail = '' }\n\n    $ip = (Resolve-DnsName -Name $server -ErrorAction SilentlyContinue).IPAddress\n    if (-not $ip) { $result.Step = 'FAIL: name'; $result.Detail = \"$server doesn't resolve\"; [pscustomobject]$result; continue }\n\n    if (-not (Test-NetConnection -ComputerName $server -Port $Port).TcpTestSucceeded) {\n        $result.Step = 'FAIL: network'; $result.Detail = \"$ip port $Port doesn't answer\"; [pscustomobject]$result; continue\n    }\n\n    # A named instance's services are MSSQL$<name> and SQLAgent$<name>\n    if ($instance -like '*\\*') { $name = $instance.Split('\\')[1]; $svc = \"MSSQL`$$name\"; $agentSvc = \"SQLAgent`$$name\" }\n    else { $svc = 'MSSQLSERVER'; $agentSvc = 'SQLSERVERAGENT' }\n    $engine = Get-Service -ComputerName $server -Name $svc -ErrorAction SilentlyContinue\n    $agent = Get-Service -ComputerName $server -Name $agentSvc -ErrorAction SilentlyContinue\n    if (-not $engine) { $result.Step = 'FAIL: service'; $result.Detail = \"no service $svc on $server\"; [pscustomobject]$result; continue }\n    if ($engine.Status -ne 'Running') { $result.Step = 'FAIL: service'; $result.Detail = \"$svc is $($engine.Status)\"; [pscustomobject]$result; continue }\n\n    try {\n        $facts = Invoke-Sqlcmd -ServerInstance $instance -Query \"SELECT SERVERPROPERTY('ProductVersion') AS Version, SERVERPROPERTY('ProductUpdateLevel') AS UpdateLevel, SERVERPROPERTY('Edition') AS Edition, SERVERPROPERTY('ErrorLogFileName') AS ErrorLog\" -ErrorAction Stop\n    }\n    catch { $result.Step = 'FAIL: login'; $result.Detail = $_.Exception.Message; [pscustomobject]$result; continue }\n\n    $result.Step = 'OK'\n    $result.Detail = \"$ip, $($facts.Version) $($facts.UpdateLevel), $($facts.Edition), Agent $($agent.Status), log $($facts.ErrorLog)\"\n    [pscustomobject]$result\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="index.html"><small>&larr; Back</small>Course overview</a><a class="next" href="day-02.html"><small>Next &rarr;</small>Day 2: Reading the logs</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

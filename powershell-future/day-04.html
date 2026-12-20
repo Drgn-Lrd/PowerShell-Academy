@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 4: Windows Terminal and VS Code · PowerShell Academy</title>
+<meta name="description" content="Session 4: Windows Terminal and VS Code">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>PowerShell 7 course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Windows PowerShell and PowerShell 7</a></li><li><a href="day-02.html"><span class="day">2</span>What changes for your scripts</a></li><li><a href="day-03.html"><span class="day">3</span>New language features</a></li><li><a href="day-04.html" class="current" aria-current="page"><span class="day">4</span>Windows Terminal and VS Code</a></li><li><a href="day-05.html"><span class="day">5</span>Remoting over SSH and cross-platform</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Secrets, modules and the gallery</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Automation beyond scripts</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>AI and the shell</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Planning the move</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Keeping up</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">PowerShell 7</a> &rsaquo; Session 4</div>
+<h1 id="session-4-windows-terminal-and-vs-code">Session 4: Windows Terminal and VS Code</h1>
+<p><strong>Goal:</strong> set up the tools that replace the ISE for PowerShell 7: Windows Terminal for working at the prompt, and VS Code with the PowerShell extension for writing and debugging scripts, with the ISE keys you already know.</p>
+<p><strong>Time:</strong> about 40 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-ise-isnt-going-away-but-it-isnt-coming-along">The ISE isn't going away, but it isn't coming along</h3>
+<p>The PowerShell ISE is still part of Windows and still works for Windows PowerShell 5.1. It doesn't support PowerShell 7 and won't get new features. So as scripts move to 7, the editor moves too. You can keep using the ISE for 5.1 scripts while you learn the new tools.</p>
+<h3 id="windows-terminal">Windows Terminal</h3>
+<p>Windows Terminal is a host for shells: one window with tabs and split panes, each running whatever you like.</p>
+<ul>
+<li><strong>Profiles:</strong> one per shell: Windows PowerShell, PowerShell 7, Command Prompt, and SSH sessions you set up. PowerShell 7 adds its own profile when it's installed.</li>
+<li><strong>Tabs and panes:</strong> <code>Ctrl+Shift+T</code> opens a tab; <code>Alt+Shift+Plus</code> and <code>Alt+Shift+Minus</code> split the pane; <code>Alt+Arrow</code> moves between panes. Two servers side by side, or a log and a prompt.</li>
+<li><strong>Default profile:</strong> Settings &gt; Startup picks which shell opens first. Set it to the one you use most.</li>
+<li><strong>Run as administrator:</strong> right-click a profile in the drop-down, or set a profile to always run elevated, and give it a different color so you can always tell which window is elevated.</li>
+</ul>
+<p>Windows Terminal is the default terminal on current Windows desktops. On servers it often isn't installed; get it through the approved software process like anything else.</p>
+<h3 id="vs-code-and-the-powershell-extension">VS Code and the PowerShell extension</h3>
+<p>Visual Studio Code is a free code editor; the <strong>PowerShell extension</strong> from Microsoft turns it into the successor to the ISE. It works with Windows PowerShell 5.1 and PowerShell 7, and you choose which one runs your script.</p>
+<table>
+<thead>
+<tr>
+<th>In the ISE</th>
+<th>In VS Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Script pane and console</td>
+<td>Editor and the <strong>PowerShell Extension</strong> terminal</td>
+</tr>
+<tr>
+<td>F5: run script</td>
+<td>F5: run (or debug) script</td>
+</tr>
+<tr>
+<td>F8: run selection</td>
+<td>F8: run selection</td>
+</tr>
+<tr>
+<td>F9: toggle breakpoint</td>
+<td>F9: toggle breakpoint</td>
+</tr>
+<tr>
+<td>F10 / F11: step over / into</td>
+<td>F10 / F11: step over / into</td>
+</tr>
+<tr>
+<td>Show-Command, IntelliSense</td>
+<td>IntelliSense, plus parameter hints and help on hover</td>
+</tr>
+<tr>
+<td>Nothing like it</td>
+<td>PSScriptAnalyzer warnings as you type, formatting (<code>Shift+Alt+F</code>), Git, search across files</td>
+</tr>
+</tbody>
+</table>
+<p>Two settings make it feel familiar:</p>
+<ul>
+<li><strong>ISE Mode:</strong> press <code>Ctrl+Shift+P</code>, type <em>ISE Mode</em>, and choose <em>PowerShell: Enable ISE Mode</em>. It sets the keys, layout and colors close to the ISE.</li>
+<li><strong>Session picker:</strong> click the PowerShell version shown in the status bar at the bottom (or run <em>PowerShell: Show Session Menu</em>) to switch between Windows PowerShell 5.1 and PowerShell 7 for this window.</li>
+</ul>
+<h3 id="debugging">Debugging</h3>
+<p>The debugger is the biggest reason to switch, and it's more than the ISE had:</p>
+<ul>
+<li><strong>Breakpoints:</strong> click left of a line number or press F9. Right-click one to make it conditional, like "stop only when <code>$server -eq 'LAB-WEB02'</code>".</li>
+<li><strong>Variables pane:</strong> every variable and its value while stopped, with objects you can open up.</li>
+<li><strong>Watch:</strong> an expression you want to see at every step, like <code>$results.Count</code>.</li>
+<li><strong>Debug console:</strong> run any command in the script's current state while stopped.</li>
+</ul>
+<h3 id="analyzer-and-formatting">Analyzer and formatting</h3>
+<p>The extension runs PSScriptAnalyzer as you type: it underlines aliases in scripts, unused variables, <code>Write-Host</code> where output belongs, and commands that don't exist. Treat the warnings like a reviewer's comments. <code>Shift+Alt+F</code> formats the file to one consistent style, which makes reviews of real changes easier.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>VS Code extensions are code that runs with your account. Install only approved extensions, from the approved source (on a closed network, usually as an offline <code>.vsix</code> file). Don't turn on Settings Sync or sign in with a personal account on a government network unless it's allowed, and never open scripts with secrets in them in an AI extension (the AI course says why).</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>VS Code's search across files (<code>Ctrl+Shift+F</code>) makes it easy to find every script that names a server. When a server is renamed or retired, search for its exact name, not just the group it was in.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The lab console here is a simulated 5.1 prompt, so this session's practice is on your own machine. What you can check here: which host you're in, which is what VS Code's session picker changes.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$Host</span><span class="p">.</span><span class="n">Name</span>
+<span class="nv">$PSVersionTable</span><span class="p">.</span><span class="n">PSVersion</span>
+</code></pre></div>
+<p>In the ISE <code>$Host.Name</code> says <code>Windows PowerShell ISE Host</code>; in VS Code's PowerShell terminal it says <code>Visual Studio Code Host</code>; in Windows Terminal or a plain console it's <code>ConsoleHost</code>. A script that relies on the ISE (its <code>$psISE</code> object, say) should check first:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">if</span> <span class="p">(</span><span class="nv">$Host</span><span class="p">.</span><span class="n">Name</span> <span class="o">-eq</span> <span class="s1">'Windows PowerShell ISE Host'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'In the ISE'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Not in the ISE'</span> <span class="p">}</span>
+</code></pre></div>
+<h2 id="exercise">Exercise</h2>
+<p>On your lab VM:</p>
+<ol>
+<li>In Windows Terminal, open a Windows PowerShell tab and a PowerShell 7 tab, then split one tab into two panes. Set your default profile.</li>
+<li>Install VS Code and the PowerShell extension through the approved process. Turn on ISE Mode.</li>
+<li>Open one of the course's example scripts. Switch the session between 5.1 and 7 with the session picker, and run it in each with F5.</li>
+<li>Set a breakpoint inside a loop, run with F5, and step through with F10. Look at the Variables pane, add a Watch, and run a command in the debug console while stopped.</li>
+<li>Make the breakpoint conditional so it stops only for one server name.</li>
+<li>Read every PSScriptAnalyzer warning in the script. Fix one, and write down one you'd leave and why.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Does the ISE support PowerShell 7?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No. It still works for Windows PowerShell 5.1, but not PowerShell 7.</p>
+</details>
+</li>
+<li>
+<p>How do you make VS Code behave like the ISE?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Ctrl+Shift+P, then PowerShell: Enable ISE Mode.</p>
+</details>
+</li>
+<li>
+<p>How do you choose between 5.1 and 7 for a script in VS Code?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>With the session picker: the PowerShell version in the status bar, or PowerShell: Show Session Menu.</p>
+</details>
+</li>
+<li>
+<p>What does a conditional breakpoint do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It stops only when its condition is true, like one particular server in a loop.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-03.html"><small>&larr; Previous</small>Session 3: New language features</a><a class="next" href="day-05.html"><small>Next &rarr;</small>Session 5: Remoting over SSH and cross-platform</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 13: False positives and accepted risk · PowerShell Academy</title>
+<meta name="description" content="Day 13: False positives and accepted risk">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-13.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>ACAS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html" class="current" aria-current="page"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html"><span class="day">15</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">ACAS</a> &rsaquo; Day 13</div>
+<h1 id="day-13-false-positives-and-accepted-risk">Day 13: False positives and accepted risk</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-13.html">Start the Day 13 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> tell a false positive from a leftover and from a real finding you can't fix yet, gather the evidence for each, and use the right process: fix, recast, or accept risk.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 35 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="its-a-false-positive">"It's a false positive"</h3>
+<p>People say it about findings they don't want to fix. Sometimes they're right. More often the finding is one of these:</p>
+<table>
+<thead>
+<tr>
+<th>What it really is</th>
+<th>Example</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Real, fixable</strong></td>
+<td>An old program really is installed.</td>
+<td>Fix it.</td>
+</tr>
+<tr>
+<td><strong>A leftover</strong></td>
+<td>The program was removed, but its registry entry wasn't, and the plugin reads the version from there.</td>
+<td>Clean up the leftover (that's a fix), and re-scan.</td>
+</tr>
+<tr>
+<td><strong>Real, can't fix yet</strong></td>
+<td>A vendor app needs the old component until its next release.</td>
+<td>Accept the risk, for a limited time, with approval and a plan (a POA&amp;M, Day 14).</td>
+</tr>
+<tr>
+<td><strong>A true false positive</strong></td>
+<td>The plugin's detection is wrong for this server, and you can show why.</td>
+<td>Ask for a recast or false-positive rule, with the evidence.</td>
+</tr>
+</tbody>
+</table>
+<p>The plugin output is where you start every time (Day 8): what did the scanner see, where, and how did it decide?</p>
+<h3 id="evidence">Evidence</h3>
+<p>"It's not installed" isn't evidence. These are:</p>
+<ul>
+<li>The <strong>path in the plugin output</strong> doesn't exist on the server (<code>Test-Path</code>).</li>
+<li>The <strong>version</strong> the plugin reports differs from the real file's version, and you show both.</li>
+<li>The <strong>service on that port</strong> is something else, and you show what answers.</li>
+<li>The vendor's statement that this build has the fix, with a link to it.</li>
+</ul>
+<p>Paste it as text in the ticket, with the commands you ran.</p>
+<h3 id="recast-and-accept-risk">Recast and accept risk</h3>
+<p>Tenable.sc has two kinds of rule:</p>
+<ul>
+<li>A <strong>recast risk rule</strong> changes a finding's severity for a host (or many), for example to Info for a false positive.</li>
+<li>An <strong>accept risk rule</strong> hides a finding from the usual views, for a host and port, until a date.</li>
+</ul>
+<p>Both need a reason in the comments, both should expire, and in most organizations both need approval from the people responsible for the system's security (the ISSO or ISSM), often outside ACAS. Your role may not be allowed to create them at all; then you send the request, with the evidence, to whoever can.</p>
+<p>A rule never fixes anything. It records a decision. An accepted risk with no end date and no plan is just a hidden finding.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Accepting the risk of a finding for a time:</p>
+<ul>
+<li><strong>Click:</strong> select the finding in the Vulnerability Detail List and choose <strong>Accept Risk</strong>, with the host, port, comments and expiration. Or ask whoever can.</li>
+<li><strong>Command:</strong> <code>POST /rest/acceptRiskRule</code> with the plugin, host, port, comments and <code>expires</code>.</li>
+<li><strong>At scale:</strong> the same request built by a script from a list of hosts, so every host gets the same reason and end date, after one approval.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For a false positive or leftover: the plugin output, your evidence (commands and results), and the fix or rule. For accepted risk: who approved it, why it can't be fixed now, what reduces the risk meanwhile, the end date, and the plan (POA&amp;M). The rule's ID goes in the ticket, and the ticket number in the rule's comments.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Rules are per host and port. An approval for LAB-SQL01 port 1433 says nothing about any other server; check the rule names exactly what was approved.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Never accept risk or recast a finding just to make a report or a dashboard look better. Assessors read the rules, their reasons and their dates. When a rule expires, the finding comes back: that's the point.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>LAB-SQL01's LabReader finding. What did the scanner see?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
+<span class="p">(</span><span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'900301'</span> <span class="p">}).</span><span class="n">pluginText</span>
+</code></pre></div>
+<p>Check the evidence on the server: is the program there?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="s1">'C:\Program Files\LabReader'</span>
+    <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="n">DisplayName</span> <span class="o">-like</span> <span class="s1">'LabReader*'</span> <span class="p">|</span>
+        <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">DisplayName</span><span class="p">,</span> <span class="n">DisplayVersion</span><span class="p">,</span> <span class="n">InstallLocation</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The folder is gone but the uninstall entry is still there: a leftover. Remove the entry (preview first), and re-scan:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nb">Remove-Item</span> <span class="n">-Path</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\LabReader'</span> <span class="n">-WhatIf</span>
+<span class="p">}</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nb">Remove-Item</span> <span class="n">-Path</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\LabReader'</span>
+<span class="p">}</span>
+<span class="nv">$rescan</span> <span class="p">=</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">07-Start-HostRescan</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span>
+<span class="nb">Get-AcasVuln</span> <span class="n">-ScanResultId</span> <span class="nv">$rescan</span><span class="p">.</span><span class="n">ScanResult</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">severity</span> <span class="p">=</span> <span class="s1">'2,3,4'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">pluginID</span><span class="p">,</span> <span class="n">pluginName</span>
+</code></pre></div>
+<p>The self-signed certificate on SQL Server's port 1433 is real: SQL Server makes its own certificate when it hasn't been given one. Say the fix (a certificate from your CA) waits for the database team's next window, and the system owner approves accepting it until then. The request:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$rule</span> <span class="p">=</span> <span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="n">acceptRiskRule</span> <span class="n">-Method</span> <span class="n">POST</span> <span class="n">-Body</span> <span class="p">@{</span>
+    <span class="n">repositories</span> <span class="p">=</span> <span class="p">@(</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="s1">'1'</span> <span class="p">}</span> <span class="p">)</span>
+    <span class="n">plugin</span>       <span class="p">=</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="s1">'57582'</span> <span class="p">}</span>
+    <span class="n">hostType</span>     <span class="p">=</span> <span class="s1">'ip'</span>
+    <span class="n">hostValue</span>    <span class="p">=</span> <span class="s1">'10.10.20.31'</span>
+    <span class="n">port</span>         <span class="p">=</span> <span class="s1">'1433'</span>
+    <span class="n">protocol</span>     <span class="p">=</span> <span class="s1">'6'</span>
+    <span class="n">comments</span>     <span class="p">=</span> <span class="s1">'Ticket 120. SQL Server self-signed cert on LAB-SQL01:1433; CA cert install planned for the Jan 9 window. Approved by the ISSO (lab).'</span>
+    <span class="n">expires</span>      <span class="p">=</span> <span class="no">[DateTimeOffset]</span><span class="p">::</span><span class="n">Now</span><span class="p">.</span><span class="n">AddDays</span><span class="p">(</span><span class="n">30</span><span class="p">).</span><span class="n">ToUnixTimeSeconds</span><span class="p">()</span>
+<span class="p">}</span>
+<span class="nv">$rule</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">hostValue</span><span class="p">,</span> <span class="n">port</span><span class="p">,</span> <span class="n">comments</span>
+</code></pre></div>
+<p>It's gone from the usual view for that address, and listed with the accepted ones. (The copy at LAB-SQL01's old address, 10.10.20.23, is old data from before the rebuild, Day 3.)</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">@(</span><span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'57582'</span><span class="p">;</span> <span class="n">ip</span> <span class="p">=</span> <span class="s1">'10.10.20.31'</span> <span class="p">}).</span><span class="n">Count</span>
+<span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'57582'</span><span class="p">;</span> <span class="n">acceptRiskStatus</span> <span class="p">=</span> <span class="s1">'accepted'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">ip</span><span class="p">,</span> <span class="n">port</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    ACAS Day 13 example: build a risk acceptance request with its evidence.</span>
+
+<span class="cm">    Shows the finding and its plugin output, and writes the request text for</span>
+<span class="cm">    the ticket. With -Submit it also creates the accept risk rule (if your</span>
+<span class="cm">    role allows it), after asking: preview with -WhatIf first.</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$PluginId</span><span class="p">,</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$ComputerName</span><span class="p">,</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Port</span><span class="p">,</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Reason</span><span class="p">,</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Ticket</span><span class="p">,</span>
+
+    <span class="c"># Risk is accepted for a limited time only</span>
+    <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">180</span><span class="p">)]</span>
+    <span class="no">[int]</span><span class="nv">$Days</span> <span class="p">=</span> <span class="n">30</span><span class="p">,</span>
+
+    <span class="no">[switch]</span><span class="nv">$Submit</span>
+<span class="p">)</span>
+
+<span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
+
+<span class="nv">$ip</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Resolve-DnsName</span> <span class="n">-Name</span> <span class="nv">$ComputerName</span><span class="p">).</span><span class="n">IPAddress</span>
+<span class="nv">$finding</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="nv">$PluginId</span><span class="p">;</span> <span class="n">ip</span> <span class="p">=</span> <span class="nv">$ip</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">port</span> <span class="o">-eq</span> <span class="nv">$Port</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$finding</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"Plugin $PluginId isn't open on $ComputerName ($ip) port $Port."</span> <span class="p">}</span>
+
+<span class="nv">$until</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(</span><span class="nv">$Days</span><span class="p">)</span>
+<span class="sh">@"</span>
+<span class="sh">Risk acceptance request (ticket $Ticket)</span>
+<span class="sh">Server:   $ComputerName ($ip), port $Port</span>
+<span class="sh">Finding:  $PluginId </span><span class="p">$(</span><span class="nv">$finding</span><span class="p">.</span><span class="n">pluginName</span><span class="p">)</span><span class="sh">, </span><span class="p">$(</span><span class="nv">$finding</span><span class="p">.</span><span class="n">severity</span><span class="p">.</span><span class="n">name</span><span class="p">)</span>
+<span class="sh">Reason:   $Reason</span>
+<span class="sh">Until:    </span><span class="p">$(</span><span class="nv">$until</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'yyyy-MM-dd'</span><span class="p">))</span>
+<span class="sh">Evidence (plugin output):</span>
+<span class="p">$(</span><span class="nv">$finding</span><span class="p">.</span><span class="n">pluginText</span><span class="p">)</span>
+<span class="sh">"@</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$Submit</span> <span class="o">-and</span> <span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="s2">"$ComputerName port $Port, plugin $PluginId"</span><span class="p">,</span> <span class="s1">'Create accept risk rule'</span><span class="p">))</span> <span class="p">{</span>
+    <span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="n">acceptRiskRule</span> <span class="n">-Method</span> <span class="n">POST</span> <span class="n">-Body</span> <span class="p">@{</span>
+        <span class="n">repositories</span> <span class="p">=</span> <span class="p">@(</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="s1">'1'</span> <span class="p">}</span> <span class="p">)</span>
+        <span class="n">plugin</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="nv">$PluginId</span> <span class="p">};</span> <span class="n">hostType</span> <span class="p">=</span> <span class="s1">'ip'</span><span class="p">;</span> <span class="n">hostValue</span> <span class="p">=</span> <span class="nv">$ip</span><span class="p">;</span> <span class="n">port</span> <span class="p">=</span> <span class="nv">$Port</span><span class="p">;</span> <span class="n">protocol</span> <span class="p">=</span> <span class="s1">'6'</span>
+        <span class="n">comments</span> <span class="p">=</span> <span class="s2">"Ticket $Ticket. $Reason"</span>
+        <span class="n">expires</span> <span class="p">=</span> <span class="no">[DateTimeOffset]</span><span class="p">::</span><span class="n">Now</span><span class="p">.</span><span class="n">AddDays</span><span class="p">(</span><span class="nv">$Days</span><span class="p">).</span><span class="n">ToUnixTimeSeconds</span><span class="p">()</span>
+    <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">hostValue</span><span class="p">,</span> <span class="n">port</span><span class="p">,</span> <span class="n">expires</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-13.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Read plugin 900301's output on LAB-SQL01. Where did the scanner get the version?</li>
+<li>Check the server: is the program there? Is its uninstall entry?</li>
+<li>Decide: false positive, leftover, real-fixable or can't-fix-yet? Write your evidence as you would in the ticket.</li>
+<li>Clean up the leftover (preview first), re-scan LAB-SQL01, and check the finding is gone.</li>
+<li>Read plugin 57582 on LAB-SQL01. Why is it real, and what's the real fix?</li>
+<li>Run the example script to build the request: <code>C:\Lab\Scripts\day-13-New-RiskRequest.ps1 -PluginId 57582 -ComputerName LAB-SQL01 -Port 1433 -Reason 'CA certificate planned for the next window' -Ticket 120</code>. Then with <code>-Submit -WhatIf</code>, then <code>-Submit</code>.</li>
+<li>Check the finding is gone from the usual view and listed with the accepted ones. When will it come back?</li>
+<li>List what's still open on LAB-SQL01 after today, and what each one needs.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>The plugin reports a version from the registry, but the program's folder is gone. What is it, and what's the fix?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A leftover: the uninstall entry wasn't removed. The fix is to remove the leftover entry (with a ticket) and re-scan, not to call it a false positive.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between a recast rule and an accept risk rule?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A recast changes the finding's severity. An accept risk hides it from the usual views until a date. Both record a decision; neither fixes anything.</p>
+</details>
+</li>
+<li>
+<p>Name two kinds of evidence for a false positive.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any two: the path in the output doesn't exist; the real file version differs from the reported one; something else answers on that port; the vendor's statement that this build is fixed.</p>
+</details>
+</li>
+<li>
+<p>Why must an accepted risk have an end date?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So the decision is reviewed and the finding comes back if the plan slipped. Without one, it's just a hidden finding.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/acas/day-13-New-RiskRequest.ps1" download>Download this lesson&rsquo;s example script (day-13-New-RiskRequest.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-13-New-RiskRequest.ps1": "<#\n    ACAS Day 13 example: build a risk acceptance request with its evidence.\n\n    Shows the finding and its plugin output, and writes the request text for\n    the ticket. With -Submit it also creates the accept risk rule (if your\n    role allows it), after asking: preview with -WhatIf first.\n#>\n[CmdletBinding(SupportsShouldProcess)]\nparam(\n    [Parameter(Mandatory)][string]$PluginId,\n    [Parameter(Mandatory)][string]$ComputerName,\n    [Parameter(Mandatory)][string]$Port,\n    [Parameter(Mandatory)][string]$Reason,\n    [Parameter(Mandatory)][string]$Ticket,\n\n    # Risk is accepted for a limited time only\n    [ValidateRange(1, 180)]\n    [int]$Days = 30,\n\n    [switch]$Submit\n)\n\n. C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1\n\n$ip = (Resolve-DnsName -Name $ComputerName).IPAddress\n$finding = Get-AcasVuln -Filter @{ pluginID = $PluginId; ip = $ip } | Where-Object port -eq $Port | Select-Object -First 1\nif (-not $finding) { throw \"Plugin $PluginId isn't open on $ComputerName ($ip) port $Port.\" }\n\n$until = (Get-Date).AddDays($Days)\n@\"\nRisk acceptance request (ticket $Ticket)\nServer:   $ComputerName ($ip), port $Port\nFinding:  $PluginId $($finding.pluginName), $($finding.severity.name)\nReason:   $Reason\nUntil:    $($until.ToString('yyyy-MM-dd'))\nEvidence (plugin output):\n$($finding.pluginText)\n\"@\n\nif ($Submit -and $PSCmdlet.ShouldProcess(\"$ComputerName port $Port, plugin $PluginId\", 'Create accept risk rule')) {\n    Invoke-AcasApi -Path acceptRiskRule -Method POST -Body @{\n        repositories = @( @{ id = '1' } )\n        plugin = @{ id = $PluginId }; hostType = 'ip'; hostValue = $ip; port = $Port; protocol = '6'\n        comments = \"Ticket $Ticket. $Reason\"\n        expires = [DateTimeOffset]::Now.AddDays($Days).ToUnixTimeSeconds()\n    } | Select-Object -Property id, hostValue, port, expires\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-12.html"><small>&larr; Previous</small>Day 12: Fix, re-scan, verify</a><a class="next" href="day-14.html"><small>Next &rarr;</small>Day 14: Reports, dashboards and POA&amp;Ms</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

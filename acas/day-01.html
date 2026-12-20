@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1: What ACAS is and what it isn&#x27;t · PowerShell Academy</title>
+<meta name="description" content="Day 1: What ACAS is and what it isn&#x27;t">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-01.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>ACAS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html" class="current" aria-current="page"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html"><span class="day">15</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">ACAS</a> &rsaquo; Day 1</div>
+<h1 id="day-1-what-acas-is-and-what-it-isnt">Day 1: What ACAS is and what it isn't</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-01.html">Start the Day 1 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> know the parts of ACAS and who runs each, what a scan can and can't tell you, and connect to the lab Tenable.sc from PowerShell.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-parts">The parts</h3>
+<p>ACAS is a set of Tenable products put together for DoD networks:</p>
+<ul>
+<li><strong>Tenable.sc</strong> (it used to be called SecurityCenter) is the web console. You plan scans there, and every scan result lands there. It keeps results in <strong>repositories</strong>, and your <strong>role</strong> and <strong>group</strong> decide which repositories and servers you can see.</li>
+<li><strong>Nessus scanners</strong> do the work. Tenable.sc tells a scanner what to scan and how; the scanner connects to each server, runs its checks (called <strong>plugins</strong>) and sends the results back.</li>
+<li><strong>Nessus Network Monitor</strong> (it used to be called the Passive Vulnerability Scanner) listens to network traffic and reports what it sees without touching the servers.</li>
+</ul>
+<p>In most organizations a small team administers ACAS: the servers, the scanners, the plugin updates, the users and roles. Everyone else <strong>uses</strong> it. This course is about using it.</p>
+<h3 id="what-a-scan-finds-and-what-it-doesnt">What a scan finds, and what it doesn't</h3>
+<p>A scan compares what it can see on a server with a very large list of known problems. It finds:</p>
+<ul>
+<li><strong>Missing patches</strong> and old software versions with known flaws.</li>
+<li><strong>Weak settings</strong> you can see over the network, like old TLS versions or weak ciphers.</li>
+<li><strong>Compliance failures</strong> when you scan against a security benchmark, like a STIG.</li>
+</ul>
+<p>It doesn't find everything. It can't see what it isn't allowed to log in to, it doesn't know your application's business logic, and it reports what it detected, which can be wrong (Day 13). A clean scan of a server it couldn't log in to proves very little (Day 6).</p>
+<h3 id="two-kinds-of-scan">Two kinds of scan</h3>
+<ul>
+<li>A <strong>vulnerability scan</strong> looks for known flaws and missing patches.</li>
+<li>A <strong>compliance scan</strong> checks settings against a benchmark, such as a DISA STIG, using an <strong>audit file</strong>. It answers "is this server configured the way the standard says?" rather than "is it missing patches?"</li>
+</ul>
+<p>You'll run both. They're separate scans with separate policies.</p>
+<h3 id="why-the-scan-is-what-counts">Why the scan is what counts</h3>
+<p>Your patching tool may say a server is up to date. An assessor will still ask for the scan. The scan checks the server itself, from outside your patch process, with the same rules for every server. If the scan and your patch tool disagree, the scan is the one you have to explain.</p>
+<p>That's also why scope matters so much: a server that isn't in the scan isn't counted, and "we patched everything" means nothing for a server nobody scanned.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Seeing what ACAS knows about your servers:</p>
+<ul>
+<li><strong>Click:</strong> sign in to Tenable.sc, open <strong>Scans &gt; Scan Results</strong> and <strong>Analysis &gt; Vulnerabilities</strong>.</li>
+<li><strong>Command:</strong> ask the Tenable.sc REST API with <code>Invoke-RestMethod</code>, using your API keys.</li>
+<li><strong>At scale:</strong> a script that asks the API about every server on your list, the same way every time, and saves the answer for the ticket.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>From today on, a ticket about a finding names the <strong>scan result ID</strong>, the <strong>plugin ID</strong> and the <strong>server name</strong>. "ACAS says WEB02 has a problem" can't be checked. "Scan result 1205, plugin 42873, LAB-WEB02 port 443" can.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>ACAS reports by IP address and DNS name. Your tickets should still name each server exactly. Write both when you can: <code>LAB-WEB02 (10.10.20.22)</code>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Scan results are a map of every weakness on your network. Treat exports and screenshots as sensitive: keep them in the ticket system and approved shares, never in email to people who don't need them, and never in an AI tool. Your API keys are as powerful as your password: they stay in the vault.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The lab's notes on how to reach the lab Tenable.sc:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">ACAS</span><span class="p">\</span><span class="n">README</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<p>The API wants your keys in an <code>x-apikey</code> header. Read them from the vault into a header just before the call:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$headers</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'x-apikey'</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabAcasApiKey</span> <span class="n">-AsPlainText</span><span class="p">)</span> <span class="p">}</span>
+<span class="nv">$me</span> <span class="p">=</span> <span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'https://lab-acas/rest/currentUser'</span> <span class="n">-Headers</span> <span class="nv">$headers</span>
+<span class="nv">$me</span>
+</code></pre></div>
+<p>Every Tenable.sc answer has the same wrapper: <code>type</code>, <code>response</code>, <code>error_code</code>, <code>error_msg</code>, <code>warnings</code> and <code>timestamp</code>. What you want is inside <code>response</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$me</span><span class="p">.</span><span class="n">response</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">username</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="nb">group</span>
+<span class="nv">$me</span><span class="p">.</span><span class="n">response</span><span class="p">.</span><span class="n">role</span><span class="p">.</span><span class="n">name</span>
+</code></pre></div>
+<p>Which repositories can you see?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">(</span><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'https://lab-acas/rest/repository'</span> <span class="n">-Headers</span> <span class="nv">$headers</span><span class="p">).</span><span class="n">response</span>
+</code></pre></div>
+<p>And the newest scan results, with the fields you ask for:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$results</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'https://lab-acas/rest/scanResult?fields=name,status,startTime,scannedIPs'</span> <span class="n">-Headers</span> <span class="nv">$headers</span><span class="p">).</span><span class="n">response</span><span class="p">.</span><span class="n">usable</span>
+<span class="nv">$results</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">4</span>
+</code></pre></div>
+<p>Times come back as <strong>Unix time</strong>: seconds since January 1, 1970. Turn one into a date you can read:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="no">[DateTimeOffset]</span><span class="p">::</span><span class="n">FromUnixTimeSeconds</span><span class="p">(</span><span class="no">[int64]</span><span class="nv">$results</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="n">startTime</span><span class="p">).</span><span class="n">LocalDateTime</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    ACAS Day 1 example: who am I in Tenable.sc, and what was scanned lately?</span>
+
+<span class="cm">    Shows your account and role, then the newest scan results with readable</span>
+<span class="cm">    times, so you can see at a glance whether the weekly scan ran.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="c"># How many recent scan results to show</span>
+    <span class="no">[int]</span><span class="nv">$Last</span> <span class="p">=</span> <span class="n">5</span>
+<span class="p">)</span>
+
+<span class="c"># The keys come out of the vault just before they're used, and only into a header</span>
+<span class="nv">$headers</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'x-apikey'</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabAcasApiKey</span> <span class="n">-AsPlainText</span><span class="p">)</span> <span class="p">}</span>
+<span class="nv">$base</span> <span class="p">=</span> <span class="s1">'https://lab-acas/rest'</span>
+
+<span class="nv">$me</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s2">"$base/currentUser"</span> <span class="n">-Headers</span> <span class="nv">$headers</span><span class="p">).</span><span class="n">response</span>
+<span class="s2">"Signed in as </span><span class="p">$(</span><span class="nv">$me</span><span class="p">.</span><span class="n">username</span><span class="p">)</span><span class="s2">, role </span><span class="p">$(</span><span class="nv">$me</span><span class="p">.</span><span class="n">role</span><span class="p">.</span><span class="n">name</span><span class="p">)</span><span class="s2">, group </span><span class="p">$(</span><span class="nv">$me</span><span class="p">.</span><span class="n">group</span><span class="p">.</span><span class="n">name</span><span class="p">)</span><span class="s2">"</span>
+
+<span class="nv">$results</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s2">"$base/scanResult?fields=name,status,startTime,scannedIPs"</span> <span class="n">-Headers</span> <span class="nv">$headers</span><span class="p">).</span><span class="n">response</span><span class="p">.</span><span class="n">usable</span>
+
+<span class="nv">$results</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="nv">$Last</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span>
+        <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Started'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="no">[DateTimeOffset]</span><span class="p">::</span><span class="n">FromUnixTimeSeconds</span><span class="p">(</span><span class="no">[int64]</span><span class="nv">$_</span><span class="p">.</span><span class="n">startTime</span><span class="p">).</span><span class="n">LocalDateTime</span> <span class="p">}</span> <span class="p">},</span>
+        <span class="n">scannedIPs</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-01.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Read <code>C:\Lab\ACAS\README.txt</code>. Where is the API, and where are your keys?</li>
+<li>Connect to the API and show your user name, role and group.</li>
+<li>List the repositories you can see.</li>
+<li>List the newest scan results. Which scan ran most recently, and when?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-01-Get-AcasInfo.ps1</code>).</li>
+<li>Without the API: on your own organization's Tenable.sc (if you have an account), find the same things in the web console: your role on the user menu, and <strong>Scans &gt; Scan Results</strong>.</li>
+<li>Write down who administers ACAS where you work, and who to ask for an account, a role change or a new scan.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between Tenable.sc and a Nessus scanner?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Tenable.sc is the console that plans scans and keeps the results. A Nessus scanner does the scanning and reports back to Tenable.sc.</p>
+</details>
+</li>
+<li>
+<p>Why does an assessor trust the scan more than your patching tool?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The scan checks each server directly, independently of the patch process, with the same rules for every server.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between a vulnerability scan and a compliance scan?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A vulnerability scan looks for known flaws and missing patches. A compliance scan checks settings against a benchmark like a STIG, using an audit file.</p>
+</details>
+</li>
+<li>
+<p>What three things should a ticket about a finding always name?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The scan result ID, the plugin ID and the exact server name.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/acas/day-01-Get-AcasInfo.ps1" download>Download this lesson&rsquo;s example script (day-01-Get-AcasInfo.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-01-Get-AcasInfo.ps1": "<#\n    ACAS Day 1 example: who am I in Tenable.sc, and what was scanned lately?\n\n    Shows your account and role, then the newest scan results with readable\n    times, so you can see at a glance whether the weekly scan ran.\n#>\nparam(\n    # How many recent scan results to show\n    [int]$Last = 5\n)\n\n# The keys come out of the vault just before they're used, and only into a header\n$headers = @{ 'x-apikey' = (Get-Secret -Name LabAcasApiKey -AsPlainText) }\n$base = 'https://lab-acas/rest'\n\n$me = (Invoke-RestMethod -Uri \"$base/currentUser\" -Headers $headers).response\n\"Signed in as $($me.username), role $($me.role.name), group $($me.group.name)\"\n\n$results = (Invoke-RestMethod -Uri \"$base/scanResult?fields=name,status,startTime,scannedIPs\" -Headers $headers).response.usable\n\n$results |\n    Select-Object -First $Last -Property id, name, status,\n        @{ Name = 'Started'; Expression = { [DateTimeOffset]::FromUnixTimeSeconds([int64]$_.startTime).LocalDateTime } },\n        scannedIPs\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="index.html"><small>&larr; Back</small>Course overview</a><a class="next" href="day-02.html"><small>Next &rarr;</small>Day 2: Finding your way around Tenable.sc</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

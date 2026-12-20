@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3: App pools: identity, recycling and health · PowerShell Academy</title>
+<meta name="description" content="Day 3: App pools: identity, recycling and health">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-03.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>IIS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>How IIS handles a request</a></li><li><a href="day-02.html"><span class="day">2</span>applicationHost.config and web.config, in depth</a></li><li><a href="day-03.html" class="current" aria-current="page"><span class="day">3</span>App pools: identity, recycling and health</a></li><li><a href="day-04.html"><span class="day">4</span>Bindings, host names and SNI at scale</a></li><li><a href="day-05.html"><span class="day">5</span>HTTPS done properly</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Authentication and authorization</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Hardening IIS</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>URL Rewrite and ARR</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Deploying sites to many servers</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Logging and log analysis</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Failed Request Tracing and deeper troubleshooting</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>Performance</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Backup, restore and rebuild</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>IIS configuration as code</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">IIS</a> &rsaquo; Day 3</div>
+<h1 id="day-3-app-pools-identity-recycling-and-health">Day 3: App pools: identity, recycling and health</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-03.html">Start the Day 3 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> read and set the app pool settings that decide how an app runs, recycles and fails, and tune a pool for an app that must always be ready.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="what-an-app-pool-is">What an app pool is</h3>
+<p>An app pool is a group of one or more applications that share worker processes (<code>w3wp.exe</code>). Each pool runs separately, so a crash in one doesn't take down the others, and each has its own settings and its own identity.</p>
+<h3 id="identity">Identity</h3>
+<p>The <strong>identity</strong> is the account the worker process runs as, and so the account the app uses to read files, the registry and (with Windows authentication to a database) SQL Server.</p>
+<ul>
+<li><strong>ApplicationPoolIdentity</strong> (the default): a virtual account named <code>IIS AppPool\&lt;pool name&gt;</code>, made for this one pool. Give it rights on the site's folder and nothing else.</li>
+<li><strong>A domain account</strong> or a <strong>gMSA</strong> (group managed service account) when the app must reach other servers as itself, like a database on LAB-SQL01. A gMSA's password is managed by Active Directory; nobody types or stores it.</li>
+<li><strong>LocalSystem</strong>: almost never. It's an administrator of the server.</li>
+</ul>
+<h3 id="recycling">Recycling</h3>
+<p>Recycling starts a fresh worker process and lets the old one finish its requests. It clears memory leaks and stuck threads, but it also drops in-memory sessions and caches, and the next request waits while the app warms up. The settings, under <code>recycling.periodicRestart</code>:</p>
+<ul>
+<li><strong>time:</strong> recycle every so often. The default is 1,740 minutes (29 hours), so it drifts through the day; <code>00:00:00</code> turns it off.</li>
+<li><strong>schedule:</strong> recycle at fixed times, like 03:00, when nobody's using it. Usually better than a regular interval.</li>
+<li><strong>privateMemory</strong> and <strong>requests:</strong> recycle when memory or the number of requests passes a limit.</li>
+</ul>
+<h3 id="idle-time-out-and-start-mode">Idle time-out and start mode</h3>
+<ul>
+<li><strong>processModel.idleTimeout</strong> (default 20 minutes): stop the worker when nobody's used the app for that long. Saves memory on a busy server; makes the first user after a quiet spell wait.</li>
+<li><strong>startMode</strong> <code>OnDemand</code> (default) starts the worker at the first request; <code>AlwaysRunning</code> starts it when IIS starts. Together with idle time-out off and <strong>preload</strong> on the application, the app is ready before anyone asks.</li>
+</ul>
+<h3 id="rapid-fail-protection">Rapid-fail protection</h3>
+<p>If the worker crashes too many times in a short time (default: 5 crashes in 5 minutes), WAS <strong>stops the pool</strong> and logs event 5002. Every request then gets a 503 (Day 1). It's protecting the server from an app that's crash-looping; the fix is the crash, not turning the protection off. Find the cause (WAS events 5011, Application log errors), fix it, then start the pool.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Setting an app pool to always running, with a fixed nightly recycle:</p>
+<ul>
+<li><strong>Click:</strong> IIS Manager &gt; Application Pools &gt; the pool &gt; <strong>Advanced Settings</strong>: Start Mode, Idle Time-out, Regular Time Interval, Specific Times.</li>
+<li><strong>Command:</strong> <code>Set-ItemProperty IIS:\AppPools\&lt;pool&gt;</code> with <code>startMode</code>, <code>processModel.idleTimeout</code>, <code>recycling.periodicRestart.time</code> and <code>.schedule</code>.</li>
+<li><strong>At scale:</strong> the same settings from one data file applied to the pool on every server in the farm (Day 14 of this course builds that), and a check that reports any server that differs.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>The pool name, each server by name, each setting with its value before and after, and why (for example "users report the first page of the day is slow"). Then the evidence it worked: the settings read back on each server.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Load-balanced servers must have the same pool settings, or users get different behavior depending on which server answers. Read each server's settings by name and compare.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Clicking through Advanced Settings on several servers is where differences creep in. A script sets them the same everywhere, and a second one proves it.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Never run a pool as LocalSystem or a domain admin to "fix" a permissions error: give the pool's identity the one right it needs. And don't turn off rapid-fail protection to stop a pool being disabled; that just lets a broken app crash forever.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>LabAppPool's main settings on this server:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">name</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">startMode</span><span class="p">,</span> <span class="n">autoStart</span><span class="p">,</span> <span class="n">queueLength</span>
+<span class="p">(</span><span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span> <span class="n">-Name</span> <span class="n">processModel</span><span class="p">)</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">identityType</span><span class="p">,</span> <span class="n">idleTimeout</span>
+<span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span> <span class="n">-Name</span> <span class="n">recycling</span><span class="p">.</span><span class="n">periodicRestart</span><span class="p">.</span><span class="n">time</span>
+<span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span> <span class="n">-Name</span> <span class="n">failure</span>
+</code></pre></div>
+<p>Turn it into an always-ready pool: start with IIS, never idle out, and recycle at 3:00 AM instead of every 29 hours:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span> <span class="n">-Name</span> <span class="n">startMode</span> <span class="n">-Value</span> <span class="n">AlwaysRunning</span>
+<span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span> <span class="n">-Name</span> <span class="n">processModel</span><span class="p">.</span><span class="n">idleTimeout</span> <span class="n">-Value</span> <span class="s1">'00:00:00'</span>
+<span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span> <span class="n">-Name</span> <span class="n">recycling</span><span class="p">.</span><span class="n">periodicRestart</span><span class="p">.</span><span class="n">time</span> <span class="n">-Value</span> <span class="s1">'00:00:00'</span>
+<span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span> <span class="n">-Name</span> <span class="n">recycling</span><span class="p">.</span><span class="n">periodicRestart</span><span class="p">.</span><span class="n">schedule</span> <span class="n">-Value</span> <span class="p">@{</span> <span class="n">value</span> <span class="p">=</span> <span class="s1">'03:00:00'</span> <span class="p">}</span>
+</code></pre></div>
+<p>Read it back:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="no">[pscustomobject]</span><span class="p">@{</span>
+    <span class="n">StartMode</span>   <span class="p">=</span> <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span> <span class="n">-Name</span> <span class="n">startMode</span>
+    <span class="n">IdleTimeout</span> <span class="p">=</span> <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span> <span class="n">-Name</span> <span class="n">processModel</span><span class="p">.</span><span class="n">idleTimeout</span>
+    <span class="n">Interval</span>    <span class="p">=</span> <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span> <span class="n">-Name</span> <span class="n">recycling</span><span class="p">.</span><span class="n">periodicRestart</span><span class="p">.</span><span class="n">time</span>
+    <span class="n">Schedule</span>    <span class="p">=</span> <span class="p">(</span><span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span> <span class="n">-Name</span> <span class="n">recycling</span><span class="p">.</span><span class="n">periodicRestart</span><span class="p">.</span><span class="n">schedule</span><span class="p">).</span><span class="n">Collection</span><span class="p">.</span><span class="n">value</span> <span class="n">-join</span> <span class="s1">', '</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>LAB-WEB02's LabAppPool was stopped by rapid-fail protection (Day 1). What do its settings say?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span> <span class="n">-Name</span> <span class="n">failure</span>
+    <span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'Application'</span><span class="p">;</span> <span class="n">ProviderName</span> <span class="p">=</span> <span class="s1">'LabApp'</span> <span class="p">}</span> <span class="n">-MaxEvents</span> <span class="n">2</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Message</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    IIS Day 3 example: compare an app pool's settings across servers.</span>
+
+<span class="cm">    Reads the settings that matter most from the pool on every server, and</span>
+<span class="cm">    marks any setting that isn't the same everywhere. Run it before and after</span>
+<span class="cm">    a change, and attach the output to the ticket.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$PoolName</span> <span class="p">=</span> <span class="s1">'LabAppPool'</span><span class="p">,</span>
+
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="nv">$rows</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$ComputerName</span> <span class="n">-ArgumentList</span> <span class="nv">$PoolName</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="nv">$Name</span><span class="p">)</span>
+    <span class="nv">$path</span> <span class="p">=</span> <span class="s2">"IIS:\AppPools\$Name"</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Server</span>      <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span>
+        <span class="n">State</span>       <span class="p">=</span> <span class="p">(</span><span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$path</span><span class="p">).</span><span class="n">state</span>
+        <span class="n">Identity</span>    <span class="p">=</span> <span class="p">(</span><span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$path</span> <span class="n">-Name</span> <span class="n">processModel</span><span class="p">).</span><span class="n">identityType</span>
+        <span class="n">StartMode</span>   <span class="p">=</span> <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$path</span> <span class="n">-Name</span> <span class="n">startMode</span>
+        <span class="n">IdleTimeout</span> <span class="p">=</span> <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$path</span> <span class="n">-Name</span> <span class="n">processModel</span><span class="p">.</span><span class="n">idleTimeout</span>
+        <span class="n">Recycle</span>     <span class="p">=</span> <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$path</span> <span class="n">-Name</span> <span class="n">recycling</span><span class="p">.</span><span class="n">periodicRestart</span><span class="p">.</span><span class="n">time</span>
+        <span class="n">Schedule</span>    <span class="p">=</span> <span class="p">(</span><span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$path</span> <span class="n">-Name</span> <span class="n">recycling</span><span class="p">.</span><span class="n">periodicRestart</span><span class="p">.</span><span class="n">schedule</span><span class="p">).</span><span class="n">Collection</span><span class="p">.</span><span class="n">value</span> <span class="n">-join</span> <span class="s1">','</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># Which settings differ between servers?</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$setting</span> <span class="k">in</span> <span class="s1">'State'</span><span class="p">,</span> <span class="s1">'Identity'</span><span class="p">,</span> <span class="s1">'StartMode'</span><span class="p">,</span> <span class="s1">'IdleTimeout'</span><span class="p">,</span> <span class="s1">'Recycle'</span><span class="p">,</span> <span class="s1">'Schedule'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$values</span> <span class="p">=</span> <span class="nv">$rows</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Server</span><span class="p">)</span><span class="s2">=</span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="nv">$setting</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+    <span class="nv">$distinct</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$rows</span><span class="p">.</span><span class="nv">$setting</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span><span class="p">)</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Setting</span> <span class="p">=</span> <span class="nv">$setting</span>
+        <span class="n">Same</span>    <span class="p">=</span> <span class="nv">$distinct</span><span class="p">.</span><span class="n">Count</span> <span class="o">-le</span> <span class="n">1</span>
+        <span class="n">Values</span>  <span class="p">=</span> <span class="nv">$values</span> <span class="n">-join</span> <span class="s1">'; '</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-03.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Read LabAppPool's settings on LAB-WEB01: identity, start mode, idle time-out, recycle interval and rapid-fail settings.</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-03-Compare-AppPool.ps1</code>). Which settings differ between the servers?</li>
+<li>Set LAB-WEB01's LabAppPool to always running, with no idle time-out and a 3:00 AM recycle instead of the interval.</li>
+<li>Make LAB-WEB02's match, through <code>Invoke-Command</code>.</li>
+<li>Run the example script again. What's still different, and why? (Day 1.)</li>
+<li>On LAB-WEB02: read the LabApp errors in the Application log. What's crashing the pool? (Don't fix it today; it's the Sysadmin course's Day 14 and 20.)</li>
+<li>Write the ticket note for the tuning change: pool, servers, each setting before and after, and the reason.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What account does ApplicationPoolIdentity run as?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A virtual account, IIS AppPool\<pool name>, made for that one pool.</p>
+</details>
+</li>
+<li>
+<p>Why is a fixed recycle time usually better than the default interval?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The 29-hour default drifts through the day and can recycle at a busy time. A fixed time, like 03:00, recycles when nobody's using the app.</p>
+</details>
+</li>
+<li>
+<p>What does rapid-fail protection do, and what's the right fix when it triggers?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It stops the pool after too many crashes in a short time (event 5002). The fix is to find and fix the crash, then start the pool, not to turn the protection off.</p>
+</details>
+</li>
+<li>
+<p>Which three settings make an app ready before the first request?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>startMode AlwaysRunning, idle time-out off (00:00:00), and preload on the application.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/iis-admin/day-03-Compare-AppPool.ps1" download>Download this lesson&rsquo;s example script (day-03-Compare-AppPool.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-03-Compare-AppPool.ps1": "<#\n    IIS Day 3 example: compare an app pool's settings across servers.\n\n    Reads the settings that matter most from the pool on every server, and\n    marks any setting that isn't the same everywhere. Run it before and after\n    a change, and attach the output to the ticket.\n#>\nparam(\n    [string]$PoolName = 'LabAppPool',\n\n    [string[]]$ComputerName = @('LAB-WEB01', 'LAB-WEB02')\n)\n\n$rows = Invoke-Command -ComputerName $ComputerName -ArgumentList $PoolName -ScriptBlock {\n    param($Name)\n    $path = \"IIS:\\AppPools\\$Name\"\n    [pscustomobject]@{\n        Server      = $env:COMPUTERNAME\n        State       = (Get-ItemProperty -Path $path).state\n        Identity    = (Get-ItemProperty -Path $path -Name processModel).identityType\n        StartMode   = Get-ItemProperty -Path $path -Name startMode\n        IdleTimeout = Get-ItemProperty -Path $path -Name processModel.idleTimeout\n        Recycle     = Get-ItemProperty -Path $path -Name recycling.periodicRestart.time\n        Schedule    = (Get-ItemProperty -Path $path -Name recycling.periodicRestart.schedule).Collection.value -join ','\n    }\n}\n\n# Which settings differ between servers?\nforeach ($setting in 'State', 'Identity', 'StartMode', 'IdleTimeout', 'Recycle', 'Schedule') {\n    $values = $rows | ForEach-Object { \"$($_.Server)=$($_.$setting)\" }\n    $distinct = @($rows.$setting | Sort-Object -Unique)\n    [pscustomobject]@{\n        Setting = $setting\n        Same    = $distinct.Count -le 1\n        Values  = $values -join '; '\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-02.html"><small>&larr; Previous</small>Day 2: applicationHost.config and web.config, in depth</a><a class="next" href="day-04.html"><small>Next &rarr;</small>Day 4: Bindings, host names and SNI at scale</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

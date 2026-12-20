@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2: Reading the logs · PowerShell Academy</title>
+<meta name="description" content="Day 2: Reading the logs">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-02.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>SQL course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>A SQL Server from the outside</a></li><li><a href="day-02.html" class="current" aria-current="page"><span class="day">2</span>Reading the logs</a></li><li><a href="day-03.html"><span class="day">3</span>Connection problems</a></li><li><a href="day-04.html"><span class="day">4</span>Logins, users and permissions</a></li><li><a href="day-05.html"><span class="day">5</span>Backups that work</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Restores you&#x27;ve practiced</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Disk space and file growth</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>SQL Agent jobs</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Blocking and slow queries, without writing queries</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Index and statistics maintenance</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Corruption and DBCC CHECKDB</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>Patching SQL Server</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Hardening and compliance</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Health checks at scale</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">SQL</a> &rsaquo; Day 2</div>
+<h1 id="day-2-reading-the-logs">Day 2: Reading the logs</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-02.html">Start the Day 2 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> find and read the SQL Server error log, the Agent log and the Windows events, search them for what matters, and find the cause of a failed startup from the logs alone.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-logs-sql-server-keeps">The logs SQL Server keeps</h3>
+<ul>
+<li><strong>The SQL Server error log</strong> (<code>ERRORLOG</code> in the instance's <code>Log</code> folder): startup and shutdown, failed logins, backups, errors, and anything the engine thinks you should know. A new one starts every time the service starts (or when someone cycles it with <code>sp_cycle_errorlog</code>). The older ones are kept as <code>ERRORLOG.1</code>, <code>ERRORLOG.2</code> and so on, 6 by default.</li>
+<li><strong>The SQL Server Agent log</strong> (<code>SQLAGENT.OUT</code>): the Agent starting, and jobs that failed. Job details are in each job's history (Day 8).</li>
+<li><strong>Windows event logs:</strong> the Application log has many of the same messages (source <code>MSSQLSERVER</code>), and the System log has the service starting and stopping (source <code>Service Control Manager</code>).</li>
+</ul>
+<h3 id="reading-them">Reading them</h3>
+<ul>
+<li><strong>SSMS:</strong> Management &gt; SQL Server Logs, with a filter box.</li>
+<li><strong>T-SQL:</strong> <code>EXEC sp_readerrorlog &lt;log number&gt;, &lt;1 for SQL Server or 2 for Agent&gt;, N'&lt;search text&gt;', N'&lt;second search text&gt;'</code>. Log 0 is the current one, 1 the one before, and so on.</li>
+<li><strong>The file itself:</strong> it's plain text. When the service won't start you can't query it, so the file is the only way in: <code>Get-Content</code> through the admin share.</li>
+</ul>
+<h3 id="what-a-normal-startup-looks-like">What a normal startup looks like</h3>
+<p>Learn the normal lines, so the abnormal ones stand out: the version, the service account, the log file path, "Server is listening on ... 1433", "Clearing tempdb database", recovery of each database, and "SQL Server is now ready for client connections". If a startup stops before that last line, the line just before it usually says why.</p>
+<h3 id="error-numbers">Error numbers</h3>
+<p>SQL Server messages come in pairs: <code>Error: 17204, Severity: 16, State: 1.</code> and then the text. The <strong>error number</strong> says what (search for it), the <strong>severity</strong> says how bad (10 and under are information, 11 to 16 are user or object errors, 17 and up are resource and system problems, 20 and up end the connection), and the <strong>state</strong> says where in the code, which for some errors (like 18456, Day 3) tells you the real reason.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Finding why SQL Server didn't start:</p>
+<ul>
+<li><strong>Click:</strong> Event Viewer &gt; Application on the server, source MSSQLSERVER, around the time it failed; or the ERRORLOG in Notepad.</li>
+<li><strong>Command:</strong> <code>Get-Content</code> on the ERRORLOG file through the admin share, or <code>sp_readerrorlog</code> once it's running again.</li>
+<li><strong>At scale:</strong> a search of every instance's current and previous error log for a list of error numbers (17204, 5123, 823, 824, 9002 and so on), as part of a daily health check.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>Paste the error lines as text, with their date and time and the log they came from ("ERRORLOG.1 on LAB-SQL01, 2026-11-14 15:30"). Include the lines before the error too: they're often the cause.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Each instance has its own logs. Name the instance and the log file in the ticket.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Searching six log files on every instance for the same error numbers is a script, not a morning.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>The error log shows user names and client addresses from failed logins. Treat it as sensitive. Don't delete or edit logs to tidy up: they're evidence, and an assessor may ask for them.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Where the logs are:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$log</span> <span class="p">=</span> <span class="s1">'\\LAB-SQL01\C$\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER\MSSQL\Log'</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$log</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">LastWriteTime</span><span class="p">,</span> <span class="n">Length</span>
+</code></pre></div>
+<p>The start of the current error log: a normal startup.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="s2">"$log\ERRORLOG"</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">8</span>
+</code></pre></div>
+<p>The same log through T-SQL, searched for failed logins:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"EXEC sp_readerrorlog 0, 1, N'Login failed'"</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">LogDate</span><span class="p">,</span> <span class="n">Text</span>
+</code></pre></div>
+<p>The previous log, from the startup before this one. How does it end?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="s2">"$log\ERRORLOG.1"</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Last</span> <span class="n">8</span>
+</code></pre></div>
+<p>The same, by error lines only:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"EXEC sp_readerrorlog 1, 1, N'Error'"</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">LogDate</span><span class="p">,</span> <span class="n">Text</span>
+</code></pre></div>
+<p>The Agent log:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="s2">"$log\SQLAGENT.OUT"</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    SQL Day 2 example: search the error logs for the messages that matter.</span>
+
+<span class="cm">    Reads the current and previous error log of an instance (through</span>
+<span class="cm">    sp_readerrorlog) and returns every line that matches any of the search</span>
+<span class="cm">    words, newest first, with which log it came from. If the instance isn't</span>
+<span class="cm">    running, read the ERRORLOG file through the admin share instead.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$ServerInstance</span> <span class="p">=</span> <span class="s1">'LAB-SQL01'</span><span class="p">,</span>
+
+    <span class="c"># Text to look for: error numbers or words</span>
+    <span class="no">[string[]]</span><span class="nv">$Pattern</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'Error:'</span><span class="p">,</span> <span class="s1">'Login failed'</span><span class="p">,</span> <span class="s1">'shutdown'</span><span class="p">,</span> <span class="s1">'denied'</span><span class="p">,</span> <span class="s1">'could not'</span><span class="p">),</span>
+
+    <span class="c"># 0 is the current log, 1 the one before, and so on</span>
+    <span class="no">[int[]]</span><span class="nv">$LogNumber</span> <span class="p">=</span> <span class="p">@(</span><span class="n">0</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="nv">$found</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$number</span> <span class="k">in</span> <span class="nv">$LogNumber</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$rows</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$ServerInstance</span> <span class="n">-Query</span> <span class="s2">"EXEC sp_readerrorlog $number, 1"</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$row</span> <span class="k">in</span> <span class="nv">$rows</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$p</span> <span class="k">in</span> <span class="nv">$Pattern</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$row</span><span class="p">.</span><span class="n">Text</span> <span class="o">-like</span> <span class="s2">"*$p*"</span><span class="p">)</span> <span class="p">{</span>
+                <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Log</span> <span class="p">=</span> <span class="s2">"ERRORLOG</span><span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$number</span><span class="p">)</span> <span class="p">{</span> <span class="s2">".$number"</span> <span class="p">})</span><span class="s2">"</span><span class="p">;</span> <span class="n">Time</span> <span class="p">=</span> <span class="nv">$row</span><span class="p">.</span><span class="n">LogDate</span><span class="p">;</span> <span class="n">Text</span> <span class="p">=</span> <span class="nv">$row</span><span class="p">.</span><span class="n">Text</span> <span class="p">}</span>
+                <span class="k">break</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$found</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">Time</span> <span class="n">-Descending</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-02.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>List the log folder on LAB-SQL01. Which logs are there, and when was each last written?</li>
+<li>Read the start of the current ERRORLOG. Find the version, the service account, the port and the "ready for client connections" line.</li>
+<li>Search the current log for failed logins. How many, and for which accounts?</li>
+<li>Read the end of ERRORLOG.1. Why did that startup fail? Quote the two lines that say so.</li>
+<li>That startup failed, and the next one (the current log) worked. What must someone have fixed in between? Write what you'd check on <code>D:\SQLData</code> to make sure it doesn't happen again.</li>
+<li>Read SQLAGENT.OUT. Which job failed, and why?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-02-Search-SqlErrorLog.ps1</code>) and save its output for the ticket.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Where do you read the error log when the SQL Server service won't start?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The ERRORLOG file itself, through the admin share or on the server, because you can't query a stopped instance.</p>
+</details>
+</li>
+<li>
+<p>What does <code>EXEC sp_readerrorlog 1, 1, N'Error'</code> show?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Lines containing "Error" from the previous SQL Server error log (log 1, type 1 = SQL Server).</p>
+</details>
+</li>
+<li>
+<p>What's the last line of a successful startup?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>"SQL Server is now ready for client connections."</p>
+</details>
+</li>
+<li>
+<p>What do error number, severity and state each tell you?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The number says what happened, the severity how bad it is, and the state where in the code, which for some errors gives the real reason.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sql-troubleshooting/day-02-Search-SqlErrorLog.ps1" download>Download this lesson&rsquo;s example script (day-02-Search-SqlErrorLog.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-02-Search-SqlErrorLog.ps1": "<#\n    SQL Day 2 example: search the error logs for the messages that matter.\n\n    Reads the current and previous error log of an instance (through\n    sp_readerrorlog) and returns every line that matches any of the search\n    words, newest first, with which log it came from. If the instance isn't\n    running, read the ERRORLOG file through the admin share instead.\n#>\nparam(\n    [string]$ServerInstance = 'LAB-SQL01',\n\n    # Text to look for: error numbers or words\n    [string[]]$Pattern = @('Error:', 'Login failed', 'shutdown', 'denied', 'could not'),\n\n    # 0 is the current log, 1 the one before, and so on\n    [int[]]$LogNumber = @(0, 1)\n)\n\n$found = foreach ($number in $LogNumber) {\n    $rows = Invoke-Sqlcmd -ServerInstance $ServerInstance -Query \"EXEC sp_readerrorlog $number, 1\"\n    foreach ($row in $rows) {\n        foreach ($p in $Pattern) {\n            if ($row.Text -like \"*$p*\") {\n                [pscustomobject]@{ Log = \"ERRORLOG$(if ($number) { \".$number\" })\"; Time = $row.LogDate; Text = $row.Text }\n                break\n            }\n        }\n    }\n}\n\n$found | Sort-Object -Property Time -Descending\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-01.html"><small>&larr; Previous</small>Day 1: A SQL Server from the outside</a><a class="next" href="day-03.html"><small>Next &rarr;</small>Day 3: Connection problems</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

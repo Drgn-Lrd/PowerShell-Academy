@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2: applicationHost.config and web.config, in depth · PowerShell Academy</title>
+<meta name="description" content="Day 2: applicationHost.config and web.config, in depth">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-02.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>IIS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>How IIS handles a request</a></li><li><a href="day-02.html" class="current" aria-current="page"><span class="day">2</span>applicationHost.config and web.config, in depth</a></li><li><a href="day-03.html"><span class="day">3</span>App pools: identity, recycling and health</a></li><li><a href="day-04.html"><span class="day">4</span>Bindings, host names and SNI at scale</a></li><li><a href="day-05.html"><span class="day">5</span>HTTPS done properly</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Authentication and authorization</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Hardening IIS</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>URL Rewrite and ARR</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Deploying sites to many servers</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Logging and log analysis</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Failed Request Tracing and deeper troubleshooting</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>Performance</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Backup, restore and rebuild</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>IIS configuration as code</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">IIS</a> &rsaquo; Day 2</div>
+<h1 id="day-2-applicationhostconfig-and-webconfig-in-depth">Day 2: applicationHost.config and web.config, in depth</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-02.html">Start the Day 2 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> find where a setting really comes from for a folder, read and compare IIS configuration safely, and restore a configuration from IIS's own history.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="where-iis-settings-live">Where IIS settings live</h3>
+<p>IIS settings are XML, in layers:</p>
+<ol>
+<li><strong>machine.config</strong> and the root <strong>web.config</strong> in the .NET folder: defaults for .NET.</li>
+<li><strong>applicationHost.config</strong> in <code>C:\Windows\System32\inetsrv\config</code>: the server's IIS settings. App pools, sites, bindings, and defaults for everything under <code>system.webServer</code>.</li>
+<li><strong>web.config</strong> files in the site's folders: settings for that site, or that folder and everything under it.</li>
+</ol>
+<p>A request for <code>/reports/</code> on LabApp gets the server's defaults, then anything in a <code>&lt;location path="LabApp"&gt;</code> or <code>&lt;location path="LabApp/reports"&gt;</code> tag in applicationHost.config, then the site's root web.config, then <code>reports\web.config</code>. The closest one wins.</p>
+<h3 id="sections-and-locking">Sections and locking</h3>
+<p>Each part of the configuration is a <strong>section</strong> (<code>system.webServer/directoryBrowse</code>, <code>system.webServer/security/authentication/windowsAuthentication</code> and so on). Some sections are <strong>locked</strong> at the server level (<code>overrideModeDefault="Deny"</code>), so a web.config that sets them causes a 500.19. That's on purpose: it stops a site's web.config from weakening a server-wide security setting.</p>
+<h3 id="finding-where-a-setting-comes-from">Finding where a setting comes from</h3>
+<p>The setting you see in IIS Manager for a folder is the result of all the layers. When it isn't what you expect, find which layer set it:</p>
+<ul>
+<li>IIS Manager's <strong>Configuration Editor</strong> shows the section for any level, and where each value is inherited from.</li>
+<li><code>Get-WebConfigurationProperty</code> reads the effective value for a path, and <code>-PSPath</code> with <code>-Location</code> reads one layer.</li>
+<li>Or read the XML: applicationHost.config's <code>&lt;location&gt;</code> tags, then each web.config down the path.</li>
+</ul>
+<h3 id="history">History</h3>
+<p>IIS keeps copies of applicationHost.config in <code>C:\inetpub\history\CFGHISTORY_&lt;number&gt;</code> every time it changes (up to 10 by default, checked every 2 minutes). That's your undo: compare the current file with the copies to see what changed and when, and copy a good one back to restore it. Make your own backup before any change you make by hand, too:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Backup-WebConfiguration</span> <span class="n">-Name</span> <span class="s1">'before-ticket-123'</span>      <span class="c"># WebAdministration module</span>
+<span class="n">appcmd</span> <span class="n">add</span> <span class="n">backup</span> <span class="n">before-ticket</span><span class="p">-</span><span class="n">123</span>                     <span class="c"># or the appcmd way</span>
+</code></pre></div>
+<h3 id="edit-safely">Edit safely</h3>
+<ul>
+<li>Prefer the tools (IIS Manager, <code>Set-WebConfigurationProperty</code>, <code>appcmd set config</code>) over editing the XML by hand: they keep the file valid.</li>
+<li>If you do edit by hand, back up first, and check the XML loads (<code>[xml](Get-Content ...)</code>) before saving it over the original.</li>
+<li>A broken applicationHost.config stops every site on the server, not just one.</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Finding why directory browsing is on for one folder:</p>
+<ul>
+<li><strong>Click:</strong> IIS Manager &gt; the folder &gt; <strong>Configuration Editor</strong>, section <code>system.webServer/directoryBrowse</code>. It shows the value and where it's set.</li>
+<li><strong>Command:</strong> read applicationHost.config as XML and look for a <code>&lt;location&gt;</code> that covers the folder, then the folder's web.config.</li>
+<li><strong>At scale:</strong> the same check on every web server, so you know the setting is the same everywhere (and set in the same place).</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For a configuration change: the backup's name, the section and attribute, the level (server, site, folder) and file, the value before and after, and the history folder IIS made after your change.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Configuration drifts between servers that are meant to be the same. Compare each server's applicationHost.config by name, not "the web farm".</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Comparing two config files by eye misses things. <code>Compare-Object</code> on the lines, or on the XML nodes, shows every difference in seconds.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>applicationHost.config can hold app pool passwords and other secrets (encrypted, but still sensitive). Don't attach it whole to tickets or email it; attach only the section you changed. Directory browsing on a folder can show files nobody meant to publish.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Read the server's configuration as XML, and list the sites and app pools:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="no">[xml]</span><span class="nv">$config</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Windows</span><span class="p">\</span><span class="n">System32</span><span class="p">\</span><span class="n">inetsrv</span><span class="p">\</span><span class="n">config</span><span class="p">\</span><span class="n">applicationHost</span><span class="p">.</span><span class="n">config</span>
+<span class="nv">$config</span><span class="p">.</span><span class="n">configuration</span><span class="p">.</span><span class="s1">'system.applicationHost'</span><span class="p">.</span><span class="n">sites</span><span class="p">.</span><span class="n">site</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">name</span><span class="p">,</span> <span class="n">id</span>
+<span class="nv">$config</span><span class="p">.</span><span class="n">configuration</span><span class="p">.</span><span class="s1">'system.applicationHost'</span><span class="p">.</span><span class="n">applicationPools</span><span class="p">.</span><span class="n">add</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">name</span><span class="p">,</span> <span class="n">managedRuntimeVersion</span><span class="p">,</span> <span class="n">startMode</span>
+</code></pre></div>
+<p>The server-wide default for directory browsing:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$config</span><span class="p">.</span><span class="n">configuration</span><span class="p">.</span><span class="s1">'system.webServer'</span><span class="p">.</span><span class="n">directoryBrowse</span>
+</code></pre></div>
+<p>And any <code>&lt;location&gt;</code> tags that change settings for one site or folder:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$config</span><span class="p">.</span><span class="n">configuration</span><span class="p">.</span><span class="n">location</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Path</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">path</span><span class="p">;</span> <span class="n">DirectoryBrowse</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="s1">'system.webServer'</span><span class="p">.</span><span class="n">directoryBrowse</span><span class="p">.</span><span class="n">enabled</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>So <code>/reports/</code> on LabApp has directory browsing on, set in applicationHost.config, not in the site's folder. Check the folder's own web.config too:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">LabApp</span><span class="p">\</span><span class="n">web</span><span class="p">.</span><span class="n">config</span>
+</code></pre></div>
+<p>What changed recently? Compare the newest history copy with the one before:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="nb">history </span><span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">Name</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">LastWriteTime</span>
+<span class="nb">Compare-Object</span> <span class="n">-ReferenceObject</span> <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">history</span><span class="p">\</span><span class="n">CFGHISTORY_0000000007</span><span class="p">\</span><span class="n">applicationHost</span><span class="p">.</span><span class="n">config</span><span class="p">)</span> <span class="p">`</span>
+               <span class="n">-DifferenceObject</span> <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">history</span><span class="p">\</span><span class="n">CFGHISTORY_0000000008</span><span class="p">\</span><span class="n">applicationHost</span><span class="p">.</span><span class="n">config</span><span class="p">)</span>
+</code></pre></div>
+<p>Is LAB-WEB02's configuration the same as LAB-WEB01's?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Compare-Object</span> <span class="n">-ReferenceObject</span> <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Windows</span><span class="p">\</span><span class="n">System32</span><span class="p">\</span><span class="n">inetsrv</span><span class="p">\</span><span class="n">config</span><span class="p">\</span><span class="n">applicationHost</span><span class="p">.</span><span class="n">config</span><span class="p">)</span> <span class="p">`</span>
+               <span class="n">-DifferenceObject</span> <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="s1">'\\LAB-WEB02\C$\Windows\System32\inetsrv\config\applicationHost.config'</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    IIS Day 2 example: where is a setting coming from?</span>
+
+<span class="cm">    For one site path, shows a system.webServer setting at each layer: the</span>
+<span class="cm">    server default in applicationHost.config, any &lt;location&gt; tag that covers</span>
+<span class="cm">    the path, and each web.config from the site root down to the folder.</span>
+<span class="cm">    The last layer that sets it wins.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="c"># Site name and folder, like 'LabApp/reports'</span>
+    <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'LabApp/reports'</span><span class="p">,</span>
+
+    <span class="c"># The element under system.webServer, and its attribute</span>
+    <span class="no">[string]</span><span class="nv">$Element</span> <span class="p">=</span> <span class="s1">'directoryBrowse'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$Attribute</span> <span class="p">=</span> <span class="s1">'enabled'</span><span class="p">,</span>
+
+    <span class="c"># The site's folder on disk</span>
+    <span class="no">[string]</span><span class="nv">$SiteRoot</span> <span class="p">=</span> <span class="s1">'C:\inetpub\LabApp'</span>
+<span class="p">)</span>
+
+<span class="no">[xml]</span><span class="nv">$app</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Windows</span><span class="p">\</span><span class="n">System32</span><span class="p">\</span><span class="n">inetsrv</span><span class="p">\</span><span class="n">config</span><span class="p">\</span><span class="n">applicationHost</span><span class="p">.</span><span class="n">config</span>
+
+<span class="c"># The value under system.webServer in one &lt;configuration&gt; or &lt;location&gt; node, or nothing</span>
+<span class="k">function</span> <span class="nb">Get-SettingValue</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="nv">$Node</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$Node</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="nv">$null</span> <span class="p">}</span>
+    <span class="nv">$found</span> <span class="p">=</span> <span class="nv">$Node</span><span class="p">.</span><span class="n">SelectSingleNode</span><span class="p">(</span><span class="s2">"system.webServer/$Element"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$found</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$found</span><span class="p">.</span><span class="n">GetAttribute</span><span class="p">(</span><span class="nv">$Attribute</span><span class="p">)</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># 1. The server default</span>
+<span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Layer</span> <span class="p">=</span> <span class="s1">'applicationHost.config (server)'</span><span class="p">;</span> <span class="n">Value</span> <span class="p">=</span> <span class="nb">Get-SettingValue</span> <span class="n">-Node</span> <span class="nv">$app</span><span class="p">.</span><span class="n">configuration</span> <span class="p">}</span>
+
+<span class="c"># 2. &lt;location&gt; tags that cover this path, shortest first</span>
+<span class="nv">$app</span><span class="p">.</span><span class="n">configuration</span><span class="p">.</span><span class="n">location</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$Path</span> <span class="o">-eq</span> <span class="nv">$_</span><span class="p">.</span><span class="n">path</span> <span class="o">-or</span> <span class="nv">$Path</span> <span class="o">-like</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">path</span><span class="p">)</span><span class="s2">/*"</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">path</span><span class="p">.</span><span class="n">Length</span> <span class="p">}</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Layer</span> <span class="p">=</span> <span class="s2">"applicationHost.config &lt;location path=""</span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">path</span><span class="p">)</span><span class="s2">""&gt;"</span><span class="p">;</span> <span class="n">Value</span> <span class="p">=</span> <span class="nb">Get-SettingValue</span> <span class="n">-Node</span> <span class="nv">$_</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># 3. Each web.config from the site root down</span>
+<span class="nv">$folders</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">''</span><span class="p">)</span> <span class="p">+</span> <span class="p">@(</span><span class="nv">$Path</span><span class="p">.</span><span class="n">Split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Skip</span> <span class="n">1</span><span class="p">)</span>
+<span class="nv">$current</span> <span class="p">=</span> <span class="nv">$SiteRoot</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$folder</span> <span class="k">in</span> <span class="nv">$folders</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$folder</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$current</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$current</span> <span class="n">-ChildPath</span> <span class="nv">$folder</span> <span class="p">}</span>
+    <span class="nv">$file</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$current</span> <span class="n">-ChildPath</span> <span class="s1">'web.config'</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$file</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">try</span> <span class="p">{</span> <span class="no">[xml]</span><span class="nv">$web</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$file</span><span class="p">;</span> <span class="nv">$value</span> <span class="p">=</span> <span class="nb">Get-SettingValue</span> <span class="n">-Node</span> <span class="nv">$web</span><span class="p">.</span><span class="n">configuration</span> <span class="p">}</span>
+        <span class="k">catch</span> <span class="p">{</span> <span class="nv">$value</span> <span class="p">=</span> <span class="s1">'(not valid XML: this file causes a 500.19)'</span> <span class="p">}</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Layer</span> <span class="p">=</span> <span class="nv">$file</span><span class="p">;</span> <span class="n">Value</span> <span class="p">=</span> <span class="nv">$value</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-02.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>List the sites and app pools from applicationHost.config. Does it match <code>Get-IISSite</code> and <code>Get-IISAppPool</code>?</li>
+<li>What's the server default for directory browsing? Which path overrides it, and where?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-02-Get-SettingSource.ps1</code>) for <code>LabApp/reports</code>. Which layer wins? What does it say about <code>reports\web.config</code>, and which status code from Day 1 does that explain?</li>
+<li>List the configuration history folders. What changed between the two copies, and when?</li>
+<li>Compare LAB-WEB01's applicationHost.config with LAB-WEB02's.</li>
+<li>Make a backup before a change, the way you would on your lab VM (<code>Backup-WebConfiguration</code> or <code>appcmd add backup</code>), and write down where it went.</li>
+<li>On your lab VM: turn directory browsing off for the folder in IIS Manager, then look at which file IIS Manager changed.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>In what order are IIS configuration layers applied, and which wins?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Server defaults in applicationHost.config, then location tags for the site or folder, then web.config files from the site root down. The closest layer to the folder wins.</p>
+</details>
+</li>
+<li>
+<p>Why are some sections locked at the server level?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So a site's web.config can't weaken a server-wide security setting. Setting a locked section in web.config causes a 500.19.</p>
+</details>
+</li>
+<li>
+<p>Where does IIS keep its own history of applicationHost.config?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>In C:\inetpub\history, one CFGHISTORY folder per saved copy.</p>
+</details>
+</li>
+<li>
+<p>Why is a broken applicationHost.config worse than a broken web.config?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It stops every site on the server, not just one site or folder.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/iis-admin/day-02-Get-SettingSource.ps1" download>Download this lesson&rsquo;s example script (day-02-Get-SettingSource.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-02-Get-SettingSource.ps1": "<#\n    IIS Day 2 example: where is a setting coming from?\n\n    For one site path, shows a system.webServer setting at each layer: the\n    server default in applicationHost.config, any <location> tag that covers\n    the path, and each web.config from the site root down to the folder.\n    The last layer that sets it wins.\n#>\nparam(\n    # Site name and folder, like 'LabApp/reports'\n    [string]$Path = 'LabApp/reports',\n\n    # The element under system.webServer, and its attribute\n    [string]$Element = 'directoryBrowse',\n    [string]$Attribute = 'enabled',\n\n    # The site's folder on disk\n    [string]$SiteRoot = 'C:\\inetpub\\LabApp'\n)\n\n[xml]$app = Get-Content -Path C:\\Windows\\System32\\inetsrv\\config\\applicationHost.config\n\n# The value under system.webServer in one <configuration> or <location> node, or nothing\nfunction Get-SettingValue {\n    param($Node)\n    if (-not $Node) { return $null }\n    $found = $Node.SelectSingleNode(\"system.webServer/$Element\")\n    if ($found) { $found.GetAttribute($Attribute) }\n}\n\n# 1. The server default\n[pscustomobject]@{ Layer = 'applicationHost.config (server)'; Value = Get-SettingValue -Node $app.configuration }\n\n# 2. <location> tags that cover this path, shortest first\n$app.configuration.location | Where-Object { $Path -eq $_.path -or $Path -like \"$($_.path)/*\" } | Sort-Object -Property { $_.path.Length } | ForEach-Object {\n    [pscustomobject]@{ Layer = \"applicationHost.config <location path=\"\"$($_.path)\"\">\"; Value = Get-SettingValue -Node $_ }\n}\n\n# 3. Each web.config from the site root down\n$folders = @('') + @($Path.Split('/') | Select-Object -Skip 1)\n$current = $SiteRoot\nforeach ($folder in $folders) {\n    if ($folder) { $current = Join-Path -Path $current -ChildPath $folder }\n    $file = Join-Path -Path $current -ChildPath 'web.config'\n    if (Test-Path -Path $file) {\n        try { [xml]$web = Get-Content -Path $file; $value = Get-SettingValue -Node $web.configuration }\n        catch { $value = '(not valid XML: this file causes a 500.19)' }\n        [pscustomobject]@{ Layer = $file; Value = $value }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-01.html"><small>&larr; Previous</small>Day 1: How IIS handles a request</a><a class="next" href="day-03.html"><small>Next &rarr;</small>Day 3: App pools: identity, recycling and health</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

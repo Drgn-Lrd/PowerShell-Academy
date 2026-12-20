@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 1: Windows PowerShell and PowerShell 7 · PowerShell Academy</title>
+<meta name="description" content="Session 1: Windows PowerShell and PowerShell 7">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>PowerShell 7 course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html" class="current" aria-current="page"><span class="day">1</span>Windows PowerShell and PowerShell 7</a></li><li><a href="day-02.html"><span class="day">2</span>What changes for your scripts</a></li><li><a href="day-03.html"><span class="day">3</span>New language features</a></li><li><a href="day-04.html"><span class="day">4</span>Windows Terminal and VS Code</a></li><li><a href="day-05.html"><span class="day">5</span>Remoting over SSH and cross-platform</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Secrets, modules and the gallery</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Automation beyond scripts</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>AI and the shell</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Planning the move</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Keeping up</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">PowerShell 7</a> &rsaquo; Session 1</div>
+<h1 id="session-1-windows-powershell-and-powershell-7">Session 1: Windows PowerShell and PowerShell 7</h1>
+<p><strong>Goal:</strong> know why there are two PowerShells, which one gets new features, how they live side by side on one machine, and how to tell which one you're in.</p>
+<p><strong>Time:</strong> about 30 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="two-powershells">Two PowerShells</h3>
+<p>Every Windows server and desktop has <strong>Windows PowerShell 5.1</strong>. It's part of Windows, built on the .NET Framework, and it's finished: it gets security fixes, but no new features. Everything in this site's other courses runs in it, and so does the ISE.</p>
+<p><strong>PowerShell 7</strong> is the version that gets new features. It's built on modern .NET, runs on Windows, Linux and macOS, and is open source. It doesn't replace 5.1: you install it alongside, and both keep working.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Windows PowerShell 5.1</th>
+<th>PowerShell 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Program</td>
+<td><code>powershell.exe</code></td>
+<td><code>pwsh.exe</code></td>
+</tr>
+<tr>
+<td>Comes with Windows</td>
+<td>Yes</td>
+<td>No, you install it</td>
+</tr>
+<tr>
+<td>Built on</td>
+<td>.NET Framework</td>
+<td>.NET</td>
+</tr>
+<tr>
+<td>New features</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Runs on</td>
+<td>Windows</td>
+<td>Windows, Linux, macOS</td>
+</tr>
+<tr>
+<td>ISE</td>
+<td>Yes</td>
+<td>No (Session 4)</td>
+</tr>
+<tr>
+<td><code>$PSVersionTable.PSEdition</code></td>
+<td><code>Desktop</code></td>
+<td><code>Core</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-names">The names</h3>
+<p>You'll see all of these, and they're the same line of versions:</p>
+<ul>
+<li><strong>PowerShell Core 6:</strong> the first cross-platform version, built on .NET Core. That's where "Core" comes from.</li>
+<li><strong>PowerShell 7:</strong> the same thing, renamed when it caught up with most of what 5.1 could do. People still call it "PowerShell Core", and <code>PSEdition</code> still says <code>Core</code>.</li>
+</ul>
+<p>So "PowerShell" on its own is ambiguous. In tickets and documentation, say "Windows PowerShell 5.1" or "PowerShell 7.x" and give the version.</p>
+<h3 id="support">Support</h3>
+<p>PowerShell 7 follows the .NET release it's built on. <strong>Long-term support (LTS)</strong> releases come every two years and are supported for about three; the releases in between have shorter support. Servers should run an LTS release, upgraded on a schedule like any other software. The PowerShell support lifecycle page lists the current releases and their end dates; check it rather than trusting a date in a course.</p>
+<h3 id="side-by-side">Side by side</h3>
+<p>Installing PowerShell 7 changes nothing about 5.1. They keep separate:</p>
+<ul>
+<li><strong>Programs:</strong> <code>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</code> and <code>C:\Program Files\PowerShell\7\pwsh.exe</code>.</li>
+<li><strong>Profiles:</strong> <code>Documents\WindowsPowerShell\</code> and <code>Documents\PowerShell\</code>. <code>$PROFILE</code> shows which.</li>
+<li><strong>Modules:</strong> each has its own folders, and PowerShell 7 can also see the Windows PowerShell module folders (Session 2).</li>
+<li><strong>Settings:</strong> execution policy is set separately for each.</li>
+</ul>
+<p>A scheduled task that runs <code>powershell.exe</code> keeps running 5.1, whatever else is installed. Moving a script to 7 means changing what runs it (Session 9).</p>
+<h3 id="installing">Installing</h3>
+<p>PowerShell 7 comes as an MSI from Microsoft, through <code>winget</code> (<code>winget install --id Microsoft.PowerShell</code>), or through your software deployment tool. The MSI can turn on updates through Microsoft Update, and add PowerShell remoting (Session 5).</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>On a managed or military-aligned network, install software only through the approved process: an approved version, from the approved source, with whatever scan or sign-off is required. PowerShell 7 is a second shell with its own execution policy and logging, so its Group Policy settings (script block logging, transcription, module logging) need setting too. Check your STIG and baseline before it goes on servers.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Record which servers have PowerShell 7 and which version, by name. "PowerShell 7 is on the web servers" doesn't tell anyone which version, or whether LAB-WEB02 got it.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The lab console is Windows PowerShell 5.1. Check what you're in:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$PSVersionTable</span>
+<span class="nv">$PSVersionTable</span><span class="p">.</span><span class="n">PSEdition</span>
+<span class="nv">$PSVersionTable</span><span class="p">.</span><span class="n">PSVersion</span><span class="p">.</span><span class="n">Major</span>
+</code></pre></div>
+<p>Where this PowerShell is installed, and where its profile would be:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$PSHOME</span>
+<span class="nv">$PROFILE</span>
+</code></pre></div>
+<p>In PowerShell 7, the same lines give <code>Core</code>, <code>7</code>, <code>C:\Program Files\PowerShell\7</code> and a profile under <code>Documents\PowerShell</code>. A script can check before it does anything version-specific:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="k">if</span> <span class="p">(</span><span class="nv">$PSVersionTable</span><span class="p">.</span><span class="n">PSVersion</span><span class="p">.</span><span class="n">Major</span> <span class="o">-lt</span> <span class="n">7</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Write-Warning</span> <span class="s1">'This script needs PowerShell 7. Run it with pwsh.exe.'</span>
+    <span class="k">return</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Or let PowerShell check for you, with one line at the top of the script:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="c">#Requires -Version 7.4</span>
+</code></pre></div>
+<h2 id="exercise">Exercise</h2>
+<ol>
+<li>On your lab VM, install PowerShell 7 through the approved process (or note which version is already there).</li>
+<li>Open Windows PowerShell and PowerShell 7 side by side. Run <code>$PSVersionTable</code> in each, and write down <code>PSVersion</code>, <code>PSEdition</code> and the program path.</li>
+<li>Run <code>$PROFILE</code> and <code>Get-ExecutionPolicy -List</code> in each. What's different?</li>
+<li>Run <code>$env:PSModulePath -split ';'</code> in each. Which folders does 7 see that 5.1 doesn't, and the other way round?</li>
+<li>Write a one-line ticket note recording the install: server, version, source, and date.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Which PowerShell gets new features?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>PowerShell 7. Windows PowerShell 5.1 gets security fixes only.</p>
+</details>
+</li>
+<li>
+<p>Does installing PowerShell 7 change what <code>powershell.exe</code> runs?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No. They're side by side: powershell.exe is still 5.1, and pwsh.exe is 7.</p>
+</details>
+</li>
+<li>
+<p>What does <code>$PSVersionTable.PSEdition</code> say in each?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Desktop in Windows PowerShell 5.1, Core in PowerShell 7.</p>
+</details>
+</li>
+<li>
+<p>Why say "PowerShell 7.x" in a ticket and not just "PowerShell"?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Because the two behave differently, and "PowerShell" alone doesn't say which one or which version.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="index.html"><small>&larr; Back</small>Course overview</a><a class="next" href="day-02.html"><small>Next &rarr;</small>Session 2: What changes for your scripts</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

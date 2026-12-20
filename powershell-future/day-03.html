@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 3: New language features · PowerShell Academy</title>
+<meta name="description" content="Session 3: New language features">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>PowerShell 7 course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Windows PowerShell and PowerShell 7</a></li><li><a href="day-02.html"><span class="day">2</span>What changes for your scripts</a></li><li><a href="day-03.html" class="current" aria-current="page"><span class="day">3</span>New language features</a></li><li><a href="day-04.html"><span class="day">4</span>Windows Terminal and VS Code</a></li><li><a href="day-05.html"><span class="day">5</span>Remoting over SSH and cross-platform</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Secrets, modules and the gallery</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Automation beyond scripts</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>AI and the shell</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Planning the move</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Keeping up</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">PowerShell 7</a> &rsaquo; Session 3</div>
+<h1 id="session-3-new-language-features">Session 3: New language features</h1>
+<p><strong>Goal:</strong> read and write the shorter syntax PowerShell 7 adds, and run work on many servers at once with <code>ForEach-Object -Parallel</code>.</p>
+<p><strong>Time:</strong> about 40 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<p>None of these do anything you can't already do in 5.1. They make common jobs shorter, and you'll meet them in scripts written for 7, so you need to read them even if you don't write them yet. A script that uses any of them won't run in 5.1 at all: it fails to parse, before a single line runs.</p>
+<p>The lab console is 5.1, so each feature below has the 5.1 way in a Try it block and the PowerShell 7 way next to it, for your lab VM.</p>
+<h3 id="the-ternary-operator">The ternary operator: <code>? :</code></h3>
+<p>Pick one of two values in one line:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="c"># PowerShell 7</span>
+<span class="nv">$state</span> <span class="p">=</span> <span class="nv">$service</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Running'</span> <span class="p">?</span> <span class="s1">'OK'</span> <span class="p">:</span> <span class="s1">'DOWN'</span>
+
+<span class="c"># Windows PowerShell 5.1</span>
+<span class="nv">$state</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$service</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Running'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'OK'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'DOWN'</span> <span class="p">}</span>
+</code></pre></div>
+<p>Keep it to short, simple choices. When either side does real work, the <code>if</code> reads better.</p>
+<h3 id="pipeline-chain-operators-and">Pipeline chain operators: <code>&amp;&amp;</code> and <code>||</code></h3>
+<p>Run the next command only if the last one <strong>succeeded</strong> (<code>&amp;&amp;</code>) or only if it <strong>failed</strong> (<code>||</code>), going by <code>$?</code>:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span> <span class="p">&amp;&amp;</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span>
+<span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="p">.\</span><span class="n">web</span><span class="p">.</span><span class="n">config</span> <span class="n">-Destination</span> <span class="p">.\</span><span class="n">web</span><span class="p">.</span><span class="n">config</span><span class="p">.</span><span class="n">bak</span> <span class="p">||</span> <span class="nb">Write-Warning</span> <span class="s1">'Backup failed: stopping.'</span>
+</code></pre></div>
+<p>They're handy at the prompt and for native programs (<code>git</code>, <code>robocopy</code>), where "success" means exit code 0. In scripts, <code>try</code>/<code>catch</code> is still clearer for anything that matters, because <code>$?</code> only says whether the last command reported an error.</p>
+<h3 id="null-coalescing-and">Null-coalescing: <code>??</code> and <code>??=</code></h3>
+<p>Use a fallback when something is <code>$null</code>:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$owner</span> <span class="p">=</span> <span class="nv">$site</span><span class="p">.</span><span class="n">Owner</span> <span class="p">??</span> <span class="s1">'unknown'</span>          <span class="c"># $site.Owner, or 'unknown' if it's $null</span>
+<span class="nv">$config</span><span class="p">.</span><span class="n">Timeout</span> <span class="p">??=</span> <span class="n">30</span>                     <span class="c"># set it to 30 only if it's $null</span>
+</code></pre></div>
+<p>Only <code>$null</code> counts: an empty string or <code>0</code> is kept, which is different from <code>if (-not $x)</code>.</p>
+<h3 id="null-conditional-member-access-and">Null-conditional member access: <code>?.</code> and <code>?[]</code></h3>
+<p>Read a property or index only if the thing isn't <code>$null</code>, instead of getting an error or a wrong answer:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="p">${</span><span class="n">binding</span><span class="p">}?.</span><span class="n">CertificateHash</span>          <span class="c"># $null if $binding is $null, no error</span>
+<span class="p">${</span><span class="n">servers</span><span class="p">}?[</span><span class="n">0</span><span class="p">]</span>
+</code></pre></div>
+<p>The braces around the variable name are needed, because <code>?</code> is allowed in variable names.</p>
+<h3 id="foreach-object-parallel"><code>ForEach-Object -Parallel</code></h3>
+<p>The biggest change for admins. Each script block runs in its own runspace, several at a time:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$servers</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="n">-Parallel</span> <span class="p">{</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Server</span> <span class="p">=</span> <span class="nv">$_</span>
+        <span class="n">Online</span> <span class="p">=</span> <span class="nb">Test-Connection</span> <span class="n">-TargetName</span> <span class="nv">$_</span> <span class="n">-Count</span> <span class="n">1</span> <span class="n">-Quiet</span>
+    <span class="p">}</span>
+<span class="p">}</span> <span class="n">-ThrottleLimit</span> <span class="n">10</span>
+</code></pre></div>
+<p>What to know:</p>
+<ul>
+<li><strong><code>-ThrottleLimit</code></strong> is how many run at once (the default is 5).</li>
+<li><strong>Each block is separate.</strong> Variables from your script aren't visible inside it unless you use <code>$using:</code>, like remoting: <code>$using:Port</code>.</li>
+<li><strong>Output comes back in the order it finishes</strong>, not the order you sent it. Sort it, or include the server name in each object (as above) so the order doesn't matter.</li>
+<li><strong>It has a cost.</strong> Starting a runspace takes time, so it's slower for quick work on a few items and faster for slow work (network checks, waiting on remote servers) on many.</li>
+<li><strong>It's not a replacement for <code>Invoke-Command</code></strong>, which already runs on many computers at once (32 by default) and runs the work <em>on</em> each server. <code>-Parallel</code> runs the work <em>here</em>, several at a time.</li>
+</ul>
+<h3 id="errors-are-easier-to-read">Errors are easier to read</h3>
+<p>PowerShell 7 shows errors in a shorter form by default (<code>$ErrorView = 'ConciseView'</code>), and <code>Get-Error</code> shows everything about the last error, including the inner exceptions that 5.1 makes you dig for.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Checking many servers at once:</p>
+<ul>
+<li><strong><code>Invoke-Command -ComputerName</code>:</strong> runs on each server, in parallel, works in 5.1 and 7. The first choice when the work belongs on the server.</li>
+<li><strong><code>Start-Job</code> / <code>Start-ThreadJob</code>:</strong> background jobs, works in 5.1 (ThreadJob may need installing there), more code to collect results.</li>
+<li><strong><code>ForEach-Object -Parallel</code>:</strong> PowerShell 7 only, simplest for work that runs from here, like checks over the network.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A morning check over many servers that takes minutes one at a time can take seconds with <code>-Parallel</code> or <code>Invoke-Command</code>. Measure both with <code>Measure-Command</code> before you choose.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Running many at once also means doing damage many times at once. Test a parallel change on one server first, then a few, then the rest, and keep <code>-ThrottleLimit</code> modest for anything that changes state.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The lab console is 5.1, so try the 5.1 way of each feature here, and the PowerShell 7 way on your lab VM.</p>
+<p>The ternary operator, the 5.1 way:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$service</span> <span class="p">=</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span>
+<span class="nv">$state</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$service</span><span class="p">.</span><span class="n">Status</span> <span class="o">-eq</span> <span class="s1">'Running'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'OK'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'DOWN'</span> <span class="p">}</span>
+<span class="nv">$state</span>
+</code></pre></div>
+<p>Null-coalescing, the 5.1 way:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$site</span> <span class="p">=</span> <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'LabApp'</span><span class="p">;</span> <span class="n">Owner</span> <span class="p">=</span> <span class="nv">$null</span> <span class="p">}</span>
+<span class="nv">$owner</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$null</span> <span class="o">-ne</span> <span class="nv">$site</span><span class="p">.</span><span class="n">Owner</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$site</span><span class="p">.</span><span class="n">Owner</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'unknown'</span> <span class="p">}</span>
+<span class="nv">$owner</span>
+</code></pre></div>
+<p>Pipeline chaining, the 5.1 way:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">if</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">3</span> <span class="p">}</span>
+</code></pre></div>
+<p>Many servers at once, the way that works in both, and timed:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Measure-Command</span> <span class="p">{</span>
+    <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span><span class="p">,</span> <span class="n">LAB-SQL01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">WinRM</span> <span class="p">}</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">TotalSeconds</span>
+</code></pre></div>
+<h2 id="exercise">Exercise</h2>
+<p>On your lab VM, in PowerShell 7:</p>
+<ol>
+<li>Rewrite the three 5.1 examples in Try it with <code>? :</code>, <code>??</code> and <code>&amp;&amp;</code>. Check each gives the same answer.</li>
+<li>Write a loop that runs <code>Test-Connection -TargetName $_ -Count 1 -Quiet</code> against a list of lab servers, one at a time, and time it with <code>Measure-Command</code>.</li>
+<li>Rewrite it with <code>ForEach-Object -Parallel</code> and time it again. Try <code>-ThrottleLimit</code> 2, 5 and 10.</li>
+<li>Pass a port number into the parallel block with <code>$using:</code> and test it with <code>Test-NetConnection -ComputerName $_ -Port $using:Port</code>.</li>
+<li>Write down which you'd use for a daily check of your servers, and why: <code>-Parallel</code>, <code>Invoke-Command</code>, or a plain loop.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What happens if you run a script that uses <code>??</code> in Windows PowerShell 5.1?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It fails to parse, so none of the script runs.</p>
+</details>
+</li>
+<li>
+<p>What does <code>$a ?? 'x'</code> return when <code>$a</code> is an empty string?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The empty string. Only $null triggers the fallback.</p>
+</details>
+</li>
+<li>
+<p>How do you use a variable from your script inside a <code>ForEach-Object -Parallel</code> block?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>With $using:, for example $using:Port, as in remoting.</p>
+</details>
+</li>
+<li>
+<p>When is <code>Invoke-Command</code> a better choice than <code>-Parallel</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>When the work belongs on each server: it runs there, in parallel, and works in 5.1 and 7.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-02.html"><small>&larr; Previous</small>Session 2: What changes for your scripts</a><a class="next" href="day-04.html"><small>Next &rarr;</small>Session 4: Windows Terminal and VS Code</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

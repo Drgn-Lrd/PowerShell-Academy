@@ -151,7 +151,7 @@
           push('word', mm[1], { member: true }); i += mm[0].length; continue;
         }
       }
-      if (c === '/' && toks.length && /[A-Za-z?]/.test(src[i + 1] || '') && ((toks[toks.length - 1].t === 'word' && !toks[toks.length - 1].member) || (/\s/.test(src[i - 1] || '') && (function () { var first = null; for (var q = toks.length - 1; q >= 0; q--) { var tq = toks[q]; if (tq.t === 'nl' || (tq.t === 'p' && (tq.v === ';' || tq.v === '|' || tq.v === '{' || tq.v === '('))) break; if (tq.t === 'word' && /^\//.test(tq.v)) return true; first = tq; } return !!(first && first.t === 'word' && /(^|\\)(appcmd|dism|robocopy|netsh|auditpol|secedit|certutil|icacls|schtasks|w32tm|sc)(\.exe)?$/i.test(first.v)); })()))) {
+      if (c === '/' && toks.length && /[A-Za-z?]/.test(src[i + 1] || '') && ((toks[toks.length - 1].t === 'word' && !toks[toks.length - 1].member) || (/\s/.test(src[i - 1] || '') && (function () { var first = null, second = null; for (var q = toks.length - 1; q >= 0; q--) { var tq = toks[q]; if (tq.t === 'nl' || (tq.t === 'p' && (tq.v === ';' || tq.v === '|' || tq.v === '{' || tq.v === '('))) break; if (tq.t === 'word' && /^\//.test(tq.v)) return true; second = first; first = tq; } if (first && first.v === '&' && second && /\.exe$/i.test(String(second.v))) return true; return !!(first && first.t === 'word' && /(^|\\)(appcmd|dism|robocopy|netsh|auditpol|secedit|certutil|icacls|schtasks|w32tm|sc|labzip-uninstall|[^\\]+\.exe)(\.exe)?$/i.test(first.v)); })()))) {
         var w1 = '';
         while (i < n && isWordChar(src[i])) { w1 += src[i]; i++; }
         push('word', w1); continue;
@@ -1151,7 +1151,8 @@
   Session.prototype.setVar = function (name, val) {
     var k = name.toLowerCase();
     if (k === 'psitem') k = '_';
-    if (k === 'true' || k === 'false' || k === 'null') throw new PSError('Cannot overwrite variable ' + name + ' because it is read-only or constant.');
+    if (k === 'null') return;
+    if (k === 'true' || k === 'false') throw new PSError('Cannot overwrite variable ' + name + ' because it is read-only or constant.');
     if (/^(script|global):/.test(k)) { (this.rootVars || this.vars)[k.replace(/^[a-z]+:/, '')] = val; return; }
     if (/^(local|private):/.test(k)) k = k.replace(/^[a-z]+:/, '');
     this.vars[k] = val;
@@ -1882,7 +1883,7 @@
     toArr(names).forEach(function (n) {
       var re = wildToRe(n), m = self.services.filter(function (s) { return re.test(s.Name) || re.test(s.DisplayName) && /[*?]/.test(n); });
       if (!m.length && !/[*?]/.test(n)) self.nonTerm("Get-Service : Cannot find any service with service name '" + n + "'.");
-      out = out.concat(m);
+      m.forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
     });
     return out;
   }, { examples: ['Get-Service', 'Get-Service -Name Spooler', "Get-Service | Where-Object Status -eq 'Running'"] });
@@ -2005,11 +2006,16 @@
     needInput(input, 'Sort-Object');
     var props = selectProps(this, b, 0), desc = b.sw('Descending'), items = input.slice();
     var keyFns = props ? props.map(function (p) { return typeof p === 'object' ? p.get : function (o) { return getProp(o, p); }; }) : [function (o) { return o; }];
+    var rawProps = props ? toArr(b.get('Property', 0)) : [], keyDesc = keyFns.map(function (f, i) {
+      var rp = rawProps[i]; if (rp && rp.__hash) { if (rp.__data['descending'] !== undefined) return truthy(rp.__data['descending']); if (rp.__data['ascending'] !== undefined) return !truthy(rp.__data['ascending']); }
+      return desc;
+    });
     items.sort(function (x, y) {
       for (var i = 0; i < keyFns.length; i++) {
         var a = keyFns[i](x), c = keyFns[i](y);
+        if (typeof a === 'boolean') a = a ? 1 : 0; if (typeof c === 'boolean') c = c ? 1 : 0;
         var r = (a === null || a === undefined) ? ((c === null || c === undefined) ? 0 : -1) : (c === null || c === undefined) ? 1 : cmpVals(a, c);
-        if (r !== 0) return desc ? -r : r;
+        if (r !== 0) return keyDesc[i] ? -r : r;
       }
       return 0;
     });
@@ -2719,7 +2725,7 @@
   DEFAULT_PROPS.DnsRecord = ['Name', 'Type', 'TTL', 'Section', 'IPAddress'];
 
   var IPS = { 'lab-web01': '10.10.20.21', 'lab-web02': '10.10.20.22', 'lab-sql01': '10.10.20.31', 'localhost': '127.0.0.1', '.': '127.0.0.1' };
-  function ipOf(name) { return IPS[String(name).toLowerCase().replace(/\.lab\.local$/, '')] || null; }
+  function ipOf(name) { var n = String(name).toLowerCase().replace(/\.lab\.local$/, ''); if (IPS[n]) return IPS[n]; for (var k in IPS) if (IPS[k] === n && k !== 'localhost' && k !== '.') return n; return null; }
   function guid() { var h = '0123456789abcdef', s = ''; for (var i = 0; i < 32; i++) s += h[Math.floor(Math.random() * 16)]; return s.substr(0, 8) + '-' + s.substr(8, 4) + '-4' + s.substr(13, 3) + '-a' + s.substr(17, 3) + '-' + s.substr(20, 12); }
 
   function appArgs(session, b) {
@@ -2813,7 +2819,7 @@
   def('Test-NetConnection', 'Checks whether a computer answers, and optionally whether a port is open.', function (b) {
     var name = toStr(b.get('ComputerName', 0) || 'internetbeacon.msedge.net'), port = b.has('Port') ? Number(b.get('Port')) : (b.has('CommonTCPPort') ? ({ http: 80, rdp: 3389, smb: 445, winrm: 5985 })[toStr(b.get('CommonTCPPort')).toLowerCase()] : null);
     var ip = ipOf(name), quiet = b.has('InformationLevel') && /quiet/i.test(toStr(b.get('InformationLevel')));
-    var open = ip !== null && (port === null || [80, 443, 3389, 445, 5985, 1433].indexOf(port) >= 0 && !(port === 1433 && !/sql/i.test(name)));
+    var open = ip !== null && (port === null || [80, 443, 3389, 445, 5985, 1433].indexOf(port) >= 0 && !(port === 1433 && !/sql/i.test(name) && ip !== '10.10.20.31'));
     if (quiet) return port === null ? ip !== null : open;
     if (!ip) { this.warn('Name resolution of ' + name + ' failed'); return { __type: 'PSCustomObject', ComputerName: name, RemoteAddress: '', InterfaceAlias: '', SourceAddress: '', PingSucceeded: false }; }
     if (port !== null) {
@@ -2936,7 +2942,7 @@
     if (b.has('EntryType')) { var et = toArr(b.get('EntryType')).map(function (x) { return toStr(x).toLowerCase(); }); ev = ev.filter(function (e) { return et.indexOf(e.level.toLowerCase()) >= 0; }); }
     if (b.has('Source')) { var sr = wildToRe(b.get('Source')); ev = ev.filter(function (e) { return sr.test(e.source); }); }
     if (b.has('Newest')) ev = ev.slice(0, Number(b.get('Newest')));
-    return ev.map(function (e) { return { __type: 'EventLogEntry', Index: e.index, Time: fmtDate(e.time, 'MMM dd HH:mm'), EntryType: e.level, Source: e.source, InstanceID: e.id, Message: e.msg, TimeGenerated: e.time }; });
+    return ev.map(function (e) { return { __type: 'EventLogEntry', Index: e.index, Time: fmtDate(e.time, 'MMM dd HH:mm'), EntryType: e.level, Source: e.source, InstanceID: e.id, EventID: e.id, Message: e.msg, TimeGenerated: e.time }; });
   });
   def('Get-WinEvent', 'Reads event logs, newer and faster than Get-EventLog.', function (b) {
     var fh = b.get('FilterHashtable'), log, level = null;
@@ -3465,7 +3471,7 @@
           this.emitText(e2.message, e2.kind === 'unsupported' ? 'note' : 'err');
           if (e2.kind === 'unsupported') break; continue;
         }
-        this.emitText('The practice console hit a problem running this line: ' + (e2 && e2.message ? e2.message : e2), 'err');
+        if (typeof process !== 'undefined' && process.env.PSDEBUG) console.log(e2 && e2.stack); this.emitText('The practice console hit a problem running this line: ' + (e2 && e2.message ? e2.message : e2), 'err');
         break;
       }
     }
@@ -3940,6 +3946,12 @@
     if (!/^(hklm|hkcu|hkey_|microsoft\.powershell\.core\\registry)/i.test(toStr(p))) return _getItemProperty.call(this, b, input, ctx);
     var self = this, out = [], names = b.has('Name') ? toArr(b.get('Name')).map(toStr) : (b.pos.length > 1 ? toArr(b.get('', 1)).map(toStr) : null);
     toArr(p).forEach(function (pp) {
+      if (/\\\*$/.test(toStr(pp))) {
+        var parent = regKey(toStr(pp).replace(/\\\*$/, '')).toLowerCase(), reg = self.registry();
+        if (!reg[parent]) { self.nonTerm('Get-ItemProperty : ' + regMissing(pp).message, ctxFor(b)); return; }
+        Object.keys(reg).filter(function (kk) { return kk.indexOf(parent + '\\') === 0 && kk.substr(parent.length + 1).indexOf('\\') < 0; }).sort().forEach(function (kk) { if (reg[kk].values.length) out.push(regItemObj(reg[kk], names)); });
+        return;
+      }
       var k = self.regGet(pp);
       if (!k) { self.nonTerm('Get-ItemProperty : ' + regMissing(pp).message, ctxFor(b)); return; }
       if (names) names.forEach(function (n) { if (!k.values.some(function (v) { return wildToRe(n).test(v[0]); })) self.nonTerm("Get-ItemProperty : Property " + n + " does not exist at path " + k.path.replace(/^HKLM:/, 'HKEY_LOCAL_MACHINE') + ".", ctxFor(b)); });
@@ -4565,7 +4577,7 @@
     var host = curHost(this);
     if (host !== COMPUTER && /^[A-Za-z]:\\/.test(r)) {
       var u = '\\\\' + host + '\\' + r.charAt(0).toUpperCase() + '$' + (r.length > 3 ? '\\' + r.substr(3) : '');
-      if (this.fs[u.toLowerCase()] || !this.fs[r.toLowerCase()]) return u;
+      if (this.fs[u.toLowerCase()] || !this.fs[r.toLowerCase()] || (/^[a-z]:\\program files( \(x86\))?\\/i.test(r) && this.fs[u.toLowerCase().replace(/\\[^\\]+$/, '')])) return u;
     }
     return r;
   };
@@ -5121,7 +5133,7 @@
       var self = this, n = b.get('Name', 0);
       return eachHost(this, b, cmdName, function (h) {
         var st = iisOf(self, cmdName), list = st.sites;
-        if (n !== undefined) { var r = toArr(n).map(wildToRe); list = list.filter(function (s) { return r.some(function (x) { return x.test(s.Name); }); }); if (!list.length) self.nonTerm(cmdName + " : Web site '" + toStr(n) + "' does not exist.", ctxFor(b)); }
+        if (n !== undefined) { var r = toArr(n).map(wildToRe); list = list.filter(function (s) { return r.some(function (x) { return x.test(s.Name); }); }); if (!list.length) { var wmsg = cmdName + " : Web site '" + toStr(n) + "' does not exist."; if (cmdName === 'Get-IISSite') { if (!/^(silentlycontinue|ignore)$/i.test(toStr(b.get('WarningAction') || ''))) self.warn("Web site '" + toStr(n) + "' does not exist."); } else self.nonTerm(wmsg, ctxFor(b)); } }
         return list.map(function (s) { return siteObj(s, h); });
       });
     };
@@ -5576,6 +5588,748 @@
   });
   DEFAULT_PROPS.DataRow = null;
 
+
+
+  // =====================================================================
+  //  ACAS lab: a pretend Tenable.sc at https://lab-acas (REST API), the
+  //  scan findings it reports for the lab servers, and the settings that
+  //  change them. Every host, finding, plugin above 900000, CVE, IAVA and
+  //  score here is made up for the course.
+  // =====================================================================
+
+  // [DateTimeOffset]::FromUnixTimeSeconds(n): Tenable.sc gives times as Unix seconds.
+  var _staticMemberAC = Session.prototype.staticMember;
+  Session.prototype.staticMember = function (type, name) {
+    var t = type.toLowerCase().replace(/^system\./, ''), n = name.toLowerCase();
+    if (t === 'datetimeoffset' && (n === 'fromunixtimeseconds' || n === 'fromunixtimemilliseconds')) {
+      var ms = n === 'fromunixtimeseconds' ? 1000 : 1;
+      return { __type: 'StaticMethod', fn: function (x) { var d = new Date(Number(x) * ms); return { __type: 'DateTimeOffset', DateTime: d, LocalDateTime: d, UtcDateTime: d, Date: new Date(d.getFullYear(), d.getMonth(), d.getDate()) }; } };
+    }
+    if (t === 'datetimeoffset' && n === 'now') { var dn = new Date(); return { __type: 'DateTimeOffset', DateTime: dn, LocalDateTime: dn, UtcDateTime: dn }; }
+    return _staticMemberAC.call(this, type, name);
+  };
+  DEFAULT_PROPS.DateTimeOffset = ['DateTime', 'LocalDateTime'];
+  var _callMethodAC = Session.prototype.callMethod;
+  Session.prototype.callMethod = function (e) {
+    var nm = toStr(e.name).toLowerCase();
+    if (nm === 'tounixtimeseconds' || nm === 'tolocaltime' || nm === 'touniversaltime') {
+      var o = this.evalExpr(e.o);
+      if (o && o.__type === 'DateTimeOffset' && nm === 'tounixtimeseconds') return Math.floor(o.DateTime.getTime() / 1000);
+      if (isDate(o) && nm !== 'tounixtimeseconds') return o;
+    }
+    return _callMethodAC.call(this, e);
+  };
+
+  // ---- Set-Service, and services that are disabled refuse to start ----
+  KNOWN_PARAMS['start-service'] = 'name displayname inputobject passthru include exclude whatif confirm'.split(' ');
+  KNOWN_PARAMS['restart-service'] = 'name displayname inputobject force passthru include exclude whatif confirm'.split(' ');
+  def('Set-Service', 'Changes a service: its startup type, or starts and stops it. Add -ComputerName for other servers.', function (b, input) {
+    var self = this, names = toArr(b.get('Name', 0) || []).map(toStr), start = b.get('StartupType'), status = b.get('Status');
+    flat(input || []).forEach(function (x) { if (x && x.__type === 'Service') names.push(x.Name); });
+    if (!names.length) throw new PSError('Set-Service : Cannot process command because of one or more missing mandatory parameters: Name.');
+    if (start !== undefined) {
+      var st = toStr(start), ok = ['Automatic', 'Manual', 'Disabled', 'AutomaticDelayedStart', 'Boot', 'System'];
+      var m = ok.filter(function (x) { return x.toLowerCase() === st.toLowerCase(); })[0];
+      if (!m) throw new PSError("Set-Service : Cannot bind parameter 'StartupType'. Cannot convert value \"" + st + "\" to type \"System.ServiceProcess.ServiceStartMode\". Specify one of the following enumerator names and try again: Boot, System, Automatic, Manual, Disabled, AutomaticDelayedStart");
+      start = m === 'AutomaticDelayedStart' ? 'Automatic' : m;
+    }
+    var res = eachHost(this, b, 'Set-Service', function (h) {
+      var out = [];
+      names.forEach(function (n) {
+        var s = self.services.filter(function (x) { return x.Name.toLowerCase() === n.toLowerCase() || x.DisplayName.toLowerCase() === n.toLowerCase(); })[0];
+        if (!s) { self.nonTerm("Set-Service : Service " + n + " was not found on computer '" + (b.has('ComputerName') ? h : '.') + "'."); return; }
+        if (b.sw('WhatIf')) { self.emitText('What if: Performing the operation "Set-Service" on target "' + s.DisplayName + ' (' + s.Name + ')".', 'out'); return; }
+        if (start !== undefined) s.StartType = start;
+        if (status !== undefined) {
+          var want = toStr(status).toLowerCase();
+          if (want === 'running') { if (s.StartType === 'Disabled') throw new PSError("Set-Service : Service '" + s.DisplayName + " (" + s.Name + ")' cannot be started due to the following error: Cannot start service " + s.Name + " on computer '" + (b.has('ComputerName') ? h : '.') + "'. (Its startup type is Disabled.)"); s.Status = 'Running'; s.CanStop = true; }
+          else if (want === 'stopped') { s.Status = 'Stopped'; s.CanStop = false; }
+        }
+        out.push(s);
+      });
+      return out;
+    });
+    return b.sw('PassThru') ? res : [];
+  }, { examples: ["Set-Service -Name RemoteRegistry -StartupType Manual", "Set-Service -Name RemoteRegistry -StartupType Automatic -Status Running -ComputerName LAB-WEB02"] });
+  ['start-service', 'restart-service'].forEach(function (cn) {
+    var base = COMMANDS[cn].impl;
+    COMMANDS[cn].impl = function (b, input, ctx) {
+      var self = this, names = toArr(b.get('Name', 0) || []).map(toStr).concat(flat(input || []).filter(function (x) { return x && x.__type === 'Service'; }).map(function (x) { return x.Name; }));
+      if (!b.sw('WhatIf')) names.forEach(function (n) {
+        var s = self.services.filter(function (x) { return x.Name.toLowerCase() === n.toLowerCase(); })[0];
+        if (s && s.StartType === 'Disabled') throw new PSError((cn === 'start-service' ? 'Start-Service' : 'Restart-Service') + " : Service '" + s.DisplayName + " (" + s.Name + ")' cannot be started due to the following error: Cannot start service " + s.Name + " on computer '.'. (Its startup type is Disabled: change it with Set-Service first.)");
+      });
+      return base.call(this, b, input, ctx);
+    };
+  });
+  var _hostSvcGetAC = Object.getOwnPropertyDescriptor(Session.prototype, 'services');
+  Object.defineProperty(Session.prototype, 'services', {
+    configurable: true,
+    get: function () {
+      var list = _hostSvcGetAC.get.call(this), h = curHost(this);
+      if (!list.__acas) {
+        var rr = list.filter(function (x) { return x.Name === 'RemoteRegistry'; })[0];
+        if (rr) { if (h === 'LAB-WEB02') { rr.Status = 'Stopped'; rr.StartType = 'Disabled'; rr.CanStop = false; } else { rr.Status = 'Running'; rr.StartType = 'Automatic'; rr.CanStop = true; } }
+        Object.defineProperty(list, '__acas', { value: true, enumerable: false });
+      }
+      return list;
+    },
+    set: function (v) { _hostSvcGetAC.set.call(this, v); }
+  });
+
+  // ---- registry: SCHANNEL settings, and two programs' uninstall entries ----
+  var AC_UNINST = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall';
+  var AC_SCH = 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL';
+  var _registryAC = Session.prototype.registry;
+  Session.prototype.registry = function () {
+    var r = _registryAC.call(this), h = curHost(this);
+    if (!r.__acas) {
+      Object.defineProperty(r, '__acas', { value: true, enumerable: false });
+      function key(p, vals) { if (!r[p.toLowerCase()]) r[p.toLowerCase()] = { path: p, values: vals || [] }; }
+      key(AC_UNINST); key(AC_SCH); key(AC_SCH + '\\Protocols'); key(AC_SCH + '\\Ciphers');
+      if (h === 'LAB-WEB01' || h === 'LAB-WEB02')
+        key(AC_UNINST + '\\LabZip', [['DisplayName', 'LabZip 22.01 (x64)', 'String'], ['DisplayVersion', '22.01', 'String'], ['Publisher', 'Lab Tools', 'String'], ['InstallLocation', 'C:\\Program Files\\LabZip\\', 'String'], ['UninstallString', '"C:\\Program Files\\LabZip\\labzip-uninstall.exe" /S', 'String']]);
+      if (h === 'LAB-SQL01')
+        key(AC_UNINST + '\\LabReader', [['DisplayName', 'LabReader 1.4.2', 'String'], ['DisplayVersion', '1.4.2', 'String'], ['Publisher', 'Lab Tools', 'String'], ['InstallLocation', 'C:\\Program Files\\LabReader\\', 'String'], ['UninstallString', '"C:\\Program Files\\LabReader\\uninstall.exe" /S', 'String']]);
+    }
+    return r;
+  };
+  function acRegVal(session, host, path, name) {
+    return withHost(session, host, function () { var k = session.registry()[path.toLowerCase()]; if (!k) return undefined; var v = k.values.filter(function (x) { return x[0].toLowerCase() === name.toLowerCase(); })[0]; return v ? v[1] : undefined; });
+  }
+  function acRegKey(session, host, path) { return withHost(session, host, function () { return !!session.registry()[path.toLowerCase()]; }); }
+
+  // ---- files: the ACAS folder, LabZip on both web servers ----
+  var _makeFsAC = makeFs;
+  makeFs = function () {
+    var fs = _makeFsAC();
+    function dir(p, age) { if (!fs[p.toLowerCase()]) fs[p.toLowerCase()] = { type: 'dir', path: p, mtime: daysAgo(age || 10, 9), ctime: daysAgo(200, 9) }; }
+    function file(p, content, age, size) { var d = daysAgo(age === undefined ? 1 : age, 14); fs[p.toLowerCase()] = { type: 'file', path: p, content: content || '', mtime: d, ctime: d, size: size }; }
+    ['C:\\Lab\\ACAS', 'C:\\Lab\\ACAS\\Notices', 'C:\\Lab\\ACAS\\Notes', 'C:\\Lab\\ACAS\\Exports', 'C:\\Program Files', 'C:\\Program Files\\LabZip',
+      '\\\\LAB-WEB02\\C$\\Program Files', '\\\\LAB-WEB02\\C$\\Program Files\\LabZip', '\\\\LAB-SQL01\\C$\\Program Files'].forEach(function (d) { dir(d, 60); });
+    ['C:\\Program Files\\LabZip', '\\\\LAB-WEB02\\C$\\Program Files\\LabZip'].forEach(function (p) {
+      file(p + '\\labzip.exe', 'MZ (pretend program)', 400, 1482752); file(p + '\\labzip.dll', 'MZ (pretend library)', 400, 2207744); file(p + '\\labzip-uninstall.exe', 'MZ (pretend uninstaller)', 400, 98304);
+    });
+    file('C:\\Lab\\ACAS\\README.txt', 'Lab ACAS (Tenable.sc) for the course\r\n\r\nWeb console:  https://lab-acas\r\nREST API:     https://lab-acas/rest/\r\nAPI key:      in the vault as LabAcasApiKey. Send it in an x-apikey header:\r\n              $headers = @{ \'x-apikey\' = (Get-Secret -Name LabAcasApiKey -AsPlainText) }\r\nYour account: lab.test (role: Security Analyst, group: Lab Servers)\r\n\r\nEverything here is made up for the course: servers, findings, plugin IDs above 900000, CVEs, IAVAs and scores.\r\n', 20);
+    file('C:\\Lab\\ACAS\\inventory.csv', 'Name,Role,Owner,Notes\r\nLAB-WEB01,Web (LabApp),Web team,\r\nLAB-WEB02,Web (LabApp),Web team,\r\nLAB-SQL01,SQL Server,Database team,Rebuilt last month\r\n', 12);
+    file('C:\\Lab\\ACAS\\Notes\\labzip-owner.txt', 'From: LabReports app owner\r\nSubject: RE: LabZip on the web servers\r\n\r\nLAB-WEB02: nothing uses LabZip there. Remove it whenever you like.\r\nLAB-WEB01: the nightly LabReports export still calls labzip.exe. Version 2.5 of LabReports drops it,\r\nand that ships in about 4 weeks. Please leave LabZip on LAB-WEB01 until then.\r\n', 1);
+    file('C:\\Lab\\ACAS\\Notices\\IAVA-2026-A-0907.txt', 'LAB NOTICE (made up for the course, not a real IAVM)\r\n\r\nIAVA:        2026-A-0907\r\nTitle:       LabZip remote code execution\r\nAffects:     LabZip versions before 24.07\r\nFix:         update to 24.07 or later, or remove LabZip where it is not needed\r\nPlugin:      900230 (LabZip < 24.07 Remote Code Execution)\r\nRelease:     ' + daysAgo(1).toDateString() + '\r\nAcknowledge: 5 days after release\r\nComply by:   21 days after release, or have an approved POA&M\r\n', 1);
+    file('C:\\Lab\\ACAS\\Notices\\IAVA-2026-A-0901.txt', 'LAB NOTICE (made up for the course, not a real IAVM)\r\n\r\nIAVA:        2026-A-0901\r\nTitle:       Windows Server 2022 security update\r\nAffects:     Windows Server 2022 without KB5035857\r\nFix:         install KB5035857 or a later cumulative update\r\nPlugin:      900101\r\nRelease:     ' + daysAgo(30).toDateString() + '\r\nComply by:   21 days after release\r\n', 30);
+    return fs;
+  };
+  def('labzip-uninstall', 'The LabZip uninstaller (C:\\Program Files\\LabZip\\labzip-uninstall.exe). /S removes LabZip without asking.', function (b) {
+    var h = curHost(this), base = h === COMPUTER ? 'C:\\Program Files\\LabZip' : '\\\\' + h + '\\C$\\Program Files\\LabZip', self = this;
+    if (!this.fs[base.toLowerCase() + '\\labzip-uninstall.exe']) throw new PSError("The term 'labzip-uninstall' is not recognized as the name of a cmdlet, function, script file, or operable program. (LabZip isn't installed on " + h + '.)');
+    var args = b.pos.map(function (p) { return toStr(self.evalExpr(p)); }).join(' ');
+    if (!/\/s\b/i.test(args)) return ['LabZip Setup: Remove LabZip 22.01 from this computer? (The practice console can\'t click buttons: add /S to remove it silently.)'];
+    Object.keys(this.fs).forEach(function (k) { if (k === base.toLowerCase() || k.indexOf(base.toLowerCase() + '\\') === 0) delete self.fs[k]; });
+    withHost(this, h, function () { delete self.registry()[(AC_UNINST + '\\LabZip').toLowerCase()]; });
+    this.vars['lastexitcode'] = 0;
+    return [];
+  }, { app: true });
+
+  // ---- vault: the ACAS API key ----
+  var _vaultAC = Session.prototype.vault;
+  Session.prototype.vault = function () {
+    var v = _vaultAC.call(this);
+    if (!v.labacasapikey) v.labacasapikey = { Name: 'LabAcasApiKey', Type: 'SecureString', value: secure('accesskey=lab-access-not-real; secretkey=lab-secret-not-real'), Metadata: 'Your lab Tenable.sc API keys (send as the x-apikey header)' };
+    return v;
+  };
+
+  // ---- the findings a scan reports for one server, from its state now ----
+  var ACAS_IP = { 'LAB-WEB01': '10.10.20.21', 'LAB-WEB02': '10.10.20.22', 'LAB-SQL01': '10.10.20.31' };
+  function hostOfIp(ip) { for (var h in ACAS_IP) if (ACAS_IP[h] === ip) return h; return null; }
+  function hostOfName(n) { n = toStr(n).toUpperCase().split('.')[0]; return ACAS_IP[n] ? n : null; }
+  var AC_SEV = ['Info', 'Low', 'Medium', 'High', 'Critical'];
+  var AC_SEVDESC = ['Informative', 'Low Severity', 'Medium Severity', 'High Severity', 'Critical Severity'];
+  var AC_PLUGINS = {
+    '19506': { name: 'Nessus Scan Information', family: 'Settings', sev: 0, synopsis: 'This plugin displays information about the Nessus scan.', solution: 'n/a' },
+    '10394': { name: 'Microsoft Windows SMB Log In Possible', family: 'Windows', sev: 0, synopsis: 'It was possible to log into the remote host.', solution: 'n/a' },
+    '26917': { name: 'Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry', family: 'Windows', sev: 0, synopsis: 'Nessus is not able to access the remote Windows Registry.', solution: 'Make sure the Remote Registry service is running on the host (Manual or Automatic, not Disabled), that the scan account has administrator rights, and that a firewall is not blocking it.' },
+    '21745': { name: 'OS Security Patch Assessment Failed', family: 'Settings', sev: 0, synopsis: 'Errors prevented OS Security Patch Assessment.', solution: 'Fix the problems listed in the output, then scan again.' },
+    '117887': { name: 'OS Security Patch Assessment Available', family: 'Settings', sev: 0, synopsis: 'Nessus was able to log in to the remote host using the provided credentials and enumerate OS security patch levels.', solution: 'n/a' },
+    '104743': { name: 'TLS Version 1.0 Protocol Detection', family: 'Service detection', sev: 2, cvss: '6.5', synopsis: 'The remote service encrypts traffic using an older version of TLS.', solution: 'Enable support for TLS 1.2 and 1.3, and disable support for TLS 1.0.' },
+    '42873': { name: 'SSL Medium Strength Cipher Suites Supported (SWEET32)', family: 'General', sev: 3, cvss: '7.5', vpr: '6.1', cve: 'CVE-2016-2183', synopsis: 'The remote service supports the use of medium strength SSL ciphers.', solution: 'Reconfigure the affected application if possible to avoid use of medium strength ciphers (such as 3DES).' },
+    '57582': { name: 'SSL Self-Signed Certificate', family: 'General', sev: 2, cvss: '6.5', synopsis: 'The SSL certificate chain for this service ends in an unrecognized self-signed certificate.', solution: 'Purchase or generate a proper SSL certificate for this service.' },
+    '900101': { name: 'KB5035857: Windows Server 2022 Security Update (lab)', family: 'Windows : Microsoft Bulletins', sev: 4, cvss: '9.8', vpr: '9.0', exploit: 'Yes', cve: 'CVE-LAB-2026-0101', xref: 'IAVA #2026-A-0901', synopsis: 'The remote Windows host is missing security update KB5035857.', solution: 'Apply security update KB5035857 or a later cumulative update.' },
+    '900230': { name: 'LabZip < 24.07 Remote Code Execution (lab)', family: 'Windows', sev: 3, cvss: '7.8', vpr: '7.4', exploit: 'Yes', cve: 'CVE-LAB-2026-0230', xref: 'IAVA #2026-A-0907', synopsis: 'An archive program on the remote host is affected by a remote code execution flaw.', solution: 'Upgrade LabZip to 24.07 or later, or remove it if it is not needed.' },
+    '900301': { name: 'LabReader 1.x < 1.6 Remote Code Execution (lab)', family: 'Windows', sev: 3, cvss: '8.8', vpr: '6.7', exploit: 'No', cve: 'CVE-LAB-2026-0301', xref: 'IAVA #2026-A-0880', synopsis: 'A document reader on the remote host is affected by a remote code execution flaw.', solution: 'Upgrade LabReader to 1.6.0 or later.' },
+    '21156': { name: 'Windows Compliance Checks', family: 'Windows Compliance Checks', sev: 0, synopsis: 'Compliance checks against a security benchmark (audit file).', solution: 'See the check for the required setting.' }
+  };
+  var AC_CHECKS = [
+    { id: 'LABSTIG-0010', title: 'Machine inactivity limit must be 900 seconds or less', path: 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System', name: 'InactivityTimeoutSecs', want: '900 or less', test: function (v) { return v !== undefined && Number(v) > 0 && Number(v) <= 900; } },
+    { id: 'LABSTIG-0020', title: 'Do not display last user name must be enabled', path: 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System', name: 'DontDisplayLastUserName', want: '1', test: function (v) { return Number(v) === 1; } },
+    { id: 'LABSTIG-0030', title: 'The SMB 1.0 protocol must be removed', feature: true, want: 'FS-SMB1 not installed' }
+  ];
+  Session.prototype.acasCredentialed = function (h) {
+    var self = this; return withHost(this, h, function () { var rr = self.services.filter(function (x) { return x.Name === 'RemoteRegistry'; })[0]; return !!(rr && rr.Status === 'Running'); });
+  };
+  Session.prototype.acasFindings = function (h, audit, when) {
+    var self = this, cred = this.acasCredentialed(h), out = [], ip = ACAS_IP[h];
+    function add(pid, port, proto, text, extra) { var f = { host: h, ip: ip, pluginID: pid, port: String(port), protocol: proto || 'TCP', pluginText: text }; if (extra) for (var k in extra) f[k] = extra[k]; out.push(f); }
+    var t = when || new Date();
+    var info = ['Information about this scan : ', '', 'Nessus version : 10.8.3', 'Scanner edition used : Nessus', 'Scan type : Normal',
+      'Scan policy used : ' + (audit ? 'Lab - DISA STIG audit (Windows Server 2022)' : 'Lab - Basic Network Scan (credentialed)'), 'Scanner IP : 10.10.20.5', 'Port scanner(s) : nessus_syn_scanner',
+      'Port range : default', 'Thorough tests : no', 'Experimental tests : no', 'Paranoia level : 1', 'Report verbosity : 1', 'Safe checks : yes',
+      'Credentialed checks : ' + (cred ? "yes, as 'LAB\\svc-acas-scan' via SMB" : 'no'), 'Patch management checks : None',
+      'Scan Start Date : ' + t.getFullYear() + '/' + (t.getMonth() + 1) + '/' + t.getDate() + ' ' + t.getHours() + ':' + ('0' + t.getMinutes()).slice(-2), 'Scan duration : ' + (cred ? 412 : 96) + ' sec'];
+    add('19506', 0, 'TCP', info.join('\n'));
+    add('10394', 445, 'TCP', "- The SMB tests will be done as 'LAB\\svc-acas-scan'/******");
+    if (cred) add('117887', 0, 'TCP', 'OS Security Patch Assessment is available for this host.\n\n  Protocol : SMB\n  User     : LAB\\svc-acas-scan');
+    else {
+      add('26917', 445, 'TCP', 'Could not connect to the registry because:\nCould not connect to \\winreg');
+      add('21745', 0, 'TCP', 'The following issues were reported :\n\n  - Protocol : SMB\n    Message  : Could not connect to the remote registry, so local checks could not run.');
+    }
+    if (h !== 'LAB-SQL01') {
+      if (Number(acRegVal(this, h, AC_SCH + '\\Protocols\\TLS 1.0\\Server', 'Enabled')) !== 0 || acRegVal(this, h, AC_SCH + '\\Protocols\\TLS 1.0\\Server', 'Enabled') === undefined)
+        add('104743', 443, 'TCP', 'TLSv1 is enabled and the server supports at least one cipher.');
+      if (acRegVal(this, h, AC_SCH + '\\Ciphers\\Triple DES 168', 'Enabled') === undefined || Number(acRegVal(this, h, AC_SCH + '\\Ciphers\\Triple DES 168', 'Enabled')) !== 0)
+        add('42873', 443, 'TCP', 'List of medium strength cipher suites supported by the remote server :\n\n  Medium Strength Ciphers (> 64-bit and < 112-bit key, or 3DES)\n\n    Name                          Code             KEX           Auth     Encryption             MAC\n    ----------------------        ----------       ---           ----     ---------------------  ---\n    DES-CBC3-SHA                  0x00, 0x0A       RSA           RSA      3DES-CBC(168)          SHA1');
+    } else {
+      add('57582', 1433, 'TCP', 'The following certificate was found at the top of the certificate\nchain sent by the remote host, but it is self-signed and not\nfound in the list of known certificate authorities :\n\n|-Subject : CN=SSL_Self_Signed_Fallback');
+    }
+    if (cred) {
+      if (h === 'LAB-SQL01' && !withHost(this, h, function () { return KBS.filter(function (k) { return k[2] > 25; }).some(function (k) { return k[1] === 'KB5035857'; }); }))
+        add('900101', 445, 'TCP', '\nThe remote host is missing one of the following rollup KBs :\n  - 5035857\n\n  - C:\\Windows\\system32\\ntoskrnl.exe has not been patched.\n    Remote version : 10.0.20348.2227\n    Should be      : 10.0.20348.2340');
+      if (acRegKey(this, h, AC_UNINST + '\\LabZip'))
+        add('900230', 445, 'TCP', '\n  Path              : C:\\Program Files\\LabZip\\\n  Installed version : 22.01\n  Fixed version     : 24.07');
+      if (acRegKey(this, h, AC_UNINST + '\\LabReader'))
+        add('900301', 445, 'TCP', '\n  Path              : C:\\Program Files\\LabReader\\\n  Installed version : 1.4.2\n  Fixed version     : 1.6.0\n\nNote: the version was read from the Uninstall registry entry.');
+      if (audit) AC_CHECKS.forEach(function (c) {
+        var pass, remote;
+        if (c.feature) { var fs = self.featureSet(h); remote = (fs['fs-smb1'] || fs['smb1protocol']) ? 'FS-SMB1 installed' : 'FS-SMB1 not installed'; pass = remote === 'FS-SMB1 not installed'; }
+        else { var v = acRegVal(self, h, c.path, c.name); remote = v === undefined ? 'not set' : String(v); pass = c.test(v); }
+        add('21156', 0, 'TCP', '[' + (pass ? 'PASSED' : 'FAILED') + ']\n\n' + c.id + ': ' + c.title + '\n\nRemote value: ' + remote + '\nPolicy value: ' + c.want + (c.path ? '\n\nSetting: ' + c.path + '\\' + c.name : ''),
+          { name: c.id + ': ' + c.title, sev: pass ? 0 : 3, check: c.id, passed: pass });
+      });
+    }
+    return out;
+  };
+
+  // ---- the pretend Tenable.sc: assets, policies, scans and their results ----
+  function epoch(d) { return Math.floor(d.getTime() / 1000); }
+  Session.prototype.acas = function () {
+    if (this._acas) return this._acas;
+    var self = this, A = this._acas = { nextResult: 1206, nextScan: 34, nextAsset: 13, nextRule: 1, accept: [], recast: [] };
+    A.assets = [
+      { id: '11', name: 'Lab servers', description: 'Every lab server, by IP', type: 'static', definedIPs: '10.10.20.21,10.10.20.22,10.10.20.23' },
+      { id: '12', name: 'Lab web servers', description: 'Web servers, by DNS name', type: 'dnsname', definedDNSNames: 'lab-web01.lab.local,lab-web02.lab.local' }
+    ];
+    A.policies = [
+      { id: '21', name: 'Lab - Basic Network Scan (credentialed)', description: 'Full vulnerability scan with Windows credentials', policyTemplate: { name: 'Basic Network Scan' }, families: 'All plugin families', auditFiles: [] },
+      { id: '22', name: 'Lab - Host Discovery', description: 'Finds live hosts and open ports. No vulnerability checks.', policyTemplate: { name: 'Host Discovery' }, families: 'Port scanners, Service detection', auditFiles: [] },
+      { id: '23', name: 'Lab - DISA STIG audit (Windows Server 2022)', description: 'Compliance checks from a STIG audit file, with credentials', policyTemplate: { name: 'SCAP and OVAL Auditing' }, families: 'Policy Compliance, Windows Compliance Checks, Settings', auditFiles: [{ id: '7', name: 'Lab - Windows Server 2022 STIG (made-up checks)' }] }
+    ];
+    A.credentials = [{ id: '41', name: 'Lab SMB - svc-acas-scan', description: 'Windows domain account for credentialed scans', type: 'windows', authType: 'password', username: 'svc-acas-scan', domain: 'LAB' }];
+    A.scans = [
+      { id: '31', name: 'Lab servers - weekly credentialed', description: 'Every Saturday 02:00', policy: { id: '21' }, assets: [{ id: '11' }], ipList: '', credentials: [{ id: '41' }], schedule: { type: 'ical', repeatRule: 'FREQ=WEEKLY;INTERVAL=1;BYDAY=SA', start: 'TZID=America/New_York:20260103T020000' } },
+      { id: '32', name: 'Lab servers - STIG audit', description: 'First Sunday of the month', policy: { id: '23' }, assets: [{ id: '11' }], ipList: '', credentials: [{ id: '41' }], schedule: { type: 'ical', repeatRule: 'FREQ=MONTHLY;BYDAY=1SU', start: 'TZID=America/New_York:20260104T030000' } },
+      { id: '33', name: 'Lab - host discovery', description: 'On demand', policy: { id: '22' }, assets: [{ id: '11' }], ipList: '', credentials: [], schedule: { type: 'template' } }
+    ];
+    // History: SQL01 was at 10.10.20.23 until it was rebuilt 30 days ago; now it is 10.10.20.31.
+    A.results = [];
+    function past(id, scanId, days, hosts) {
+      var when = daysAgo(days, 2), sc = A.scans.filter(function (s) { return s.id === scanId; })[0], audit = sc.policy.id === '23', f = [];
+      hosts.forEach(function (h) {
+        var orig = h, saved = {};
+        if (h === 'LAB-WEB02x') h = 'LAB-WEB02';
+        f = f.concat(self.acasFindings(h, audit, when).map(function (x) { if (orig === 'LAB-SQL01') x.ip = '10.10.20.23'; return x; }));
+      });
+      A.results.push({ id: String(id), name: sc.name, scanID: scanId, status: 'Completed', startTime: epoch(when), finishTime: epoch(when) + 1800, totalIPs: 3, scannedIPs: hosts.length, findings: f, hosts: hosts.slice() });
+    }
+    past(1095, '32', 38, ['LAB-WEB01', 'LAB-WEB02', 'LAB-SQL01']);
+    past(1102, '31', 37, ['LAB-WEB01', 'LAB-WEB02', 'LAB-SQL01']);
+    past(1150, '31', 16, ['LAB-WEB01', 'LAB-WEB02']);
+    past(1170, '31', 9, ['LAB-WEB01', 'LAB-WEB02']);
+    past(1188, '32', 7, ['LAB-WEB01', 'LAB-WEB02']);
+    past(1205, '31', 2, ['LAB-WEB01', 'LAB-WEB02']);
+    // first seen for the old findings
+    A.firstSeen = {};
+    var FIRST = { '104743': 210, '42873': 210, '57582': 300, '900101': 52, '900230': 75, '900301': 140, '26917': 44, '21745': 44 };
+    A.results.forEach(function (r) { r.findings.forEach(function (f) { var k = f.host + '|' + f.pluginID + '|' + f.port + '|' + (f.check || ''); var d = FIRST[f.pluginID] ? epoch(daysAgo(FIRST[f.pluginID], 2)) : r.startTime; if (!A.firstSeen[k] || d < A.firstSeen[k]) A.firstSeen[k] = d; }); });
+    return A;
+  };
+  function wrap(resp) { return { type: 'regular', response: resp, error_code: 0, error_msg: '', warnings: [], timestamp: Math.floor(Date.now() / 1000) }; }
+  function pick(o, fields) {
+    if (!fields) { var d = { id: o.id, name: o.name, description: o.description || '' }; return d; }
+    var r = { id: o.id }; fields.split(',').forEach(function (f) { f = f.trim(); if (f && f !== 'id' && o[f] !== undefined) r[f] = o[f]; }); return r;
+  }
+  function resultPublic(r) {
+    return { id: r.id, name: r.name, description: '', status: r.status, scan: { id: r.scanID }, startTime: String(r.startTime), finishTime: String(r.finishTime), totalIPs: String(r.totalIPs), scannedIPs: String(r.scannedIPs), importStatus: 'Finished', repository: { id: '1', name: 'Lab-Repo' } };
+  }
+  Session.prototype.acasRows = function (src, scanID) {
+    var A = this.acas(), self = this, rows = [];
+    function rowOf(f, r) {
+      var p = AC_PLUGINS[f.pluginID], sev = f.sev !== undefined ? f.sev : p.sev, k = f.host + '|' + f.pluginID + '|' + f.port + '|' + (f.check || '');
+      var rc = A.recast.filter(function (x) { return x.plugin.id === f.pluginID && x.hostValue === f.ip && (!x.port || x.port === f.port); })[0];
+      if (rc) sev = Number(rc.newSeverity.id);
+      if (!A.firstSeen[k]) A.firstSeen[k] = r.startTime;
+      return { pluginID: f.pluginID, pluginName: f.name || p.name, severity: { id: String(sev), name: AC_SEV[sev], description: AC_SEVDESC[sev] }, ip: f.ip, dnsName: f.host.toLowerCase() + '.lab.local',
+        netbiosName: 'LAB\\' + f.host, port: f.port, protocol: f.protocol, family: { id: '0', name: p.family, type: f.check ? 'compliance' : 'active' }, repository: { id: '1', name: 'Lab-Repo' },
+        firstSeen: String(A.firstSeen[k]), lastSeen: String(r.startTime), exploitAvailable: p.exploit || 'No', vprScore: p.vpr || '', cvssV3BaseScore: p.cvss || '', cve: p.cve || '', xref: p.xref || '',
+        synopsis: p.synopsis, solution: p.solution, pluginText: f.pluginText, recastRisk: rc ? '1' : '0', acceptRisk: '0', __host: f.host, __check: f.check };
+    }
+    if (src === 'individual') {
+      var r = A.results.filter(function (x) { return x.id === String(scanID); })[0];
+      if (!r) return null;
+      return r.findings.map(function (f) { return rowOf(f, r); });
+    }
+    // cumulative: the newest vulnerability scan and the newest audit scan of each host
+    var latest = {};
+    A.results.forEach(function (r) {
+      var audit = A.scans.filter(function (s) { return s.id === r.scanID; })[0].policy.id === '23';
+      var byHost = {};
+      r.findings.forEach(function (f) { (byHost[f.ip] = byHost[f.ip] || []).push(f); });
+      Object.keys(byHost).forEach(function (ip) {
+        var kv = ip + '|v', ka = ip + '|a';
+        if (!latest[kv] || latest[kv].r.startTime <= r.startTime) latest[kv] = { r: r, f: byHost[ip].filter(function (x) { return !x.check; }) };
+        if (audit && byHost[ip].some(function (x) { return x.check; }) && (!latest[ka] || latest[ka].r.startTime <= r.startTime)) latest[ka] = { r: r, f: byHost[ip].filter(function (x) { return x.check; }) };
+      });
+    });
+    Object.keys(latest).sort().forEach(function (k) { latest[k].f.forEach(function (f) { rows.push(rowOf(f, latest[k].r)); }); });
+    return rows;
+  };
+  function filterRows(rows, filters, A) {
+    var accepted = 'notAccepted';
+    (filters || []).forEach(function (f) {
+      var name = toStr(f.filterName).toLowerCase(), op = toStr(f.operator || '='), val = f.value;
+      if (val && typeof val === 'object' && !isArr(val)) val = val.id !== undefined ? val.id : val.name;
+      val = toStr(val);
+      var lc = val.toLowerCase();
+      function range(field) {
+        var m = /^(\d+):(\d+|all)$/.exec(val); if (!m) return;
+        var now = Date.now() / 1000, lo = Number(m[1]), hi = m[2] === 'all' ? Infinity : Number(m[2]);
+        rows = rows.filter(function (r) { var age = (now - Number(r[field])) / 86400; return age >= lo && age <= hi + 1; });
+      }
+      if (name === 'severity') { var want = val.split(','); rows = rows.filter(function (r) { return want.indexOf(r.severity.id) >= 0; }); }
+      else if (name === 'pluginid') { var ids = val.split(',').map(function (x) { return x.trim(); }); rows = rows.filter(function (r) { return op === '!=' ? ids.indexOf(r.pluginID) < 0 : ids.indexOf(r.pluginID) >= 0; }); }
+      else if (name === 'ip') { var ips = val.split(',').map(function (x) { return x.trim(); }); rows = rows.filter(function (r) { return ips.indexOf(r.ip) >= 0; }); }
+      else if (name === 'dnsname') rows = rows.filter(function (r) { return op === '=' && !/\*/.test(val) ? r.dnsName === lc || r.dnsName.split('.')[0] === lc : r.dnsName.indexOf(lc.replace(/\*/g, '')) >= 0; });
+      else if (name === 'pluginname') rows = rows.filter(function (r) { return r.pluginName.toLowerCase().indexOf(lc) >= 0; });
+      else if (name === 'pluginoutput' || name === 'plugintext') rows = rows.filter(function (r) { return r.pluginText.toLowerCase().indexOf(lc) >= 0; });
+      else if (name === 'family') rows = rows.filter(function (r) { return r.family.name.toLowerCase().indexOf(lc) >= 0; });
+      else if (name === 'xref') rows = rows.filter(function (r) { return r.xref.toLowerCase().replace(/[#:|\s]/g, '').indexOf(lc.replace(/[#:|\s]/g, '')) >= 0; });
+      else if (name === 'cveid' || name === 'cve') rows = rows.filter(function (r) { return r.cve.toLowerCase().indexOf(lc) >= 0; });
+      else if (name === 'exploitavailable') rows = rows.filter(function (r) { return (r.exploitAvailable === 'Yes') === (lc === 'true' || lc === 'yes'); });
+      else if (name === 'lastseen') range('lastSeen');
+      else if (name === 'firstseen') range('firstSeen');
+      else if (name === 'acceptriskstatus') accepted = val;
+      else if (name === 'repository' || name === 'pluginType'.toLowerCase()) { }
+      else throw new Error('filter:' + f.filterName);
+    });
+    var isAcc = function (r) { return A.accept.some(function (x) { return x.plugin.id === r.pluginID && x.hostValue === r.ip && (!x.port || x.port === r.port); }); };
+    rows.forEach(function (r) { if (isAcc(r)) r.acceptRisk = '1'; });
+    if (accepted === 'accepted') rows = rows.filter(isAcc); else if (accepted !== 'all') rows = rows.filter(function (r) { return !isAcc(r); });
+    return rows;
+  }
+  function stripRow(r) { var o = {}; Object.keys(r).forEach(function (k) { if (k.indexOf('__') !== 0) o[k] = r[k]; }); return o; }
+  Session.prototype.acasCall = function (b, cmdName) {
+    var uri = toStr(b.get('Uri', 0)), method = toStr(b.get('Method') || 'GET').toUpperCase(), self = this;
+    var m = /^https?:\/\/lab-acas(\.lab\.local)?(:\d+)?(\/[^?#]*)?(\?[^#]*)?$/i.exec(uri);
+    if (!m) throw new PSError(cmdName + ' : Invalid URI: The hostname could not be parsed.');
+    var path = (m[3] || '/').replace(/\/+$/, ''), q = {};
+    (m[4] || '').replace(/^\?/, '').split('&').forEach(function (kv) { if (!kv) return; var i = kv.indexOf('='); q[decodeURIComponent(kv.substr(0, i < 0 ? kv.length : i)).toLowerCase()] = i < 0 ? '' : decodeURIComponent(kv.substr(i + 1).replace(/\+/g, ' ')); });
+    if (/^https?:\/\/lab-acas(\.lab\.local)?(:\d+)?\/?$/i.test(uri) || !/^\/rest(\/|$)/i.test(path)) return { status: 200, html: true, text: '<!DOCTYPE html><html><head><title>Tenable.sc (lab)</title></head><body><p>Lab Tenable.sc web console. Sign in with your account (in a real browser). The REST API is at https://lab-acas/rest/.</p></body></html>' };
+    if (/^http:/i.test(uri)) throw new PSError(cmdName + ' : Unable to connect to the remote server. (Tenable.sc answers on https only.)');
+    var headers = b.get('Headers'), key = null;
+    if (headers && headers.__hash) Object.keys(headers.__data).forEach(function (k) { if (k === 'x-apikey') key = headers.__data[k]; });
+    if (key && key.__type === 'SecureString') throw new PSError(cmdName + ' : The remote server returned an error: (403) Forbidden. (The header held a SecureString object, not the key text. Use Get-Secret -AsPlainText just before the call.)');
+    var ks = toStr(key || '').replace(/\s+/g, '').toLowerCase();
+    if (ks !== 'accesskey=lab-access-not-real;secretkey=lab-secret-not-real') throw new PSError(cmdName + ' : The remote server returned an error: (403) Forbidden.' + (key ? ' (The API keys are wrong.)' : ' (Tenable.sc wants your API keys in an x-apikey header. They are in the vault as LabAcasApiKey.)'));
+    var A = this.acas(), lp = path.toLowerCase().replace(/^\/rest/, '');
+    function body() {
+      var raw = b.get('Body');
+      if (raw === undefined) throw new PSError(cmdName + ' : The remote server returned an error: (400) Bad Request. (Send the request as JSON with -Body and -ContentType \'application/json\'.)');
+      if (raw && (raw.__hash || raw.__type === 'PSCustomObject')) throw new PSError(cmdName + " : The remote server returned an error: (400) Bad Request. (The body is a hashtable. Turn it into JSON first: $body | ConvertTo-Json -Depth 6)");
+      try { return JSON.parse(toStr(raw)); } catch (ex) { throw new PSError(cmdName + ' : The remote server returned an error: (400) Bad Request. (The body is not valid JSON. Build it with ConvertTo-Json -Depth 6.)'); }
+    }
+    function list(items) { var f = q.fields; var u = items.map(function (o) { return pick(o, f); }); return wrap({ usable: u, manageable: u }); }
+    function one(items, id) { var o = items.filter(function (x) { return x.id === id; })[0]; if (!o) throw new PSError(cmdName + ' : The remote server returned an error: (403) Forbidden. (No object with ID ' + id + ', or your role cannot see it.)'); return wrap(q.fields ? pick(o, q.fields) : o); }
+    var mm;
+    if (lp === '/currentuser') return { status: 200, body: wrap({ id: '5', username: 'lab.test', firstname: 'Lab', lastname: 'Test', role: { id: '3', name: 'Security Analyst' }, group: { id: '2', name: 'Lab Servers' }, lastLogin: String(epoch(new Date())) }) };
+    if (lp === '/repository') return { status: 200, body: wrap([{ id: '1', name: 'Lab-Repo', description: 'IPv4 repository for the lab servers', type: 'Local', dataFormat: 'IPv4' }]) };
+    if (lp === '/asset' && method === 'GET') return { status: 200, body: list(A.assets) };
+    if (lp === '/asset' && method === 'POST') {
+      var ab = body(); if (!ab.name) throw new PSError(cmdName + ' : The remote server returned an error: (400) Bad Request. (An asset list needs a name.)');
+      var na = { id: String(A.nextAsset++), name: ab.name, description: ab.description || '', type: ab.type || 'static' };
+      if (na.type === 'dnsname') na.definedDNSNames = toStr(ab.definedDNSNames || ''); else na.definedIPs = toStr(ab.definedIPs || '');
+      A.assets.push(na); return { status: 200, body: wrap(na) };
+    }
+    if ((mm = /^\/asset\/(\d+)$/.exec(lp))) {
+      if (method === 'PATCH') { var pa = A.assets.filter(function (x) { return x.id === mm[1]; })[0]; if (!pa) return one(A.assets, mm[1]); var pb = body(); ['name', 'description', 'definedIPs', 'definedDNSNames'].forEach(function (k) { if (pb[k] !== undefined) pa[k] = toStr(pb[k]); }); return { status: 200, body: wrap(pa) }; }
+      return { status: 200, body: one(A.assets, mm[1]) };
+    }
+    if (lp === '/policy') return { status: 200, body: list(A.policies) };
+    if ((mm = /^\/policy\/(\d+)$/.exec(lp))) return { status: 200, body: one(A.policies, mm[1]) };
+    if (lp === '/credential') return { status: 200, body: list(A.credentials) };
+    if ((mm = /^\/credential\/(\d+)$/.exec(lp))) return { status: 200, body: one(A.credentials, mm[1]) };
+    function named(items, ref) { var o = items.filter(function (x) { return x.id === ref.id; })[0]; return { id: ref.id, name: o ? o.name : '', description: o ? (o.description || '') : '' }; }
+    function expandScan(sc) { var c = {}; for (var k in sc) c[k] = sc[k]; c.policy = named(A.policies, sc.policy); c.assets = sc.assets.map(function (x) { return named(A.assets, x); }); c.credentials = sc.credentials.map(function (x) { return named(A.credentials, x); }); return c; }
+    if (lp === '/scan' && method === 'GET') return { status: 200, body: list(A.scans.map(expandScan)) };
+    if (lp === '/scan' && method === 'POST') {
+      var sb = body(); if (!sb.name || !sb.policy) throw new PSError(cmdName + ' : The remote server returned an error: (400) Bad Request. (A scan needs at least a name, a policy and targets: assets or ipList.)');
+      var ns = { id: String(A.nextScan++), name: sb.name, description: sb.description || '', policy: { id: toStr(sb.policy.id) }, assets: (sb.assets || []).map(function (x) { return { id: toStr(x.id) }; }), ipList: toStr(sb.ipList || ''), credentials: (sb.credentials || []).map(function (x) { return { id: toStr(x.id) }; }), schedule: sb.schedule || { type: 'template' } };
+      if (!A.policies.some(function (p) { return p.id === ns.policy.id; })) throw new PSError(cmdName + ' : The remote server returned an error: (403) Forbidden. (No policy with ID ' + ns.policy.id + '.)');
+      A.scans.push(ns); return { status: 200, body: wrap(ns) };
+    }
+    if ((mm = /^\/scan\/(\d+)\/launch$/.exec(lp)) && method === 'POST') {
+      var sc = A.scans.filter(function (x) { return x.id === mm[1]; })[0]; if (!sc) return one(A.scans, mm[1]);
+      var ips = [], names = [];
+      sc.assets.forEach(function (a) { var as = A.assets.filter(function (x) { return x.id === a.id; })[0]; if (!as) return; if (as.definedIPs) ips = ips.concat(as.definedIPs.split(',')); if (as.definedDNSNames) names = names.concat(as.definedDNSNames.split(',')); });
+      if (sc.ipList) sc.ipList.split(',').forEach(function (x) { x = x.trim(); if (/^\d+\.\d+\.\d+\.\d+$/.test(x)) ips.push(x); else names.push(x); });
+      var hosts = [], seen = {};
+      ips.forEach(function (ip) { var h = hostOfIp(ip.trim()); if (h && !seen[h]) { seen[h] = 1; hosts.push(h); } });
+      names.forEach(function (n) { var h = hostOfName(n.trim()); if (h && !seen[h]) { seen[h] = 1; hosts.push(h); } });
+      var audit = sc.policy.id === '23', disc = sc.policy.id === '22', now = new Date(), f = [];
+      if (!disc) hosts.forEach(function (h) { f = f.concat(self.acasFindings(h, audit, now)); });
+      if (disc) hosts.forEach(function (h) { f.push({ host: h, ip: ACAS_IP[h], pluginID: '19506', port: '0', protocol: 'TCP', pluginText: 'Scan policy used : Lab - Host Discovery\nCredentialed checks : no' }); });
+      var nr = { id: String(A.nextResult++), name: sc.name, scanID: sc.id, status: 'Completed', startTime: epoch(now), finishTime: epoch(now) + (audit ? 900 : 600), totalIPs: ips.length + names.length, scannedIPs: hosts.length, findings: f, hosts: hosts };
+      A.results.push(nr);
+      return { status: 200, body: wrap({ scanID: sc.id, scanResult: { id: nr.id, name: nr.name, status: 'Queued', initiatorID: '5', ownerID: '5', startTime: String(nr.startTime), finishTime: '-1', importStatus: 'No Results' } }) };
+    }
+    if ((mm = /^\/scan\/(\d+)$/.exec(lp))) {
+      if (method === 'PATCH') { var ps = A.scans.filter(function (x) { return x.id === mm[1]; })[0]; if (!ps) return one(A.scans, mm[1]); var psb = body(); ['name', 'description', 'ipList', 'schedule'].forEach(function (k) { if (psb[k] !== undefined) ps[k] = psb[k]; }); if (psb.assets) ps.assets = psb.assets.map(function (x) { return { id: toStr(x.id) }; }); if (psb.policy) ps.policy = { id: toStr(psb.policy.id) }; return { status: 200, body: wrap(ps) }; }
+      if (method === 'DELETE') { A.scans = A.scans.filter(function (x) { return x.id !== mm[1]; }); return { status: 200, body: wrap([]) }; }
+      return { status: 200, body: one(A.scans.map(expandScan), mm[1]) };
+    }
+    if (lp === '/scanresult') {
+      var rs = A.results.slice().sort(function (a, c) { return c.startTime - a.startTime; }).map(resultPublic);
+      var f2 = q.fields; var u2 = rs.map(function (o) { return f2 ? pick(o, f2) : { id: o.id, name: o.name, description: '', status: o.status }; });
+      return { status: 200, body: wrap({ usable: u2, manageable: u2 }) };
+    }
+    if ((mm = /^\/scanresult\/(\d+)$/.exec(lp))) { var rr = A.results.filter(function (x) { return x.id === mm[1]; })[0]; if (!rr) return one([], mm[1]); var pub = resultPublic(rr); return { status: 200, body: wrap(q.fields ? pick(pub, q.fields) : pub) }; }
+    if ((mm = /^\/plugin\/(\d+)$/.exec(lp))) { var pl = AC_PLUGINS[mm[1]]; if (!pl) return one([], mm[1]); return { status: 200, body: wrap({ id: mm[1], name: pl.name, family: { name: pl.family }, synopsis: pl.synopsis, solution: pl.solution, riskFactor: AC_SEV[pl.sev], cvssV3BaseScore: pl.cvss || '', vprScore: pl.vpr || '', exploitAvailable: pl.exploit || 'No', xrefs: pl.xref || '', cve: pl.cve || '' }) }; }
+    if (lp === '/analysis' && method === 'POST') {
+      var qb = body(), qq = qb.query || {}, tool = toStr(qq.tool || 'vulndetails').toLowerCase(), srcType = toStr(qb.sourceType || 'cumulative').toLowerCase();
+      if (toStr(qb.type || qq.type) !== 'vuln') throw new PSError(cmdName + " : The remote server returned an error: (400) Bad Request. (This lab answers analysis of type 'vuln'.)");
+      var rows = this.acasRows(srcType, qb.scanID || qq.scanID);
+      if (!rows) throw new PSError(cmdName + ' : The remote server returned an error: (403) Forbidden. (No scan result with ID ' + (qb.scanID || qq.scanID) + '.)');
+      try { rows = filterRows(rows, qq.filters, A); } catch (fe) { throw new PSError(cmdName + " : The remote server returned an error: (400) Bad Request. (This lab doesn't know the filter '" + String(fe.message).replace(/^filter:/, '') + "'. Try severity, pluginID, ip, dnsName, pluginName, pluginText, family, xref, cve, exploitAvailable, firstSeen, lastSeen or acceptRiskStatus.)"); }
+      var res;
+      if (tool === 'vulndetails' || tool === 'listvuln') res = rows.sort(function (a, c) { return Number(c.severity.id) - Number(a.severity.id) || Number(a.pluginID) - Number(c.pluginID) || (a.ip < c.ip ? -1 : 1); }).map(function (r) { var o = stripRow(r); if (tool === 'listvuln') { delete o.pluginText; delete o.synopsis; delete o.solution; } return o; });
+      else if (tool === 'sumid') {
+        var by = {}; rows.forEach(function (r) { var k = r.pluginID + '|' + r.pluginName; (by[k] = by[k] || { pluginID: r.pluginID, name: r.pluginName, severity: r.severity, family: r.family, vprScore: r.vprScore, hosts: {} }).hosts[r.ip] = 1; });
+        res = Object.keys(by).map(function (k) { var x = by[k]; var n = Object.keys(x.hosts).length; return { pluginID: x.pluginID, name: x.name, severity: x.severity, family: x.family, vprScore: x.vprScore, total: String(n), hostTotal: String(n) }; })
+          .sort(function (a, c) { return Number(c.severity.id) - Number(a.severity.id) || Number(c.hostTotal) - Number(a.hostTotal) || Number(a.pluginID) - Number(c.pluginID); });
+      } else if (tool === 'sumip') {
+        var bi = {}; rows.forEach(function (r) { var x = bi[r.ip] = bi[r.ip] || { ip: r.ip, dnsName: r.dnsName, netbiosName: r.netbiosName, c: [0, 0, 0, 0, 0], lastSeen: 0 }; x.c[Number(r.severity.id)]++; x.lastSeen = Math.max(x.lastSeen, Number(r.lastSeen)); });
+        res = Object.keys(bi).sort().map(function (k) { var x = bi[k]; return { ip: x.ip, dnsName: x.dnsName, netbiosName: x.netbiosName, score: String(x.c[4] * 40 + x.c[3] * 10 + x.c[2] * 3 + x.c[1]), total: String(x.c.reduce(function (a, c) { return a + c; }, 0)), severityCritical: String(x.c[4]), severityHigh: String(x.c[3]), severityMedium: String(x.c[2]), severityLow: String(x.c[1]), severityInfo: String(x.c[0]), lastSeen: String(x.lastSeen) }; });
+      } else throw new PSError(cmdName + " : The remote server returned an error: (400) Bad Request. (This lab answers the tools vulndetails, listvuln, sumid and sumip.)");
+      var so = Number(qb.startOffset || qq.startOffset || 0), eo = Number(qb.endOffset || qq.endOffset || 50), all = res.length;
+      res = res.slice(so, eo);
+      return { status: 200, body: wrap({ totalRecords: String(all), returnedRecords: res.length, startOffset: String(so), endOffset: String(eo), results: res }) };
+    }
+    if (lp === '/acceptriskrule' || lp === '/recastriskrule') {
+      var isAcc = lp === '/acceptriskrule', store = isAcc ? A.accept : A.recast;
+      if (method === 'GET') return { status: 200, body: wrap(store) };
+      if (method === 'POST') {
+        var rb = body();
+        if (!rb.plugin || !rb.plugin.id) throw new PSError(cmdName + ' : The remote server returned an error: (400) Bad Request. (A rule needs plugin = @{ id = ... }.)');
+        if (!rb.comments) throw new PSError(cmdName + ' : The remote server returned an error: (400) Bad Request. (Write the reason and the evidence in comments: the rule is useless without it.)');
+        if (!isAcc && (!rb.newSeverity || rb.newSeverity.id === undefined)) throw new PSError(cmdName + ' : The remote server returned an error: (400) Bad Request. (A recast rule needs newSeverity = @{ id = ... }.)');
+        var rule = { id: String(A.nextRule++), plugin: { id: toStr(rb.plugin.id) }, hostType: toStr(rb.hostType || 'ip'), hostValue: toStr(rb.hostValue || ''), port: rb.port !== undefined ? toStr(rb.port) : '', protocol: rb.protocol !== undefined ? toStr(rb.protocol) : '', comments: toStr(rb.comments), expires: toStr(rb.expires !== undefined ? rb.expires : '-1'), createdTime: String(epoch(new Date())), user: { username: 'lab.test' } };
+        if (!isAcc) rule.newSeverity = { id: toStr(rb.newSeverity.id) };
+        if (rule.hostType === 'dnsname') { var hh = hostOfName(rule.hostValue); if (hh) rule.hostValue = ACAS_IP[hh]; }
+        store.push(rule); return { status: 200, body: wrap(rule) };
+      }
+    }
+    throw new PSError(cmdName + ' : The remote server returned an error: (404) Not Found.');
+  };
+  var _apiCallAC = Session.prototype.apiCall;
+  Session.prototype.apiCall = function (b, cmdName) {
+    if (/^https?:\/\/lab-acas(\.lab\.local)?([:\/?]|$)/i.test(toStr(b.get('Uri', 0)))) return this.acasCall(b, cmdName);
+    return _apiCallAC.call(this, b, cmdName);
+  };
+  var _siteLikeAC = siteLike;
+  siteLike = function (uri) { return /^https?:\/\/lab-acas(\.lab\.local)?([:\/?]|$)/i.test(uri) || _siteLikeAC(uri); };
+
+  // ---- Remove-Item on a registry key ----
+  var _removeItemAC = COMMANDS['remove-item'].impl;
+  COMMANDS['remove-item'].impl = function (b, input, ctx) {
+    var p = b.get('Path', 0); if (p === undefined) p = b.get('LiteralPath');
+    if (p === undefined || !toArr(p).every(function (x) { return /^(hklm|hkcu):/i.test(toStr(x)); })) return _removeItemAC.call(this, b, input, ctx);
+    var self = this, reg = this.registry();
+    toArr(p).forEach(function (pp) {
+      var k = self.regGet(pp);
+      if (!k) { self.nonTerm("Remove-Item : Cannot find path '" + regKey(pp) + "' because it does not exist.", ctxFor(b)); return; }
+      var low = k.path.toLowerCase(), subs = Object.keys(reg).filter(function (x) { return x.indexOf(low + '\\') === 0; });
+      if (b.sw('WhatIf')) { self.emitText('What if: Performing the operation "Remove Key" on target "Item: ' + k.path.replace(/^HKLM:/, 'HKEY_LOCAL_MACHINE').replace(/^HKCU:/, 'HKEY_CURRENT_USER') + '".'); return; }
+      if (subs.length && !b.sw('Recurse')) { self.nonTerm('Remove-Item : The key ' + k.path + ' has subkeys and the Recurse parameter was not specified.', ctxFor(b)); return; }
+      delete reg[low]; subs.forEach(function (x) { delete reg[x]; });
+    });
+    return [];
+  };
+
+  // ---- more DateTimeOffset: [DateTimeOffset]::Now.AddDays(30).ToUnixTimeSeconds(), and casts ----
+  function mkDto(d) { return { __type: 'DateTimeOffset', DateTime: d, LocalDateTime: d, UtcDateTime: d, Date: new Date(d.getFullYear(), d.getMonth(), d.getDate()) }; }
+  function shiftDate(d, unit, n) {
+    var r = new Date(d.getTime()); n = Number(n);
+    if (unit === 'days') r.setDate(r.getDate() + n); else if (unit === 'hours') r.setTime(r.getTime() + n * 3600000); else if (unit === 'minutes') r.setTime(r.getTime() + n * 60000);
+    else if (unit === 'seconds') r.setTime(r.getTime() + n * 1000); else if (unit === 'months') r.setMonth(r.getMonth() + n); else if (unit === 'years') r.setFullYear(r.getFullYear() + n);
+    return r;
+  }
+  var _staticMemberAC2 = Session.prototype.staticMember;
+  Session.prototype.staticMember = function (type, name) {
+    var t = type.toLowerCase().replace(/^system\./, ''), m = /^(now|utcnow|today)\.add(days|hours|minutes|seconds|months|years)$/i.exec(name);
+    if ((t === 'datetimeoffset' || t === 'datetime') && m) {
+      return { __type: 'StaticMethod', fn: function (x) { var base = new Date(); if (m[1].toLowerCase() === 'today') base.setHours(0, 0, 0, 0); var d = shiftDate(base, m[2].toLowerCase(), x); return t === 'datetime' ? d : mkDto(d); } };
+    }
+    return _staticMemberAC2.call(this, type, name);
+  };
+  var _callMethodAC2 = Session.prototype.callMethod;
+  Session.prototype.callMethod = function (e) {
+    var nm = toStr(e.name).toLowerCase(), m = /^add(days|hours|minutes|seconds|months|years)$/.exec(nm);
+    if (m || nm === 'tounixtimeseconds') {
+      var o = this.evalExpr(e.o), self = this;
+      if (o && o.__type === 'DateTimeOffset') {
+        if (nm === 'tounixtimeseconds') return Math.floor(o.DateTime.getTime() / 1000);
+        return mkDto(shiftDate(o.DateTime, m[1], self.evalExpr(e.args[0])));
+      }
+    }
+    return _callMethodAC2.call(this, e);
+  };
+  var _castAC = Session.prototype.cast;
+  Session.prototype.cast = function (type, v) {
+    var t = type.toLowerCase().replace(/^system\./, '');
+    if (t === 'datetimeoffset') { if (v && v.__type === 'DateTimeOffset') return v; return mkDto(isDate(v) ? v : _castAC.call(this, 'datetime', v)); }
+    return _castAC.call(this, type, v);
+  };
+
+  // =====================================================================
+  //  IIS administration course: app pool settings under IIS:\AppPools,
+  //  and applicationHost.config with its configuration history.
+  // =====================================================================
+  function iaPoolCfg(p) {
+    if (!p.cfg) p.cfg = { autoStart: true, queueLength: 1000,
+      processModel: { identityType: 'ApplicationPoolIdentity', userName: '', idleTimeout: '00:20:00', maxProcesses: 1 },
+      recycling: { periodicRestart: { time: '1.05:00:00', requests: 0, privateMemory: 0, schedule: [] } },
+      failure: { rapidFailProtection: true, rapidFailProtectionInterval: '00:05:00', rapidFailProtectionMaxCrashes: 5 } };
+    return p.cfg;
+  }
+  function iaPoolObj(p) {
+    var c = iaPoolCfg(p);
+    function o(x) { var r = { __type: 'PSCustomObject' }; for (var k in x) r[k] = x[k]; return r; }
+    return o({ name: p.Name, state: p.State, managedRuntimeVersion: p.ManagedRuntimeVersion, managedPipelineMode: p.ManagedPipelineMode, startMode: p.StartMode, autoStart: c.autoStart, queueLength: c.queueLength,
+      processModel: o(c.processModel), recycling: o({ periodicRestart: o({ time: c.recycling.periodicRestart.time, requests: c.recycling.periodicRestart.requests, privateMemory: c.recycling.periodicRestart.privateMemory,
+        schedule: o({ Collection: c.recycling.periodicRestart.schedule.map(function (v) { return o({ value: v }); }) }) }) }), failure: o(c.failure) });
+  }
+  function iaPoolPath(p, path) {
+    var parts = path.split('.'), obj = iaPoolObj(p);
+    for (var i = 0; i < parts.length; i++) {
+      var k = Object.keys(obj).filter(function (x) { return x.toLowerCase() === parts[i].toLowerCase(); })[0];
+      if (k === undefined) return undefined; obj = obj[k];
+    }
+    return obj;
+  }
+  var _setItemPropertyIA = COMMANDS['set-itemproperty'].impl;
+  COMMANDS['set-itemproperty'].impl = function (b, input, ctx) {
+    var p = toStr(b.get('Path', 0)), m = /^iis:\\apppools\\(.+)$/i.exec(p.replace(/\//g, '\\'));
+    if (!m) return _setItemPropertyIA.call(this, b, input, ctx);
+    var st = iisOf(this, 'Set-ItemProperty'), pool = findPool(st, m[1]);
+    if (!pool) throw new PSError("Set-ItemProperty : Cannot find path 'IIS:\\AppPools\\" + m[1] + "' because it does not exist.");
+    var n = toStr(b.get('Name', 1)).toLowerCase(), raw = b.get('Value', 2), c = iaPoolCfg(pool);
+    var v = raw && raw.__hash ? raw : toStr(raw);
+    if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "Set-ItemProperty" on target "IIS:\\AppPools\\' + pool.Name + '" (' + b.get('Name', 1) + ').'); return []; }
+    var ts = /^(\d+\.)?\d{1,2}:\d{2}:\d{2}$/;
+    function needTs(x) { if (!ts.test(x)) throw new PSError("Set-ItemProperty : '" + x + "' is not a valid value for " + b.get('Name', 1) + ". Use a time span like 00:20:00, or 00:00:00 to turn it off."); return x.replace(/^(\d):/, '0$1:'); }
+    if (n === 'startmode') { if (!/^(ondemand|alwaysrunning)$/i.test(v)) throw new PSError("Set-ItemProperty : startMode must be OnDemand or AlwaysRunning."); pool.StartMode = /^a/i.test(v) ? 'AlwaysRunning' : 'OnDemand'; }
+    else if (n === 'autostart') c.autoStart = /^(true|1)$/i.test(v);
+    else if (n === 'queuelength') c.queueLength = Number(v);
+    else if (n === 'managedruntimeversion') pool.ManagedRuntimeVersion = v;
+    else if (n === 'processmodel.idletimeout') c.processModel.idleTimeout = needTs(v);
+    else if (n === 'processmodel.identitytype') { if (!/^(applicationpoolidentity|networkservice|localservice|localsystem|specificuser)$/i.test(v)) throw new PSError('Set-ItemProperty : identityType must be ApplicationPoolIdentity, NetworkService, LocalService, LocalSystem or SpecificUser.'); c.processModel.identityType = v; }
+    else if (n === 'processmodel.maxprocesses') c.processModel.maxProcesses = Number(v);
+    else if (n === 'recycling.periodicrestart.time') c.recycling.periodicRestart.time = needTs(v);
+    else if (n === 'recycling.periodicrestart.privatememory') c.recycling.periodicRestart.privateMemory = Number(v);
+    else if (n === 'recycling.periodicrestart.requests') c.recycling.periodicRestart.requests = Number(v);
+    else if (n === 'recycling.periodicrestart.schedule') {
+      var vals = toArr(raw).map(function (x) { return x && x.__hash ? toStr(x.__data['value']) : toStr(x); }).filter(function (x) { return x; });
+      vals.forEach(needTs); c.recycling.periodicRestart.schedule = vals.map(function (x) { return x.replace(/^(\d):/, '0$1:'); });
+    }
+    else if (n === 'failure.rapidfailprotection') c.failure.rapidFailProtection = /^(true|1)$/i.test(v);
+    else if (n === 'failure.rapidfailprotectionmaxcrashes') c.failure.rapidFailProtectionMaxCrashes = Number(v);
+    else if (n === 'failure.rapidfailprotectioninterval') c.failure.rapidFailProtectionInterval = needTs(v);
+    else throw new PSError("Set-ItemProperty : The practice console can set these on an app pool: startMode, autoStart, queueLength, managedRuntimeVersion, processModel.idleTimeout, processModel.identityType, processModel.maxProcesses, recycling.periodicRestart.time/requests/privateMemory/schedule, failure.rapidFailProtection/rapidFailProtectionMaxCrashes/rapidFailProtectionInterval.");
+    return [];
+  };
+  var _getItemPropertyIA = COMMANDS['get-itemproperty'].impl;
+  COMMANDS['get-itemproperty'].impl = function (b, input, ctx) {
+    var p = toStr(b.get('Path', 0)), m = /^iis:\\apppools\\(.+)$/i.exec(p.replace(/\//g, '\\'));
+    if (!m) return _getItemPropertyIA.call(this, b, input, ctx);
+    var st = iisOf(this, 'Get-ItemProperty'), pool = findPool(st, m[1]);
+    if (!pool) throw new PSError("Get-ItemProperty : Cannot find path 'IIS:\\AppPools\\" + m[1] + "' because it does not exist.");
+    var n = b.get('Name', 1);
+    if (n === undefined) return iaPoolObj(pool);
+    var v = iaPoolPath(pool, toStr(n));
+    if (v === undefined) throw new PSError('Get-ItemProperty : Property ' + toStr(n) + ' does not exist at path IIS:\\AppPools\\' + pool.Name + '.');
+    return v;
+  };
+  // applicationHost.config, and older copies in the configuration history
+  function appHostXml(h, withHttps, labMode) {
+    var host = h.toLowerCase() + '.lab.local', thumb = h === 'LAB-WEB02' ? '2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D5E' : '1A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D';
+    return ['<?xml version="1.0" encoding="UTF-8"?>', '<!-- Lab copy, trimmed for the course: a real applicationHost.config is much longer. -->', '<configuration>',
+      '  <system.applicationHost>', '    <applicationPools>',
+      '      <add name="DefaultAppPool" managedRuntimeVersion="v4.0" />',
+      '      <add name="LabAppPool" managedRuntimeVersion="v4.0" startMode="' + (labMode || 'OnDemand') + '">', '        <processModel identityType="ApplicationPoolIdentity" idleTimeout="00:20:00" />', '      </add>',
+      '      <applicationPoolDefaults managedRuntimeVersion="v4.0">', '        <processModel identityType="ApplicationPoolIdentity" />', '      </applicationPoolDefaults>', '    </applicationPools>',
+      '    <sites>', '      <site name="Default Web Site" id="1">', '        <application path="/" applicationPool="DefaultAppPool">', '          <virtualDirectory path="/" physicalPath="%SystemDrive%\\inetpub\\wwwroot" />', '        </application>',
+      '        <bindings>', '          <binding protocol="http" bindingInformation="*:80:" />', '        </bindings>', '      </site>',
+      '      <site name="LabApp" id="2">', '        <application path="/" applicationPool="LabAppPool">', '          <virtualDirectory path="/" physicalPath="C:\\inetpub\\LabApp" />', '        </application>',
+      '        <bindings>', '          <binding protocol="http" bindingInformation="*:8080:" />'].concat(withHttps ? ['          <binding protocol="https" bindingInformation="*:443:' + host + '" sslFlags="1" />'] : []).concat([
+      '        </bindings>', '      </site>', '      <siteDefaults>', '        <logFile logFormat="W3C" directory="%SystemDrive%\\inetpub\\logs\\LogFiles" localTimeRollover="false" />', '      </siteDefaults>', '    </sites>',
+      '  </system.applicationHost>', '  <system.webServer>', '    <directoryBrowse enabled="false" />', '    <httpErrors errorMode="DetailedLocalOnly" />',
+      '    <security>', '      <requestFiltering>', '        <requestLimits maxAllowedContentLength="30000000" />', '      </requestFiltering>', '    </security>', '  </system.webServer>',
+      '  <location path="LabApp/reports">', '    <system.webServer>', '      <directoryBrowse enabled="true" />', '    </system.webServer>', '  </location>',
+      '</configuration>']).join('\r\n') + '\r\n';
+  }
+  var _makeFsIA = makeFs;
+  makeFs = function () {
+    var fs = _makeFsIA();
+    function dir(p, age) { if (!fs[p.toLowerCase()]) fs[p.toLowerCase()] = { type: 'dir', path: p, mtime: daysAgo(age || 10, 9), ctime: daysAgo(400, 9) }; }
+    function file(p, content, age) { var d = daysAgo(age === undefined ? 1 : age, 10); fs[p.toLowerCase()] = { type: 'file', path: p, content: content || '', mtime: d, ctime: d }; }
+    [['C:', 'LAB-WEB01'], ['\\\\LAB-WEB02\\C$', 'LAB-WEB02']].forEach(function (x) {
+      var root = x[0], h = x[1];
+      ['\\Windows\\System32', '\\Windows\\System32\\inetsrv', '\\Windows\\System32\\inetsrv\\config', '\\inetpub\\history'].forEach(function (d) { dir(root + d, 30); });
+      dir(root + '\\inetpub\\history\\CFGHISTORY_0000000007', 45); dir(root + '\\inetpub\\history\\CFGHISTORY_0000000008', 20);
+      file(root + '\\Windows\\System32\\inetsrv\\config\\applicationHost.config', appHostXml(h, true), 20);
+      file(root + '\\inetpub\\history\\CFGHISTORY_0000000008\\applicationHost.config', appHostXml(h, true), 20);
+      file(root + '\\inetpub\\history\\CFGHISTORY_0000000007\\applicationHost.config', appHostXml(h, false), 45);
+    });
+    return fs;
+  };
+
+  // A request for a file that isn't in the site's folder gets 404 Not Found.
+  var _siteResponseIA = siteResponse;
+  siteResponse = function (session, cmdName, uri) {
+    var r = _siteResponseIA(session, cmdName, uri);
+    var m = /^https?:\/\/(lab-web0[12])(\.lab\.local)?(:(\d+))?(\/[^?#]*)?/i.exec(uri);
+    if (r && r.status === 200 && m && m[5] && /\/[^\/]+\.[a-z0-9]+$/i.test(m[5])) {
+      var h = m[1].toUpperCase(), port = m[4] || (/^https/i.test(uri) ? '443' : '80'), root = port === '80' ? '\\inetpub\\wwwroot' : '\\inetpub\\LabApp';
+      var p = (h === COMPUTER ? 'C:' : '\\\\' + h + '\\C$') + root + decodeURIComponent(m[5]).replace(/\//g, '\\');
+      if (!session.fs[p.toLowerCase()]) throw new PSError(cmdName + ' : The remote server returned an error: (404) Not Found.');
+    }
+    return r;
+  };
+
+  // =====================================================================
+  //  SQL Server troubleshooting course: the error logs, file locations,
+  //  logins and users, on LAB-SQL01 (now at 10.10.20.31).
+  // =====================================================================
+  var SQLROOT = 'C:\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL';
+  function sqlLogEntries() {
+    // [minutes ago, process, text] newest last, for ERRORLOG (current) and ERRORLOG.1 (previous)
+    var boot = 35 * 1440 + 420, prev = boot + 95;
+    var cur = [
+      [boot, 'Server', 'Microsoft SQL Server 2022 (RTM-CU16) (KB5048033) - 16.0.4165.4 (X64)'],
+      [boot, 'Server', 'UTC adjustment: -5:00'],
+      [boot, 'Server', 'Logging SQL Server messages in file \'' + SQLROOT + '\\Log\\ERRORLOG\'.'],
+      [boot, 'Server', 'The service account is \'LAB\\svc-sql\'. This is an informational message; no user action is required.'],
+      [boot - 1, 'Server', 'Server is listening on [ \'any\' <ipv4> 1433].'],
+      [boot - 1, 'spid9s', 'Clearing tempdb database.'],
+      [boot - 1, 'Server', 'SQL Server is now ready for client connections. This is an informational message; no user action is required.'],
+      [boot - 2, 'spid30s', 'Recovery is complete. This is an informational message only. No user action is required.'],
+      [5 * 1440 + 180, 'Logon', 'Error: 18456, Severity: 14, State: 5.'],
+      [5 * 1440 + 180, 'Logon', "Login failed for user 'LAB\\jsmith-old'. Reason: Could not find a login matching the name provided. [CLIENT: 10.10.30.71]"],
+      [3 * 1440 + 120, 'Backup', 'Database backed up. Database: LabApp, creation date(time): 2026/03/02(10:11:12), pages dumped: 157402.'],
+      [2 * 1440 + 30, 'Logon', 'Error: 18456, Severity: 14, State: 38.'],
+      [2 * 1440 + 30, 'Logon', "Login failed for user 'LAB\\LAB-WEB02$'. Reason: Failed to open the explicitly specified database 'LabAp'. [CLIENT: 10.10.20.22]"],
+      [1440 + 300, 'Logon', 'Error: 18456, Severity: 14, State: 8.'],
+      [1440 + 300, 'Logon', "Login failed for user 'labreport_ro'. Reason: Password did not match that for the login provided. [CLIENT: 10.10.30.44]"],
+      [21 * 60, 'Backup', 'Database backed up. Database: LabApp, creation date(time): 2026/03/02(10:11:12), pages dumped: 157402.'],
+      [20 * 60 + 2, 'Logon', 'Error: 18456, Severity: 14, State: 38.'],
+      [20 * 60 + 2, 'Logon', "Login failed for user 'LAB\\svc-sqlagent'. Reason: Failed to open the explicitly specified database 'LabReports_Stage'. [CLIENT: <local machine>]"]
+    ];
+    var old = [
+      [prev, 'Server', 'Microsoft SQL Server 2022 (RTM-CU16) (KB5048033) - 16.0.4165.4 (X64)'],
+      [prev, 'Server', 'Logging SQL Server messages in file \'' + SQLROOT + '\\Log\\ERRORLOG\'.'],
+      [prev, 'Server', 'The service account is \'LAB\\svc-sql\'. This is an informational message; no user action is required.'],
+      [prev - 1, 'spid9s', 'Clearing tempdb database.'],
+      [prev - 1, 'spid9s', 'Error: 17204, Severity: 16, State: 1.'],
+      [prev - 1, 'spid9s', 'FCB::Open failed: Could not open file D:\\SQLData\\tempdb.mdf for file number 1.  OS error: 5(Access is denied.).'],
+      [prev - 1, 'spid9s', 'Error: 5123, Severity: 16, State: 1.'],
+      [prev - 1, 'spid9s', 'CREATE FILE encountered operating system error 5(Access is denied.) while attempting to open or create the physical file \'D:\\SQLData\\tempdb.mdf\'.'],
+      [prev - 1, 'spid9s', 'Could not create tempdb. You may not have enough disk space available. Free additional disk space by deleting other files on the tempdb drive and then restart SQL Server. Check for additional errors in the operating system error log that may indicate why the tempdb files could not be initialized.'],
+      [prev - 1, 'spid9s', 'SQL Server shutdown has been initiated']
+    ];
+    return { 0: cur, 1: old };
+  }
+  function sqlLogText(list) {
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    return list.map(function (e) { var d = new Date(Date.now() - e[0] * 60000); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + '.27 ' + (e[1] + '            ').substr(0, 12) + e[2]; }).join('\r\n') + '\r\n';
+  }
+  var _makeFsSQ = makeFs;
+  makeFs = function () {
+    var fs = _makeFsSQ();
+    function dir(p, age) { if (!fs[p.toLowerCase()]) fs[p.toLowerCase()] = { type: 'dir', path: p, mtime: daysAgo(age || 10, 9), ctime: daysAgo(400, 9) }; }
+    function file(p, content, age, size) { var d = daysAgo(age === undefined ? 1 : age, 6); fs[p.toLowerCase()] = { type: 'file', path: p, content: content || '', mtime: d, ctime: d, size: size }; }
+    var R = '\\\\LAB-SQL01\\C$\\Program Files\\Microsoft SQL Server', M = '\\\\LAB-SQL01\\C$' + SQLROOT.substr(2);
+    [R, R + '\\MSSQL16.MSSQLSERVER', M, M + '\\Log', M + '\\DATA', M + '\\Binn', '\\\\LAB-SQL01\\D$', '\\\\LAB-SQL01\\D$\\SQLData', '\\\\LAB-SQL01\\D$\\SQLLogs'].forEach(function (d) { dir(d, 35); });
+    var L = sqlLogEntries();
+    file(M + '\\Log\\ERRORLOG', sqlLogText(L[0]), 0);
+    file(M + '\\Log\\ERRORLOG.1', sqlLogText(L[1]), 35);
+    file(M + '\\Log\\SQLAGENT.OUT', '2026-12-18 02:00:01 - ? [393] Waiting for SQL Server to recover database \'msdb\'...\r\n' +
+      sqlLogText([[20 * 60 + 2, '!', '[298] SQLServer Error: 4060, Cannot open database "LabReports_Stage" requested by the login. The login failed. [SQLSTATE 42000]'], [20 * 60 + 1, '!', '[LabReports - Nightly load] Step 1 failed. The job failed.']]), 0);
+    [['master.mdf', 6291456], ['mastlog.ldf', 2097152], ['model.mdf', 8388608], ['modellog.ldf', 8388608], ['MSDBData.mdf', 23068672], ['MSDBLog.ldf', 3145728]].forEach(function (f) { file(M + '\\DATA\\' + f[0], '', 35, f[1]); });
+    [['LabApp.mdf', 1288490188], ['LabReports.mdf', 413138944], ['tempdb.mdf', 8388608]].forEach(function (f) { file('\\\\LAB-SQL01\\D$\\SQLData\\' + f[0], '', 0, f[1]); });
+    [['LabApp_log.ldf', 2147483648], ['LabReports_log.ldf', 104857600], ['templog.ldf', 8388608]].forEach(function (f) { file('\\\\LAB-SQL01\\D$\\SQLLogs\\' + f[0], '', 0, f[1]); });
+    return fs;
+  };
+  Session.prototype.sqlSec = function () {
+    if (!this._sqlsec) this._sqlsec = { orphans: { labreports: ['labreport_ro'] }, sysadmin: ['sa', 'LAB\\Lab Admins', 'LAB\\svc-report', 'NT SERVICE\\MSSQLSERVER', 'NT SERVICE\\SQLSERVERAGENT'] };
+    return this._sqlsec;
+  };
+  var _sqlcmdSQ = COMMANDS['invoke-sqlcmd'].impl;
+  COMMANDS['invoke-sqlcmd'].impl = function (b, input, ctx) {
+    var srv = toStr(b.get('ServerInstance') || ''), host = srv.split('\\')[0].split(',')[0].toLowerCase(), self = this;
+    var qtext = b.has('Query') ? toStr(b.get('Query', 0)) : (b.pos.length ? toStr(b.get('', 0)) : '');
+    var trust = b.sw('TrustServerCertificate') || toStr(b.get('Encrypt') || '').toLowerCase() === 'optional';
+    if (host === '10.10.20.23') throw new PSError('Invoke-Sqlcmd : A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: TCP Provider, error: 0 - The wait operation timed out.)');
+    if (host === '10.10.20.31') {
+      if (!trust) throw new PSError("Invoke-Sqlcmd : A connection was successfully established with the server, but then an error occurred during the login process. (provider: SSL Provider, error: 0 - The target principal name is incorrect.) (The server's certificate is for its name, not its IP address. Connect by name.)");
+      var c = {}; for (var k in b) c[k] = b[k];
+    }
+    var q = qtext.replace(/\s+/g, ' ').trim(), ql = q.toLowerCase(), db = toStr(b.get('Database') || 'master').toLowerCase(), sec = this.sqlSec();
+    var okHost = /^(lab-sql01|lab-sql01\.lab\.local|10\.10\.20\.31)$/.test(host) || (!srv && curHost(this) === 'LAB-SQL01');
+    function row(o) { o.__type = 'DataRow'; return o; }
+    if (okHost) {
+      var rl = /(?:sp_readerrorlog|xp_readerrorlog)\s*(\d+)?(?:\s*,\s*(\d+))?(?:\s*,\s*n?'([^']*)')?(?:\s*,\s*n?'([^']*)')?/i.exec(q);
+      if (rl) {
+        var num = Number(rl[1] || 0), kind = Number(rl[2] || 1), s1 = (rl[3] || '').toLowerCase(), s2 = (rl[4] || '').toLowerCase();
+        if (kind === 2) return [row({ LogDate: new Date(Date.now() - 1201 * 60000), ErrorLevel: 1, Text: '[LabReports - Nightly load] Step 1 failed. The job failed.' }), row({ LogDate: new Date(Date.now() - 1202 * 60000), ErrorLevel: 1, Text: '[298] SQLServer Error: 4060, Cannot open database "LabReports_Stage" requested by the login. The login failed. [SQLSTATE 42000]' })];
+        var L = sqlLogEntries()[num];
+        if (!L) throw new PSError('Invoke-Sqlcmd : xp_readerrorlog: Process ' + num + ' failed: the error log number ' + num + ' does not exist (the lab keeps logs 0 and 1).');
+        return L.filter(function (e) { var t = e[2].toLowerCase(); return (!s1 || t.indexOf(s1) >= 0) && (!s2 || t.indexOf(s2) >= 0); })
+          .map(function (e) { return row({ LogDate: new Date(Date.now() - e[0] * 60000), ProcessInfo: e[1], Text: e[2] }); });
+      }
+      if (/serverproperty/.test(ql)) {
+        var props = { productversion: '16.0.4165.4', productlevel: 'RTM', productupdatelevel: 'CU16', edition: 'Standard Edition (64-bit)', machinename: 'LAB-SQL01', servername: 'LAB-SQL01', instancedefaultdatapath: 'D:\\SQLData\\', instancedefaultlogpath: 'D:\\SQLLogs\\', errorlogfilename: SQLROOT + '\\Log\\ERRORLOG', isclustered: 0, ishadrenabled: 0 };
+        var o = {}, re = /serverproperty\s*\(\s*n?'(\w+)'\s*\)(?:\s+as\s+\[?(\w+)\]?)?/gi, mm, i = 0;
+        while ((mm = re.exec(q))) { i++; o[mm[2] || ('Column' + i)] = props[mm[1].toLowerCase()] !== undefined ? props[mm[1].toLowerCase()] : null; }
+        return row(o);
+      }
+      if (/sys\.master_files/.test(ql)) return [['master', 'master', 'ROWS', SQLROOT + '\\DATA\\master.mdf', 6], ['master', 'mastlog', 'LOG', SQLROOT + '\\DATA\\mastlog.ldf', 2], ['msdb', 'MSDBData', 'ROWS', SQLROOT + '\\DATA\\MSDBData.mdf', 22],
+        ['tempdb', 'tempdev', 'ROWS', 'D:\\SQLData\\tempdb.mdf', 8], ['tempdb', 'templog', 'LOG', 'D:\\SQLLogs\\templog.ldf', 8], ['LabApp', 'LabApp', 'ROWS', 'D:\\SQLData\\LabApp.mdf', 1229], ['LabApp', 'LabApp_log', 'LOG', 'D:\\SQLLogs\\LabApp_log.ldf', 2048],
+        ['LabReports', 'LabReports', 'ROWS', 'D:\\SQLData\\LabReports.mdf', 394], ['LabReports', 'LabReports_log', 'LOG', 'D:\\SQLLogs\\LabReports_log.ldf', 100]]
+        .map(function (f) { return row({ Database: f[0], LogicalName: f[1], Type: f[2], PhysicalName: f[3], SizeMB: f[4] }); });
+      if (/database_principals/.test(ql) && /server_principals/.test(ql)) {
+        var list = sec.orphans[db] || [];
+        return list.map(function (n) { return row({ UserName: n, type_desc: 'SQL_USER', OrphanedBecause: 'no login with this SID' }); });
+      }
+      var au = /^alter user \[?([\w\\$.-]+)\]? with login\s*=\s*\[?([\w\\$.-]+)\]?/i.exec(q);
+      if (au) {
+        var lst = sec.orphans[db] || [], u = au[1].toLowerCase();
+        if (!lst.some(function (x) { return x.toLowerCase() === u; }) && db !== 'labreports') throw new PSError("Invoke-Sqlcmd : Cannot alter the user '" + au[1] + "', because it does not exist or you do not have permission.");
+        sec.orphans[db] = lst.filter(function (x) { return x.toLowerCase() !== u; }); return [];
+      }
+      if (/server_role_members/.test(ql)) return sec.sysadmin.map(function (n) { return row({ Role: 'sysadmin', Member: n, type_desc: /^nt service|^lab\\svc/i.test(n) ? 'WINDOWS_LOGIN' : (n === 'sa' ? 'SQL_LOGIN' : 'WINDOWS_GROUP') }); });
+      var ar = /^alter server role \[?sysadmin\]? drop member \[?([^\]]+)\]?/i.exec(q);
+      if (ar) { var nm = ar[1].trim(); if (!sec.sysadmin.some(function (x) { return x.toLowerCase() === nm.toLowerCase(); })) throw new PSError("Invoke-Sqlcmd : Cannot drop the principal '" + nm + "', because it is not a member of the role."); sec.sysadmin = sec.sysadmin.filter(function (x) { return x.toLowerCase() !== nm.toLowerCase(); }); return []; }
+      if (/^alter server role/.test(ql) || /^alter role/.test(ql) || /^grant /.test(ql)) return [];
+      if (/@@version/.test(ql) && /@@servername/.test(ql)) return row({ ServerName: 'LAB-SQL01', Version: 'Microsoft SQL Server 2022 (RTM-CU16) (KB5048033) - 16.0.4165.4 (X64)' });
+    }
+    if (host === '10.10.20.31') { c.get = function (n, i) { if (String(n).toLowerCase() === 'serverinstance') return 'LAB-SQL01'; return b.get(n, i); }; return _sqlcmdSQ.call(this, c, input, ctx); }
+    return _sqlcmdSQ.call(this, b, input, ctx);
+  };
 
   var PSSim = {
     createSession: function (opts) { return new Session(opts); },

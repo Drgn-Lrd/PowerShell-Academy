@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 5: Remoting over SSH and cross-platform · PowerShell Academy</title>
+<meta name="description" content="Session 5: Remoting over SSH and cross-platform">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>PowerShell 7 course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Windows PowerShell and PowerShell 7</a></li><li><a href="day-02.html"><span class="day">2</span>What changes for your scripts</a></li><li><a href="day-03.html"><span class="day">3</span>New language features</a></li><li><a href="day-04.html"><span class="day">4</span>Windows Terminal and VS Code</a></li><li><a href="day-05.html" class="current" aria-current="page"><span class="day">5</span>Remoting over SSH and cross-platform</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Secrets, modules and the gallery</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Automation beyond scripts</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>AI and the shell</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Planning the move</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Keeping up</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">PowerShell 7</a> &rsaquo; Session 5</div>
+<h1 id="session-5-remoting-over-ssh-and-cross-platform">Session 5: Remoting over SSH and cross-platform</h1>
+<p><strong>Goal:</strong> know the two ways PowerShell 7 does remoting, reach PowerShell 7 on a server over WinRM or SSH, and write scripts that don't break on a machine that isn't Windows.</p>
+<p><strong>Time:</strong> about 40 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="two-ways-to-connect">Two ways to connect</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>WinRM</th>
+<th>SSH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Works in</td>
+<td>5.1 and 7</td>
+<td>7 only</td>
+</tr>
+<tr>
+<td>Parameter</td>
+<td><code>-ComputerName</code></td>
+<td><code>-HostName</code> (and <code>-UserName</code>)</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>5985 (HTTP), 5986 (HTTPS)</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Sign-in</td>
+<td>Kerberos (domain), certificates</td>
+<td>SSH keys or password</td>
+</tr>
+<tr>
+<td>Targets</td>
+<td>Windows</td>
+<td>Windows, Linux, macOS</td>
+</tr>
+<tr>
+<td>Server side</td>
+<td>WinRM service, on by default on Windows Server</td>
+<td>OpenSSH server, which you install and configure</td>
+</tr>
+</tbody>
+</table>
+<p>On a Windows domain, WinRM is still the normal choice: it's on already, uses Kerberos, and is what your logging and STIGs expect. SSH matters for machines outside the domain, Linux and network appliances, and places where WinRM isn't allowed.</p>
+<h3 id="winrm-into-powershell-7">WinRM into PowerShell 7</h3>
+<p><code>Enter-PSSession -ComputerName LAB-WEB01</code> from PowerShell 7 still lands in <strong>Windows PowerShell 5.1</strong> on the server, because the default endpoint is 5.1's. To get PowerShell 7 on the other end:</p>
+<ol>
+<li>On the server, run <code>Enable-PSRemoting</code> <strong>from PowerShell 7</strong> (or tick the option in the MSI). That registers an endpoint named for the version, like <code>PowerShell.7</code>.</li>
+<li>Connect to that endpoint by name:</li>
+</ol>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Enter-PSSession</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-ConfigurationName</span> <span class="n">PowerShell</span><span class="p">.</span><span class="n">7</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-ConfigurationName</span> <span class="n">PowerShell</span><span class="p">.</span><span class="n">7</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nv">$PSVersionTable</span><span class="p">.</span><span class="n">PSVersion</span> <span class="p">}</span>
+</code></pre></div>
+<p><code>Get-PSSessionConfiguration</code> on the server lists the endpoints.</p>
+<h3 id="ssh-remoting">SSH remoting</h3>
+<p>On the server (Windows Server 2019 and later):</p>
+<ol>
+<li>Install the OpenSSH server, an optional Windows feature (<code>Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0</code>), and start the <code>sshd</code> service.</li>
+<li>Tell SSH how to start PowerShell: in <code>C:\ProgramData\ssh\sshd_config</code>, add a subsystem line pointing at <code>pwsh.exe</code> with <code>-sshs</code> (the PowerShell documentation gives the exact line for your version), then restart <code>sshd</code>.</li>
+<li>Set up key sign-in: <code>ssh-keygen</code> on your machine, and your public key on the server (for administrators, in <code>C:\ProgramData\ssh\administrators_authorized_keys</code>, with permissions locked down).</li>
+</ol>
+<p>Then from PowerShell 7:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Enter-PSSession</span> <span class="n">-HostName</span> <span class="n">lab-web01</span><span class="p">.</span><span class="n">lab</span><span class="p">.</span><span class="n">local</span> <span class="n">-UserName</span> <span class="n">Test</span>
+<span class="nv">$s</span> <span class="p">=</span> <span class="nb">New-PSSession</span> <span class="n">-HostName</span> <span class="n">lab-web01</span><span class="p">.</span><span class="n">lab</span><span class="p">.</span><span class="n">local</span><span class="p">,</span> <span class="n">lab-linux01</span><span class="p">.</span><span class="n">lab</span><span class="p">.</span><span class="n">local</span> <span class="n">-UserName</span> <span class="n">Test</span>
+<span class="nb">Invoke-Command</span> <span class="n">-Session</span> <span class="nv">$s</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nv">$PSVersionTable</span><span class="p">.</span><span class="n">OS</span> <span class="p">}</span>
+</code></pre></div>
+<p>Everything you learned about sessions still applies: <code>Invoke-Command</code>, <code>Copy-Item -ToSession</code>, <code>Remove-PSSession</code>.</p>
+<h3 id="cross-platform-scripts">Cross-platform scripts</h3>
+<p>PowerShell 7 runs on Linux and macOS, and a script that's fine on Windows can break there:</p>
+<ul>
+<li><strong>Paths:</strong> use <code>Join-Path</code> and <code>[System.IO.Path]</code> rather than gluing strings with <code>\</code>. Linux uses <code>/</code> (PowerShell accepts <code>/</code> on Windows too).</li>
+<li><strong>Case:</strong> Linux file names are case-sensitive: <code>Report.csv</code> and <code>report.csv</code> are different files.</li>
+<li><strong>Line endings:</strong> Windows uses CRLF, Linux LF. Most tools cope; some don't, so set your editor deliberately for files that go to Linux.</li>
+<li><strong>Aliases:</strong> <code>ls</code>, <code>cat</code>, <code>cp</code>, <code>rm</code> and <code>ps</code> aren't PowerShell aliases on Linux. They run the Linux programs, which take different options and return text, not objects. Another reason to write full cmdlet names in scripts.</li>
+<li><strong>Windows-only commands:</strong> services, the registry, CIM, event logs and IIS don't exist on Linux. Check before you use them:</li>
+</ul>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="k">if</span> <span class="p">(</span><span class="nv">$IsWindows</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span> <span class="p">}</span>
+<span class="k">elseif</span> <span class="p">(</span><span class="nv">$IsLinux</span><span class="p">)</span> <span class="p">{</span> <span class="n">systemctl</span> <span class="n">status</span> <span class="n">nginx</span> <span class="p">}</span>
+</code></pre></div>
+<p><code>$IsWindows</code>, <code>$IsLinux</code> and <code>$IsMacOS</code> exist only in PowerShell 7; in 5.1 they're <code>$null</code>.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Running a command on a remote server from PowerShell 7:</p>
+<ul>
+<li><strong>WinRM, default endpoint:</strong> <code>Invoke-Command -ComputerName</code>: Windows PowerShell 5.1 on the server, works from 5.1 too.</li>
+<li><strong>WinRM, PowerShell 7 endpoint:</strong> <code>Invoke-Command -ComputerName ... -ConfigurationName PowerShell.7</code>: PowerShell 7 on the server.</li>
+<li><strong>SSH:</strong> <code>Invoke-Command -HostName ... -UserName ...</code>: PowerShell 7 on the server, works for non-Windows machines.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>Opening a new way into a server is a change: the server by name, the service and port opened (sshd on 22, or a new remoting endpoint), who can sign in and how, the firewall rule, and who approved it.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Don't install the SSH server or add endpoints on servers without approval. Each one is a new way in that needs its STIG settings, firewall scope, logging and key management. Protect private keys like passwords: on your machine only, with a passphrase, never in a script, a share or a ticket.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The lab console is 5.1 and uses WinRM, so here's the WinRM side. What runs at the other end of a normal session, and which remoting ports answer?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nv">$PSVersionTable</span><span class="p">.</span><span class="n">PSVersion</span><span class="p">.</span><span class="n">ToString</span><span class="p">()</span> <span class="p">}</span>
+<span class="nb">Test-NetConnection</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-Port</span> <span class="n">5985</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">ComputerName</span><span class="p">,</span> <span class="n">RemotePort</span><span class="p">,</span> <span class="n">TcpTestSucceeded</span>
+<span class="nb">Test-NetConnection</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-Port</span> <span class="n">22</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">ComputerName</span><span class="p">,</span> <span class="n">RemotePort</span><span class="p">,</span> <span class="n">TcpTestSucceeded</span>
+</code></pre></div>
+<p>Port 5985 answers and 22 doesn't: WinRM is on, SSH isn't installed. Building paths the cross-platform way, in either version:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span> <span class="n">-ChildPath</span> <span class="n">Notes</span>
+<span class="no">[System.IO.Path]</span><span class="p">::</span><span class="n">Combine</span><span class="p">(</span><span class="s1">'C:\Lab'</span><span class="p">,</span> <span class="s1">'Notes'</span><span class="p">,</span> <span class="s1">'status.csv'</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="exercise">Exercise</h2>
+<p>On your lab VM (and a second lab machine if you have one):</p>
+<ol>
+<li>From PowerShell 7, run <code>Invoke-Command -ComputerName &lt;lab server&gt; -ScriptBlock { $PSVersionTable.PSVersion }</code>. Which version answers?</li>
+<li>On the server, run <code>Enable-PSRemoting</code> from PowerShell 7, then <code>Get-PSSessionConfiguration</code>. Connect with <code>-ConfigurationName</code> and check the version again.</li>
+<li>If your lab allows it: install the OpenSSH server, add the PowerShell subsystem line from the documentation, set up a key, and connect with <code>Enter-PSSession -HostName</code>.</li>
+<li>Take one of your scripts and list what would break on Linux: paths, aliases, Windows-only commands.</li>
+<li>Write the change request for turning on SSH remoting on one server, with everything in the Ticket it box.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Which parameter makes <code>Invoke-Command</code> use SSH instead of WinRM?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>-HostName (with -UserName), instead of -ComputerName.</p>
+</details>
+</li>
+<li>
+<p>You connect from PowerShell 7 with <code>Enter-PSSession -ComputerName</code>. Which PowerShell runs on the server?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Windows PowerShell 5.1, unless you connect to a PowerShell 7 endpoint with -ConfigurationName.</p>
+</details>
+</li>
+<li>
+<p>Why can <code>ls -l</code> behave differently on Linux?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>On Linux ls isn't a PowerShell alias, so it runs the Linux program, which returns text, not objects.</p>
+</details>
+</li>
+<li>
+<p>What should you use instead of joining paths with <code>\</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Join-Path or [System.IO.Path]::Combine, which use the right separator.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-04.html"><small>&larr; Previous</small>Session 4: Windows Terminal and VS Code</a><a class="next" href="index.html#tour-6"><small>Coming next &rarr;</small>Session 6 is planned: see what&rsquo;s coming</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

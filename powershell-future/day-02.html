@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 2: What changes for your scripts · PowerShell Academy</title>
+<meta name="description" content="Session 2: What changes for your scripts">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>PowerShell 7 course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Windows PowerShell and PowerShell 7</a></li><li><a href="day-02.html" class="current" aria-current="page"><span class="day">2</span>What changes for your scripts</a></li><li><a href="day-03.html"><span class="day">3</span>New language features</a></li><li><a href="day-04.html"><span class="day">4</span>Windows Terminal and VS Code</a></li><li><a href="day-05.html"><span class="day">5</span>Remoting over SSH and cross-platform</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Secrets, modules and the gallery</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Automation beyond scripts</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>AI and the shell</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Planning the move</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Keeping up</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">PowerShell 7</a> &rsaquo; Session 2</div>
+<h1 id="session-2-what-changes-for-your-scripts">Session 2: What changes for your scripts</h1>
+<p><strong>Goal:</strong> know which commands were removed or changed in PowerShell 7, how 5.1-only modules still load, why file encoding changes, and how to test a script before you move it.</p>
+<p><strong>Time:</strong> about 40 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="most-scripts-just-work">Most scripts just work</h3>
+<p>Most of what you've written in this site's courses runs in PowerShell 7 unchanged: variables, loops, functions, <code>Invoke-Command</code>, <code>Get-CimInstance</code>, <code>Get-WinEvent</code>, CSV and JSON, error handling. The problems are a short, known list, so check for them on purpose rather than finding them in production.</p>
+<h3 id="removed-or-changed-commands">Removed or changed commands</h3>
+<table>
+<thead>
+<tr>
+<th>In 5.1</th>
+<th>In PowerShell 7</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Get-WmiObject</code> and the other <code>*-WmiObject</code> cmdlets</td>
+<td>Removed</td>
+<td><code>Get-CimInstance</code>, <code>Invoke-CimMethod</code></td>
+</tr>
+<tr>
+<td><code>Get-EventLog</code>, <code>Clear-EventLog</code>, <code>Write-EventLog</code></td>
+<td>Removed</td>
+<td><code>Get-WinEvent</code> (and <code>New-WinEvent</code> or a .NET call to write)</td>
+</tr>
+<tr>
+<td><code>-ComputerName</code> on <code>Get-Service</code>, <code>Set-Service</code>, <code>Get-Process</code> and others</td>
+<td>Removed</td>
+<td><code>Invoke-Command -ComputerName ... -ScriptBlock { ... }</code></td>
+</tr>
+<tr>
+<td><code>Test-Connection</code></td>
+<td>Changed: <code>-TargetName</code> (with <code>-ComputerName</code> as an alias), different output</td>
+<td>Check what your script reads from its output</td>
+</tr>
+<tr>
+<td><code>Invoke-WebRequest</code></td>
+<td><code>-UseBasicParsing</code> does nothing; no <code>ParsedHtml</code></td>
+<td>Parse the content yourself</td>
+</tr>
+<tr>
+<td>Workflows, snap-ins, <code>*-Transaction</code></td>
+<td>Removed</td>
+<td>Functions, modules, <code>ForEach-Object -Parallel</code> (Session 3)</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>-ComputerName</code> change is the one most admin scripts hit. In 5.1 <code>Get-Service -ComputerName LAB-WEB01</code> uses its own older remote protocol; in 7 every remote command goes through remoting, which is the better habit anyway, since it's one protocol, logged and controlled in one place. The Sysadmin course already teaches <code>Invoke-Command</code> for this, so scripts written that way move cleanly.</p>
+<h3 id="modules-native-compatible-or-not-at-all">Modules: native, compatible, or not at all</h3>
+<p>A module says which editions it supports in its manifest (<code>CompatiblePSEditions</code>). In PowerShell 7:</p>
+<ul>
+<li><strong>Native:</strong> modules written for 7 (or for both) load normally. Many Windows modules now do, including recent versions of the SqlServer module.</li>
+<li><strong>Compatibility layer:</strong> a Windows module that only supports 5.1 is loaded through the <strong>Windows PowerShell compatibility</strong> feature: PowerShell 7 starts a hidden 5.1 process and runs the module's commands there. You can ask for it with <code>Import-Module -Name &lt;name&gt; -UseWindowsPowerShell</code>, and for modules in the Windows folders it happens by itself, with a warning.</li>
+<li><strong>Not at all:</strong> a few modules don't work either way.</li>
+</ul>
+<p>The compatibility layer works like remoting: what comes back is a <strong>deserialized</strong> copy of each object, with its properties but without its methods. A script that calls a method on what a 5.1-only module returns will break there, even though the command itself worked.</p>
+<h3 id="encoding">Encoding</h3>
+<p>The quiet change that breaks the most files:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>5.1 default</th>
+<th>PowerShell 7 default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Out-File</code>, <code>&gt;</code></td>
+<td>UTF-16 ("Unicode")</td>
+<td>UTF-8 without a BOM</td>
+</tr>
+<tr>
+<td><code>Set-Content</code>, <code>Add-Content</code></td>
+<td>The system's ANSI code page</td>
+<td>UTF-8 without a BOM</td>
+</tr>
+<tr>
+<td>Reading a script file with no BOM</td>
+<td>ANSI</td>
+<td>UTF-8</td>
+</tr>
+</tbody>
+</table>
+<p>Two problems come from this:</p>
+<ul>
+<li>A file written by 7 and read by a 5.1 script (or another tool) may show <code>Ã©</code> where <code>é</code> should be, or a strict tool may reject it.</li>
+<li>A 5.1 script with non-English characters saved as UTF-8 <strong>without</strong> a BOM reads correctly in 7 but garbled in 5.1.</li>
+</ul>
+<p>That's why every example script on this site is saved as UTF-8 <strong>with</strong> a BOM: both versions read it the same way. When a file's format matters to something else (a config file, a CSV for another system), say the encoding with <code>-Encoding</code> rather than trusting the default.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Checking a script for PowerShell 7 problems:</p>
+<ul>
+<li><strong>Read it:</strong> search it for <code>WmiObject</code>, <code>EventLog</code>, <code>-ComputerName</code> and <code>-Encoding</code>, and check each against the table above.</li>
+<li><strong>Run it:</strong> run it in PowerShell 7 against the lab and read every error and warning.</li>
+<li><strong>Analyze it:</strong> PSScriptAnalyzer's compatibility rules report commands and parameters that don't exist in a target version, without running anything.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>When you test a script in 7, record the script, the PowerShell 7 version, what failed, what you changed and that it still works in 5.1 if both will run it.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Test in the lab, never by running a production script in a new version to "see what happens". A script that half-works can do half a change.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>These run in the lab's 5.1 console. First the old commands, which PowerShell 7 doesn't have:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-WmiObject</span> <span class="n">-Class</span> <span class="n">Win32_OperatingSystem</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">CSName</span><span class="p">,</span> <span class="n">Caption</span>
+<span class="nb">Get-EventLog</span> <span class="n">-LogName</span> <span class="n">System</span> <span class="n">-Newest</span> <span class="n">3</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">TimeGenerated</span><span class="p">,</span> <span class="n">Source</span><span class="p">,</span> <span class="n">EventID</span>
+</code></pre></div>
+<p>The same information the way that works in both:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_OperatingSystem</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">CSName</span><span class="p">,</span> <span class="n">Caption</span>
+<span class="nb">Get-WinEvent</span> <span class="n">-LogName</span> <span class="n">System</span> <span class="n">-MaxEvents</span> <span class="n">3</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">ProviderName</span><span class="p">,</span> <span class="n">Id</span>
+</code></pre></div>
+<p>A remote service check, the 5.1-only way and the way that works in both:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-Name</span> <span class="n">W3SVC</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span> <span class="p">}</span>
+</code></pre></div>
+<p>Writing a file with the encoding said out loud, so both versions write the same bytes:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="s1">'Server,Status'</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">status</span><span class="p">.</span><span class="n">csv</span> <span class="n">-Encoding</span> <span class="n">UTF8</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">status</span><span class="p">.</span><span class="n">csv</span>
+</code></pre></div>
+<p>Finding the lines in the lab's scripts that need a look. The hyphen in <code>-ComputerName</code> keeps <code>$env:COMPUTERNAME</code> out of the results, and no output means none of them use the commands in the table:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\*.</span><span class="n">ps1</span> <span class="n">-Pattern</span> <span class="s1">'WmiObject|Get-EventLog|-ComputerName'</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Filename</span><span class="p">,</span> <span class="n">LineNumber</span><span class="p">,</span> <span class="n">Line</span> <span class="n">-First</span> <span class="n">10</span>
+</code></pre></div>
+<h2 id="exercise">Exercise</h2>
+<ol>
+<li>Pick three scripts from your course work (or <code>C:\Lab\Scripts</code> on your lab VM), one that uses remote commands, one that writes files and one you didn't write.</li>
+<li>Search each for the patterns in Try it. List the lines that need a look.</li>
+<li>Run each in PowerShell 7 against the lab. Write down every error and warning.</li>
+<li>Fix what breaks, using the table in Read. Run the fixed script in <strong>both</strong> versions.</li>
+<li>For a script that writes a file, compare the file from each version with <code>Format-Hex -Path &lt;file&gt; | Select-Object -First 1</code>. Can you see the BOM, or the UTF-16 bytes?</li>
+<li>Write a ticket note for one script: what broke in 7, the fix, and the test in both versions.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What replaces <code>Get-Service -ComputerName</code> in PowerShell 7?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Invoke-Command -ComputerName with Get-Service inside the script block.</p>
+</details>
+</li>
+<li>
+<p>What's the catch with a module loaded through the Windows PowerShell compatibility layer?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Its commands run in a hidden 5.1 process, so what comes back is deserialized: properties, but no methods.</p>
+</details>
+</li>
+<li>
+<p>What's the default encoding for <code>Set-Content</code> in PowerShell 7, and why does it matter for 5.1?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>UTF-8 without a BOM. Windows PowerShell 5.1 reads a file with no BOM as ANSI, so non-English characters come out wrong.</p>
+</details>
+</li>
+<li>
+<p>Why are this site's scripts saved as UTF-8 with a BOM?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So both Windows PowerShell 5.1 and PowerShell 7 read them the same way.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-01.html"><small>&larr; Previous</small>Session 1: Windows PowerShell and PowerShell 7</a><a class="next" href="day-03.html"><small>Next &rarr;</small>Session 3: New language features</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

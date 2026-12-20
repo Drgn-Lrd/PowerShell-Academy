@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 6: Proving the scan was credentialed · PowerShell Academy</title>
+<meta name="description" content="Day 6: Proving the scan was credentialed">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-06.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>ACAS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html" class="current" aria-current="page"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html"><span class="day">15</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">ACAS</a> &rsaquo; Day 6</div>
+<h1 id="day-6-proving-the-scan-was-credentialed">Day 6: Proving the scan was credentialed</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-06.html">Start the Day 6 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> read plugin 19506 and the authentication plugins to prove whether each host's scan logged in, and catch the host whose scan looks clean because it couldn't.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-trap">The trap</h3>
+<p>Look at two servers in the same scan. One has twelve findings, the other has four. The second one looks better. If the second one's scan couldn't log in, it's the other way round: you know almost nothing about it, and the four findings are only what it showed to the network.</p>
+<p>So before you read any result, check that the scan logged in. Every time.</p>
+<h3 id="plugin-19506-nessus-scan-information">Plugin 19506: Nessus Scan Information</h3>
+<p>Every scan reports plugin 19506 for every host it scanned. Its output describes the scan itself: the policy, the scanner, the port range, how long it took, and the line that matters most:</p>
+<div class="language-text no-try highlight"><pre><span></span><code>Credentialed checks : yes, as 'LAB\svc-acas-scan' via SMB
+</code></pre></div>
+<p>or</p>
+<div class="language-text no-try highlight"><pre><span></span><code>Credentialed checks : no
+</code></pre></div>
+<p>That one line, per host, is your proof.</p>
+<h3 id="the-plugins-that-explain-why">The plugins that explain why</h3>
+<p>Tenable has plugins that say how authentication went. A few you'll see on Windows:</p>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>Name</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>117887</td>
+<td>OS Security Patch Assessment Available</td>
+<td>It logged in and could check patches. Good.</td>
+</tr>
+<tr>
+<td>21745</td>
+<td>OS Security Patch Assessment Failed</td>
+<td>It couldn't check patches; the output says why.</td>
+</tr>
+<tr>
+<td>26917</td>
+<td>Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry</td>
+<td>It logged in over SMB but couldn't read the registry (often Remote Registry).</td>
+</tr>
+<tr>
+<td>10394</td>
+<td>Microsoft Windows SMB Log In Possible</td>
+<td>SMB login worked with the account given.</td>
+</tr>
+</tbody>
+</table>
+<p>Tenable.sc also has filters and dashboard components for authentication success and failure; use whichever your organization's dashboards show. The plugins are the evidence underneath them.</p>
+<h3 id="make-it-a-habit">Make it a habit</h3>
+<ol>
+<li>After a scan, check 19506 for every host in it.</li>
+<li>Any host with <code>Credentialed checks : no</code>, or with 21745: find out why (Day 5), fix it, and re-scan.</li>
+<li>Only then read its findings.</li>
+</ol>
+<p>And when someone asks "is LAB-WEB02 clean?", the honest answer for an uncredentialed host is "we don't know yet".</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Checking that every host's scan logged in:</p>
+<ul>
+<li><strong>Click:</strong> Analysis &gt; Vulnerabilities, Vulnerability Detail List, filter <strong>Plugin ID</strong> = 19506, and read the Credentialed checks line for each host.</li>
+<li><strong>Command:</strong> <code>Get-AcasVuln -Filter @{ pluginID = '19506' }</code> and pick that line out of <code>pluginText</code> with <code>-match</code>.</li>
+<li><strong>At scale:</strong> a check that runs after every scan, lists every host that wasn't credentialed, and opens a ticket for each.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For each host: the scan result ID, the Credentialed checks line from 19506 (copied as text), and if it was "no", the reason from 21745 or 26917 and what you changed.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>"The scan was credentialed" is a claim about every host in it. Prove it host by host, by name.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Reading 19506 by hand for every host in every scan doesn't happen. A script that does it after every scan makes it impossible to miss a host that didn't log in.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>The 19506 output names the scan account. That's fine in a ticket; it doesn't hold the password. Never paste anything from the credential settings themselves.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Plugin 19506 for every host, in the newest results:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
+<span class="nv">$info</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'19506'</span> <span class="p">}</span>
+<span class="nv">$info</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">ip</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'LastSeen'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nb">ConvertFrom-AcasTime</span> <span class="nv">$_</span><span class="p">.</span><span class="n">lastSeen</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<p>Pick out the line that matters:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">foreach</span> <span class="p">(</span><span class="nv">$row</span> <span class="k">in</span> <span class="nv">$info</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$line</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$row</span><span class="p">.</span><span class="n">pluginText</span> <span class="n">-split</span> <span class="s2">"</span><span class="se">`n</span><span class="s2">"</span><span class="p">)</span> <span class="o">-match</span> <span class="s1">'^Credentialed checks'</span>
+    <span class="s2">"</span><span class="p">$(</span><span class="nv">$row</span><span class="p">.</span><span class="n">dnsName</span><span class="p">)</span><span class="s2">: $line"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Why did LAB-WEB02's scan not log in? Read the explanation plugins:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'21745,26917'</span><span class="p">;</span> <span class="n">dnsName</span> <span class="p">=</span> <span class="s1">'lab-web02.lab.local'</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="s2">"--- </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">pluginID</span><span class="p">)</span><span class="s2"> </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">pluginName</span><span class="p">)</span><span class="s2">"</span><span class="p">;</span> <span class="nv">$_</span><span class="p">.</span><span class="n">pluginText</span> <span class="p">}</span>
+</code></pre></div>
+<p>Compare what each host's scan reported. LAB-WEB02 looks cleaner:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-AcasVuln</span> <span class="n">-Tool</span> <span class="n">sumip</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">severityCritical</span><span class="p">,</span> <span class="n">severityHigh</span><span class="p">,</span> <span class="n">severityMedium</span><span class="p">,</span> <span class="n">severityInfo</span>
+</code></pre></div>
+<p>Fix Remote Registry on LAB-WEB02 (Day 5), and run the weekly scan now:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Set-Service</span> <span class="n">-Name</span> <span class="n">RemoteRegistry</span> <span class="n">-StartupType</span> <span class="n">Automatic</span> <span class="n">-Status</span> <span class="n">Running</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span>
+<span class="nv">$launch</span> <span class="p">=</span> <span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s1">'scan/31/launch'</span> <span class="n">-Method</span> <span class="n">POST</span>
+<span class="nv">$launch</span><span class="p">.</span><span class="n">scanResult</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">status</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    ACAS Day 6 example: did each host's scan log in?</span>
+
+<span class="cm">    For every host in the cumulative results (or in one scan result), reads</span>
+<span class="cm">    plugin 19506 and reports the Credentialed checks line, plus the reason</span>
+<span class="cm">    plugins if it didn't log in. Anything other than YES needs fixing before</span>
+<span class="cm">    its findings can be trusted.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="c"># Leave out for the cumulative view; give an ID for one scan result</span>
+    <span class="no">[string]</span><span class="nv">$ScanResultId</span>
+<span class="p">)</span>
+
+<span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
+
+<span class="nv">$query</span> <span class="p">=</span> <span class="p">@{</span> <span class="k">Filter</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'19506'</span> <span class="p">}</span> <span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$ScanResultId</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$query</span><span class="p">.</span><span class="n">ScanResultId</span> <span class="p">=</span> <span class="nv">$ScanResultId</span> <span class="p">}</span>
+<span class="nv">$info</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="nv">@query</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$row</span> <span class="k">in</span> <span class="nv">$info</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$line</span> <span class="p">=</span> <span class="p">((</span><span class="nv">$row</span><span class="p">.</span><span class="n">pluginText</span> <span class="n">-split</span> <span class="s2">"</span><span class="se">`n</span><span class="s2">"</span><span class="p">)</span> <span class="o">-match</span> <span class="s1">'^Credentialed checks'</span><span class="p">)</span> <span class="o">-replace</span> <span class="s1">'^Credentialed checks\s*:\s*'</span><span class="p">,</span> <span class="s1">''</span>
+
+    <span class="c"># The plugins that explain a failed login, for the same host</span>
+    <span class="nv">$reasonQuery</span> <span class="p">=</span> <span class="p">@{</span> <span class="k">Filter</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'21745,26917'</span><span class="p">;</span> <span class="n">ip</span> <span class="p">=</span> <span class="nv">$row</span><span class="p">.</span><span class="n">ip</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$ScanResultId</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$reasonQuery</span><span class="p">.</span><span class="n">ScanResultId</span> <span class="p">=</span> <span class="nv">$ScanResultId</span> <span class="p">}</span>
+    <span class="nv">$reasons</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="nv">@reasonQuery</span>
+
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Host</span>         <span class="p">=</span> <span class="nv">$row</span><span class="p">.</span><span class="n">dnsName</span>
+        <span class="n">Credentialed</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$line</span> <span class="o">-like</span> <span class="s1">'yes*'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'YES'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'NO'</span> <span class="p">}</span>
+        <span class="n">LastSeen</span>     <span class="p">=</span> <span class="nb">ConvertFrom-AcasTime</span> <span class="nv">$row</span><span class="p">.</span><span class="n">lastSeen</span>
+        <span class="n">Reason</span>       <span class="p">=</span> <span class="p">(</span><span class="nv">$reasons</span><span class="p">.</span><span class="n">pluginID</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">', '</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-06.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Read plugin 19506 for every host. Which host's scan didn't log in?</li>
+<li>Read plugins 21745 and 26917 for that host. What's the reason, in one line?</li>
+<li>Compare the IP Summary for the three hosts. Why is "LAB-WEB02 has the fewest findings" the wrong conclusion?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-06-Get-CredentialStatus.ps1</code>) and save the output for the ticket.</li>
+<li>Fix the cause on LAB-WEB02 (Day 5), and launch the weekly scan (ID 31).</li>
+<li>Run the example script for just the new scan result: <code>C:\Lab\Scripts\day-06-Get-CredentialStatus.ps1 -ScanResultId &lt;id&gt;</code>. Is every host YES now?</li>
+<li>Look at LAB-WEB02's findings in the new scan result. What showed up that wasn't visible before?</li>
+<li>Write the ticket note: the scan result before and after, the Credentialed checks line for each host, the cause and fix, and the findings that only appeared once the scan could log in.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Which plugin tells you whether a host's scan was credentialed, and which line do you read?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Plugin 19506, Nessus Scan Information: the "Credentialed checks" line.</p>
+</details>
+</li>
+<li>
+<p>What does plugin 26917 usually point to?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The scan logged in over SMB but couldn't read the registry, often because Remote Registry is disabled or not running.</p>
+</details>
+</li>
+<li>
+<p>A host shows fewer findings than the others. What do you check first?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Whether its scan was credentialed. A scan that didn't log in sees much less.</p>
+</details>
+</li>
+<li>
+<p>What's the honest answer about an uncredentialed host's security?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>That it's unknown until a credentialed scan succeeds.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/acas/day-06-Get-CredentialStatus.ps1" download>Download this lesson&rsquo;s example script (day-06-Get-CredentialStatus.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-06-Get-CredentialStatus.ps1": "<#\n    ACAS Day 6 example: did each host's scan log in?\n\n    For every host in the cumulative results (or in one scan result), reads\n    plugin 19506 and reports the Credentialed checks line, plus the reason\n    plugins if it didn't log in. Anything other than YES needs fixing before\n    its findings can be trusted.\n#>\nparam(\n    # Leave out for the cumulative view; give an ID for one scan result\n    [string]$ScanResultId\n)\n\n. C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1\n\n$query = @{ Filter = @{ pluginID = '19506' } }\nif ($ScanResultId) { $query.ScanResultId = $ScanResultId }\n$info = Get-AcasVuln @query\n\nforeach ($row in $info) {\n    $line = (($row.pluginText -split \"`n\") -match '^Credentialed checks') -replace '^Credentialed checks\\s*:\\s*', ''\n\n    # The plugins that explain a failed login, for the same host\n    $reasonQuery = @{ Filter = @{ pluginID = '21745,26917'; ip = $row.ip } }\n    if ($ScanResultId) { $reasonQuery.ScanResultId = $ScanResultId }\n    $reasons = Get-AcasVuln @reasonQuery\n\n    [pscustomobject]@{\n        Host         = $row.dnsName\n        Credentialed = if ($line -like 'yes*') { 'YES' } else { 'NO' }\n        LastSeen     = ConvertFrom-AcasTime $row.lastSeen\n        Reason       = ($reasons.pluginID | Sort-Object -Unique) -join ', '\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-05.html"><small>&larr; Previous</small>Day 5: Credentialed scans</a><a class="next" href="day-07.html"><small>Next &rarr;</small>Day 7: Running and scheduling scans</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

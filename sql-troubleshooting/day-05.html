@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5: Backups that work · PowerShell Academy</title>
+<meta name="description" content="Day 5: Backups that work">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-05.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>SQL course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>A SQL Server from the outside</a></li><li><a href="day-02.html"><span class="day">2</span>Reading the logs</a></li><li><a href="day-03.html"><span class="day">3</span>Connection problems</a></li><li><a href="day-04.html"><span class="day">4</span>Logins, users and permissions</a></li><li><a href="day-05.html" class="current" aria-current="page"><span class="day">5</span>Backups that work</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Restores you&#x27;ve practiced</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Disk space and file growth</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>SQL Agent jobs</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Blocking and slow queries, without writing queries</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Index and statistics maintenance</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Corruption and DBCC CHECKDB</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>Patching SQL Server</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Hardening and compliance</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Health checks at scale</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">SQL</a> &rsaquo; Day 5</div>
+<h1 id="day-5-backups-that-work">Day 5: Backups that work</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-05.html">Start the Day 5 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> know what each backup type and recovery model allows, check that every database is backed up the way its recovery needs, and find and fix the database that isn't.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="backup-types">Backup types</h3>
+<ul>
+<li><strong>Full:</strong> the whole database. The starting point for any restore.</li>
+<li><strong>Differential:</strong> everything changed since the last full. Smaller and quicker; a restore needs the full and the newest differential.</li>
+<li><strong>Transaction log:</strong> the log records since the last log backup. Lets you restore to any point in time, and is what keeps the log file from growing forever in the FULL recovery model.</li>
+</ul>
+<h3 id="recovery-models">Recovery models</h3>
+<p>Each database has a <strong>recovery model</strong>, and it decides which backups make sense:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Log backups</th>
+<th>You can restore to</th>
+<th>Log file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SIMPLE</td>
+<td>Not possible</td>
+<td>The last full or differential backup only</td>
+<td>Reused automatically</td>
+</tr>
+<tr>
+<td>FULL</td>
+<td>Needed, often every 15 minutes to an hour</td>
+<td>Any point in time covered by log backups</td>
+<td>Grows until a log backup</td>
+</tr>
+<tr>
+<td>BULK_LOGGED</td>
+<td>Needed</td>
+<td>Mostly any point, except during bulk operations</td>
+<td>Grows until a log backup</td>
+</tr>
+</tbody>
+</table>
+<p>So the question for each database isn't "is it backed up?" but "can we lose this much, and no more?" A database in SIMPLE with a nightly full can lose up to a day. A database in FULL with no log backups can't restore to a point in time, and its log file fills its drive (Day 7).</p>
+<h3 id="checking">Checking</h3>
+<p>msdb keeps a record of every backup in <code>msdb.dbo.backupset</code>. For each database, compare:</p>
+<ul>
+<li>The newest <strong>full</strong> backup: within your rule (often 24 to 26 hours, or a week with daily differentials)?</li>
+<li>The newest <strong>log</strong> backup, for FULL databases: within your rule (often an hour)?</li>
+<li>Somewhere off the server: a backup on the same disk as the database isn't much of a backup.</li>
+</ul>
+<p>And the record isn't the proof: a backup you haven't restored is a hope (Day 6).</p>
+<h3 id="encryption-and-compression">Encryption and compression</h3>
+<p>SQL Server 2022 can <strong>compress</strong> backups (smaller, usually faster) and <strong>encrypt</strong> them with a certificate. An encrypted backup can't be restored without that certificate and its key, so back those up too, and keep them somewhere separate and safe.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Finding when each database was last backed up:</p>
+<ul>
+<li><strong>Click:</strong> SSMS &gt; the database &gt; Properties &gt; General shows "Last Database Backup" and "Last Database Log Backup".</li>
+<li><strong>Command:</strong> <code>Invoke-Sqlcmd</code> with a query on <code>msdb.dbo.backupset</code>, newest backup per database and type.</li>
+<li><strong>At scale:</strong> today's example script against every instance, flagging any database outside its rule, in the daily health check.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For a backup gap: each database by name, its recovery model, its last full and log backup times, the rule it breaks, the cause (a failed job, a missing schedule), the fix, and the next backup's time after the fix.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Check every database by name, including the ones nobody thinks about (msdb holds job history and backup records; model is copied into every new database).</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Nobody checks backup history by hand every day. A script does, and the one morning it flags something is the morning it pays for itself.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Backups are full copies of the data. Keep them where only the right people can read them, encrypt them where required, and never copy a production backup to a test server without the data owner's approval.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Each database's recovery model:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT name, recovery_model_desc FROM sys.databases'</span>
+</code></pre></div>
+<p>The newest full and log backup of each database, from msdb:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$query</span> <span class="p">=</span> <span class="s2">"SELECT d.name AS DatabaseName,</span>
+<span class="s2">       MAX(CASE WHEN b.type = 'D' THEN b.backup_finish_date END) AS LastFull,</span>
+<span class="s2">       MAX(CASE WHEN b.type = 'L' THEN b.backup_finish_date END) AS LastLog</span>
+<span class="s2">FROM sys.databases AS d</span>
+<span class="s2">LEFT JOIN msdb.dbo.backupset AS b ON b.database_name = d.name</span>
+<span class="s2">GROUP BY d.name"</span>
+<span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="nv">$query</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+</code></pre></div>
+<p>How old is each one, in hours?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="nv">$query</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">DatabaseName</span><span class="p">,</span>
+        <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'FullHoursAgo'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">LastFull</span><span class="p">)</span> <span class="p">{</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastFull</span><span class="p">).</span><span class="n">TotalHours</span><span class="p">)</span> <span class="p">}</span> <span class="p">}</span> <span class="p">},</span>
+        <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'LogMinutesAgo'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">LastLog</span><span class="p">)</span> <span class="p">{</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastLog</span><span class="p">).</span><span class="n">TotalMinutes</span><span class="p">)</span> <span class="p">}</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<p>LabReports' last full backup is days old. Its backup is the last step of the nightly load job, so the job history is the place to look:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT TOP 5 j.name, h.run_date, h.run_status, h.message FROM msdb.dbo.sysjobhistory AS h JOIN msdb.dbo.sysjobs AS j ON j.job_id = h.job_id ORDER BY h.instance_id DESC'</span> <span class="p">|</span>
+    <span class="nb">Format-List</span>
+</code></pre></div>
+<p>Step 1 fails, so the job stops there and the backup step never runs. That's a common way to lose backups without anyone noticing: the backup was tied to something else that broke. Take a full backup of LabReports now, compressed, while the job is fixed:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"BACKUP DATABASE [LabReports] TO DISK = N'\\LAB-SQL01\Backup\LabReports_FULL_manual.bak' WITH COMPRESSION, CHECKSUM"</span> <span class="n">-Verbose</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    SQL Day 5 example: is every database backed up the way its recovery needs?</span>
+
+<span class="cm">    For each database: its recovery model, its newest full and log backups,</span>
+<span class="cm">    and whether they're within the rules: a full within -FullHours, and for</span>
+<span class="cm">    FULL recovery, a log backup within -LogMinutes. Prints one line per</span>
+<span class="cm">    database with OK or what's wrong.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$ServerInstance</span> <span class="p">=</span> <span class="s1">'LAB-SQL01'</span><span class="p">,</span>
+    <span class="no">[int]</span><span class="nv">$FullHours</span> <span class="p">=</span> <span class="n">26</span><span class="p">,</span>
+    <span class="no">[int]</span><span class="nv">$LogMinutes</span> <span class="p">=</span> <span class="n">60</span>
+<span class="p">)</span>
+
+<span class="nv">$models</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$ServerInstance</span> <span class="n">-Query</span> <span class="s1">'SELECT name, recovery_model_desc FROM sys.databases'</span>
+<span class="nv">$backups</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$ServerInstance</span> <span class="n">-Query</span> <span class="s2">"SELECT d.name AS DatabaseName,</span>
+<span class="s2">    MAX(CASE WHEN b.type = 'D' THEN b.backup_finish_date END) AS LastFull,</span>
+<span class="s2">    MAX(CASE WHEN b.type = 'L' THEN b.backup_finish_date END) AS LastLog</span>
+<span class="s2">    FROM sys.databases AS d LEFT JOIN msdb.dbo.backupset AS b ON b.database_name = d.name GROUP BY d.name"</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$db</span> <span class="k">in</span> <span class="nv">$models</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">name</span> <span class="o">-ne</span> <span class="s1">'tempdb'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$b</span> <span class="p">=</span> <span class="nv">$backups</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">DatabaseName</span> <span class="o">-eq</span> <span class="nv">$db</span><span class="p">.</span><span class="n">name</span>
+    <span class="nv">$problems</span> <span class="p">=</span> <span class="p">@()</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$b</span><span class="p">.</span><span class="n">LastFull</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$problems</span> <span class="p">+=</span> <span class="s1">'no full backup ever'</span> <span class="p">}</span>
+    <span class="k">elseif</span> <span class="p">(((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="nv">$b</span><span class="p">.</span><span class="n">LastFull</span><span class="p">).</span><span class="n">TotalHours</span> <span class="o">-gt</span> <span class="nv">$FullHours</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$problems</span> <span class="p">+=</span> <span class="s2">"full is </span><span class="p">$(</span><span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="nv">$b</span><span class="p">.</span><span class="n">LastFull</span><span class="p">).</span><span class="n">TotalHours</span><span class="p">))</span><span class="s2"> h old"</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$db</span><span class="p">.</span><span class="n">recovery_model_desc</span> <span class="o">-eq</span> <span class="s1">'FULL'</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$b</span><span class="p">.</span><span class="n">LastLog</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$problems</span> <span class="p">+=</span> <span class="s1">'FULL recovery but no log backup'</span> <span class="p">}</span>
+        <span class="k">elseif</span> <span class="p">(((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="nv">$b</span><span class="p">.</span><span class="n">LastLog</span><span class="p">).</span><span class="n">TotalMinutes</span> <span class="o">-gt</span> <span class="nv">$LogMinutes</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$problems</span> <span class="p">+=</span> <span class="s2">"log is </span><span class="p">$(</span><span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="nv">$b</span><span class="p">.</span><span class="n">LastLog</span><span class="p">).</span><span class="n">TotalMinutes</span><span class="p">))</span><span class="s2"> min old"</span> <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Database</span> <span class="p">=</span> <span class="nv">$db</span><span class="p">.</span><span class="n">name</span>
+        <span class="n">Recovery</span> <span class="p">=</span> <span class="nv">$db</span><span class="p">.</span><span class="n">recovery_model_desc</span>
+        <span class="n">Result</span>   <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$problems</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$problems</span> <span class="n">-join</span> <span class="s1">'; '</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'OK'</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-05.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>List each database's recovery model. Which ones can be restored to a point in time?</li>
+<li>Find the newest full and log backup of each database. How old is each?</li>
+<li>Which database breaks the 26-hour full backup rule? Read the job history: why didn't its backup run?</li>
+<li>model is in FULL recovery with no log backups. Does that matter? (Think about what model is for.) What would you change, and why might you leave it?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-05-Get-SqlBackupStatus.ps1</code>) and save its output for the ticket.</li>
+<li>Take a full, compressed backup of LabReports now, as a stopgap.</li>
+<li>Write the ticket: each database outside its rule, the cause, the stopgap backup, and the real fix: the job's first step can't open its staging database, and the backup should be its own job so a failed load can't stop it.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What can you restore to, for a database in SIMPLE recovery?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Only the last full or differential backup: no point-in-time restore.</p>
+</details>
+</li>
+<li>
+<p>What happens to a FULL recovery database with no log backups?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Its log file grows until it fills its drive, and it can't be restored to a point in time.</p>
+</details>
+</li>
+<li>
+<p>Where does SQL Server record every backup it takes?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>In msdb, in dbo.backupset (and related tables).</p>
+</details>
+</li>
+<li>
+<p>Why isn't a backup record proof you can recover?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Only a test restore proves the backup works and can be restored in time.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sql-troubleshooting/day-05-Get-SqlBackupStatus.ps1" download>Download this lesson&rsquo;s example script (day-05-Get-SqlBackupStatus.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-05-Get-SqlBackupStatus.ps1": "<#\n    SQL Day 5 example: is every database backed up the way its recovery needs?\n\n    For each database: its recovery model, its newest full and log backups,\n    and whether they're within the rules: a full within -FullHours, and for\n    FULL recovery, a log backup within -LogMinutes. Prints one line per\n    database with OK or what's wrong.\n#>\nparam(\n    [string]$ServerInstance = 'LAB-SQL01',\n    [int]$FullHours = 26,\n    [int]$LogMinutes = 60\n)\n\n$models = Invoke-Sqlcmd -ServerInstance $ServerInstance -Query 'SELECT name, recovery_model_desc FROM sys.databases'\n$backups = Invoke-Sqlcmd -ServerInstance $ServerInstance -Query \"SELECT d.name AS DatabaseName,\n    MAX(CASE WHEN b.type = 'D' THEN b.backup_finish_date END) AS LastFull,\n    MAX(CASE WHEN b.type = 'L' THEN b.backup_finish_date END) AS LastLog\n    FROM sys.databases AS d LEFT JOIN msdb.dbo.backupset AS b ON b.database_name = d.name GROUP BY d.name\"\n\nforeach ($db in $models | Where-Object name -ne 'tempdb') {\n    $b = $backups | Where-Object DatabaseName -eq $db.name\n    $problems = @()\n    if (-not $b.LastFull) { $problems += 'no full backup ever' }\n    elseif (((Get-Date) - $b.LastFull).TotalHours -gt $FullHours) { $problems += \"full is $([math]::Round(((Get-Date) - $b.LastFull).TotalHours)) h old\" }\n    if ($db.recovery_model_desc -eq 'FULL') {\n        if (-not $b.LastLog) { $problems += 'FULL recovery but no log backup' }\n        elseif (((Get-Date) - $b.LastLog).TotalMinutes -gt $LogMinutes) { $problems += \"log is $([math]::Round(((Get-Date) - $b.LastLog).TotalMinutes)) min old\" }\n    }\n    [pscustomobject]@{\n        Database = $db.name\n        Recovery = $db.recovery_model_desc\n        Result   = if ($problems) { $problems -join '; ' } else { 'OK' }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-04.html"><small>&larr; Previous</small>Day 4: Logins, users and permissions</a><a class="next" href="index.html#tour-6"><small>Coming next &rarr;</small>Day 6 is planned: see what&rsquo;s coming</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 7: Running and scheduling scans · PowerShell Academy</title>
+<meta name="description" content="Day 7: Running and scheduling scans">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-07.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>ACAS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html" class="current" aria-current="page"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html"><span class="day">15</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">ACAS</a> &rsaquo; Day 7</div>
+<h1 id="day-7-running-and-scheduling-scans">Day 7: Running and scheduling scans</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-07.html">Start the Day 7 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> schedule a scan for a maintenance window, re-scan one host after a fix, and follow a scan from launch to finished results.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="when-scans-run">When scans run</h3>
+<p>Most organizations run a full credentialed scan of every server on a schedule (often weekly), and compliance scans less often (often monthly). On top of that you'll run scans on demand: after a fix, after a build, after a rebuild.</p>
+<p>Things to agree before a scan runs:</p>
+<ul>
+<li><strong>The window.</strong> Scans add load and connections. Production scans usually run in an agreed window, and the ACAS team may set <strong>blackout windows</strong> when no scans run at all.</li>
+<li><strong>Who to tell.</strong> The server owners, and anyone watching monitoring: a scan can trip alerts (lots of failed connections, a flurry of logons by the scan account). A note in the change calendar or the ticket saves a call at 2 AM.</li>
+<li><strong>The targets.</strong> Exact servers (Day 3). For a re-scan after a fix, just the hosts you fixed.</li>
+</ul>
+<h3 id="schedules">Schedules</h3>
+<p>Tenable.sc schedules can be once, daily, weekly or monthly. In the API a schedule is an object with a <code>type</code>: <code>template</code> (on demand, run it when you launch it), <code>now</code>, or <code>ical</code> with a start time and a repeat rule in iCalendar form, like <code>FREQ=WEEKLY;INTERVAL=1;BYDAY=SA</code> for every Saturday.</p>
+<h3 id="re-scanning-one-host">Re-scanning one host</h3>
+<p>After a fix, don't wait for Saturday. Run the same policy against only the host you changed. In the console that's a new scan (or a copy of the weekly one) with the host's IP as its only target. In the API it's a scan with <code>ipList</code> set to the address, launched straight away.</p>
+<h3 id="a-scan-takes-time">A scan takes time</h3>
+<p>A real scan takes minutes to hours. Launching it returns at once with a <strong>scan result</strong> whose status is Queued; it moves through Running to Completed (or Error, or Partial). Poll the scan result's status, and only read its findings once it's Completed. A script that reads results too early reports a clean server that simply hasn't been scanned yet. (The lab's scans finish instantly, but write your scripts as if they don't.)</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Re-scanning one host after a fix:</p>
+<ul>
+<li><strong>Click:</strong> <strong>Scans &gt; Active Scans</strong>, copy the weekly scan, set its Targets to the one IP, save it as on demand, and launch it.</li>
+<li><strong>Command:</strong> <code>POST /rest/scan</code> with the policy, credentials and <code>ipList</code>, then <code>POST /rest/scan/&lt;id&gt;/launch</code> and poll <code>/rest/scanResult/&lt;id&gt;</code>.</li>
+<li><strong>At scale:</strong> today's example script, given a list of the servers you fixed, waits for every result and hands back the result IDs for the ticket.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>Before: the window, who you told and the targets. After: the scan result ID, its status and finish time, and the hosts it actually scanned (scannedIPs). A re-scan's result ID is the proof you'll cite when you close the ticket.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>When you re-scan "the servers we fixed", list them by name in the ticket and check the scan result scanned every one. A host that didn't answer leaves its old findings in place.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Creating a one-host scan, launching it and waiting for it is ten clicks every time. As a script it's one line, and it never forgets the credentials.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Don't scan outside agreed windows or point scans at systems you don't own. Don't delete other people's scans to tidy up; remove only the on-demand scans you created, when you're done with them.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The scans, and when they repeat:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
+<span class="p">(</span><span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s1">'scan?fields=name,policy,schedule'</span><span class="p">).</span><span class="n">usable</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Repeat'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">schedule</span><span class="p">.</span><span class="n">repeatRule</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<p>Create an on-demand scan of just LAB-WEB01 with the credentialed policy:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$scan</span> <span class="p">=</span> <span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="n">scan</span> <span class="n">-Method</span> <span class="n">POST</span> <span class="n">-Body</span> <span class="p">@{</span>
+    <span class="n">name</span>        <span class="p">=</span> <span class="s1">'Re-scan LAB-WEB01 (Test)'</span>
+    <span class="nb">type </span>       <span class="p">=</span> <span class="s1">'policy'</span>
+    <span class="n">policy</span>      <span class="p">=</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="s1">'21'</span> <span class="p">}</span>
+    <span class="n">credentials</span> <span class="p">=</span> <span class="p">@(</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="s1">'41'</span> <span class="p">}</span> <span class="p">)</span>
+    <span class="n">ipList</span>      <span class="p">=</span> <span class="s1">'10.10.20.21'</span>
+    <span class="n">repository</span>  <span class="p">=</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="s1">'1'</span> <span class="p">}</span>
+    <span class="n">schedule</span>    <span class="p">=</span> <span class="p">@{</span> <span class="nb">type </span><span class="p">=</span> <span class="s1">'template'</span> <span class="p">}</span>
+<span class="p">}</span>
+<span class="nv">$scan</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">ipList</span>
+</code></pre></div>
+<p>Launch it, and follow the result until it's done:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$launch</span> <span class="p">=</span> <span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s2">"scan/</span><span class="p">$(</span><span class="nv">$scan</span><span class="p">.</span><span class="n">id</span><span class="p">)</span><span class="s2">/launch"</span> <span class="n">-Method</span> <span class="n">POST</span>
+<span class="nv">$resultId</span> <span class="p">=</span> <span class="nv">$launch</span><span class="p">.</span><span class="n">scanResult</span><span class="p">.</span><span class="n">id</span>
+<span class="s2">"Launched: result $resultId, status </span><span class="p">$(</span><span class="nv">$launch</span><span class="p">.</span><span class="n">scanResult</span><span class="p">.</span><span class="n">status</span><span class="p">)</span><span class="s2">"</span>
+<span class="k">do</span> <span class="p">{</span>
+    <span class="nb">Start-Sleep</span> <span class="n">-Seconds</span> <span class="n">30</span>
+    <span class="nv">$status</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s2">"scanResult/</span><span class="p">$(</span><span class="nv">$resultId</span><span class="p">)</span><span class="s2">?fields=status,scannedIPs"</span><span class="p">).</span><span class="n">status</span>
+    <span class="s2">"Status: $status"</span>
+<span class="p">}</span> <span class="k">until</span> <span class="p">(</span><span class="nv">$status</span> <span class="n">-in</span> <span class="s1">'Completed'</span><span class="p">,</span> <span class="s1">'Error'</span><span class="p">,</span> <span class="s1">'Partial'</span><span class="p">)</span>
+</code></pre></div>
+<p>Now schedule a scan for a maintenance window: every Sunday at 1:00 AM.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$weekly</span> <span class="p">=</span> <span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="n">scan</span> <span class="n">-Method</span> <span class="n">POST</span> <span class="n">-Body</span> <span class="p">@{</span>
+    <span class="n">name</span>        <span class="p">=</span> <span class="s1">'Lab servers (DNS) - Sunday window'</span>
+    <span class="nb">type </span>       <span class="p">=</span> <span class="s1">'policy'</span>
+    <span class="n">policy</span>      <span class="p">=</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="s1">'21'</span> <span class="p">}</span>
+    <span class="n">credentials</span> <span class="p">=</span> <span class="p">@(</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="s1">'41'</span> <span class="p">}</span> <span class="p">)</span>
+    <span class="n">assets</span>      <span class="p">=</span> <span class="p">@(</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="s1">'12'</span> <span class="p">}</span> <span class="p">)</span>
+    <span class="n">repository</span>  <span class="p">=</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="s1">'1'</span> <span class="p">}</span>
+    <span class="n">schedule</span>    <span class="p">=</span> <span class="p">@{</span> <span class="nb">type </span><span class="p">=</span> <span class="s1">'ical'</span><span class="p">;</span> <span class="nb">start </span><span class="p">=</span> <span class="s1">'TZID=America/New_York:20270103T010000'</span><span class="p">;</span> <span class="n">repeatRule</span> <span class="p">=</span> <span class="s1">'FREQ=WEEKLY;INTERVAL=1;BYDAY=SU'</span> <span class="p">}</span>
+<span class="p">}</span>
+<span class="nv">$weekly</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Repeat'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">schedule</span><span class="p">.</span><span class="n">repeatRule</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    ACAS Day 7 example: re-scan the servers you fixed, and wait for the results.</span>
+
+<span class="cm">    For each server: finds its address, creates an on-demand scan of just</span>
+<span class="cm">    that address with the credentialed policy, launches it, and waits until</span>
+<span class="cm">    the result is finished. Hands back the scan result IDs for the ticket.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span><span class="p">,</span>
+
+    <span class="no">[string]</span><span class="nv">$PolicyId</span> <span class="p">=</span> <span class="s1">'21'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$CredentialId</span> <span class="p">=</span> <span class="s1">'41'</span><span class="p">,</span>
+
+    <span class="c"># How long to wait for each scan before giving up</span>
+    <span class="no">[int]</span><span class="nv">$TimeoutMinutes</span> <span class="p">=</span> <span class="n">120</span>
+<span class="p">)</span>
+
+<span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$ip</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Resolve-DnsName</span> <span class="n">-Name</span> <span class="nv">$server</span><span class="p">).</span><span class="n">IPAddress</span>
+    <span class="nv">$scan</span> <span class="p">=</span> <span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="n">scan</span> <span class="n">-Method</span> <span class="n">POST</span> <span class="n">-Body</span> <span class="p">@{</span>
+        <span class="n">name</span>        <span class="p">=</span> <span class="s2">"Re-scan $server (</span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd'</span><span class="p">)</span><span class="s2">)"</span>
+        <span class="nb">type </span>       <span class="p">=</span> <span class="s1">'policy'</span>
+        <span class="n">policy</span>      <span class="p">=</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="nv">$PolicyId</span> <span class="p">}</span>
+        <span class="n">credentials</span> <span class="p">=</span> <span class="p">@(</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="nv">$CredentialId</span> <span class="p">}</span> <span class="p">)</span>
+        <span class="n">ipList</span>      <span class="p">=</span> <span class="nv">$ip</span>
+        <span class="n">repository</span>  <span class="p">=</span> <span class="p">@{</span> <span class="n">id</span> <span class="p">=</span> <span class="s1">'1'</span> <span class="p">}</span>
+        <span class="n">schedule</span>    <span class="p">=</span> <span class="p">@{</span> <span class="nb">type </span><span class="p">=</span> <span class="s1">'template'</span> <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="nv">$resultId</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s2">"scan/</span><span class="p">$(</span><span class="nv">$scan</span><span class="p">.</span><span class="n">id</span><span class="p">)</span><span class="s2">/launch"</span> <span class="n">-Method</span> <span class="n">POST</span><span class="p">).</span><span class="n">scanResult</span><span class="p">.</span><span class="n">id</span>
+
+    <span class="c"># Wait for the scan to finish; never read results from a scan that's still running</span>
+    <span class="nv">$deadline</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddMinutes</span><span class="p">(</span><span class="nv">$TimeoutMinutes</span><span class="p">)</span>
+    <span class="k">do</span> <span class="p">{</span>
+        <span class="nb">Start-Sleep</span> <span class="n">-Seconds</span> <span class="n">30</span>
+        <span class="nv">$result</span> <span class="p">=</span> <span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s2">"scanResult/</span><span class="p">$(</span><span class="nv">$resultId</span><span class="p">)</span><span class="s2">?fields=status,scannedIPs,finishTime"</span>
+    <span class="p">}</span> <span class="k">until</span> <span class="p">(</span><span class="nv">$result</span><span class="p">.</span><span class="n">status</span> <span class="n">-in</span> <span class="s1">'Completed'</span><span class="p">,</span> <span class="s1">'Error'</span><span class="p">,</span> <span class="s1">'Partial'</span> <span class="o">-or</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="o">-gt</span> <span class="nv">$deadline</span><span class="p">)</span>
+
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Server</span>     <span class="p">=</span> <span class="nv">$server</span>
+        <span class="n">IP</span>         <span class="p">=</span> <span class="nv">$ip</span>
+        <span class="n">ScanResult</span> <span class="p">=</span> <span class="nv">$resultId</span>
+        <span class="n">Status</span>     <span class="p">=</span> <span class="nv">$result</span><span class="p">.</span><span class="n">status</span>
+        <span class="n">Scanned</span>    <span class="p">=</span> <span class="nv">$result</span><span class="p">.</span><span class="n">scannedIPs</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-07.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>List the scans and their repeat rules. Which day does the weekly scan run?</li>
+<li>Create an on-demand scan of LAB-WEB01 only, with policy 21 and credential 41.</li>
+<li>Launch it and poll its status until it's Completed. Note the scan result ID.</li>
+<li>Check that result scanned one host, and that plugin 19506 says it was credentialed.</li>
+<li>Schedule a weekly scan of the DNS asset list (ID 12) for a Sunday window.</li>
+<li>Run the example script for LAB-WEB02 and LAB-SQL01: <code>C:\Lab\Scripts\day-07-Start-HostRescan.ps1 -ComputerName LAB-WEB02, LAB-SQL01</code>. Did both scan? Was LAB-WEB02 credentialed? (If not, Day 5.)</li>
+<li>Write the note you'd send the server owners before a scan in a maintenance window: servers by name, window, policy, and what they might notice.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why do you poll a scan result's status instead of reading findings right after launching?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A scan takes time. Reading results before it's Completed reports nothing found on hosts that haven't been scanned yet.</p>
+</details>
+</li>
+<li>
+<p>What does a schedule of type <code>template</code> mean?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>On demand: the scan runs only when someone launches it.</p>
+</details>
+</li>
+<li>
+<p>What does <code>FREQ=WEEKLY;INTERVAL=1;BYDAY=SA</code> mean?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Every week, on Saturday.</p>
+</details>
+</li>
+<li>
+<p>After a fix, why re-scan only the host you fixed?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It's quicker, adds less load, and gives you a scan result that's clearly about that host for the ticket.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/acas/day-07-Start-HostRescan.ps1" download>Download this lesson&rsquo;s example script (day-07-Start-HostRescan.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-07-Start-HostRescan.ps1": "<#\n    ACAS Day 7 example: re-scan the servers you fixed, and wait for the results.\n\n    For each server: finds its address, creates an on-demand scan of just\n    that address with the credentialed policy, launches it, and waits until\n    the result is finished. Hands back the scan result IDs for the ticket.\n#>\nparam(\n    [Parameter(Mandatory)]\n    [string[]]$ComputerName,\n\n    [string]$PolicyId = '21',\n    [string]$CredentialId = '41',\n\n    # How long to wait for each scan before giving up\n    [int]$TimeoutMinutes = 120\n)\n\n. C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1\n\nforeach ($server in $ComputerName) {\n    $ip = (Resolve-DnsName -Name $server).IPAddress\n    $scan = Invoke-AcasApi -Path scan -Method POST -Body @{\n        name        = \"Re-scan $server ($(Get-Date -Format 'yyyy-MM-dd'))\"\n        type        = 'policy'\n        policy      = @{ id = $PolicyId }\n        credentials = @( @{ id = $CredentialId } )\n        ipList      = $ip\n        repository  = @{ id = '1' }\n        schedule    = @{ type = 'template' }\n    }\n    $resultId = (Invoke-AcasApi -Path \"scan/$($scan.id)/launch\" -Method POST).scanResult.id\n\n    # Wait for the scan to finish; never read results from a scan that's still running\n    $deadline = (Get-Date).AddMinutes($TimeoutMinutes)\n    do {\n        Start-Sleep -Seconds 30\n        $result = Invoke-AcasApi -Path \"scanResult/$($resultId)?fields=status,scannedIPs,finishTime\"\n    } until ($result.status -in 'Completed', 'Error', 'Partial' -or (Get-Date) -gt $deadline)\n\n    [pscustomobject]@{\n        Server     = $server\n        IP         = $ip\n        ScanResult = $resultId\n        Status     = $result.status\n        Scanned    = $result.scannedIPs\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-06.html"><small>&larr; Previous</small>Day 6: Proving the scan was credentialed</a><a class="next" href="day-08.html"><small>Next &rarr;</small>Day 8: Reading results like an assessor</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4: Logins, users and permissions · PowerShell Academy</title>
+<meta name="description" content="Day 4: Logins, users and permissions">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-04.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>SQL course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>A SQL Server from the outside</a></li><li><a href="day-02.html"><span class="day">2</span>Reading the logs</a></li><li><a href="day-03.html"><span class="day">3</span>Connection problems</a></li><li><a href="day-04.html" class="current" aria-current="page"><span class="day">4</span>Logins, users and permissions</a></li><li><a href="day-05.html"><span class="day">5</span>Backups that work</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Restores you&#x27;ve practiced</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Disk space and file growth</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>SQL Agent jobs</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Blocking and slow queries, without writing queries</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Index and statistics maintenance</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Corruption and DBCC CHECKDB</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>Patching SQL Server</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Hardening and compliance</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Health checks at scale</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">SQL</a> &rsaquo; Day 4</div>
+<h1 id="day-4-logins-users-and-permissions">Day 4: Logins, users and permissions</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-04.html">Start the Day 4 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> tell logins from users, fix an orphaned user after a restore, find who has full control of the server, and take away what nobody should have, with the change in the ticket.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="logins-and-users">Logins and users</h3>
+<p>SQL Server has two layers:</p>
+<ul>
+<li>A <strong>login</strong> gets you into the <strong>server</strong>. It's a Windows account or group (<code>LAB\svc-report</code>, <code>LAB\Lab Admins</code>) or a SQL login with its own password (<code>labreport_ro</code>). Logins live in <code>master</code>, in <code>sys.server_principals</code>.</li>
+<li>A <strong>user</strong> gets a login into one <strong>database</strong>. Each database has its own users, in <code>sys.database_principals</code>, and each user points at a login by its <strong>SID</strong> (security identifier).</li>
+</ul>
+<p>Permissions come mostly through <strong>roles</strong>: server roles like <code>sysadmin</code> for the whole server, database roles like <code>db_datareader</code> and <code>db_owner</code> for one database.</p>
+<h3 id="orphaned-users">Orphaned users</h3>
+<p>Restore a database onto another server, and its users come with it, but the logins don't. For Windows logins the SID is the same everywhere in the domain, so they match again once the login exists. For <strong>SQL logins</strong> the SID is made up when the login is created, so the restored user points at a SID that doesn't exist on the new server: an <strong>orphaned user</strong>. The app's login gets in to the server, but can't open the database (18456 state 38, Day 3, or "The server principal is not able to access the database").</p>
+<p>Find them by joining users to logins on SID; fix them by pointing the user at the login:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">ALTER</span> <span class="n">USER</span> <span class="no">[labreport_ro]</span> <span class="n">WITH</span> <span class="n">LOGIN</span> <span class="p">=</span> <span class="no">[labreport_ro]</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="least-privilege">Least privilege</h3>
+<p><code>sysadmin</code> can do anything on the server: read every database, change every setting, run commands on Windows as the SQL service account. It's for the DBAs, as a group, and the service accounts SQL Server needs. An application, a reporting account or a person's own login almost never needs it, and "it didn't work until we made it sysadmin" means nobody found the one permission it really needed.</p>
+<p>Review <code>sysadmin</code> membership on a schedule, by name, and remove anything that can't be explained. Removing it might break something, so check what the account does first (its job, its owner) and do it as a change.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Finding and fixing an orphaned user:</p>
+<ul>
+<li><strong>Click:</strong> SSMS &gt; the database &gt; Security &gt; Users: an orphaned user has no login listed in its properties. Fix it with a new query window and <code>ALTER USER</code>.</li>
+<li><strong>Command:</strong> <code>Invoke-Sqlcmd</code> with the join of <code>sys.database_principals</code> to <code>sys.server_principals</code> on SID, then <code>ALTER USER ... WITH LOGIN</code>.</li>
+<li><strong>At scale:</strong> today's example script checks every database on every instance for orphans and sysadmin members, after every restore and on a schedule.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For a permission change: the instance, the login or user, the role or permission before and after, who asked and who approved, and the check after (the query output). Never put a password in the ticket.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Name the instance, the database and the login exactly. "Removed the old admin accounts" can't be checked; "Removed LAB\svc-report from sysadmin on LAB-SQL01, approved by the database team lead" can.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Never share <code>sa</code>, never give an application sysadmin, and never fix an orphan by creating a new login with the same name and a guessed password. Disabled <code>sa</code> (as in the lab) is good practice.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The logins on the server:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT name, type_desc, is_disabled FROM sys.server_principals'</span>
+</code></pre></div>
+<p>Orphaned users in LabReports (users whose SID matches no login):</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$orphans</span> <span class="p">=</span> <span class="s2">"SELECT dp.name AS UserName, dp.type_desc</span>
+<span class="s2">FROM sys.database_principals AS dp</span>
+<span class="s2">LEFT JOIN sys.server_principals AS sp ON dp.sid = sp.sid</span>
+<span class="s2">WHERE sp.sid IS NULL AND dp.type IN ('S', 'U') AND dp.name NOT IN ('guest', 'dbo', 'INFORMATION_SCHEMA', 'sys')"</span>
+<span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Database</span> <span class="n">LabReports</span> <span class="n">-Query</span> <span class="nv">$orphans</span>
+</code></pre></div>
+<p>Point it at the login of the same name, and check again:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Database</span> <span class="n">LabReports</span> <span class="n">-Query</span> <span class="s1">'ALTER USER [labreport_ro] WITH LOGIN = [labreport_ro]'</span>
+<span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Database</span> <span class="n">LabReports</span> <span class="n">-Query</span> <span class="nv">$orphans</span>
+</code></pre></div>
+<p>Who's in <code>sysadmin</code>?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$admins</span> <span class="p">=</span> <span class="s2">"SELECT r.name AS Role, m.name AS Member, m.type_desc</span>
+<span class="s2">FROM sys.server_role_members AS rm</span>
+<span class="s2">JOIN sys.server_principals AS r ON rm.role_principal_id = r.principal_id</span>
+<span class="s2">JOIN sys.server_principals AS m ON rm.member_principal_id = m.principal_id</span>
+<span class="s2">WHERE r.name = 'sysadmin'"</span>
+<span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="nv">$admins</span>
+</code></pre></div>
+<p><code>LAB\svc-report</code> is a reporting service account. It reads LabReports; it doesn't need to own the server. Once the change is approved:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'ALTER SERVER ROLE [sysadmin] DROP MEMBER [LAB\svc-report]'</span>
+<span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="nv">$admins</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    SQL Day 4 example: security review of one instance.</span>
+
+<span class="cm">    Lists the members of sysadmin (marking any that aren't on the approved</span>
+<span class="cm">    list) and the orphaned users in each user database. Run it after every</span>
+<span class="cm">    restore, and on a schedule, and attach it to the review ticket.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$ServerInstance</span> <span class="p">=</span> <span class="s1">'LAB-SQL01'</span><span class="p">,</span>
+
+    <span class="c"># Who is allowed in sysadmin on this instance</span>
+    <span class="no">[string[]]</span><span class="nv">$ApprovedAdmins</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'sa'</span><span class="p">,</span> <span class="s1">'LAB\Lab Admins'</span><span class="p">,</span> <span class="s1">'NT SERVICE\MSSQLSERVER'</span><span class="p">,</span> <span class="s1">'NT SERVICE\SQLSERVERAGENT'</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="nv">$admins</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$ServerInstance</span> <span class="n">-Query</span> <span class="s2">"SELECT m.name AS Member, m.type_desc</span>
+<span class="s2">FROM sys.server_role_members AS rm</span>
+<span class="s2">JOIN sys.server_principals AS r ON rm.role_principal_id = r.principal_id</span>
+<span class="s2">JOIN sys.server_principals AS m ON rm.member_principal_id = m.principal_id</span>
+<span class="s2">WHERE r.name = 'sysadmin'"</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$a</span> <span class="k">in</span> <span class="nv">$admins</span><span class="p">)</span> <span class="p">{</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Instance</span> <span class="p">=</span> <span class="nv">$ServerInstance</span>
+        <span class="n">Check</span>    <span class="p">=</span> <span class="s1">'sysadmin member'</span>
+        <span class="n">Name</span>     <span class="p">=</span> <span class="nv">$a</span><span class="p">.</span><span class="n">Member</span>
+        <span class="n">Result</span>   <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$ApprovedAdmins</span> <span class="o">-contains</span> <span class="nv">$a</span><span class="p">.</span><span class="n">Member</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'approved'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'NOT APPROVED'</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$databases</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$ServerInstance</span> <span class="n">-Query</span> <span class="s1">'SELECT name, state_desc FROM sys.databases'</span><span class="p">).</span><span class="n">name</span> <span class="p">|</span>
+    <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="n">-notin</span> <span class="s1">'master'</span><span class="p">,</span> <span class="s1">'tempdb'</span><span class="p">,</span> <span class="s1">'model'</span><span class="p">,</span> <span class="s1">'msdb'</span> <span class="p">}</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$db</span> <span class="k">in</span> <span class="nv">$databases</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$orphans</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$ServerInstance</span> <span class="n">-Database</span> <span class="nv">$db</span> <span class="n">-Query</span> <span class="s2">"SELECT dp.name AS UserName</span>
+<span class="s2">        FROM sys.database_principals AS dp LEFT JOIN sys.server_principals AS sp ON dp.sid = sp.sid</span>
+<span class="s2">        WHERE sp.sid IS NULL AND dp.type IN ('S', 'U') AND dp.name NOT IN ('guest', 'dbo', 'INFORMATION_SCHEMA', 'sys')"</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$o</span> <span class="k">in</span> <span class="nv">$orphans</span><span class="p">)</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Instance</span> <span class="p">=</span> <span class="nv">$ServerInstance</span><span class="p">;</span> <span class="n">Check</span> <span class="p">=</span> <span class="s2">"orphaned user in $db"</span><span class="p">;</span> <span class="n">Name</span> <span class="p">=</span> <span class="nv">$o</span><span class="p">.</span><span class="n">UserName</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="s1">'FIX'</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-04.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>List the logins. Which is disabled, and why is that good practice?</li>
+<li>Find the orphaned users in LabReports. How did it get orphaned? (It was restored from another server.)</li>
+<li>Fix it with <code>ALTER USER ... WITH LOGIN</code>, and check it's gone.</li>
+<li>List the members of <code>sysadmin</code>. Which one can't you explain?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-04-Get-SqlSecurityReview.ps1</code>) before any change, and save the output.</li>
+<li>Write the change request for removing <code>LAB\svc-report</code> from sysadmin: what it is, what it really needs (read access to LabReports), who approves.</li>
+<li>Make the change, and run the review again. Everything should be approved, with no orphans.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between a login and a user?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A login gets into the server; a user gets a login into one database. Users point at logins by SID.</p>
+</details>
+</li>
+<li>
+<p>Why do SQL logins' users get orphaned after a restore to another server, but Windows logins' users usually don't?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A SQL login's SID is made up when the login is created, so it differs on each server. A Windows account's SID is the same across the domain.</p>
+</details>
+</li>
+<li>
+<p>How do you fix an orphaned user without losing its permissions?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>ALTER USER [name] WITH LOGIN = [login], which points the existing user at the login.</p>
+</details>
+</li>
+<li>
+<p>Why remove an account from sysadmin as a change, not just right away?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Something may depend on it. Check what the account does, get approval, record it, and know how to put it back.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sql-troubleshooting/day-04-Get-SqlSecurityReview.ps1" download>Download this lesson&rsquo;s example script (day-04-Get-SqlSecurityReview.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-04-Get-SqlSecurityReview.ps1": "<#\n    SQL Day 4 example: security review of one instance.\n\n    Lists the members of sysadmin (marking any that aren't on the approved\n    list) and the orphaned users in each user database. Run it after every\n    restore, and on a schedule, and attach it to the review ticket.\n#>\nparam(\n    [string]$ServerInstance = 'LAB-SQL01',\n\n    # Who is allowed in sysadmin on this instance\n    [string[]]$ApprovedAdmins = @('sa', 'LAB\\Lab Admins', 'NT SERVICE\\MSSQLSERVER', 'NT SERVICE\\SQLSERVERAGENT')\n)\n\n$admins = Invoke-Sqlcmd -ServerInstance $ServerInstance -Query \"SELECT m.name AS Member, m.type_desc\nFROM sys.server_role_members AS rm\nJOIN sys.server_principals AS r ON rm.role_principal_id = r.principal_id\nJOIN sys.server_principals AS m ON rm.member_principal_id = m.principal_id\nWHERE r.name = 'sysadmin'\"\n\nforeach ($a in $admins) {\n    [pscustomobject]@{\n        Instance = $ServerInstance\n        Check    = 'sysadmin member'\n        Name     = $a.Member\n        Result   = if ($ApprovedAdmins -contains $a.Member) { 'approved' } else { 'NOT APPROVED' }\n    }\n}\n\n$databases = (Invoke-Sqlcmd -ServerInstance $ServerInstance -Query 'SELECT name, state_desc FROM sys.databases').name |\n    Where-Object { $_ -notin 'master', 'tempdb', 'model', 'msdb' }\n\nforeach ($db in $databases) {\n    $orphans = Invoke-Sqlcmd -ServerInstance $ServerInstance -Database $db -Query \"SELECT dp.name AS UserName\n        FROM sys.database_principals AS dp LEFT JOIN sys.server_principals AS sp ON dp.sid = sp.sid\n        WHERE sp.sid IS NULL AND dp.type IN ('S', 'U') AND dp.name NOT IN ('guest', 'dbo', 'INFORMATION_SCHEMA', 'sys')\"\n    foreach ($o in $orphans) {\n        [pscustomobject]@{ Instance = $ServerInstance; Check = \"orphaned user in $db\"; Name = $o.UserName; Result = 'FIX' }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-03.html"><small>&larr; Previous</small>Day 3: Connection problems</a><a class="next" href="day-05.html"><small>Next &rarr;</small>Day 5: Backups that work</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

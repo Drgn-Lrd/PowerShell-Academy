@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1: How IIS handles a request · PowerShell Academy</title>
+<meta name="description" content="Day 1: How IIS handles a request">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-01.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>IIS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html" class="current" aria-current="page"><span class="day">1</span>How IIS handles a request</a></li><li><a href="day-02.html"><span class="day">2</span>applicationHost.config and web.config, in depth</a></li><li><a href="day-03.html"><span class="day">3</span>App pools: identity, recycling and health</a></li><li><a href="day-04.html"><span class="day">4</span>Bindings, host names and SNI at scale</a></li><li><a href="day-05.html"><span class="day">5</span>HTTPS done properly</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Authentication and authorization</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Hardening IIS</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>URL Rewrite and ARR</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Deploying sites to many servers</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Logging and log analysis</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Failed Request Tracing and deeper troubleshooting</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>Performance</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Backup, restore and rebuild</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>IIS configuration as code</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">IIS</a> &rsaquo; Day 1</div>
+<h1 id="day-1-how-iis-handles-a-request">Day 1: How IIS handles a request</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-01.html">Start the Day 1 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> follow a request through HTTP.sys, WAS, the worker process, modules and handlers, and use the status code, substatus and Windows error code to tell which step failed.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-path-of-a-request">The path of a request</h3>
+<p>When a browser asks <code>http://lab-web01:8080/reports/</code>, several parts of Windows and IIS take turns:</p>
+<ol>
+<li><strong>HTTP.sys</strong> is a driver in the Windows kernel. It owns the ports (80, 443, 8080), matches the request to a site by its <strong>binding</strong> (IP, port and host name), and puts it in that site's app pool <strong>queue</strong>. It can answer some errors by itself, without IIS ever seeing the request.</li>
+<li><strong>WAS</strong> (Windows Process Activation Service) and <strong>W3SVC</strong> (the World Wide Web Publishing Service) read the configuration and start <strong>worker processes</strong> when they're needed.</li>
+<li>A <strong>worker process</strong>, <code>w3wp.exe</code>, runs one <strong>app pool</strong>. It picks the request up from the queue.</li>
+<li>Inside the worker, <strong>modules</strong> run in order: authentication, authorization, request filtering, URL rewrite, logging and so on. Each can stop the request.</li>
+<li>One <strong>handler</strong> produces the response: the static file handler for <code>.htm</code> and <code>.png</code>, ASP.NET for application pages, and so on.</li>
+</ol>
+<h3 id="which-step-failed">Which step failed?</h3>
+<p>The status code says roughly where it went wrong, and the <strong>substatus</strong> and <strong>Windows error code</strong> in the IIS log say exactly:</p>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Where it failed</th>
+<th>Usual cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>503 Service Unavailable</td>
+<td>HTTP.sys: no worker to give the request to</td>
+<td>The app pool is stopped, often disabled by rapid-fail protection after repeated crashes</td>
+</tr>
+<tr>
+<td>500.19</td>
+<td>A module reading the configuration</td>
+<td>A <code>web.config</code> that isn't valid XML, or that uses a section that's locked or not installed</td>
+</tr>
+<tr>
+<td>401.x</td>
+<td>Authentication</td>
+<td>Wrong or missing credentials, or the wrong authentication method</td>
+</tr>
+<tr>
+<td>403.x</td>
+<td>Authorization or request filtering</td>
+<td>No permission, or a blocked file type or verb</td>
+</tr>
+<tr>
+<td>404.0</td>
+<td>The handler: no such file</td>
+<td>A typo in the link, or a file that wasn't deployed</td>
+</tr>
+<tr>
+<td>500.0</td>
+<td>The application</td>
+<td>An error in the app's own code</td>
+</tr>
+</tbody>
+</table>
+<p>The log line has all three numbers: <code>sc-status</code>, <code>sc-substatus</code> and <code>sc-win32-status</code>. A 500 with substatus 19 and Windows error 13 means "the configuration data is invalid", which sends you straight to the <code>web.config</code>.</p>
+<h3 id="where-to-look">Where to look</h3>
+<ul>
+<li><strong>The IIS log</strong> for the site (<code>C:\inetpub\logs\LogFiles\W3SVC&lt;site ID&gt;</code>): one line per request, with the three numbers.</li>
+<li><strong>The System event log</strong>, source <strong>WAS</strong>: app pools starting, crashing and being disabled.</li>
+<li><strong>The HTTP.sys error log</strong> (<code>C:\Windows\System32\LogFiles\HTTPERR</code>): errors HTTP.sys answered by itself, like 503s when no worker was there. They never reach the site's log.</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Finding why a site returns an error:</p>
+<ul>
+<li><strong>Click:</strong> browse to the site on the server itself (IIS shows detailed errors to local requests by default), and open IIS Manager &gt; Application Pools to see each pool's state.</li>
+<li><strong>Command:</strong> <code>Invoke-WebRequest</code> for the status, the IIS log for substatus and Windows error, and <code>Get-WinEvent</code> for WAS events.</li>
+<li><strong>At scale:</strong> the same checks on every web server, so you see whether one server or all of them have the problem.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>The URL, the status with its substatus and Windows error code (<code>500.19, win32 13</code>), the log line copied as text, the server name, and the time. "The site is broken" can't be checked; "LabApp on LAB-WEB02 returns 503, LabAppPool stopped after WAS 5002 at 06:14" can.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Load-balanced servers often fail differently. Test each server by name (<code>http://lab-web01:8080/</code>, <code>http://lab-web02:8080/</code>), not just the shared name users type.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Detailed error pages show paths, configuration and code. Keep them to local requests only (the default, <code>DetailedLocalOnly</code>), and never turn detailed errors on for everyone to debug a production site.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Each lab web server's LabApp site:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="s1">'lab-web01'</span><span class="p">,</span> <span class="s1">'lab-web02'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="nv">$r</span> <span class="p">=</span> <span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="s2">"http://</span><span class="p">$(</span><span class="nv">$server</span><span class="p">)</span><span class="s2">:8080/"</span>
+        <span class="s2">"$server : </span><span class="p">$(</span><span class="nv">$r</span><span class="p">.</span><span class="n">StatusCode</span><span class="p">)</span><span class="s2">"</span>
+    <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span> <span class="s2">"$server : </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A 503 from LAB-WEB02. Is its app pool running?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-IISAppPool</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">State</span> <span class="p">}</span>
+</code></pre></div>
+<p>Why did it stop? WAS wrote it in the System log:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'System'</span><span class="p">;</span> <span class="n">ProviderName</span> <span class="p">=</span> <span class="s1">'Microsoft-Windows-WAS'</span> <span class="p">}</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="n">-MaxEvents</span> <span class="n">3</span> <span class="p">|</span>
+    <span class="nb">Format-List</span> <span class="n">-Property</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">Id</span><span class="p">,</span> <span class="n">Message</span>
+</code></pre></div>
+<p>LAB-WEB01's reports page and a missing file:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">foreach</span> <span class="p">(</span><span class="nv">$path</span> <span class="k">in</span> <span class="s1">'/reports/'</span><span class="p">,</span> <span class="s1">'/missing.png'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">try</span> <span class="p">{</span> <span class="p">(</span><span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="s2">"http://lab-web01:8080$path"</span><span class="p">).</span><span class="n">StatusCode</span> <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span> <span class="s2">"$path : </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The status codes don't say why. The IIS log does: status, substatus and Windows error code on each line.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$log</span> <span class="p">=</span> <span class="s2">"C:\inetpub\logs\LogFiles\W3SVC2\u_ex</span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyMMdd'</span><span class="p">)</span><span class="s2">.log"</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$log</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-notlike</span> <span class="s1">'#*'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Last</span> <span class="n">6</span>
+</code></pre></div>
+<p>Read the log as objects, using the <code>#Fields</code> line for the column names:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$lines</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$log</span>
+<span class="nv">$fields</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$lines</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-like</span> <span class="s1">'#Fields:*'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Last</span> <span class="n">1</span><span class="p">)</span> <span class="o">-replace</span> <span class="s1">'^#Fields:\s*'</span><span class="p">,</span> <span class="s1">''</span>
+<span class="nv">$lines</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-notlike</span> <span class="s1">'#*'</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">ConvertFrom-Csv</span> <span class="n">-Delimiter</span> <span class="s1">' '</span> <span class="n">-Header</span> <span class="p">(</span><span class="nv">$fields</span> <span class="n">-split</span> <span class="s1">' '</span><span class="p">)</span> <span class="p">|</span>
+    <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="s1">'sc-status'</span><span class="p">,</span> <span class="s1">'sc-substatus'</span><span class="p">,</span> <span class="s1">'sc-win32-status'</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Count</span><span class="p">,</span> <span class="n">Name</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    IIS Day 1 example: which step failed? Status, substatus and Windows error.</span>
+
+<span class="cm">    Reads a site's IIS log for today and groups the requests by status,</span>
+<span class="cm">    substatus and Windows error code, with what each usually means and an</span>
+<span class="cm">    example URL, worst first. For another server, point -LogRoot at its</span>
+<span class="cm">    admin share: \\LAB-WEB02\C$\inetpub\logs\LogFiles</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="c"># The site's ID: its logs are in W3SVC&lt;ID&gt;</span>
+    <span class="no">[int]</span><span class="nv">$SiteId</span> <span class="p">=</span> <span class="n">2</span><span class="p">,</span>
+
+    <span class="no">[datetime]</span><span class="nv">$Date</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">),</span>
+
+    <span class="no">[string]</span><span class="nv">$LogRoot</span> <span class="p">=</span> <span class="s1">'C:\inetpub\logs\LogFiles'</span>
+<span class="p">)</span>
+
+<span class="nv">$log</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$LogRoot</span> <span class="n">-ChildPath</span> <span class="s2">"W3SVC$SiteId\u_ex</span><span class="p">$(</span><span class="nv">$Date</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'yyMMdd'</span><span class="p">))</span><span class="s2">.log"</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$log</span><span class="p">))</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"No log for site $SiteId on </span><span class="p">$(</span><span class="nv">$Date</span><span class="p">.</span><span class="n">ToShortDateString</span><span class="p">())</span><span class="s2">: $log"</span> <span class="p">}</span>
+
+<span class="nv">$lines</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$log</span>
+<span class="nv">$fields</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$lines</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-like</span> <span class="s1">'#Fields:*'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Last</span> <span class="n">1</span><span class="p">)</span> <span class="o">-replace</span> <span class="s1">'^#Fields:\s*'</span><span class="p">,</span> <span class="s1">''</span>
+<span class="nv">$rows</span> <span class="p">=</span> <span class="nv">$lines</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-notlike</span> <span class="s1">'#*'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertFrom-Csv</span> <span class="n">-Delimiter</span> <span class="s1">' '</span> <span class="n">-Header</span> <span class="p">(</span><span class="nv">$fields</span> <span class="n">-split</span> <span class="s1">' '</span><span class="p">)</span>
+
+<span class="nv">$meaning</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="s1">'200.0'</span>  <span class="p">=</span> <span class="s1">'OK'</span>
+    <span class="s1">'304.0'</span>  <span class="p">=</span> <span class="s1">'Not modified (the browser had it already)'</span>
+    <span class="s1">'401.2'</span>  <span class="p">=</span> <span class="s1">'Authentication: no credentials sent, or the wrong method'</span>
+    <span class="s1">'403.14'</span> <span class="p">=</span> <span class="s1">'Directory listing denied, and no default document'</span>
+    <span class="s1">'404.0'</span>  <span class="p">=</span> <span class="s1">'Handler: no such file'</span>
+    <span class="s1">'500.0'</span>  <span class="p">=</span> <span class="s1">'The application threw an error'</span>
+    <span class="s1">'500.19'</span> <span class="p">=</span> <span class="s1">'Configuration: web.config is invalid or uses a locked section'</span>
+    <span class="s1">'503.0'</span>  <span class="p">=</span> <span class="s1">'No worker: the app pool is stopped'</span>
+<span class="p">}</span>
+
+<span class="nv">$rows</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="s1">'sc-status'</span><span class="p">,</span> <span class="s1">'sc-substatus'</span><span class="p">,</span> <span class="s1">'sc-win32-status'</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="nv">$first</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Group</span><span class="p">[</span><span class="n">0</span><span class="p">]</span>
+    <span class="nv">$code</span> <span class="p">=</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$first</span><span class="p">.</span><span class="s1">'sc-status'</span><span class="p">)</span><span class="s2">.</span><span class="p">$(</span><span class="nv">$first</span><span class="p">.</span><span class="s1">'sc-substatus'</span><span class="p">)</span><span class="s2">"</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Status</span>  <span class="p">=</span> <span class="s2">"$code (win32 </span><span class="p">$(</span><span class="nv">$first</span><span class="p">.</span><span class="s1">'sc-win32-status'</span><span class="p">)</span><span class="s2">)"</span>
+        <span class="n">Count</span>   <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Count</span>
+        <span class="n">Meaning</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$meaning</span><span class="p">.</span><span class="n">ContainsKey</span><span class="p">(</span><span class="nv">$code</span><span class="p">))</span> <span class="p">{</span> <span class="nv">$meaning</span><span class="p">[</span><span class="nv">$code</span><span class="p">]</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'Look it up'</span> <span class="p">}</span>
+        <span class="n">Example</span> <span class="p">=</span> <span class="nv">$first</span><span class="p">.</span><span class="s1">'cs-uri-stem'</span>
+    <span class="p">}</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">Status</span> <span class="n">-Descending</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-01.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Request LabApp on both web servers. Which one fails, and with what status?</li>
+<li>Check the app pools on that server, and read its WAS events. What happened, and in what order?</li>
+<li>On LAB-WEB01, request <code>/reports/</code> and <code>/missing.png</code>. What does each return?</li>
+<li>Read today's IIS log for site 2 on LAB-WEB01. What substatus and Windows error code go with each failure?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-01-Get-StatusSummary.ps1</code>). Match each line to the step in Read that failed.</li>
+<li>Run it for LAB-WEB02: <code>C:\Lab\Scripts\day-01-Get-StatusSummary.ps1 -LogRoot '\\LAB-WEB02\C$\inetpub\logs\LogFiles'</code>. Why aren't the 503s in its site log? (Think about who answered them.)</li>
+<li>Write the ticket note for one failure: URL, server, status with substatus and Windows error, the log line, and which step failed.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Which part of Windows answers a request when an app pool is stopped, and what status does it send?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>HTTP.sys, with 503 Service Unavailable. The request never reaches a worker process.</p>
+</details>
+</li>
+<li>
+<p>What does a 500.19 tell you?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A module couldn't read the configuration: usually a web.config that isn't valid XML, or a locked or uninstalled section.</p>
+</details>
+</li>
+<li>
+<p>Where do you find errors HTTP.sys answered by itself?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>In the HTTP.sys error log (C:\Windows\System32\LogFiles\HTTPERR), not the site's IIS log.</p>
+</details>
+</li>
+<li>
+<p>Which three log fields pin down a failure?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>sc-status, sc-substatus and sc-win32-status.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/iis-admin/day-01-Get-StatusSummary.ps1" download>Download this lesson&rsquo;s example script (day-01-Get-StatusSummary.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-01-Get-StatusSummary.ps1": "<#\n    IIS Day 1 example: which step failed? Status, substatus and Windows error.\n\n    Reads a site's IIS log for today and groups the requests by status,\n    substatus and Windows error code, with what each usually means and an\n    example URL, worst first. For another server, point -LogRoot at its\n    admin share: \\\\LAB-WEB02\\C$\\inetpub\\logs\\LogFiles\n#>\nparam(\n    # The site's ID: its logs are in W3SVC<ID>\n    [int]$SiteId = 2,\n\n    [datetime]$Date = (Get-Date),\n\n    [string]$LogRoot = 'C:\\inetpub\\logs\\LogFiles'\n)\n\n$log = Join-Path -Path $LogRoot -ChildPath \"W3SVC$SiteId\\u_ex$($Date.ToString('yyMMdd')).log\"\nif (-not (Test-Path -Path $log)) { throw \"No log for site $SiteId on $($Date.ToShortDateString()): $log\" }\n\n$lines = Get-Content -Path $log\n$fields = ($lines | Where-Object { $_ -like '#Fields:*' } | Select-Object -Last 1) -replace '^#Fields:\\s*', ''\n$rows = $lines | Where-Object { $_ -notlike '#*' } | ConvertFrom-Csv -Delimiter ' ' -Header ($fields -split ' ')\n\n$meaning = @{\n    '200.0'  = 'OK'\n    '304.0'  = 'Not modified (the browser had it already)'\n    '401.2'  = 'Authentication: no credentials sent, or the wrong method'\n    '403.14' = 'Directory listing denied, and no default document'\n    '404.0'  = 'Handler: no such file'\n    '500.0'  = 'The application threw an error'\n    '500.19' = 'Configuration: web.config is invalid or uses a locked section'\n    '503.0'  = 'No worker: the app pool is stopped'\n}\n\n$rows | Group-Object -Property 'sc-status', 'sc-substatus', 'sc-win32-status' | ForEach-Object {\n    $first = $_.Group[0]\n    $code = \"$($first.'sc-status').$($first.'sc-substatus')\"\n    [pscustomobject]@{\n        Status  = \"$code (win32 $($first.'sc-win32-status'))\"\n        Count   = $_.Count\n        Meaning = if ($meaning.ContainsKey($code)) { $meaning[$code] } else { 'Look it up' }\n        Example = $first.'cs-uri-stem'\n    }\n} | Sort-Object -Property Status -Descending\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="index.html"><small>&larr; Back</small>Course overview</a><a class="next" href="day-02.html"><small>Next &rarr;</small>Day 2: applicationHost.config and web.config, in depth</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

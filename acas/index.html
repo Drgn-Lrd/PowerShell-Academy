@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ACAS: scanning and compliance (under development) · PowerShell Academy</title>
+<title>ACAS: scanning and compliance · PowerShell Academy</title>
 <meta name="description" content="Run credentialed scans of exact server lists, read results like an assessor, fix, re-scan and prove it.">
 <meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
 <script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -13,30 +13,130 @@
 <body>
 <header class="site-header"><div class="inner">
 <a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
-<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Planned</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
 <button type="button" class="theme-toggle">Theme: Auto</button>
 </div></header>
-<main class="wrap">
-<div class="lesson">
-<div class="soon">
-<div class="icon" aria-hidden="true">&#128679;</div>
-<span class="badge wip">Building in progress</span>
-<h1>ACAS: scanning and compliance</h1>
-<p><strong>This course is currently under development.</strong> Check back soon. Until then, start with the
-<a href="../powershell-1/index.html">Beginner course</a> or try the <a href="../practice.html">practice console</a>.</p>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>ACAS course</h2>
+<ol><li><a href="index.html" class="current" aria-current="page"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html"><span class="day">15</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; ACAS</div>
+<h1 id="acas-scanning-and-compliance">ACAS: scanning and compliance</h1>
+<p><a class="btn btn-primary" href="day-01.html">Start Day 1 &rarr;</a> <a class="btn btn-ghost" href="../labs/setup.html">Set up your lab first</a></p>
+<p>Fifteen lessons, one per workday, each about 15 minutes of reading and 25 to 35 minutes of lab.</p>
+<p><strong>By the end</strong> you can run the right scan against an exact list of servers, prove it was credentialed, read the results the way an assessor does, fix and re-scan to verify, handle false positives and accepted risk through the proper process, and attach scan evidence to every ticket.</p>
+<p><strong>Before Day 1:</strong> finish the Sysadmin course, or be comfortable with remoting, the registry, services and Redmine tickets from it.</p>
+<h2 id="what-this-course-is-about">What this course is about</h2>
+<p>ACAS (Assured Compliance Assessment Solution) is the Department of Defense's scanning suite, built on Tenable products: <strong>Tenable.sc</strong> to plan scans and read results, <strong>Nessus</strong> scanners to do the scanning, and <strong>Nessus Network Monitor</strong> for passive monitoring. This course is about <strong>using</strong> it: scanning your servers, reading what it finds and fixing it. Running the ACAS servers themselves is a different job, for the people who administer them.</p>
+<p>Each lesson shows the same job three ways where it can: in the Tenable.sc web console (the click way), with PowerShell and the Tenable.sc REST API (the command way), and across every server in a list (the at-scale way). The API isn't a replacement for the console. It's how you turn "check the scan for these servers" into something you can repeat, and attach to a ticket.</p>
+<h2 id="the-lab">The lab</h2>
+<p>The labs use a pretend Tenable.sc at <code>https://lab-acas</code> that answers the same kinds of REST requests the real one does, scanning the lab servers LAB-WEB01, LAB-WEB02 and LAB-SQL01. Your account is <code>lab.test</code>, a Security Analyst, and your API keys are in the vault as <code>LabAcasApiKey</code>.</p>
+<p>Everything in the labs is made up: the servers, the findings, every plugin ID above 900000, every CVE that starts <code>CVE-LAB</code>, every IAVA number and every score. The plugin IDs below 900000 (like 19506, Nessus Scan Information) and the way the API works come from Tenable's public documentation. Your organization's ACAS will differ in its policies, roles and procedures: follow its rules where they differ from these lessons.</p>
+<h2 id="boxes-youll-see-on-the-pages">Boxes you'll see on the pages</h2>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>The same job in the web console, with the API, and at scale.</p>
 </div>
-<p><button type="button" class="btn btn-primary" data-tour>See what&rsquo;s planned &rsaquo;</button></p>
-<h2>What it will cover</h2>
-<p>you can run the right scan against an exact list of servers, prove it was credentialed, read the results the way an assessor does, fix and re-scan to verify, handle false positives through the proper process, and attach scan evidence to every ticket.</p>
-<ol class="plan-list">
-<li><strong>Day 1: What ACAS is and what it isn&#x27;t</strong><br><span class="muted">the parts (Tenable.sc, Nessus scanners, Nessus Network Monitor) and who runs each; what scanning finds and what it can&#x27;t; vulnerability scans versus compliance (STIG) scans; why the scan, not the patch console, is what an assessor trusts.</span></li><li><strong>Day 2: Finding your way around Tenable.sc</strong><br><span class="muted">dashboards, the Scan Results list, Analysis (vulnerabilities, hosts), repositories and what your role can see; the difference between active scan results and passive data.</span></li><li><strong>Day 3: Asset lists by exact name</strong><br><span class="muted">static and dynamic asset lists, by IP and by DNS name; why &quot;the web subnet&quot; is not a scope you can check off and an exact list is; keeping the list in step with the server inventory from the Sysadmin course.</span></li><li><strong>Day 4: Scan policies and plugins</strong><br><span class="muted">what a plugin is, plugin families, scan templates and policies, which policy for which job (discovery, full vulnerability, compliance), and why you don&#x27;t edit the shared policies.</span></li><li><strong>Day 5: Credentialed scans</strong><br><span class="muted">why an uncredentialed scan misses most of what matters; the Windows account and settings a credentialed scan needs (admin rights, SMB, the remote registry, WMI); how credentials are stored in Tenable.sc, never in a script.</span></li><li><strong>Day 6: Proving the scan was credentialed</strong><br><span class="muted">the scan information plugin (19506) and what it says about credentials; the plugins that report authentication success and failure; why a scan with failed credentials can look clean when it isn&#x27;t.</span></li><li><strong>Day 7: Running and scheduling scans</strong><br><span class="muted">launching an active scan, scheduling it, scan windows and blackout periods, scanning one host after a fix, and telling the server owners before you scan.</span></li><li><strong>Day 8: Reading results like an assessor</strong><br><span class="muted">severity, CVSS and VPR scores, the plugin output that says exactly what was found and where, first seen and last seen, and how to read a finding without guessing.</span></li><li><strong>Day 9: Filters and the analysis tools</strong><br><span class="muted">filtering by severity, plugin, host, exploit available and age; the vulnerability summary, list and detail views; exporting results for a ticket.</span></li><li><strong>Day 10: Patches, IAVMs and what to fix first</strong><br><span class="muted">how findings map to missing patches, DoD IAVM notices (IAVA, IAVB) and their due dates, and turning a finding list into a fix list by server.</span></li><li><strong>Day 11: STIG compliance scans</strong><br><span class="muted">SCAP and audit files, DISA STIG benchmarks for Windows Server, IIS and SQL Server, passed, failed and manual checks, and how compliance results relate to the baseline lesson in the Sysadmin course.</span></li><li><strong>Day 12: Fix, re-scan, verify</strong><br><span class="muted">the loop: ticket, fix (patch or setting), re-scan the host, confirm the finding is gone (not just that the scan ran), and close with the scan as proof.</span></li><li><strong>Day 13: False positives and accepted risk</strong><br><span class="muted">when a finding is wrong, when it&#x27;s real but can&#x27;t be fixed yet, the recast and accept-risk rules and who approves them, and why &quot;it&#x27;s a false positive&quot; needs evidence.</span></li><li><strong>Day 14: Reports, dashboards and POA&amp;Ms</strong><br><span class="muted">reports for managers and for system owners, trend dashboards, and how scan results feed a Plan of Action and Milestones; the numbers people ask for and where they come from.</span></li><li><strong>Day 15: Capstone</strong><br><span class="muted"></span></li>
-</ol>
-<p><a class="btn btn-ghost" href="../index.html">&larr; Back to all courses</a></p>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>What goes in the ticket at this step: scan IDs, plugin IDs, server names and the evidence.</p>
 </div>
-<script type="application/json" id="plan-tour">{"course": "ACAS: scanning and compliance", "unit": "Day", "intro": "you can run the right scan against an exact list of servers, prove it was credentialed, read the results the way an assessor does, fix and re-scan to verify, handle false positives through the proper process, and attach scan evidence to every ticket.", "items": [{"num": 1, "title": "What ACAS is and what it isn&#x27;t", "covers": "the parts (Tenable.sc, Nessus scanners, Nessus Network Monitor) and who runs each; what scanning finds and what it can&#x27;t; vulnerability scans versus compliance (STIG) scans; why the scan, not the patch console, is what an assessor trusts.", "labKind": "Lab", "lab": "draw how a scan flows from Tenable.sc to a scanner to a server and back, and list who you&#x27;d ask for access to each part.", "href": null}, {"num": 2, "title": "Finding your way around Tenable.sc", "covers": "dashboards, the Scan Results list, Analysis (vulnerabilities, hosts), repositories and what your role can see; the difference between active scan results and passive data.", "labKind": "Lab", "lab": "find the newest scan result for the lab servers, and the five most severe findings on one host.", "href": null}, {"num": 3, "title": "Asset lists by exact name", "covers": "static and dynamic asset lists, by IP and by DNS name; why &quot;the web subnet&quot; is not a scope you can check off and an exact list is; keeping the list in step with the server inventory from the Sysadmin course.", "labKind": "Lab", "lab": "build an asset list from the lab server list and find the server that&#x27;s in the inventory but missing from the scan scope.", "href": null}, {"num": 4, "title": "Scan policies and plugins", "covers": "what a plugin is, plugin families, scan templates and policies, which policy for which job (discovery, full vulnerability, compliance), and why you don&#x27;t edit the shared policies.", "labKind": "Lab", "lab": "compare two scan policies and say which plugin families each runs.", "href": null}, {"num": 5, "title": "Credentialed scans", "covers": "why an uncredentialed scan misses most of what matters; the Windows account and settings a credentialed scan needs (admin rights, SMB, the remote registry, WMI); how credentials are stored in Tenable.sc, never in a script.", "labKind": "Lab", "lab": "check a lab server&#x27;s settings for a credentialed scan with PowerShell, and fix the one that would make the scan fail.", "href": null}, {"num": 6, "title": "Proving the scan was credentialed", "covers": "the scan information plugin (19506) and what it says about credentials; the plugins that report authentication success and failure; why a scan with failed credentials can look clean when it isn&#x27;t.", "labKind": "Lab", "lab": "read the scan information for three lab hosts and find the one whose local checks didn&#x27;t run.", "href": null}, {"num": 7, "title": "Running and scheduling scans", "covers": "launching an active scan, scheduling it, scan windows and blackout periods, scanning one host after a fix, and telling the server owners before you scan.", "labKind": "Lab", "lab": "set up a scan of the lab asset list for a maintenance window, and a one-host re-scan for after a fix.", "href": null}, {"num": 8, "title": "Reading results like an assessor", "covers": "severity, CVSS and VPR scores, the plugin output that says exactly what was found and where, first seen and last seen, and how to read a finding without guessing.", "labKind": "Lab", "lab": "for three findings, write in one line what was found, on which host, and the evidence the plugin gives.", "href": null}, {"num": 9, "title": "Filters and the analysis tools", "covers": "filtering by severity, plugin, host, exploit available and age; the vulnerability summary, list and detail views; exporting results for a ticket.", "labKind": "Lab", "lab": "find every critical and high finding older than 30 days on the lab servers, and export it.", "href": null}, {"num": 10, "title": "Patches, IAVMs and what to fix first", "covers": "how findings map to missing patches, DoD IAVM notices (IAVA, IAVB) and their due dates, and turning a finding list into a fix list by server.", "labKind": "Lab", "lab": "group the lab findings by the patch that fixes them, and order the fix list by IAVM due date.", "href": null}, {"num": 11, "title": "STIG compliance scans", "covers": "SCAP and audit files, DISA STIG benchmarks for Windows Server, IIS and SQL Server, passed, failed and manual checks, and how compliance results relate to the baseline lesson in the Sysadmin course.", "labKind": "Lab", "lab": "read a compliance result for one lab server and fix one failed check three ways.", "href": null}, {"num": 12, "title": "Fix, re-scan, verify", "covers": "the loop: ticket, fix (patch or setting), re-scan the host, confirm the finding is gone (not just that the scan ran), and close with the scan as proof.", "labKind": "Lab", "lab": "fix two findings on a lab server and prove both with a re-scan, by plugin ID.", "href": null}, {"num": 13, "title": "False positives and accepted risk", "covers": "when a finding is wrong, when it&#x27;s real but can&#x27;t be fixed yet, the recast and accept-risk rules and who approves them, and why &quot;it&#x27;s a false positive&quot; needs evidence.", "labKind": "Lab", "lab": "write up one false positive with evidence, and one finding for a risk acceptance request.", "href": null}, {"num": 14, "title": "Reports, dashboards and POA&amp;Ms", "covers": "reports for managers and for system owners, trend dashboards, and how scan results feed a Plan of Action and Milestones; the numbers people ask for and where they come from.", "labKind": "Lab", "lab": "build a one-page report of open findings by server and age for the lab.", "href": null}, {"num": 15, "title": "Capstone", "covers": "", "labKind": "Run", "lab": "a new vulnerability notice arrives. Find every affected lab server by exact name, open the ticket, run a credentialed scan, prove it authenticated, fix the findings, re-scan to verify, handle the one that can&#x27;t be fixed yet, and close with scan evidence a coworker or an assessor could check.", "href": null}]}</script></main>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Where exact server names matter, and how to prove every one was scanned.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Where a check you'd do by hand can be scripted, and why that's worth it.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>What to watch for so the scanning, and the data it collects, stay safe.</p>
+</div>
+<h2 id="lessons">Lessons</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="day-01.html">What ACAS is and what it isn't</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="day-02.html">Finding your way around Tenable.sc</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="day-03.html">Asset lists by exact name</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="day-04.html">Scan policies and plugins</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="day-05.html">Credentialed scans</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="day-06.html">Proving the scan was credentialed</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="day-07.html">Running and scheduling scans</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="day-08.html">Reading results like an assessor</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="day-09.html">Filters and the analysis tools</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="day-10.html">Patches, IAVMs and what to fix first</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="day-11.html">STIG compliance scans</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="day-12.html">Fix, re-scan, verify</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="day-13.html">False positives and accepted risk</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="day-14.html">Reports, dashboards and POA&amp;Ms</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="day-15.html">Capstone: a new IAVA from notice to proof</a></td>
+</tr>
+</tbody>
+</table></article></main>
 <footer class="site-footer"><div class="inner">
 Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
 </div></footer>
 <script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
 </body>
 </html>

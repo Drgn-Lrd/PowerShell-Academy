@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 12: Fix, re-scan, verify · PowerShell Academy</title>
+<meta name="description" content="Day 12: Fix, re-scan, verify">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-12.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>ACAS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html" class="current" aria-current="page"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html"><span class="day">15</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">ACAS</a> &rsaquo; Day 12</div>
+<h1 id="day-12-fix-re-scan-verify">Day 12: Fix, re-scan, verify</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-12.html">Start the Day 12 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> work the whole loop for two findings on one server: ticket, fix, re-scan, compare the results by plugin ID, and close with the scan as proof.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 35 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-loop">The loop</h3>
+<ol>
+<li><strong>Ticket:</strong> the findings by plugin ID, the server, the scan result they came from, and the plan.</li>
+<li><strong>Before:</strong> save the current findings for that server (a scan result ID and an export).</li>
+<li><strong>Fix:</strong> the change, with notes as you go (Sysadmin Day 2), on a test server first if the change could break something.</li>
+<li><strong>Re-scan</strong> just that server with the same policy (Day 7), credentialed (Day 6).</li>
+<li><strong>Compare</strong> the new scan result with the old one by plugin ID: each finding is <strong>fixed</strong>, <strong>still open</strong>, or <strong>new</strong>.</li>
+<li><strong>Close</strong> with the new scan result ID and the comparison. If anything is still open, the ticket stays open.</li>
+</ol>
+<h3 id="gone-means-gone-from-a-credentialed-scan">Gone means gone from a credentialed scan</h3>
+<p>A finding missing from a scan isn't fixed unless the scan could have seen it. Check three things before you call it fixed:</p>
+<ul>
+<li>The new scan result <strong>scanned the host</strong> (it's in the result at all).</li>
+<li>It was <strong>credentialed</strong> (plugin 19506, if the finding needs credentials).</li>
+<li>It used <strong>the same kind of policy</strong> as the scan that found it.</li>
+</ul>
+<h3 id="todays-two-findings">Today's two findings</h3>
+<p>LAB-WEB01's HTTPS service offers TLS 1.0 (plugin 104743) and 3DES ciphers (plugin 42873). On Windows, both are controlled by <strong>SCHANNEL</strong> registry settings:</p>
+<ul>
+<li><code>HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Server</code>, value <code>Enabled</code> = 0 (and <code>DisabledByDefault</code> = 1).</li>
+<li><code>HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Ciphers\Triple DES 168</code>, value <code>Enabled</code> = 0.</li>
+</ul>
+<p>On a real server, SCHANNEL changes take effect after a <strong>restart</strong>, and turning off an old protocol can break old clients that connect to the server. Test first, and plan the restart into a window. (The lab's scan sees the change straight away.)</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Turning off TLS 1.0 and 3DES on a web server:</p>
+<ul>
+<li><strong>Click:</strong> <code>regedit</code> on the server, or a tool your organization approves for SCHANNEL settings, then restart.</li>
+<li><strong>Command:</strong> <code>New-Item</code> and <code>New-ItemProperty</code> under the SCHANNEL keys through <code>Invoke-Command</code>, then a planned restart.</li>
+<li><strong>At scale:</strong> the group policy (or configuration baseline) that sets SCHANNEL on every web server, so the next server built doesn't come back with the same findings.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>The before scan result ID and the findings by plugin; each registry change with the server name; the restart time; the after scan result ID; and the comparison table: plugin, before, after, status.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>LAB-WEB02 has the same two findings. Fixing LAB-WEB01 doesn't close them there. Name each server in the ticket, and close each one with its own re-scan.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Comparing two scan results by plugin ID by hand is slow and easy to get wrong. Today's example script does it the same way every time, and its table is the proof for the ticket.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Some old applications and monitoring tools still only speak TLS 1.0. Check what connects to the server (IIS logs, the app owner) before turning it off on production, and have a way back. Don't fix this by stopping HTTPS or blocking the scanner: the finding goes away and the weakness stays.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Before: the findings on LAB-WEB01 and the scan result they came from:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
+<span class="nv">$before</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s1">'scanResult?fields=name,status,startTime'</span><span class="p">).</span><span class="n">usable</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">name</span> <span class="o">-like</span> <span class="s1">'*weekly*'</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span>
+<span class="s2">"Before: scan result </span><span class="p">$(</span><span class="nv">$before</span><span class="p">.</span><span class="n">id</span><span class="p">)</span><span class="s2">"</span>
+<span class="nb">Get-AcasVuln</span> <span class="n">-ScanResultId</span> <span class="nv">$before</span><span class="p">.</span><span class="n">id</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">dnsName</span> <span class="p">=</span> <span class="s1">'lab-web01.lab.local'</span><span class="p">;</span> <span class="n">severity</span> <span class="p">=</span> <span class="s1">'2,3,4'</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">pluginID</span><span class="p">,</span> <span class="n">pluginName</span><span class="p">,</span> <span class="n">port</span>
+</code></pre></div>
+<p>What are the SCHANNEL settings now? (A key that isn't there means Windows uses its default.)</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nv">$base</span> <span class="p">=</span> <span class="s1">'HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL'</span>
+    <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="s2">"$base\Protocols\TLS 1.0\Server"</span>
+    <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="s2">"$base\Ciphers\Triple DES 168"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The fix:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nv">$base</span> <span class="p">=</span> <span class="s1">'HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL'</span>
+
+    <span class="c"># TLS 1.0 off for the server side</span>
+    <span class="nb">New-Item</span> <span class="n">-Path</span> <span class="s2">"$base\Protocols\TLS 1.0\Server"</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+    <span class="nb">New-ItemProperty</span> <span class="n">-Path</span> <span class="s2">"$base\Protocols\TLS 1.0\Server"</span> <span class="n">-Name</span> <span class="n">Enabled</span> <span class="n">-Value</span> <span class="n">0</span> <span class="n">-PropertyType</span> <span class="n">DWord</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+    <span class="nb">New-ItemProperty</span> <span class="n">-Path</span> <span class="s2">"$base\Protocols\TLS 1.0\Server"</span> <span class="n">-Name</span> <span class="n">DisabledByDefault</span> <span class="n">-Value</span> <span class="n">1</span> <span class="n">-PropertyType</span> <span class="n">DWord</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+
+    <span class="c"># 3DES off</span>
+    <span class="nb">New-Item</span> <span class="n">-Path</span> <span class="s2">"$base\Ciphers\Triple DES 168"</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+    <span class="nb">New-ItemProperty</span> <span class="n">-Path</span> <span class="s2">"$base\Ciphers\Triple DES 168"</span> <span class="n">-Name</span> <span class="n">Enabled</span> <span class="n">-Value</span> <span class="n">0</span> <span class="n">-PropertyType</span> <span class="n">DWord</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+
+    <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="s2">"$base\Protocols\TLS 1.0\Server"</span><span class="p">,</span> <span class="s2">"$base\Ciphers\Triple DES 168"</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">PSChildName</span><span class="p">,</span> <span class="n">Enabled</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>On a real server, the restart comes next (in the window):</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Restart-Computer</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-WhatIf</span>
+</code></pre></div>
+<p>Re-scan LAB-WEB01 only, and wait for it (Day 7's script):</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$after</span> <span class="p">=</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">07-Start-HostRescan</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span>
+<span class="nv">$after</span>
+</code></pre></div>
+<p>Compare the two scan results for LAB-WEB01:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">12-Compare-ScanResult</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-BeforeId</span> <span class="nv">$before</span><span class="p">.</span><span class="n">id</span> <span class="n">-AfterId</span> <span class="nv">$after</span><span class="p">.</span><span class="n">ScanResult</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    ACAS Day 12 example: compare two scan results for one host, by plugin.</span>
+
+<span class="cm">    For every plugin at or above a severity in either result: was it there</span>
+<span class="cm">    before, is it there after, and so FIXED, STILL OPEN or NEW. Checks first</span>
+<span class="cm">    that the after scan scanned the host with credentials, because a finding</span>
+<span class="cm">    missing from a scan that couldn't see it isn't fixed.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$BeforeId</span><span class="p">,</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$AfterId</span><span class="p">,</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$ComputerName</span><span class="p">,</span>
+
+    <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">0</span><span class="p">,</span> <span class="n">4</span><span class="p">)]</span>
+    <span class="no">[int]</span><span class="nv">$MinSeverity</span> <span class="p">=</span> <span class="n">2</span>
+<span class="p">)</span>
+
+<span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
+
+<span class="nv">$dns</span> <span class="p">=</span> <span class="s2">"$ComputerName.lab.local"</span><span class="p">.</span><span class="n">ToLower</span><span class="p">()</span>
+<span class="nv">$levels</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$MinSeverity</span><span class="p">..</span><span class="n">4</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">','</span>
+
+<span class="c"># Is the after scan good enough to prove anything?</span>
+<span class="nv">$info</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="n">-ScanResultId</span> <span class="nv">$AfterId</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'19506'</span><span class="p">;</span> <span class="n">dnsName</span> <span class="p">=</span> <span class="nv">$dns</span> <span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$info</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"Scan result $AfterId didn't scan $ComputerName. Nothing can be called fixed."</span> <span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$info</span><span class="p">.</span><span class="n">pluginText</span> <span class="o">-notmatch</span> <span class="s1">'Credentialed checks : yes'</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Write-Warning</span> <span class="s2">"Scan result $AfterId wasn't credentialed for $ComputerName. Findings that need credentials can't be called fixed."</span> <span class="p">}</span>
+
+<span class="nv">$was</span> <span class="p">=</span> <span class="p">@(</span><span class="nb">Get-AcasVuln</span> <span class="n">-ScanResultId</span> <span class="nv">$BeforeId</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">dnsName</span> <span class="p">=</span> <span class="nv">$dns</span><span class="p">;</span> <span class="n">severity</span> <span class="p">=</span> <span class="nv">$levels</span> <span class="p">})</span>
+<span class="nv">$now</span> <span class="p">=</span> <span class="p">@(</span><span class="nb">Get-AcasVuln</span> <span class="n">-ScanResultId</span> <span class="nv">$AfterId</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">dnsName</span> <span class="p">=</span> <span class="nv">$dns</span><span class="p">;</span> <span class="n">severity</span> <span class="p">=</span> <span class="nv">$levels</span> <span class="p">})</span>
+
+<span class="nv">$plugins</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$was</span><span class="p">.</span><span class="n">pluginID</span><span class="p">)</span> <span class="p">+</span> <span class="p">@(</span><span class="nv">$now</span><span class="p">.</span><span class="n">pluginID</span><span class="p">)</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$id</span> <span class="k">in</span> <span class="nv">$plugins</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$before</span> <span class="p">=</span> <span class="nv">$was</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">pluginID</span> <span class="o">-eq</span> <span class="nv">$id</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span>
+    <span class="nv">$after</span> <span class="p">=</span> <span class="nv">$now</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">pluginID</span> <span class="o">-eq</span> <span class="nv">$id</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Plugin</span> <span class="p">=</span> <span class="nv">$id</span>
+        <span class="n">Name</span>   <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$before</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$before</span><span class="p">.</span><span class="n">pluginName</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="nv">$after</span><span class="p">.</span><span class="n">pluginName</span> <span class="p">}</span>
+        <span class="n">Status</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$before</span> <span class="o">-and</span> <span class="o">-not</span> <span class="nv">$after</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'FIXED'</span> <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$before</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'STILL OPEN'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'NEW'</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-12.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Find the newest weekly scan result, and LAB-WEB01's medium-and-up findings in it. Open a ticket with them (through the Redmine API, Sysadmin Day 17, or on paper).</li>
+<li>Read plugins 104743 and 42873 on LAB-WEB01: port and evidence.</li>
+<li>Check the SCHANNEL keys on LAB-WEB01, then make the fix.</li>
+<li>Preview the restart, and write when it would happen on a real server.</li>
+<li>Re-scan LAB-WEB01 with Day 7's script, and note the new scan result ID.</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-12-Compare-ScanResult.ps1</code>) with the before and after IDs. Which plugins are FIXED, and what's STILL OPEN?</li>
+<li>Is LAB-WEB01's LabZip finding still open? Why didn't today's change touch it?</li>
+<li>Write the closing note: the before and after scan result IDs, the comparison table, and that LAB-WEB02 still needs the same fix (a ticket of its own, or the next step in this one).</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Name the three checks before calling a finding fixed because it's missing from a scan.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The scan scanned the host, it was credentialed (if the finding needs credentials), and it used the same kind of policy.</p>
+</details>
+</li>
+<li>
+<p>Why compare scan results by plugin ID instead of counting findings?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Counts can stay the same while one finding is fixed and another appears. By plugin you see exactly what's fixed, still open and new.</p>
+</details>
+</li>
+<li>
+<p>What usually has to happen after an SCHANNEL change on a real server?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A restart, planned into a window.</p>
+</details>
+</li>
+<li>
+<p>What's the at-scale fix for SCHANNEL findings?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A group policy or configuration baseline that sets SCHANNEL on every web server, so new servers don't come back with the same findings.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/acas/day-12-Compare-ScanResult.ps1" download>Download this lesson&rsquo;s example script (day-12-Compare-ScanResult.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-12-Compare-ScanResult.ps1": "<#\n    ACAS Day 12 example: compare two scan results for one host, by plugin.\n\n    For every plugin at or above a severity in either result: was it there\n    before, is it there after, and so FIXED, STILL OPEN or NEW. Checks first\n    that the after scan scanned the host with credentials, because a finding\n    missing from a scan that couldn't see it isn't fixed.\n#>\nparam(\n    [Parameter(Mandatory)][string]$BeforeId,\n    [Parameter(Mandatory)][string]$AfterId,\n    [Parameter(Mandatory)][string]$ComputerName,\n\n    [ValidateRange(0, 4)]\n    [int]$MinSeverity = 2\n)\n\n. C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1\n\n$dns = \"$ComputerName.lab.local\".ToLower()\n$levels = ($MinSeverity..4) -join ','\n\n# Is the after scan good enough to prove anything?\n$info = Get-AcasVuln -ScanResultId $AfterId -Filter @{ pluginID = '19506'; dnsName = $dns }\nif (-not $info) { throw \"Scan result $AfterId didn't scan $ComputerName. Nothing can be called fixed.\" }\nif ($info.pluginText -notmatch 'Credentialed checks : yes') { Write-Warning \"Scan result $AfterId wasn't credentialed for $ComputerName. Findings that need credentials can't be called fixed.\" }\n\n$was = @(Get-AcasVuln -ScanResultId $BeforeId -Filter @{ dnsName = $dns; severity = $levels })\n$now = @(Get-AcasVuln -ScanResultId $AfterId -Filter @{ dnsName = $dns; severity = $levels })\n\n$plugins = @($was.pluginID) + @($now.pluginID) | Where-Object { $_ } | Sort-Object -Unique\nforeach ($id in $plugins) {\n    $before = $was | Where-Object pluginID -eq $id | Select-Object -First 1\n    $after = $now | Where-Object pluginID -eq $id | Select-Object -First 1\n    [pscustomobject]@{\n        Plugin = $id\n        Name   = if ($before) { $before.pluginName } else { $after.pluginName }\n        Status = if ($before -and -not $after) { 'FIXED' } elseif ($before) { 'STILL OPEN' } else { 'NEW' }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-11.html"><small>&larr; Previous</small>Day 11: STIG compliance scans</a><a class="next" href="day-13.html"><small>Next &rarr;</small>Day 13: False positives and accepted risk</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

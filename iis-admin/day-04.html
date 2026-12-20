@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4: Bindings, host names and SNI at scale · PowerShell Academy</title>
+<meta name="description" content="Day 4: Bindings, host names and SNI at scale">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-04.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>IIS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>How IIS handles a request</a></li><li><a href="day-02.html"><span class="day">2</span>applicationHost.config and web.config, in depth</a></li><li><a href="day-03.html"><span class="day">3</span>App pools: identity, recycling and health</a></li><li><a href="day-04.html" class="current" aria-current="page"><span class="day">4</span>Bindings, host names and SNI at scale</a></li><li><a href="day-05.html"><span class="day">5</span>HTTPS done properly</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Authentication and authorization</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Hardening IIS</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>URL Rewrite and ARR</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Deploying sites to many servers</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Logging and log analysis</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Failed Request Tracing and deeper troubleshooting</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>Performance</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Backup, restore and rebuild</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>IIS configuration as code</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">IIS</a> &rsaquo; Day 4</div>
+<h1 id="day-4-bindings-host-names-and-sni-at-scale">Day 4: Bindings, host names and SNI at scale</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-04.html">Start the Day 4 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> host several sites on one server with host names, understand how SNI picks a certificate, add the same sites to every server in a farm from one list, and prove the servers match.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="how-a-request-finds-its-site">How a request finds its site</h3>
+<p>A <strong>binding</strong> is protocol, IP address, port and host name: <code>http *:80:app1.lab.local</code> means "HTTP on port 80, any IP address, when the browser asks for app1.lab.local". HTTP.sys reads the host name the browser sent (the <code>Host</code> header) and picks the site whose binding matches. That's how many sites share port 80 or 443 on one server.</p>
+<p>The rules:</p>
+<ul>
+<li>Two bindings can't be identical. The second site won't start (or <code>New-IISSite</code> refuses it).</li>
+<li>A binding with no host name (<code>*:80:</code>) catches every request on that port that no other binding claims. Default Web Site usually has it.</li>
+<li>A specific IP beats <code>*</code>, and a specific host name beats an empty one.</li>
+</ul>
+<h3 id="https-and-sni">HTTPS and SNI</h3>
+<p>For HTTPS, the server has to pick a certificate <strong>before</strong> it sees the <code>Host</code> header, because the header is inside the encrypted part. <strong>SNI</strong> (Server Name Indication) solves that: the browser sends the host name in the TLS handshake, and HTTP.sys picks the certificate for it. In IIS that's the <strong>Require Server Name Indication</strong> box, or <code>sslFlags=1</code> on the binding.</p>
+<p>Without SNI, there's one certificate per IP and port, so several HTTPS sites on one IP all get the same certificate. With SNI, each host name on 443 gets its own. Windows Server 2022 and every current browser support it.</p>
+<p>The <strong>Centralized Certificate Store</strong> (CCS) is another option for large farms: certificates live on a file share named after their host names, and every server reads them from there.</p>
+<h3 id="many-servers-one-list">Many servers, one list</h3>
+<p>In a load-balanced farm, every server must have the same sites, bindings and pools, or users get errors from one server and not the other. Build them from one list (a CSV in the change ticket) with a script that's safe to run twice, then compare the servers.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Adding a site with a host name on two servers:</p>
+<ul>
+<li><strong>Click:</strong> IIS Manager on each server: Sites &gt; Add Website, with the host name, then the same on the next server.</li>
+<li><strong>Command:</strong> <code>New-IISSite -Name App1 -PhysicalPath C:\inetpub\app1 -BindingInformation '*:80:app1.lab.local'</code> through <code>Invoke-Command</code> on each server.</li>
+<li><strong>At scale:</strong> today's example script reads the sites from a CSV and adds whatever's missing on every server, then the comparison proves they match.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>The CSV of sites and bindings, attached; each server by name with the sites added; the comparison output after; and the DNS records (or load balancer entries) the host names need, which may be someone else's change.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>"Added to the web farm" isn't checkable. "App1, App2 and App3 added to LAB-WEB01 and LAB-WEB02, bindings compared, no differences" is.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A script that adds only what's missing can run again after a rebuild or when a new server joins the farm, and it gives the same result every time.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A catch-all <code>*:443:</code> binding answers any host name with its certificate, which can show a certificate warning to users of other sites. Use host names and SNI on 443, and don't bind sites to host names you don't own.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Every binding on this server, and LAB-WEB02's:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-WebBinding</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">protocol</span><span class="p">,</span> <span class="n">bindingInformation</span><span class="p">,</span> <span class="n">sslFlags</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-WebBinding</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">protocol</span><span class="p">,</span> <span class="n">bindingInformation</span><span class="p">,</span> <span class="n">sslFlags</span> <span class="p">}</span>
+</code></pre></div>
+<p>The list of sites the change asks for:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="sh">@'</span>
+<span class="sh">Name,HostName,Port,Folder</span>
+<span class="sh">App1,app1.lab.local,80,C:\inetpub\app1</span>
+<span class="sh">App2,app2.lab.local,80,C:\inetpub\app2</span>
+<span class="sh">App3,app3.lab.local,80,C:\inetpub\app3</span>
+<span class="sh">'@</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">sites</span><span class="p">.</span><span class="n">csv</span>
+<span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">sites</span><span class="p">.</span><span class="n">csv</span>
+</code></pre></div>
+<p>Add the first one by hand on this server:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">app1</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="nb">New-WebAppPool</span> <span class="n">-Name</span> <span class="n">App1Pool</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="nb">New-IISSite</span> <span class="n">-Name</span> <span class="n">App1</span> <span class="n">-PhysicalPath</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">app1</span> <span class="n">-BindingInformation</span> <span class="s1">'*:80:app1.lab.local'</span>
+<span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">Sites</span><span class="p">\</span><span class="n">App1</span> <span class="n">-Name</span> <span class="n">applicationPool</span> <span class="n">-Value</span> <span class="n">App1Pool</span>
+</code></pre></div>
+<p>Try adding a second site with the same binding:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-IISSite</span> <span class="n">-Name</span> <span class="n">App1Copy</span> <span class="n">-PhysicalPath</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">app1</span> <span class="n">-BindingInformation</span> <span class="s1">'*:80:app1.lab.local'</span>
+</code></pre></div>
+<p>Now let the example script add the rest, on both servers, and compare:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">04-Sync-IisSite</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-CsvPath</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">sites</span><span class="p">.</span><span class="n">csv</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    IIS Day 4 example: add the sites in a CSV to every server, then compare.</span>
+
+<span class="cm">    The CSV has Name, HostName, Port and Folder. On each server, any site</span>
+<span class="cm">    that's missing gets its folder, its own app pool and its binding. Sites</span>
+<span class="cm">    that already exist are left alone, so it's safe to run again. Then it</span>
+<span class="cm">    lists every binding on every server and marks any that aren't on all of them.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="no">[string]</span><span class="nv">$CsvPath</span><span class="p">,</span>
+
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="c"># The list travels to each server as JSON text, and is turned back into objects there</span>
+<span class="nv">$json</span> <span class="p">=</span> <span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="nv">$CsvPath</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ArgumentList</span> <span class="nv">$json</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+        <span class="k">param</span><span class="p">(</span><span class="nv">$Json</span><span class="p">)</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$site</span> <span class="k">in</span> <span class="p">(</span><span class="nv">$Json</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span><span class="p">))</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nb">Get-IISSite</span> <span class="n">-Name</span> <span class="nv">$site</span><span class="p">.</span><span class="n">Name</span> <span class="n">-WarningAction</span> <span class="n">SilentlyContinue</span><span class="p">)</span> <span class="p">{</span> <span class="k">continue</span> <span class="p">}</span>
+            <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$site</span><span class="p">.</span><span class="n">Folder</span><span class="p">))</span> <span class="p">{</span> <span class="nb">New-Item</span> <span class="n">-Path</span> <span class="nv">$site</span><span class="p">.</span><span class="n">Folder</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="p">|</span> <span class="nb">Out-Null</span> <span class="p">}</span>
+            <span class="nv">$pool</span> <span class="p">=</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">Pool"</span>
+            <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Get-IISAppPool</span> <span class="n">-Name</span> <span class="nv">$pool</span> <span class="n">-WarningAction</span> <span class="n">SilentlyContinue</span><span class="p">))</span> <span class="p">{</span> <span class="nb">New-WebAppPool</span> <span class="n">-Name</span> <span class="nv">$pool</span> <span class="p">|</span> <span class="nb">Out-Null</span> <span class="p">}</span>
+            <span class="nb">New-IISSite</span> <span class="n">-Name</span> <span class="nv">$site</span><span class="p">.</span><span class="n">Name</span> <span class="n">-PhysicalPath</span> <span class="nv">$site</span><span class="p">.</span><span class="n">Folder</span> <span class="n">-BindingInformation</span> <span class="s2">"*:</span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">Port</span><span class="p">)</span><span class="s2">:</span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">HostName</span><span class="p">)</span><span class="s2">"</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+            <span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="s2">"IIS:\Sites\</span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span> <span class="n">-Name</span> <span class="n">applicationPool</span> <span class="n">-Value</span> <span class="nv">$pool</span>
+            <span class="s2">"$env:COMPUTERNAME : added </span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c"># Every binding on every server; which ones aren't everywhere?</span>
+<span class="nv">$all</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$ComputerName</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nb">Get-WebBinding</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span><span class="p">;</span> <span class="n">Binding</span> <span class="p">=</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">protocol</span><span class="p">)</span><span class="s2"> </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">bindingInformation</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span> <span class="p">}</span>
+<span class="p">}</span>
+<span class="nv">$all</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Binding</span> <span class="o">-replace</span> <span class="s1">'lab-web0\d'</span><span class="p">,</span> <span class="s1">'lab-webNN'</span> <span class="p">}</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Binding</span>   <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Name</span>
+        <span class="n">OnServers</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Group</span><span class="p">.</span><span class="n">Server</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">', '</span>
+        <span class="n">Same</span>      <span class="p">=</span> <span class="p">@(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Group</span><span class="p">.</span><span class="n">Server</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span><span class="p">).</span><span class="n">Count</span> <span class="o">-eq</span> <span class="nv">$ComputerName</span><span class="p">.</span><span class="n">Count</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-04.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>List the bindings on both web servers. Which site catches any request on port 80 with no other match?</li>
+<li>Write the sites CSV from Try it.</li>
+<li>Add App1 by hand on LAB-WEB01, with its own app pool.</li>
+<li>Try adding a second site with the same binding. What happens?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-04-Sync-IisSite.ps1</code>) for both servers. Which sites did it add where?</li>
+<li>Run it again. What does it add the second time, and why does that matter?</li>
+<li>Why does the comparison treat <code>https *:443:lab-web01.lab.local</code> and <code>https *:443:lab-web02.lab.local</code> as the same binding?</li>
+<li>Write the ticket note: the CSV, each server's added sites, the comparison, and the DNS records someone needs to add for the host names.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Which part of a binding lets several sites share port 80?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The host name. HTTP.sys matches the Host header the browser sends to the site with that host name.</p>
+</details>
+</li>
+<li>
+<p>Why does HTTPS need SNI to give each host name its own certificate?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The certificate is chosen during the TLS handshake, before the encrypted Host header can be read. SNI sends the host name in the handshake.</p>
+</details>
+</li>
+<li>
+<p>What does <code>sslFlags=1</code> mean on an HTTPS binding?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Require Server Name Indication: the certificate is picked by host name.</p>
+</details>
+</li>
+<li>
+<p>Why should a site-adding script skip sites that already exist?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So it's safe to run again, after a failure, a rebuild or when a new server joins, with the same result.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/iis-admin/day-04-Sync-IisSite.ps1" download>Download this lesson&rsquo;s example script (day-04-Sync-IisSite.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-04-Sync-IisSite.ps1": "<#\n    IIS Day 4 example: add the sites in a CSV to every server, then compare.\n\n    The CSV has Name, HostName, Port and Folder. On each server, any site\n    that's missing gets its folder, its own app pool and its binding. Sites\n    that already exist are left alone, so it's safe to run again. Then it\n    lists every binding on every server and marks any that aren't on all of them.\n#>\nparam(\n    [Parameter(Mandatory)]\n    [string]$CsvPath,\n\n    [string[]]$ComputerName = @('LAB-WEB01', 'LAB-WEB02')\n)\n\n# The list travels to each server as JSON text, and is turned back into objects there\n$json = Import-Csv -Path $CsvPath | ConvertTo-Json\n\nforeach ($server in $ComputerName) {\n    Invoke-Command -ComputerName $server -ArgumentList $json -ScriptBlock {\n        param($Json)\n        foreach ($site in ($Json | ConvertFrom-Json)) {\n            if (Get-IISSite -Name $site.Name -WarningAction SilentlyContinue) { continue }\n            if (-not (Test-Path -Path $site.Folder)) { New-Item -Path $site.Folder -ItemType Directory | Out-Null }\n            $pool = \"$($site.Name)Pool\"\n            if (-not (Get-IISAppPool -Name $pool -WarningAction SilentlyContinue)) { New-WebAppPool -Name $pool | Out-Null }\n            New-IISSite -Name $site.Name -PhysicalPath $site.Folder -BindingInformation \"*:$($site.Port):$($site.HostName)\" | Out-Null\n            Set-ItemProperty -Path \"IIS:\\Sites\\$($site.Name)\" -Name applicationPool -Value $pool\n            \"$env:COMPUTERNAME : added $($site.Name)\"\n        }\n    }\n}\n\n# Every binding on every server; which ones aren't everywhere?\n$all = Invoke-Command -ComputerName $ComputerName -ScriptBlock {\n    Get-WebBinding | ForEach-Object { [pscustomobject]@{ Server = $env:COMPUTERNAME; Binding = \"$($_.protocol) $($_.bindingInformation)\" } }\n}\n$all | Group-Object -Property { $_.Binding -replace 'lab-web0\\d', 'lab-webNN' } | ForEach-Object {\n    [pscustomobject]@{\n        Binding   = $_.Name\n        OnServers = ($_.Group.Server | Sort-Object -Unique) -join ', '\n        Same      = @($_.Group.Server | Sort-Object -Unique).Count -eq $ComputerName.Count\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-03.html"><small>&larr; Previous</small>Day 3: App pools: identity, recycling and health</a><a class="next" href="day-05.html"><small>Next &rarr;</small>Day 5: HTTPS done properly</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>
