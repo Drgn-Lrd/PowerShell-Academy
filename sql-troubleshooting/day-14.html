@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 14: Health checks at scale · PowerShell Academy</title>
+<meta name="description" content="Day 14: Health checks at scale">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-14.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>SQL course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>A SQL Server from the outside</a></li><li><a href="day-02.html"><span class="day">2</span>Reading the logs</a></li><li><a href="day-03.html"><span class="day">3</span>Connection problems</a></li><li><a href="day-04.html"><span class="day">4</span>Logins, users and permissions</a></li><li><a href="day-05.html"><span class="day">5</span>Backups that work</a></li><li><a href="day-06.html"><span class="day">6</span>Restores you&#x27;ve practiced</a></li><li><a href="day-07.html"><span class="day">7</span>Disk space and file growth</a></li><li><a href="day-08.html"><span class="day">8</span>SQL Agent jobs</a></li><li><a href="day-09.html"><span class="day">9</span>Blocking and slow queries, without writing queries</a></li><li><a href="day-10.html"><span class="day">10</span>Index and statistics maintenance</a></li><li><a href="day-11.html"><span class="day">11</span>Corruption and DBCC CHECKDB</a></li><li><a href="day-12.html"><span class="day">12</span>Patching SQL Server</a></li><li><a href="day-13.html"><span class="day">13</span>Hardening and compliance</a></li><li><a href="day-14.html" class="current" aria-current="page"><span class="day">14</span>Health checks at scale</a></li><li><a href="day-15.html"><span class="day">15</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">SQL</a> &rsaquo; Day 14</div>
+<h1 id="day-14-health-checks-at-scale">Day 14: Health checks at scale</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-14.html">Start the Day 14 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> run one script that checks every SQL Server instance the same way (services, backups, jobs, disk, version and errors), read its PASS and FAIL lines, put the results in the ticket, and keep the instance list itself correct.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 35 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="one-script-every-instance">One script, every instance</h3>
+<p>Days 1 to 13 each checked one thing. A <strong>health check</strong> runs the most important of them together, on every instance, the same way every time:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Fails when</th>
+<th>Day</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connect</td>
+<td>The instance doesn't answer</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Services</td>
+<td>The engine or Agent isn't running</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Backups</td>
+<td>A database has no full backup in the last 26 hours (or your policy's number)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Jobs</td>
+<td>An Agent job failed in the last day</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Disk</td>
+<td>A drive with database files is under 15% free</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>The build is older than the approved one</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Error log</td>
+<td>Errors of severity 17 or higher in the last day</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>The numbers are parameters, so your team sets them once and the script uses them everywhere.</p>
+<h3 id="pass-and-fail-per-instance">PASS and FAIL, per instance</h3>
+<p>Each check gives one line: the instance, the check, PASS or FAIL, and a detail that says <strong>what</strong> failed ("no full backup in 26 h: LabReports"), so the reader can act without rerunning anything. At the end, one line per instance: PASS, or FAIL with the checks that failed. Paste both into the ticket.</p>
+<p>A FAIL isn't always a fire. "Version behind" is a plan for next month; "Error log: 824" is today. The health check finds things; you decide what each one means and who owns it.</p>
+<h3 id="the-instance-list-is-documentation">The instance list is documentation</h3>
+<p>The script reads <code>C:\Lab\SQL\instances.csv</code>: each instance's exact name, how to connect (a port, where SQL Browser is off), and its owner. The list is only as good as its upkeep:</p>
+<ul>
+<li>A new instance that isn't on the list is never checked, and nobody notices.</li>
+<li>A retired instance left on the list fails every day, and people learn to ignore the red line, which is worse.</li>
+</ul>
+<p>When an instance is built, moved or retired, the list changes in the same ticket. The only way to know every instance is healthy is to know every instance.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Checking SQL Server health every morning:</p>
+<ul>
+<li><strong>Click:</strong> SSMS on each instance: Agent job history, the error log, a backup report. Slow, and easy to skip one.</li>
+<li><strong>Command:</strong> the queries from earlier days with <code>Invoke-Sqlcmd</code>, against one instance.</li>
+<li><strong>At scale:</strong> today's example script, which runs every check on every instance in the list and ends with one line per instance.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For a health check: the date and time, the instance list used, the full output, and for each FAIL either "known, see ticket ..." or a new ticket with its owner. A health check that finds something and creates nothing has done half its job.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>The script prints each instance by its exact name, including the instance part (<code>LAB-SQL01\TOOLS</code>). "SQL is fine" is not a health check result; "LAB-SQL01 FAIL (Backups: LabReports), LAB-SQL01\TOOLS FAIL (Jobs, Version)" is.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Schedule the health check (a scheduled task or an Agent job on a management server) to run before the team starts, and save its output by date. A week of saved results shows which FAILs keep coming back.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>The health check reads: it should change nothing, and its account needs only the permissions to read what it checks (VIEW SERVER STATE, msdb read). Don't run it as sysadmin out of convenience.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The instance list, and one check on its own: services, by the right names for each instance:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">SQL</span><span class="p">\</span><span class="n">instances</span><span class="p">.</span><span class="n">csv</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Connect</span><span class="p">,</span> <span class="n">Owner</span>
+<span class="nb">Get-Service</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-Name</span> <span class="n">MSSQLSERVER</span><span class="p">,</span> <span class="n">SQLSERVERAGENT</span><span class="p">,</span> <span class="s1">'MSSQL$TOOLS'</span><span class="p">,</span> <span class="s1">'SQLAgent$TOOLS'</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span>
+</code></pre></div>
+<p>Serious errors in the last day, by severity:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"EXEC xp_readerrorlog 0, 1, N'Severity:'"</span> <span class="p">|</span>
+    <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LogDate</span> <span class="o">-ge</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="n">1</span><span class="p">)</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">LogDate</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Severity'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="no">[int]</span><span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Text</span> <span class="o">-replace</span> <span class="s1">'.*Severity: (\d+).*'</span><span class="p">,</span> <span class="s1">'$1'</span><span class="p">)</span> <span class="p">}</span> <span class="p">},</span> <span class="n">Text</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    SQL Day 14 example: one health check for every SQL Server instance in the list.</span>
+
+<span class="cm">    For each instance: can we connect, are its services running, are backups</span>
+<span class="cm">    recent, did any Agent job fail in the last day, is any disk low, is the</span>
+<span class="cm">    version the approved one, and are there serious errors in the error log.</span>
+<span class="cm">    One line per check, and a PASS or FAIL summary per instance at the end.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$InstanceFile</span> <span class="p">=</span> <span class="s1">'C:\Lab\SQL\instances.csv'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$ApprovedFile</span> <span class="p">=</span> <span class="s1">'C:\Lab\SQL\approved-builds.csv'</span><span class="p">,</span>
+    <span class="no">[int]</span><span class="nv">$FullBackupHours</span> <span class="p">=</span> <span class="n">26</span><span class="p">,</span>
+    <span class="no">[int]</span><span class="nv">$MinFreePercent</span> <span class="p">=</span> <span class="n">15</span>
+<span class="p">)</span>
+
+<span class="k">function</span> <span class="nb">Out-Check</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Instance</span><span class="p">,</span> <span class="no">[string]</span><span class="nv">$Check</span><span class="p">,</span> <span class="no">[bool]</span><span class="nv">$Pass</span><span class="p">,</span> <span class="no">[string]</span><span class="nv">$Detail</span><span class="p">)</span> <span class="p">{</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Instance</span> <span class="p">=</span> <span class="nv">$Instance</span><span class="p">;</span> <span class="n">Check</span> <span class="p">=</span> <span class="nv">$Check</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$Pass</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'PASS'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'FAIL'</span> <span class="p">});</span> <span class="n">Detail</span> <span class="p">=</span> <span class="nv">$Detail</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$approved</span> <span class="p">=</span> <span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="nv">$ApprovedFile</span>
+<span class="nv">$since</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="n">1</span><span class="p">)</span>
+<span class="nv">$results</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$instance</span> <span class="k">in</span> <span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="nv">$InstanceFile</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$name</span> <span class="p">=</span> <span class="nv">$instance</span><span class="p">.</span><span class="n">Name</span>
+    <span class="nv">$sql</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">ServerInstance</span> <span class="p">=</span> <span class="nv">$instance</span><span class="p">.</span><span class="n">Connect</span><span class="p">;</span> <span class="n">ErrorAction</span> <span class="p">=</span> <span class="s1">'Stop'</span> <span class="p">}</span>
+
+    <span class="k">try</span> <span class="p">{</span> <span class="nv">$v</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Query</span> <span class="s2">"SELECT SERVERPROPERTY('ProductVersion') AS Version"</span> <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span> <span class="nb">Out-Check</span> <span class="nv">$name</span> <span class="s1">'Connect'</span> <span class="nv">$false</span> <span class="p">((</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span> <span class="n">-split</span> <span class="s1">'\. '</span><span class="p">)[</span><span class="n">0</span><span class="p">]);</span> <span class="k">continue</span> <span class="p">}</span>
+    <span class="nb">Out-Check</span> <span class="nv">$name</span> <span class="s1">'Connect'</span> <span class="nv">$true</span> <span class="nv">$instance</span><span class="p">.</span><span class="n">Connect</span>
+
+    <span class="c"># Services: MSSQLSERVER and SQLSERVERAGENT, or MSSQL$&lt;name&gt; and SQLAgent$&lt;name&gt; for a named instance.</span>
+    <span class="nv">$hostName</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$name</span> <span class="n">-split</span> <span class="s1">'\\'</span><span class="p">)[</span><span class="n">0</span><span class="p">]</span>
+    <span class="nv">$services</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$name</span> <span class="o">-like</span> <span class="s1">'*\*'</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$n</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$name</span> <span class="n">-split</span> <span class="s1">'\\'</span><span class="p">)[</span><span class="n">1</span><span class="p">];</span> <span class="s2">"MSSQL</span><span class="se">`$</span><span class="s2">$n"</span><span class="p">,</span> <span class="s2">"SQLAgent</span><span class="se">`$</span><span class="s2">$n"</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'MSSQLSERVER'</span><span class="p">,</span> <span class="s1">'SQLSERVERAGENT'</span> <span class="p">}</span>
+    <span class="nv">$stopped</span> <span class="p">=</span> <span class="p">@(</span><span class="nb">Get-Service</span> <span class="n">-ComputerName</span> <span class="nv">$hostName</span> <span class="n">-Name</span> <span class="nv">$services</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">-Property</span> <span class="n">Status</span> <span class="o">-ne</span> <span class="s1">'Running'</span><span class="p">)</span>
+    <span class="nb">Out-Check</span> <span class="nv">$name</span> <span class="s1">'Services'</span> <span class="p">(</span><span class="nv">$stopped</span><span class="p">.</span><span class="n">Count</span> <span class="o">-eq</span> <span class="n">0</span><span class="p">)</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$stopped</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"stopped: </span><span class="p">$(</span><span class="nv">$stopped</span><span class="p">.</span><span class="n">Name</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="nv">$services</span> <span class="n">-join</span> <span class="s1">', '</span> <span class="p">})</span>
+
+    <span class="nv">$backups</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Query</span> <span class="s2">"SELECT d.name AS DatabaseName, MAX(CASE WHEN b.type = 'D' THEN b.backup_finish_date END) AS LastFull</span>
+<span class="s2">        FROM sys.databases AS d LEFT JOIN msdb.dbo.backupset AS b ON b.database_name = d.name GROUP BY d.name"</span>
+    <span class="nv">$old</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$backups</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">DatabaseName</span> <span class="o">-ne</span> <span class="s1">'tempdb'</span> <span class="o">-and</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastFull</span> <span class="o">-or</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastFull</span> <span class="o">-lt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddHours</span><span class="p">(-</span><span class="nv">$FullBackupHours</span><span class="p">))</span> <span class="p">})</span>
+    <span class="nb">Out-Check</span> <span class="nv">$name</span> <span class="s1">'Backups'</span> <span class="p">(</span><span class="nv">$old</span><span class="p">.</span><span class="n">Count</span> <span class="o">-eq</span> <span class="n">0</span><span class="p">)</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$old</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"no full backup in $FullBackupHours h: </span><span class="p">$(</span><span class="nv">$old</span><span class="p">.</span><span class="n">DatabaseName</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'all recent'</span> <span class="p">})</span>
+
+    <span class="nv">$failed</span> <span class="p">=</span> <span class="p">@(</span><span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Query</span> <span class="s2">"SELECT j.name AS JobName, h.run_status FROM msdb.dbo.sysjobhistory AS h JOIN msdb.dbo.sysjobs AS j ON j.job_id = h.job_id WHERE h.run_status = 0"</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">RunTime</span> <span class="o">-ge</span> <span class="nv">$since</span> <span class="p">})</span>
+    <span class="nb">Out-Check</span> <span class="nv">$name</span> <span class="s1">'Jobs'</span> <span class="p">(</span><span class="nv">$failed</span><span class="p">.</span><span class="n">Count</span> <span class="o">-eq</span> <span class="n">0</span><span class="p">)</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$failed</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"failed in the last day: </span><span class="p">$((</span><span class="nv">$failed</span><span class="p">.</span><span class="n">JobName</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'no failures in the last day'</span> <span class="p">})</span>
+
+    <span class="nv">$low</span> <span class="p">=</span> <span class="p">@(</span><span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Query</span> <span class="s1">'SELECT DISTINCT vs.volume_mount_point AS Drive, CAST(vs.available_bytes * 100.0 / vs.total_bytes AS decimal(5,1)) AS PctFree FROM sys.master_files AS f CROSS APPLY sys.dm_os_volume_stats(f.database_id, f.file_id) AS vs'</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="n">-Property</span> <span class="n">PctFree</span> <span class="o">-lt</span> <span class="nv">$MinFreePercent</span><span class="p">)</span>
+    <span class="nb">Out-Check</span> <span class="nv">$name</span> <span class="s1">'Disk'</span> <span class="p">(</span><span class="nv">$low</span><span class="p">.</span><span class="n">Count</span> <span class="o">-eq</span> <span class="n">0</span><span class="p">)</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$low</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"under $MinFreePercent% free: </span><span class="p">$(</span><span class="nv">$low</span><span class="p">.</span><span class="n">Drive</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s2">"every drive $MinFreePercent% free or more"</span> <span class="p">})</span>
+
+    <span class="nv">$have</span> <span class="p">=</span> <span class="no">[version]</span><span class="nv">$v</span><span class="p">.</span><span class="n">Version</span>
+    <span class="nv">$rule</span> <span class="p">=</span> <span class="nv">$approved</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">-Property</span> <span class="n">Major</span> <span class="o">-eq</span> <span class="nv">$have</span><span class="p">.</span><span class="n">Major</span>
+    <span class="nb">Out-Check</span> <span class="nv">$name</span> <span class="s1">'Version'</span> <span class="p">(</span><span class="nv">$rule</span> <span class="o">-and</span> <span class="nv">$have</span> <span class="o">-ge</span> <span class="no">[version]</span><span class="nv">$rule</span><span class="p">.</span><span class="n">ApprovedBuild</span><span class="p">)</span> <span class="s2">"$have (approved: </span><span class="p">$(</span><span class="nv">$rule</span><span class="p">.</span><span class="n">ApprovedBuild</span><span class="p">)</span><span class="s2">)"</span>
+
+    <span class="nv">$serious</span> <span class="p">=</span> <span class="p">@(</span><span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Query</span> <span class="s2">"EXEC xp_readerrorlog 0, 1, N'Severity:'"</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LogDate</span> <span class="o">-ge</span> <span class="nv">$since</span> <span class="o">-and</span> <span class="no">[int]</span><span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Text</span> <span class="o">-replace</span> <span class="s1">'.*Severity: (\d+).*'</span><span class="p">,</span> <span class="s1">'$1'</span><span class="p">)</span> <span class="o">-ge</span> <span class="n">17</span> <span class="p">})</span>
+    <span class="nb">Out-Check</span> <span class="nv">$name</span> <span class="s1">'Error log'</span> <span class="p">(</span><span class="nv">$serious</span><span class="p">.</span><span class="n">Count</span> <span class="o">-eq</span> <span class="n">0</span><span class="p">)</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$serious</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$serious</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> errors of severity 17+ in the last day: </span><span class="p">$((</span><span class="nv">$serious</span><span class="p">.</span><span class="n">Text</span> <span class="o">-replace</span> <span class="s1">'^Error: (\d+).*'</span><span class="p">,</span> <span class="s1">'$1'</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'none of severity 17+ in the last day'</span> <span class="p">})</span>
+<span class="p">}</span>
+
+<span class="nv">$results</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">Instance</span><span class="p">,</span> <span class="n">Check</span><span class="p">,</span> <span class="n">Result</span><span class="p">,</span> <span class="n">Detail</span> <span class="n">-AutoSize</span>
+<span class="nv">$results</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">Instance</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="nv">$fails</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$_</span><span class="p">.</span><span class="nb">Group </span><span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">-Property</span> <span class="n">Result</span> <span class="o">-eq</span> <span class="s1">'FAIL'</span><span class="p">)</span>
+    <span class="s1">'{0,-16} {1}'</span> <span class="o">-f</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Name</span><span class="p">,</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$fails</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"FAIL (</span><span class="p">$(</span><span class="nv">$fails</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2">): </span><span class="p">$(</span><span class="nv">$fails</span><span class="p">.</span><span class="n">Check</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'PASS'</span> <span class="p">})</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-14.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Read the instance list. How many instances, and how is each one reached?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-14-Invoke-SqlHealthCheck.ps1</code>) and save the output: add <code>| Out-File -FilePath C:\Lab\Notes\sql-health-$(Get-Date -Format yyyyMMdd).txt</code> to the end of the line.</li>
+<li>For each FAIL, write one line: what it is, whether it's known (which earlier day found it), and who owns it.</li>
+<li>LAB-SQL01's error log FAILs. Which errors are they, and are they still happening, or from earlier today?</li>
+<li>LAB-SQL01\TOOLS: read the failed job's message (Day 8's history query against <code>LAB-SQL01,50433</code>). Whose problem is the foreign key conflict, the DBA's or the app team's?</li>
+<li>LAB-SQL02 fails to connect. Its owner confirms it was retired last month. Remove it from the list: <code>Import-Csv -Path C:\Lab\SQL\instances.csv | Where-Object -Property Name -ne 'LAB-SQL02' | Export-Csv -Path C:\Lab\SQL\instances.csv -NoTypeInformation</code>.</li>
+<li>Run the health check again. What changed?</li>
+<li>Run it with <code>-FullBackupHours 300</code>. Which FAIL disappears? Why is changing a threshold to make a check pass the wrong fix?</li>
+<li>Write the ticket note: the run's output, one line per FAIL with its owner or ticket, and the instance list change.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why does each FAIL line say what failed, not just FAIL?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So whoever reads the ticket can act without rerunning anything: "no full backup in 26 h: LabReports" names the database and the rule.</p>
+</details>
+</li>
+<li>
+<p>A retired instance is still in the list and fails every day. Why is that a problem?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>People learn to ignore the red line, and then miss a real failure. The list is documentation and has to be kept correct.</p>
+</details>
+</li>
+<li>
+<p>Why is the TOOLS instance listed with a port as its connection?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>SQL Browser is off on LAB-SQL01, so clients can't look up the named instance's port; the list says how to reach it.</p>
+</details>
+</li>
+<li>
+<p>Why should the health check's account not be sysadmin?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It only reads. Least privilege: VIEW SERVER STATE and msdb read are enough, and a stolen health-check account then can't change anything.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sql-troubleshooting/day-14-Invoke-SqlHealthCheck.ps1" download>Download this lesson&rsquo;s example script (day-14-Invoke-SqlHealthCheck.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-14-Invoke-SqlHealthCheck.ps1": "<#\n    SQL Day 14 example: one health check for every SQL Server instance in the list.\n\n    For each instance: can we connect, are its services running, are backups\n    recent, did any Agent job fail in the last day, is any disk low, is the\n    version the approved one, and are there serious errors in the error log.\n    One line per check, and a PASS or FAIL summary per instance at the end.\n#>\nparam(\n    [string]$InstanceFile = 'C:\\Lab\\SQL\\instances.csv',\n    [string]$ApprovedFile = 'C:\\Lab\\SQL\\approved-builds.csv',\n    [int]$FullBackupHours = 26,\n    [int]$MinFreePercent = 15\n)\n\nfunction Out-Check([string]$Instance, [string]$Check, [bool]$Pass, [string]$Detail) {\n    [pscustomobject]@{ Instance = $Instance; Check = $Check; Result = $(if ($Pass) { 'PASS' } else { 'FAIL' }); Detail = $Detail }\n}\n\n$approved = Import-Csv -Path $ApprovedFile\n$since = (Get-Date).AddDays(-1)\n$results = foreach ($instance in Import-Csv -Path $InstanceFile) {\n    $name = $instance.Name\n    $sql = @{ ServerInstance = $instance.Connect; ErrorAction = 'Stop' }\n\n    try { $v = Invoke-Sqlcmd @sql -Query \"SELECT SERVERPROPERTY('ProductVersion') AS Version\" }\n    catch { Out-Check $name 'Connect' $false (($_.Exception.Message -split '\\. ')[0]); continue }\n    Out-Check $name 'Connect' $true $instance.Connect\n\n    # Services: MSSQLSERVER and SQLSERVERAGENT, or MSSQL$<name> and SQLAgent$<name> for a named instance.\n    $hostName = ($name -split '\\\\')[0]\n    $services = if ($name -like '*\\*') { $n = ($name -split '\\\\')[1]; \"MSSQL`$$n\", \"SQLAgent`$$n\" } else { 'MSSQLSERVER', 'SQLSERVERAGENT' }\n    $stopped = @(Get-Service -ComputerName $hostName -Name $services | Where-Object -Property Status -ne 'Running')\n    Out-Check $name 'Services' ($stopped.Count -eq 0) $(if ($stopped) { \"stopped: $($stopped.Name -join ', ')\" } else { $services -join ', ' })\n\n    $backups = Invoke-Sqlcmd @sql -Query \"SELECT d.name AS DatabaseName, MAX(CASE WHEN b.type = 'D' THEN b.backup_finish_date END) AS LastFull\n        FROM sys.databases AS d LEFT JOIN msdb.dbo.backupset AS b ON b.database_name = d.name GROUP BY d.name\"\n    $old = @($backups | Where-Object { $_.DatabaseName -ne 'tempdb' -and (-not $_.LastFull -or $_.LastFull -lt (Get-Date).AddHours(-$FullBackupHours)) })\n    Out-Check $name 'Backups' ($old.Count -eq 0) $(if ($old) { \"no full backup in $FullBackupHours h: $($old.DatabaseName -join ', ')\" } else { 'all recent' })\n\n    $failed = @(Invoke-Sqlcmd @sql -Query \"SELECT j.name AS JobName, h.run_status FROM msdb.dbo.sysjobhistory AS h JOIN msdb.dbo.sysjobs AS j ON j.job_id = h.job_id WHERE h.run_status = 0\" |\n        Where-Object { $_.RunTime -ge $since })\n    Out-Check $name 'Jobs' ($failed.Count -eq 0) $(if ($failed) { \"failed in the last day: $(($failed.JobName | Sort-Object -Unique) -join ', ')\" } else { 'no failures in the last day' })\n\n    $low = @(Invoke-Sqlcmd @sql -Query 'SELECT DISTINCT vs.volume_mount_point AS Drive, CAST(vs.available_bytes * 100.0 / vs.total_bytes AS decimal(5,1)) AS PctFree FROM sys.master_files AS f CROSS APPLY sys.dm_os_volume_stats(f.database_id, f.file_id) AS vs' |\n        Where-Object -Property PctFree -lt $MinFreePercent)\n    Out-Check $name 'Disk' ($low.Count -eq 0) $(if ($low) { \"under $MinFreePercent% free: $($low.Drive -join ', ')\" } else { \"every drive $MinFreePercent% free or more\" })\n\n    $have = [version]$v.Version\n    $rule = $approved | Where-Object -Property Major -eq $have.Major\n    Out-Check $name 'Version' ($rule -and $have -ge [version]$rule.ApprovedBuild) \"$have (approved: $($rule.ApprovedBuild))\"\n\n    $serious = @(Invoke-Sqlcmd @sql -Query \"EXEC xp_readerrorlog 0, 1, N'Severity:'\" |\n        Where-Object { $_.LogDate -ge $since -and [int]($_.Text -replace '.*Severity: (\\d+).*', '$1') -ge 17 })\n    Out-Check $name 'Error log' ($serious.Count -eq 0) $(if ($serious) { \"$($serious.Count) errors of severity 17+ in the last day: $(($serious.Text -replace '^Error: (\\d+).*', '$1' | Sort-Object -Unique) -join ', ')\" } else { 'none of severity 17+ in the last day' })\n}\n\n$results | Format-Table -Property Instance, Check, Result, Detail -AutoSize\n$results | Group-Object -Property Instance | ForEach-Object {\n    $fails = @($_.Group | Where-Object -Property Result -eq 'FAIL')\n    '{0,-16} {1}' -f $_.Name, $(if ($fails) { \"FAIL ($($fails.Count)): $($fails.Check -join ', ')\" } else { 'PASS' })\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-13.html"><small>&larr; Previous</small>Day 13: Hardening and compliance</a><a class="next" href="day-15.html"><small>Next &rarr;</small>Day 15: Capstone</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

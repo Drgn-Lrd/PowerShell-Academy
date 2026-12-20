@@ -855,7 +855,10 @@
     var s = '^' + String(p).replace(/[.+^${}()|\\\[\]]/g, '\\$&').replace(/\*/g, '[\\s\\S]*').replace(/\?/g, '[\\s\\S]') + '$';
     return new RegExp(s, 'i');
   }
+  function verOf(v) { if (v && v.__type === 'Version') return v; var m = /^\s*(\d+)\.(\d+)(?:\.(\d+))?(?:\.(\d+))?\s*$/.exec(toStr(v)); return m ? { __type: 'Version', Major: +m[1], Minor: +m[2], Build: m[3] === undefined ? -1 : +m[3], Revision: m[4] === undefined ? -1 : +m[4] } : null; }
+  function cmpVer(a, b) { var x = verOf(a), y = verOf(b); if (!x || !y) return null; var k = ['Major', 'Minor', 'Build', 'Revision']; for (var i = 0; i < 4; i++) { if (x[k[i]] !== y[k[i]]) return x[k[i]] - y[k[i]]; } return 0; }
   function cmpVals(a, b) {
+    if (a && a.__type === 'Version') { var cv = cmpVer(a, b); if (cv !== null) return cv; }
     if (isDate(a) && isDate(b)) return a - b;
     if (isTimeSpan(a) && isTimeSpan(b)) return a.__ms - b.__ms;
     if (typeof a === 'number' && typeof b !== 'number' && b !== null) { var nb = Number(b); if (!isNaN(nb)) return a - nb; }
@@ -865,6 +868,7 @@
     return sa < sb ? -1 : sa > sb ? 1 : 0;
   }
   function eqVals(a, b, cs) {
+    if (a && a.__type === 'Version') return cmpVer(a, b) === 0;
     if (typeof a === 'boolean') return a === truthy(b);
     if (typeof a === 'number') { var nb = Number(b); return !isNaN(nb) && a === nb && b !== null && b !== ''; }
     if (isDate(a)) return isDate(b) && a.getTime() === b.getTime();
@@ -6361,7 +6365,7 @@
         while ((mm = re.exec(q))) { i++; o[mm[2] || ('Column' + i)] = props[mm[1].toLowerCase()] !== undefined ? props[mm[1].toLowerCase()] : null; }
         return row(o);
       }
-      if (/sys\.master_files/.test(ql)) return [['master', 'master', 'ROWS', SQLROOT + '\\DATA\\master.mdf', 6], ['master', 'mastlog', 'LOG', SQLROOT + '\\DATA\\mastlog.ldf', 2], ['msdb', 'MSDBData', 'ROWS', SQLROOT + '\\DATA\\MSDBData.mdf', 22],
+      if (/sys\.master_files/.test(ql) && !/dm_os_volume_stats/.test(ql)) return [['master', 'master', 'ROWS', SQLROOT + '\\DATA\\master.mdf', 6], ['master', 'mastlog', 'LOG', SQLROOT + '\\DATA\\mastlog.ldf', 2], ['msdb', 'MSDBData', 'ROWS', SQLROOT + '\\DATA\\MSDBData.mdf', 22],
         ['tempdb', 'tempdev', 'ROWS', 'D:\\SQLData\\tempdb.mdf', 8], ['tempdb', 'templog', 'LOG', 'D:\\SQLLogs\\templog.ldf', 8], ['LabApp', 'LabApp', 'ROWS', 'D:\\SQLData\\LabApp.mdf', 1229], ['LabApp', 'LabApp_log', 'LOG', 'D:\\SQLLogs\\LabApp_log.ldf', 2048],
         ['LabReports', 'LabReports', 'ROWS', 'D:\\SQLData\\LabReports.mdf', 394], ['LabReports', 'LabReports_log', 'LOG', 'D:\\SQLLogs\\LabReports_log.ldf', 100]]
         .map(function (f) { return row({ Database: f[0], LogicalName: f[1], Type: f[2], PhysicalName: f[3], SizeMB: f[4] }); });
@@ -7976,6 +7980,783 @@
     return [];
   });
 
+  // =====================================================================
+  //  IIS administration, Days 11 to 15: Failed Request Tracing, counters,
+  //  compression and caching, configuration backups, a clean third web
+  //  server (LAB-WEB03), data files, and the LabShop capstone.
+  // =====================================================================
+  LAB_SERVERS.push('lab-web03');
+  function w5Dir(session, p) {
+    var parts = p.split('\\'), start = /^\\\\/.test(p) ? 4 : 1, cur = parts.slice(0, start).join('\\');
+    for (var i = start; i < parts.length; i++) {
+      cur += '\\' + parts[i];
+      if (!session.fs[cur.toLowerCase()]) session.fs[cur.toLowerCase()] = { type: 'dir', path: cur, mtime: new Date(), ctime: new Date() };
+    }
+  }
+  function w5Root(h) { return h === COMPUTER ? 'C:' : '\\\\' + h + '\\C$'; }
+  var W5_APPHOST3 = ['<?xml version="1.0" encoding="UTF-8"?>', '<!-- Lab copy, trimmed for the course: a fresh server with IIS installed and nothing else. -->', '<configuration>',
+    '  <system.applicationHost>', '    <applicationPools>', '      <add name="DefaultAppPool" managedRuntimeVersion="v4.0" />',
+    '      <applicationPoolDefaults managedRuntimeVersion="v4.0">', '        <processModel identityType="ApplicationPoolIdentity" />', '      </applicationPoolDefaults>', '    </applicationPools>',
+    '    <sites>', '      <site name="Default Web Site" id="1">', '        <application path="/" applicationPool="DefaultAppPool">', '          <virtualDirectory path="/" physicalPath="%SystemDrive%\\inetpub\\wwwroot" />', '        </application>',
+    '        <bindings>', '          <binding protocol="http" bindingInformation="*:80:" />', '        </bindings>', '      </site>',
+    '      <siteDefaults>', '        <logFile logFormat="W3C" directory="%SystemDrive%\\inetpub\\logs\\LogFiles" localTimeRollover="false" />', '      </siteDefaults>', '    </sites>',
+    '  </system.applicationHost>', '  <system.webServer>', '    <directoryBrowse enabled="false" />', '    <httpErrors errorMode="DetailedLocalOnly" />',
+    '    <httpProtocol>', '      <customHeaders>', '        <add name="X-Powered-By" value="ASP.NET" />', '      </customHeaders>', '    </httpProtocol>',
+    '    <security>', '      <authentication>', '        <anonymousAuthentication enabled="true" userName="IUSR" />', '        <windowsAuthentication enabled="false" />', '      </authentication>', '    </security>',
+    '  </system.webServer>', '</configuration>'].join('\r\n') + '\r\n';
+  var W5_LEGACY_WC = ['<?xml version="1.0" encoding="utf-8"?>', '<!-- Legacy reports, moved from the old server. Owner: the LabApp team. -->', '<configuration>', '  <system.webServer>', '    <modules>',
+    '      <add name="LegacyAudit" type="Lab.Legacy.AuditModule, Lab.Legacy" preCondition="managedHandler" />', '    </modules>', '  </system.webServer>',
+    '  <appSettings>', '    <add key="AuditFolder" value="D:\\LegacyAudit" />', '  </appSettings>', '</configuration>'].join('\r\n') + '\r\n';
+  var W5_SHOP_WC = ['<?xml version="1.0" encoding="utf-8"?>', '<configuration>', '  <system.webServer>', '    <defaultDocument>', '      <files>', '        <add value="index.html" />', '      </files>', '    </defaultDocument>', '  </system.webServer>', '</configuration>'].join('\r\n') + '\r\n';
+  var W5_PSD_LABAPP = ['# LabApp\'s IIS settings, the same on every web server.', '# Change this file (and the ticket), then run the apply script. Never change one server by hand.', '@{',
+    "    Servers  = @('LAB-WEB01', 'LAB-WEB02')", '', '    AppPools = @(', '        @{', "            Name                  = 'LabAppPool'", "            ManagedRuntimeVersion = 'v4.0'", "            StartMode             = 'AlwaysRunning'",
+    "            IdleTimeout           = '00:00:00'", "            RecycleTime           = '00:00:00'", '        }', '    )', '', '    Sites    = @(', '        @{', "            Name         = 'LabApp'", "            PhysicalPath = 'C:\\inetpub\\LabApp'", "            AppPool      = 'LabAppPool'", "            HttpPort     = 8080", '        }', '    )', '}'].join('\r\n') + '\r\n';
+  var W5_PSD_SHOP = ['# LabShop 1.0: the new app for both web servers (ticket: new LabShop site).', '@{', "    Servers     = @('LAB-WEB01', 'LAB-WEB02')", "    Package     = 'C:\\Lab\\Deploy\\LabShop-1.0'", '', '    AppPool     = @{',
+    "        Name                  = 'LabShopPool'", "        ManagedRuntimeVersion = ''", "        StartMode             = 'AlwaysRunning'", "        IdleTimeout           = '00:00:00'", '    }', '', '    Site        = @{', "        Name         = 'LabShop'",
+    "        PhysicalPath = 'C:\\inetpub\\LabShop'", '        HttpsPort    = 8443', '    }', '', '    # Each server has its own certificate, by thumbprint.', '    Certificates = @{', "        'LAB-WEB01' = '1A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D'",
+    "        'LAB-WEB02' = '2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D5E'", '    }', '}'].join('\r\n') + '\r\n';
+  var W5_LOAD = ['<#', '    Lab load test: 40 pretend users open the LabApp reports export on LAB-WEB01 for five minutes.', '    It runs as a background job called TestLoad. Collect counters while it runs.',
+    '    (In the practice console the job only pretends to send requests.)', '#>', 'param([string]$ComputerName = \'LAB-WEB01\')', '', "Start-Job -Name TestLoad -ArgumentList $ComputerName -ScriptBlock {", '    param($Server)',
+    '    $end = (Get-Date).AddMinutes(5)', '    while ((Get-Date) -lt $end) {', '        1..40 | ForEach-Object { Invoke-WebRequest -Uri "http://$($Server):8080/reports/export" -UseBasicParsing | Out-Null }', '    }', '}'].join('\r\n') + '\r\n';
+  var _makeFsW5 = makeFs;
+  makeFs = function () {
+    var fs = _makeFsW5();
+    function dir(p, age) { if (!fs[p.toLowerCase()]) fs[p.toLowerCase()] = { type: 'dir', path: p, mtime: daysAgo(age || 10, 9), ctime: daysAgo(300, 9) }; }
+    function file(p, content, age, size) { var d = daysAgo(age === undefined ? 1 : age, 11); fs[p.toLowerCase()] = { type: 'file', path: p, content: content || '', mtime: d, ctime: d, size: size }; }
+    // The Default Web Site's legacy reports folder and style sheets, on both web servers.
+    ['C:', '\\\\LAB-WEB02\\C$'].forEach(function (r) {
+      dir(r + '\\inetpub\\wwwroot', 300); dir(r + '\\inetpub\\wwwroot\\legacy', 6); dir(r + '\\inetpub\\wwwroot\\bin', 6); dir(r + '\\inetpub\\wwwroot\\styles', 40);
+      file(r + '\\inetpub\\wwwroot\\legacy\\web.config', W5_LEGACY_WC, 6);
+      file(r + '\\inetpub\\wwwroot\\legacy\\report.aspx', '<%@ Page Language="C#" Inherits="Lab.Legacy.ReportPage" %>\r\n<!-- Legacy monthly report, moved from the old server. -->\r\n', 6);
+      file(r + '\\inetpub\\wwwroot\\bin\\Lab.Legacy.dll', 'MZ Lab.Legacy 1.3.0 (binary)', 6, 48640);
+      file(r + '\\inetpub\\wwwroot\\styles\\site.css', 'body { font-family: Segoe UI, sans-serif; margin: 2em; }\r\n/* ... the full intranet style sheet ... */\r\n', 40, 48210);
+      file(r + '\\inetpub\\wwwroot\\styles\\print.css', '@media print { nav { display: none; } }\r\n', 40, 912);
+    });
+    // LAB-WEB03: a clean server, IIS installed and nothing else.
+    var r3 = '\\\\LAB-WEB03\\C$';
+    ['', '\\inetpub', '\\inetpub\\wwwroot', '\\inetpub\\logs', '\\inetpub\\logs\\LogFiles', '\\inetpub\\history', '\\Windows', '\\Windows\\System32', '\\Windows\\System32\\inetsrv', '\\Windows\\System32\\inetsrv\\config', '\\Windows\\System32\\inetsrv\\backup', '\\Lab'].forEach(function (d) { dir(r3 + d, 2); });
+    file(r3 + '\\inetpub\\wwwroot\\iisstart.htm', '<!DOCTYPE html><html><head><title>IIS Windows Server</title></head><body><img src="iisstart.png" alt="IIS"></body></html>\r\n', 2);
+    file(r3 + '\\Windows\\System32\\inetsrv\\config\\applicationHost.config', W5_APPHOST3, 2);
+    file(r3 + '\\Lab\\README.txt', 'LAB-WEB03: a fresh Windows Server 2022 build with the Web Server (IIS) role installed. Nothing else is set up yet.\r\n', 2);
+    ['C:', '\\\\LAB-WEB02\\C$'].forEach(function (r) { dir(r + '\\Windows\\System32\\inetsrv\\backup', 30); });
+    // LAB-WEB02's server-level default documents: someone added index.html by hand a while ago.
+    var a2 = fs['\\\\lab-web02\\c$\\windows\\system32\\inetsrv\\config\\applicationhost.config'];
+    if (a2 && a2.content.indexOf('<defaultDocument>') < 0) a2.content = a2.content.replace('  <system.webServer>\r\n', '  <system.webServer>\r\n    <defaultDocument>\r\n      <files>\r\n        <add value="index.html" />\r\n      </files>\r\n    </defaultDocument>\r\n');
+    // Scripts, data files and the LabShop package.
+    dir('C:\\Lab\\IIS', 3);
+    file('C:\\Lab\\Scripts\\Start-TestLoad.ps1', W5_LOAD, 2);
+    file('C:\\Lab\\IIS\\LabApp.psd1', W5_PSD_LABAPP, 2);
+    file('C:\\Lab\\IIS\\LabShop.psd1', W5_PSD_SHOP, 1);
+    dir('C:\\Lab\\Deploy\\LabShop-1.0', 1); dir('C:\\Lab\\Deploy\\LabShop-1.0\\css', 1);
+    [['index.html', '<!DOCTYPE html><html><head><title>LabShop</title><link rel="stylesheet" href="css/shop.css"></head><body><h1>LabShop 1.0</h1><p>Lab parts and supplies.</p></body></html>\r\n', 1840],
+      ['web.config', W5_SHOP_WC, 290], ['css\\shop.css', 'body { font-family: Segoe UI, sans-serif; }\r\n', 9310],
+      ['health.txt', 'LabShop 1.0 OK\r\n', 16], ['Release-notes.txt', 'LabShop 1.0: first release. Static site, no .NET code (the app pool needs no CLR).\r\n', 120]].forEach(function (f) { file('C:\\Lab\\Deploy\\LabShop-1.0\\' + f[0], f[1], 1, f[2]); });
+    return fs;
+  };
+  // LAB-WEB03's IIS, certificates, services and features.
+  var _iisW5 = Session.prototype.iis;
+  Session.prototype.iis = function (h) {
+    this._iis = this._iis || {};
+    if (h === 'LAB-WEB03' && !this._iis[h]) this._iis[h] = { sites: [{ Name: 'Default Web Site', ID: 1, State: 'Started', PhysicalPath: '%SystemDrive%\\inetpub\\wwwroot', pool: 'DefaultAppPool', logDir: 'W3SVC1', bindings: [{ protocol: 'http', bindingInformation: '*:80:', sslFlags: 0, certificateHash: '', certificateStoreName: '' }] }],
+      pools: [{ Name: 'DefaultAppPool', State: 'Started', ManagedRuntimeVersion: 'v4.0', ManagedPipelineMode: 'Integrated', StartMode: 'OnDemand' }] };
+    return _iisW5.call(this, h);
+  };
+  var _certsW5 = Object.getOwnPropertyDescriptor(Session.prototype, 'certs');
+  Object.defineProperty(Session.prototype, 'certs', { configurable: true,
+    get: function () { var c = this.vars ? toStr(this.vars['env:computername'] || '').toUpperCase().split('.')[0] : ''; if (c === 'LAB-WEB03') { this._w5certs = this._w5certs || []; return this._w5certs; } return _certsW5.get.call(this); },
+    set: function (v) { _certsW5.set.call(this, v); } });
+  var _svcW5 = Object.getOwnPropertyDescriptor(Session.prototype, 'services');
+  Object.defineProperty(Session.prototype, 'services', { configurable: true,
+    get: function () {
+      var list = _svcW5.get.call(this), h = curHost(this);
+      if (h === 'LAB-WEB03' && !list.__w5) { list = list.filter(function (s) { return !/^(MSSQLSERVER|SQLSERVERAGENT|LabAgent)$/i.test(s.Name); }); list.__w5 = true; this._hostSvc[h] = list; }
+      if (h === 'LAB-SQL01' && !list.some(function (s) { return s.Name === 'MSSQL$TOOLS'; })) {
+        list.push({ __type: 'Service', Status: 'Running', Name: 'MSSQL$TOOLS', DisplayName: 'SQL Server (TOOLS)', StartType: 'Automatic', ServiceName: 'MSSQL$TOOLS', MachineName: h, CanStop: true },
+          { __type: 'Service', Status: 'Running', Name: 'SQLAgent$TOOLS', DisplayName: 'SQL Server Agent (TOOLS)', StartType: 'Automatic', ServiceName: 'SQLAgent$TOOLS', MachineName: h, CanStop: true });
+      }
+      return list;
+    },
+    set: function (v) { _svcW5.set.call(this, v); } });
+  (function () {
+    var at = 0; FEATURES.forEach(function (f, i) { if (f[2] === 'Web-Security') at = i; });
+    if (at) FEATURES.splice(at, 0, [2, 'Performance', 'Web-Performance', 'IIS-Performance'], [3, 'Static Content Compression', 'Web-Stat-Compression', 'IIS-HttpCompressionStatic'], [3, 'Dynamic Content Compression', 'Web-Dyn-Compression', 'IIS-HttpCompressionDynamic']);
+  })();
+  var _featW5 = Session.prototype.featureSet;
+  Session.prototype.featureSet = function (h) {
+    var had = this._feats && this._feats[h], set = _featW5.call(this, h);
+    if (!had) {
+      if (h === 'LAB-WEB03') WEB_FEATS.forEach(function (n) { set[n.toLowerCase()] = true; });
+      if (/^LAB-WEB0[123]$/.test(h)) { set['web-performance'] = true; set['web-stat-compression'] = true; }
+    }
+    return set;
+  };
+
+  // ---- Failed Request Tracing ----
+  function w5Attr(el, n) { return el ? i3Attr(el, n) : undefined; }
+  function w5StatusMatch(spec, status, sub) {
+    return String(spec || '').split(',').some(function (p) {
+      p = p.trim(); if (!p) return false;
+      var r = /^(\d{3})(?:\.(\d+))?(?:-(\d{3}))?$/.exec(p); if (!r) return false;
+      if (r[3]) return status >= Number(r[1]) && status <= Number(r[3]);
+      return status === Number(r[1]) && (r[2] === undefined || Number(r[2]) === sub);
+    });
+  }
+  function w5Xe(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  // Writes a trace when the site has tracing on and a rule matches. Returns the file, or null.
+  Session.prototype.w5Freb = function (h, site, url, status, sub, timeTaken, steps) {
+    var self = this, loc = site.Name, on = i3Bool(i3Effective(this, h, '', "system.applicationHost/sites/site[@name='" + site.Name + "']/traceFailedRequestsLogging", 'enabled').value) === 'True';
+    if (!on) on = i3Bool(i3Effective(this, h, '', 'system.applicationHost/sites/siteDefaults/traceFailedRequestsLogging', 'enabled').value) === 'True';
+    if (!on) return null;
+    var urlPath = url.replace(/^https?:\/\/[^\/]+/i, '') || '/', rules = i3Collection(this, h, loc, 'system.webServer/tracing/traceFailedRequests');
+    var hit = rules.filter(function (r) {
+      var p = i3Attr(r, 'path') || '*', fd = i3Kid(r, { name: 'failureDefinitions' }), codes = w5Attr(fd, 'statusCodes'), tt = w5Attr(fd, 'timeTaken');
+      var pathOk = p === '*' || new RegExp('^' + p.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$', 'i').test(urlPath.split('/').pop()) || new RegExp('^' + p.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$', 'i').test(urlPath);
+      var ttMs = 0; if (tt) { var tm = /^(\d+):(\d+):(\d+)$/.exec(tt); if (tm) ttMs = ((+tm[1]) * 3600 + (+tm[2]) * 60 + (+tm[3])) * 1000; }
+      return pathOk && ((codes && w5StatusMatch(codes, status, sub)) || (ttMs > 0 && timeTaken >= ttMs));
+    })[0];
+    if (!hit) return null;
+    var dirAttr = i3Effective(this, h, '', "system.applicationHost/sites/site[@name='" + site.Name + "']/traceFailedRequestsLogging", 'directory').value || '%SystemDrive%\\inetpub\\logs\\FailedReqLogFiles';
+    var folder = w5Root(h) + dirAttr.replace(/^%SystemDrive%/i, '').replace(/^[A-Za-z]:/, '') + '\\W3SVC' + site.ID;
+    w5Dir(this, folder);
+    if (!this.fs[(folder + '\\freb.xsl').toLowerCase()]) this.writeFile(folder + '\\freb.xsl', '<?xml version="1.0"?>\r\n<!-- The style sheet that turns a trace into a readable page in a browser. -->\r\n<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"/>\r\n');
+    var n = Object.keys(this.fs).filter(function (k) { return k.indexOf(folder.toLowerCase() + '\\fr') === 0 && /\.xml$/.test(k); }).length + 1;
+    var name = 'fr' + ('00000' + n).slice(-6) + '.xml', now = new Date(), act = '{' + newGuidW5() + '}', pid = h === 'LAB-WEB02' ? 5120 : 4412;
+    var ev = function (opcode, data, level) {
+      return [' <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">', '  <System>', '   <Provider Name="WWW Server" Guid="{3A2A4E84-4C21-4981-AE10-3FDA0D9B0F83}"/>', '   <EventID>0</EventID>', '   <Version>1</Version>', '   <Level>' + (level || 4) + '</Level>',
+        '   <TimeCreated SystemTime="' + now.toISOString() + '"/>', '   <Correlation ActivityID="' + act + '"/>', '   <Execution ProcessID="' + pid + '" ThreadID="5104"/>', '   <Computer>' + h + '</Computer>', '  </System>', '  <EventData>']
+        .concat(Object.keys(data).map(function (k) { return '   <Data Name="' + k + '">' + w5Xe(data[k]) + '</Data>'; }))
+        .concat(['  </EventData>', '  <RenderingInfo Culture="en-US">', '   <Opcode>' + opcode + '</Opcode>', '  </RenderingInfo>', ' </Event>']).join('\r\n');
+    };
+    var events = [ev('GENERAL_REQUEST_START', { SiteId: site.ID, AppPoolId: site.pool, RequestURL: url, RequestVerb: 'GET' })];
+    steps.forEach(function (s) { events.push(ev(s[0], s[1], s[2])); });
+    events.push(ev('GENERAL_REQUEST_END', { BytesSent: 1208, BytesReceived: 412, HttpStatus: status, HttpSubStatus: sub }));
+    var text = ['<?xml version="1.0" encoding="UTF-8"?>', "<?xml-stylesheet type='text/xsl' href='freb.xsl'?>", '<!-- saved from url=(0014)about:internet -->',
+      '<failedRequest url="' + w5Xe(url) + '" siteId="' + site.ID + '" appPoolId="' + site.pool + '" processId="' + pid + '" verb="GET" authenticationType="anonymous" activityId="' + act + '" failureReason="STATUS_CODE" statusCode="' + status + '.' + sub + '" triggerStatusCode="' + status + '" timeTaken="' + timeTaken + '" xmlns:freb="http://schemas.microsoft.com/win/2006/06/iis/freb">']
+      .concat(events, ['</failedRequest>']).join('\r\n') + '\r\n';
+    this.writeFile(folder + '\\' + name, text);
+    return folder + '\\' + name;
+  };
+  function newGuidW5() { var s = ''; for (var i = 0; i < 32; i++) s += '0123456789ABCDEF'.charAt(Math.floor(Math.random() * 16)); return s.substr(0, 8) + '-' + s.substr(8, 4) + '-' + s.substr(12, 4) + '-' + s.substr(16, 4) + '-' + s.substr(20); }
+  function w5Mod(name, note) { return ['NOTIFY_MODULE_START', { ModuleName: name, Notification: note, fIsPostNotification: 'false' }]; }
+  function w5ModEnd(name, note) { return ['NOTIFY_MODULE_END', { ModuleName: name, Notification: note, fIsPostNotificationEvent: 'false', NotificationStatus: 'NOTIFICATION_CONTINUE' }]; }
+  function w5SiteFor(session, h, scheme, port) {
+    var st = session.iis(h), site = null;
+    if (!st) return null;
+    st.sites.forEach(function (s) { s.bindings.forEach(function (bd) { var p = bd.bindingInformation.split(':'); if (bd.protocol === scheme && Number(p[1]) === port && (!p[2] || p[2].split('.')[0] === h.toLowerCase())) site = { s: s, bd: bd }; }); });
+    return site;
+  }
+  function w5FileOn(session, h, p) { return withHost(session, h, function () { return session.node(p); }); }
+  var _siteLikeW5 = siteLike;
+  siteLike = function (uri) { return /^https?:\/\/lab-web03(\.lab\.local)?([:\/?]|$)/i.test(uri) || _siteLikeW5(uri); };
+  var _siteResponseW5 = siteResponse;
+  siteResponse = function (session, cmdName, uri) {
+    var m = /^(https?):\/\/(lab-web0[123])(\.lab\.local)?(:\d+)?(\/[^?#]*)?/i.exec(uri);
+    if (!m) return _siteResponseW5(session, cmdName, uri);
+    var h = m[2].toUpperCase(), scheme = m[1].toLowerCase(), port = m[4] ? Number(m[4].substr(1)) : (scheme === 'https' ? 443 : 80), path = m[5] || '/', root = w5Root(h);
+    var found = w5SiteFor(session, h, scheme, port);
+    // The legacy report page in LabApp: a module that writes to a folder that isn't there.
+    if (found && found.s.Name === 'Default Web Site' && /^\/legacy\/report\.aspx$/i.test(path)) {
+      var pool = findPool(session.iis(h), found.s.pool);
+      if (found.s.State !== 'Started') throw new PSError(cmdName + ' : Unable to connect to the remote server');
+      if (pool.State !== 'Started') throw new PSError(cmdName + ' : The remote server returned an error: (503) Server Unavailable.');
+      var fixed = h === COMPUTER ? !!session.fs['d:\\legacyaudit'] : !!(session.fs['\\\\' + h.toLowerCase() + '\\d$\\legacyaudit'] || session.fs['d:\\legacyaudit']);
+      if (!fixed) {
+        var url = scheme + '://' + m[2].toLowerCase() + (m[3] || '') + (m[4] || '') + path, day = fmtDate(new Date(), 'yyyyMMdd');
+        session.w5Freb(h, found.s, url, 500, 0, 47, [w5Mod('RequestFilteringModule', 'BEGIN_REQUEST'), w5ModEnd('RequestFilteringModule', 'BEGIN_REQUEST'), w5Mod('LegacyAudit', 'BEGIN_REQUEST'),
+          ['MODULE_SET_RESPONSE_ERROR_STATUS', { ModuleName: 'LegacyAudit', Notification: 'BEGIN_REQUEST', HttpStatus: 500, HttpReason: 'Internal Server Error', HttpSubStatus: 0, ErrorCode: 'The operation completed successfully. (0x0)', ConfigExceptionInfo: '' }, 3],
+          w5ModEnd('LegacyAudit', 'BEGIN_REQUEST')]);
+        session.addEvent(h, 'Application', 'Warning', 'ASP.NET 4.0.30319.0', 1309, ['Event code: 3005', 'Event message: An unhandled exception has occurred.', 'Application domain: /LM/W3SVC/1/ROOT', '',
+          'Exception information:', '    Exception type: DirectoryNotFoundException', "    Exception message: Could not find a part of the path 'D:\\LegacyAudit\\audit-" + day + ".log'.", '   at Lab.Legacy.AuditModule.OnBeginRequest(Object sender, EventArgs e)', '',
+          'Request information:', '    Request URL: ' + url, '    Request path: /legacy/report.aspx', '    Is authenticated: False', '    Thread account name: IIS APPPOOL\\' + found.s.pool].join('\r\n'));
+        throw new PSError(cmdName + ' : The remote server returned an error: (500) Internal Server Error.');
+      }
+      return { status: 200, text: '<!DOCTYPE html><html><head><title>Legacy report</title></head><body><h1>Monthly report (legacy)</h1></body></html>', html: true };
+    }
+    if (found && !/^(LabApp|Default Web Site)$/i.test(found.s.Name) || h === 'LAB-WEB03') {
+      if (!found) throw new PSError(cmdName + ' : Unable to connect to the remote server');
+      var s = found.s, st = session.iis(h), p2 = findPool(st, s.pool);
+      if (s.State !== 'Started') throw new PSError(cmdName + ' : Unable to connect to the remote server');
+      if (scheme === 'https' && !found.bd.certificateHash) throw new PSError(cmdName + ' : The underlying connection was closed: An unexpected error occurred on a send. (The https binding on ' + h + ' port ' + port + ' has no certificate.)');
+      if (!p2 || p2.State !== 'Started') throw new PSError(cmdName + ' : The remote server returned an error: (503) Server Unavailable.');
+      if (s.Name === 'LabApp' && h === 'LAB-WEB03') {
+        var aps = w5FileOn(session, h, 'C:\\inetpub\\LabApp\\appsettings.json');
+        if (!aps) throw new PSError(cmdName + ' : The remote server returned an error: (500) Internal Server Error. (No appsettings.json in the site folder: the app can\'t start.)');
+      }
+      var phys = s.PhysicalPath.replace(/^%SystemDrive%/i, 'C:'), rel = decodeURIComponent(path).replace(/\//g, '\\').replace(/\\$/, '');
+      var wc = w5FileOn(session, h, phys + '\\web.config');
+      if (wc && /<add value="index\.html"/i.test(wc.content) && !/<remove value="index\.html"|<clear\s*\/>/i.test(wc.content)) {
+        var ah = w5FileOn(session, h, 'C:\\Windows\\System32\\inetsrv\\config\\applicationHost.config');
+        var serverHas = ah && /<defaultDocument>[^]*?<add value="index\.html"[^]*?<\/defaultDocument>/i.test(ah.content.split('<location')[0]);
+        if (serverHas) {
+          var line = wc.content.split(/\r?\n/).findIndex(function (l) { return /<add value="index\.html"/i.test(l); }) + 1;
+          session.w5Freb(h, s, scheme + '://' + m[2].toLowerCase() + (m[3] || '') + (m[4] || '') + path, 500, 19, 15, [['MODULE_SET_RESPONSE_ERROR_STATUS', { ModuleName: 'IIS Web Core', Notification: 'BEGIN_REQUEST', HttpStatus: 500, HttpReason: 'Internal Server Error', HttpSubStatus: 19,
+            ErrorCode: 'Cannot create a file when that file already exists. (0x800700b7)', ConfigExceptionInfo: '\\\\?\\' + phys + '\\web.config ( ' + line + ") :Cannot add duplicate collection entry of type 'add' with unique key attribute 'value' set to 'index.html'" }, 3]]);
+          throw new PSError(cmdName + ' : The remote server returned an error: (500) Internal Server Error.');
+        }
+      }
+      var target = rel ? phys + rel : phys + '\\index.html', f = w5FileOn(session, h, target);
+      if (f && f.type === 'dir') f = w5FileOn(session, h, target + '\\index.html');
+      if (!f || f.type !== 'file') {
+        if (!rel && s.Name === 'Default Web Site') return { status: 200, text: '<!DOCTYPE html><html><head><title>IIS Windows Server</title></head><body><img src="iisstart.png" alt="IIS"></body></html>', html: true };
+        throw new PSError(cmdName + ' : The remote server returned an error: (404) Not Found.');
+      }
+      return { status: 200, text: f.content, html: true, __w5site: s.Name };
+    }
+    return _siteResponseW5(session, cmdName, uri);
+  };
+  // Headers: compression, client caching, and a site's own custom headers.
+  var _iwrW5 = COMMANDS['invoke-webrequest'].impl;
+  COMMANDS['invoke-webrequest'].impl = function (b, input, ctx) {
+    var uri = toStr(b.get('Uri', 0)), r = _iwrW5.call(this, b, input, ctx), m = /^(https?):\/\/(lab-web0[123])(\.lab\.local)?(:(\d+))?(\/[^?#]*)?/i.exec(uri);
+    if (!m || !r || r.__type !== 'WebResponse' || !r.Headers) return r;
+    var h = m[2].toUpperCase(), scheme = m[1].toLowerCase(), port = m[5] ? Number(m[5]) : (scheme === 'https' ? 443 : 80), path = m[6] || '/', self = this;
+    var found = w5SiteFor(this, h, scheme, port); if (!found) return r;
+    var s = found.s, loc = s.Name + (path.replace(/\/[^\/]*$/, '') || ''), headers = r.Headers, set = function (k, v) { headers.__data[k.toLowerCase()] = v; headers.__keys[k.toLowerCase()] = k; };
+    if (s.Name !== 'LabApp') {
+      i3Collection(this, h, s.Name, 'system.webServer/httpProtocol/customHeaders').forEach(function (c) { set(i3Attr(c, 'name'), i3Attr(c, 'value')); });
+      if (i3Bool(i3Effective(this, h, s.Name, 'system.webServer/security/requestFiltering', 'removeServerHeader').value) === 'True') { delete headers.__data.server; delete headers.__keys.server; }
+    }
+    var phys = s.PhysicalPath.replace(/^%SystemDrive%/i, 'C:'), rel = decodeURIComponent(path).replace(/\//g, '\\'), isStatic = /\.[a-z0-9]+$/i.test(path);
+    var f = isStatic ? w5FileOn(this, h, phys + rel) : null, size = f ? (f.size || (f.content || '').length) : (r.RawContentLength || 0);
+    var rh = b.get('Headers'), accept = '';
+    if (rh && rh.__data) Object.keys(rh.__data).forEach(function (k) { if (k.toLowerCase() === 'accept-encoding') accept = toStr(rh.__data[k]); });
+    var feats = this.featureSet(h);
+    if (/gzip/i.test(accept)) {
+      var stOn = i3Bool(i3Effective(this, h, loc, 'system.webServer/urlCompression', 'doStaticCompression').value) !== 'False', dynOn = i3Bool(i3Effective(this, h, loc, 'system.webServer/urlCompression', 'doDynamicCompression').value) !== 'False';
+      if (isStatic && f && stOn && feats['web-stat-compression'] && size >= 2700 && /\.(css|js|html?|txt|svg|json|xml)$/i.test(path)) { set('Content-Encoding', 'gzip'); set('Vary', 'Accept-Encoding'); }
+      if (!isStatic && dynOn && feats['web-dyn-compression']) { set('Content-Encoding', 'gzip'); set('Vary', 'Accept-Encoding'); }
+    }
+    if (isStatic && f) {
+      var mode = i3Effective(this, h, loc, 'system.webServer/staticContent/clientCache', 'cacheControlMode').value, age = i3Effective(this, h, loc, 'system.webServer/staticContent/clientCache', 'cacheControlMaxAge').value;
+      if (/^usemaxage$/i.test(toStr(mode))) { var am = /^(?:(\d+)\.)?(\d+):(\d+):(\d+)$/.exec(toStr(age) || '1.00:00:00'); if (am) set('Cache-Control', 'max-age=' + ((+(am[1] || 0)) * 86400 + (+am[2]) * 3600 + (+am[3]) * 60 + (+am[4]))); }
+      if (/^disablecache$/i.test(toStr(mode))) set('Cache-Control', 'no-cache');
+    }
+    return r;
+  };
+  I3_DEFAULTS['system.webserver/urlcompression'] = I3_DEFAULTS['system.webserver/urlcompression'] || { doStaticCompression: 'true', doDynamicCompression: 'true', dynamicCompressionBeforeCache: 'false' };
+  I3_DEFAULTS['system.webserver/staticcontent/clientcache'] = I3_DEFAULTS['system.webserver/staticcontent/clientcache'] || { cacheControlMode: 'NoControl', cacheControlMaxAge: '1.00:00:00' };
+  I3_DEFAULTS['system.webserver/httpcompression'] = I3_DEFAULTS['system.webserver/httpcompression'] || { minFileSizeForComp: '2700', staticCompressionDisableCpuUsage: '100', dynamicCompressionDisableCpuUsage: '90', directory: '%SystemDrive%\\inetpub\\temp\\IIS Temporary Compressed Files' };
+  I3_DEFAULTS['system.applicationhost/sites/sitedefaults/tracefailedrequestslogging'] = I3_DEFAULTS['system.applicationhost/sites/sitedefaults/tracefailedrequestslogging'] || { enabled: 'false', directory: '%SystemDrive%\\inetpub\\logs\\FailedReqLogFiles', maxLogFiles: '50' };
+
+  // New-Website -Ssl makes the first binding https.
+  x4Wrap('new-website', function (orig, b, input, ctx) {
+    var r = orig.call(this, b, input, ctx);
+    if (b.sw('Ssl') && r && r.__site) { var bd = r.__site.bindings[0]; bd.protocol = 'https'; bd.sslFlags = b.has('SslFlags') ? Number(b.get('SslFlags')) : 0; r.Bindings = r.__site.bindings.map(bindText); }
+    return r;
+  });
+  def('Remove-Website', 'Deletes an IIS site (the older WebAdministration module). Its files stay on disk.', function (b) {
+    var self = this, n = toStr(b.get('Name', 0));
+    var st = iisOf(this, 'Remove-Website'); findSite(st, n, 'Remove-Website');
+    if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "Remove-Website" on target "' + n + '".'); return []; }
+    st.sites = st.sites.filter(function (s) { return s.Name.toLowerCase() !== n.toLowerCase(); }); return [];
+  });
+
+  // ---- Performance counters ----
+  // A load test is a job called TestLoad: it shows as running for five pretend minutes.
+  x4Wrap('start-job', function (orig, b, input, ctx) {
+    if (!/^testload$/i.test(toStr(b.get('Name') || ''))) return orig.call(this, b, input, ctx);
+    var sb = this.runSub("{ 'Test load finished: 11842 requests to /reports/export in 5 minutes, 37 timed out.' }")[0], b2 = Object.create(b);
+    b2.get = function (n, p) { return /^scriptblock$/i.test(n) || (p === 0 && !b.has('ScriptBlock')) ? sb : /^argumentlist$/i.test(n) ? undefined : b.get(n, p); };
+    b2.has = function (n) { return /^scriptblock$/i.test(n) ? true : /^argumentlist$/i.test(n) ? false : b.has(n); };
+    var job = orig.call(this, b2, input, ctx);
+    if (job) { job.__endAt = (this._simMs || 0) + 300000; job.__w5load = (toArr(b.get('ArgumentList') || [])[0] ? toStr(toArr(b.get('ArgumentList'))[0]) : 'LAB-WEB01').toUpperCase(); }
+    return job;
+  });
+  Session.prototype.w5Loading = function (h) {
+    var now = this._simMs || 0;
+    return this.jobs().some(function (j) { return j.__w5load === h && j.State === 'Running' && j.__endAt > now; });
+  };
+  var W5_SETS = {
+    'processor': { d: 'The Processor performance object consists of counters that measure aspects of processor activity.', inst: ['_Total', '0', '1', '2', '3'], c: ['% Processor Time', '% Privileged Time', '% User Time', 'Interrupts/sec'] },
+    'memory': { d: 'The Memory performance object consists of counters that describe the behavior of physical and virtual memory on the computer.', c: ['Available MBytes', 'Pages/sec', 'Committed Bytes', '% Committed Bytes In Use'] },
+    'system': { d: 'The System performance object consists of counters that apply to more than one instance of a component processors on the computer.', c: ['Processor Queue Length', 'Context Switches/sec', 'System Up Time'] },
+    'logicaldisk': { d: 'The Logical Disk performance object consists of counters that monitor logical partitions of a hard or fixed disk drives.', inst: ['_Total', 'C:', 'D:'], c: ['% Free Space', 'Free Megabytes', 'Avg. Disk sec/Read', 'Avg. Disk sec/Write', 'Current Disk Queue Length'] },
+    'web service': { web: true, d: 'The Web Service object includes counters specific to the World Wide Web Publishing Service.', c: ['Current Connections', 'Total Method Requests/sec', 'Get Requests/sec', 'Bytes Sent/sec', 'Service Uptime'] },
+    'w3svc_w3wp': { web: true, d: 'Counters for the worker processes of the World Wide Web Publishing Service, one instance per application pool.', c: ['Active Requests', 'Requests / Sec', 'Total HTTP Requests Served', 'Active Threads Count'] },
+    'http service request queues': { web: true, d: 'Counters for the HTTP.sys request queue of each application pool.', c: ['CurrentQueueSize', 'MaxQueueItemAge', 'RejectedRequests', 'ArrivalRate'] },
+    'asp.net': { web: true, d: 'ASP.NET global performance counters.', c: ['Requests Queued', 'Requests Current', 'Request Execution Time', 'Requests Rejected', 'Request Wait Time', 'Application Restarts'] },
+    'asp.net applications': { web: true, d: 'ASP.NET application performance counters.', inst: ['__Total__', '_LM_W3SVC_2_ROOT'], c: ['Requests/Sec', 'Requests Executing', 'Errors Total/Sec', 'Requests In Application Queue'] },
+    'sqlserver:general statistics': { sql: true, d: 'Server General Statistics.', c: ['User Connections', 'Processes blocked', 'Logins/sec'] },
+    'sqlserver:sql statistics': { sql: true, d: 'Collection of SQL Server statistics.', c: ['Batch Requests/sec', 'SQL Compilations/sec'] },
+    'sqlserver:buffer manager': { sql: true, d: 'Statistics related to SQL Server\'s buffer manager.', c: ['Page life expectancy', 'Buffer cache hit ratio'] }
+  };
+  var W5_NAMES = { 'processor': 'Processor', 'memory': 'Memory', 'system': 'System', 'logicaldisk': 'LogicalDisk', 'web service': 'Web Service', 'w3svc_w3wp': 'W3SVC_W3WP', 'http service request queues': 'HTTP Service Request Queues', 'asp.net': 'ASP.NET', 'asp.net applications': 'ASP.NET Applications', 'sqlserver:general statistics': 'SQLServer:General Statistics', 'sqlserver:sql statistics': 'SQLServer:SQL Statistics', 'sqlserver:buffer manager': 'SQLServer:Buffer Manager' };
+  function w5Instances(session, h, set) {
+    var st = session.iis(h);
+    if (set === 'web service') return ['_Total'].concat(st ? st.sites.map(function (s) { return s.Name; }) : []);
+    if (set === 'w3svc_w3wp') return ['_Total'].concat(st ? st.pools.filter(function (p) { return p.State === 'Started'; }).map(function (p, i) { return (4412 + i * 236) + '_' + p.Name; }) : []);
+    if (set === 'http service request queues') return st ? st.pools.map(function (p) { return p.Name; }) : [];
+    return (W5_SETS[set].inst || null);
+  }
+  function w5Value(session, h, set, inst, counter, k) {
+    var load = session.w5Loading(h), sqlLoad = session.w5Loading('LAB-WEB01') || session.w5Loading('LAB-WEB02'), j = function (v, pct) { return Math.max(0, Math.round(v * (1 + (Math.sin(k * 2.3 + v) * (pct || 0.06))) * 100) / 100); };
+    var c = counter.toLowerCase(), pool = /labapppool$/i.test(inst || ''), stopped = false, st = session.iis(h);
+    if (st && set === 'http service request queues') { var pp = findPool(st, inst); stopped = pp && pp.State !== 'Started'; }
+    var tot = /^_total$|^__total__$/i.test(inst || '');
+    switch (set) {
+      case 'processor': return c === '% processor time' ? j(h === 'LAB-SQL01' ? (sqlLoad ? 14 : 6) : load ? 11.5 : 4.2, 0.15) : c === '% privileged time' ? j(load ? 3.1 : 1.2) : c === '% user time' ? j(load ? 8.4 : 3) : j(load ? 2400 : 1100);
+      case 'memory': return c === 'available mbytes' ? j(h === 'LAB-SQL01' ? 1890 : load ? 9420 : 9850, 0.01) : c === 'pages/sec' ? j(load ? 3 : 1.5, 0.3) : c === 'committed bytes' ? j(h === 'LAB-SQL01' ? 14.2e9 : 5.9e9, 0.01) : j(h === 'LAB-SQL01' ? 86 : 37, 0.02);
+      case 'system': return c === 'processor queue length' ? (load ? 1 : 0) : c === 'context switches/sec' ? j(load ? 6400 : 2100) : 412000 + k;
+      case 'logicaldisk': return c === '% free space' ? (inst === 'D:' ? 22 : inst === 'C:' ? 58.6 : 40.3) : c === 'free megabytes' ? (inst === 'D:' ? 45056 : 59710) : c === 'current disk queue length' ? 0 : j(0.004, 0.2);
+      case 'web service': if (/^default web site$/i.test(inst)) return 0; return c === 'current connections' ? Math.round(j(load ? 46 : 3, 0.1)) : c === 'total method requests/sec' || c === 'get requests/sec' ? j(load ? 7.9 : 1.8, 0.1) : c === 'bytes sent/sec' ? j(load ? 52000 : 9000) : 1803400 + k;
+      case 'w3svc_w3wp': if (!tot && !pool) return 0; return c === 'active requests' ? Math.round(j(load ? 24 : 0, 0.1)) : c === 'requests / sec' ? j(load ? 7.4 : 1.7, 0.1) : c === 'active threads count' ? Math.round(j(load ? 31 : 4, 0.05)) : 48210 + k * 3;
+      case 'http service request queues': if (!pool) return 0; return c === 'rejectedrequests' ? (stopped ? 214 + k * 3 : 0) : c === 'arrivalrate' ? j(stopped ? 1.2 : load ? 7.9 : 1.8) : 0;
+      case 'asp.net': return c === 'requests queued' ? Math.round(j(load ? 18 : 0, 0.15)) : c === 'requests current' ? Math.round(j(load ? 42 : 1, 0.1)) : c === 'request execution time' ? Math.round(j(load ? 9350 : 42, 0.08)) : c === 'request wait time' ? Math.round(j(load ? 2800 : 0, 0.1)) : 0;
+      case 'asp.net applications': return c === 'requests/sec' ? j(load ? 7.4 : 1.6, 0.1) : c === 'requests executing' ? Math.round(j(load ? 24 : 0, 0.1)) : c === 'requests in application queue' ? Math.round(j(load ? 18 : 0, 0.15)) : 0;
+      case 'sqlserver:general statistics': return c === 'user connections' ? Math.round(j(sqlLoad ? 64 : 38, 0.05)) : c === 'processes blocked' ? (sqlLoad ? Math.round(j(22, 0.1)) : 0) : j(0.4, 0.3);
+      case 'sqlserver:sql statistics': return c === 'batch requests/sec' ? j(sqlLoad ? 41 : 85, 0.1) : j(sqlLoad ? 3 : 6, 0.2);
+      case 'sqlserver:buffer manager': return c === 'page life expectancy' ? Math.round(j(4210, 0.01)) : 99.9;
+    }
+    return 0;
+  }
+  function w5Paths(session, h, spec) {
+    var mm = /^(?:\\\\([\w.-]+))?\\([^\\(]+?)(?:\(([^)]*)\))?\\(.+)$/.exec(spec.trim());
+    if (!mm) throw new PSError('Get-Counter : The specified counter path could not be interpreted.');
+    var host = (mm[1] || h).toUpperCase().split('.')[0], set = mm[2].toLowerCase(), info = W5_SETS[set];
+    if (!labHost(host)) throw new PSError('Get-Counter : Unable to connect to the specified computer or the computer is offline.');
+    if (!info || (info.web && host === 'LAB-SQL01') || (info.sql && host !== 'LAB-SQL01')) throw new PSError('Get-Counter : The specified object was not found on the computer.' + (info ? (info.web ? ' (' + host + ' has no IIS.)' : ' (SQL Server counters are on LAB-SQL01.)') : ''));
+    var all = w5Instances(session, host, set), insts;
+    if (all) {
+      if (mm[3] === undefined) throw new PSError('Get-Counter : The specified instance is not present. (' + W5_NAMES[set] + ' has instances: add one, like (' + all[0] + '), or (*) for all.)');
+      var re = wildToRe(mm[3]); insts = all.filter(function (x) { return re.test(x); });
+      if (!insts.length) throw new PSError('Get-Counter : The specified instance is not present.');
+    } else insts = [null];
+    var cre = wildToRe(mm[4]), cs = info.c.filter(function (x) { return cre.test(x); });
+    if (!cs.length) throw new PSError('Get-Counter : The specified counter could not be found.');
+    var out = [];
+    insts.forEach(function (i) { cs.forEach(function (c) { out.push({ host: host, set: set, inst: i, counter: c, path: ('\\\\' + host + '\\' + W5_NAMES[set] + (i !== null ? '(' + i + ')' : '') + '\\' + c).toLowerCase() }); }); });
+    return out;
+  }
+  DEFAULT_PROPS.PerformanceCounterSampleSet = ['Timestamp', { label: 'CounterSamples', get: function (o) { return o.CounterSamples.map(function (s) { return s.Path + ' : ' + s.CookedValue; }).join('   '); } }];
+  DEFAULT_PROPS.PerformanceCounterSample = ['Path', 'InstanceName', 'CookedValue'];
+  DEFAULT_PROPS.CounterSet = ['CounterSetName', 'MachineName', 'CounterSetType', 'Description', { label: 'Paths', get: function (o) { return '{' + o.Paths.slice(0, 2).join(', ') + (o.Paths.length > 2 ? '...' : '') + '}'; } }];
+  def('Get-Counter', 'Reads Windows performance counters (CPU, memory, IIS, ASP.NET, SQL Server) from this computer or others.', function (b) {
+    var self = this, here = curHost(this);
+    if (b.sw('Continuous')) throw new PSError('Get-Counter -Continuous runs until you press Ctrl+C. In the practice console, use -SampleInterval and -MaxSamples instead.', 'unsupported');
+    var hosts = b.has('ComputerName') ? toArr(b.get('ComputerName')).map(function (x) { return toStr(x).toUpperCase().split('.')[0]; }) : [here];
+    if (b.has('ListSet')) {
+      var want = toArr(b.get('ListSet')).map(function (x) { return wildToRe(toStr(x)); }), out = [];
+      hosts.forEach(function (hh) {
+        if (!labHost(hh)) throw new PSError('Get-Counter : Unable to connect to the specified computer or the computer is offline.');
+        Object.keys(W5_SETS).forEach(function (k) {
+          var info = W5_SETS[k]; if ((info.web && hh === 'LAB-SQL01') || (info.sql && hh !== 'LAB-SQL01')) return;
+          if (!want.some(function (r) { return r.test(W5_NAMES[k]); })) return;
+          var inst = w5Instances(self, hh, k);
+          out.push({ __type: 'CounterSet', CounterSetName: W5_NAMES[k], MachineName: hh === here ? '.' : hh, CounterSetType: inst ? 'MultiInstance' : 'SingleInstance', Description: info.d,
+            Paths: info.c.map(function (c) { return '\\' + W5_NAMES[k] + (inst ? '(*)' : '') + '\\' + c; }), PathsWithInstances: inst ? [].concat.apply([], inst.map(function (i) { return info.c.map(function (c) { return '\\' + W5_NAMES[k] + '(' + i + ')\\' + c; }); })) : [] });
+        });
+      });
+      if (!out.length) throw new PSError('Get-Counter : Cannot find any performance counter sets on the ' + hosts.join(', ') + ' computers that match the following: ' + toArr(b.get('ListSet')).join(', ') + '.');
+      return out;
+    }
+    var specs = b.has('Counter') ? toArr(b.get('Counter')) : b.pos.length ? toArr(b.get('', 0)) : ['\\network interface(*)\\bytes total/sec', '\\processor(_total)\\% processor time', '\\memory\\% committed bytes in use', '\\memory\\cache faults/sec', '\\physicaldisk(_total)\\% disk time', '\\physicaldisk(_total)\\current disk queue length'];
+    if (!b.has('Counter') && !b.pos.length) specs = ['\\processor(_total)\\% processor time', '\\memory\\% committed bytes in use'];
+    var paths = [];
+    hosts.forEach(function (hh) { specs.forEach(function (sp) { var t = toStr(sp); if (b.has('ComputerName') && /^\\\\/.test(t)) t = t.replace(/^\\\\[^\\]+/, ''); paths = paths.concat(w5Paths(self, hh, t)); }); });
+    var interval = b.has('SampleInterval') ? Number(b.get('SampleInterval')) : 1, max = b.has('MaxSamples') ? Number(b.get('MaxSamples')) : 1, sets = [];
+    for (var k = 0; k < max; k++) {
+      if (k > 0) { this.simCost(interval * 1000); x4Refresh(this); }
+      var ts = new Date(Date.now() + k * interval * 1000);
+      var samples = paths.map(function (p) { var v = w5Value(self, p.host, p.set, p.inst, p.counter, k); return { __type: 'PerformanceCounterSample', Path: p.path, InstanceName: p.inst === null ? '' : p.inst.toLowerCase(), CookedValue: v, RawValue: Math.round(v), Timestamp: ts, CounterType: 'NumberOfItems32' }; });
+      sets.push({ __type: 'PerformanceCounterSampleSet', Timestamp: ts, CounterSamples: samples, Readings: samples.map(function (s) { return s.Path + ' :\r\n' + s.CookedValue; }).join('\r\n\r\n') });
+    }
+    this.simCost(interval * 1000); x4Refresh(this);
+    return sets;
+  });
+
+  // ---- Configuration backups ----
+  function w5Clone(o) { return JSON.parse(JSON.stringify(o)); }
+  var W5_CFG = ['applicationHost.config', 'administration.config', 'redirection.config'];
+  Session.prototype.w5Baks = function (h) { this._w5bak = this._w5bak || {}; this._w5bak[h] = this._w5bak[h] || {}; return this._w5bak[h]; };
+  DEFAULT_PROPS.WebConfigurationBackup = ['Name', 'CreationDate'];
+  def('Backup-WebConfiguration', 'Saves a copy of IIS\'s configuration (applicationHost.config and friends) under a name, so you can restore it.', function (b) {
+    var self = this, n = toStr(b.get('Name', 0));
+    if (!n) throw new PSError('Backup-WebConfiguration needs -Name, like: Backup-WebConfiguration -Name before-change-1234');
+    var h = curHost(this), st = iisOf(this, 'Backup-WebConfiguration'), root = w5Root(h), folder = root + '\\Windows\\System32\\inetsrv\\backup\\' + n;
+    if (this.fs[folder.toLowerCase()]) throw new PSError('Backup-WebConfiguration : Cannot create a file when that file already exists. (A backup called "' + n + '" exists: pick another name.)');
+    w5Dir(this, folder);
+    var files = {};
+    W5_CFG.forEach(function (f) {
+      var src = self.fs[(root + '\\Windows\\System32\\inetsrv\\config\\' + f).toLowerCase()], text = src ? src.content : '<?xml version="1.0" encoding="UTF-8"?>\r\n<configuration>\r\n</configuration>\r\n';
+      files[f] = text; self.writeFile(folder + '\\' + f, text);
+    });
+    this.writeFile(folder + '\\MBSchema.xml', '<!-- IIS 6 metabase compatibility schema (not used by this lab). -->\r\n');
+    this.writeFile(folder + '\\MetaBase.xml', '<!-- IIS 6 metabase compatibility (not used by this lab). -->\r\n');
+    var when = new Date();
+    this.w5Baks(h)[n.toLowerCase()] = { name: n, when: when, iis: w5Clone(st), files: files };
+    return { __type: 'WebConfigurationBackup', Name: n, CreationDate: when, PSComputerName: h };
+  });
+  def('Get-WebConfigurationBackup', 'Lists the IIS configuration backups on this server.', function (b) {
+    var self = this, h = curHost(this), root = w5Root(h); iisOf(this, 'Get-WebConfigurationBackup');
+    var folder = (root + '\\Windows\\System32\\inetsrv\\backup\\').toLowerCase(), baks = this.w5Baks(h), want = b.has('Name') || b.pos.length ? wildToRe(toStr(b.get('Name', 0))) : null;
+    return Object.keys(this.fs).filter(function (k) { return k.indexOf(folder) === 0 && k.substr(folder.length).indexOf('\\') < 0 && self.fs[k].type === 'dir'; })
+      .map(function (k) { var nm = self.fs[k].path.split('\\').pop(), bk = baks[nm.toLowerCase()]; return { __type: 'WebConfigurationBackup', Name: nm, CreationDate: bk ? bk.when : self.fs[k].mtime }; })
+      .filter(function (o) { return !want || want.test(o.Name); }).sort(function (a, c) { return a.CreationDate - c.CreationDate; });
+  });
+  def('Restore-WebConfiguration', 'Puts back an IIS configuration backup made with Backup-WebConfiguration. Every site and pool on the server goes back to that moment.', function (b) {
+    var self = this, n = toStr(b.get('Name', 0)), h = curHost(this); iisOf(this, 'Restore-WebConfiguration');
+    if (!n) throw new PSError('Restore-WebConfiguration needs -Name, like: Restore-WebConfiguration -Name before-change-1234');
+    var root = w5Root(h), folder = root + '\\Windows\\System32\\inetsrv\\backup\\' + n;
+    if (!this.fs[folder.toLowerCase()]) throw new PSError("Restore-WebConfiguration : Backup '" + n + "' does not exist. (Get-WebConfigurationBackup lists the backups on " + h + '.)');
+    if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "Restore-WebConfiguration" on target "' + n + '".'); return []; }
+    W5_CFG.forEach(function (f) { var src = self.fs[(folder + '\\' + f).toLowerCase()]; if (src) self.writeFile(root + '\\Windows\\System32\\inetsrv\\config\\' + f, src.content); });
+    var bk = this.w5Baks(h)[n.toLowerCase()];
+    if (bk) this._iis[h] = w5Clone(bk.iis);
+    return [];
+  });
+  // Exporting a certificate with its key, and importing it on another server.
+  def('Export-PfxCertificate', 'Exports a certificate and its private key to a password-protected .pfx file.', function (b) {
+    var c = b.get('Cert', 0), fp = toStr(b.get('FilePath') || ''), pw = b.get('Password'), self = this;
+    if (typeof c === 'string' || (c && c.__type === undefined && toStr(c))) { var th = toStr(c).split('\\').pop().toUpperCase(); c = this.certs.filter(function (x) { return x.Thumbprint === th; })[0]; if (!c) throw new PSError("Export-PfxCertificate : Cannot find path '" + toStr(b.get('Cert', 0)) + "' because it does not exist."); }
+    if (!c || c.__type !== 'Cert') throw new PSError('Export-PfxCertificate needs -Cert (a certificate, or its Cert:\\ path) and -FilePath, with -Password as a SecureString.');
+    if (!fp) throw new PSError('Export-PfxCertificate needs -FilePath, like: -FilePath C:\\Lab\\Certs\\lab-web01.pfx');
+    if (!pw || pw.__type !== 'SecureString') throw new PSError('Export-PfxCertificate : Cannot export a private key without a password. Give -Password as a SecureString (from Get-Secret, or Read-Host -AsSecureString).');
+    if (!c.HasPrivateKey) throw new PSError('Export-PfxCertificate : Cannot export non-exportable private key.');
+    this._w5pfx = this._w5pfx || {}; var id = 'pfx' + Object.keys(this._w5pfx).length;
+    this._w5pfx[id] = { cert: w5Clone(c), pw: pw.__plain };
+    ['NotBefore', 'NotAfter'].forEach(function (k) { if (c[k]) self._w5pfx[id].cert[k] = new Date(c[k]); });
+    this.writeFile(fp, '[binary certificate file: ' + c.Subject + ', thumbprint ' + c.Thumbprint + ', with its private key, protected by a password] {' + id + '}');
+    var n = this.node(fp); if (n) n.size = 3418;
+    return this.runSub("Get-Item -Path '" + fp.replace(/'/g, "''") + "'");
+  });
+  var _impPfxW5 = COMMANDS['import-pfxcertificate'].impl;
+  COMMANDS['import-pfxcertificate'].impl = function (b, input, ctx) {
+    var n = this.node(toStr(b.get('FilePath', 0))), m = n && /\{(pfx\d+)\}$/.exec(n.content || ''), meta = m && this._w5pfx && this._w5pfx[m[1]];
+    if (!meta) return _impPfxW5.call(this, b, input, ctx);
+    var store = toStr(b.get('CertStoreLocation') || ''), pw = b.get('Password');
+    if (!/^cert:\\localmachine\\my$/i.test(store.replace(/\\$/, ''))) throw new PSError('Import-PfxCertificate : For a web server certificate, use -CertStoreLocation Cert:\\LocalMachine\\My');
+    if (!pw || pw.__type !== 'SecureString' || pw.__plain !== meta.pw) throw new PSError('Import-PfxCertificate : The PFX file you are trying to import requires either a different password or membership in an Active Directory principal to which it is protected.' + (pw && pw.__type !== 'SecureString' ? ' (-Password wants a SecureString.)' : ''));
+    var c = w5Clone(meta.cert); c.NotBefore = new Date(meta.cert.NotBefore); c.NotAfter = new Date(meta.cert.NotAfter);
+    var list = this.certs; if (!list.some(function (x) { return x.Thumbprint === c.Thumbprint; })) list.push(c);
+    return c;
+  };
+  // [version] casts: Major, Minor, Build and Revision, compared part by part.
+  var _castW5 = Session.prototype.cast;
+  Session.prototype.cast = function (type, v) {
+    if (/^(system\.)?version$/i.test(type)) { var vv = verOf(v); if (!vv) throw new PSError('Cannot convert value "' + toStr(v) + '" to type "System.Version". Error: "Version string portion was too short or too long."'); return vv; }
+    return _castW5.call(this, type, v);
+  };
+  // Test-Path on IIS:\AppPools\<name> and IIS:\Sites\<name>.
+  x4Wrap('test-path', function (orig, b, input, ctx) {
+    var p = toStr(b.get('Path', 0) || b.get('LiteralPath') || ''), m = /^iis:\\(apppools|sites)(?:\\([^\\]+))?\\?$/i.exec(p.replace(/\//g, '\\'));
+    if (!m) return orig.call(this, b, input, ctx);
+    var st = this.iis(curHost(this)); if (!st) return false;
+    if (!m[2]) return true;
+    return /^apppools$/i.test(m[1]) ? !!findPool(st, m[2]) : !!findSite(st, m[2]);
+  });
+  // Data files (.psd1): a hashtable of settings, read without running any code.
+  def('Import-PowerShellDataFile', 'Reads a .psd1 data file (a hashtable of settings) without running any commands in it.', function (b) {
+    var p = toStr(b.get('Path', 0) || b.get('LiteralPath')), n = this.node(p);
+    if (!n || n.type !== 'file') throw new PSError("Import-PowerShellDataFile : Cannot find path '" + this.resolvePath(p) + "' because it does not exist.");
+    var body = n.content.replace(/<#[^]*?#>/g, '').split(/\r?\n/).filter(function (l) { return !/^\s*#/.test(l); }).join('\n').trim();
+    if (!/^@\{[^]*\}$/.test(body)) throw new PSError("Import-PowerShellDataFile : The file '" + p + "' is not a data file: it must hold one hashtable, @{ ... }.");
+    if (/\$(?!true\b|false\b|null\b)\w|\b[A-Za-z]+-[A-Za-z]+\b\s/i.test(body.replace(/'[^']*'|"[^"]*"/g, "''"))) throw new PSError("Import-PowerShellDataFile : Cannot generate a PowerShell object for a ScriptBlock evaluating dynamic expressions. (A .psd1 holds only values: strings, numbers, arrays, hashtables, $true, $false and $null.)");
+    return this.runSub(body)[0];
+  });
+  // =====================================================================
+  //  SQL Server troubleshooting, Days 11 to 15: CHECKDB and a damaged
+  //  index in LabArchive, a second instance (LAB-SQL01\TOOLS, SQL 2019)
+  //  for patching and health checks, STIG settings, and the capstone.
+  // =====================================================================
+  var _sqlDbsW5 = Session.prototype.sqlDbs;
+  Session.prototype.sqlDbs = function () {
+    var d = _sqlDbsW5.call(this);
+    if (!this._w5arch) { this._w5arch = true; if (!d.some(function (x) { return /^labarchive$/i.test(x[0]); })) d.push(['LabArchive', 'ONLINE', 'SIMPLE']); }
+    return d;
+  };
+  Session.prototype.sql5 = function () {
+    if (this._sql5) return this._sql5;
+    var cfg = function (cmd) { return { 'show advanced options': [cmd, cmd, 0, 1, 0], 'xp_cmdshell': [cmd, cmd, 0, 1, 1], 'clr enabled': [0, 0, 0, 1, 0], 'clr strict security': [1, 1, 0, 1, 1], 'ole automation procedures': [0, 0, 0, 1, 1], 'remote admin connections': [0, 0, 0, 1, 0],
+      'database mail xps': [0, 0, 0, 1, 1], 'cross db ownership chaining': [0, 0, 0, 1, 0], 'ad hoc distributed queries': [0, 0, 0, 1, 1], 'contained database authentication': [0, 0, 0, 1, 0], 'default trace enabled': [1, 1, 0, 1, 1], 'remote access': [1, 1, 0, 1, 0], 'common criteria compliance enabled': [0, 0, 0, 1, 1] }; };
+    var t = new Date(Date.now() - 2 * 3600000 - 14 * 60000);
+    this._sql5 = {
+      archFixed: false, ixDisabled: false, copied: false,
+      suspect: [{ database_id: 7, file_id: 1, page_id: 4520, event_type: 1, error_count: 3, last_update_date: t }],
+      cfg: { def: cfg(1), tools: cfg(0) },
+      audits: { def: [], tools: [{ name: 'STIG_Audit', type: 'FILE', path: 'E:\\SQLAudit\\', onFailure: 'SHUTDOWN SERVER INSTANCE', on: true, spec: { name: 'STIG_Audit_Spec', on: true, groups: ['SUCCESSFUL_LOGIN_GROUP', 'FAILED_LOGIN_GROUP', 'LOGOUT_GROUP', 'SERVER_ROLE_MEMBER_CHANGE_GROUP', 'SERVER_PERMISSION_CHANGE_GROUP', 'DATABASE_PERMISSION_CHANGE_GROUP', 'AUDIT_CHANGE_GROUP'] } }] },
+      guest: { labapp: true }, toolsSaOff: false, firstError: t
+    };
+    return this._sql5;
+  };
+  var W5_ARCH_OBJ = 1977058079, W5_TOOLS_VER = 'Microsoft SQL Server 2019 (RTM-CU22) (KB5027702) - 15.0.4322.2 (X64) Jul 27 2023 18:11:00 Copyright (C) 2019 Microsoft Corporation Standard Edition (64-bit) on Windows Server 2022 Standard 10.0 <X64> (Build 20348: ) (Hypervisor)';
+  function w5Proj(q, rows) {
+    var m = /^select\s+(?:top\s*\(?\d+\)?\s+)?(.+?)\s+from\s/i.exec(q); if (!m || /\*|\(/.test(m[1])) return rows;
+    var cols = m[1].split(',').map(function (c) { var a = /(?:^|\.)\[?(\w+)\]?(?:\s+as\s+\[?(\w+)\]?)?\s*$/i.exec(c.trim()); return a ? { src: a[1], as: a[2] || a[1] } : null; });
+    if (cols.some(function (c) { return !c; })) return rows;
+    return toArr(rows).map(function (r) {
+      var keys = Object.keys(r), o = {}, ok = true;
+      cols.forEach(function (c) { var k = keys.filter(function (x) { return x.toLowerCase() === c.src.toLowerCase(); })[0]; if (k === undefined) ok = false; else o[c.as] = r[k]; });
+      return ok ? row(o) : r;
+    });
+  }
+  function w5CheckdbRows(dbn, bad) {
+    var r = function (err, lvl, st, msg, rep, extra) { var o = { Error: err, Level: lvl, State: st, MessageText: msg, RepairLevel: rep || null, Status: 16, DbId: bad ? 7 : 5, DbFragId: 1, ObjectId: 0, IndexId: 0, PartitionId: 0, AllocUnitId: 0, RidDbId: 0, RidPruId: 0, File: 0, Page: 0, Slot: 0 }; for (var k in extra || {}) o[k] = extra[k]; return row(o); };
+    if (!bad) return [r(8989, 10, 1, "CHECKDB found 0 allocation errors and 0 consistency errors in database '" + dbn + "'.")];
+    var where = { ObjectId: W5_ARCH_OBJ, IndexId: 2, PartitionId: 72057594049724416, AllocUnitId: 72057594055622656, File: 1, Page: 4520 };
+    return [r(8939, 16, 98, 'Table error: Object ID ' + W5_ARCH_OBJ + ', index ID 2, partition ID 72057594049724416, alloc unit ID 72057594055622656 (type In-row data), page (1:4520). Test (IS_OFF (BUF_IOERR, pBUF->bstat)) failed. Values are 2057 and -4.', 'repair_rebuild', where),
+      r(8928, 16, 1, 'Object ID ' + W5_ARCH_OBJ + ', index ID 2, partition ID 72057594049724416, alloc unit ID 72057594055622656 (type In-row data): Page (1:4520) could not be processed.  See other errors for details.', 'repair_rebuild', where),
+      r(8990, 10, 1, "CHECKDB found 0 allocation errors and 2 consistency errors in table 'InvoiceLines' (object ID " + W5_ARCH_OBJ + ').', null, { ObjectId: W5_ARCH_OBJ }),
+      r(8989, 16, 1, "CHECKDB found 0 allocation errors and 2 consistency errors in database 'LabArchive'."),
+      r(8958, 10, 1, 'repair_rebuild is the minimum repair level for the errors found by DBCC CHECKDB (LabArchive).')];
+  }
+  function w5Configs(set) { return Object.keys(set).map(function (k) { return { name: k, value: set[k][0], value_in_use: set[k][1], minimum: set[k][2], maximum: set[k][3], is_advanced: set[k][4] === 1 }; }); }
+  function w5Filter(q, rows) {
+    var inm = /\bname\s+in\s*\(([^)]*)\)/i.exec(q), eq = /\bname\s*=\s*n?'([^']+)'/i.exec(q), like = /\bname\s+like\s+n?'([^']+)'/i.exec(q);
+    if (inm) { var names = (inm[1].match(/'[^']*'/g) || []).map(function (x) { return x.slice(1, -1).toLowerCase(); }); rows = rows.filter(function (r) { return names.indexOf(r.name.toLowerCase()) >= 0; }); }
+    if (eq) rows = rows.filter(function (r) { return r.name.toLowerCase() === eq[1].toLowerCase(); });
+    if (like) { var re = new RegExp('^' + like[1].replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*').replace(/_/g, '.') + '$', 'i'); rows = rows.filter(function (r) { return re.test(r.name); }); }
+    return rows;
+  }
+  // One statement about settings, audits or guest access. Returns undefined when it isn't one.
+  Session.prototype.w5SqlStmt = function (s, inst, db, say) {
+    var st = this.sql5(), set = st.cfg[inst], self = this, sl = s.toLowerCase();
+    var sp = /^exec(?:ute)?\s+(?:sys\.)?sp_configure(?:\s+n?'([^']+)'(?:\s*,\s*(\d+))?)?\s*$/i.exec(s);
+    if (sp) {
+      var adv = set['show advanced options'][1] === 1;
+      if (!sp[1]) return w5Configs(set).filter(function (c) { return adv || !c.is_advanced; }).map(function (c) { return row({ name: c.name, minimum: c.minimum, maximum: c.maximum, config_value: c.value, run_value: c.value_in_use }); });
+      var key = Object.keys(set).filter(function (k) { return k === sp[1].toLowerCase() || (k.indexOf(sp[1].toLowerCase()) === 0); });
+      if (key.length !== 1 || (set[key[0]][4] === 1 && !adv)) throw new PSError("Invoke-Sqlcmd : The configuration option '" + sp[1] + "' does not exist, or it may be an advanced option.");
+      var c = set[key[0]];
+      if (sp[2] === undefined) return row({ name: key[0], minimum: c[2], maximum: c[3], config_value: c[0], run_value: c[1] });
+      var nv = Number(sp[2]); if (nv < c[2] || nv > c[3]) throw new PSError('Invoke-Sqlcmd : Valid configuration option values are ' + c[2] + ' to ' + c[3] + '.');
+      say("Configuration option '" + key[0] + "' changed from " + c[0] + ' to ' + nv + '. Run the RECONFIGURE statement to install.'); c[0] = nv; return [];
+    }
+    if (/^reconfigure(\s+with\s+override)?$/i.test(s)) { Object.keys(set).forEach(function (k) { set[k][1] = set[k][0]; }); return []; }
+    if (/from\s+(master\.)?sys\.configurations/i.test(s)) {
+      var rows = w5Filter(s, w5Configs(set));
+      return w5Proj(s, rows.map(function (c) { return row({ name: c.name, value: c.value, value_in_use: c.value_in_use, is_advanced: c.is_advanced }); }));
+    }
+    var cas = /^create\s+server\s+audit\s+\[?([\w-]+)\]?\s+to\s+(file|application_log|security_log)\b(.*)$/i.exec(s);
+    if (cas) {
+      if (st.audits[inst].some(function (a) { return a.name.toLowerCase() === cas[1].toLowerCase(); })) throw new PSError("Invoke-Sqlcmd : The server audit '" + cas[1] + "' already exists. Choose a different audit name.");
+      var fp = /filepath\s*=\s*n?'([^']+)'/i.exec(cas[3]), of = /on_failure\s*=\s*(continue|shutdown|fail_operation)/i.exec(cas[3]);
+      if (/^file$/i.test(cas[2]) && !fp) throw new PSError('Invoke-Sqlcmd : An audit to a file needs FILEPATH, like: TO FILE (FILEPATH = \'D:\\SQLAudit\\\')');
+      st.audits[inst].push({ name: cas[1], type: cas[2].toUpperCase(), path: fp ? fp[1] : null, onFailure: of ? { continue: 'CONTINUE', shutdown: 'SHUTDOWN SERVER INSTANCE', fail_operation: 'FAIL OPERATION' }[of[1].toLowerCase()] : 'CONTINUE', on: false, spec: null });
+      return [];
+    }
+    var findAudit = function (n) { var a = st.audits[inst].filter(function (x) { return x.name.toLowerCase() === n.toLowerCase(); })[0]; if (!a) throw new PSError("Invoke-Sqlcmd : Cannot find the audit '" + n + "', because it does not exist or you do not have permission."); return a; };
+    var aas = /^alter\s+server\s+audit\s+\[?([\w-]+)\]?\s+with\s*\(\s*state\s*=\s*(on|off)\s*\)$/i.exec(s);
+    if (aas) {
+      var a = findAudit(aas[1]);
+      if (/on/i.test(aas[2]) && a.type === 'FILE') {
+        var folder = a.path.replace(/\\+$/, ''), there = withHost(self, 'LAB-SQL01', function () { return self.node(folder); });
+        if (!there) throw new PSError("Invoke-Sqlcmd : SQL Server Audit could not write to file '" + a.path + "'. Operating system error 3(The system cannot find the path specified.). (Create the folder on LAB-SQL01 first; the SQL Server service account needs to write there.)");
+      }
+      a.on = /on/i.test(aas[2]); return [];
+    }
+    var cspec = /^create\s+server\s+audit\s+specification\s+\[?([\w-]+)\]?\s+for\s+server\s+audit\s+\[?([\w-]+)\]?(.*)$/i.exec(s);
+    if (cspec) {
+      var au = findAudit(cspec[2]); if (au.spec) throw new PSError("Invoke-Sqlcmd : The audit '" + au.name + "' already has a server audit specification.");
+      var groups = []; (cspec[3].match(/add\s*\(\s*(\w+)\s*\)/gi) || []).forEach(function (g) { groups.push(/\(\s*(\w+)/.exec(g)[1].toUpperCase()); });
+      if (!groups.length) throw new PSError('Invoke-Sqlcmd : A server audit specification needs at least one ADD (action group).');
+      au.spec = { name: cspec[1], on: /state\s*=\s*on/i.test(cspec[3]), groups: groups }; return [];
+    }
+    var aspec = /^alter\s+server\s+audit\s+specification\s+\[?([\w-]+)\]?\s+with\s*\(\s*state\s*=\s*(on|off)\s*\)$/i.exec(s);
+    if (aspec) { var sa = st.audits[inst].filter(function (x) { return x.spec && x.spec.name.toLowerCase() === aspec[1].toLowerCase(); })[0]; if (!sa) throw new PSError("Invoke-Sqlcmd : Cannot find the audit specification '" + aspec[1] + "', because it does not exist or you do not have permission."); sa.spec.on = /on/i.test(aspec[2]); return []; }
+    if (/sys\.dm_server_audit_status/i.test(s)) return w5Proj(s, st.audits[inst].map(function (x) { return row({ name: x.name, status_desc: x.on ? 'STARTED' : 'STOPPED', audit_file_path: x.type === 'FILE' ? x.path + x.name + '_0_' + Date.now() + '.sqlaudit' : null }); }));
+    if (/sys\.server_audit_specification_details/i.test(s)) { var out = []; st.audits[inst].forEach(function (x) { if (x.spec) x.spec.groups.forEach(function (g) { out.push(row({ SpecificationName: x.spec.name, audit_action_name: g, audited_result: 'SUCCESS AND FAILURE' })); }); }); return out; }
+    if (/sys\.server_audit_specifications/i.test(s)) return st.audits[inst].filter(function (x) { return x.spec; }).map(function (x) { return row({ name: x.spec.name, AuditName: x.name, is_state_enabled: x.spec.on }); });
+    if (/sys\.server_audits/i.test(s)) return w5Proj(s, st.audits[inst].map(function (x) { return row({ name: x.name, type_desc: x.type, on_failure_desc: x.onFailure, is_state_enabled: x.on }); }));
+    if (/sys\.database_permissions/i.test(s) && /guest/i.test(s)) {
+      var has = /^(master|tempdb|msdb)$/i.test(db) || (inst === 'def' && /^labapp$/i.test(db) && st.guest.labapp);
+      if (!has) return [];
+      var o = {}; if (/db_name\(\)/i.test(s)) o[(/db_name\(\)\s+as\s+\[?(\w+)/i.exec(s) || [])[1] || 'Column1'] = db; o.permission_name = 'CONNECT'; o.state_desc = 'GRANT'; o.grantee = 'guest';
+      return [row(o)];
+    }
+    if (/^revoke\s+connect\s+(from|to)\s+\[?guest\]?$/i.test(s)) {
+      if (/^(master|tempdb)$/i.test(db)) throw new PSError('Invoke-Sqlcmd : Cannot disable access to the guest user in master or tempdb.');
+      if (/^msdb$/i.test(db)) throw new PSError('Invoke-Sqlcmd : (The practice console stops here: SQL Server Agent and other features need guest in msdb. The STIG check leaves master, tempdb and msdb alone.)', 'unsupported');
+      if (inst === 'def' && /^labapp$/i.test(db)) st.guest.labapp = false;
+      return [];
+    }
+    var al = /^alter\s+login\s+\[?sa\]?\s+(disable|enable)$/i.exec(s);
+    if (al) { if (inst === 'tools') st.toolsSaOff = /disable/i.test(al[1]); else if (/enable/i.test(al[1])) throw new PSError('Invoke-Sqlcmd : (The practice console won\'t turn sa back on: the STIG wants it disabled.)', 'unsupported'); return []; }
+    if (/sys\.dm_exec_connections/i.test(s)) return w5Proj(s, [row({ session_id: 52, net_transport: 'TCP', auth_scheme: 'KERBEROS', encrypt_option: 'TRUE', client_net_address: '10.10.20.21' })]);
+    if (/sys\.dm_database_encryption_keys/i.test(s)) return [];
+    if (/sys\.dm_server_services/i.test(s)) {
+      var nm = inst === 'tools' ? ['SQL Server (TOOLS)', 'SQL Server Agent (TOOLS)'] : ['SQL Server (MSSQLSERVER)', 'SQL Server Agent (MSSQLSERVER)'];
+      return [row({ servicename: nm[0], startup_type_desc: 'Automatic', status_desc: 'Running', service_account: inst === 'tools' ? 'LAB\\svc-sqltools' : 'LAB\\svc-sql' }), row({ servicename: nm[1], startup_type_desc: 'Automatic', status_desc: 'Running', service_account: inst === 'tools' ? 'LAB\\svc-sqltools' : 'LAB\\svc-sqlagent' })];
+    }
+    return undefined;
+  };
+  function w5Split(q) { return q.split(/;|\s+(?=reconfigure\b)/i).map(function (x) { return x.trim(); }).filter(function (x) { return x && !/^go$/i.test(x); }); }
+  function w5ToolsLog(q) {
+    var lt = function (m) { return new Date(Date.now() - m * 60000); };
+    var rows = [[60 * 24 * 41, 'Server', 'Microsoft SQL Server 2019 (RTM-CU22) (KB5027702) - 15.0.4322.2 (X64)'], [60 * 24 * 41, 'Server', 'Server is listening on [ \'any\' <ipv4> 50433].'], [60 * 24 * 41, 'Server', 'SQL Server is now ready for client connections. This is an informational message; no user action is required.'],
+      [60 * 21, 'Backup', 'Database backed up. Database: OpsHistory, creation date(time): 2025/06/11(09:40:12), pages dumped: 81240.'], [60 * 17, 'spid61', 'Error: 547, Severity: 16, State: 0.'],
+      [60 * 17, 'spid61', 'The DELETE statement conflicted with the REFERENCE constraint "FK_Alerts_Checks". The conflict occurred in database "OpsHistory", table "dbo.Alerts", column \'CheckID\'.']];
+    var rl = /readerrorlog\s*\d*(?:\s*,\s*\d+)?(?:\s*,\s*n?'([^']*)')?(?:\s*,\s*n?'([^']*)')?/i.exec(q), s1 = rl && rl[1] ? rl[1].toLowerCase() : '', s2 = rl && rl[2] ? rl[2].toLowerCase() : '';
+    return rows.filter(function (e) { var t = e[2].toLowerCase(); return (!s1 || t.indexOf(s1) >= 0) && (!s2 || t.indexOf(s2) >= 0); }).reverse().map(function (e) { return row({ LogDate: lt(e[0]), ProcessInfo: e[1], Text: e[2] }); });
+  }
+  var _sqlcmdW5 = COMMANDS['invoke-sqlcmd'].impl;
+  COMMANDS['invoke-sqlcmd'].impl = function (b, input, ctx) {
+    var self = this, srv = toStr(b.get('ServerInstance') || '') || curHost(this), verbose = b.sw('Verbose');
+    var sm = /^([^\\,]+)(?:\\([^,]+))?(?:,\s*(\d+))?$/.exec(srv.trim()), host = sm ? sm[1].toLowerCase().split('.')[0] : '', inst = sm && sm[2] ? sm[2].toUpperCase() : '', port = sm ? sm[3] : null;
+    var isSql01 = host === 'lab-sql01';
+    if (!isSql01 || !sm) return _sqlcmdW5.call(this, b, input, ctx);
+    var say = function (t) { if (verbose) self.emitText('VERBOSE: ' + t, 'warn'); };
+    var qtext = b.has('Query') ? toStr(b.get('Query', 0)) : (b.pos.length ? toStr(b.get('', 0)) : '');
+    if (!qtext && b.has('InputFile')) { var f0 = this.node(b.get('InputFile')); if (f0) qtext = f0.content; }
+    var q = qtext.replace(/--[^\r\n]*/g, ' ').replace(/\s+/g, ' ').trim(), ql = q.toLowerCase(), db = toStr(b.get('Database') || 'master'), st = this.sql5();
+    var tools = port === '50433' || (inst === 'TOOLS' && port);
+    if (!tools && inst && inst !== 'MSSQLSERVER') {
+      throw new PSError('Invoke-Sqlcmd : A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: SQL Network Interfaces, error: 26 - Error Locating Server/Instance Specified)' +
+        (inst === 'TOOLS' ? ' (SQL Browser is disabled on LAB-SQL01, so clients can\'t look up the TOOLS instance\'s port. Connect with the port: LAB-SQL01,50433.)' : ''));
+    }
+    if (port && !tools && port !== '1433') throw new PSError('Invoke-Sqlcmd : A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. (provider: TCP Provider, error: 0 - No connection could be made because the target machine actively refused it.) (Nothing listens on port ' + port + ' on LAB-SQL01.)');
+    if (tools) {
+      // ---- LAB-SQL01\TOOLS: SQL Server 2019, on a fixed port ----
+      var tdbs = [['master', 'ONLINE', 'SIMPLE'], ['tempdb', 'ONLINE', 'SIMPLE'], ['model', 'ONLINE', 'FULL'], ['msdb', 'ONLINE', 'SIMPLE'], ['OpsHistory', 'ONLINE', 'FULL'], ['OpsStage', 'ONLINE', 'SIMPLE']];
+      if (!tdbs.some(function (d) { return d[0].toLowerCase() === db.toLowerCase(); })) throw new PSError('Invoke-Sqlcmd : Cannot open database "' + db + '" requested by the login. The login failed.');
+      if (!q) throw new PSError('Invoke-Sqlcmd needs a -Query.');
+      var stmts = w5Split(q), out = [];
+      for (var i = 0; i < stmts.length; i++) {
+        var s = stmts[i], sl = s.toLowerCase(), r;
+        if (/@@version/.test(sl)) r = row({ Column1: W5_TOOLS_VER });
+        else if (/@@servername/.test(sl)) r = row({ Column1: 'LAB-SQL01\\TOOLS' });
+        else if (/^select 1\b/.test(sl)) r = row({ Column1: 1 });
+        else if (/serverproperty/.test(sl)) {
+          var props = { productversion: '15.0.4322.2', productlevel: 'RTM', productupdatelevel: 'CU22', productupdatereference: 'KB5027702', edition: 'Standard Edition (64-bit)', machinename: 'LAB-SQL01', servername: 'LAB-SQL01\\TOOLS', instancename: 'TOOLS', isclustered: 0, ishadrenabled: 0 };
+          var o = {}, re = /serverproperty\s*\(\s*n?'(\w+)'\s*\)(?:\s+as\s+\[?(\w+)\]?)?/gi, mm, k = 0;
+          while ((mm = re.exec(s))) { k++; o[mm[2] || ('Column' + k)] = props[mm[1].toLowerCase()] !== undefined ? props[mm[1].toLowerCase()] : null; }
+          r = row(o);
+        } else if (/from sys\.databases/.test(sl) && !/backupset/.test(sl)) r = tdbs.map(function (d) { return row({ name: d[0], state_desc: d[1], recovery_model_desc: d[2] }); });
+        else if (/backupset/.test(sl)) {
+          var bk = function (n, hours, log) { var f = new Date(Date.now() - hours * 3600000); f.setMinutes(10, 0, 0); return row({ DatabaseName: n, LastFull: f, LastLog: log === null ? null : new Date(Date.now() - log * 60000), HoursSinceFull: Math.round((Date.now() - f.getTime()) / 3600000) }); };
+          r = [bk('OpsHistory', 21, 20), bk('OpsStage', 21, null), bk('master', 21, null), bk('model', 21, null), bk('msdb', 21, null)];
+        } else if (/sysjobhistory|sysjobs/.test(sl)) {
+          var jt = new Date(Date.now() - 17 * 3600000); jt.setMinutes(0, 0, 0); var ok = new Date(Date.now() - 19 * 3600000); ok.setMinutes(0, 0, 0);
+          var jr = [row({ JobName: 'OpsHistory - Purge old rows', RunTime: jt, Status: 'Failed', Message: 'Executed as user: LAB\\svc-sqltools. The DELETE statement conflicted with the REFERENCE constraint "FK_Alerts_Checks". The conflict occurred in database "OpsHistory", table "dbo.Alerts", column \'CheckID\'. [SQLSTATE 23000] (Error 547). The step failed.' }),
+            row({ JobName: 'OpsHistory - Full backup', RunTime: ok, Status: 'Succeeded', Message: 'The job succeeded.' })];
+          r = /run_status\s*=\s*0|failed/i.test(s) ? jr.slice(0, 1) : jr;
+        } else if (/dm_os_volume_stats|xp_fixeddrives/.test(sl)) r = [row({ Drive: 'C:\\', TotalGB: 99.51, FreeGB: 58.31, PctFree: 58.6 }), row({ Drive: 'D:\\', TotalGB: 200.0, FreeGB: 44.0, PctFree: 22.0 }), row({ Drive: 'E:\\', TotalGB: 50.0, FreeGB: 31.2, PctFree: 62.4 })];
+        else if (/readerrorlog/.test(sl)) r = w5ToolsLog(s);
+        else if (/server_principals/.test(sl)) r = w5Proj(s, w5Filter(s, [['sa', 'SQL_LOGIN', st.toolsSaOff], ['LAB\\Lab Admins', 'WINDOWS_GROUP', false], ['LAB\\svc-sqltools', 'WINDOWS_LOGIN', false]].map(function (p) { return row({ name: p[0], type_desc: p[1], is_disabled: p[2] }); })));
+        else {
+          r = this.w5SqlStmt(s, 'tools', db, say);
+          if (r === undefined) throw new PSError('Invoke-Sqlcmd : On LAB-SQL01\\TOOLS the practice console answers version, databases, backups, jobs, disk space, the error log, logins, settings (sys.configurations, sp_configure), audits and services. Try this one on your lab SQL Server.', 'unsupported');
+        }
+        out = out.concat(toArr(r));
+      }
+      return out;
+    }
+    // ---- the default instance ----
+    if (!q) return _sqlcmdW5.call(this, b, input, ctx);
+    var isArch = /^labarchive$/i.test(db) || /labarchive|invoicelines/i.test(q);
+    var checkdb = /^dbcc checkdb\b/i.test(q);
+    if (checkdb) {
+      var cd = /checkdb\s*\(\s*\[?n?'?(\w+)/i.exec(q), cn = cd ? cd[1] : db, bad = /^labarchive$/i.test(cn) && !st.archFixed;
+      if (!this.sqlDbs().some(function (d) { return d[0].toLowerCase() === cn.toLowerCase(); })) throw new PSError("Invoke-Sqlcmd : Database '" + cn + "' does not exist. Make sure that the name is entered correctly.");
+      if (/repair_(allow_data_loss|rebuild|fast)/i.test(q)) throw new PSError('Invoke-Sqlcmd : Repair statement not processed. Database needs to be in single user mode. (Repairs are a last resort: restore from a good backup, or fix what CHECKDB names, first.)');
+      var rows5 = w5CheckdbRows(cn, bad), noinfo = /no_infomsgs/i.test(q);
+      if (/tableresults/i.test(q)) return noinfo ? rows5.filter(function (x) { return x.Level > 10 || (bad && x.Error !== 8990); }) : rows5;
+      if (!bad) return _sqlcmdW5.call(this, b, input, ctx);
+      say("DBCC results for 'LabArchive'.");
+      self.nonTerm('Invoke-Sqlcmd : ' + rows5[0].MessageText, ctxFor(b));
+      self.nonTerm('Invoke-Sqlcmd : ' + rows5[1].MessageText, ctxFor(b));
+      say(rows5[2].MessageText); say(rows5[3].MessageText); say(rows5[4].MessageText);
+      say('DBCC execution completed. If DBCC printed error messages, contact your system administrator.');
+      return [];
+    }
+    if (/suspect_pages/i.test(q)) {
+      if (/^delete\b/i.test(q)) { var n0 = st.suspect.length; if (/database_id\s*=\s*(\d+)/i.exec(q)) { var did = Number(/database_id\s*=\s*(\d+)/i.exec(q)[1]); st.suspect = st.suspect.filter(function (x) { return x.database_id !== did; }); } else st.suspect = []; say('(' + (n0 - st.suspect.length) + ' rows affected)'); return []; }
+      return st.suspect.map(function (x) { var o = { database_id: x.database_id }; if (/db_name/i.test(q)) o[(/db_name\s*\([^)]*\)\s+as\s+\[?(\w+)/i.exec(q) || [])[1] || 'DatabaseName'] = 'LabArchive'; o.file_id = x.file_id; o.page_id = x.page_id; o.event_type = x.event_type; o.error_count = x.error_count; o.last_update_date = x.last_update_date; return row(o); });
+    }
+    if (/object_name\s*\(\s*1977058079\s*\)/i.test(q)) { var on = {}; on[(/object_name\s*\([^)]*\)\s+as\s+\[?(\w+)/i.exec(q) || [])[1] || 'Column1'] = /^labarchive$/i.test(db) ? 'InvoiceLines' : null; return row(on); }
+    if (isArch && /sys\.indexes/i.test(q)) {
+      if (!/^labarchive$/i.test(db)) throw new PSError("Invoke-Sqlcmd : Invalid object name 'dbo.InvoiceLines'. (It's in LabArchive: add -Database LabArchive.)");
+      return w5Proj(q, [[1, 'PK_InvoiceLines', 'CLUSTERED', false], [2, 'IX_InvoiceLines_InvoiceId', 'NONCLUSTERED', st.ixDisabled]].map(function (x) { return row({ TableName: 'InvoiceLines', index_id: x[0], name: x[1], type_desc: x[2], is_disabled: x[3] }); }));
+    }
+    var ai = /^alter index \[?(\w+)\]? on \[?(?:dbo\]?\.\[?)?(\w+)\]? (disable|rebuild)/i.exec(q);
+    if (ai && /invoicelines/i.test(ai[2])) {
+      if (!/^labarchive$/i.test(db)) throw new PSError("Invoke-Sqlcmd : Cannot find the object \"" + ai[2] + "\" because it does not exist or you do not have permissions. (It's in LabArchive: add -Database LabArchive.)");
+      if (/^pk_invoicelines$/i.test(ai[1])) throw new PSError('Invoke-Sqlcmd : (The damage is in index ID 2, IX_InvoiceLines_InvoiceId. Leave the clustered index, which holds the table\'s data, alone.)', 'unsupported');
+      if (!/^ix_invoicelines_invoiceid$/i.test(ai[1])) throw new PSError("Invoke-Sqlcmd : Cannot find index '" + ai[1] + "' on table 'dbo.InvoiceLines'.");
+      if (/disable/i.test(ai[3])) { st.ixDisabled = true; say("Warning: Index 'IX_InvoiceLines_InvoiceId' on table 'InvoiceLines' was disabled."); return []; }
+      if (!st.ixDisabled && !st.archFixed) {
+        st.suspect[0] && (st.suspect[0].error_count++, st.suspect[0].last_update_date = new Date());
+        throw new PSError("Invoke-Sqlcmd : SQL Server detected a logical consistency-based I/O error: incorrect checksum (expected: 0x4a3f12c9; actual: 0x4a3f52c9). It occurred during a read of page (1:4520) in database ID 7 at offset 0x00000002350000 in file 'D:\\SQLData\\LabArchive.mdf'. Additional messages in the SQL Server error log or system event log may provide more detail. This is a severe error condition that threatens database integrity and must be corrected immediately. Complete a full database consistency check (DBCC CHECKDB). (A rebuild reads the old, damaged index. Disable it first, so the rebuild reads the table instead.)");
+      }
+      st.ixDisabled = false; st.archFixed = true; return [];
+    }
+    if (/readerrorlog/i.test(q)) {
+      var res = toArr(_sqlcmdW5.call(this, b, input, ctx)), rl = /readerrorlog\s*(\d+)?(?:\s*,\s*(\d+))?(?:\s*,\s*n?'([^']*)')?(?:\s*,\s*n?'([^']*)')?/i.exec(q);
+      if (rl && Number(rl[1] || 0) === 0 && Number(rl[2] || 1) === 1) {
+        var s1 = (rl[3] || '').toLowerCase(), s2 = (rl[4] || '').toLowerCase(), mine = [];
+        var msg824 = "SQL Server detected a logical consistency-based I/O error: incorrect checksum (expected: 0x4a3f12c9; actual: 0x4a3f52c9). It occurred during a read of page (1:4520) in database ID 7 at offset 0x00000002350000 in file 'D:\\SQLData\\LabArchive.mdf'. Additional messages in the SQL Server error log or system event log may provide more detail. This is a severe error condition that threatens database integrity and must be corrected immediately. Complete a full database consistency check (DBCC CHECKDB).";
+        [st.firstError, new Date(st.firstError.getTime() + 41 * 60000)].forEach(function (d) { mine.push(row({ LogDate: d, ProcessInfo: 'spid88', Text: 'Error: 824, Severity: 24, State: 2.' }), row({ LogDate: d, ProcessInfo: 'spid88', Text: msg824 })); });
+        mine = mine.filter(function (r) { var t = r.Text.toLowerCase(); return (!s1 || t.indexOf(s1) >= 0) && (!s2 || t.indexOf(s2) >= 0); });
+        res = res.concat(mine).sort(function (a, c) { return a.LogDate - c.LogDate; });
+      }
+      return res;
+    }
+    if (/backupset/i.test(q) && !/backupmediafamily/i.test(q)) {
+      var rr = _sqlcmdW5.call(this, b, input, ctx);
+      if (isArr(rr) && rr.length && rr[0].DatabaseName !== undefined && rr[0].HoursSinceFull !== undefined && !rr.some(function (x) { return /^labarchive$/i.test(x.DatabaseName); })) {
+        var af = new Date(Date.now() - 20 * 3600000); af.setMinutes(30, 0, 0); rr.push(row({ DatabaseName: 'LabArchive', LastFull: af, LastLog: null, HoursSinceFull: Math.round((Date.now() - af.getTime()) / 3600000) }));
+      }
+      return rr;
+    }
+    // ---- copying the lost open orders back from a restored copy ----
+    var cp = /^update\b.*\bset\b.*status.*\bfrom\b.*orders.*\bjoin\s+\[?(\w+)\]?\.(?:\[?dbo\]?)?\.\[?orders\]?/i.exec(q) || /^insert\s+into\s+(?:\[?labapp\]?\.)?\[?dbo\]?\.\[?orders\]?.*\bfrom\s+\[?(\w+)\]?\.(?:\[?dbo\]?)?\.\[?orders\]?/i.exec(q);
+    if (cp) {
+      var target = (/^update\s+(\w+)/i.exec(q) || [])[1], tdb = /labapp\.(?:\[?dbo\]?)?\.\[?orders\]?/i.test(q.replace(new RegExp(cp[1] + '\\.', 'ig'), '')) ? 'LabApp' : db;
+      if (!/^labapp$/i.test(tdb)) throw new PSError('Invoke-Sqlcmd : (Copy the orders into LabApp: run this with -Database LabApp, or name LabApp.dbo.Orders.)', 'unsupported');
+      var s3 = this.sql3(), src = s3.restores[cp[1].toLowerCase()];
+      if (!src) throw new PSError("Invoke-Sqlcmd : Invalid object name '" + cp[1] + ".dbo.Orders'. (Restore a copy of LabApp first, like LabApp_Restore, stopped before the mistake.)");
+      if (src.state !== 'ONLINE') throw new PSError("Invoke-Sqlcmd : Database '" + cp[1] + "' cannot be opened. It is in the middle of a restore.");
+      if (s3.blocker) throw new PSError("Invoke-Sqlcmd : The transaction log for database 'LabApp' is full due to 'ACTIVE_TRANSACTION'. (Fix what's holding the log first.)");
+      var n = src.asOf.getTime() < s3.mistake.getTime() ? 312 : 0, upd = /^update/i.test(q);
+      if (upd) {
+        say('(0 rows affected)');
+        self.emitText('(0 rows: the cleanup deleted the open orders, so there is nothing in LabApp to update. Copy the missing rows across with INSERT ... SELECT ... WHERE NOT EXISTS.)', 'note');
+        return [];
+      }
+      if (!/not exists|left join|not in/i.test(q) && st.copied) throw new PSError("Invoke-Sqlcmd : Violation of PRIMARY KEY constraint 'PK_Orders'. Cannot insert duplicate key in object 'dbo.Orders'. The duplicate key value is (48120). The statement has been terminated.");
+      if (st.copied) n = 0;
+      if (n) st.copied = true;
+      say('(' + n + ' rows affected)');
+      if (!n && !st.copied) self.emitText('(0 rows: the restored copy has no open orders either. Was it stopped before the mistake?)', 'note');
+      return [];
+    }
+    if (st.copied && /orders/i.test(q) && /count\(\*\)/i.test(q) && (/^labapp$/i.test(db) || /labapp\.(dbo)?\.orders/i.test(q))) {
+      var oo = {}, ac = /\bas\s+\[?(\w+)\]?/i.exec(q); oo[ac ? ac[1] : 'Column1'] = /status\s*=\s*n?'open'/i.test(q) ? 312 : 1250; return row(oo);
+    }
+    var stmts2 = w5Split(q), first = this.w5SqlStmt(stmts2[0], 'def', db, say);
+    if (first !== undefined) {
+      var all = toArr(first);
+      for (var j = 1; j < stmts2.length; j++) { var rj = this.w5SqlStmt(stmts2[j], 'def', db, say); if (rj === undefined) throw new PSError('Invoke-Sqlcmd : Run that statement on its own.', 'unsupported'); all = all.concat(toArr(rj)); }
+      // A quick connection check through the normal path, so the usual login rules apply.
+      var bc = Object.create(b); bc.get = function (nn, p) { return /^query$/i.test(nn) ? 'SELECT 1' : b.get(nn, p); }; bc.has = function (nn) { return /^query$/i.test(nn) ? true : b.has(nn); };
+      _sqlcmdW5.call(this, bc, input, ctx);
+      return all;
+    }
+    return _sqlcmdW5.call(this, b, input, ctx);
+  };
+  // Files for the SQL lessons.
+  var _makeFsW5s = makeFs;
+  makeFs = function () {
+    var fs = _makeFsW5s();
+    function dir(p, age) { if (!fs[p.toLowerCase()]) fs[p.toLowerCase()] = { type: 'dir', path: p, mtime: daysAgo(age || 10, 9), ctime: daysAgo(300, 9) }; }
+    function file(p, content, age) { var d = daysAgo(age === undefined ? 1 : age, 11); fs[p.toLowerCase()] = { type: 'file', path: p, content: content || '', mtime: d, ctime: d }; }
+    dir('C:\\Lab\\SQL', 2); dir('C:\\Lab\\Notes', 2); dir('C:\\ProgramData\\LabApp', 30); dir('C:\\ProgramData\\LabApp\\Logs', 30);
+    file('C:\\Lab\\SQL\\approved-builds.csv', ['Product,Major,ApprovedBuild,ApprovedOn,Notes', 'SQL Server 2022,16,16.0.4165.4,2026-12-01,Lab example: the build the team tested and approved this quarter', 'SQL Server 2019,15,15.0.4415.2,2026-12-01,Lab example: the build the team tested and approved this quarter'].join('\r\n') + '\r\n', 19);
+    file('C:\\Lab\\SQL\\instances.csv', ['Name,Connect,Owner,Notes', 'LAB-SQL01,LAB-SQL01,DBA team,LabApp and LabReports', 'LAB-SQL01\\TOOLS,"LAB-SQL01,50433",DBA team,Monitoring history (fixed port; SQL Browser is off)', 'LAB-SQL02,LAB-SQL02,DBA team,Old reporting server'].join('\r\n') + '\r\n', 60);
+    var now = new Date(), mistake = new Date(now.getTime() - 3 * 3600000 - 7 * 60000), hm = function (d) { return fmtDate(d, 'h:mm tt'); };
+    file('C:\\Lab\\Notes\\INC-order-screens.txt', ['Incident: LabApp order screens time out', '', 'Reported by: the LabApp team (app owner: Priya Shah), 20 minutes ago', '',
+      'Users on both web servers say the order screens hang and then show "The request timed out". Some screens work, some don\'t.', 'They also say the Open Orders list has been empty since about ' + hm(mistake) + ', and wonder if it\'s related.', '',
+      'Ask: find the cause, fix it, get anything lost back, and tell Priya when to test.', 'Changes on LAB-SQL01 need an OK from Dana Ortiz (DBA lead) in this ticket first.'].join('\r\n') + '\r\n', 0);
+    fs['c:\\lab\\notes\\inc-order-screens.txt'].mtime = fs['c:\\lab\\notes\\inc-order-screens.txt'].ctime = new Date(now.getTime() - 20 * 60000);
+    var t = function (mins) { return fmtDate(new Date(now.getTime() - mins * 60000), 'yyyy-MM-dd HH:mm:ss'); };
+    file('C:\\ProgramData\\LabApp\\Logs\\LabApp-' + fmtDate(now, 'yyyyMMdd') + '.log', [
+      t(215) + ' INFO  OpenOrders: query returned 312 rows', t(196) + ' INFO  OpenOrders: query returned 312 rows',
+      t(186) + ' INFO  OpenOrders: query returned 0 rows', t(160) + ' INFO  OpenOrders: query returned 0 rows',
+      t(52) + ' ERROR CustomersController: System.Data.SqlClient.SqlException (0x80131904): Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding. ---> The wait operation timed out',
+      t(41) + " ERROR OrdersController: System.Data.SqlClient.SqlException (0x80131904): The transaction log for database 'LabApp' is full due to 'ACTIVE_TRANSACTION'.",
+      t(30) + ' ERROR CustomersController: System.Data.SqlClient.SqlException (0x80131904): Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.',
+      t(12) + ' INFO  OpenOrders: query returned 0 rows'].sort().join('\r\n') + '\r\n', 0);
+    return fs;
+  };
   var PSSim = {
     createSession: function (opts) { return new Session(opts); },
     parseCheck: function (code) {

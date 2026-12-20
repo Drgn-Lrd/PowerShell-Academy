@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 11: Failed Request Tracing and deeper troubleshooting · PowerShell Academy</title>
+<meta name="description" content="Day 11: Failed Request Tracing and deeper troubleshooting">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-11.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>IIS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>How IIS handles a request</a></li><li><a href="day-02.html"><span class="day">2</span>applicationHost.config and web.config, in depth</a></li><li><a href="day-03.html"><span class="day">3</span>App pools: identity, recycling and health</a></li><li><a href="day-04.html"><span class="day">4</span>Bindings, host names and SNI at scale</a></li><li><a href="day-05.html"><span class="day">5</span>HTTPS done properly</a></li><li><a href="day-06.html"><span class="day">6</span>Authentication and authorization</a></li><li><a href="day-07.html"><span class="day">7</span>Hardening IIS</a></li><li><a href="day-08.html"><span class="day">8</span>URL Rewrite and ARR</a></li><li><a href="day-09.html"><span class="day">9</span>Deploying sites to many servers</a></li><li><a href="day-10.html"><span class="day">10</span>Logging and log analysis</a></li><li><a href="day-11.html" class="current" aria-current="page"><span class="day">11</span>Failed Request Tracing and deeper troubleshooting</a></li><li><a href="day-12.html"><span class="day">12</span>Performance</a></li><li><a href="day-13.html"><span class="day">13</span>Backup, restore and rebuild</a></li><li><a href="day-14.html"><span class="day">14</span>IIS configuration as code</a></li><li><a href="day-15.html"><span class="day">15</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">IIS</a> &rsaquo; Day 11</div>
+<h1 id="day-11-failed-request-tracing-and-deeper-troubleshooting">Day 11: Failed Request Tracing and deeper troubleshooting</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-11.html">Start the Day 11 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> capture a Failed Request Trace for an error the logs can't explain, read it to find the module that failed, use the Windows events IIS and ASP.NET write, and know when (and how safely) to ask for a memory dump.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 35 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="when-the-log-isnt-enough">When the log isn't enough</h3>
+<p>The IIS log (Day 10) says a request got <code>500 0 0</code>. It doesn't say why. The detailed error page says more, but only to someone browsing on the server itself (<code>errorMode="DetailedLocalOnly"</code>, Day 7), and many errors never get that far. <strong>Failed Request Tracing</strong> (FREB, from its old name) records every step one request takes through IIS: each module, each notification, every header and status change, with timings. When a rule matches, IIS writes the whole story to an XML file.</p>
+<h3 id="two-switches-then-a-rule">Two switches, then a rule</h3>
+<ol>
+<li><strong>The feature:</strong> the Tracing role service (<code>Web-Http-Tracing</code>). Check it with <code>Get-WindowsFeature</code>.</li>
+<li><strong>The site's switch:</strong> <code>traceFailedRequestsLogging</code> on the site in applicationHost.config: <code>enabled</code>, the <code>directory</code> (default <code>%SystemDrive%\inetpub\logs\FailedReqLogFiles</code>), and <code>maxLogFiles</code> (default 50, the oldest are deleted).</li>
+<li><strong>A rule:</strong> under <code>system.webServer/tracing/traceFailedRequests</code> for the site. A rule has a <strong>path</strong> (<code>*</code>, <code>*.aspx</code>, <code>report.aspx</code>), what counts as failed (<strong>status codes</strong> like <code>500-599</code> or <code>401.3</code>, and/or <strong>time taken</strong> like <code>00:00:10</code> for slow requests), and which <strong>providers and areas</strong> to trace (WWW Server, ASP.NET, ISAPI Extension, at a verbosity).</li>
+</ol>
+<p>Nothing is written until all three are in place and a request matches the rule.</p>
+<h3 id="reading-a-trace">Reading a trace</h3>
+<p>Traces land in <code>...\FailedReqLogFiles\W3SVC&lt;site ID&gt;\fr000001.xml</code>, one file per failed request. On the server, opening one in a browser uses <code>freb.xsl</code> to show a readable page. From PowerShell, read it as XML: <code>failedRequest</code> holds the URL, status and time taken, and each <code>Event</code> has an <code>Opcode</code> (what happened) and <code>Data</code> items (the details).</p>
+<p>The event that matters most is <strong><code>MODULE_SET_RESPONSE_ERROR_STATUS</code></strong>. Its data says:</p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ModuleName</code></td>
+<td>Which module set the error: IIS's own (<code>IIS Web Core</code>, <code>StaticFileModule</code>, <code>UrlRewriteModule</code>) or the app's</td>
+</tr>
+<tr>
+<td><code>Notification</code></td>
+<td>Which stage of the pipeline it was in</td>
+</tr>
+<tr>
+<td><code>HttpStatus</code>, <code>HttpSubStatus</code></td>
+<td>The status it set (<code>500.19</code>, <code>401.3</code>)</td>
+</tr>
+<tr>
+<td><code>ErrorCode</code></td>
+<td>The Windows error behind it, like <code>0x80070005</code> (access denied)</td>
+</tr>
+<tr>
+<td><code>ConfigExceptionInfo</code></td>
+<td>For configuration errors: the file, the line and the problem</td>
+</tr>
+</tbody>
+</table>
+<p>The pipeline stages, in order: <code>BEGIN_REQUEST</code>, <code>AUTHENTICATE_REQUEST</code>, <code>AUTHORIZE_REQUEST</code>, <code>RESOLVE_REQUEST_CACHE</code>, <code>MAP_REQUEST_HANDLER</code>, <code>EXECUTE_REQUEST_HANDLER</code>, <code>LOG_REQUEST</code>, <code>END_REQUEST</code>. A failure in <code>AUTHENTICATE_REQUEST</code> is a login problem; in <code>EXECUTE_REQUEST_HANDLER</code> it's the page or handler itself; in <code>BEGIN_REQUEST</code> it's often configuration or a module the app added.</p>
+<h3 id="the-events-iis-and-aspnet-write">The events IIS and ASP.NET write</h3>
+<table>
+<thead>
+<tr>
+<th>Log</th>
+<th>Source and ID</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>WAS 5002</td>
+<td>An app pool was disabled after too many worker crashes (rapid-fail protection, Day 3)</td>
+</tr>
+<tr>
+<td>System</td>
+<td>WAS 5011, 5009</td>
+<td>A worker process stopped talking to WAS, or ended unexpectedly</td>
+</tr>
+<tr>
+<td>System</td>
+<td>WAS 5021, 5059</td>
+<td>An app pool's identity is wrong or its password expired</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>ASP.NET 4.0.30319.0, 1309</td>
+<td>An unhandled exception in an ASP.NET app: the exception type, message and stack</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>Application Error 1000, Windows Error Reporting 1001</td>
+<td>A process crashed (look for <code>w3wp.exe</code>)</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>.NET Runtime 1026</td>
+<td>A .NET process ended because of an unhandled exception</td>
+</tr>
+</tbody>
+</table>
+<p>The trace says <em>where</em> a request failed; the Application log often says <em>why</em> in the app's own words. Read both.</p>
+<h3 id="worker-process-dumps">Worker process dumps</h3>
+<p>When <code>w3wp.exe</code> crashes or hangs, the app team or vendor may ask for a <strong>memory dump</strong>: a snapshot of the process's memory to debug later. Know three things:</p>
+<ul>
+<li><strong>When:</strong> repeated crashes (WAS 5011, Application Error 1000 on <code>w3wp.exe</code>) or hangs (requests stuck, CPU flat or pegged) that the logs and traces can't explain.</li>
+<li><strong>How:</strong> with an approved tool, usually ProcDump or the Debug Diagnostic Tool, set to catch the crash or take a dump during the hang. Your team's procedure says which.</li>
+<li><strong>Care:</strong> a dump holds everything in the process's memory: connection strings, tokens, users' data. It's sensitive data. Store it where your policy says, send it only through approved channels, and delete it when the case closes.</li>
+</ul>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="c"># On the server, with ProcDump from the approved tools share: a full dump of the LabApp pool's worker when it crashes</span>
+<span class="n">procdump</span><span class="p">.</span><span class="n">exe</span> <span class="n">-accepteula</span> <span class="n">-ma</span> <span class="n">-e</span> <span class="n">-w</span> <span class="n">w3wp</span><span class="p">.</span><span class="n">exe</span> <span class="n">D</span><span class="p">:\</span><span class="n">Dumps</span>
+</code></pre></div>
+<h3 id="turn-it-off-afterwards">Turn it off afterwards</h3>
+<p>Tracing costs CPU and disk on every request it checks, and traces hold full URLs, query strings and headers. Turn the site's switch off when you have what you need, and remove the trace files under the same rules as logs.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Capturing a trace for a 500:</p>
+<ul>
+<li><strong>Click:</strong> IIS Manager &gt; the site &gt; <strong>Failed Request Tracing Rules</strong> &gt; <strong>Add</strong>, then <strong>Actions</strong> &gt; <strong>Edit Site Tracing</strong> &gt; <strong>Enable</strong>.</li>
+<li><strong>Command:</strong> <code>Set-WebConfigurationProperty</code> for the site's switch and <code>Add-WebConfigurationProperty</code> for the rule, on one server.</li>
+<li><strong>At scale:</strong> turn the same rule on for every server behind the load balancer, then today's example script reads the newest trace on each and lists the failing module side by side.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For an error you traced: the URL, the servers, the rule you added (path, status codes) and when you turned it off, the trace file names, the failing module and stage from the trace, the event log entry, the cause and the fix, and a request after the fix.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Behind a load balancer, a failing request may only fail on one server. Trace on every server by name, and say which ones failed and which didn't.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Reading <code>fr*.xml</code> files by hand is slow on more than one server. A few lines of PowerShell pull the failing event out of each trace and show every server in one table.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Traces and dumps hold URLs, headers, cookies and memory contents. Turn tracing off when you're done, keep the files only as long as your log policy allows, and never copy a dump outside the approved locations.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The legacy report page on the Default Web Site fails, and the client only sees a generic 500:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">try</span> <span class="p">{</span> <span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">/</span><span class="n">legacy</span><span class="p">/</span><span class="n">report</span><span class="p">.</span><span class="n">aspx</span> <span class="n">-UseBasicParsing</span> <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span> <span class="p">}</span>
+<span class="nb">Get-WindowsFeature</span> <span class="n">-Name</span> <span class="n">Web-Http-Tracing</span>
+</code></pre></div>
+<p>Turn on tracing for the site, with a rule for 500 to 599 on <code>.aspx</code> pages:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$site</span> <span class="p">=</span> <span class="s1">'Default Web Site'</span>
+<span class="nb">Set-WebConfigurationProperty</span> <span class="n">-PSPath</span> <span class="n">MACHINE</span><span class="p">/</span><span class="n">WEBROOT</span><span class="p">/</span><span class="n">APPHOST</span> <span class="n">-Filter</span> <span class="s2">"system.applicationHost/sites/site[@name='$site']/traceFailedRequestsLogging"</span> <span class="n">-Name</span> <span class="n">enabled</span> <span class="n">-Value</span> <span class="n">True</span>
+<span class="nb">Add-WebConfigurationProperty</span> <span class="n">-PSPath</span> <span class="n">MACHINE</span><span class="p">/</span><span class="n">WEBROOT</span><span class="p">/</span><span class="n">APPHOST</span> <span class="n">-Location</span> <span class="nv">$site</span> <span class="n">-Filter</span> <span class="n">system</span><span class="p">.</span><span class="n">webServer</span><span class="p">/</span><span class="n">tracing</span><span class="p">/</span><span class="n">traceFailedRequests</span> <span class="n">-Name</span> <span class="s1">'.'</span> <span class="n">-Value</span> <span class="p">@{</span> <span class="n">path</span> <span class="p">=</span> <span class="s1">'*.aspx'</span> <span class="p">}</span>
+<span class="nb">Add-WebConfigurationProperty</span> <span class="n">-PSPath</span> <span class="n">MACHINE</span><span class="p">/</span><span class="n">WEBROOT</span><span class="p">/</span><span class="n">APPHOST</span> <span class="n">-Location</span> <span class="nv">$site</span> <span class="n">-Filter</span> <span class="s2">"system.webServer/tracing/traceFailedRequests/add[@path='*.aspx']/traceAreas"</span> <span class="n">-Name</span> <span class="s1">'.'</span> <span class="n">-Value</span> <span class="p">@{</span> <span class="n">provider</span> <span class="p">=</span> <span class="s1">'WWW Server'</span><span class="p">;</span> <span class="n">areas</span> <span class="p">=</span> <span class="s1">'Authentication,Security,Filter,StaticFile,Compression,Cache,RequestNotifications,Module,Rewrite'</span><span class="p">;</span> <span class="n">verbosity</span> <span class="p">=</span> <span class="s1">'Verbose'</span> <span class="p">}</span>
+<span class="nb">Set-WebConfigurationProperty</span> <span class="n">-PSPath</span> <span class="n">MACHINE</span><span class="p">/</span><span class="n">WEBROOT</span><span class="p">/</span><span class="n">APPHOST</span> <span class="n">-Location</span> <span class="nv">$site</span> <span class="n">-Filter</span> <span class="s2">"system.webServer/tracing/traceFailedRequests/add[@path='*.aspx']/failureDefinitions"</span> <span class="n">-Name</span> <span class="n">statusCodes</span> <span class="n">-Value</span> <span class="s1">'500-599'</span>
+</code></pre></div>
+<p>Request the page again, then find and read the newest trace:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">try</span> <span class="p">{</span> <span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">/</span><span class="n">legacy</span><span class="p">/</span><span class="n">report</span><span class="p">.</span><span class="n">aspx</span> <span class="n">-UseBasicParsing</span> <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span> <span class="p">}</span>
+<span class="nv">$file</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">logs</span><span class="p">\</span><span class="n">FailedReqLogFiles</span><span class="p">\</span><span class="n">W3SVC1</span> <span class="n">-Filter</span> <span class="s1">'fr*.xml'</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">LastWriteTime</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Last</span> <span class="n">1</span>
+<span class="no">[xml]</span><span class="nv">$trace</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span>
+<span class="nv">$trace</span><span class="p">.</span><span class="n">failedRequest</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">url</span><span class="p">,</span> <span class="n">statusCode</span><span class="p">,</span> <span class="n">timeTaken</span>
+<span class="nv">$trace</span><span class="p">.</span><span class="n">failedRequest</span><span class="p">.</span><span class="n">Event</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">RenderingInfo</span><span class="p">.</span><span class="n">Opcode</span> <span class="p">}</span>
+</code></pre></div>
+<p>The event that set the error:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$fail</span> <span class="p">=</span> <span class="nv">$trace</span><span class="p">.</span><span class="n">failedRequest</span><span class="p">.</span><span class="n">Event</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">RenderingInfo</span><span class="p">.</span><span class="n">Opcode</span> <span class="o">-eq</span> <span class="s1">'MODULE_SET_RESPONSE_ERROR_STATUS'</span> <span class="p">}</span>
+<span class="nv">$fail</span><span class="p">.</span><span class="n">EventData</span><span class="p">.</span><span class="n">Data</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="s1">'{0,-20} {1}'</span> <span class="o">-f</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Name</span><span class="p">,</span> <span class="nv">$_</span><span class="p">.</span><span class="s1">'#text'</span> <span class="p">}</span>
+</code></pre></div>
+<p>The module isn't one of IIS's. Who added it, and what does the app say went wrong?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">wwwroot</span><span class="p">\</span><span class="n">legacy</span><span class="p">\</span><span class="n">web</span><span class="p">.</span><span class="n">config</span>
+<span class="p">(</span><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'Application'</span><span class="p">;</span> <span class="n">Id</span> <span class="p">=</span> <span class="n">1309</span> <span class="p">}</span> <span class="n">-MaxEvents</span> <span class="n">1</span><span class="p">).</span><span class="n">Message</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    IIS Day 11 example: the newest Failed Request Traces from every web server, side by side.</span>
+
+<span class="cm">    For each server, reads the newest trace files for a site and pulls out the</span>
+<span class="cm">    URL, status, time taken, and the module, stage and error code from the</span>
+<span class="cm">    event that set the error.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">),</span>
+    <span class="no">[int]</span><span class="nv">$SiteId</span> <span class="p">=</span> <span class="n">1</span><span class="p">,</span>
+    <span class="no">[int]</span><span class="nv">$Newest</span> <span class="p">=</span> <span class="n">1</span>
+<span class="p">)</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$folder</span> <span class="p">=</span> <span class="s2">"\\$server\C$\inetpub\logs\FailedReqLogFiles\W3SVC$SiteId"</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$folder</span><span class="p">))</span> <span class="p">{</span>
+        <span class="nb">Write-Warning</span> <span class="s2">"$server : no traces for site $SiteId (is tracing on, and has a request matched a rule?)"</span>
+        <span class="k">continue</span>
+    <span class="p">}</span>
+    <span class="nv">$files</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$folder</span> <span class="n">-Filter</span> <span class="s1">'fr*.xml'</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">LastWriteTime</span> <span class="n">-Descending</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="nv">$Newest</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$file</span> <span class="k">in</span> <span class="nv">$files</span><span class="p">)</span> <span class="p">{</span>
+        <span class="no">[xml]</span><span class="nv">$trace</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span>
+        <span class="nv">$fail</span> <span class="p">=</span> <span class="nv">$trace</span><span class="p">.</span><span class="n">failedRequest</span><span class="p">.</span><span class="n">Event</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">RenderingInfo</span><span class="p">.</span><span class="n">Opcode</span> <span class="o">-eq</span> <span class="s1">'MODULE_SET_RESPONSE_ERROR_STATUS'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span>
+        <span class="nv">$data</span> <span class="p">=</span> <span class="p">@{}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$fail</span><span class="p">)</span> <span class="p">{</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$d</span> <span class="k">in</span> <span class="nv">$fail</span><span class="p">.</span><span class="n">EventData</span><span class="p">.</span><span class="n">Data</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$data</span><span class="p">[</span><span class="nv">$d</span><span class="p">.</span><span class="n">Name</span><span class="p">]</span> <span class="p">=</span> <span class="nv">$d</span><span class="p">.</span><span class="s1">'#text'</span> <span class="p">}</span> <span class="p">}</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Server</span>       <span class="p">=</span> <span class="nv">$server</span>
+            <span class="n">Trace</span>        <span class="p">=</span> <span class="nv">$file</span><span class="p">.</span><span class="n">Name</span>
+            <span class="n">Written</span>      <span class="p">=</span> <span class="nv">$file</span><span class="p">.</span><span class="n">LastWriteTime</span>
+            <span class="n">Url</span>          <span class="p">=</span> <span class="nv">$trace</span><span class="p">.</span><span class="n">failedRequest</span><span class="p">.</span><span class="n">url</span>
+            <span class="n">Status</span>       <span class="p">=</span> <span class="nv">$trace</span><span class="p">.</span><span class="n">failedRequest</span><span class="p">.</span><span class="n">statusCode</span>
+            <span class="n">TimeTakenMs</span>  <span class="p">=</span> <span class="nv">$trace</span><span class="p">.</span><span class="n">failedRequest</span><span class="p">.</span><span class="n">timeTaken</span>
+            <span class="n">Module</span>       <span class="p">=</span> <span class="nv">$data</span><span class="p">[</span><span class="s1">'ModuleName'</span><span class="p">]</span>
+            <span class="n">Stage</span>        <span class="p">=</span> <span class="nv">$data</span><span class="p">[</span><span class="s1">'Notification'</span><span class="p">]</span>
+            <span class="n">ErrorCode</span>    <span class="p">=</span> <span class="nv">$data</span><span class="p">[</span><span class="s1">'ErrorCode'</span><span class="p">]</span>
+            <span class="n">ConfigError</span>  <span class="p">=</span> <span class="nv">$data</span><span class="p">[</span><span class="s1">'ConfigExceptionInfo'</span><span class="p">]</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-11.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Request <code>http://lab-web01/legacy/report.aspx</code>. What does the client get? What would the IIS log line show for it?</li>
+<li>Check that the Tracing feature is installed on LAB-WEB01 and LAB-WEB02.</li>
+<li>Turn on tracing for the Default Web Site, with a rule for 500 to 599 on <code>*.aspx</code>.</li>
+<li>Request the page again and find the trace file. How many events are in it?</li>
+<li>Read the failing event. Which module set the 500, and in which stage? Is it one of IIS's modules?</li>
+<li>Read the legacy folder's <code>web.config</code> and the newest Application log event 1309. What is the module trying to do, and why does it fail?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-11-Get-FailedRequestTrace.ps1</code>) for LAB-WEB01, site 1.</li>
+<li>The app team confirms the module needs <code>D:\LegacyAudit</code>. Create it on LAB-WEB01 and request the page again. (On a real server, also give the app pool's identity Modify rights on the folder, as in the note under Read.)</li>
+<li>Turn the site's tracing switch off again, and say why.</li>
+<li>Write the ticket note: the URL, the rule and trace, the module and stage, the event, the cause, the fix, the request after, and that LAB-WEB02 needs the same folder in the same change.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Which three things must be in place before IIS writes a trace?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The Tracing feature installed, the site's tracing switch on, and a rule that matches the request (path, and status code or time taken).</p>
+</details>
+</li>
+<li>
+<p>In a trace, which event tells you who set the error, and which two data items say where?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>MODULE_SET_RESPONSE_ERROR_STATUS. ModuleName says which module, and Notification says which stage of the pipeline.</p>
+</details>
+</li>
+<li>
+<p>The trace names an app's own module and the error code is 0x0. Where do you look next?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>At the Application log (ASP.NET event 1309 or the app's own log), which has the exception and message in the app's words.</p>
+</details>
+</li>
+<li>
+<p>Why are memory dumps handled as sensitive data?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>They hold everything in the process's memory, including connection strings, tokens and users' data.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/iis-admin/day-11-Get-FailedRequestTrace.ps1" download>Download this lesson&rsquo;s example script (day-11-Get-FailedRequestTrace.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-11-Get-FailedRequestTrace.ps1": "<#\n    IIS Day 11 example: the newest Failed Request Traces from every web server, side by side.\n\n    For each server, reads the newest trace files for a site and pulls out the\n    URL, status, time taken, and the module, stage and error code from the\n    event that set the error.\n#>\nparam(\n    [string[]]$ComputerName = @('LAB-WEB01', 'LAB-WEB02'),\n    [int]$SiteId = 1,\n    [int]$Newest = 1\n)\n\nforeach ($server in $ComputerName) {\n    $folder = \"\\\\$server\\C$\\inetpub\\logs\\FailedReqLogFiles\\W3SVC$SiteId\"\n    if (-not (Test-Path -Path $folder)) {\n        Write-Warning \"$server : no traces for site $SiteId (is tracing on, and has a request matched a rule?)\"\n        continue\n    }\n    $files = Get-ChildItem -Path $folder -Filter 'fr*.xml' | Sort-Object -Property LastWriteTime -Descending | Select-Object -First $Newest\n    foreach ($file in $files) {\n        [xml]$trace = Get-Content -Path $file.FullName\n        $fail = $trace.failedRequest.Event | Where-Object { $_.RenderingInfo.Opcode -eq 'MODULE_SET_RESPONSE_ERROR_STATUS' } | Select-Object -First 1\n        $data = @{}\n        if ($fail) { foreach ($d in $fail.EventData.Data) { $data[$d.Name] = $d.'#text' } }\n        [pscustomobject]@{\n            Server       = $server\n            Trace        = $file.Name\n            Written      = $file.LastWriteTime\n            Url          = $trace.failedRequest.url\n            Status       = $trace.failedRequest.statusCode\n            TimeTakenMs  = $trace.failedRequest.timeTaken\n            Module       = $data['ModuleName']\n            Stage        = $data['Notification']\n            ErrorCode    = $data['ErrorCode']\n            ConfigError  = $data['ConfigExceptionInfo']\n        }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-10.html"><small>&larr; Previous</small>Day 10: Logging and log analysis</a><a class="next" href="day-12.html"><small>Next &rarr;</small>Day 12: Performance</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

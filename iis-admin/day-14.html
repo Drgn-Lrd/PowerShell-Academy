@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 14: IIS configuration as code · PowerShell Academy</title>
+<meta name="description" content="Day 14: IIS configuration as code">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-14.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>IIS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>How IIS handles a request</a></li><li><a href="day-02.html"><span class="day">2</span>applicationHost.config and web.config, in depth</a></li><li><a href="day-03.html"><span class="day">3</span>App pools: identity, recycling and health</a></li><li><a href="day-04.html"><span class="day">4</span>Bindings, host names and SNI at scale</a></li><li><a href="day-05.html"><span class="day">5</span>HTTPS done properly</a></li><li><a href="day-06.html"><span class="day">6</span>Authentication and authorization</a></li><li><a href="day-07.html"><span class="day">7</span>Hardening IIS</a></li><li><a href="day-08.html"><span class="day">8</span>URL Rewrite and ARR</a></li><li><a href="day-09.html"><span class="day">9</span>Deploying sites to many servers</a></li><li><a href="day-10.html"><span class="day">10</span>Logging and log analysis</a></li><li><a href="day-11.html"><span class="day">11</span>Failed Request Tracing and deeper troubleshooting</a></li><li><a href="day-12.html"><span class="day">12</span>Performance</a></li><li><a href="day-13.html"><span class="day">13</span>Backup, restore and rebuild</a></li><li><a href="day-14.html" class="current" aria-current="page"><span class="day">14</span>IIS configuration as code</a></li><li><a href="day-15.html"><span class="day">15</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">IIS</a> &rsaquo; Day 14</div>
+<h1 id="day-14-iis-configuration-as-code">Day 14: IIS configuration as code</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-14.html">Start the Day 14 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> describe a site's pools, sites and bindings in a data file, apply that file to every server with a script that only changes what differs, and use the same script to report drift.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 35 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="drift">Drift</h3>
+<p>Two servers behind a load balancer are meant to be the same. Then someone raises one pool's idle timeout during an incident, a vendor adds a default document by hand, a rebuild misses a setting. Each change made sense at the time; together they're <strong>drift</strong>, and drift is why "it only fails on LAB-WEB02". Day 2 compared files by eye and Day 13 compared two servers. Today the servers are compared with what they <strong>should</strong> be.</p>
+<h3 id="the-data-file-says-what-the-script-says-how">The data file says what, the script says how</h3>
+<ul>
+<li>A <strong>data file</strong> (<code>.psd1</code>) holds the desired settings: which servers, which pools with which settings, which sites with which paths, pools and bindings. It's plain data: strings, numbers, arrays and hashtables, with comments for the why.</li>
+<li><code>Import-PowerShellDataFile</code> reads it <strong>without running anything in it</strong>, so a data file can't do harm the way a script can.</li>
+<li>An <strong>apply script</strong> reads the file and, on each server, compares every setting with what's there.</li>
+</ul>
+<p>The file goes into source control, or at least a controlled share, and changes to it go through a ticket like any other change. Nobody changes a server by hand any more; they change the file and run the script.</p>
+<h3 id="idempotent">Idempotent</h3>
+<p>An <strong>idempotent</strong> script can run any number of times and ends in the same state. It checks before it changes, changes only what differs, and says what it did:</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OK</code></td>
+<td>Already as the file says: nothing done</td>
+</tr>
+<tr>
+<td><code>CHANGED</code></td>
+<td>Was different: set to the file's value</td>
+</tr>
+<tr>
+<td><code>DRIFT</code></td>
+<td>Different, and the script was only reporting</td>
+</tr>
+<tr>
+<td><code>MISSING</code></td>
+<td>The pool or site doesn't exist</td>
+</tr>
+</tbody>
+</table>
+<p>Run it twice: the second run should say <code>OK</code> everywhere. If it doesn't, the script has a bug.</p>
+<h3 id="the-same-script-is-your-drift-report">The same script is your drift report</h3>
+<p>Run with <code>-ReportOnly</code> (or <code>-WhatIf</code>), the apply script changes nothing and lists every <code>DRIFT</code>. Schedule that weekly, or after any incident, and drift gets found by a report instead of by users.</p>
+<p>A drift report only knows about what's <strong>in the file</strong>. A setting the file doesn't mention (a default document someone added by hand, say) can drift without anyone noticing. When an incident turns up a setting that matters, add it to the file.</p>
+<h3 id="what-about-dsc">What about DSC?</h3>
+<p>PowerShell Desired State Configuration (DSC) does the same job with a framework around it, and there are DSC resources for IIS. It's worth knowing about, but it needs its own setup and skills. A data file and a plain script, like today's, gives you the same habits with the tools you already use, and moves to DSC easily later if your team chooses it.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Making two servers' app pools match:</p>
+<ul>
+<li><strong>Click:</strong> open each pool's <strong>Advanced Settings</strong> in IIS Manager on each server and compare by eye.</li>
+<li><strong>Command:</strong> <code>Get-ItemProperty</code> and <code>Set-ItemProperty</code> under <code>IIS:\AppPools</code> on one server.</li>
+<li><strong>At scale:</strong> one data file and today's example script, which applies it to every server the file names, or reports drift with <code>-ReportOnly</code>.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For a configuration change: the data file and the lines that changed, the <code>-ReportOnly</code> output before, the apply output (what changed on which server), and a <code>-ReportOnly</code> run after showing <code>OK</code> everywhere.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>The data file names its servers. When a server is added or retired, the file changes in the same ticket, so the script's list and the real farm never disagree.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A weekly <code>-ReportOnly</code> run that posts any <code>DRIFT</code> lines turns "it's different on one server" from a mystery into a report you already have.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Keep data files free of secrets (passwords, keys): they're read by people and stored in places scripts aren't. Pull secrets from the vault at run time instead. Review changes to the file as carefully as changes to a server, because the script will apply them everywhere.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The data file, read as data:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">IIS</span><span class="p">\</span><span class="n">LabApp</span><span class="p">.</span><span class="n">psd1</span>
+<span class="nv">$config</span> <span class="p">=</span> <span class="nb">Import-PowerShellDataFile</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">IIS</span><span class="p">\</span><span class="n">LabApp</span><span class="p">.</span><span class="n">psd1</span>
+<span class="nv">$config</span><span class="p">.</span><span class="n">Servers</span>
+<span class="nv">$config</span><span class="p">.</span><span class="n">AppPools</span><span class="p">[</span><span class="n">0</span><span class="p">]</span>
+</code></pre></div>
+<p>What each server has now, for the settings the file cares about:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$config</span><span class="p">.</span><span class="n">Servers</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+    <span class="nv">$p</span> <span class="p">=</span> <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">StartMode</span> <span class="p">=</span> <span class="nv">$p</span><span class="p">.</span><span class="n">startMode</span><span class="p">;</span> <span class="n">IdleTimeout</span> <span class="p">=</span> <span class="no">[string]</span><span class="nv">$p</span><span class="p">.</span><span class="n">processModel</span><span class="p">.</span><span class="n">idleTimeout</span><span class="p">;</span> <span class="n">RecycleTime</span> <span class="p">=</span> <span class="no">[string]</span><span class="nv">$p</span><span class="p">.</span><span class="n">recycling</span><span class="p">.</span><span class="n">periodicRestart</span><span class="p">.</span><span class="n">time</span> <span class="p">}</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">StartMode</span><span class="p">,</span> <span class="n">IdleTimeout</span><span class="p">,</span> <span class="n">RecycleTime</span>
+</code></pre></div>
+<p>An idempotent change for one setting, by hand: check first, change only if it differs.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$want</span> <span class="p">=</span> <span class="s1">'AlwaysRunning'</span>
+<span class="nv">$have</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span><span class="p">).</span><span class="n">startMode</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$have</span> <span class="o">-ne</span> <span class="nv">$want</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span> <span class="n">-Name</span> <span class="n">startMode</span> <span class="n">-Value</span> <span class="nv">$want</span><span class="p">;</span> <span class="s2">"CHANGED: $have -&gt; $want"</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'OK'</span> <span class="p">}</span>
+<span class="k">if</span> <span class="p">((</span><span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">\</span><span class="n">LabAppPool</span><span class="p">).</span><span class="n">startMode</span> <span class="o">-ne</span> <span class="nv">$want</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'CHANGED'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'OK (second run changes nothing)'</span> <span class="p">}</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    IIS Day 14 example: apply a data file of IIS settings to every server it names, or report drift.</span>
+
+<span class="cm">    Reads the .psd1 file, then on each server compares each pool and site</span>
+<span class="cm">    setting with the file. -ReportOnly (or -WhatIf) only reports: OK or DRIFT.</span>
+<span class="cm">    Without it, the script changes only what differs and says CHANGED.</span>
+<span class="cm">    Running it twice in a row changes nothing the second time.</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\IIS\LabApp.psd1'</span><span class="p">,</span>
+    <span class="no">[switch]</span><span class="nv">$ReportOnly</span>
+<span class="p">)</span>
+
+<span class="nv">$config</span> <span class="p">=</span> <span class="nb">Import-PowerShellDataFile</span> <span class="n">-Path</span> <span class="nv">$Path</span>
+<span class="nv">$apply</span> <span class="p">=</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$ReportOnly</span><span class="p">)</span> <span class="o">-and</span> <span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">((</span><span class="nv">$config</span><span class="p">.</span><span class="n">Servers</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">),</span> <span class="s2">"Apply </span><span class="p">$(</span><span class="nb">Split-Path</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Leaf</span><span class="p">)</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$config</span><span class="p">.</span><span class="n">Servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ArgumentList</span> <span class="nv">$config</span><span class="p">,</span> <span class="nv">$apply</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+        <span class="k">param</span><span class="p">(</span><span class="nv">$Config</span><span class="p">,</span> <span class="nv">$Apply</span><span class="p">)</span>
+        <span class="k">function</span> <span class="nb">Test-Setting</span><span class="p">(</span><span class="nv">$Item</span><span class="p">,</span> <span class="nv">$Setting</span><span class="p">,</span> <span class="nv">$Want</span><span class="p">,</span> <span class="nv">$Have</span><span class="p">,</span> <span class="no">[scriptblock]</span><span class="nv">$Fix</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="no">[string]</span><span class="nv">$Want</span> <span class="o">-eq</span> <span class="no">[string]</span><span class="nv">$Have</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$action</span> <span class="p">=</span> <span class="s1">'OK'</span> <span class="p">}</span>
+            <span class="k">elseif</span> <span class="p">(</span><span class="nv">$Apply</span><span class="p">)</span> <span class="p">{</span> <span class="p">&amp;</span> <span class="nv">$Fix</span><span class="p">;</span> <span class="nv">$action</span> <span class="p">=</span> <span class="s1">'CHANGED'</span> <span class="p">}</span>
+            <span class="k">else</span> <span class="p">{</span> <span class="nv">$action</span> <span class="p">=</span> <span class="s1">'DRIFT'</span> <span class="p">}</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span><span class="p">;</span> <span class="n">Item</span> <span class="p">=</span> <span class="nv">$Item</span><span class="p">;</span> <span class="n">Setting</span> <span class="p">=</span> <span class="nv">$Setting</span><span class="p">;</span> <span class="n">Want</span> <span class="p">=</span> <span class="nv">$Want</span><span class="p">;</span> <span class="n">Have</span> <span class="p">=</span> <span class="nv">$Have</span><span class="p">;</span> <span class="n">Action</span> <span class="p">=</span> <span class="nv">$action</span> <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$pool</span> <span class="k">in</span> <span class="nv">$Config</span><span class="p">.</span><span class="n">AppPools</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$path</span> <span class="p">=</span> <span class="s2">"IIS:\AppPools\</span><span class="p">$(</span><span class="nv">$pool</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span>
+            <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$path</span><span class="p">))</span> <span class="p">{</span>
+                <span class="k">if</span> <span class="p">(</span><span class="nv">$Apply</span><span class="p">)</span> <span class="p">{</span> <span class="nb">New-WebAppPool</span> <span class="n">-Name</span> <span class="nv">$pool</span><span class="p">.</span><span class="n">Name</span> <span class="p">|</span> <span class="nb">Out-Null</span><span class="p">;</span> <span class="nv">$made</span> <span class="p">=</span> <span class="s1">'CREATED'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="nv">$made</span> <span class="p">=</span> <span class="s1">'MISSING'</span> <span class="p">}</span>
+                <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span><span class="p">;</span> <span class="n">Item</span> <span class="p">=</span> <span class="s2">"Pool </span><span class="p">$(</span><span class="nv">$pool</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span><span class="p">;</span> <span class="n">Setting</span> <span class="p">=</span> <span class="s1">'Exists'</span><span class="p">;</span> <span class="n">Want</span> <span class="p">=</span> <span class="s1">'Yes'</span><span class="p">;</span> <span class="n">Have</span> <span class="p">=</span> <span class="s1">'No'</span><span class="p">;</span> <span class="n">Action</span> <span class="p">=</span> <span class="nv">$made</span> <span class="p">}</span>
+                <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$Apply</span><span class="p">)</span> <span class="p">{</span> <span class="k">continue</span> <span class="p">}</span>
+            <span class="p">}</span>
+            <span class="nv">$p</span> <span class="p">=</span> <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$path</span>
+            <span class="nb">Test-Setting</span> <span class="s2">"Pool </span><span class="p">$(</span><span class="nv">$pool</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span> <span class="s1">'Runtime'</span> <span class="nv">$pool</span><span class="p">.</span><span class="n">ManagedRuntimeVersion</span> <span class="nv">$p</span><span class="p">.</span><span class="n">managedRuntimeVersion</span> <span class="p">{</span> <span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$path</span> <span class="n">-Name</span> <span class="n">managedRuntimeVersion</span> <span class="n">-Value</span> <span class="nv">$pool</span><span class="p">.</span><span class="n">ManagedRuntimeVersion</span> <span class="p">}</span>
+            <span class="nb">Test-Setting</span> <span class="s2">"Pool </span><span class="p">$(</span><span class="nv">$pool</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span> <span class="s1">'StartMode'</span> <span class="nv">$pool</span><span class="p">.</span><span class="n">StartMode</span> <span class="nv">$p</span><span class="p">.</span><span class="n">startMode</span> <span class="p">{</span> <span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$path</span> <span class="n">-Name</span> <span class="n">startMode</span> <span class="n">-Value</span> <span class="nv">$pool</span><span class="p">.</span><span class="n">StartMode</span> <span class="p">}</span>
+            <span class="nb">Test-Setting</span> <span class="s2">"Pool </span><span class="p">$(</span><span class="nv">$pool</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span> <span class="s1">'IdleTimeout'</span> <span class="nv">$pool</span><span class="p">.</span><span class="n">IdleTimeout</span> <span class="nv">$p</span><span class="p">.</span><span class="n">processModel</span><span class="p">.</span><span class="n">idleTimeout</span> <span class="p">{</span> <span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$path</span> <span class="n">-Name</span> <span class="n">processModel</span><span class="p">.</span><span class="n">idleTimeout</span> <span class="n">-Value</span> <span class="nv">$pool</span><span class="p">.</span><span class="n">IdleTimeout</span> <span class="p">}</span>
+            <span class="nb">Test-Setting</span> <span class="s2">"Pool </span><span class="p">$(</span><span class="nv">$pool</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span> <span class="s1">'RecycleTime'</span> <span class="nv">$pool</span><span class="p">.</span><span class="n">RecycleTime</span> <span class="nv">$p</span><span class="p">.</span><span class="n">recycling</span><span class="p">.</span><span class="n">periodicRestart</span><span class="p">.</span><span class="n">time</span> <span class="p">{</span> <span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$path</span> <span class="n">-Name</span> <span class="n">recycling</span><span class="p">.</span><span class="n">periodicRestart</span><span class="p">.</span><span class="n">time</span> <span class="n">-Value</span> <span class="nv">$pool</span><span class="p">.</span><span class="n">RecycleTime</span> <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$site</span> <span class="k">in</span> <span class="nv">$Config</span><span class="p">.</span><span class="n">Sites</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$s</span> <span class="p">=</span> <span class="nb">Get-Website</span> <span class="n">-Name</span> <span class="nv">$site</span><span class="p">.</span><span class="n">Name</span>
+            <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$s</span><span class="p">)</span> <span class="p">{</span>
+                <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span><span class="p">;</span> <span class="n">Item</span> <span class="p">=</span> <span class="s2">"Site </span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span><span class="p">;</span> <span class="n">Setting</span> <span class="p">=</span> <span class="s1">'Exists'</span><span class="p">;</span> <span class="n">Want</span> <span class="p">=</span> <span class="s1">'Yes'</span><span class="p">;</span> <span class="n">Have</span> <span class="p">=</span> <span class="s1">'No'</span><span class="p">;</span> <span class="n">Action</span> <span class="p">=</span> <span class="s1">'MISSING (build it first)'</span> <span class="p">}</span>
+                <span class="k">continue</span>
+            <span class="p">}</span>
+            <span class="nb">Test-Setting</span> <span class="s2">"Site </span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span> <span class="s1">'Path'</span> <span class="nv">$site</span><span class="p">.</span><span class="n">PhysicalPath</span> <span class="nv">$s</span><span class="p">.</span><span class="n">PhysicalPath</span> <span class="p">{</span> <span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="s2">"IIS:\Sites\</span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span> <span class="n">-Name</span> <span class="n">physicalPath</span> <span class="n">-Value</span> <span class="nv">$site</span><span class="p">.</span><span class="n">PhysicalPath</span> <span class="p">}</span>
+            <span class="nb">Test-Setting</span> <span class="s2">"Site </span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span> <span class="s1">'Pool'</span> <span class="nv">$site</span><span class="p">.</span><span class="n">AppPool</span> <span class="nv">$s</span><span class="p">.</span><span class="n">ApplicationPool</span> <span class="p">{</span> <span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="s2">"IIS:\Sites\</span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span> <span class="n">-Name</span> <span class="n">applicationPool</span> <span class="n">-Value</span> <span class="nv">$site</span><span class="p">.</span><span class="n">AppPool</span> <span class="p">}</span>
+            <span class="nv">$http</span> <span class="p">=</span> <span class="no">[bool]</span><span class="p">(</span><span class="nb">Get-WebBinding</span> <span class="n">-Name</span> <span class="nv">$site</span><span class="p">.</span><span class="n">Name</span> <span class="n">-Protocol</span> <span class="n">http</span> <span class="n">-Port</span> <span class="nv">$site</span><span class="p">.</span><span class="n">HttpPort</span><span class="p">)</span>
+            <span class="nb">Test-Setting</span> <span class="s2">"Site </span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span> <span class="s1">'HttpBinding'</span> <span class="s2">"*:</span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">HttpPort</span><span class="p">)</span><span class="s2">:"</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$http</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"*:</span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">HttpPort</span><span class="p">)</span><span class="s2">:"</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'none'</span> <span class="p">})</span> <span class="p">{</span> <span class="nb">New-WebBinding</span> <span class="n">-Name</span> <span class="nv">$site</span><span class="p">.</span><span class="n">Name</span> <span class="n">-Protocol</span> <span class="n">http</span> <span class="n">-Port</span> <span class="nv">$site</span><span class="p">.</span><span class="n">HttpPort</span> <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-14.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Read <code>C:\Lab\IIS\LabApp.psd1</code>. Which settings does it set, and for which servers?</li>
+<li>Read the current pool settings on both servers. Which differ from the file?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-14-Set-IisConfig.ps1</code>) with <code>-ReportOnly</code>. How many <code>DRIFT</code> lines, on which servers?</li>
+<li>Run it with <code>-WhatIf</code>. What does it say it would do?</li>
+<li>Run it for real. Then run it again. What does the second run say, and why does that matter?</li>
+<li>Someone "fixes" an incident on LAB-WEB02 by hand: <code>Invoke-Command -ComputerName LAB-WEB02 -ScriptBlock { Set-ItemProperty -Path IIS:\AppPools\LabAppPool -Name processModel.idleTimeout -Value 00:05:00 }</code>. Run the report. What does it show?</li>
+<li>Put LAB-WEB02 back with the script (not by hand), and report again.</li>
+<li>Compare the two servers' <code>applicationHost.config</code> files (Day 2). Find a difference the drift report didn't catch. Why didn't it? (Day 15 will meet it again.)</li>
+<li>Write the ticket note: the file, the drift found, the apply output per server, the clean report after, and the uncovered setting to add to the file.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why read a .psd1 with Import-PowerShellDataFile instead of running it as a script?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Import-PowerShellDataFile only reads data and runs no commands, so a data file can't do harm.</p>
+</details>
+</li>
+<li>
+<p>What does idempotent mean, and how do you check a script is?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It can run any number of times and ends in the same state. Run it twice: the second run should change nothing (OK everywhere).</p>
+</details>
+</li>
+<li>
+<p>A setting drifted on one server but the drift report says OK. What's the likely reason?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The setting isn't in the data file, so the script never checks it. Add it to the file.</p>
+</details>
+</li>
+<li>
+<p>Why not keep app pool passwords in the data file?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Data files are read by people and kept in shared places. Secrets belong in the vault, fetched at run time.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/iis-admin/day-14-Set-IisConfig.ps1" download>Download this lesson&rsquo;s example script (day-14-Set-IisConfig.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-14-Set-IisConfig.ps1": "<#\n    IIS Day 14 example: apply a data file of IIS settings to every server it names, or report drift.\n\n    Reads the .psd1 file, then on each server compares each pool and site\n    setting with the file. -ReportOnly (or -WhatIf) only reports: OK or DRIFT.\n    Without it, the script changes only what differs and says CHANGED.\n    Running it twice in a row changes nothing the second time.\n#>\n[CmdletBinding(SupportsShouldProcess)]\nparam(\n    [string]$Path = 'C:\\Lab\\IIS\\LabApp.psd1',\n    [switch]$ReportOnly\n)\n\n$config = Import-PowerShellDataFile -Path $Path\n$apply = (-not $ReportOnly) -and $PSCmdlet.ShouldProcess(($config.Servers -join ', '), \"Apply $(Split-Path -Path $Path -Leaf)\")\n\nforeach ($server in $config.Servers) {\n    Invoke-Command -ComputerName $server -ArgumentList $config, $apply -ScriptBlock {\n        param($Config, $Apply)\n        function Test-Setting($Item, $Setting, $Want, $Have, [scriptblock]$Fix) {\n            if ([string]$Want -eq [string]$Have) { $action = 'OK' }\n            elseif ($Apply) { & $Fix; $action = 'CHANGED' }\n            else { $action = 'DRIFT' }\n            [pscustomobject]@{ Server = $env:COMPUTERNAME; Item = $Item; Setting = $Setting; Want = $Want; Have = $Have; Action = $action }\n        }\n        foreach ($pool in $Config.AppPools) {\n            $path = \"IIS:\\AppPools\\$($pool.Name)\"\n            if (-not (Test-Path -Path $path)) {\n                if ($Apply) { New-WebAppPool -Name $pool.Name | Out-Null; $made = 'CREATED' } else { $made = 'MISSING' }\n                [pscustomobject]@{ Server = $env:COMPUTERNAME; Item = \"Pool $($pool.Name)\"; Setting = 'Exists'; Want = 'Yes'; Have = 'No'; Action = $made }\n                if (-not $Apply) { continue }\n            }\n            $p = Get-ItemProperty -Path $path\n            Test-Setting \"Pool $($pool.Name)\" 'Runtime' $pool.ManagedRuntimeVersion $p.managedRuntimeVersion { Set-ItemProperty -Path $path -Name managedRuntimeVersion -Value $pool.ManagedRuntimeVersion }\n            Test-Setting \"Pool $($pool.Name)\" 'StartMode' $pool.StartMode $p.startMode { Set-ItemProperty -Path $path -Name startMode -Value $pool.StartMode }\n            Test-Setting \"Pool $($pool.Name)\" 'IdleTimeout' $pool.IdleTimeout $p.processModel.idleTimeout { Set-ItemProperty -Path $path -Name processModel.idleTimeout -Value $pool.IdleTimeout }\n            Test-Setting \"Pool $($pool.Name)\" 'RecycleTime' $pool.RecycleTime $p.recycling.periodicRestart.time { Set-ItemProperty -Path $path -Name recycling.periodicRestart.time -Value $pool.RecycleTime }\n        }\n        foreach ($site in $Config.Sites) {\n            $s = Get-Website -Name $site.Name\n            if (-not $s) {\n                [pscustomobject]@{ Server = $env:COMPUTERNAME; Item = \"Site $($site.Name)\"; Setting = 'Exists'; Want = 'Yes'; Have = 'No'; Action = 'MISSING (build it first)' }\n                continue\n            }\n            Test-Setting \"Site $($site.Name)\" 'Path' $site.PhysicalPath $s.PhysicalPath { Set-ItemProperty -Path \"IIS:\\Sites\\$($site.Name)\" -Name physicalPath -Value $site.PhysicalPath }\n            Test-Setting \"Site $($site.Name)\" 'Pool' $site.AppPool $s.ApplicationPool { Set-ItemProperty -Path \"IIS:\\Sites\\$($site.Name)\" -Name applicationPool -Value $site.AppPool }\n            $http = [bool](Get-WebBinding -Name $site.Name -Protocol http -Port $site.HttpPort)\n            Test-Setting \"Site $($site.Name)\" 'HttpBinding' \"*:$($site.HttpPort):\" $(if ($http) { \"*:$($site.HttpPort):\" } else { 'none' }) { New-WebBinding -Name $site.Name -Protocol http -Port $site.HttpPort }\n        }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-13.html"><small>&larr; Previous</small>Day 13: Backup, restore and rebuild</a><a class="next" href="day-15.html"><small>Next &rarr;</small>Day 15: Capstone</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

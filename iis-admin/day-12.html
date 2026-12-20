@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 12: Performance · PowerShell Academy</title>
+<meta name="description" content="Day 12: Performance">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-12.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>IIS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>How IIS handles a request</a></li><li><a href="day-02.html"><span class="day">2</span>applicationHost.config and web.config, in depth</a></li><li><a href="day-03.html"><span class="day">3</span>App pools: identity, recycling and health</a></li><li><a href="day-04.html"><span class="day">4</span>Bindings, host names and SNI at scale</a></li><li><a href="day-05.html"><span class="day">5</span>HTTPS done properly</a></li><li><a href="day-06.html"><span class="day">6</span>Authentication and authorization</a></li><li><a href="day-07.html"><span class="day">7</span>Hardening IIS</a></li><li><a href="day-08.html"><span class="day">8</span>URL Rewrite and ARR</a></li><li><a href="day-09.html"><span class="day">9</span>Deploying sites to many servers</a></li><li><a href="day-10.html"><span class="day">10</span>Logging and log analysis</a></li><li><a href="day-11.html"><span class="day">11</span>Failed Request Tracing and deeper troubleshooting</a></li><li><a href="day-12.html" class="current" aria-current="page"><span class="day">12</span>Performance</a></li><li><a href="day-13.html"><span class="day">13</span>Backup, restore and rebuild</a></li><li><a href="day-14.html"><span class="day">14</span>IIS configuration as code</a></li><li><a href="day-15.html"><span class="day">15</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">IIS</a> &rsaquo; Day 12</div>
+<h1 id="day-12-performance">Day 12: Performance</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-12.html">Start the Day 12 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> read the counters that show where a site's time goes, tell a slow app from a busy server, and check that compression and caching do their part.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="where-a-request-waits">Where a request waits</h3>
+<p>A request can be slow in four places, and each has its own counters:</p>
+<ol>
+<li><strong>The queue:</strong> HTTP.sys (the kernel driver in front of IIS) holds requests in a queue per app pool until a worker takes them. A stopped pool, or one that can't keep up, shows up here.</li>
+<li><strong>The worker:</strong> <code>w3wp.exe</code> runs the requests on threads. If every thread is busy, new requests wait.</li>
+<li><strong>The app:</strong> the code itself, and especially what it waits on: the database, another web service, a file share.</li>
+<li><strong>The server:</strong> CPU, memory and disk shared by everything on the box.</li>
+</ol>
+<h3 id="the-counters-that-matter">The counters that matter</h3>
+<table>
+<thead>
+<tr>
+<th>Counter</th>
+<th>Tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\Processor(_Total)\% Processor Time</code></td>
+<td>How busy the CPU is. Sustained over 80% is a busy server</td>
+</tr>
+<tr>
+<td><code>\System\Processor Queue Length</code></td>
+<td>Threads waiting for a CPU. More than 2 per core for a while means CPU is the limit</td>
+</tr>
+<tr>
+<td><code>\Memory\Available MBytes</code></td>
+<td>Free memory. Low and falling means paging, and everything slows</td>
+</tr>
+<tr>
+<td><code>\Web Service(_Total)\Current Connections</code></td>
+<td>Open connections to IIS right now</td>
+</tr>
+<tr>
+<td><code>\Web Service(_Total)\Total Method Requests/sec</code></td>
+<td>Requests per second: the load</td>
+</tr>
+<tr>
+<td><code>\HTTP Service Request Queues(&lt;pool&gt;)\CurrentQueueSize</code></td>
+<td>Requests waiting in HTTP.sys for a worker</td>
+</tr>
+<tr>
+<td><code>\HTTP Service Request Queues(&lt;pool&gt;)\RejectedRequests</code></td>
+<td>Requests HTTP.sys turned away (503), for example because the pool is stopped</td>
+</tr>
+<tr>
+<td><code>\W3SVC_W3WP(_Total)\Active Requests</code></td>
+<td>Requests the workers are running now</td>
+</tr>
+<tr>
+<td><code>\ASP.NET\Requests Queued</code></td>
+<td>ASP.NET requests waiting for a thread</td>
+</tr>
+<tr>
+<td><code>\ASP.NET\Request Execution Time</code></td>
+<td>Milliseconds the last request took to run</td>
+</tr>
+</tbody>
+</table>
+<p>Counter names with brackets have <strong>instances</strong>: <code>_Total</code>, or one per site, pool or CPU. <code>(*)</code> gets them all. <code>Get-Counter -ListSet &lt;name&gt;</code> lists what a counter set has.</p>
+<h3 id="a-slow-app-or-a-busy-server">A slow app or a busy server?</h3>
+<p>The question that decides who fixes it:</p>
+<ul>
+<li><strong>Busy server:</strong> CPU high, processor queue long, requests per second high. More servers, faster servers, or less work per request (compression costs CPU too).</li>
+<li><strong>Slow app:</strong> CPU low, but requests take seconds (<code>Request Execution Time</code> high), requests pile up (<code>Requests Queued</code>, <code>Active Requests</code>), and requests per second stay low. The app is <strong>waiting</strong> on something: usually the database (blocking, slow queries) or another service. More web servers won't help; the app team and the DBA will.</li>
+</ul>
+<p>Always take a <strong>baseline</strong> at a normal time first. "Request Execution Time is 9,000 ms" means something only next to "it's 40 ms on a normal morning".</p>
+<h3 id="compression">Compression</h3>
+<p>IIS can gzip responses so fewer bytes cross the network:</p>
+<ul>
+<li><strong>Static compression</strong> (<code>Web-Stat-Compression</code>, installed with IIS): CSS, JavaScript, HTML files. Compressed once and cached on disk, so it's cheap. Files smaller than 2,700 bytes aren't compressed (<code>minFileSizeForComp</code>): it isn't worth it.</li>
+<li><strong>Dynamic compression</strong> (<code>Web-Dyn-Compression</code>, not installed by default): pages the app builds for each request. Costs CPU on every request, so turn it on only after checking CPU headroom, and with the app team.</li>
+</ul>
+<p>A client asks for compression with <code>Accept-Encoding: gzip</code>; a compressed response comes back with <code>Content-Encoding: gzip</code>. That's how you test it.</p>
+<h3 id="caching">Caching</h3>
+<ul>
+<li><strong>Client caching:</strong> a <code>Cache-Control: max-age=&lt;seconds&gt;</code> header on static files (<code>system.webServer/staticContent/clientCache</code>) lets browsers keep a copy instead of asking again. Good for style sheets and images; set it per folder.</li>
+<li><strong>Output caching:</strong> IIS keeps a copy of a dynamic page (<code>system.webServer/caching</code>) and serves it without running the app. Powerful, but a wrong rule can show one user another user's page. Only with the app team, and only for pages that are the same for everyone.</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Watching a site's counters:</p>
+<ul>
+<li><strong>Click:</strong> Performance Monitor (<code>perfmon</code>), add the counters, and watch the graph.</li>
+<li><strong>Command:</strong> <code>Get-Counter</code> with a list of counters, <code>-SampleInterval</code> and <code>-MaxSamples</code>, on one server.</li>
+<li><strong>At scale:</strong> today's example script samples the same counters on every web server, averages them, and says whether each looks like a busy server or an app that's waiting.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For a performance complaint: the servers, the time window, the baseline and the sample under load (with the counter names), your conclusion (busy server or waiting app) and what points to it, and who the next step belongs to.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Sample every server behind the load balancer by name. One server with a long queue and the rest idle points at that server (or the balancer); all of them waiting points at the app or the database.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A counter sample is a few lines. Run it on a schedule at quiet times and keep the results, and you always have a baseline to compare with when someone says "it's slow".</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Never add servers, turn on dynamic compression or output caching, or change queue limits on a production server without a change request. Output caching can leak one user's page to another if the rule is wrong.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>What the ASP.NET counter set has, and a first reading:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Counter</span> <span class="n">-ListSet</span> <span class="s1">'ASP.NET'</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-ExpandProperty</span> <span class="n">Paths</span>
+<span class="nb">Get-Counter</span> <span class="n">-Counter</span> <span class="s1">'\Processor(_Total)\% Processor Time'</span><span class="p">,</span> <span class="s1">'\ASP.NET\Requests Queued'</span><span class="p">,</span> <span class="s1">'\Web Service(_Total)\Current Connections'</span>
+</code></pre></div>
+<p>A baseline: three samples, five seconds apart, averaged:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$counters</span> <span class="p">=</span> <span class="s1">'\Processor(_Total)\% Processor Time'</span><span class="p">,</span> <span class="s1">'\ASP.NET\Requests Queued'</span><span class="p">,</span> <span class="s1">'\ASP.NET\Request Execution Time'</span><span class="p">,</span> <span class="s1">'\W3SVC_W3WP(_Total)\Active Requests'</span><span class="p">,</span> <span class="s1">'\Web Service(_Total)\Total Method Requests/sec'</span>
+<span class="nv">$base</span> <span class="p">=</span> <span class="nb">Get-Counter</span> <span class="n">-Counter</span> <span class="nv">$counters</span> <span class="n">-SampleInterval</span> <span class="n">5</span> <span class="n">-MaxSamples</span> <span class="n">3</span>
+<span class="nv">$base</span><span class="p">.</span><span class="n">CounterSamples</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">Path</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Counter</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Name</span><span class="p">;</span> <span class="n">Average</span> <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">((</span><span class="nv">$_</span><span class="p">.</span><span class="nb">Group </span><span class="p">|</span> <span class="nb">Measure-Object</span> <span class="n">-Property</span> <span class="n">CookedValue</span> <span class="n">-Average</span><span class="p">).</span><span class="n">Average</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>LAB-WEB02's queue for LabAppPool. What do rejected requests mean here?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">(</span><span class="nb">Get-Counter</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB02</span> <span class="n">-Counter</span> <span class="s1">'\HTTP Service Request Queues(*)\RejectedRequests'</span><span class="p">).</span><span class="n">CounterSamples</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">InstanceName</span><span class="p">,</span> <span class="n">CookedValue</span>
+</code></pre></div>
+<p>Compression: a big style sheet and a small one, asking for gzip:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">foreach</span> <span class="p">(</span><span class="nv">$file</span> <span class="k">in</span> <span class="s1">'site.css'</span><span class="p">,</span> <span class="s1">'print.css'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$r</span> <span class="p">=</span> <span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="s2">"http://lab-web01/styles/$file"</span> <span class="n">-Headers</span> <span class="p">@{</span> <span class="s1">'Accept-Encoding'</span> <span class="p">=</span> <span class="s1">'gzip'</span> <span class="p">}</span> <span class="n">-UseBasicParsing</span>
+    <span class="s1">'{0,-10} Content-Encoding: {1}'</span> <span class="o">-f</span> <span class="nv">$file</span><span class="p">,</span> <span class="nv">$r</span><span class="p">.</span><span class="n">Headers</span><span class="p">[</span><span class="s1">'Content-Encoding'</span><span class="p">]</span>
+<span class="p">}</span>
+<span class="nb">Get-WindowsFeature</span> <span class="n">-Name</span> <span class="n">Web-Stat-Compression</span><span class="p">,</span> <span class="n">Web-Dyn-Compression</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    IIS Day 12 example: busy server or waiting app?</span>
+
+<span class="cm">    Samples CPU, the processor queue, ASP.NET queueing and execution time, and</span>
+<span class="cm">    active requests on each web server, averages them, and gives a verdict.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">),</span>
+    <span class="no">[int]</span><span class="nv">$SampleInterval</span> <span class="p">=</span> <span class="n">5</span><span class="p">,</span>
+    <span class="no">[int]</span><span class="nv">$MaxSamples</span> <span class="p">=</span> <span class="n">3</span>
+<span class="p">)</span>
+
+<span class="nv">$counters</span> <span class="p">=</span> <span class="p">@(</span>
+    <span class="s1">'\Processor(_Total)\% Processor Time'</span>
+    <span class="s1">'\System\Processor Queue Length'</span>
+    <span class="s1">'\ASP.NET\Requests Queued'</span>
+    <span class="s1">'\ASP.NET\Request Execution Time'</span>
+    <span class="s1">'\W3SVC_W3WP(_Total)\Active Requests'</span>
+    <span class="s1">'\Web Service(_Total)\Total Method Requests/sec'</span>
+<span class="p">)</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="nv">$samples</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Counter</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-Counter</span> <span class="nv">$counters</span> <span class="n">-SampleInterval</span> <span class="nv">$SampleInterval</span> <span class="n">-MaxSamples</span> <span class="nv">$MaxSamples</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span><span class="p">).</span><span class="n">CounterSamples</span>
+    <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+        <span class="nb">Write-Warning</span> <span class="s2">"$server : </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+        <span class="k">continue</span>
+    <span class="p">}</span>
+    <span class="nv">$avg</span> <span class="p">=</span> <span class="p">@{}</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$group</span> <span class="k">in</span> <span class="nv">$samples</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="p">{</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Path</span> <span class="n">-split</span> <span class="s1">'\\'</span><span class="p">)[-</span><span class="n">1</span><span class="p">]</span> <span class="p">})</span> <span class="p">{</span>
+        <span class="nv">$avg</span><span class="p">[</span><span class="nv">$group</span><span class="p">.</span><span class="n">Name</span><span class="p">]</span> <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">((</span><span class="nv">$group</span><span class="p">.</span><span class="nb">Group </span><span class="p">|</span> <span class="nb">Measure-Object</span> <span class="n">-Property</span> <span class="n">CookedValue</span> <span class="n">-Average</span><span class="p">).</span><span class="n">Average</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="nv">$verdict</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$avg</span><span class="p">[</span><span class="s1">'% processor time'</span><span class="p">]</span> <span class="o">-gt</span> <span class="n">80</span> <span class="o">-or</span> <span class="nv">$avg</span><span class="p">[</span><span class="s1">'processor queue length'</span><span class="p">]</span> <span class="o">-gt</span> <span class="n">8</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'BUSY SERVER: CPU is the limit'</span> <span class="p">}</span>
+        <span class="k">elseif</span> <span class="p">(</span><span class="nv">$avg</span><span class="p">[</span><span class="s1">'requests queued'</span><span class="p">]</span> <span class="o">-gt</span> <span class="n">0</span> <span class="o">-and</span> <span class="nv">$avg</span><span class="p">[</span><span class="s1">'request execution time'</span><span class="p">]</span> <span class="o">-gt</span> <span class="n">2000</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'WAITING APP: requests queue while CPU is free'</span> <span class="p">}</span>
+        <span class="k">else</span> <span class="p">{</span> <span class="s1">'OK'</span> <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Server</span>        <span class="p">=</span> <span class="nv">$server</span>
+        <span class="n">CpuPercent</span>    <span class="p">=</span> <span class="nv">$avg</span><span class="p">[</span><span class="s1">'% processor time'</span><span class="p">]</span>
+        <span class="n">CpuQueue</span>      <span class="p">=</span> <span class="nv">$avg</span><span class="p">[</span><span class="s1">'processor queue length'</span><span class="p">]</span>
+        <span class="n">Queued</span>        <span class="p">=</span> <span class="nv">$avg</span><span class="p">[</span><span class="s1">'requests queued'</span><span class="p">]</span>
+        <span class="n">ExecutionMs</span>   <span class="p">=</span> <span class="nv">$avg</span><span class="p">[</span><span class="s1">'request execution time'</span><span class="p">]</span>
+        <span class="n">Active</span>        <span class="p">=</span> <span class="nv">$avg</span><span class="p">[</span><span class="s1">'active requests'</span><span class="p">]</span>
+        <span class="n">RequestsSec</span>   <span class="p">=</span> <span class="nv">$avg</span><span class="p">[</span><span class="s1">'total method requests/sec'</span><span class="p">]</span>
+        <span class="n">Verdict</span>       <span class="p">=</span> <span class="nv">$verdict</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-12.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>List the counters in the <code>Web Service</code> and <code>HTTP Service Request Queues</code> sets on LAB-WEB01.</li>
+<li>Take a baseline on LAB-WEB01: three samples, five seconds apart. Write down the averages.</li>
+<li>Start the test load: <code>C:\Lab\Scripts\Start-TestLoad.ps1</code>. Check it's running with <code>Get-Job</code>.</li>
+<li>While it runs, run the example script (<code>C:\Lab\Scripts\day-12-Get-IisPerformance.ps1</code>) for LAB-WEB01. What's the verdict, and which numbers point to it?</li>
+<li>The app waits on something. Read <code>\SQLServer:General Statistics\Processes blocked</code> on LAB-SQL01 while the load runs. Whose problem is it now, and which SQL course day covers it?</li>
+<li>Read LAB-WEB02's rejected requests for LabAppPool. What's causing them? (Day 1's typo, still not fixed there.)</li>
+<li>Check compression for <code>site.css</code> and <code>print.css</code>. Why is only one compressed? Is dynamic compression installed?</li>
+<li>Give the style sheets a week of client caching: <code>Set-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Location 'Default Web Site/styles' -Filter system.webServer/staticContent/clientCache -Name cacheControlMode -Value UseMaxAge</code>, then <code>cacheControlMaxAge</code> to <code>7.00:00:00</code>. Check the <code>Cache-Control</code> header.</li>
+<li>Wait for the load to finish (<code>Wait-Job</code>, then <code>Receive-Job</code>) and take the baseline again.</li>
+<li>Write the ticket note: baseline and load numbers, the verdict, the SQL finding handed to the DBA team, and the caching change.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>CPU is at 12%, but requests take 9 seconds and ASP.NET requests are queued. Busy server or waiting app?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A waiting app: the threads are busy waiting on something (often the database), not using the CPU. More web servers won't help.</p>
+</details>
+</li>
+<li>
+<p>What does a growing RejectedRequests count for an app pool's queue usually mean?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>HTTP.sys is turning requests away with 503, for example because the pool is stopped or its queue is full.</p>
+</details>
+</li>
+<li>
+<p>Why isn't a 900-byte CSS file compressed?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>IIS skips files under 2,700 bytes (minFileSizeForComp): compressing them isn't worth it.</p>
+</details>
+</li>
+<li>
+<p>Why does output caching need the app team?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A wrong rule can serve one user's page to another. Only pages that are the same for everyone should be cached.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/iis-admin/day-12-Get-IisPerformance.ps1" download>Download this lesson&rsquo;s example script (day-12-Get-IisPerformance.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-12-Get-IisPerformance.ps1": "<#\n    IIS Day 12 example: busy server or waiting app?\n\n    Samples CPU, the processor queue, ASP.NET queueing and execution time, and\n    active requests on each web server, averages them, and gives a verdict.\n#>\nparam(\n    [string[]]$ComputerName = @('LAB-WEB01', 'LAB-WEB02'),\n    [int]$SampleInterval = 5,\n    [int]$MaxSamples = 3\n)\n\n$counters = @(\n    '\\Processor(_Total)\\% Processor Time'\n    '\\System\\Processor Queue Length'\n    '\\ASP.NET\\Requests Queued'\n    '\\ASP.NET\\Request Execution Time'\n    '\\W3SVC_W3WP(_Total)\\Active Requests'\n    '\\Web Service(_Total)\\Total Method Requests/sec'\n)\n\nforeach ($server in $ComputerName) {\n    try {\n        $samples = (Get-Counter -ComputerName $server -Counter $counters -SampleInterval $SampleInterval -MaxSamples $MaxSamples -ErrorAction Stop).CounterSamples\n    } catch {\n        Write-Warning \"$server : $($_.Exception.Message)\"\n        continue\n    }\n    $avg = @{}\n    foreach ($group in $samples | Group-Object -Property { ($_.Path -split '\\\\')[-1] }) {\n        $avg[$group.Name] = [math]::Round(($group.Group | Measure-Object -Property CookedValue -Average).Average, 1)\n    }\n    $verdict = if ($avg['% processor time'] -gt 80 -or $avg['processor queue length'] -gt 8) { 'BUSY SERVER: CPU is the limit' }\n        elseif ($avg['requests queued'] -gt 0 -and $avg['request execution time'] -gt 2000) { 'WAITING APP: requests queue while CPU is free' }\n        else { 'OK' }\n    [pscustomobject]@{\n        Server        = $server\n        CpuPercent    = $avg['% processor time']\n        CpuQueue      = $avg['processor queue length']\n        Queued        = $avg['requests queued']\n        ExecutionMs   = $avg['request execution time']\n        Active        = $avg['active requests']\n        RequestsSec   = $avg['total method requests/sec']\n        Verdict       = $verdict\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-11.html"><small>&larr; Previous</small>Day 11: Failed Request Tracing and deeper troubleshooting</a><a class="next" href="day-13.html"><small>Next &rarr;</small>Day 13: Backup, restore and rebuild</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

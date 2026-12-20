@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 13: Hardening and compliance · PowerShell Academy</title>
+<meta name="description" content="Day 13: Hardening and compliance">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-13.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>SQL course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>A SQL Server from the outside</a></li><li><a href="day-02.html"><span class="day">2</span>Reading the logs</a></li><li><a href="day-03.html"><span class="day">3</span>Connection problems</a></li><li><a href="day-04.html"><span class="day">4</span>Logins, users and permissions</a></li><li><a href="day-05.html"><span class="day">5</span>Backups that work</a></li><li><a href="day-06.html"><span class="day">6</span>Restores you&#x27;ve practiced</a></li><li><a href="day-07.html"><span class="day">7</span>Disk space and file growth</a></li><li><a href="day-08.html"><span class="day">8</span>SQL Agent jobs</a></li><li><a href="day-09.html"><span class="day">9</span>Blocking and slow queries, without writing queries</a></li><li><a href="day-10.html"><span class="day">10</span>Index and statistics maintenance</a></li><li><a href="day-11.html"><span class="day">11</span>Corruption and DBCC CHECKDB</a></li><li><a href="day-12.html"><span class="day">12</span>Patching SQL Server</a></li><li><a href="day-13.html" class="current" aria-current="page"><span class="day">13</span>Hardening and compliance</a></li><li><a href="day-14.html"><span class="day">14</span>Health checks at scale</a></li><li><a href="day-15.html"><span class="day">15</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">SQL</a> &rsaquo; Day 13</div>
+<h1 id="day-13-hardening-and-compliance">Day 13: Hardening and compliance</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-13.html">Start the Day 13 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> know what the DISA SQL Server STIGs ask for and how checks turn into queries, check an instance against five common items, fix the failures through a change, and keep the evidence.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 35 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-stigs">The STIGs</h3>
+<p>DISA publishes Security Technical Implementation Guides (STIGs) for SQL Server: one for the <strong>instance</strong> and one for each <strong>database</strong>. Each item, a "check", says what to look at, how to check it (usually a query), what passes, and how to fix it. Your ACAS and SCAP scans (see the ACAS course) report many of them automatically; the rest are checked by hand or by script, and some need a documented reason ("not a finding, because...").</p>
+<p>The STIG's items, their IDs and their exact wording change with each release. Always work from the current release on DISA's public site, and your organization's own decisions about it. This lesson describes five common items in plain words, without IDs.</p>
+<h3 id="five-items-as-queries">Five items, as queries</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Why</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>xp_cmdshell is off</strong></td>
+<td>It runs operating system commands as SQL Server's service account</td>
+<td><code>sys.configurations</code>, <code>value_in_use = 0</code></td>
+</tr>
+<tr>
+<td><strong>CLR is off</strong> (unless approved)</td>
+<td>It runs .NET code inside SQL Server</td>
+<td><code>clr enabled</code> in <code>sys.configurations</code></td>
+</tr>
+<tr>
+<td><strong>sa is disabled</strong> (and usually renamed)</td>
+<td>A well-known name with full rights is the first one attackers try</td>
+<td><code>sys.server_principals</code>, <code>is_disabled</code></td>
+</tr>
+<tr>
+<td><strong>An audit runs and records logins</strong></td>
+<td>You need a record of who got in, and who failed to</td>
+<td><code>sys.dm_server_audit_status</code> is <code>STARTED</code>, and its specification has the login groups</td>
+</tr>
+<tr>
+<td><strong>guest can't connect to user databases</strong></td>
+<td>With CONNECT, any login can enter the database as guest</td>
+<td><code>sys.database_permissions</code> in each user database (master, tempdb and msdb keep guest by design)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="surface-area-auditing-and-encryption">Surface area, auditing and encryption</h3>
+<ul>
+<li><strong>Surface area:</strong> turn off what isn't needed. Features (xp_cmdshell, CLR, OLE Automation, Database Mail if unused), services (SQL Browser when every instance has a fixed port, Day 12), and protocols.</li>
+<li><strong>Auditing:</strong> SQL Server Audit writes to a file or the Windows Security or Application log. The STIG wants specific action groups and says what happens if the audit can't write (<code>ON_FAILURE</code>): your team picks shutdown or fail-operation and writes down why.</li>
+<li><strong>Encryption:</strong> connections encrypted with TLS (the SqlServer module encrypts by default and checks the certificate, Day 3), and data at rest with Transparent Data Encryption where your data's classification requires it.</li>
+</ul>
+<h3 id="fixing-is-a-change">Fixing is a change</h3>
+<p>Each failure is a finding. Fixing it is a change: a ticket, an approval, a check that nothing depends on the feature (a job that uses xp_cmdshell, an app that logs in as sa), the fix, the check again, and the evidence attached. A setting changed "quickly" can stop a nightly job that nobody remembered used it.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Checking whether xp_cmdshell is off:</p>
+<ul>
+<li><strong>Click:</strong> SSMS &gt; right-click the server &gt; <strong>Facets</strong> &gt; <strong>Surface Area Configuration</strong>, or the server's <strong>Properties</strong>.</li>
+<li><strong>Command:</strong> <code>SELECT name, value_in_use FROM sys.configurations WHERE name = 'xp_cmdshell'</code> with <code>Invoke-Sqlcmd</code>.</li>
+<li><strong>At scale:</strong> today's example script runs all five checks on every instance and gives PASS or FAIL per check, ready for the ticket.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For STIG findings: the instance, each check with its result and the value seen, the fix for each failure (statement and approval), anything you checked that depended on it, and the script's output before and after.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Findings are per instance, and database findings per database: "LAB-SQL01: guest has CONNECT in LabApp" is fixable; "SQL has STIG findings" isn't.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Checks that are queries belong in a script that runs on every instance on a schedule. Settings drift back (a vendor install turns xp_cmdshell on "temporarily"), and a scheduled check catches it.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Before you disable sa or xp_cmdshell, search for what uses them: Agent job steps (Day 8), linked servers, app connection strings. And never turn a STIG setting off to "make something work" without a documented, approved exception.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Two surface-area settings, as the STIG checks them:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"SELECT name, value_in_use FROM sys.configurations WHERE name IN ('xp_cmdshell', 'clr enabled', 'show advanced options')"</span>
+</code></pre></div>
+<p>Is sa disabled? Is an audit running?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"SELECT name, is_disabled FROM sys.server_principals"</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">-Property</span> <span class="n">name</span> <span class="o">-eq</span> <span class="s1">'sa'</span>
+<span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT name, status_desc, audit_file_path FROM sys.dm_server_audit_status'</span>
+<span class="s1">'(no rows above: no audit is running)'</span>
+</code></pre></div>
+<p>Can guest connect to each database?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">foreach</span> <span class="p">(</span><span class="nv">$db</span> <span class="k">in</span> <span class="s1">'master'</span><span class="p">,</span> <span class="s1">'msdb'</span><span class="p">,</span> <span class="s1">'LabApp'</span><span class="p">,</span> <span class="s1">'LabReports'</span><span class="p">,</span> <span class="s1">'LabArchive'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$grant</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Database</span> <span class="nv">$db</span> <span class="n">-Query</span> <span class="s2">"SELECT DB_NAME() AS DatabaseName, permission_name, state_desc FROM sys.database_permissions WHERE grantee_principal_id = DATABASE_PRINCIPAL_ID('guest') AND permission_name = 'CONNECT' AND state = 'G'"</span>
+    <span class="s1">'{0,-11} {1}'</span> <span class="o">-f</span> <span class="nv">$db</span><span class="p">,</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$grant</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'guest has CONNECT'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'-'</span> <span class="p">})</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Is this connection encrypted?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT net_transport, auth_scheme, encrypt_option FROM sys.dm_exec_connections WHERE session_id = @@SPID'</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    SQL Day 13 example: five STIG-style checks on each instance, PASS or FAIL.</span>
+
+<span class="cm">    Checks xp_cmdshell and CLR are off, sa is disabled, a server audit is</span>
+<span class="cm">    running with the login events in its specification, and guest can't</span>
+<span class="cm">    connect to any user database. Reads only: fixing is a change of its own.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string[]]</span><span class="nv">$ServerInstance</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-SQL01'</span><span class="p">,</span> <span class="s1">'LAB-SQL01,50433'</span><span class="p">),</span>
+    <span class="no">[string[]]</span><span class="nv">$RequiredAuditGroups</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'SUCCESSFUL_LOGIN_GROUP'</span><span class="p">,</span> <span class="s1">'FAILED_LOGIN_GROUP'</span><span class="p">,</span> <span class="s1">'LOGOUT_GROUP'</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="k">function</span> <span class="nb">Out-Check</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Instance</span><span class="p">,</span> <span class="no">[string]</span><span class="nv">$Check</span><span class="p">,</span> <span class="no">[bool]</span><span class="nv">$Pass</span><span class="p">,</span> <span class="no">[string]</span><span class="nv">$Detail</span><span class="p">)</span> <span class="p">{</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Instance</span> <span class="p">=</span> <span class="nv">$Instance</span><span class="p">;</span> <span class="n">Check</span> <span class="p">=</span> <span class="nv">$Check</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$Pass</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'PASS'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'FAIL'</span> <span class="p">});</span> <span class="n">Detail</span> <span class="p">=</span> <span class="nv">$Detail</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$instance</span> <span class="k">in</span> <span class="nv">$ServerInstance</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$sql</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">ServerInstance</span> <span class="p">=</span> <span class="nv">$instance</span><span class="p">;</span> <span class="n">ErrorAction</span> <span class="p">=</span> <span class="s1">'Stop'</span> <span class="p">}</span>
+    <span class="k">try</span> <span class="p">{</span> <span class="nv">$name</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Query</span> <span class="s2">"SELECT SERVERPROPERTY('ServerName') AS ServerName"</span><span class="p">).</span><span class="n">ServerName</span> <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span> <span class="nb">Write-Warning</span> <span class="s2">"$instance : can't connect"</span><span class="p">;</span> <span class="k">continue</span> <span class="p">}</span>
+
+    <span class="nv">$cfg</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Query</span> <span class="s2">"SELECT name, value_in_use FROM sys.configurations WHERE name IN ('xp_cmdshell', 'clr enabled')"</span>
+    <span class="nv">$xp</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$cfg</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">-Property</span> <span class="n">name</span> <span class="o">-eq</span> <span class="s1">'xp_cmdshell'</span><span class="p">).</span><span class="n">value_in_use</span>
+    <span class="nv">$clr</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$cfg</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">-Property</span> <span class="n">name</span> <span class="o">-eq</span> <span class="s1">'clr enabled'</span><span class="p">).</span><span class="n">value_in_use</span>
+    <span class="nv">$sa</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Query</span> <span class="s2">"SELECT name, is_disabled FROM sys.server_principals WHERE name = 'sa'"</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">-Property</span> <span class="n">name</span> <span class="o">-eq</span> <span class="s1">'sa'</span><span class="p">).</span><span class="n">is_disabled</span>
+    <span class="nv">$audits</span> <span class="p">=</span> <span class="p">@(</span><span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Query</span> <span class="s1">'SELECT name, status_desc FROM sys.dm_server_audit_status'</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">-Property</span> <span class="n">status_desc</span> <span class="o">-eq</span> <span class="s1">'STARTED'</span><span class="p">)</span>
+    <span class="nv">$groups</span> <span class="p">=</span> <span class="p">@((</span><span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Query</span> <span class="s1">'SELECT audit_action_name FROM sys.server_audit_specification_details'</span><span class="p">).</span><span class="n">audit_action_name</span><span class="p">)</span>
+    <span class="nv">$missing</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$RequiredAuditGroups</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$groups</span> <span class="o">-notcontains</span> <span class="nv">$_</span> <span class="p">})</span>
+    <span class="nv">$userDbs</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Query</span> <span class="s1">'SELECT name, state_desc FROM sys.databases'</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">state_desc</span> <span class="o">-eq</span> <span class="s1">'ONLINE'</span> <span class="o">-and</span> <span class="p">@(</span><span class="s1">'master'</span><span class="p">,</span> <span class="s1">'tempdb'</span><span class="p">,</span> <span class="s1">'msdb'</span><span class="p">,</span> <span class="s1">'model'</span><span class="p">)</span> <span class="o">-notcontains</span> <span class="nv">$_</span><span class="p">.</span><span class="n">name</span> <span class="p">}).</span><span class="n">name</span>
+    <span class="nv">$guest</span> <span class="p">=</span> <span class="p">@(</span><span class="k">foreach</span> <span class="p">(</span><span class="nv">$db</span> <span class="k">in</span> <span class="nv">$userDbs</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$grant</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Database</span> <span class="nv">$db</span> <span class="n">-Query</span> <span class="s2">"SELECT permission_name FROM sys.database_permissions WHERE grantee_principal_id = DATABASE_PRINCIPAL_ID('guest') AND permission_name = 'CONNECT' AND state = 'G'"</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$grant</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$db</span> <span class="p">}</span>
+    <span class="p">})</span>
+
+    <span class="nb">Out-Check</span> <span class="nv">$name</span> <span class="s1">'xp_cmdshell is off'</span> <span class="p">(</span><span class="nv">$xp</span> <span class="o">-eq</span> <span class="n">0</span><span class="p">)</span> <span class="s2">"value_in_use = $xp"</span>
+    <span class="nb">Out-Check</span> <span class="nv">$name</span> <span class="s1">'CLR is off'</span> <span class="p">(</span><span class="nv">$clr</span> <span class="o">-eq</span> <span class="n">0</span><span class="p">)</span> <span class="s2">"value_in_use = $clr"</span>
+    <span class="nb">Out-Check</span> <span class="nv">$name</span> <span class="s1">'sa is disabled'</span> <span class="p">(</span><span class="nv">$sa</span> <span class="o">-eq</span> <span class="nv">$true</span><span class="p">)</span> <span class="s2">"is_disabled = $sa"</span>
+    <span class="nv">$auditDetail</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$audits</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'no audit started'</span> <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$missing</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"missing: </span><span class="p">$(</span><span class="nv">$missing</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s2">"running: </span><span class="p">$(</span><span class="nv">$audits</span><span class="p">.</span><span class="n">name</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+    <span class="nb">Out-Check</span> <span class="nv">$name</span> <span class="s1">'Server audit running, login events in it'</span> <span class="p">(</span><span class="nv">$audits</span><span class="p">.</span><span class="n">Count</span> <span class="o">-gt</span> <span class="n">0</span> <span class="o">-and</span> <span class="nv">$missing</span><span class="p">.</span><span class="n">Count</span> <span class="o">-eq</span> <span class="n">0</span><span class="p">)</span> <span class="nv">$auditDetail</span>
+    <span class="nv">$guestDetail</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$guest</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"guest has CONNECT in: </span><span class="p">$(</span><span class="nv">$guest</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s2">"checked </span><span class="p">$(@(</span><span class="nv">$userDbs</span><span class="p">).</span><span class="n">Count</span><span class="p">)</span><span class="s2"> user databases"</span> <span class="p">}</span>
+    <span class="nb">Out-Check</span> <span class="nv">$name</span> <span class="s1">'guest cannot connect to user databases'</span> <span class="p">(</span><span class="nv">$guest</span><span class="p">.</span><span class="n">Count</span> <span class="o">-eq</span> <span class="n">0</span><span class="p">)</span> <span class="nv">$guestDetail</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-13.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the example script (<code>C:\Lab\Scripts\day-13-Test-SqlStig.ps1</code>). Save its output for the ticket. How many checks fail, on which instance?</li>
+<li>Before turning xp_cmdshell off, check no Agent job step uses it (Day 8's <code>sysjobsteps</code> query, looking for <code>xp_cmdshell</code> in the commands).</li>
+<li>Turn xp_cmdshell off, then <code>show advanced options</code> off, each followed by <code>RECONFIGURE</code>: <code>EXEC sp_configure 'xp_cmdshell', 0; RECONFIGURE;</code>. Check <code>value_in_use</code>.</li>
+<li>Create the audit folder on LAB-SQL01: <code>New-Item -Path \\LAB-SQL01\D$\SQLAudit -ItemType Directory</code>. (On a real server, also give the SQL Server service account write access.)</li>
+<li>Create the audit and its specification, and start both:
+    <div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">CREATE</span> <span class="n">SERVER</span> <span class="n">AUDIT</span> <span class="no">[STIG_Audit]</span> <span class="n">TO</span> <span class="n">FILE</span> <span class="p">(</span><span class="n">FILEPATH</span> <span class="p">=</span> <span class="s1">'D:\SQLAudit\'</span><span class="p">,</span> <span class="n">MAXSIZE</span> <span class="p">=</span> <span class="n">200</span> <span class="n">MB</span><span class="p">,</span> <span class="n">MAX_ROLLOVER_FILES</span> <span class="p">=</span> <span class="n">50</span><span class="p">)</span> <span class="n">WITH</span> <span class="p">(</span><span class="n">QUEUE_DELAY</span> <span class="p">=</span> <span class="n">1000</span><span class="p">,</span> <span class="n">ON_FAILURE</span> <span class="p">=</span> <span class="n">SHUTDOWN</span><span class="p">)</span>
+<span class="n">CREATE</span> <span class="n">SERVER</span> <span class="n">AUDIT</span> <span class="n">SPECIFICATION</span> <span class="no">[STIG_Audit_Spec] FOR SERVER AUDIT [STIG_Audit]</span> <span class="n">ADD</span> <span class="p">(</span><span class="n">SUCCESSFUL_LOGIN_GROUP</span><span class="p">),</span> <span class="n">ADD</span> <span class="p">(</span><span class="n">FAILED_LOGIN_GROUP</span><span class="p">),</span> <span class="n">ADD</span> <span class="p">(</span><span class="n">LOGOUT_GROUP</span><span class="p">)</span> <span class="n">WITH</span> <span class="p">(</span><span class="n">STATE</span> <span class="p">=</span> <span class="n">ON</span><span class="p">)</span>
+<span class="n">ALTER</span> <span class="n">SERVER</span> <span class="n">AUDIT</span> <span class="no">[STIG_Audit]</span> <span class="n">WITH</span> <span class="p">(</span><span class="n">STATE</span> <span class="p">=</span> <span class="n">ON</span><span class="p">)</span>
+</code></pre></div>
+    Run each statement with <code>Invoke-Sqlcmd</code>. What happens if you start the audit before the folder exists?</li>
+<li>Revoke guest's CONNECT in LabApp (<code>REVOKE CONNECT FROM guest</code>, with <code>-Database LabApp</code>). Try the same in master: why does it refuse?</li>
+<li>On LAB-SQL01\TOOLS (port 50433), sa isn't disabled. Check its error log for sa logins first (<code>EXEC xp_readerrorlog 0, 1, N'sa'</code>), then disable it: <code>ALTER LOGIN sa DISABLE</code>.</li>
+<li>Run the example script again. Everything should pass.</li>
+<li>Write the ticket note: each finding per instance, what you checked before each fix, the statements, and the before and after output.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why is xp_cmdshell a STIG finding?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It lets SQL Server run operating system commands as its service account, which turns a database login problem into a server problem.</p>
+</details>
+</li>
+<li>
+<p>You turn xp_cmdshell off with sp_configure, but value_in_use still says 1. What's missing?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>RECONFIGURE. sp_configure changes the configured value; RECONFIGURE puts it in use.</p>
+</details>
+</li>
+<li>
+<p>Why can't you revoke guest's CONNECT in master or tempdb?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>SQL Server needs guest there; the STIG leaves master, tempdb and msdb alone and checks only user databases.</p>
+</details>
+</li>
+<li>
+<p>What do you check before disabling sa?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>That nothing logs in as sa: Agent jobs, linked servers, app connection strings, and the error log for recent sa logins.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sql-troubleshooting/day-13-Test-SqlStig.ps1" download>Download this lesson&rsquo;s example script (day-13-Test-SqlStig.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-13-Test-SqlStig.ps1": "<#\n    SQL Day 13 example: five STIG-style checks on each instance, PASS or FAIL.\n\n    Checks xp_cmdshell and CLR are off, sa is disabled, a server audit is\n    running with the login events in its specification, and guest can't\n    connect to any user database. Reads only: fixing is a change of its own.\n#>\nparam(\n    [string[]]$ServerInstance = @('LAB-SQL01', 'LAB-SQL01,50433'),\n    [string[]]$RequiredAuditGroups = @('SUCCESSFUL_LOGIN_GROUP', 'FAILED_LOGIN_GROUP', 'LOGOUT_GROUP')\n)\n\nfunction Out-Check([string]$Instance, [string]$Check, [bool]$Pass, [string]$Detail) {\n    [pscustomobject]@{ Instance = $Instance; Check = $Check; Result = $(if ($Pass) { 'PASS' } else { 'FAIL' }); Detail = $Detail }\n}\n\nforeach ($instance in $ServerInstance) {\n    $sql = @{ ServerInstance = $instance; ErrorAction = 'Stop' }\n    try { $name = (Invoke-Sqlcmd @sql -Query \"SELECT SERVERPROPERTY('ServerName') AS ServerName\").ServerName }\n    catch { Write-Warning \"$instance : can't connect\"; continue }\n\n    $cfg = Invoke-Sqlcmd @sql -Query \"SELECT name, value_in_use FROM sys.configurations WHERE name IN ('xp_cmdshell', 'clr enabled')\"\n    $xp = ($cfg | Where-Object -Property name -eq 'xp_cmdshell').value_in_use\n    $clr = ($cfg | Where-Object -Property name -eq 'clr enabled').value_in_use\n    $sa = (Invoke-Sqlcmd @sql -Query \"SELECT name, is_disabled FROM sys.server_principals WHERE name = 'sa'\" | Where-Object -Property name -eq 'sa').is_disabled\n    $audits = @(Invoke-Sqlcmd @sql -Query 'SELECT name, status_desc FROM sys.dm_server_audit_status' | Where-Object -Property status_desc -eq 'STARTED')\n    $groups = @((Invoke-Sqlcmd @sql -Query 'SELECT audit_action_name FROM sys.server_audit_specification_details').audit_action_name)\n    $missing = @($RequiredAuditGroups | Where-Object { $groups -notcontains $_ })\n    $userDbs = (Invoke-Sqlcmd @sql -Query 'SELECT name, state_desc FROM sys.databases' | Where-Object { $_.state_desc -eq 'ONLINE' -and @('master', 'tempdb', 'msdb', 'model') -notcontains $_.name }).name\n    $guest = @(foreach ($db in $userDbs) {\n        $grant = Invoke-Sqlcmd @sql -Database $db -Query \"SELECT permission_name FROM sys.database_permissions WHERE grantee_principal_id = DATABASE_PRINCIPAL_ID('guest') AND permission_name = 'CONNECT' AND state = 'G'\"\n        if ($grant) { $db }\n    })\n\n    Out-Check $name 'xp_cmdshell is off' ($xp -eq 0) \"value_in_use = $xp\"\n    Out-Check $name 'CLR is off' ($clr -eq 0) \"value_in_use = $clr\"\n    Out-Check $name 'sa is disabled' ($sa -eq $true) \"is_disabled = $sa\"\n    $auditDetail = if (-not $audits.Count) { 'no audit started' } elseif ($missing.Count) { \"missing: $($missing -join ', ')\" } else { \"running: $($audits.name -join ', ')\" }\n    Out-Check $name 'Server audit running, login events in it' ($audits.Count -gt 0 -and $missing.Count -eq 0) $auditDetail\n    $guestDetail = if ($guest.Count) { \"guest has CONNECT in: $($guest -join ', ')\" } else { \"checked $(@($userDbs).Count) user databases\" }\n    Out-Check $name 'guest cannot connect to user databases' ($guest.Count -eq 0) $guestDetail\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-12.html"><small>&larr; Previous</small>Day 12: Patching SQL Server</a><a class="next" href="day-14.html"><small>Next &rarr;</small>Day 14: Health checks at scale</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 12: Patching SQL Server · PowerShell Academy</title>
+<meta name="description" content="Day 12: Patching SQL Server">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-12.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>SQL course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>A SQL Server from the outside</a></li><li><a href="day-02.html"><span class="day">2</span>Reading the logs</a></li><li><a href="day-03.html"><span class="day">3</span>Connection problems</a></li><li><a href="day-04.html"><span class="day">4</span>Logins, users and permissions</a></li><li><a href="day-05.html"><span class="day">5</span>Backups that work</a></li><li><a href="day-06.html"><span class="day">6</span>Restores you&#x27;ve practiced</a></li><li><a href="day-07.html"><span class="day">7</span>Disk space and file growth</a></li><li><a href="day-08.html"><span class="day">8</span>SQL Agent jobs</a></li><li><a href="day-09.html"><span class="day">9</span>Blocking and slow queries, without writing queries</a></li><li><a href="day-10.html"><span class="day">10</span>Index and statistics maintenance</a></li><li><a href="day-11.html"><span class="day">11</span>Corruption and DBCC CHECKDB</a></li><li><a href="day-12.html" class="current" aria-current="page"><span class="day">12</span>Patching SQL Server</a></li><li><a href="day-13.html"><span class="day">13</span>Hardening and compliance</a></li><li><a href="day-14.html"><span class="day">14</span>Health checks at scale</a></li><li><a href="day-15.html"><span class="day">15</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">SQL</a> &rsaquo; Day 12</div>
+<h1 id="day-12-patching-sql-server">Day 12: Patching SQL Server</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-12.html">Start the Day 12 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> read a SQL Server version number, check every instance against the build your team approved, and plan an update, including the order with availability groups and the tests afterwards.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="how-sql-server-is-updated">How SQL Server is updated</h3>
+<p>Since SQL Server 2017 there are no service packs. Microsoft ships:</p>
+<ul>
+<li><strong>Cumulative updates (CUs):</strong> every fix and improvement so far, in one package, every couple of months for a version's first years. Each CU includes all the CUs before it, so you install only the newest one you've approved.</li>
+<li><strong>Security updates:</strong> for a version's two branches. <strong>CU branch</strong> servers take a security update built on the latest CU; <strong>GDR branch</strong> servers (still on the original release, plus security fixes only) take the GDR security update. Pick one branch per instance and stay on it.</li>
+</ul>
+<p>Windows updates are separate. Patch the operating system and SQL Server on their own schedules, or in the same window if your team prefers, but plan both.</p>
+<h3 id="reading-a-version">Reading a version</h3>
+<p><code>SERVERPROPERTY('ProductVersion')</code> returns something like <code>16.0.4165.4</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Here</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Major</td>
+<td>16</td>
+<td>The version: 16 is SQL Server 2022, 15 is 2019, 14 is 2017</td>
+</tr>
+<tr>
+<td>Minor</td>
+<td>0</td>
+<td>Always 0 for these versions</td>
+</tr>
+<tr>
+<td>Build</td>
+<td>4165</td>
+<td>Which CU or security update. Higher is newer</td>
+</tr>
+<tr>
+<td>Revision</td>
+<td>4</td>
+<td>A small rebuild within that update</td>
+</tr>
+</tbody>
+</table>
+<p><code>SERVERPROPERTY('ProductUpdateLevel')</code> gives the CU name (<code>CU16</code>). Compare versions as <code>[version]</code> objects, not text: as text, <code>16.0.900</code> looks newer than <code>16.0.4165</code>.</p>
+<p>The builds in this course's lab are <strong>examples</strong>. Your team keeps the real approved builds, after testing, in a list like <code>C:\Lab\SQL\approved-builds.csv</code>, and Microsoft's "latest updates" page for each version lists every build.</p>
+<h3 id="planning-an-update">Planning an update</h3>
+<p>Before:</p>
+<ul>
+<li>A change ticket, a window, and the app owners told (everything on the instance stops during the restart).</li>
+<li>The CU's <strong>known issues</strong> read, and the update tested on a non-production instance first.</li>
+<li>Recent backups verified (Day 5) and a recent clean CHECKDB (Day 11). A VM snapshot is not a backup.</li>
+<li>On a server with <strong>more than one instance</strong>, setup updates shared components and usually wants a restart of the whole server. Patching one instance can stop the others: plan the window for all of them.</li>
+</ul>
+<p>The order with an <strong>availability group</strong>: patch the secondary replicas first, fail over to a patched secondary, then patch the old primary. Each database is offline only for the failover, not for the whole install. (Leave automatic failover off while replicas are on different builds, as your runbook says.)</p>
+<p>After:</p>
+<ul>
+<li>The version is the one you planned, on every instance you touched.</li>
+<li>The services are running, and the error log since the restart has no new errors.</li>
+<li>Agent jobs run (check the next scheduled one), and the app owner confirms the app works.</li>
+</ul>
+<p>Rollback: a CU can be uninstalled from <strong>Programs and Features</strong> (Installed updates). Know how before you start, and how long it takes.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Finding out which version an instance runs:</p>
+<ul>
+<li><strong>Click:</strong> SSMS &gt; Object Explorer shows the version next to the server name; or the server's <strong>Properties</strong> &gt; <strong>General</strong>.</li>
+<li><strong>Command:</strong> <code>SELECT SERVERPROPERTY('ProductVersion'), SERVERPROPERTY('ProductUpdateLevel')</code> with <code>Invoke-Sqlcmd</code>, for one instance.</li>
+<li><strong>At scale:</strong> today's example script checks every instance in the list against the approved build for its version and says CURRENT, BEHIND, NEWER or UNREACHABLE.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For an update: every instance by name with its version before, the approved build and CU, the window, who was told, the order, the version after, the checks after (services, error log, jobs, app owner's OK), and the rollback plan you didn't need.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Patch instances, not servers: "LAB-SQL01\TOOLS to 15.0.4415.2" says what changed. "Patched the SQL box" doesn't say which instance, or that the restart also stopped LAB-SQL01's default instance.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A version report against the approved list, run weekly, means nobody has to remember which instance missed the last update: the report says so.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Security updates close holes your ACAS scans will report (see the ACAS course). Don't let an instance fall behind because it's "only a tools server": an unpatched instance on the network is still a way in. Install updates only from Microsoft or your approved software source, never from a download link in an email.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The default instance's version:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"SELECT SERVERPROPERTY('ServerName') AS ServerName, SERVERPROPERTY('ProductVersion') AS Version, SERVERPROPERTY('ProductUpdateLevel') AS UpdateLevel"</span>
+</code></pre></div>
+<p>The TOOLS instance, by name, then by port. Why does the first fail?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">try</span> <span class="p">{</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="s1">'LAB-SQL01\TOOLS'</span> <span class="n">-Query</span> <span class="s1">'SELECT @@VERSION'</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span> <span class="p">}</span>
+<span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="s1">'LAB-SQL01,50433'</span> <span class="n">-Query</span> <span class="s2">"SELECT SERVERPROPERTY('ServerName') AS ServerName, SERVERPROPERTY('ProductVersion') AS Version, SERVERPROPERTY('ProductUpdateLevel') AS UpdateLevel"</span>
+<span class="nb">Get-Service</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-Name</span> <span class="n">SQLBrowser</span><span class="p">,</span> <span class="s1">'MSSQL$TOOLS'</span>
+</code></pre></div>
+<p>The approved builds, and comparing versions properly:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">SQL</span><span class="p">\</span><span class="n">approved-builds</span><span class="p">.</span><span class="n">csv</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">Product</span><span class="p">,</span> <span class="n">Major</span><span class="p">,</span> <span class="n">ApprovedBuild</span><span class="p">,</span> <span class="n">ApprovedOn</span>
+<span class="s1">'16.0.900.1'</span> <span class="o">-lt</span> <span class="s1">'16.0.4165.4'</span>
+<span class="no">[version]</span><span class="s1">'16.0.900.1'</span> <span class="o">-lt</span> <span class="no">[version]</span><span class="s1">'16.0.4165.4'</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    SQL Day 12 example: every instance's version against the approved build.</span>
+
+<span class="cm">    Reads the instance list and the approved-build list, connects to each</span>
+<span class="cm">    instance, and says CURRENT, BEHIND, NEWER (not yet approved) or</span>
+<span class="cm">    UNREACHABLE, with the build numbers side by side.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$InstanceFile</span> <span class="p">=</span> <span class="s1">'C:\Lab\SQL\instances.csv'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$ApprovedFile</span> <span class="p">=</span> <span class="s1">'C:\Lab\SQL\approved-builds.csv'</span>
+<span class="p">)</span>
+
+<span class="nv">$approved</span> <span class="p">=</span> <span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="nv">$ApprovedFile</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$instance</span> <span class="k">in</span> <span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="nv">$InstanceFile</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="nv">$v</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$instance</span><span class="p">.</span><span class="n">Connect</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="n">-Query</span> <span class="s2">"SELECT SERVERPROPERTY('ProductVersion') AS Version, SERVERPROPERTY('ProductUpdateLevel') AS UpdateLevel"</span>
+    <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Instance</span> <span class="p">=</span> <span class="nv">$instance</span><span class="p">.</span><span class="n">Name</span><span class="p">;</span> <span class="n">Product</span> <span class="p">=</span> <span class="s1">''</span><span class="p">;</span> <span class="n">Build</span> <span class="p">=</span> <span class="s1">''</span><span class="p">;</span> <span class="n">Approved</span> <span class="p">=</span> <span class="s1">''</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="s1">'UNREACHABLE'</span><span class="p">;</span> <span class="n">Detail</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span> <span class="n">-split</span> <span class="s1">'\. '</span><span class="p">)[</span><span class="n">0</span><span class="p">]</span> <span class="p">}</span>
+        <span class="k">continue</span>
+    <span class="p">}</span>
+    <span class="nv">$have</span> <span class="p">=</span> <span class="no">[version]</span><span class="nv">$v</span><span class="p">.</span><span class="n">Version</span>
+    <span class="nv">$rule</span> <span class="p">=</span> <span class="nv">$approved</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">-Property</span> <span class="n">Major</span> <span class="o">-eq</span> <span class="nv">$have</span><span class="p">.</span><span class="n">Major</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$rule</span><span class="p">)</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Instance</span> <span class="p">=</span> <span class="nv">$instance</span><span class="p">.</span><span class="n">Name</span><span class="p">;</span> <span class="n">Product</span> <span class="p">=</span> <span class="s2">"major version </span><span class="p">$(</span><span class="nv">$have</span><span class="p">.</span><span class="n">Major</span><span class="p">)</span><span class="s2">"</span><span class="p">;</span> <span class="n">Build</span> <span class="p">=</span> <span class="s2">"$have (</span><span class="p">$(</span><span class="nv">$v</span><span class="p">.</span><span class="n">UpdateLevel</span><span class="p">)</span><span class="s2">)"</span><span class="p">;</span> <span class="n">Approved</span> <span class="p">=</span> <span class="s1">''</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="s1">'NO RULE'</span><span class="p">;</span> <span class="n">Detail</span> <span class="p">=</span> <span class="s1">'No approved build for this version: ask the DBA team'</span> <span class="p">}</span>
+        <span class="k">continue</span>
+    <span class="p">}</span>
+    <span class="nv">$want</span> <span class="p">=</span> <span class="no">[version]</span><span class="nv">$rule</span><span class="p">.</span><span class="n">ApprovedBuild</span>
+    <span class="nv">$result</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$have</span> <span class="o">-lt</span> <span class="nv">$want</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'BEHIND'</span> <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$have</span> <span class="o">-gt</span> <span class="nv">$want</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'NEWER'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'CURRENT'</span> <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Instance</span> <span class="p">=</span> <span class="nv">$instance</span><span class="p">.</span><span class="n">Name</span>
+        <span class="n">Product</span>  <span class="p">=</span> <span class="nv">$rule</span><span class="p">.</span><span class="n">Product</span>
+        <span class="n">Build</span>    <span class="p">=</span> <span class="s2">"$have (</span><span class="p">$(</span><span class="nv">$v</span><span class="p">.</span><span class="n">UpdateLevel</span><span class="p">)</span><span class="s2">)"</span>
+        <span class="n">Approved</span> <span class="p">=</span> <span class="s2">"$want (approved </span><span class="p">$(</span><span class="nv">$rule</span><span class="p">.</span><span class="n">ApprovedOn</span><span class="p">)</span><span class="s2">)"</span>
+        <span class="n">Result</span>   <span class="p">=</span> <span class="nv">$result</span>
+        <span class="n">Detail</span>   <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$result</span> <span class="o">-eq</span> <span class="s1">'BEHIND'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Plan the update'</span> <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$result</span> <span class="o">-eq</span> <span class="s1">'NEWER'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Newer than approved: was it tested?'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">''</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-12.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Read the default instance's version and CU. Which SQL Server version is it?</li>
+<li>Connect to <code>LAB-SQL01\TOOLS</code> by name. Read the error and the services on LAB-SQL01. Why does it fail, and how do you connect instead?</li>
+<li>Read the TOOLS instance's version. Which version, and which CU?</li>
+<li>Read the approved-builds list. Show why comparing versions as text gets it wrong, and as <code>[version]</code> gets it right.</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-12-Get-SqlPatchStatus.ps1</code>). Which instances are current, which are behind, and which can't be reached?</li>
+<li>LAB-SQL02 is in the instance list but doesn't answer. What do you check before calling it "down" (hint: the notes column, and who owns it)? What should happen to the list?</li>
+<li>Write the update plan for LAB-SQL01\TOOLS: the target build, the window (and why it affects the default instance too), the checks before, the steps, the checks after, and the rollback.</li>
+<li>On your lab VM, if you have a test instance and an approved CU: install it, then run the example script against it.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What do the parts of 15.0.4322.2 tell you?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Major 15 is SQL Server 2019, and build 4322 (revision 2) identifies the cumulative update installed.</p>
+</details>
+</li>
+<li>
+<p>Why compare versions as [version] and not as text?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Text compares character by character, so 16.0.900 looks newer than 16.0.4165. [version] compares each number.</p>
+</details>
+</li>
+<li>
+<p>In what order do you patch an availability group?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The secondary replicas first, then fail over to a patched secondary, then patch the old primary.</p>
+</details>
+</li>
+<li>
+<p>You're patching only the TOOLS instance. Why does the window need to cover the default instance on the same server too?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Setup updates shared components and usually needs the server restarted, which stops every instance on it.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sql-troubleshooting/day-12-Get-SqlPatchStatus.ps1" download>Download this lesson&rsquo;s example script (day-12-Get-SqlPatchStatus.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-12-Get-SqlPatchStatus.ps1": "<#\n    SQL Day 12 example: every instance's version against the approved build.\n\n    Reads the instance list and the approved-build list, connects to each\n    instance, and says CURRENT, BEHIND, NEWER (not yet approved) or\n    UNREACHABLE, with the build numbers side by side.\n#>\nparam(\n    [string]$InstanceFile = 'C:\\Lab\\SQL\\instances.csv',\n    [string]$ApprovedFile = 'C:\\Lab\\SQL\\approved-builds.csv'\n)\n\n$approved = Import-Csv -Path $ApprovedFile\nforeach ($instance in Import-Csv -Path $InstanceFile) {\n    try {\n        $v = Invoke-Sqlcmd -ServerInstance $instance.Connect -ErrorAction Stop -Query \"SELECT SERVERPROPERTY('ProductVersion') AS Version, SERVERPROPERTY('ProductUpdateLevel') AS UpdateLevel\"\n    } catch {\n        [pscustomobject]@{ Instance = $instance.Name; Product = ''; Build = ''; Approved = ''; Result = 'UNREACHABLE'; Detail = ($_.Exception.Message -split '\\. ')[0] }\n        continue\n    }\n    $have = [version]$v.Version\n    $rule = $approved | Where-Object -Property Major -eq $have.Major\n    if (-not $rule) {\n        [pscustomobject]@{ Instance = $instance.Name; Product = \"major version $($have.Major)\"; Build = \"$have ($($v.UpdateLevel))\"; Approved = ''; Result = 'NO RULE'; Detail = 'No approved build for this version: ask the DBA team' }\n        continue\n    }\n    $want = [version]$rule.ApprovedBuild\n    $result = if ($have -lt $want) { 'BEHIND' } elseif ($have -gt $want) { 'NEWER' } else { 'CURRENT' }\n    [pscustomobject]@{\n        Instance = $instance.Name\n        Product  = $rule.Product\n        Build    = \"$have ($($v.UpdateLevel))\"\n        Approved = \"$want (approved $($rule.ApprovedOn))\"\n        Result   = $result\n        Detail   = if ($result -eq 'BEHIND') { 'Plan the update' } elseif ($result -eq 'NEWER') { 'Newer than approved: was it tested?' } else { '' }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-11.html"><small>&larr; Previous</small>Day 11: Corruption and DBCC CHECKDB</a><a class="next" href="day-13.html"><small>Next &rarr;</small>Day 13: Hardening and compliance</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 13: Backup, restore and rebuild · PowerShell Academy</title>
+<meta name="description" content="Day 13: Backup, restore and rebuild">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-13.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>IIS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>How IIS handles a request</a></li><li><a href="day-02.html"><span class="day">2</span>applicationHost.config and web.config, in depth</a></li><li><a href="day-03.html"><span class="day">3</span>App pools: identity, recycling and health</a></li><li><a href="day-04.html"><span class="day">4</span>Bindings, host names and SNI at scale</a></li><li><a href="day-05.html"><span class="day">5</span>HTTPS done properly</a></li><li><a href="day-06.html"><span class="day">6</span>Authentication and authorization</a></li><li><a href="day-07.html"><span class="day">7</span>Hardening IIS</a></li><li><a href="day-08.html"><span class="day">8</span>URL Rewrite and ARR</a></li><li><a href="day-09.html"><span class="day">9</span>Deploying sites to many servers</a></li><li><a href="day-10.html"><span class="day">10</span>Logging and log analysis</a></li><li><a href="day-11.html"><span class="day">11</span>Failed Request Tracing and deeper troubleshooting</a></li><li><a href="day-12.html"><span class="day">12</span>Performance</a></li><li><a href="day-13.html" class="current" aria-current="page"><span class="day">13</span>Backup, restore and rebuild</a></li><li><a href="day-14.html"><span class="day">14</span>IIS configuration as code</a></li><li><a href="day-15.html"><span class="day">15</span>Capstone</a></li></ol>
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">IIS</a> &rsaquo; Day 13</div>
+<h1 id="day-13-backup-restore-and-rebuild">Day 13: Backup, restore and rebuild</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-13.html">Start the Day 13 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> back up a server's IIS configuration and certificates, put a configuration back after a mistake, rebuild a site on a clean server from scripts, and prove the rebuild matches the original.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 40 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="what-makes-up-a-web-server">What makes up a web server</h3>
+<p>If LAB-WEB01 died tonight, what would you need to build its replacement?</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Where it lives</th>
+<th>How you get it back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IIS configuration</td>
+<td><code>C:\Windows\System32\inetsrv\config\applicationHost.config</code> (plus <code>administration.config</code>, <code>redirection.config</code>)</td>
+<td>A configuration backup on the same server, or a rebuild script</td>
+</tr>
+<tr>
+<td>Roles and features</td>
+<td>Windows</td>
+<td><code>Install-WindowsFeature</code> from a list</td>
+</tr>
+<tr>
+<td>Site content</td>
+<td><code>C:\inetpub\&lt;site&gt;</code></td>
+<td>The deployment package (Day 9), not a copy of the server</td>
+</tr>
+<tr>
+<td>Per-server files</td>
+<td><code>appsettings.json</code> and the like</td>
+<td>Kept with the server's record, or rebuilt from the data in it</td>
+</tr>
+<tr>
+<td>Certificates and their private keys</td>
+<td><code>Cert:\LocalMachine\My</code></td>
+<td>A password-protected PFX export, or a new certificate from your CA</td>
+</tr>
+</tbody>
+</table>
+<h3 id="three-kinds-of-copy">Three kinds of copy</h3>
+<ol>
+<li><strong>Configuration history</strong> (Day 2): IIS saves <code>applicationHost.config</code> to <code>C:\inetpub\history</code> on its own when it changes. Good for "what changed yesterday", but only the last 10 or so copies, and only on that server.</li>
+<li><strong>Configuration backups:</strong> <code>Backup-WebConfiguration -Name &lt;name&gt;</code> saves the configuration files to <code>C:\Windows\System32\inetsrv\backup\&lt;name&gt;</code>, and <code>Restore-WebConfiguration</code> puts them back. Take one before every change you make by hand, named for the ticket. It restores <strong>everything</strong> on the server to that moment: every site and pool, not just the one you broke.</li>
+<li><strong>Rebuild scripts:</strong> a script (or a data file and a script, Day 14) that builds the pools, sites and bindings from nothing. This is your real disaster plan: it works on a new server, and it's readable, so a reviewer can see exactly what a server should have.</li>
+</ol>
+<h3 id="why-not-copy-applicationhostconfig-to-a-new-server">Why not copy applicationHost.config to a new server?</h3>
+<p>It's tempting, and it mostly works, until it doesn't. The file names sites by ID, can reference features the new server lacks, and holds secrets (app pool passwords, for example) <strong>encrypted with keys that belong to the old server</strong>. On the new server those secrets don't decrypt. Rebuild with a script instead, and treat the old file as a reference to compare against.</p>
+<h3 id="certificates">Certificates</h3>
+<p>A site's certificate is only useful with its <strong>private key</strong>. To move one, export it with the key to a <code>.pfx</code> file protected by a strong password (from the vault, never typed into a script), copy it to the new server, import it into <code>Cert:\LocalMachine\My</code>, and bind it. Then delete the <code>.pfx</code> from places it doesn't need to be. Remember the name: a certificate for <code>lab-web01.lab.local</code> is valid only when users reach the server by that name.</p>
+<h3 id="prove-the-rebuild-matches">Prove the rebuild matches</h3>
+<p>A rebuild isn't done until you've compared it with the original: the same pools with the same settings, the same sites with the same paths and bindings, the same files (by hash, Day 9), and the site answering. Compare objects, not screenshots: export both servers' settings the same way and let <code>Compare-Object</code> list the differences.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Making sure you can rebuild a web server:</p>
+<ul>
+<li><strong>Click:</strong> IIS Manager's <strong>Shared Configuration</strong> &gt; <strong>Export Configuration</strong>, and a certificate export from the Certificates console.</li>
+<li><strong>Command:</strong> <code>Backup-WebConfiguration</code> on one server before a change, and <code>Export-PfxCertificate</code> for its certificate.</li>
+<li><strong>At scale:</strong> a rebuild script plus today's example script, which exports the pools, sites and bindings from any two servers the same way and lists every difference.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For a backup or restore: the backup's name and server, why you restored it (what broke and when), what else on the server went back with it, and the checks after. For a rebuild drill: the source and target servers, what was rebuilt, the certificate's thumbprint, and the comparison result.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Name backups after the ticket and the server: <code>CHG1234-LAB-WEB01-before</code>. "backup1" on five servers tells nobody which one to restore.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A rebuild you've only done by hand is a rebuild you can't promise. Script it, run it on a spare server now and then, and compare: that's the only proof it still works.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A PFX file and its password together are the server's identity. Keep the password in the vault, never in the script or the ticket, store PFX files only where your policy allows, and delete working copies after the import.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>A backup named for the ticket, and where it went:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Backup-WebConfiguration</span> <span class="n">-Name</span> <span class="s1">'CHG1234-LAB-WEB01-before'</span>
+<span class="nb">Get-WebConfigurationBackup</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="s1">'C:\Windows\System32\inetsrv\backup\CHG1234-LAB-WEB01-before'</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Length</span>
+</code></pre></div>
+<p>A mistake: the wrong site is removed. Then the restore:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Remove-Website</span> <span class="n">-Name</span> <span class="n">LabApp</span>
+<span class="nb">Get-Website</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">State</span>
+<span class="nb">Restore-WebConfiguration</span> <span class="n">-Name</span> <span class="s1">'CHG1234-LAB-WEB01-before'</span>
+<span class="nb">Get-Website</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">State</span>
+</code></pre></div>
+<p>LAB-WEB03 is a fresh server with IIS installed and nothing else:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB03</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-Website</span><span class="p">;</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">State</span><span class="p">;</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">}</span>
+</code></pre></div>
+<p>LabApp's certificate on LAB-WEB01, exported with its key:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$cert</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">Cert</span><span class="p">:\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">-Property</span> <span class="n">Subject</span> <span class="o">-eq</span> <span class="s1">'CN=lab-web01.lab.local'</span>
+<span class="nv">$password</span> <span class="p">=</span> <span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabPfxPassword</span>
+<span class="nb">Export-PfxCertificate</span> <span class="n">-Cert</span> <span class="nv">$cert</span> <span class="n">-FilePath</span> <span class="s1">'C:\Lab\Certs\labapp-web01-rebuild.pfx'</span> <span class="n">-Password</span> <span class="nv">$password</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    IIS Day 13 example: compare two web servers' IIS setup, setting by setting.</span>
+
+<span class="cm">    Exports the app pools (runtime, start mode, identity, idle timeout), the</span>
+<span class="cm">    sites (folder, pool) and the bindings from each server the same way, and</span>
+<span class="cm">    lists every difference. No output after the header means they match.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$ReferenceComputer</span> <span class="p">=</span> <span class="s1">'LAB-WEB01'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$DifferenceComputer</span> <span class="p">=</span> <span class="s1">'LAB-WEB03'</span>
+<span class="p">)</span>
+
+<span class="k">function</span> <span class="nb">Get-IisDefinition</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$ComputerName</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$pool</span> <span class="k">in</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">IIS</span><span class="p">:\</span><span class="n">AppPools</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$p</span> <span class="p">=</span> <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="s2">"IIS:\AppPools\</span><span class="p">$(</span><span class="nv">$pool</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Item</span> <span class="p">=</span> <span class="s2">"Pool </span><span class="p">$(</span><span class="nv">$pool</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span><span class="p">;</span> <span class="n">Setting</span> <span class="p">=</span> <span class="s1">'Runtime'</span><span class="p">;</span> <span class="n">Value</span> <span class="p">=</span> <span class="nv">$p</span><span class="p">.</span><span class="n">managedRuntimeVersion</span> <span class="p">}</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Item</span> <span class="p">=</span> <span class="s2">"Pool </span><span class="p">$(</span><span class="nv">$pool</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span><span class="p">;</span> <span class="n">Setting</span> <span class="p">=</span> <span class="s1">'StartMode'</span><span class="p">;</span> <span class="n">Value</span> <span class="p">=</span> <span class="nv">$p</span><span class="p">.</span><span class="n">startMode</span> <span class="p">}</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Item</span> <span class="p">=</span> <span class="s2">"Pool </span><span class="p">$(</span><span class="nv">$pool</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span><span class="p">;</span> <span class="n">Setting</span> <span class="p">=</span> <span class="s1">'Identity'</span><span class="p">;</span> <span class="n">Value</span> <span class="p">=</span> <span class="nv">$p</span><span class="p">.</span><span class="n">processModel</span><span class="p">.</span><span class="n">identityType</span> <span class="p">}</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Item</span> <span class="p">=</span> <span class="s2">"Pool </span><span class="p">$(</span><span class="nv">$pool</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span><span class="p">;</span> <span class="n">Setting</span> <span class="p">=</span> <span class="s1">'IdleTimeout'</span><span class="p">;</span> <span class="n">Value</span> <span class="p">=</span> <span class="no">[string]</span><span class="nv">$p</span><span class="p">.</span><span class="n">processModel</span><span class="p">.</span><span class="n">idleTimeout</span> <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$site</span> <span class="k">in</span> <span class="nb">Get-Website</span><span class="p">)</span> <span class="p">{</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Item</span> <span class="p">=</span> <span class="s2">"Site </span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span><span class="p">;</span> <span class="n">Setting</span> <span class="p">=</span> <span class="s1">'Path'</span><span class="p">;</span> <span class="n">Value</span> <span class="p">=</span> <span class="nv">$site</span><span class="p">.</span><span class="n">PhysicalPath</span> <span class="p">}</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Item</span> <span class="p">=</span> <span class="s2">"Site </span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span><span class="p">;</span> <span class="n">Setting</span> <span class="p">=</span> <span class="s1">'Pool'</span><span class="p">;</span> <span class="n">Value</span> <span class="p">=</span> <span class="nv">$site</span><span class="p">.</span><span class="n">ApplicationPool</span> <span class="p">}</span>
+            <span class="k">foreach</span> <span class="p">(</span><span class="nv">$b</span> <span class="k">in</span> <span class="nb">Get-WebBinding</span> <span class="n">-Name</span> <span class="nv">$site</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span> <span class="p">{</span>
+                <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Item</span> <span class="p">=</span> <span class="s2">"Site </span><span class="p">$(</span><span class="nv">$site</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span><span class="p">;</span> <span class="n">Setting</span> <span class="p">=</span> <span class="s1">'Binding'</span><span class="p">;</span> <span class="n">Value</span> <span class="p">=</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$b</span><span class="p">.</span><span class="n">protocol</span><span class="p">)</span><span class="s2"> </span><span class="p">$(</span><span class="nv">$b</span><span class="p">.</span><span class="n">bindingInformation</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Setting</span><span class="p">,</span> <span class="n">Value</span>
+<span class="p">}</span>
+
+<span class="nv">$ref</span> <span class="p">=</span> <span class="nb">Get-IisDefinition</span> <span class="n">-ComputerName</span> <span class="nv">$ReferenceComputer</span>
+<span class="nv">$dif</span> <span class="p">=</span> <span class="nb">Get-IisDefinition</span> <span class="n">-ComputerName</span> <span class="nv">$DifferenceComputer</span>
+<span class="s2">"Comparing $ReferenceComputer (&lt;=) with $DifferenceComputer (=&gt;): </span><span class="p">$(@(</span><span class="nv">$ref</span><span class="p">).</span><span class="n">Count</span><span class="p">)</span><span class="s2"> and </span><span class="p">$(@(</span><span class="nv">$dif</span><span class="p">).</span><span class="n">Count</span><span class="p">)</span><span class="s2"> settings"</span>
+<span class="nb">Compare-Object</span> <span class="n">-ReferenceObject</span> <span class="nv">$ref</span> <span class="n">-DifferenceObject</span> <span class="nv">$dif</span> <span class="n">-Property</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Setting</span><span class="p">,</span> <span class="n">Value</span> <span class="p">|</span>
+    <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Setting</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">SideIndicator</span><span class="p">,</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Setting</span><span class="p">,</span> <span class="n">Value</span> <span class="n">-AutoSize</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-13.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Back up LAB-WEB01's configuration with a name for ticket CHG1234, and list the backups.</li>
+<li>Remove the LabApp site by mistake (it's a lab), check it's gone and that <code>http://lab-web01:8080/</code> fails, then restore the backup and check again. What else would the restore have undone if someone had made another change since the backup?</li>
+<li>Look at LAB-WEB03. What does it have, and what's missing to run LabApp?</li>
+<li>LAB-WEB03 is the standby that would replace LAB-WEB01. Export LAB-WEB01's LabApp certificate to <code>C:\Lab\Certs\labapp-web01-rebuild.pfx</code> with the password from the vault, and copy it to <code>\\LAB-WEB03\C$\Lab\</code>.</li>
+<li>Copy LabApp's content to <code>\\LAB-WEB03\C$\inetpub\LabApp</code> (in real life, from the deployment package; here, from LAB-WEB01).</li>
+<li>Rebuild on LAB-WEB03 in one <code>Invoke-Command</code>: import the PFX, create <code>LabAppPool</code>, create the <code>LabApp</code> site on port 8080 with that pool, add the https binding for <code>lab-web01.lab.local</code> on 443 with SNI, and bind the certificate.</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-13-Compare-IisServer.ps1</code>) before and after the rebuild. Before, what's missing? After, are there any differences left? If there are, fix them on LAB-WEB03 and run it again.</li>
+<li>Request <code>http://lab-web03:8080/</code>. Then delete the PFX from <code>\\LAB-WEB03\C$\Lab</code>.</li>
+<li>Write the ticket note for the drill: the backup and restore, what was rebuilt on LAB-WEB03, the certificate thumbprint, the comparison result, and the PFX cleanup.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>You restore a configuration backup to undo one bad change. What else goes back?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Everything in IIS's configuration on that server: every site, pool and setting changed since the backup, not just the one you meant.</p>
+</details>
+</li>
+<li>
+<p>Why rebuild a new server from a script instead of copying applicationHost.config to it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Secrets in the file are encrypted with the old server's keys, IDs and features may not match, and a script shows exactly what the server should have.</p>
+</details>
+</li>
+<li>
+<p>What do you need to move a site's certificate to another server?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The certificate with its private key, exported to a password-protected PFX, the password (from the vault), and an import into Cert:\LocalMachine\My on the new server.</p>
+</details>
+</li>
+<li>
+<p>When is a rebuild finished?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>When a comparison shows the same pools, settings, sites, bindings and files as the original, and the site answers.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/iis-admin/day-13-Compare-IisServer.ps1" download>Download this lesson&rsquo;s example script (day-13-Compare-IisServer.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-13-Compare-IisServer.ps1": "<#\n    IIS Day 13 example: compare two web servers' IIS setup, setting by setting.\n\n    Exports the app pools (runtime, start mode, identity, idle timeout), the\n    sites (folder, pool) and the bindings from each server the same way, and\n    lists every difference. No output after the header means they match.\n#>\nparam(\n    [string]$ReferenceComputer = 'LAB-WEB01',\n    [string]$DifferenceComputer = 'LAB-WEB03'\n)\n\nfunction Get-IisDefinition([string]$ComputerName) {\n    Invoke-Command -ComputerName $ComputerName -ScriptBlock {\n        foreach ($pool in Get-ChildItem -Path IIS:\\AppPools) {\n            $p = Get-ItemProperty -Path \"IIS:\\AppPools\\$($pool.Name)\"\n            [pscustomobject]@{ Item = \"Pool $($pool.Name)\"; Setting = 'Runtime'; Value = $p.managedRuntimeVersion }\n            [pscustomobject]@{ Item = \"Pool $($pool.Name)\"; Setting = 'StartMode'; Value = $p.startMode }\n            [pscustomobject]@{ Item = \"Pool $($pool.Name)\"; Setting = 'Identity'; Value = $p.processModel.identityType }\n            [pscustomobject]@{ Item = \"Pool $($pool.Name)\"; Setting = 'IdleTimeout'; Value = [string]$p.processModel.idleTimeout }\n        }\n        foreach ($site in Get-Website) {\n            [pscustomobject]@{ Item = \"Site $($site.Name)\"; Setting = 'Path'; Value = $site.PhysicalPath }\n            [pscustomobject]@{ Item = \"Site $($site.Name)\"; Setting = 'Pool'; Value = $site.ApplicationPool }\n            foreach ($b in Get-WebBinding -Name $site.Name) {\n                [pscustomobject]@{ Item = \"Site $($site.Name)\"; Setting = 'Binding'; Value = \"$($b.protocol) $($b.bindingInformation)\" }\n            }\n        }\n    } | Select-Object -Property Item, Setting, Value\n}\n\n$ref = Get-IisDefinition -ComputerName $ReferenceComputer\n$dif = Get-IisDefinition -ComputerName $DifferenceComputer\n\"Comparing $ReferenceComputer (<=) with $DifferenceComputer (=>): $(@($ref).Count) and $(@($dif).Count) settings\"\nCompare-Object -ReferenceObject $ref -DifferenceObject $dif -Property Item, Setting, Value |\n    Sort-Object -Property Item, Setting | Format-Table -Property SideIndicator, Item, Setting, Value -AutoSize\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-12.html"><small>&larr; Previous</small>Day 12: Performance</a><a class="next" href="day-14.html"><small>Next &rarr;</small>Day 14: IIS configuration as code</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>
