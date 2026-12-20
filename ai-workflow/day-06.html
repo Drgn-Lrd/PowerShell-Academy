@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 6: Troubleshooting · PowerShell Academy</title>
+<meta name="description" content="Session 6: Troubleshooting">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>AI course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>What AI is good and bad at</a></li><li><a href="day-02.html"><span class="day">2</span>Rules first: what never goes in</a></li><li><a href="day-03.html"><span class="day">3</span>Reading and explaining scripts</a></li><li><a href="day-04.html"><span class="day">4</span>Writing scripts with AI</a></li><li><a href="day-05.html"><span class="day">5</span>Documentation and Redmine notes</a></li><li><a href="day-06.html" class="current" aria-current="page"><span class="day">6</span>Troubleshooting</a></li><li><a href="day-07.html"><span class="day">7</span>Building the habit</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">AI</a> &rsaquo; Session 6</div>
+<h1 id="session-6-troubleshooting">Session 6: Troubleshooting</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> use an assistant to read error messages, spot patterns in sanitized logs and list likely causes, while you gather the facts and confirm every cause yourself.</p>
+<p><strong>Time:</strong> about 40 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="a-good-partner-a-bad-witness">A good partner, a bad witness</h3>
+<p>When something breaks, an assistant is useful in three ways: it explains an error message in plain words, it notices patterns in a pile of log lines, and it suggests causes you hadn't thought of. What it can't do is see your server. Every cause it names is a <strong>guess to test</strong>, never a finding. The finding is what you saw when you tested it.</p>
+<p>That's the whole session in one line: <strong>it suggests, you check.</strong></p>
+<h3 id="gather-first-then-ask">Gather first, then ask</h3>
+<p>An assistant can only reason about what you give it, and a vague question gets a generic answer ("check the logs, restart IIS"). Before you ask, collect:</p>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The exact error text and code</td>
+<td>The browser, <code>Invoke-WebRequest</code>, the event log</td>
+</tr>
+<tr>
+<td>When it started, and what changed then</td>
+<td>The ticket history, change records, <code>Get-WinEvent</code> times</td>
+</tr>
+<tr>
+<td>Where it happens and where it doesn't</td>
+<td>Each server by name, each URL, each user</td>
+</tr>
+<tr>
+<td>What you already tried, and what happened</td>
+<td>Your own notes</td>
+</tr>
+</tbody>
+</table>
+<p>"Where it doesn't happen" is often the most useful line: if one page fails and the rest of the site works, the cause is in what that page does differently.</p>
+<h3 id="a-good-request">A good request</h3>
+<p>Sanitize everything (Session 2). Then:</p>
+<div class="language-text highlight"><pre><span></span><code>I'm troubleshooting an IIS 10 site on Windows Server 2022.
+One page returns HTTP 500. The rest of the site returns 200.
+It started after a change that moved an app's files to a new server build.
+Application event 1309 says (sanitized):
+  Exception type: DirectoryNotFoundException
+  Could not find a part of the path 'D:\AppAudit\audit-YYYYMMDD.log'
+  at Vendor.AuditModule.OnBeginRequest
+List the most likely causes, most likely first, and for each one give
+a read-only check I can run to confirm or rule it out.
+Don't suggest any change until I've confirmed a cause.
+</code></pre></div>
+<p>Two parts of that request do the heavy lifting: <strong>"read-only check for each cause"</strong> turns guesses into tests, and <strong>"don't suggest any change until I've confirmed"</strong> stops it jumping to a fix.</p>
+<h3 id="check-what-comes-back">Check what comes back</h3>
+<p>Expect a ranked list. Work it like any other list of suspects:</p>
+<ul>
+<li><strong>Run each check yourself</strong>, in the order that's cheapest and safest, not only the order it gave.</li>
+<li><strong>Write down what each check showed</strong>, including the ones that ruled a cause out. That's your ticket note later.</li>
+<li><strong>Watch for made-up details.</strong> Assistants invent registry keys, config settings and cmdlet parameters that sound right. Check each against <code>Get-Help</code>, the config file itself, or Microsoft's documentation before you rely on it.</li>
+<li><strong>Watch for fixes that hide the problem.</strong> "Give the app pool identity full control of D:" makes the error go away and opens a security hole. The real fix matches the cause: here, the folder the module expects doesn't exist on the new build.</li>
+</ul>
+<h3 id="patterns-in-logs">Patterns in logs</h3>
+<p>Assistants are good at "what's different about these lines?" Give it a sanitized sample with the timestamps, status codes and URLs, and ask what stands out. Then confirm the pattern with PowerShell across the <strong>whole</strong> log, because a sample can mislead in both directions.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Logs and event messages are full of server names, addresses, user names, URLs and sometimes tokens or connection strings. Sanitize them before they go anywhere, and read the result yourself: automated replacement only catches the patterns you thought of. And never paste a dump file, a memory capture or a whole log folder into an assistant: they can contain secrets you'd never spot.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>First, the facts. One page fails on LAB-WEB01: get the error the page gives and the matching event from the Application log:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">try</span> <span class="p">{</span>
+    <span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">LAB-WEB01</span><span class="p">/</span><span class="n">legacy</span><span class="p">/</span><span class="n">report</span><span class="p">.</span><span class="n">aspx</span> <span class="n">-UseBasicParsing</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+    <span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span>
+<span class="p">}</span>
+<span class="nv">$event</span> <span class="p">=</span> <span class="nb">Get-WinEvent</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'Application'</span><span class="p">;</span> <span class="n">Id</span> <span class="p">=</span> <span class="n">1309</span> <span class="p">}</span> <span class="n">-MaxEvents</span> <span class="n">1</span>
+<span class="nv">$event</span><span class="p">.</span><span class="n">Message</span>
+</code></pre></div>
+<p>Now make it safe to share. Replace the server name, the app name and the path before anything leaves your machine:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="c"># Ask for the page once, so its error is in the log</span>
+<span class="k">try</span> <span class="p">{</span> <span class="nv">$null</span> <span class="p">=</span> <span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">LAB-WEB01</span><span class="p">/</span><span class="n">legacy</span><span class="p">/</span><span class="n">report</span><span class="p">.</span><span class="n">aspx</span> <span class="n">-UseBasicParsing</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span> <span class="p">}</span>
+<span class="nv">$event</span> <span class="p">=</span> <span class="nb">Get-WinEvent</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'Application'</span><span class="p">;</span> <span class="n">Id</span> <span class="p">=</span> <span class="n">1309</span> <span class="p">}</span> <span class="n">-MaxEvents</span> <span class="n">1</span>
+<span class="nv">$event</span><span class="p">.</span><span class="n">Message</span> <span class="o">-replace</span> <span class="s1">'LAB-[A-Z]+\d+'</span><span class="p">,</span> <span class="s1">'SERVER01'</span> <span class="p">`</span>
+               <span class="o">-replace</span> <span class="s1">'Lab\.Legacy'</span><span class="p">,</span> <span class="s1">'Vendor'</span> <span class="p">`</span>
+               <span class="o">-replace</span> <span class="s1">'LegacyAudit'</span><span class="p">,</span> <span class="s1">'AppAudit'</span> <span class="p">`</span>
+               <span class="o">-replace</span> <span class="s1">'\d{8}'</span><span class="p">,</span> <span class="s1">'YYYYMMDD'</span>
+</code></pre></div>
+<p>That sanitized text is what goes in the request. The assistant will most likely put "the folder doesn't exist" near the top, and suggest <code>Test-Path</code> as the check. You run the check yourself:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="n">D</span><span class="p">:\</span><span class="n">LegacyAudit</span> <span class="p">}</span>
+</code></pre></div>
+<p><code>False</code> confirms it. Note that the confirmation came from the server, not from the assistant.</p>
+<h2 id="exercise">Exercise</h2>
+<ol>
+<li>Pick a lab problem: the failing legacy page above, or another one from the IIS or Sysadmin labs.</li>
+<li>Gather the four kinds of fact in the table: the exact error, when it started, where it happens and doesn't, and what you tried.</li>
+<li>Sanitize everything, then ask your approved assistant for likely causes, each with a read-only check, and no fixes yet.</li>
+<li>Run each check yourself. Record what it showed, including the causes you ruled out.</li>
+<li>Score the answer: which causes were right, which were wrong, and did it invent any setting, parameter or command? Check each against <code>Get-Help</code> or the documentation.</li>
+<li>Write the ticket note: symptom, the cause you confirmed and how, the fix, and the check that proves it's fixed, on each server by name.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>The assistant lists five possible causes. What are they, until you've checked them?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Guesses to test. A cause becomes a finding only when your own check on the server confirms it.</p>
+</details>
+</li>
+<li>
+<p>Why ask for a read-only check with each cause?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It turns the list into safe tests you can run before changing anything, and it gives you evidence for the ticket.</p>
+</details>
+</li>
+<li>
+<p>The assistant suggests giving the app pool identity full control of the whole drive. What's wrong with that?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It hides the problem and opens a security hole. The fix should match the confirmed cause, like creating the one folder the module expects with only the rights it needs.</p>
+</details>
+</li>
+<li>
+<p>Why confirm a log pattern with PowerShell across the whole log?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The sample you shared might not be typical. Counting across the whole log shows whether the pattern is real.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-05.html"><small>&larr; Previous</small>Session 5: Documentation and Redmine notes</a><a class="next" href="day-07.html"><small>Next &rarr;</small>Session 7: Building the habit</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

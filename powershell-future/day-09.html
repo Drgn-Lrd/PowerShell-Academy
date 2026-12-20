@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 9: Planning the move · PowerShell Academy</title>
+<meta name="description" content="Session 9: Planning the move">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>PowerShell 7 course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Windows PowerShell and PowerShell 7</a></li><li><a href="day-02.html"><span class="day">2</span>What changes for your scripts</a></li><li><a href="day-03.html"><span class="day">3</span>New language features</a></li><li><a href="day-04.html"><span class="day">4</span>Windows Terminal and VS Code</a></li><li><a href="day-05.html"><span class="day">5</span>Remoting over SSH and cross-platform</a></li><li><a href="day-06.html"><span class="day">6</span>Secrets, modules and the gallery</a></li><li><a href="day-07.html"><span class="day">7</span>Automation beyond scripts</a></li><li><a href="day-08.html"><span class="day">8</span>AI and the shell</a></li><li><a href="day-09.html" class="current" aria-current="page"><span class="day">9</span>Planning the move</a></li><li><a href="day-10.html"><span class="day">10</span>Keeping up</a></li></ol>
+
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">PowerShell 7</a> &rsaquo; Session 9</div>
+<h1 id="session-9-planning-the-move">Session 9: Planning the move</h1>
+<p><strong>Goal:</strong> sort your team's scripts into move now, move later and stay on 5.1, with a reason for each, and move them without breaking anything that depends on them.</p>
+<p><strong>Time:</strong> about 45 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="you-dont-have-to-move-everything">You don't have to move everything</h3>
+<p>Windows PowerShell 5.1 stays in Windows and keeps working. Nobody has to move every script on a deadline. What makes sense is a plan: move the scripts that gain something from PowerShell 7, leave the ones that would only gain risk, and know which is which.</p>
+<h3 id="three-piles">Three piles</h3>
+<table>
+<thead>
+<tr>
+<th>Pile</th>
+<th>What goes in it</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Move now</strong></td>
+<td>Runs the same in 7 with no or tiny changes, and gains something (speed, <code>-Parallel</code>, newer modules)</td>
+<td>A report that loops over many servers and could use <code>ForEach-Object -Parallel</code></td>
+</tr>
+<tr>
+<td><strong>Move later</strong></td>
+<td>Needs changes first: removed commands, encoding, modules through the compatibility layer</td>
+<td>A script built on <code>Get-WmiObject</code>, or one that writes files another program reads</td>
+</tr>
+<tr>
+<td><strong>Stay on 5.1</strong></td>
+<td>Depends on something 7 doesn't have, or isn't worth the risk of changing</td>
+<td>A workflow, a script only the ISE runs, an old vendor module that won't load in 7</td>
+</tr>
+</tbody>
+</table>
+<p>Every script gets a <strong>reason</strong> next to its pile. "Stay: uses a workflow, rewrite planned for Q3" is a decision; "stay" on its own is a shrug.</p>
+<h3 id="what-to-look-for">What to look for</h3>
+<p>Session 2 covered the differences. When you sort scripts, these are the usual reasons a script can't move as it is:</p>
+<ul>
+<li><strong>Removed commands:</strong> <code>Get-WmiObject</code> and the other WMI cmdlets (use the CIM cmdlets), <code>Add-PSSnapin</code>, workflows.</li>
+<li><strong>Removed parameters:</strong> <code>-ComputerName</code> on <code>Get-Service</code>, <code>Restart-Service</code> and friends. Use <code>Invoke-Command</code> instead, which works in both.</li>
+<li><strong>Encoding:</strong> <code>Out-File</code>, <code>Set-Content</code>, <code>Export-Csv</code> and the rest write UTF-8 without a BOM by default in 7. Find out what reads each file before you move the script that writes it.</li>
+<li><strong>Modules:</strong> ones that load natively, ones that only load through the Windows compatibility layer (slower, objects come back serialized), and ones that won't load at all.</li>
+<li><strong>Obsolete commands:</strong> <code>Send-MailMessage</code> still runs in 7 but warns that it's obsolete, because it can't guarantee a secure connection to the mail server.</li>
+<li><strong>The host:</strong> anything using the ISE's <code>$psISE</code> object only works inside the ISE.</li>
+</ul>
+<p>A script that passes all of those still needs testing in 7: this list catches the usual problems, not every problem.</p>
+<h3 id="moving-one-script-safely">Moving one script safely</h3>
+<ol>
+<li><strong>Copy, don't edit in place.</strong> Make the 7 version beside the 5.1 one, in version control if you have it.</li>
+<li><strong>Fix what the scan found,</strong> in ways that work in both versions where you can (<code>Invoke-Command</code>, <code>Get-CimInstance</code>, an explicit <code>-Encoding</code>).</li>
+<li><strong>Add <code>#Requires -Version 7.4</code></strong> (or whichever version you've tested) to the top of a script that now needs 7, so it fails clearly if 5.1 runs it.</li>
+<li><strong>Test in the lab</strong> in PowerShell 7, with the same inputs, and compare the output with the 5.1 run: the same rows, the same files, the same encoding.</li>
+<li><strong>Change what runs it.</strong> A scheduled task runs <code>powershell.exe</code> until you change it to <code>pwsh.exe</code>. That change is what actually moves it, and it's the change that goes in the ticket.</li>
+<li><strong>Keep the old version</strong> until the new one has run cleanly for a while, so you can switch back by changing the task again.</li>
+</ol>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Finding scripts that won't run in PowerShell 7 as they are:</p>
+<ul>
+<li><strong>Read them:</strong> open each script and check it against the list in the reading. Slow, and the most thorough.</li>
+<li><strong>Search them:</strong> <code>Select-String</code> with a pattern for each known problem, across every script at once (Try it).</li>
+<li><strong>Run them:</strong> run each script in PowerShell 7 in the lab and see what fails. Catches what a search can't, but only on the paths the test actually takes.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Keep the scan as a script with its rules in one list, and run it against the script folders regularly. A new script written with <code>Get-WmiObject</code> shows up the week it's written, not the week someone tries to move it.</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>Moving a scheduled script to PowerShell 7 is a change: the script and its version, each server it runs on by name, the task's old and new program (<code>powershell.exe</code> to <code>pwsh.exe</code>), the test evidence, and how to switch back.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>PowerShell 7 has its own Group Policy settings for script block logging, module logging, transcription and execution policy. Before scheduled scripts move to 7 on a server, check those are set there too, or the move quietly turns off logging your security team relies on.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The lab has a folder of the team's scheduled scripts in <code>C:\Lab\PS7\Scripts</code>. Scan them all for the usual problems. Each rule is a pattern and the reason it matters:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$rules</span> <span class="p">=</span> <span class="p">@(</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Pattern</span> <span class="p">=</span> <span class="s1">'Get-WmiObject'</span><span class="p">;</span>                   <span class="n">Issue</span> <span class="p">=</span> <span class="s1">'Removed in 7: use Get-CimInstance'</span> <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Pattern</span> <span class="p">=</span> <span class="s1">'^\s*workflow\s'</span><span class="p">;</span>                  <span class="n">Issue</span> <span class="p">=</span> <span class="s1">'Workflows removed in 7: rewrite with -Parallel or jobs'</span> <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Pattern</span> <span class="p">=</span> <span class="s1">'(Get|Start|Stop|Restart)-Service\b.*-ComputerName'</span><span class="p">;</span> <span class="n">Issue</span> <span class="p">=</span> <span class="s1">'-ComputerName removed from service cmdlets: use Invoke-Command'</span> <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Pattern</span> <span class="p">=</span> <span class="s1">'Send-MailMessage'</span><span class="p">;</span>                <span class="n">Issue</span> <span class="p">=</span> <span class="s1">'Obsolete: still works but warns, and has no secure replacement built in'</span> <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Pattern</span> <span class="p">=</span> <span class="s1">'Import-Module WebAdministration'</span><span class="p">;</span> <span class="n">Issue</span> <span class="p">=</span> <span class="s1">'Loads through the compatibility layer: test it'</span> <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Pattern</span> <span class="p">=</span> <span class="s1">'(Out-File|Set-Content|Add-Content|Export-Csv)(?!.*-Encoding)'</span><span class="p">;</span> <span class="n">Issue</span> <span class="p">=</span> <span class="s1">'Default encoding changes to UTF-8: check what reads the file'</span> <span class="p">}</span>
+<span class="p">)</span>
+<span class="nv">$findings</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$rule</span> <span class="k">in</span> <span class="nv">$rules</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">PS7</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\*.</span><span class="n">ps1</span> <span class="n">-Pattern</span> <span class="nv">$rule</span><span class="p">.</span><span class="n">Pattern</span> <span class="p">|</span>
+        <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Filename</span><span class="p">,</span> <span class="n">LineNumber</span><span class="p">,</span> <span class="p">@{</span> <span class="n">n</span> <span class="p">=</span> <span class="s1">'Issue'</span><span class="p">;</span> <span class="n">e</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$rule</span><span class="p">.</span><span class="n">Issue</span> <span class="p">}</span> <span class="p">}</span>
+<span class="p">}</span>
+<span class="nv">$findings</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">Filename</span><span class="p">,</span> <span class="n">LineNumber</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+
+<span class="nv">$all</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">PS7</span><span class="p">\</span><span class="n">Scripts</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">ps1</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-ExpandProperty</span> <span class="n">Name</span>
+<span class="nv">$flagged</span> <span class="p">=</span> <span class="nv">$findings</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-ExpandProperty</span> <span class="n">Filename</span> <span class="n">-Unique</span>
+<span class="s2">"No known problems found (still test it): "</span> <span class="p">+</span> <span class="p">((</span><span class="nv">$all</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="n">-notin</span> <span class="nv">$flagged</span> <span class="p">})</span> <span class="n">-join</span> <span class="s1">', '</span><span class="p">)</span>
+</code></pre></div>
+<p>Six of the seven scripts have something to look at, and one has nothing the scan knows about. Open two of them to decide their piles:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">PS7</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Start-NightlyChecks</span><span class="p">.</span><span class="n">ps1</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">PS7</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Get-ServiceState</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre></div>
+<p>The workflow is a rewrite, so it stays on 5.1 until someone has time. <code>Get-ServiceState.ps1</code> needs one line changed to use <code>Invoke-Command</code>, which works in both versions, so it can move soon.</p>
+<h2 id="exercise">Exercise</h2>
+<ol>
+<li>Copy the scan from Try it into your lab and add two rules of your own: <code>Add-PSSnapin</code>, and <code>$psISE</code>.</li>
+<li>Run it against a copy of your team's script folder. Put every script into move now, move later or stay, with a one-line reason each. A CSV with <code>Script, Pile, Reason, Owner</code> is plenty.</li>
+<li>Pick one "move later" script. Fix it so it runs in both versions, add <code>#Requires</code> only if it truly needs 7, and compare its output in 5.1 and 7, including the file encoding.</li>
+<li>On a lab server, change one scheduled task from <code>powershell.exe</code> to <code>pwsh.exe</code>, let it run, check its output, then switch it back to prove you can.</li>
+<li>Check that PowerShell 7's logging policies are set on that server. Write down which are and which aren't.</li>
+<li>Write the ticket for the move in step 4, with everything in the Ticket it box.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What are the three piles, and what does each script need besides a pile?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Move now, move later and stay on 5.1. Each needs a reason, so the decision can be checked and revisited.</p>
+</details>
+</li>
+<li>
+<p>A scheduled task runs <code>powershell.exe -File C:\Scripts\report.ps1</code>. You've fixed the script for PowerShell 7. Which PowerShell runs it tonight?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Still Windows PowerShell 5.1. Moving it means changing the task to run pwsh.exe.</p>
+</details>
+</li>
+<li>
+<p>How do you fix <code>Get-Service -ComputerName</code> so it works in both versions?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Use Invoke-Command -ComputerName with Get-Service inside the script block.</p>
+</details>
+</li>
+<li>
+<p>Why check what reads a file before moving the script that writes it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>PowerShell 7 writes UTF-8 without a BOM by default, which some programs read differently from what 5.1 wrote.</p>
+</details>
+</li>
+<li>
+<p>What can quietly stop when scheduled scripts move to PowerShell 7?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Script block logging, module logging and transcription, if PowerShell 7's own policies aren't set on that server.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-08.html"><small>&larr; Previous</small>Session 8: AI and the shell</a><a class="next" href="day-10.html"><small>Next &rarr;</small>Session 10: Keeping up</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

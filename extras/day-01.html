@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 1: Git: a history for your scripts · PowerShell Academy</title>
+<meta name="description" content="Session 1: Git: a history for your scripts">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Extras course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" class="current" aria-current="page"><span class="day">1</span>Git: a history for your scripts</a></li><li><a href="day-02.html"><span class="day">2</span>Sharing with GitHub and pull requests</a></li><li><a href="day-03.html"><span class="day">3</span>Pester: tests for your functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pester: tests for your servers</a></li><li><a href="day-05.html"><span class="day">5</span>PSScriptAnalyzer: automatic script review</a></li><li><a href="day-06.html"><span class="day">6</span>Desired State Configuration in Windows PowerShell</a></li><li><a href="day-07.html"><span class="day">7</span>Putting it together: a checked change</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Extras</a> &rsaquo; Session 1</div>
+<h1 id="session-1-git-a-history-for-your-scripts">Session 1: Git: a history for your scripts</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> put a folder of scripts under version control with Git, record changes as commits with good messages, see what changed and when, and undo a mistake.</p>
+<p><strong>Time:</strong> about 45 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-problem-git-solves">The problem Git solves</h3>
+<p>Without version control, a script folder ends up looking like this: <code>report.ps1</code>, <code>report-old.ps1</code>, <code>report-v2-FINAL.ps1</code>, <code>report-v2-FINAL-fixed.ps1</code>. Nobody knows which one the scheduled task runs, who changed what, or what last Tuesday's version looked like when the report went wrong.</p>
+<p><strong>Git</strong> keeps one copy of each file and a <strong>history</strong> of every change: what changed, who changed it, when, and why. You can see any earlier version, compare two versions line by line, and go back. It's free, runs on your own machine, and is what nearly every software team uses, including the people who build PowerShell.</p>
+<h3 id="words-youll-need">Words you'll need</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repository</strong> (repo)</td>
+<td>A folder Git is tracking, plus its history, kept in a hidden <code>.git</code> folder inside it</td>
+</tr>
+<tr>
+<td><strong>Commit</strong></td>
+<td>A saved snapshot of the files, with a message, an author and a date</td>
+</tr>
+<tr>
+<td><strong>Staging</strong></td>
+<td>Choosing which changes go into the next commit (<code>git add</code>)</td>
+</tr>
+<tr>
+<td><strong>Branch</strong></td>
+<td>A separate line of changes, so you can work on something without disturbing the main version</td>
+</tr>
+<tr>
+<td><strong>main</strong></td>
+<td>The usual name of the main branch: the version that's in use</td>
+</tr>
+</tbody>
+</table>
+<h3 id="first-steps">First steps</h3>
+<p>Install Git for Windows through your approved software process. Then, once per machine, tell Git who you are, so every commit is labeled:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">git</span> <span class="n">config</span> <span class="p">-</span><span class="n">-global</span> <span class="n">user</span><span class="p">.</span><span class="n">name</span>  <span class="s1">'Test User'</span>
+<span class="n">git</span> <span class="n">config</span> <span class="p">-</span><span class="n">-global</span> <span class="n">user</span><span class="p">.</span><span class="n">email</span> <span class="s1">'test.user@lab.local'</span>
+</code></pre></div>
+<p>Start tracking a folder and make the first commit:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Set-Location</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">TeamScripts</span>
+<span class="n">git</span> <span class="n">init</span>                      <span class="c"># make this folder a repository</span>
+<span class="n">git</span> <span class="n">status</span>                    <span class="c"># what's changed and not yet committed</span>
+<span class="n">git</span> <span class="n">add</span> <span class="p">.</span>                     <span class="c"># stage everything in the folder</span>
+<span class="n">git</span> <span class="n">commit</span> <span class="n">-m</span> <span class="s1">'Add the team scripts as they are today'</span>
+</code></pre></div>
+<h3 id="the-everyday-loop">The everyday loop</h3>
+<p>Every change follows the same four steps:</p>
+<ol>
+<li><strong>Edit</strong> the script as usual, in the ISE or VS Code.</li>
+<li><strong>Look</strong> at what you changed: <code>git status</code> lists the files, <code>git diff</code> shows the lines.</li>
+<li><strong>Stage</strong> the changes that belong together: <code>git add Get-DiskReport.ps1</code>.</li>
+<li><strong>Commit</strong> with a message that says what and why: <code>git commit -m 'Use Get-CimInstance so the disk report runs in PowerShell 7'</code>.</li>
+</ol>
+<p>A good commit message is a line someone can read in a year and understand. "Fixed it" isn't one. "Skip servers that don't answer, so one offline server doesn't stop the report" is.</p>
+<h3 id="looking-back-and-undoing">Looking back and undoing</h3>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">git</span> <span class="n">log</span> <span class="p">-</span><span class="n">-oneline</span>                     <span class="c"># one line per commit, newest first</span>
+<span class="n">git</span> <span class="n">log</span> <span class="p">-</span><span class="n">-oneline</span> <span class="p">--</span> <span class="nb">Get-DiskReport</span><span class="p">.</span><span class="n">ps1</span>   <span class="c"># only commits that touched one file</span>
+<span class="n">git</span> <span class="n">show</span> <span class="n">3f2a9c1</span>                      <span class="c"># what one commit changed</span>
+<span class="n">git</span> <span class="nb">diff </span><span class="n">HEAD</span><span class="p">~</span><span class="n">1</span>                       <span class="c"># what changed since the commit before last</span>
+<span class="n">git</span> <span class="n">restore</span> <span class="nb">Get-DiskReport</span><span class="p">.</span><span class="n">ps1</span>        <span class="c"># throw away uncommitted edits to a file</span>
+<span class="n">git</span> <span class="n">revert</span> <span class="n">3f2a9c1</span>                    <span class="c"># a new commit that undoes an old one</span>
+</code></pre></div>
+<p><code>git revert</code> is the safe undo for something already committed: it adds a new commit that reverses the old one, so the history still shows both.</p>
+<h3 id="what-stays-out">What stays out</h3>
+<p>Some files never belong in a repository: logs, reports, exported data, and anything with a secret in it. List them in a file named <code>.gitignore</code> in the repository's top folder:</p>
+<div class="language-text highlight"><pre><span></span><code>*.log
+Reports/
+*.pfx
+secrets.*
+</code></pre></div>
+<p><strong>A secret committed once stays in the history,</strong> even if you delete the file in the next commit. Anyone with a copy of the repository can find it. If it happens, treat the secret as known and change it; removing it from history is possible but fiddly, and copies may already exist.</p>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Once scripts live in a repository, "which version is running?" has an answer: deploy from a commit, and record its short ID in the ticket or the log. The commit is the exact text that ran.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Never commit passwords, keys, certificates with private keys, or connection strings with credentials. Use <code>.gitignore</code> and the secret approaches from the PowerShell 7 course. Check what you're about to commit with <code>git diff --staged</code> before every commit, the same way you'd read a change before running it.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The lab console doesn't have Git, so the commands above are for your lab machine. One idea underneath Git you can see here: Git identifies every version of every file by a <strong>hash</strong> of its contents. Change one character and the hash changes completely:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-FileHash</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Extras</span><span class="p">\</span><span class="nb">Get-DiskFree</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Hash</span>
+<span class="nb">Add-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Extras</span><span class="p">\</span><span class="nb">Get-DiskFree</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Value</span> <span class="s1">'# one new comment'</span>
+<span class="nb">Get-FileHash</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Extras</span><span class="p">\</span><span class="nb">Get-DiskFree</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Hash</span>
+</code></pre></div>
+<p>That's how <code>git status</code> knows a file changed without you telling it, and why a commit's history can't be quietly edited: change anything and the hashes no longer match.</p>
+<h2 id="exercise">Exercise</h2>
+<p>On your lab VM:</p>
+<ol>
+<li>Install Git for Windows and set your name and email.</li>
+<li>Copy a few course scripts into a new folder, <code>git init</code> it, and make the first commit.</li>
+<li>Make three separate changes to one script, each as its own commit with a clear message. Run <code>git log --oneline</code> and read the history back.</li>
+<li>Use <code>git diff</code> between the first and last commits. Then <code>git show</code> one commit.</li>
+<li>Make a bad edit and throw it away with <code>git restore</code>. Then commit a bad change on purpose and undo it with <code>git revert</code>.</li>
+<li>Add a <code>.gitignore</code> that keeps out <code>*.log</code>, a <code>Reports</code> folder and <code>*.pfx</code>. Create a log file and check <code>git status</code> ignores it.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does a commit record?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A snapshot of the staged files, with a message, the author and the date.</p>
+</details>
+</li>
+<li>
+<p>What do <code>git status</code> and <code>git diff</code> show?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>git status lists which files changed and what's staged; git diff shows the changed lines.</p>
+</details>
+</li>
+<li>
+<p>Why is "Fixed it" a poor commit message?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It doesn't say what changed or why, so it's no help to anyone reading the history later.</p>
+</details>
+</li>
+<li>
+<p>You committed a password last week and deleted it in the next commit. Is it gone?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No. It's still in the history. Treat it as known and change the password.</p>
+</details>
+</li>
+<li>
+<p>What's the safe way to undo a change that's already committed?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>git revert, which adds a new commit reversing it, so the history shows both.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="./"><small>&larr; Back</small>Course overview</a><a class="next" href="day-02.html"><small>Next &rarr;</small>Session 2: Sharing with GitHub and pull requests</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

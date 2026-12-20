@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 6: Desired State Configuration in Windows PowerShell · PowerShell Academy</title>
+<meta name="description" content="Session 6: Desired State Configuration in Windows PowerShell">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Extras course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>Git: a history for your scripts</a></li><li><a href="day-02.html"><span class="day">2</span>Sharing with GitHub and pull requests</a></li><li><a href="day-03.html"><span class="day">3</span>Pester: tests for your functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pester: tests for your servers</a></li><li><a href="day-05.html"><span class="day">5</span>PSScriptAnalyzer: automatic script review</a></li><li><a href="day-06.html" class="current" aria-current="page"><span class="day">6</span>Desired State Configuration in Windows PowerShell</a></li><li><a href="day-07.html"><span class="day">7</span>Putting it together: a checked change</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Extras</a> &rsaquo; Session 6</div>
+<h1 id="session-6-desired-state-configuration-in-windows-powershell">Session 6: Desired State Configuration in Windows PowerShell</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> write a DSC configuration with the DSC built into Windows PowerShell 5.1, test servers against it without changing anything, apply it to a lab server, and know where DSC is heading.</p>
+<p><strong>Time:</strong> about 45 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="describe-the-server-not-the-steps">Describe the server, not the steps</h3>
+<p>A script lists <strong>steps</strong>: stop this, set that. <strong>Desired State Configuration</strong> (DSC) describes the <strong>state</strong>: "the print spooler is stopped and disabled, HTTP tracing is installed". DSC then works out what, if anything, needs doing on each server. Run it again on a server that's already right and it changes nothing.</p>
+<p>Windows PowerShell 5.1 includes DSC (often called DSC v1), so you can try it on any lab server with nothing to install. The PowerShell 7 course, Session 7, covers DSC v3, the newer standalone tool; the ideas are the same.</p>
+<h3 id="parts-of-dsc">Parts of DSC</h3>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Configuration</strong></td>
+<td>A block of PowerShell that describes the state, using the <code>Configuration</code> keyword</td>
+</tr>
+<tr>
+<td><strong>Resource</strong></td>
+<td>One kind of thing DSC can manage: <code>Service</code>, <code>WindowsFeature</code>, <code>File</code>, <code>Registry</code> and more come built in</td>
+</tr>
+<tr>
+<td><strong>Node</strong></td>
+<td>A server the configuration applies to</td>
+</tr>
+<tr>
+<td><strong>MOF file</strong></td>
+<td>What a configuration compiles to: one file per server, the instructions DSC reads</td>
+</tr>
+<tr>
+<td><strong>Local Configuration Manager</strong> (LCM)</td>
+<td>The engine on each server that applies MOF files and can keep checking them</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-configuration">A configuration</h3>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">Configuration</span> <span class="n">WebBaseline</span> <span class="p">{</span>
+    <span class="nb">Import-DscResource</span> <span class="n">-ModuleName</span> <span class="n">PSDesiredStateConfiguration</span>
+
+    <span class="n">Node</span> <span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span> <span class="p">{</span>
+        <span class="n">Service</span> <span class="n">PrintSpoolerOff</span> <span class="p">{</span>
+            <span class="n">Name</span>        <span class="p">=</span> <span class="s1">'Spooler'</span>
+            <span class="n">State</span>       <span class="p">=</span> <span class="s1">'Stopped'</span>
+            <span class="n">StartupType</span> <span class="p">=</span> <span class="s1">'Disabled'</span>
+        <span class="p">}</span>
+        <span class="n">WindowsFeature</span> <span class="n">HttpTracing</span> <span class="p">{</span>
+            <span class="n">Name</span>   <span class="p">=</span> <span class="s1">'Web-Http-Tracing'</span>
+            <span class="n">Ensure</span> <span class="p">=</span> <span class="s1">'Present'</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">WebBaseline</span> <span class="n">-OutputPath</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">DSC</span><span class="p">\</span><span class="n">WebBaseline</span>    <span class="c"># makes LAB-WEB01.mof and LAB-WEB02.mof</span>
+</code></pre></div>
+<p>Running the configuration like a function <strong>compiles</strong> it: it writes one MOF file per node and changes nothing on any server.</p>
+<h3 id="test-then-apply">Test, then apply</h3>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="c"># Which servers are out of state, and which resources? Changes nothing.</span>
+<span class="nb">Test-DscConfiguration</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span> <span class="n">-ReferenceConfiguration</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">DSC</span><span class="p">\</span><span class="n">WebBaseline</span><span class="p">\</span><span class="n">LAB-WEB01</span><span class="p">.</span><span class="n">mof</span>
+
+<span class="c"># Apply to one lab server and watch what it does</span>
+<span class="nb">Start-DscConfiguration</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">DSC</span><span class="p">\</span><span class="n">WebBaseline</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-Wait</span> <span class="n">-Verbose</span>
+
+<span class="c"># Afterwards: is it in state now?</span>
+<span class="nb">Test-DscConfiguration</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-Detailed</span>
+</code></pre></div>
+<p><code>-Verbose</code> shows each resource being tested and, only where needed, set. Run <code>Start-DscConfiguration</code> again and every resource reports it's already in state.</p>
+<p>You can also test or set a single resource without writing a configuration at all, which is handy for checking one thing:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Invoke-DscResource</span> <span class="n">-Name</span> <span class="n">Service</span> <span class="n">-ModuleName</span> <span class="n">PSDesiredStateConfiguration</span> <span class="n">-Method</span> <span class="n">Test</span> <span class="n">-Property</span> <span class="p">@{</span>
+    <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Spooler'</span><span class="p">;</span> <span class="n">State</span> <span class="p">=</span> <span class="s1">'Stopped'</span><span class="p">;</span> <span class="n">StartupType</span> <span class="p">=</span> <span class="s1">'Disabled'</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="separating-what-from-where">Separating what from where</h3>
+<p>Typing server names into the configuration gets messy fast. <strong>Configuration data</strong> keeps the list of nodes, and anything that differs between them, in a separate hashtable:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$ConfigurationData</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="n">AllNodes</span> <span class="p">=</span> <span class="p">@(</span>
+        <span class="p">@{</span> <span class="n">NodeName</span> <span class="p">=</span> <span class="s1">'LAB-WEB01'</span><span class="p">;</span> <span class="n">Role</span> <span class="p">=</span> <span class="s1">'Web'</span> <span class="p">}</span>
+        <span class="p">@{</span> <span class="n">NodeName</span> <span class="p">=</span> <span class="s1">'LAB-WEB02'</span><span class="p">;</span> <span class="n">Role</span> <span class="p">=</span> <span class="s1">'Web'</span> <span class="p">}</span>
+    <span class="p">)</span>
+<span class="p">}</span>
+<span class="c"># In the configuration:  Node $AllNodes.Where({ $_.Role -eq 'Web' }).NodeName { ... }</span>
+<span class="n">WebBaseline</span> <span class="n">-ConfigurationData</span> <span class="nv">$ConfigurationData</span> <span class="n">-OutputPath</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">DSC</span><span class="p">\</span><span class="n">WebBaseline</span>
+</code></pre></div>
+<p>The same configuration then serves every environment; only the data changes. That's the same idea as the data files in the IIS course.</p>
+<h3 id="the-lcms-modes">The LCM's modes</h3>
+<p>Each server's LCM has a <strong>ConfigurationMode</strong>: <code>ApplyOnly</code> (apply once), <code>ApplyAndMonitor</code> (apply, then report drift without fixing it) or <code>ApplyAndAutoCorrect</code> (put drift back automatically). <code>Get-DscLocalConfigurationManager -CimSession LAB-WEB01</code> shows it. Automatic correction sounds attractive and needs real care: it silently undoes emergency fixes too. Most teams start with monitoring.</p>
+<h3 id="where-dsc-is-going">Where DSC is going</h3>
+<p>DSC in Windows PowerShell 5.1 still works, and Microsoft isn't adding to it. DSC v3 replaces the LCM with a command-line tool you call from your own scheduler or pipeline, uses YAML or JSON documents, and can still run the classic resources through an adapter. Learning v1's ideas here (resources, test before set, configuration data) carries straight over.</p>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Compile the configuration from a repository (Session 1), test every node nightly with <code>Test-DscConfiguration</code>, and report drift by server name. Apply only through a reviewed change.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>DSC runs as SYSTEM on each server, so a configuration is as powerful as a domain admin script: review every change to it. Never put passwords in a configuration in plain text; compiled MOF files keep whatever you give them, so they need encrypting with a certificate if a credential must be in them. Keep <code>ApplyAndAutoCorrect</code> off until the team has agreed how emergency changes are handled.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The lab console doesn't run DSC, but you can see what <code>Test-DscConfiguration</code> does: for each node in the configuration data, check each resource and report whether it's in the desired state. Nothing changes:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$ConfigurationData</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="n">AllNodes</span> <span class="p">=</span> <span class="p">@(</span>
+        <span class="p">@{</span> <span class="n">NodeName</span> <span class="p">=</span> <span class="s1">'LAB-WEB01'</span><span class="p">;</span> <span class="n">Role</span> <span class="p">=</span> <span class="s1">'Web'</span> <span class="p">}</span>
+        <span class="p">@{</span> <span class="n">NodeName</span> <span class="p">=</span> <span class="s1">'LAB-WEB02'</span><span class="p">;</span> <span class="n">Role</span> <span class="p">=</span> <span class="s1">'Web'</span> <span class="p">}</span>
+        <span class="p">@{</span> <span class="n">NodeName</span> <span class="p">=</span> <span class="s1">'LAB-SQL01'</span><span class="p">;</span> <span class="n">Role</span> <span class="p">=</span> <span class="s1">'Sql'</span> <span class="p">}</span>
+    <span class="p">)</span>
+<span class="p">}</span>
+<span class="nv">$webNodes</span> <span class="p">=</span> <span class="nv">$ConfigurationData</span><span class="p">.</span><span class="n">AllNodes</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Role</span> <span class="o">-eq</span> <span class="s1">'Web'</span> <span class="p">}</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$node</span> <span class="k">in</span> <span class="nv">$webNodes</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$svc</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$node</span><span class="p">.</span><span class="n">NodeName</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">Spooler</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Status</span><span class="p">,</span> <span class="n">StartType</span> <span class="p">}</span>
+    <span class="nv">$tracing</span> <span class="p">=</span> <span class="nb">Get-WindowsFeature</span> <span class="n">-ComputerName</span> <span class="nv">$node</span><span class="p">.</span><span class="n">NodeName</span> <span class="n">-Name</span> <span class="n">Web-Http-Tracing</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Node</span> <span class="p">=</span> <span class="nv">$node</span><span class="p">.</span><span class="n">NodeName</span><span class="p">;</span> <span class="n">Resource</span> <span class="p">=</span> <span class="s1">'[Service]Spooler'</span><span class="p">;</span>             <span class="n">InDesiredState</span> <span class="p">=</span> <span class="p">(</span><span class="s2">"</span><span class="p">$(</span><span class="nv">$svc</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span><span class="s2">"</span> <span class="o">-eq</span> <span class="s1">'Stopped'</span><span class="p">)</span> <span class="o">-and</span> <span class="p">(</span><span class="s2">"</span><span class="p">$(</span><span class="nv">$svc</span><span class="p">.</span><span class="n">StartType</span><span class="p">)</span><span class="s2">"</span> <span class="o">-eq</span> <span class="s1">'Disabled'</span><span class="p">)</span> <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Node</span> <span class="p">=</span> <span class="nv">$node</span><span class="p">.</span><span class="n">NodeName</span><span class="p">;</span> <span class="n">Resource</span> <span class="p">=</span> <span class="s1">'[WindowsFeature]HttpTracing'</span><span class="p">;</span> <span class="n">InDesiredState</span> <span class="p">=</span> <span class="no">[bool]</span><span class="nv">$tracing</span><span class="p">.</span><span class="n">Installed</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The print spooler is out of state on both web servers, and HTTP tracing is missing on LAB-WEB02. LAB-SQL01 isn't tested at all, because its role isn't Web: configuration data decides which servers each part applies to. <code>Start-DscConfiguration</code> would fix only those three resources and leave the rest alone.</p>
+<h2 id="exercise">Exercise</h2>
+<p>On a lab server (DSC needs WinRM, which is on by default on Windows Server):</p>
+<ol>
+<li>Write the <code>WebBaseline</code> configuration from the reading and compile it. Open a MOF file in Notepad and find the spooler settings.</li>
+<li>Run <code>Test-DscConfiguration</code> against your lab server with the MOF as the reference. Which resources are out of state?</li>
+<li>Apply it with <code>Start-DscConfiguration -Wait -Verbose</code>. Read the verbose output: which resources were set, and which were already right?</li>
+<li>Apply it again. What's different in the output?</li>
+<li>Start the print spooler by hand, then run <code>Test-DscConfiguration -Detailed</code>. What does it report?</li>
+<li>Move the node names into configuration data with a <code>Role</code>, and add a third node with a different role that the web settings shouldn't touch.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does running a configuration like a function do to servers?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Nothing. It compiles the configuration into one MOF file per node.</p>
+</details>
+</li>
+<li>
+<p>Which command reports drift without changing anything?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Test-DscConfiguration.</p>
+</details>
+</li>
+<li>
+<p>What does the LCM's <code>ApplyAndMonitor</code> mode do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Applies the configuration, then reports drift without fixing it.</p>
+</details>
+</li>
+<li>
+<p>Why keep node names in configuration data instead of in the configuration?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So the same configuration serves every server and environment, and only the data changes.</p>
+</details>
+</li>
+<li>
+<p>Why be careful with <code>ApplyAndAutoCorrect</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It silently undoes any change that doesn't match, including emergency fixes, so the team needs an agreed process first.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-05.html"><small>&larr; Previous</small>Session 5: PSScriptAnalyzer: automatic script review</a><a class="next" href="day-07.html"><small>Next &rarr;</small>Session 7: Putting it together: a checked change</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

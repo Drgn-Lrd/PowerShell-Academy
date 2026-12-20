@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PowerShell 7 and what&#x27;s next (building in progress) · PowerShell Academy</title>
+<title>PowerShell 7 and what&#x27;s next · PowerShell Academy</title>
 <meta name="description" content="PowerShell 7 beside Windows PowerShell 5.1, what changes for your scripts, VS Code, and how to move at your own pace.">
 <meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
 <script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -12,31 +12,101 @@
 </head>
 <body>
 <header class="site-header"><div class="inner">
-<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
-<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
 <button type="button" class="theme-toggle">Theme: Auto</button>
 </div></header>
 <main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
 <h2>PowerShell 7 course</h2>
-<ol><li><a href="index.html" class="current" aria-current="page"><span class="day">&#9776;</span>Overview</a></li></ol>
-<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Windows PowerShell and PowerShell 7</a></li><li><a href="day-02.html"><span class="day">2</span>What changes for your scripts</a></li><li><a href="day-03.html"><span class="day">3</span>New language features</a></li><li><a href="day-04.html"><span class="day">4</span>Windows Terminal and VS Code</a></li><li><a href="day-05.html"><span class="day">5</span>Remoting over SSH and cross-platform</a></li></ol>
+<ol><li><a href="./" class="current" aria-current="page"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Windows PowerShell and PowerShell 7</a></li><li><a href="day-02.html"><span class="day">2</span>What changes for your scripts</a></li><li><a href="day-03.html"><span class="day">3</span>New language features</a></li><li><a href="day-04.html"><span class="day">4</span>Windows Terminal and VS Code</a></li><li><a href="day-05.html"><span class="day">5</span>Remoting over SSH and cross-platform</a></li><li><a href="day-06.html"><span class="day">6</span>Secrets, modules and the gallery</a></li><li><a href="day-07.html"><span class="day">7</span>Automation beyond scripts</a></li><li><a href="day-08.html"><span class="day">8</span>AI and the shell</a></li><li><a href="day-09.html"><span class="day">9</span>Planning the move</a></li><li><a href="day-10.html"><span class="day">10</span>Keeping up</a></li></ol>
 
-<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>Secrets, modules and the gallery</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Automation beyond scripts</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>AI and the shell</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Planning the move</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Keeping up</a></li></ol>
+
 
 <h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
 <li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
 <li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
 </details></aside>
-<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; PowerShell 7</div>
-<h1>PowerShell 7 and what&#x27;s next</h1>
-<p><span class="badge wip">Building in progress</span> <span class="muted">Sessions 1 to 5 are ready to take. The rest are planned, and you can look through them now.</span></p>
-
-<p><a class="btn btn-primary" href="day-01.html">Start Session 1 &rarr;</a>
-<button type="button" class="btn btn-ghost" data-tour>See what&rsquo;s planned &rsaquo;</button></p>
-<p>you can install PowerShell 7 next to 5.1, know what changes for your scripts, use the new features that save time, and decide which scripts move and which stay.</p>
-<h2>Sessions</h2>
-<table class="plan-table"><thead><tr><th>Session</th><th>Lesson</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td><a href="day-01.html">Windows PowerShell and PowerShell 7</a><br><span class="muted">why there are two (Windows PowerShell 5.1 is part of Windows and finished; PowerShell 7 is the one that gets new features), the name changes (PowerShell Core, then PowerShell 7), support lifecycles, and running both side by side.</span></td><td><span class="badge ok">Ready</span></td></tr><tr><td>2</td><td><a href="day-02.html">What changes for your scripts</a><br><span class="muted">modules that work, modules that need the Windows compatibility layer, commands that were removed or changed, default encodings (UTF-8 without a BOM), and testing a 5.1 script in 7.</span></td><td><span class="badge ok">Ready</span></td></tr><tr><td>3</td><td><a href="day-03.html">New language features</a><br><span class="muted">the ternary operator, pipeline chain operators (<code>&amp;&amp;</code> and <code>||</code>), null-coalescing (<code>??</code> and <code>??=</code>), and <code>ForEach-Object -Parallel</code> for running work on many servers at once.</span></td><td><span class="badge ok">Ready</span></td></tr><tr><td>4</td><td><a href="day-04.html">Windows Terminal and VS Code</a><br><span class="muted">Windows Terminal profiles, VS Code with the PowerShell extension as the successor to the ISE (which won&#x27;t support PowerShell 7), debugging and formatting in VS Code.</span></td><td><span class="badge ok">Ready</span></td></tr><tr><td>5</td><td><a href="day-05.html">Remoting over SSH and cross-platform</a><br><span class="muted">PowerShell remoting over SSH as well as WinRM, managing Linux machines, and what cross-platform means for paths and line endings.</span></td><td><span class="badge ok">Ready</span></td></tr><tr><td>6</td><td><a href="#tour-6" data-tour-at="6">Secrets, modules and the gallery</a><br><span class="muted">SecretManagement in 7, PSResourceGet (the newer way to install modules), internal repositories, and signing modules.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>7</td><td><a href="#tour-7" data-tour-at="7">Automation beyond scripts</a><br><span class="muted">where scheduled scripts are heading: Desired State Configuration v3, configuration as code, and running automation from pipelines and agents.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>8</td><td><a href="#tour-8" data-tour-at="8">AI and the shell</a><br><span class="muted">AI assistants that suggest and explain commands, predictive IntelliSense in PSReadLine, and checking AI-written code before you run it (with the AI course&#x27;s rules on what never goes into a prompt).</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>9</td><td><a href="#tour-9" data-tour-at="9">Planning the move</a><br><span class="muted">deciding which scripts move to 7 and which stay on 5.1, testing, and keeping both working during the change.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>10</td><td><a href="#tour-10" data-tour-at="10">Keeping up</a><br><span class="muted">where to follow what&#x27;s coming (release notes, the PowerShell team blog, RFCs), preview releases, and a habit for trying new versions in the lab first.</span></td><td><span class="badge wip">Planned</span></td></tr></tbody></table>
-<script type="application/json" id="plan-tour">{"course": "PowerShell 7 and what's next", "unit": "Session", "intro": "you can install PowerShell 7 next to 5.1, know what changes for your scripts, use the new features that save time, and decide which scripts move and which stay.", "items": [{"num": 1, "title": "Windows PowerShell and PowerShell 7", "covers": "why there are two (Windows PowerShell 5.1 is part of Windows and finished; PowerShell 7 is the one that gets new features), the name changes (PowerShell Core, then PowerShell 7), support lifecycles, and running both side by side.", "labKind": "Exercise", "lab": "install PowerShell 7 on a lab machine and compare <code>$PSVersionTable<\/code> in both.", "href": "day-01.html"}, {"num": 2, "title": "What changes for your scripts", "covers": "modules that work, modules that need the Windows compatibility layer, commands that were removed or changed, default encodings (UTF-8 without a BOM), and testing a 5.1 script in 7.", "labKind": "Exercise", "lab": "run three of your course scripts in PowerShell 7 and fix what breaks.", "href": "day-02.html"}, {"num": 3, "title": "New language features", "covers": "the ternary operator, pipeline chain operators (<code>&amp;&amp;<\/code> and <code>||<\/code>), null-coalescing (<code>??<\/code> and <code>??=<\/code>), and <code>ForEach-Object -Parallel<\/code> for running work on many servers at once.", "labKind": "Exercise", "lab": "rewrite a loop over servers with <code>-Parallel<\/code> and compare the time.", "href": "day-03.html"}, {"num": 4, "title": "Windows Terminal and VS Code", "covers": "Windows Terminal profiles, VS Code with the PowerShell extension as the successor to the ISE (which won&#x27;t support PowerShell 7), debugging and formatting in VS Code.", "labKind": "Exercise", "lab": "set up VS Code, open a course script, set a breakpoint and step through it.", "href": "day-04.html"}, {"num": 5, "title": "Remoting over SSH and cross-platform", "covers": "PowerShell remoting over SSH as well as WinRM, managing Linux machines, and what cross-platform means for paths and line endings.", "labKind": "Exercise", "lab": "connect to a lab machine over SSH remoting and run a command.", "href": "day-05.html"}, {"num": 6, "title": "Secrets, modules and the gallery", "covers": "SecretManagement in 7, PSResourceGet (the newer way to install modules), internal repositories, and signing modules.", "labKind": "Exercise", "lab": "install a module from an internal repository with PSResourceGet.", "href": null}, {"num": 7, "title": "Automation beyond scripts", "covers": "where scheduled scripts are heading: Desired State Configuration v3, configuration as code, and running automation from pipelines and agents.", "labKind": "Exercise", "lab": "describe one of your scheduled tasks as configuration instead of steps.", "href": null}, {"num": 8, "title": "AI and the shell", "covers": "AI assistants that suggest and explain commands, predictive IntelliSense in PSReadLine, and checking AI-written code before you run it (with the AI course&#x27;s rules on what never goes into a prompt).", "labKind": "Exercise", "lab": "have an assistant explain a script you didn&#x27;t write, and check its explanation line by line.", "href": null}, {"num": 9, "title": "Planning the move", "covers": "deciding which scripts move to 7 and which stay on 5.1, testing, and keeping both working during the change.", "labKind": "Exercise", "lab": "sort your team&#x27;s scripts into move now, move later and stay, with a reason for each.", "href": null}, {"num": 10, "title": "Keeping up", "covers": "where to follow what&#x27;s coming (release notes, the PowerShell team blog, RFCs), preview releases, and a habit for trying new versions in the lab first.", "labKind": "Exercise", "lab": "read the latest release notes and list the changes that matter to your scripts.", "href": null}]}</script></article></main>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; PowerShell 7</div>
+<h1 id="powershell-7-and-whats-next">PowerShell 7 and what's next</h1>
+<p><a class="btn btn-primary" href="day-01.html">Start Session 1 &rarr;</a> <a class="btn btn-ghost" href="../labs/setup.html">Set up your lab first</a></p>
+<p>Ten self-paced sessions, each about 35 to 45 minutes with one exercise. Best taken after the Intermediate course.</p>
+<p><strong>By the end</strong> you can install PowerShell 7 next to Windows PowerShell 5.1, know what changes for your scripts, use the new features that save time, keep secrets out of scripts, describe servers as configuration, and decide which scripts move and which stay.</p>
+<p><strong>Before Session 1:</strong> finish PowerShell Month 2 (Intermediate), and have a lab machine where you're allowed to install PowerShell 7.</p>
+<h2 id="what-this-course-is-about">What this course is about</h2>
+<p>Windows PowerShell 5.1 is part of Windows and finished. PowerShell 7 is where new features go. You don't have to move everything, and nothing breaks if you don't, but it's worth knowing what's there, what's different and how to move at your own pace. The practice console here is a simulated 5.1 prompt, so most of the hands-on work happens on your own lab machine; the Try it boxes show the parts that work in both.</p>
+<h2 id="boxes-youll-see-on-the-pages">Boxes you'll see on the pages</h2>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Genuinely different ways to do the same job, not just different spellings.</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>What goes in the ticket when the step is a change.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Where exact server names matter, and how to prove every one was done.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Where a check you'd do by hand can be scripted.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>What to watch for so the work stays safe.</p>
+</div>
+<h2 id="sessions">Sessions</h2>
+<table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="day-01.html">Windows PowerShell and PowerShell 7</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="day-02.html">What changes for your scripts</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="day-03.html">New language features</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="day-04.html">Windows Terminal and VS Code</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="day-05.html">Remoting over SSH and cross-platform</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="day-06.html">Secrets, modules and the gallery</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="day-07.html">Automation beyond scripts</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="day-08.html">AI and the shell</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="day-09.html">Planning the move</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="day-10.html">Keeping up</a></td>
+</tr>
+</tbody>
+</table></article></main>
 <footer class="site-footer"><div class="inner">
 Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
 </div></footer>

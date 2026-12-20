@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 4: Pester: tests for your servers · PowerShell Academy</title>
+<meta name="description" content="Session 4: Pester: tests for your servers">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Extras course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>Git: a history for your scripts</a></li><li><a href="day-02.html"><span class="day">2</span>Sharing with GitHub and pull requests</a></li><li><a href="day-03.html"><span class="day">3</span>Pester: tests for your functions</a></li><li><a href="day-04.html" class="current" aria-current="page"><span class="day">4</span>Pester: tests for your servers</a></li><li><a href="day-05.html"><span class="day">5</span>PSScriptAnalyzer: automatic script review</a></li><li><a href="day-06.html"><span class="day">6</span>Desired State Configuration in Windows PowerShell</a></li><li><a href="day-07.html"><span class="day">7</span>Putting it together: a checked change</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Extras</a> &rsaquo; Session 4</div>
+<h1 id="session-4-pester-tests-for-your-servers">Session 4: Pester: tests for your servers</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> use Pester to check that servers are the way they should be, by name, and get a pass or fail report you can run after every change and every night.</p>
+<p><strong>Time:</strong> about 40 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="tests-arent-only-for-code">Tests aren't only for code</h3>
+<p>Session 3 tested a function. The same tools can test a <strong>server</strong>: is W3SVC running, does the site answer on 443, is there enough disk, is the certificate good for another 30 days, is SMBv1 off? These are called <strong>infrastructure tests</strong> or <strong>operational validation</strong>, and they answer the question every change ends with: "is everything actually right now?"</p>
+<p>You've written checks like these all through the courses. Pester gives them a standard shape, readable names, and a pass or fail result for each one.</p>
+<h3 id="one-test-file-many-servers">One test file, many servers</h3>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">BeforeDiscovery</span> <span class="p">{</span>
+    <span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span>
+<span class="p">}</span>
+
+<span class="n">Describe</span> <span class="s1">'Web server &lt;_&gt;'</span> <span class="n">-ForEach</span> <span class="nv">$servers</span> <span class="p">{</span>
+    <span class="n">It</span> <span class="s1">'answers on port 443'</span> <span class="p">{</span>
+        <span class="p">(</span><span class="nb">Test-NetConnection</span> <span class="n">-ComputerName</span> <span class="nv">$_</span> <span class="n">-Port</span> <span class="n">443</span><span class="p">).</span><span class="n">TcpTestSucceeded</span> <span class="p">|</span> <span class="n">Should</span> <span class="n">-BeTrue</span>
+    <span class="p">}</span>
+    <span class="n">It</span> <span class="s1">'has W3SVC running'</span> <span class="p">{</span>
+        <span class="nv">$status</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$_</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="p">(</span><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span><span class="p">).</span><span class="n">Status</span><span class="p">.</span><span class="n">ToString</span><span class="p">()</span> <span class="p">}</span>
+        <span class="nv">$status</span> <span class="p">|</span> <span class="n">Should</span> <span class="n">-Be</span> <span class="s1">'Running'</span>
+    <span class="p">}</span>
+    <span class="n">It</span> <span class="s1">'has at least 10 percent free on C:'</span> <span class="p">{</span>
+        <span class="nv">$c</span> <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_LogicalDisk</span> <span class="n">-Filter</span> <span class="s2">"DeviceID='C:'"</span> <span class="n">-ComputerName</span> <span class="nv">$_</span>
+        <span class="nv">$c</span><span class="p">.</span><span class="n">FreeSpace</span> <span class="p">/</span> <span class="nv">$c</span><span class="p">.</span><span class="n">Size</span> <span class="p">|</span> <span class="n">Should</span> <span class="n">-BeGreaterOrEqual</span> <span class="n">0</span><span class="p">.</span><span class="n">10</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong><code>BeforeDiscovery</code></strong> runs first, when Pester works out which tests exist. Reading the server list here means each server gets its own block of tests.</li>
+<li><strong><code>-ForEach $servers</code></strong> repeats the <code>Describe</code> once per server, and <strong><code>&lt;_&gt;</code></strong> puts the server's name in the title, so the report says exactly which server failed what.</li>
+<li>Inside, <strong><code>$_</code></strong> is the current server.</li>
+</ul>
+<h3 id="running-and-keeping-the-results">Running and keeping the results</h3>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$config</span> <span class="p">=</span> <span class="nb">New-PesterConfiguration</span>
+<span class="nv">$config</span><span class="p">.</span><span class="n">Run</span><span class="p">.</span><span class="n">Path</span> <span class="p">=</span> <span class="s1">'.\WebServers.Tests.ps1'</span>
+<span class="nv">$config</span><span class="p">.</span><span class="n">Output</span><span class="p">.</span><span class="n">Verbosity</span> <span class="p">=</span> <span class="s1">'Detailed'</span>
+<span class="nv">$config</span><span class="p">.</span><span class="n">TestResult</span><span class="p">.</span><span class="n">Enabled</span> <span class="p">=</span> <span class="nv">$true</span>
+<span class="nv">$config</span><span class="p">.</span><span class="n">TestResult</span><span class="p">.</span><span class="n">OutputPath</span> <span class="p">=</span> <span class="s1">'C:\Lab\Reports\web-tests.xml'</span>
+<span class="nv">$result</span> <span class="p">=</span> <span class="nb">Invoke-Pester</span> <span class="n">-Configuration</span> <span class="nv">$config</span>
+<span class="s2">"</span><span class="p">$(</span><span class="nv">$result</span><span class="p">.</span><span class="n">PassedCount</span><span class="p">)</span><span class="s2"> passed, </span><span class="p">$(</span><span class="nv">$result</span><span class="p">.</span><span class="n">FailedCount</span><span class="p">)</span><span class="s2"> failed"</span>
+</code></pre></div>
+<p>The XML file is a standard test-results format that pipelines and dashboards can read, and it's evidence: every server, every check, pass or fail, on that date.</p>
+<h3 id="when-to-run-them">When to run them</h3>
+<ul>
+<li><strong>After every change,</strong> on the servers the change touched. "Done" means the tests pass.</li>
+<li><strong>Every night</strong> from a scheduled task or pipeline, so drift shows up the next morning, not when users notice.</li>
+<li><strong>Before a change,</strong> to know the starting point. A test that was already failing isn't your change's fault, and now you can prove it.</li>
+</ul>
+<h3 id="read-only-always">Read-only, always</h3>
+<p>Infrastructure tests <strong>look</strong>, they never <strong>fix</strong>. A test that restarts a stopped service hides the problem and changes servers without a change record. Fixing is a separate, deliberate step (and configuration as code, Session 6, is the tidy way to do it).</p>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Put the server checks you do by hand after a change into a test file, once. From then on, "verify on every server" is one command and a report, not ten minutes of logging on and looking.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Each test result names its server. A server that didn't answer fails its tests rather than disappearing from the report, so "all passed" really means every server on the list was checked and passed.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Infrastructure tests run against real servers with real credentials. Keep them read-only, run them with an account that has only the rights to look, and protect the results: a list of every failed security check on every server is valuable to an attacker.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The lab console doesn't have Pester, so here's the same idea in plain PowerShell: three checks on each server, with a pass or fail for each, and a server that doesn't exist to show what happens then:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Test-That</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Server</span><span class="p">,</span> <span class="no">[string]</span><span class="nv">$Name</span><span class="p">,</span> <span class="no">[scriptblock]</span><span class="nv">$Test</span><span class="p">)</span>
+    <span class="k">try</span>   <span class="p">{</span> <span class="nv">$ok</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$Test</span><span class="p">;</span> <span class="nv">$result</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$ok</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Passed'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'FAILED'</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span> <span class="nv">$result</span> <span class="p">=</span> <span class="s1">'FAILED: could not check'</span> <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$Server</span><span class="p">;</span> <span class="n">Test</span> <span class="p">=</span> <span class="nv">$Name</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="nv">$result</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$results</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">,</span> <span class="s1">'LAB-FAKE99'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Test-That</span> <span class="nv">$server</span> <span class="s1">'answers on port 443'</span> <span class="p">{</span>
+        <span class="p">(</span><span class="nb">Test-NetConnection</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-Port</span> <span class="n">443</span> <span class="n">-WarningAction</span> <span class="n">SilentlyContinue</span><span class="p">).</span><span class="n">TcpTestSucceeded</span>
+    <span class="p">}</span>
+    <span class="nb">Test-That</span> <span class="nv">$server</span> <span class="s1">'W3SVC is running'</span> <span class="p">{</span>
+        <span class="p">(</span><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="p">(</span><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span><span class="p">).</span><span class="n">Status</span><span class="p">.</span><span class="n">ToString</span><span class="p">()</span> <span class="p">}</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span><span class="p">)</span> <span class="o">-eq</span> <span class="s1">'Running'</span>
+    <span class="p">}</span>
+    <span class="nb">Test-That</span> <span class="nv">$server</span> <span class="s1">'C: has at least 10 percent free'</span> <span class="p">{</span>
+        <span class="nv">$c</span> <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_LogicalDisk</span> <span class="n">-Filter</span> <span class="s2">"DeviceID='C:'"</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+        <span class="p">(</span><span class="nv">$c</span><span class="p">.</span><span class="n">FreeSpace</span> <span class="p">/</span> <span class="nv">$c</span><span class="p">.</span><span class="n">Size</span><span class="p">)</span> <span class="o">-ge</span> <span class="n">0</span><span class="p">.</span><span class="n">10</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="nv">$results</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+</code></pre></div>
+<p>LAB-WEB02's C: drive is under 10 percent free, and LAB-FAKE99 fails everything because it can't be reached. It doesn't vanish from the report, and "could not check" is a failure, not a pass. In Pester, those would be red lines with the server's name in them.</p>
+<h2 id="exercise">Exercise</h2>
+<p>On your lab VM, with Pester 5:</p>
+<ol>
+<li>Write <code>WebServers.Tests.ps1</code> with the three tests in the reading, reading the server list in <code>BeforeDiscovery</code>.</li>
+<li>Add a fourth test: the site's certificate on 443 is good for at least 30 more days.</li>
+<li>Run it with <code>-Output Detailed</code>. Then stop W3SVC on one lab server and run it again. Is the failure clear about which server?</li>
+<li>Start W3SVC again. Run it with a configuration that saves the XML results, and open the file.</li>
+<li>Add a server name that doesn't exist to the list. Does it fail, or quietly drop out? Make sure it fails.</li>
+<li>Schedule the tests to run nightly on your lab VM and write the summary line to a log.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What question do infrastructure tests answer?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Whether each server is actually the way it should be right now: services, ports, disk, certificates, settings.</p>
+</details>
+</li>
+<li>
+<p>What do <code>-ForEach $servers</code> and <code>&lt;_&gt;</code> do on a <code>Describe</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Repeat the tests once per server and put each server's name in the title, so the report says which server failed what.</p>
+</details>
+</li>
+<li>
+<p>Why read the server list in <code>BeforeDiscovery</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Pester works out which tests exist before running them, so the list has to be known at discovery for each server to get its own tests.</p>
+</details>
+</li>
+<li>
+<p>Why shouldn't a test restart a stopped service?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Tests look and report. Fixing hides the problem and changes a server without a change record.</p>
+</details>
+</li>
+<li>
+<p>A server doesn't answer. What should its tests show?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Failed, by name. A server that drops out of the report makes "all passed" untrue.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-03.html"><small>&larr; Previous</small>Session 3: Pester: tests for your functions</a><a class="next" href="day-05.html"><small>Next &rarr;</small>Session 5: PSScriptAnalyzer: automatic script review</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

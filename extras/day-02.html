@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 2: Sharing with GitHub and pull requests · PowerShell Academy</title>
+<meta name="description" content="Session 2: Sharing with GitHub and pull requests">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Extras course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>Git: a history for your scripts</a></li><li><a href="day-02.html" class="current" aria-current="page"><span class="day">2</span>Sharing with GitHub and pull requests</a></li><li><a href="day-03.html"><span class="day">3</span>Pester: tests for your functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pester: tests for your servers</a></li><li><a href="day-05.html"><span class="day">5</span>PSScriptAnalyzer: automatic script review</a></li><li><a href="day-06.html"><span class="day">6</span>Desired State Configuration in Windows PowerShell</a></li><li><a href="day-07.html"><span class="day">7</span>Putting it together: a checked change</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Extras</a> &rsaquo; Session 2</div>
+<h1 id="session-2-sharing-with-github-and-pull-requests">Session 2: Sharing with GitHub and pull requests</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> share a repository through a server like GitHub, work on a branch, and get every change reviewed through a pull request before it reaches the main version.</p>
+<p><strong>Time:</strong> about 45 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="from-your-machine-to-the-team">From your machine to the team</h3>
+<p>Session 1's repository lived on your machine. To share it, you put a copy on a <strong>Git server</strong> that the team can reach. GitHub is the best known; others include GitHub Enterprise Server, Azure DevOps and GitLab, which many organizations run on their own network. They all work the same way underneath, because they're all Git.</p>
+<p>This course site is an example: its pages live in a GitHub repository, and GitHub Pages turns that repository into the website you're reading.</p>
+<p>Work code goes only where your organization allows. A public GitHub repository is visible to the whole internet; most teams use a private repository or an internal server.</p>
+<h3 id="remote-push-pull-clone">Remote, push, pull, clone</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git remote add origin &lt;url&gt;</code></td>
+<td>Tell your repository where the shared copy is. <code>origin</code> is the usual name for it.</td>
+</tr>
+<tr>
+<td><code>git push -u origin main</code></td>
+<td>Send your commits to the shared copy.</td>
+</tr>
+<tr>
+<td><code>git pull</code></td>
+<td>Bring down commits other people pushed.</td>
+</tr>
+<tr>
+<td><code>git clone &lt;url&gt;</code></td>
+<td>Make your own copy of a shared repository, history and all.</td>
+</tr>
+</tbody>
+</table>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">://</span><span class="n">git</span><span class="p">.</span><span class="n">lab</span><span class="p">.</span><span class="n">local</span><span class="p">/</span><span class="n">team</span><span class="p">/</span><span class="n">scripts</span><span class="p">.</span><span class="n">git</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">TeamScripts</span>
+<span class="nb">Set-Location</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">TeamScripts</span>
+<span class="n">git</span> <span class="n">pull</span>            <span class="c"># start every session with the latest</span>
+</code></pre></div>
+<h3 id="branches">Branches</h3>
+<p>Nobody commits straight to <code>main</code> on a team. You make a <strong>branch</strong>, do the work there, and ask for it to be merged:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">git</span> <span class="k">switch</span> <span class="n">-c</span> <span class="n">fix-disk-report</span>         <span class="c"># make a branch and move onto it</span>
+<span class="c"># ...edit, add, commit as usual...</span>
+<span class="n">git</span> <span class="n">push</span> <span class="n">-u</span> <span class="n">origin</span> <span class="n">fix-disk-report</span>    <span class="c"># share the branch</span>
+</code></pre></div>
+<p><code>main</code> stays exactly as it was until the change is reviewed and merged. Two people can work on two branches at once without getting in each other's way.</p>
+<h3 id="pull-requests">Pull requests</h3>
+<p>A <strong>pull request</strong> (GitHub's name; GitLab calls it a merge request) asks "please merge my branch into main". It shows:</p>
+<ul>
+<li><strong>The diff:</strong> every line added and removed.</li>
+<li><strong>A description:</strong> what the change does, why, and how it was tested.</li>
+<li><strong>Conversation:</strong> reviewers comment on specific lines, and you push more commits to answer.</li>
+<li><strong>Checks:</strong> automated tests and analysis (Sessions 3 to 5) that run on every push.</li>
+</ul>
+<p>When a reviewer approves and the checks pass, the branch is merged and <code>main</code> moves forward. The pull request stays as a record of who changed what, who reviewed it and why.</p>
+<h3 id="protecting-main">Protecting main</h3>
+<p>On the server, mark <code>main</code> as a <strong>protected branch</strong>: no direct pushes, every change through a pull request, at least one approval from someone other than the author, and passing checks. That turns "please get your scripts reviewed" from a request into how the system works.</p>
+<h3 id="what-reviewers-look-for">What reviewers look for</h3>
+<p>Reviewing PowerShell is a skill of its own. A short checklist:</p>
+<ul>
+<li>Does it do what the description says, and only that?</li>
+<li>Is anything that changes a system behind <code>-WhatIf</code> and <code>-Confirm</code>?</li>
+<li>Are server names, paths and thresholds parameters or data, not typed into the code?</li>
+<li>Does it handle a server that doesn't answer?</li>
+<li>Is anything sensitive in it, or written to a log?</li>
+<li>Is there help, and does the example in the help work?</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Anything a reviewer checks the same way every time belongs in an automated check that runs on the pull request: PSScriptAnalyzer (Session 5) and Pester tests (Sessions 3 and 4). Reviewers then spend their time on what only a person can judge: is this the right change?</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Check what a repository can be seen by before you push to it. Never push work scripts to a public repository, or to any service your organization hasn't approved. Treat server URLs, internal names and network details in scripts as sensitive too. Turn on two-factor sign-in for your account on the Git server.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The lab console can't reach a Git server, but the core of a pull request, the diff, is something PowerShell can show. Compare two versions of the same script:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$old</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Clear-OldLogs</span><span class="p">.</span><span class="n">ps1</span>
+<span class="nv">$new</span> <span class="p">=</span> <span class="nv">$old</span> <span class="o">-replace</span> <span class="s1">'AddDays\(-30\)'</span><span class="p">,</span> <span class="s1">'AddDays(-45)'</span>
+<span class="nb">Compare-Object</span> <span class="n">-ReferenceObject</span> <span class="nv">$old</span> <span class="n">-DifferenceObject</span> <span class="nv">$new</span>
+</code></pre></div>
+<p><code>&lt;=</code> is the line as it was, <code>=&gt;</code> is the line as it is now. A pull request shows the same thing, with the surrounding lines for context, for every file in the change.</p>
+<h2 id="exercise">Exercise</h2>
+<p>On your lab VM, with a Git server your organization allows (or a private test repository):</p>
+<ol>
+<li>Push the repository from Session 1 to the server.</li>
+<li>Clone it into a second folder, as if you were a teammate.</li>
+<li>In the clone, make a branch, change a script, commit and push the branch.</li>
+<li>Open a pull request. Write a description: what, why, and how you tested it.</li>
+<li>Review your own pull request with the checklist above, as if someone else wrote it. Leave a comment on one line.</li>
+<li>Merge it, then <code>git pull</code> in the first folder and check the change arrived.</li>
+<li>Turn on branch protection for <code>main</code> and try to push to it directly. What happens?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between <code>git push</code> and <code>git pull</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Push sends your commits to the shared copy; pull brings down commits others pushed.</p>
+</details>
+</li>
+<li>
+<p>Why work on a branch instead of main?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Main stays unchanged until the work is reviewed and merged, and several people can work at once.</p>
+</details>
+</li>
+<li>
+<p>What does a pull request show a reviewer?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The diff, a description, a conversation on the changes, and the results of automated checks.</p>
+</details>
+</li>
+<li>
+<p>What does a protected branch enforce?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No direct pushes: every change goes through a pull request with approval and passing checks.</p>
+</details>
+</li>
+<li>
+<p>Where should work scripts not be pushed?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any public repository, or any service your organization hasn't approved.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-01.html"><small>&larr; Previous</small>Session 1: Git: a history for your scripts</a><a class="next" href="day-03.html"><small>Next &rarr;</small>Session 3: Pester: tests for your functions</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

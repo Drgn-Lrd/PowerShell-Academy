@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 7: Automation beyond scripts · PowerShell Academy</title>
+<meta name="description" content="Session 7: Automation beyond scripts">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>PowerShell 7 course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Windows PowerShell and PowerShell 7</a></li><li><a href="day-02.html"><span class="day">2</span>What changes for your scripts</a></li><li><a href="day-03.html"><span class="day">3</span>New language features</a></li><li><a href="day-04.html"><span class="day">4</span>Windows Terminal and VS Code</a></li><li><a href="day-05.html"><span class="day">5</span>Remoting over SSH and cross-platform</a></li><li><a href="day-06.html"><span class="day">6</span>Secrets, modules and the gallery</a></li><li><a href="day-07.html" class="current" aria-current="page"><span class="day">7</span>Automation beyond scripts</a></li><li><a href="day-08.html"><span class="day">8</span>AI and the shell</a></li><li><a href="day-09.html"><span class="day">9</span>Planning the move</a></li><li><a href="day-10.html"><span class="day">10</span>Keeping up</a></li></ol>
+
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">PowerShell 7</a> &rsaquo; Session 7</div>
+<h1 id="session-7-automation-beyond-scripts">Session 7: Automation beyond scripts</h1>
+<p><strong>Goal:</strong> describe how a server should look instead of the steps to get there, check servers against that description, and know where scheduled scripts are heading: DSC v3 and running automation from pipelines and agents.</p>
+<p><strong>Time:</strong> about 45 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="steps-versus-state">Steps versus state</h3>
+<p>Most admin scripts are <strong>steps</strong>: stop this service, set that value, restart. They work, but they only say what to do once. Run the script again on a server that's already right and it may restart things for nothing; run it on a server that's half done and you can't be sure what you get.</p>
+<p><strong>Configuration as code</strong> describes the <strong>state</strong> instead: "on every web server, W3SVC is running and automatic, the print spooler is stopped and disabled, HTTP logging is installed". A tool then does three things with that description:</p>
+<table>
+<thead>
+<tr>
+<th>Verb</th>
+<th>What it does</th>
+<th>Changes anything?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Get</strong></td>
+<td>Reads how the server is now</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td>Compares now with the description: in state or not</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Set</strong></td>
+<td>Changes only what's out of state</td>
+<td>Yes, only the differences</td>
+</tr>
+</tbody>
+</table>
+<p>Running <strong>Set</strong> twice does nothing the second time, because everything is already in state. That's called being <strong>idempotent</strong>, and it's what makes configuration safe to run every night.</p>
+<p>You've already done this by hand: the IIS course kept settings in a data file and the Expert course compared servers to a baseline. Configuration as code makes that the normal way of working, with the description kept in one reviewed file.</p>
+<h3 id="desired-state-configuration-then-and-now">Desired State Configuration, then and now</h3>
+<p>Windows PowerShell 5.1 includes <strong>DSC</strong> (often called DSC v1): you write a <code>Configuration</code> block, compile it to a MOF file, and the <strong>Local Configuration Manager</strong> on each server applies it and can keep checking. It works, but it's tied to Windows PowerShell and the LCM, and Microsoft isn't developing it further.</p>
+<p><strong>DSC v3</strong> is the new version, from Microsoft:</p>
+<ul>
+<li><strong>A command-line tool, <code>dsc</code>,</strong> that you call when you want. There's no always-running agent on the server; your own scheduler, pipeline or management tool decides when to run it.</li>
+<li><strong>Configuration documents in YAML or JSON,</strong> easy to read and review as text.</li>
+<li><strong>Resources in any language,</strong> with adapters so existing PowerShell DSC resources still work.</li>
+<li><strong>Cross-platform,</strong> and it doesn't need PowerShell to run, though PowerShell is the easiest way to drive it.</li>
+</ul>
+<p>A configuration document has this shape. This one uses the classic Windows PowerShell Service resource through an adapter:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">resources</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Classic Windows PowerShell resources</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Microsoft.Windows/WindowsPowerShell</span>
+<span class="w">  </span><span class="nt">properties</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">resources</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Print spooler off</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PSDesiredStateConfiguration/Service</span>
+<span class="w">      </span><span class="nt">properties</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">Name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Spooler</span>
+<span class="w">        </span><span class="nt">State</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Stopped</span>
+<span class="w">        </span><span class="nt">StartupType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Disabled</span>
+</code></pre></div>
+<p>and you run it with the same three verbs:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">dsc</span> <span class="n">config</span> <span class="n">test</span> <span class="p">-</span><span class="o">-file</span> <span class="p">.\</span><span class="n">web-baseline</span><span class="p">.</span><span class="n">dsc</span><span class="p">.</span><span class="n">yaml</span>
+<span class="n">dsc</span> <span class="n">config</span> <span class="nb">set </span> <span class="p">-</span><span class="o">-file</span> <span class="p">.\</span><span class="n">web-baseline</span><span class="p">.</span><span class="n">dsc</span><span class="p">.</span><span class="n">yaml</span>
+</code></pre></div>
+<p>The DSC documentation gives the exact schema line to put at the top of a document, and the resource names for the version you install. Check it there rather than trusting a course for details that are still changing.</p>
+<h3 id="from-scheduled-tasks-to-pipelines-and-agents">From scheduled tasks to pipelines and agents</h3>
+<p>Today most automation runs as a <strong>scheduled task</strong> on one server, as one account, logging to a file somewhere. That's fine for a few jobs, and hard to manage for many: who changed the script, which version ran, where's the output, did it fail last Tuesday?</p>
+<p>The direction the industry is going:</p>
+<ul>
+<li><strong>The script and its configuration live in version control</strong> (see the optional extras on Git), so every change is reviewed and recorded.</li>
+<li><strong>A pipeline or orchestration tool runs it,</strong> through an <strong>agent</strong> on your network that has only the rights it needs. Every run has a log, a result and a history in one place.</li>
+<li><strong>Configuration is tested before it's set,</strong> and the test results are the evidence.</li>
+</ul>
+<p>You don't have to adopt all of that at once. The step that pays off first is writing your checks as <strong>Test</strong> (read-only, reports drift) separately from <strong>Set</strong> (fixes it, with <code>-WhatIf</code> first). That works the same in a scheduled task today and a pipeline later.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Keeping the print spooler off on every web server:</p>
+<ul>
+<li><strong>Steps:</strong> a script that runs <code>Stop-Service</code> and <code>Set-Service</code> on each server, every time, whatever state it's in.</li>
+<li><strong>Test and set in PowerShell:</strong> a data file says what you want, a test reports which servers drift, and a set fixes only those (Try it below).</li>
+<li><strong>DSC v3:</strong> a reviewed configuration document and <code>dsc config test</code> and <code>dsc config set</code>, run from your scheduler or pipeline.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Run the <strong>test</strong> half every night and send the drift report to the team. A server that drifts is a question to answer (who changed it, and why?) before anyone runs <strong>set</strong>. The report is also the evidence for audits: every server, by name, in state or not, on that date.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>A baseline applies to servers by name. Keep the list of which servers each baseline covers in the same reviewed place as the baseline, and make the drift report list every server, including the ones in state. A server missing from the report isn't "fine": it wasn't checked.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A tool that can set configuration everywhere is a powerful account. Run it with the least rights that work, protect the configuration files like code (a change to them changes every server), and require review before a baseline change is applied. Never put passwords in configuration documents: use the secret approaches from Session 6.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The lab has a baseline for the web servers in a data file. Read it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">PS7</span><span class="p">\</span><span class="n">web-baseline</span><span class="p">.</span><span class="n">psd1</span>
+</code></pre></div>
+<p>Now the <strong>test</strong> half: compare each server with the baseline, and report every setting on every server, in state or not. Nothing here changes anything:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$baseline</span> <span class="p">=</span> <span class="nb">Import-PowerShellDataFile</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">PS7</span><span class="p">\</span><span class="n">web-baseline</span><span class="p">.</span><span class="n">psd1</span>
+<span class="nv">$servers</span>  <span class="p">=</span> <span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span>
+<span class="nv">$names</span>    <span class="p">=</span> <span class="nv">$baseline</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">Name</span>
+<span class="nv">$report</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$actual</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+        <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="nv">$using</span><span class="p">:</span><span class="n">names</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Status</span><span class="p">,</span> <span class="n">StartType</span>
+    <span class="p">}</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$want</span> <span class="k">in</span> <span class="nv">$baseline</span><span class="p">.</span><span class="n">Services</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$have</span> <span class="p">=</span> <span class="nv">$actual</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Name</span> <span class="o">-eq</span> <span class="nv">$want</span><span class="p">.</span><span class="n">Name</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Server</span>  <span class="p">=</span> <span class="nv">$server</span>
+            <span class="n">Setting</span> <span class="p">=</span> <span class="s2">"Service </span><span class="p">$(</span><span class="nv">$want</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span>
+            <span class="n">Want</span>    <span class="p">=</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$want</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span><span class="s2">, </span><span class="p">$(</span><span class="nv">$want</span><span class="p">.</span><span class="n">StartType</span><span class="p">)</span><span class="s2">"</span>
+            <span class="n">Have</span>    <span class="p">=</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$have</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span><span class="s2">, </span><span class="p">$(</span><span class="nv">$have</span><span class="p">.</span><span class="n">StartType</span><span class="p">)</span><span class="s2">"</span>
+            <span class="n">InState</span> <span class="p">=</span> <span class="p">(</span><span class="s2">"</span><span class="p">$(</span><span class="nv">$have</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span><span class="s2">"</span> <span class="o">-eq</span> <span class="nv">$want</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span> <span class="o">-and</span> <span class="p">(</span><span class="s2">"</span><span class="p">$(</span><span class="nv">$have</span><span class="p">.</span><span class="n">StartType</span><span class="p">)</span><span class="s2">"</span> <span class="o">-eq</span> <span class="nv">$want</span><span class="p">.</span><span class="n">StartType</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="nv">$features</span> <span class="p">=</span> <span class="nb">Get-WindowsFeature</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-Name</span> <span class="nv">$baseline</span><span class="p">.</span><span class="n">Features</span><span class="p">.</span><span class="n">Name</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$want</span> <span class="k">in</span> <span class="nv">$baseline</span><span class="p">.</span><span class="n">Features</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$have</span> <span class="p">=</span> <span class="nv">$features</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Name</span> <span class="o">-eq</span> <span class="nv">$want</span><span class="p">.</span><span class="n">Name</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Server</span>  <span class="p">=</span> <span class="nv">$server</span>
+            <span class="n">Setting</span> <span class="p">=</span> <span class="s2">"Feature </span><span class="p">$(</span><span class="nv">$want</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span>
+            <span class="n">Want</span>    <span class="p">=</span> <span class="nv">$want</span><span class="p">.</span><span class="n">Installed</span>
+            <span class="n">Have</span>    <span class="p">=</span> <span class="nv">$have</span><span class="p">.</span><span class="n">Installed</span>
+            <span class="n">InState</span> <span class="p">=</span> <span class="nv">$have</span><span class="p">.</span><span class="n">Installed</span> <span class="o">-eq</span> <span class="nv">$want</span><span class="p">.</span><span class="n">Installed</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="nv">$report</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+<span class="nv">$report</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="o">-not</span> <span class="nv">$_</span><span class="p">.</span><span class="n">InState</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Measure-Object</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-ExpandProperty</span> <span class="n">Count</span>
+</code></pre></div>
+<p>Four settings drift: the print spooler on both servers, Remote Registry on LAB-WEB01, and HTTP tracing missing on LAB-WEB02. The <strong>set</strong> half would fix only those four, with <code>-WhatIf</code> first, and only after someone has asked why they drifted.</p>
+<h2 id="exercise">Exercise</h2>
+<p>On your lab VM:</p>
+<ol>
+<li>Write a baseline data file for one kind of lab server: three services and two features.</li>
+<li>Write the test as a function, <code>Test-ServerBaseline -ComputerName -Path</code>, that returns one object per server per setting, like Try it.</li>
+<li>Write <code>Set-ServerBaseline</code> with <code>[CmdletBinding(SupportsShouldProcess)]</code>, which changes only settings that are out of state. Run it with <code>-WhatIf</code>, then for real on a lab server, then run the test again.</li>
+<li>Run the set a second time and confirm it changes nothing.</li>
+<li>If your lab allows it, install DSC v3 from the approved source, write a configuration document for the same service settings, and run <code>dsc config test</code>.</li>
+<li>Pick one of your team's scheduled scripts and rewrite its description as state ("these servers should have...") instead of steps.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What are the three verbs of configuration as code, and which one changes things?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Get, Test and Set. Only Set changes anything, and only what's out of state.</p>
+</details>
+</li>
+<li>
+<p>What does idempotent mean here?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Running Set again on a server that's already in state changes nothing, so it's safe to run repeatedly.</p>
+</details>
+</li>
+<li>
+<p>How is DSC v3 different from the DSC in Windows PowerShell 5.1?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It's a command-line tool you call when you want, with no always-running agent, uses YAML or JSON documents, takes resources in any language, and is cross-platform.</p>
+</details>
+</li>
+<li>
+<p>A server drifts from the baseline. What comes before running Set?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Finding out who changed it and why. The drift may be a needed fix, or a sign of something wrong.</p>
+</details>
+</li>
+<li>
+<p>Why should the drift report list servers that are in state too?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So every server is accounted for by name. A server missing from the report wasn't checked.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-06.html"><small>&larr; Previous</small>Session 6: Secrets, modules and the gallery</a><a class="next" href="day-08.html"><small>Next &rarr;</small>Session 8: AI and the shell</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

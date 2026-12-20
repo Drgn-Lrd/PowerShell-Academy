@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>After the course: optional extras (under development) · PowerShell Academy</title>
+<title>After the course: optional extras · PowerShell Academy</title>
 <meta name="description" content="Git and GitHub, Pester, PSScriptAnalyzer and DSC, for anyone who wants to go further.">
 <meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
 <script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -12,31 +12,87 @@
 </head>
 <body>
 <header class="site-header"><div class="inner">
-<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
-<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
 <button type="button" class="theme-toggle">Theme: Auto</button>
 </div></header>
-<main class="wrap">
-<div class="lesson">
-<div class="soon">
-<div class="icon" aria-hidden="true">&#128679;</div>
-<span class="badge wip">Building in progress</span>
-<h1>After the course: optional extras</h1>
-<p><strong>This course is currently under development.</strong> Check back soon. Until then, start with the
-<a href="../powershell-1/index.html">Beginner course</a> or try the <a href="../practice.html">practice console</a>.</p>
-</div>
-<p><button type="button" class="btn btn-primary" data-tour>See what&rsquo;s planned &rsaquo;</button></p>
-<h2>What it will cover</h2>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Extras course</h2>
+<ol><li><a href="./" class="current" aria-current="page"><span class="day">&#9776;</span>Overview</a></li></ol>
 
-<ol class="plan-list">
-<li><strong>Git and GitHub</strong><br><span class="muted">version control, commits as change history, pull requests as code review.</span></li><li><strong>Pester</strong><br><span class="muted">unit tests for functions, and tests that check server state.</span></li><li><strong>PSScriptAnalyzer and automated checks</strong><br><span class="muted">catching style and safety problems on every change.</span></li><li><strong>Desired State Configuration</strong><br><span class="muted">declaring how a server should look instead of scripting the steps.</span></li>
-</ol>
-<p><a class="btn btn-ghost" href="../index.html">&larr; Back to all courses</a></p>
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>Git: a history for your scripts</a></li><li><a href="day-02.html"><span class="day">2</span>Sharing with GitHub and pull requests</a></li><li><a href="day-03.html"><span class="day">3</span>Pester: tests for your functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pester: tests for your servers</a></li><li><a href="day-05.html"><span class="day">5</span>PSScriptAnalyzer: automatic script review</a></li><li><a href="day-06.html"><span class="day">6</span>Desired State Configuration in Windows PowerShell</a></li><li><a href="day-07.html"><span class="day">7</span>Putting it together: a checked change</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; Extras</div>
+<h1 id="after-the-course-optional-extras">After the course: optional extras</h1>
+<p><a class="btn btn-primary" href="day-01.html">Start Session 1 &rarr;</a> <a class="btn btn-ghost" href="../labs/setup.html">Set up your lab first</a></p>
+<p class="testing-note"><span class="badge test">Sessions 1&ndash;7 ready for testing</span> <span class="muted">These haven&rsquo;t been reviewed yet. Try them and report anything wrong or unclear.</span></p>
+<p>Seven self-paced sessions for anyone who wants to go further, each about 40 to 45 minutes with one exercise, and a final exercise that puts them all together.</p>
+<p><strong>By the end</strong> you can keep scripts in Git, get every change reviewed through a pull request, test functions and servers with Pester, check scripts automatically with PSScriptAnalyzer, and describe servers with Desired State Configuration.</p>
+<p><strong>Before Session 1:</strong> finish PowerShell Month 3 (Expert), or be comfortable writing functions with parameters, help and <code>-WhatIf</code>.</p>
+<h2 id="what-this-course-is-about">What this course is about</h2>
+<p>These tools aren't part of the team's daily work today, which is why they sit outside the three months. They're what most software teams use to keep code safe to change: a history of every change, a second pair of eyes on each one, and machines that check the boring things every time. Each one is worth learning on its own; together they're how "it worked on my machine" turns into "it was reviewed, tested and recorded".</p>
+<h2 id="the-lab">The lab</h2>
+<p>Git, Pester, PSScriptAnalyzer and DSC need installing (or, for DSC, a real server), so the hands-on parts happen on your lab VM, with tools from your approved source. The practice console's Try it boxes show the idea underneath each one with plain PowerShell, using a couple of small scripts in <code>C:\Lab\Extras</code>.</p>
+<h2 id="boxes-youll-see-on-the-pages">Boxes you'll see on the pages</h2>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Where the tool can run by itself on every change, so nobody has to remember.</p>
 </div>
-<script type="application/json" id="plan-tour">{"course": "After the course: optional extras", "unit": "Day", "intro": "", "items": [{"num": null, "title": "Git and GitHub", "covers": "version control, commits as change history, pull requests as code review.", "labKind": "", "lab": "", "href": null}, {"num": null, "title": "Pester", "covers": "unit tests for functions, and tests that check server state.", "labKind": "", "lab": "", "href": null}, {"num": null, "title": "PSScriptAnalyzer and automated checks", "covers": "catching style and safety problems on every change.", "labKind": "", "lab": "", "href": null}, {"num": null, "title": "Desired State Configuration", "covers": "declaring how a server should look instead of scripting the steps.", "labKind": "", "lab": "", "href": null}]}</script></main>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>What to watch for so the work stays safe.</p>
+</div>
+<h2 id="sessions">Sessions</h2>
+<table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="day-01.html">Git: a history for your scripts</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="day-02.html">Sharing with GitHub and pull requests</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="day-03.html">Pester: tests for your functions</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="day-04.html">Pester: tests for your servers</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="day-05.html">PSScriptAnalyzer: automatic script review</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="day-06.html">Desired State Configuration in Windows PowerShell</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="day-07.html">Putting it together: a checked change</a></td>
+</tr>
+</tbody>
+</table></article></main>
 <footer class="site-footer"><div class="inner">
 Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
 </div></footer>
 <script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
 </body>
 </html>

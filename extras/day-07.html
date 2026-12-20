@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 7: Putting it together: a checked change · PowerShell Academy</title>
+<meta name="description" content="Session 7: Putting it together: a checked change">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Extras course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>Git: a history for your scripts</a></li><li><a href="day-02.html"><span class="day">2</span>Sharing with GitHub and pull requests</a></li><li><a href="day-03.html"><span class="day">3</span>Pester: tests for your functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pester: tests for your servers</a></li><li><a href="day-05.html"><span class="day">5</span>PSScriptAnalyzer: automatic script review</a></li><li><a href="day-06.html"><span class="day">6</span>Desired State Configuration in Windows PowerShell</a></li><li><a href="day-07.html" class="current" aria-current="page"><span class="day">7</span>Putting it together: a checked change</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Extras</a> &rsaquo; Session 7</div>
+<h1 id="session-7-putting-it-together-a-checked-change">Session 7: Putting it together: a checked change</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> take one script from "works on my machine" to a reviewed, tested, analyzed change in version control, using everything in this course in one pass.</p>
+<p><strong>Time:</strong> about 60 minutes. This is the course's final exercise, so most of it is doing.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-whole-loop">The whole loop</h3>
+<p>Each session added one piece. Together they make a way of working where nothing reaches the main version of a script unless a machine and a person have both checked it:</p>
+<ol>
+<li><strong>Branch</strong> (Session 2): <code>git switch -c fix-remove-oldreport</code>.</li>
+<li><strong>Fix</strong> the script, with <code>-WhatIf</code> support and help.</li>
+<li><strong>Analyze</strong> (Session 5): <code>Invoke-ScriptAnalyzer</code> reports nothing at Error or Warning.</li>
+<li><strong>Test</strong> (Sessions 3 and 4): Pester tests for the function's logic, using mocks for anything that changes a system.</li>
+<li><strong>Commit</strong> (Session 1) with a message that says what and why, after <code>git diff --staged</code>.</li>
+<li><strong>Pull request</strong> (Session 2): description, the checks run automatically, a teammate reviews.</li>
+<li><strong>Merge</strong>, then deploy from that commit and run the server tests on the servers it touched.</li>
+</ol>
+<p>It sounds like a lot for one small script. In practice steps 3 and 4 are one command each, run automatically on the pull request, and the whole loop takes minutes once it's habit. What you get back is a history of every change, who reviewed it and the evidence it worked.</p>
+<h3 id="the-script-to-fix">The script to fix</h3>
+<p>The lab's <code>C:\Lab\Extras\Remove-OldReport.ps1</code> is the starting point. Session 5's checks found a password that does nothing, three aliases, <code>Write-Host</code>, and a function that deletes files with no <code>-WhatIf</code>. A fixed version:</p>
+<ul>
+<li>full cmdlet names,</li>
+<li><code>[CmdletBinding(SupportsShouldProcess)]</code>, so <code>-WhatIf</code> and <code>-Confirm</code> work and pass through to <code>Remove-Item</code>,</li>
+<li>typed, mandatory parameters with a sensible range for <code>-Days</code>,</li>
+<li><code>Write-Verbose</code> instead of <code>Write-Host</code>,</li>
+<li>comment-based help with an example,</li>
+<li>and no password.</li>
+</ul>
+<h3 id="tests-for-it">Tests for it</h3>
+<p>A test for a function that deletes things mustn't delete things. Mock the commands that touch files:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">BeforeAll</span> <span class="p">{</span> <span class="p">.</span> <span class="nv">$PSScriptRoot</span><span class="p">\</span><span class="nb">Remove-OldReport</span><span class="p">.</span><span class="n">ps1</span> <span class="p">}</span>
+
+<span class="n">Describe</span> <span class="s1">'Remove-OldReport'</span> <span class="p">{</span>
+    <span class="n">BeforeEach</span> <span class="p">{</span>
+        <span class="n">Mock</span> <span class="nb">Get-ChildItem</span> <span class="p">{</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">FullName</span> <span class="p">=</span> <span class="s1">'C:\R\old.csv'</span><span class="p">;</span> <span class="n">LastWriteTime</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="n">90</span><span class="p">)</span> <span class="p">}</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">FullName</span> <span class="p">=</span> <span class="s1">'C:\R\new.csv'</span><span class="p">;</span> <span class="n">LastWriteTime</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="n">1</span><span class="p">)</span> <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="n">Mock</span> <span class="nb">Remove-Item</span> <span class="p">{</span> <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="n">It</span> <span class="s1">'removes only files older than the cutoff'</span> <span class="p">{</span>
+        <span class="nb">Remove-OldReport</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="nb">R </span><span class="n">-Days</span> <span class="n">30</span>
+        <span class="n">Should</span> <span class="n">-Invoke</span> <span class="nb">Remove-Item</span> <span class="n">-Times</span> <span class="n">1</span>
+    <span class="p">}</span>
+    <span class="n">It</span> <span class="s1">'removes nothing with -WhatIf'</span> <span class="p">{</span>
+        <span class="nb">Remove-OldReport</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="nb">R </span><span class="n">-Days</span> <span class="n">30</span> <span class="n">-WhatIf</span>
+        <span class="n">Should</span> <span class="n">-Invoke</span> <span class="nb">Remove-Item</span> <span class="n">-Times</span> <span class="n">0</span>
+    <span class="p">}</span>
+    <span class="n">It</span> <span class="s1">'refuses 0 days'</span> <span class="p">{</span>
+        <span class="p">{</span> <span class="nb">Remove-OldReport</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="nb">R </span><span class="n">-Days</span> <span class="n">0</span> <span class="p">}</span> <span class="p">|</span> <span class="n">Should</span> <span class="n">-Throw</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The second test is the important one: it proves <code>-WhatIf</code> really stops the delete, so nobody has to find out the hard way.</p>
+<h3 id="a-pull-request-description">A pull request description</h3>
+<div class="language-text highlight"><pre><span></span><code>Fix Remove-OldReport: add -WhatIf, remove unused password, use full names
+
+What: the function now supports -WhatIf and -Confirm, takes typed
+parameters (Days must be 1 to 3650), writes verbose output instead of
+Write-Host, and has help. The unused password line is gone.
+
+Why: the analyzer flagged it, and the old version could delete files
+with no way to preview.
+
+Tested: Pester tests (3 passed), Invoke-ScriptAnalyzer clean with the
+team settings, and run with -WhatIf against C:\Lab\Logs on the lab VM.
+
+Note: the removed line held a password. It has been changed.
+</code></pre></div>
+<p>That last line matters. A password that was ever in a script or its history is treated as known, whatever the script did with it.</p>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A pipeline that runs the analyzer and the Pester tests on every pull request makes steps 3 and 4 happen without anyone remembering to do them. That's the natural next thing to set up once the team is using Git, and it's what most of the industry means by "CI": continuous integration.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Review covers the tests and the settings file too: a change that quietly excludes a rule or deletes a failing test is a change to what "checked" means. And never merge your own pull request without a second person's review, however small the change.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Here's the fixed function, run with <code>-WhatIf</code> against the lab's log folder. Nothing is deleted; it tells you what it would remove:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Remove-OldReport</span> <span class="p">{</span>
+    <span class="cm">&lt;#</span>
+<span class="cm">    </span><span class="sd">.SYNOPSIS</span>
+<span class="cm">    Removes report files older than a number of days.</span>
+<span class="cm">    </span><span class="sd">.EXAMPLE</span>
+<span class="cm">    Remove-OldReport -Path C:\Lab\Logs -Days 30 -WhatIf</span>
+<span class="cm">    #&gt;</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Path</span><span class="p">,</span>
+        <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">3650</span><span class="p">)]</span><span class="no">[int]</span><span class="nv">$Days</span> <span class="p">=</span> <span class="n">30</span>
+    <span class="p">)</span>
+    <span class="nv">$cutoff</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="nv">$Days</span><span class="p">)</span>
+    <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="o">-File</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastWriteTime</span> <span class="o">-lt</span> <span class="nv">$cutoff</span> <span class="p">}</span> <span class="p">|</span>
+        <span class="nb">Remove-Item</span>
+    <span class="nb">Write-Verbose</span> <span class="s2">"Checked $Path for files older than $cutoff"</span>
+<span class="p">}</span>
+<span class="nb">Remove-OldReport</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span> <span class="n">-Days</span> <span class="n">30</span> <span class="n">-WhatIf</span>
+</code></pre></div>
+<p>And the parameter check refuses a value that makes no sense, before anything runs. (The function is repeated so this box runs on its own.)</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Remove-OldReport</span> <span class="p">{</span>
+    <span class="cm">&lt;#</span>
+<span class="cm">    </span><span class="sd">.SYNOPSIS</span>
+<span class="cm">    Removes report files older than a number of days.</span>
+<span class="cm">    </span><span class="sd">.EXAMPLE</span>
+<span class="cm">    Remove-OldReport -Path C:\Lab\Logs -Days 30 -WhatIf</span>
+<span class="cm">    #&gt;</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Path</span><span class="p">,</span>
+        <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">3650</span><span class="p">)]</span><span class="no">[int]</span><span class="nv">$Days</span> <span class="p">=</span> <span class="n">30</span>
+    <span class="p">)</span>
+    <span class="nv">$cutoff</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="nv">$Days</span><span class="p">)</span>
+    <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="o">-File</span> <span class="p">|</span>
+        <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastWriteTime</span> <span class="o">-lt</span> <span class="nv">$cutoff</span> <span class="p">}</span> <span class="p">|</span>
+        <span class="nb">Remove-Item</span>
+    <span class="nb">Write-Verbose</span> <span class="s2">"Checked $Path for files older than $cutoff"</span>
+<span class="p">}</span>
+<span class="k">try</span> <span class="p">{</span> <span class="nb">Remove-OldReport</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Logs</span> <span class="n">-Days</span> <span class="n">0</span> <span class="n">-WhatIf</span> <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span> <span class="s2">"Refused: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+</code></pre></div>
+<h2 id="exercise">Exercise</h2>
+<p>On your lab VM, with Git, Pester 5 and PSScriptAnalyzer from Sessions 1 to 5:</p>
+<ol>
+<li>Put <code>Remove-OldReport.ps1</code> (the original, from the practice console) in a repository and commit it.</li>
+<li>Make a branch and fix the script until <code>Invoke-ScriptAnalyzer</code> reports nothing at Error or Warning with your team settings file.</li>
+<li>Write <code>Remove-OldReport.Tests.ps1</code> with the three tests in the reading, plus one of your own. All must pass.</li>
+<li>Run the fixed function with <code>-WhatIf</code> and <code>-Verbose</code> against a lab folder.</li>
+<li>Commit with a clear message, push the branch and open a pull request with a description like the one in the reading.</li>
+<li>Review it against the checklist in Session 2, merge it, and check <code>git log --oneline</code> tells the story.</li>
+<li>Write down which step caught something you'd have missed by eye.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>List the steps of the loop in order.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Branch, fix, analyze, test, commit, pull request with review, merge and deploy, then run the server tests.</p>
+</details>
+</li>
+<li>
+<p>Why mock <code>Remove-Item</code> in the tests for <code>Remove-OldReport</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So running the tests can never delete real files, and so the test can count whether Remove-Item was called.</p>
+</details>
+</li>
+<li>
+<p>Which test proves <code>-WhatIf</code> really works?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The one that runs the function with -WhatIf and checks Remove-Item was invoked 0 times.</p>
+</details>
+</li>
+<li>
+<p>A pull request removes a line that held a password. What else has to happen?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Change the password. It's in the history and has to be treated as known.</p>
+</details>
+</li>
+<li>
+<p>What's CI?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Continuous integration: automated checks, like the analyzer and Pester tests, that run on every change before it's merged.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-06.html"><small>&larr; Previous</small>Session 6: Desired State Configuration in Windows PowerShell</a><a class="next" href="../"><small>Finished &rarr;</small>Back to all courses</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

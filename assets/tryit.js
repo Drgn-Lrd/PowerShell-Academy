@@ -36,6 +36,12 @@
       var c = code.charAt(i);
       if (q) { if (c === '`' && q === '"') { i++; continue; } if (c === q) q = null; continue; }
       if (c === '#') { while (i < code.length && code.charAt(i) !== '\n') i++; continue; }
+      // A here-string (@' or @" at the end of a line) runs until the same quote and @ start a line.
+      if (c === '@' && (code.charAt(i + 1) === "'" || code.charAt(i + 1) === '"') && /^[ \t]*(\r?\n|$)/.test(code.slice(i + 2))) {
+        var hq = code.charAt(i + 1), end = code.slice(i + 2).search(new RegExp('\\n' + hq + '@'));
+        if (end < 0) return false;
+        i = i + 2 + end + 2; continue;
+      }
       if (c === "'" || c === '"') q = c;
       else if (c === '{' || c === '(' || c === '[') depth++;
       else if (c === '}' || c === ')' || c === ']') depth--;

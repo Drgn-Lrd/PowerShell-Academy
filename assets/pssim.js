@@ -1797,6 +1797,7 @@
   }
   function displayVal(o, p) {
     if (o.__type === 'Process' && p === 'WorkingSet' && !o.__selected) return Math.round(o.WorkingSet / 1024);
+    if (o.__type === 'Alias' && p === 'Name' && !o.__selected && o.DisplayName) return o.DisplayName;
     return getProp(o, p);
   }
   function renderTable(objs, props, opts) {
@@ -2516,7 +2517,7 @@
     return list;
   });
   def('Get-Alias', 'Lists aliases: short names for commands.', function (b) {
-    var name = b.get('Name', 0), def2 = b.get('Definition'), list = Object.keys(ALIASES).filter(function (a) { return a !== 'mkdir'; }).map(function (a) { return { __type: 'Alias', CommandType: 'Alias', Name: a + ' -> ' + ALIASES[a], Version: '', Source: '', __alias: a, __def: ALIASES[a] }; });
+    var name = b.get('Name', 0), def2 = b.get('Definition'), list = Object.keys(ALIASES).filter(function (a) { return a !== 'mkdir'; }).map(function (a) { return { __type: 'Alias', CommandType: 'Alias', Name: a, DisplayName: a + ' -> ' + ALIASES[a], Definition: ALIASES[a], ResolvedCommandName: ALIASES[a], Version: '', Source: '', __alias: a, __def: ALIASES[a] }; });
     if (name !== undefined) { var r = toArr(name).map(wildToRe); list = list.filter(function (x) { return r.some(function (rr) { return rr.test(x.__alias); }); }); if (!list.length) this.nonTerm("Get-Alias : This command cannot find a matching alias because an alias with the name '" + toStr(name) + "' does not exist."); }
     if (def2 !== undefined) { var dr = wildToRe(def2); list = list.filter(function (x) { return dr.test(x.__def); }); }
     return list.sort(function (a, c) { return a.__alias < c.__alias ? -1 : 1; });
@@ -8757,6 +8758,111 @@
       t(12) + ' INFO  OpenOrders: query returned 0 rows'].sort().join('\r\n') + '\r\n', 0);
     return fs;
   };
+  // ---- r6: files for PowerShell 7 Sessions 6 to 10 and the optional extras ----
+  var _makeFsR6 = makeFs;
+  makeFs = function () {
+    var fs = _makeFsR6();
+    function dir(p, age) { if (!fs[p.toLowerCase()]) fs[p.toLowerCase()] = { type: 'dir', path: p, mtime: daysAgo(age || 10, 9), ctime: daysAgo(300, 9) }; }
+    function file(p, lines, age) { var d = daysAgo(age === undefined ? 3 : age, 10); fs[p.toLowerCase()] = { type: 'file', path: p, content: lines.join('\r\n') + '\r\n', mtime: d, ctime: d }; }
+    dir('C:\\Lab\\PS7', 3); dir('C:\\Lab\\PS7\\Scripts', 3); dir('C:\\Lab\\Extras', 3);
+    file('C:\\Lab\\PS7\\Scripts\\Get-DiskReport.ps1', [
+      '# Nightly disk report for the web servers (lab example)',
+      "$servers = Get-Content -Path C:\\Lab\\servers.txt",
+      'Get-WmiObject -Class Win32_LogicalDisk -Filter "DriveType=3" -ComputerName $servers |',
+      '    Select-Object -Property PSComputerName, DeviceID, @{ n = \'FreeGB\'; e = { [math]::Round($_.FreeSpace / 1GB, 1) } } |',
+      '    Export-Csv -Path C:\\Lab\\Reports\\disk.csv -NoTypeInformation'], 40);
+    file('C:\\Lab\\PS7\\Scripts\\Send-DiskAlert.ps1', [
+      '# Mails the on-call address when a drive is low (lab example)',
+      "$low = Import-Csv -Path C:\\Lab\\Reports\\disk.csv | Where-Object { [double]$_.FreeGB -lt 10 }",
+      "if ($low) {",
+      "    Send-MailMessage -SmtpServer smtp.lab.local -From 'reports@lab.local' -To 'oncall@lab.local' -Subject 'Low disk' -Body ($low | Out-String)",
+      '}'], 40);
+    file('C:\\Lab\\PS7\\Scripts\\Restart-LabApp.ps1', [
+      '# Recycles the LabApp pool on one server (lab example)',
+      'param([Parameter(Mandatory)][string]$ComputerName)',
+      'Invoke-Command -ComputerName $ComputerName -ScriptBlock {',
+      '    Import-Module WebAdministration',
+      '    Restart-WebAppPool -Name LabAppPool',
+      '}'], 20);
+    file('C:\\Lab\\PS7\\Scripts\\Get-ServiceState.ps1', [
+      '# Checks the web services on each server (lab example)',
+      "$servers = Get-Content -Path C:\\Lab\\servers.txt",
+      "Get-Service -Name W3SVC, WAS -ComputerName $servers | Select-Object -Property MachineName, Name, Status"], 25);
+    file('C:\\Lab\\PS7\\Scripts\\Start-NightlyChecks.ps1', [
+      '# Runs the nightly checks in parallel (lab example, written years ago)',
+      'workflow Start-NightlyChecks {',
+      '    param([string[]]$ComputerName)',
+      '    foreach -parallel ($c in $ComputerName) {',
+      '        InlineScript { Test-Connection -ComputerName $using:c -Count 1 -Quiet }',
+      '    }',
+      '}'], 400);
+    file('C:\\Lab\\PS7\\Scripts\\Export-LocalAdmins.ps1', [
+      '# Lists local Administrators on each server for the monthly audit (lab example)',
+      "$servers = Get-Content -Path C:\\Lab\\servers.txt",
+      'Invoke-Command -ComputerName $servers -ScriptBlock { Get-LocalGroupMember -Group Administrators } |',
+      '    Select-Object -Property PSComputerName, Name, ObjectClass |',
+      '    Out-File -FilePath C:\\Lab\\Reports\\local-admins.txt'], 30);
+    file('C:\\Lab\\PS7\\Scripts\\Get-CertExpiry.ps1', [
+      '# Certificates that expire in the next 60 days (lab example)',
+      "$servers = Get-Content -Path C:\\Lab\\servers.txt",
+      'Invoke-Command -ComputerName $servers -ScriptBlock {',
+      '    Get-ChildItem -Path Cert:\\LocalMachine\\My | Where-Object { $_.NotAfter -lt (Get-Date).AddDays(60) }',
+      '} | Select-Object -Property PSComputerName, Subject, NotAfter, Thumbprint'], 15);
+    file('C:\\Lab\\PS7\\web-baseline.psd1', [
+      '# How every lab web server should look. Change this file, not the servers.',
+      '@{',
+      '    Services = @(',
+      "        @{ Name = 'W3SVC';          Status = 'Running'; StartType = 'Automatic' }",
+      "        @{ Name = 'WAS';            Status = 'Running'; StartType = 'Manual' }",
+      "        @{ Name = 'Spooler';        Status = 'Stopped'; StartType = 'Disabled' }",
+      "        @{ Name = 'RemoteRegistry'; Status = 'Stopped'; StartType = 'Disabled' }",
+      '    )',
+      '    Features = @(',
+      "        @{ Name = 'Web-Server';       Installed = $true }",
+      "        @{ Name = 'Web-Http-Logging'; Installed = $true }",
+      "        @{ Name = 'Web-Http-Tracing'; Installed = $true }",
+      '    )',
+      '}'], 2);
+    file('C:\\Lab\\PS7\\release-notes-sample.md', [
+      '# PowerShell 7.x release notes (SAMPLE: made up for the lab, not real release notes)',
+      '',
+      '## Breaking changes',
+      '- Breaking: a parameter alias on a file cmdlet was removed.',
+      '- Breaking: an experimental feature became the default behavior.',
+      '',
+      '## Engine updates',
+      '- Faster startup on Windows.',
+      '- New tab completion for more parameters.',
+      '',
+      '## Cmdlet updates',
+      '- A new parameter on a web cmdlet for retry handling.',
+      '- Deprecated: an old switch now writes a warning.',
+      '',
+      '## Security',
+      '- Updated to the latest .NET servicing release.'], 1);
+    file('C:\\Lab\\Extras\\Get-DiskFree.ps1', [
+      'function Get-DiskFree {',
+      '    <#',
+      '    .SYNOPSIS',
+      '    Percent free for one drive size and free amount.',
+      '    #>',
+      '    param(',
+      '        [Parameter(Mandatory)][double]$SizeGB,',
+      '        [Parameter(Mandatory)][double]$FreeGB',
+      '    )',
+      '    if ($SizeGB -le 0) { throw "SizeGB must be more than 0." }',
+      '    [math]::Round($FreeGB / $SizeGB * 100, 1)',
+      '}'], 2);
+    file('C:\\Lab\\Extras\\Remove-OldReport.ps1', [
+      'function Remove-OldReport {',
+      '    param($Path, $Days)',
+      '    $password = "Not-A-Real-Passw0rd!"',
+      '    gci $Path | ? { $_.LastWriteTime -lt (Get-Date).AddDays(-$Days) } | rm',
+      '    Write-Host "Done"',
+      '}'], 2);
+    return fs;
+  };
+
   var PSSim = {
     createSession: function (opts) { return new Session(opts); },
     parseCheck: function (code) {

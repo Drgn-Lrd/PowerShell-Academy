@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 3: Pester: tests for your functions · PowerShell Academy</title>
+<meta name="description" content="Session 3: Pester: tests for your functions">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Extras course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>Git: a history for your scripts</a></li><li><a href="day-02.html"><span class="day">2</span>Sharing with GitHub and pull requests</a></li><li><a href="day-03.html" class="current" aria-current="page"><span class="day">3</span>Pester: tests for your functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pester: tests for your servers</a></li><li><a href="day-05.html"><span class="day">5</span>PSScriptAnalyzer: automatic script review</a></li><li><a href="day-06.html"><span class="day">6</span>Desired State Configuration in Windows PowerShell</a></li><li><a href="day-07.html"><span class="day">7</span>Putting it together: a checked change</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Extras</a> &rsaquo; Session 3</div>
+<h1 id="session-3-pester-tests-for-your-functions">Session 3: Pester: tests for your functions</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> write automated tests for a PowerShell function with Pester, run them in one command, and use them to catch mistakes before anyone else does.</p>
+<p><strong>Time:</strong> about 45 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="why-test-a-script">Why test a script?</h3>
+<p>You already test scripts: you run them in the lab and look at the output. The trouble is that you do it once, by eye, and only for the cases you thought of that day. Change the script six months later and you'd have to remember and repeat all of it.</p>
+<p>An <strong>automated test</strong> is a few lines of code that run your function with known inputs and check the answer. Write it once, and it runs in seconds every time anything changes. <strong>Pester</strong> is PowerShell's test framework: free, from the PowerShell community, and the standard way to test PowerShell code.</p>
+<h3 id="getting-pester-5">Getting Pester 5</h3>
+<p>Windows Server 2022 includes a very old Pester (3.4) that the modern syntax doesn't work with. Install Pester 5 beside it, from your approved repository. Because the built-in copy is signed differently, the old installer needs an extra switch; PSResourceGet doesn't:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Install-PSResource</span> <span class="n">-Name</span> <span class="n">Pester</span>                    <span class="c"># PSResourceGet</span>
+<span class="nb">Install-Module</span> <span class="n">-Name</span> <span class="n">Pester</span> <span class="n">-Force</span> <span class="n">-SkipPublisherCheck</span>   <span class="c"># or PowerShellGet</span>
+<span class="nb">Import-Module</span> <span class="n">-Name</span> <span class="n">Pester</span> <span class="n">-MinimumVersion</span> <span class="n">5</span><span class="p">.</span><span class="n">0</span>
+</code></pre></div>
+<h3 id="the-shape-of-a-test-file">The shape of a test file</h3>
+<p>Tests go in a file next to the script, named the same with <code>.Tests.ps1</code> on the end. For <code>Get-DiskFree.ps1</code>, that's <code>Get-DiskFree.Tests.ps1</code>:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">BeforeAll</span> <span class="p">{</span>
+    <span class="p">.</span> <span class="nv">$PSScriptRoot</span><span class="p">\</span><span class="nb">Get-DiskFree</span><span class="p">.</span><span class="n">ps1</span>     <span class="c"># load the function being tested</span>
+<span class="p">}</span>
+
+<span class="n">Describe</span> <span class="s1">'Get-DiskFree'</span> <span class="p">{</span>
+    <span class="n">It</span> <span class="s1">'returns 25 for 50 GB free of 200 GB'</span> <span class="p">{</span>
+        <span class="nb">Get-DiskFree</span> <span class="n">-SizeGB</span> <span class="n">200</span> <span class="n">-FreeGB</span> <span class="n">50</span> <span class="p">|</span> <span class="n">Should</span> <span class="n">-Be</span> <span class="n">25</span>
+    <span class="p">}</span>
+    <span class="n">It</span> <span class="s1">'rounds to one decimal place'</span> <span class="p">{</span>
+        <span class="nb">Get-DiskFree</span> <span class="n">-SizeGB</span> <span class="n">3</span> <span class="n">-FreeGB</span> <span class="n">1</span> <span class="p">|</span> <span class="n">Should</span> <span class="n">-Be</span> <span class="n">33</span><span class="p">.</span><span class="n">3</span>
+    <span class="p">}</span>
+    <span class="n">It</span> <span class="s1">'throws when the size is 0'</span> <span class="p">{</span>
+        <span class="p">{</span> <span class="nb">Get-DiskFree</span> <span class="n">-SizeGB</span> <span class="n">0</span> <span class="n">-FreeGB</span> <span class="n">5</span> <span class="p">}</span> <span class="p">|</span> <span class="n">Should</span> <span class="n">-Throw</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong><code>Describe</code></strong> groups the tests for one thing.</li>
+<li><strong><code>It</code></strong> is one test, named for what should be true. A good name reads like a sentence.</li>
+<li><strong><code>Should</code></strong> checks the result: <code>-Be</code>, <code>-BeTrue</code>, <code>-BeNullOrEmpty</code>, <code>-Match</code>, <code>-Contain</code>, <code>-Throw</code>, <code>-BeGreaterThan</code> and more.</li>
+<li><strong><code>BeforeAll</code></strong> runs once before the tests, to load what they need.</li>
+</ul>
+<p>Run them:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Invoke-Pester</span> <span class="n">-Path</span> <span class="p">.\</span><span class="nb">Get-DiskFree</span><span class="p">.</span><span class="n">Tests</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Output</span> <span class="n">Detailed</span>
+</code></pre></div>
+<p>Each <code>It</code> shows as passed (green) or failed (red, with the expected and actual values).</p>
+<h3 id="many-cases-one-test">Many cases, one test</h3>
+<p>When the same check runs with different numbers, list the cases instead of copying the test:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">It</span> <span class="s1">'returns &lt;Expected&gt; for &lt;Free&gt; GB free of &lt;Size&gt; GB'</span> <span class="n">-ForEach</span> <span class="p">@(</span>
+    <span class="p">@{</span> <span class="n">Size</span> <span class="p">=</span> <span class="n">200</span><span class="p">;</span> <span class="n">Free</span> <span class="p">=</span> <span class="n">50</span><span class="p">;</span>  <span class="n">Expected</span> <span class="p">=</span> <span class="n">25</span> <span class="p">}</span>
+    <span class="p">@{</span> <span class="n">Size</span> <span class="p">=</span> <span class="n">100</span><span class="p">;</span> <span class="n">Free</span> <span class="p">=</span> <span class="n">0</span><span class="p">;</span>   <span class="n">Expected</span> <span class="p">=</span> <span class="n">0</span> <span class="p">}</span>
+    <span class="p">@{</span> <span class="n">Size</span> <span class="p">=</span> <span class="n">100</span><span class="p">;</span> <span class="n">Free</span> <span class="p">=</span> <span class="n">100</span><span class="p">;</span> <span class="n">Expected</span> <span class="p">=</span> <span class="n">100</span> <span class="p">}</span>
+<span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Get-DiskFree</span> <span class="n">-SizeGB</span> <span class="nv">$Size</span> <span class="n">-FreeGB</span> <span class="nv">$Free</span> <span class="p">|</span> <span class="n">Should</span> <span class="n">-Be</span> <span class="nv">$Expected</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="testing-without-touching-servers-mocks">Testing without touching servers: mocks</h3>
+<p>A function that calls <code>Get-CimInstance</code> or <code>Restart-Service</code> shouldn't hit a real server during a test. <strong><code>Mock</code></strong> replaces a command with a fake for the length of the test:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">It</span> <span class="s1">'warns about a drive under 10 percent'</span> <span class="p">{</span>
+    <span class="n">Mock</span> <span class="nb">Get-CimInstance</span> <span class="p">{</span> <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">DeviceID</span> <span class="p">=</span> <span class="s1">'D:'</span><span class="p">;</span> <span class="n">Size</span> <span class="p">=</span> <span class="n">100GB</span><span class="p">;</span> <span class="n">FreeSpace</span> <span class="p">=</span> <span class="n">5GB</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="p">(</span><span class="nb">Get-LowDisk</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">).</span><span class="n">DeviceID</span> <span class="p">|</span> <span class="n">Should</span> <span class="n">-Be</span> <span class="s1">'D:'</span>
+    <span class="n">Should</span> <span class="n">-Invoke</span> <span class="nb">Get-CimInstance</span> <span class="n">-Times</span> <span class="n">1</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The test checks your logic with a pretend disk, runs anywhere, and can't break anything. <code>Should -Invoke</code> checks the mocked command was called, which is also how you test that a function <strong>didn't</strong> call <code>Remove-Item</code> when it shouldn't.</p>
+<h3 id="what-makes-a-good-test">What makes a good test</h3>
+<ul>
+<li><strong>One behavior per <code>It</code>,</strong> with a name that says what should happen.</li>
+<li><strong>The edges, not just the middle:</strong> zero, empty, missing, the biggest value, the wrong type.</li>
+<li><strong>Every bug gets a test.</strong> When you fix a bug, first write a test that fails because of it, then fix it and watch it pass. That bug can never come back unnoticed.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Run the tests on every change: before you commit, and automatically on every pull request (Session 2). A pull request with a red test doesn't get merged.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Tests run your code, so a test file is code too: review it like a script. Use mocks for anything that changes a system, so running the tests can never restart a service or delete a file. Never put real credentials in a test.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The lab console doesn't have Pester, but the idea is simple enough to show with plain PowerShell. This tiny <code>Test-That</code> does what <code>It</code> and <code>Should</code> do: runs a check and reports passed or failed. Five tests for <code>Get-DiskFree</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Extras</span><span class="p">\</span><span class="nb">Get-DiskFree</span><span class="p">.</span><span class="n">ps1</span>
+
+<span class="k">function</span> <span class="nb">Test-That</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Name</span><span class="p">,</span> <span class="no">[scriptblock]</span><span class="nv">$Test</span><span class="p">)</span>
+    <span class="k">try</span>   <span class="p">{</span> <span class="nv">$ok</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$Test</span><span class="p">;</span> <span class="nv">$result</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$ok</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Passed'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'FAILED'</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span> <span class="nv">$result</span> <span class="p">=</span> <span class="s2">"FAILED: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Test</span> <span class="p">=</span> <span class="nv">$Name</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="nv">$result</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$results</span> <span class="p">=</span> <span class="p">@(</span>
+    <span class="nb">Test-That</span> <span class="s1">'50 free of 200 is 25 percent'</span> <span class="p">{</span> <span class="p">(</span><span class="nb">Get-DiskFree</span> <span class="n">-SizeGB</span> <span class="n">200</span> <span class="n">-FreeGB</span> <span class="n">50</span><span class="p">)</span> <span class="o">-eq</span> <span class="n">25</span> <span class="p">}</span>
+    <span class="nb">Test-That</span> <span class="s1">'rounds to one decimal place'</span>  <span class="p">{</span> <span class="p">(</span><span class="nb">Get-DiskFree</span> <span class="n">-SizeGB</span> <span class="n">3</span> <span class="n">-FreeGB</span> <span class="n">1</span><span class="p">)</span> <span class="o">-eq</span> <span class="n">33</span><span class="p">.</span><span class="n">3</span> <span class="p">}</span>
+    <span class="nb">Test-That</span> <span class="s1">'a full drive is 0 percent'</span>    <span class="p">{</span> <span class="p">(</span><span class="nb">Get-DiskFree</span> <span class="n">-SizeGB</span> <span class="n">100</span> <span class="n">-FreeGB</span> <span class="n">0</span><span class="p">)</span> <span class="o">-eq</span> <span class="n">0</span> <span class="p">}</span>
+    <span class="nb">Test-That</span> <span class="s1">'size 0 throws an error'</span>       <span class="p">{</span> <span class="k">try</span> <span class="p">{</span> <span class="nb">Get-DiskFree</span> <span class="n">-SizeGB</span> <span class="n">0</span> <span class="n">-FreeGB</span> <span class="n">5</span><span class="p">;</span> <span class="nv">$false</span> <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span> <span class="nv">$true</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="nb">Test-That</span> <span class="s1">'free more than size is wrong'</span> <span class="p">{</span> <span class="p">(</span><span class="nb">Get-DiskFree</span> <span class="n">-SizeGB</span> <span class="n">100</span> <span class="n">-FreeGB</span> <span class="n">150</span><span class="p">)</span> <span class="o">-le</span> <span class="n">100</span> <span class="p">}</span>
+<span class="p">)</span>
+<span class="nv">$results</span>
+</code></pre></div>
+<p>Four pass. The last one fails: <code>Get-DiskFree</code> happily reports 150 percent free when the free space is more than the size, which can only mean bad input. That's a bug you might never have spotted by eye, and the test found it in under a second. The fix is one more check in the function, and the test stays to make sure it never comes back.</p>
+<h2 id="exercise">Exercise</h2>
+<p>On your lab VM:</p>
+<ol>
+<li>Install Pester 5 from your approved source and check the version with <code>Get-Module -Name Pester -ListAvailable</code>.</li>
+<li>Copy <code>C:\Lab\Extras\Get-DiskFree.ps1</code> from the practice console (or write it out) and create <code>Get-DiskFree.Tests.ps1</code> with the three tests in the reading. Run them.</li>
+<li>Add a test that free space can't be more than the size. Watch it fail, then fix the function with a check that throws, and watch it pass.</li>
+<li>Turn your value tests into one <code>It</code> with <code>-ForEach</code> and four cases.</li>
+<li>Write a function of your own that calls <code>Get-CimInstance</code>, and test it with <code>Mock</code> so the test never touches a server.</li>
+<li>Break the function on purpose. Do the tests catch it?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's a test file for <code>Restart-LabPool.ps1</code> called?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Restart-LabPool.Tests.ps1, next to the script.</p>
+</details>
+</li>
+<li>
+<p>What do <code>Describe</code>, <code>It</code> and <code>Should</code> do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Describe groups tests, It is one test named for what should be true, and Should checks a result.</p>
+</details>
+</li>
+<li>
+<p>How do you test that a block of code throws an error?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Put the code in braces and pipe it to Should -Throw: { ... } | Should -Throw.</p>
+</details>
+</li>
+<li>
+<p>Why use <code>Mock</code> in a test?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>To replace a command like Get-CimInstance or Restart-Service with a fake, so the test checks your logic without touching real servers.</p>
+</details>
+</li>
+<li>
+<p>You've just fixed a bug. What should you write first?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A test that fails because of the bug, so it can never come back unnoticed.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-02.html"><small>&larr; Previous</small>Session 2: Sharing with GitHub and pull requests</a><a class="next" href="day-04.html"><small>Next &rarr;</small>Session 4: Pester: tests for your servers</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

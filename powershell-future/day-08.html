@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 8: AI and the shell · PowerShell Academy</title>
+<meta name="description" content="Session 8: AI and the shell">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>PowerShell 7 course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Windows PowerShell and PowerShell 7</a></li><li><a href="day-02.html"><span class="day">2</span>What changes for your scripts</a></li><li><a href="day-03.html"><span class="day">3</span>New language features</a></li><li><a href="day-04.html"><span class="day">4</span>Windows Terminal and VS Code</a></li><li><a href="day-05.html"><span class="day">5</span>Remoting over SSH and cross-platform</a></li><li><a href="day-06.html"><span class="day">6</span>Secrets, modules and the gallery</a></li><li><a href="day-07.html"><span class="day">7</span>Automation beyond scripts</a></li><li><a href="day-08.html" class="current" aria-current="page"><span class="day">8</span>AI and the shell</a></li><li><a href="day-09.html"><span class="day">9</span>Planning the move</a></li><li><a href="day-10.html"><span class="day">10</span>Keeping up</a></li></ol>
+
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">PowerShell 7</a> &rsaquo; Session 8</div>
+<h1 id="session-8-ai-and-the-shell">Session 8: AI and the shell</h1>
+<p><strong>Goal:</strong> use the suggestions built into PowerShell 7's command line, know what AI assistants in the terminal and editor can do, and check AI-written code before it runs.</p>
+<p><strong>Time:</strong> about 40 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="suggestions-while-you-type">Suggestions while you type</h3>
+<p>Tab completion finishes the word you're on. <strong>Predictive IntelliSense</strong> goes further: as you type, PSReadLine (the module that runs the PowerShell command line) suggests a whole command, shown in grey after the cursor or as a list under it.</p>
+<ul>
+<li><strong>Where suggestions come from:</strong> your <strong>history</strong> (commands you've run before), and in PowerShell 7.2 and later, <strong>plug-ins</strong> that suggest from other sources, like the CompletionPredictor module, which suggests from tab completion.</li>
+<li><strong>Accepting:</strong> press <strong>Right arrow</strong> to take the whole suggestion, or <strong>Ctrl+Right arrow</strong> to take one word.</li>
+<li><strong>Two views:</strong> inline (one grey suggestion) or a list of several. <strong>F2</strong> switches between them.</li>
+</ul>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Set-PSReadLineOption</span> <span class="n">-PredictionSource</span> <span class="n">HistoryAndPlugin</span>
+<span class="nb">Set-PSReadLineOption</span> <span class="n">-PredictionViewStyle</span> <span class="n">ListView</span>
+<span class="nb">Get-PSReadLineOption</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">PredictionSource</span><span class="p">,</span> <span class="n">PredictionViewStyle</span>
+</code></pre></div>
+<p>Put the <code>Set-PSReadLineOption</code> lines in your PowerShell 7 profile to keep them. Windows Server 2022's Windows PowerShell 5.1 ships an older PSReadLine without predictions; a newer PSReadLine can be installed there too, with history suggestions only.</p>
+<p>A history suggestion is only a replay of something you typed before, on whatever server you were on then. <strong>Read it before you press Enter</strong>, above all for anything that restarts, removes or changes: a suggestion that worked on LAB-WEB01 last week runs just as happily against the wrong server today.</p>
+<h3 id="assistants-in-the-terminal-and-the-editor">Assistants in the terminal and the editor</h3>
+<p>Beyond history, AI assistants now sit right where you work:</p>
+<ul>
+<li><strong>In the editor:</strong> assistants in VS Code (GitHub Copilot is one) suggest code as you type, explain a selection, and draft functions from a comment.</li>
+<li><strong>In the terminal:</strong> some tools put a chat beside the shell, and can suggest a command, explain an error, or insert a command for you to run. Microsoft has one called AI Shell.</li>
+</ul>
+<p>They can save real time, and they bring the same risks as any assistant (AI course, Sessions 1 and 2): they can't see your servers, they make up parameters and modules, and anything you send them leaves your machine. Use only the tools your organization approves, configured the way it requires, and never paste or open sensitive files where an assistant can read them.</p>
+<h3 id="check-before-you-run">Check before you run</h3>
+<p>AI-written code is a draft you own. Before it runs anywhere, even in the lab:</p>
+<ol>
+<li><strong>Read every line</strong> and say what it does. If you can't, look it up with <code>Get-Help</code> and the commands appendix before running it.</li>
+<li><strong>Check every command and parameter exists:</strong> <code>Get-Command -Name &lt;command&gt;</code> and <code>Get-Help &lt;command&gt; -Parameter &lt;name&gt;</code>. Made-up cmdlets and parameters are the most common AI mistake.</li>
+<li><strong>Look for anything that changes things:</strong> <code>Remove-</code>, <code>Set-</code>, <code>Stop-</code>, <code>Restart-</code>, <code>Format-Volume</code>, registry writes, anything with <code>-Force</code>. Those need <code>-WhatIf</code> support and a reason to be there.</li>
+<li><strong>Look for anything that reaches out:</strong> downloads, <code>Invoke-Expression</code>, web requests, new remoting endpoints, credentials.</li>
+<li><strong>Run it in the lab first,</strong> with <code>-WhatIf</code> where it applies, on one test server before many.</li>
+</ol>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Finding the command you need:</p>
+<ul>
+<li><strong>From what you know:</strong> tab completion, <code>Get-Command -Noun Service</code>, <code>Get-Help -Name *service*</code>, and <code>Show-Command</code>.</li>
+<li><strong>From your own history:</strong> predictive IntelliSense suggests what you've run before, and <code>Get-History</code> and Ctrl+R search it.</li>
+<li><strong>From an approved assistant:</strong> describe the job and get a suggestion, which you then check with <code>Get-Command</code> and <code>Get-Help</code> before running it.</li>
+</ul>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>An assistant or a history suggestion never knows which servers a change is meant for. You supply the exact server names, from your own list, every time. A suggested command with a server name in it is a server name you have to check.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Don't let any tool run commands on its own on servers you manage. Turn off any setting that executes suggestions without your say-so, keep assistants away from files with secrets, and remember that your PSReadLine history file (<code>(Get-PSReadLineOption).HistorySavePath</code>) keeps everything you type, so a password typed at the prompt is saved there in plain text.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>A quick, mechanical part of checking a script: list every command it calls, and check each one exists. This takes the commands from a lab script, adds one an assistant might have made up, and checks them all:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$commands</span> <span class="p">=</span> <span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Send-NightlyReport</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Pattern</span> <span class="s1">'\b[A-Z][A-Za-z]+-[A-Z][A-Za-z]+\b'</span> <span class="n">-AllMatches</span> <span class="o">-CaseSensitive</span> <span class="p">|</span>
+    <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Matches</span><span class="p">.</span><span class="n">Value</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span>
+<span class="nv">$commands</span> <span class="p">+=</span> <span class="s1">'Invoke-SecureCopy'</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$name</span> <span class="k">in</span> <span class="nv">$commands</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$found</span> <span class="p">=</span> <span class="nb">Get-Command</span> <span class="n">-Name</span> <span class="nv">$name</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Command</span> <span class="p">=</span> <span class="nv">$name</span>
+        <span class="n">Exists</span>  <span class="p">=</span> <span class="no">[bool]</span><span class="nv">$found</span>
+        <span class="nb">Type </span>   <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$found</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$found</span><span class="p">.</span><span class="n">CommandType</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'not found: made up?'</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>Invoke-SecureCopy</code> doesn't exist, which is exactly what a made-up command looks like. Existing isn't the same as safe, though: read the script itself and you'll see it uses real commands to do something bad, writing a password into the verbose output:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Send-NightlyReport</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre></div>
+<p>On your lab machine, <code>Get-Help Invoke-Command -Parameter Credential</code> checks a parameter the same way.</p>
+<h2 id="exercise">Exercise</h2>
+<p>On your lab VM, in PowerShell 7:</p>
+<ol>
+<li>Turn on predictive IntelliSense with <code>HistoryAndPlugin</code> and <code>ListView</code>. Run a few commands, then start typing one again and use F2, Right arrow and Ctrl+Right arrow.</li>
+<li>Add the settings to your PowerShell 7 profile, open a new window and check they stuck.</li>
+<li>Find your history file with <code>(Get-PSReadLineOption).HistorySavePath</code>. Open it and check nothing sensitive is in it. If something is, remove that line and change the secret.</li>
+<li>If your organization approves an assistant: ask it to explain a script you didn't write (sanitized), then check its explanation line by line against the script and <code>Get-Help</code>.</li>
+<li>Turn the Try it check into a function, <code>Test-ScriptCommand -Path</code>, and run it on three of your own scripts. Add a check that flags <code>Invoke-Expression</code>, <code>-Force</code> and <code>Remove-</code>.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Where does predictive IntelliSense get its suggestions?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>From your command history, and in PowerShell 7.2 and later from plug-ins such as CompletionPredictor.</p>
+</details>
+</li>
+<li>
+<p>Which key switches between the inline and list views?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>F2.</p>
+</details>
+</li>
+<li>
+<p>Why read a history suggestion before pressing Enter?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It replays something you ran before, possibly against a different server or with different effects. It knows nothing about what you mean to do now.</p>
+</details>
+</li>
+<li>
+<p>What's the most common mistake in AI-written PowerShell, and how do you catch it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Made-up commands and parameters. Check each with Get-Command and Get-Help before running anything.</p>
+</details>
+</li>
+<li>
+<p>Why does a password typed at the prompt matter even after you close the window?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>PSReadLine saves your history to a file, in plain text, so the password stays there until you remove it.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-07.html"><small>&larr; Previous</small>Session 7: Automation beyond scripts</a><a class="next" href="day-09.html"><small>Next &rarr;</small>Session 9: Planning the move</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

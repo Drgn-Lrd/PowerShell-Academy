@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 6: Secrets, modules and the gallery · PowerShell Academy</title>
+<meta name="description" content="Session 6: Secrets, modules and the gallery">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>PowerShell 7 course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Windows PowerShell and PowerShell 7</a></li><li><a href="day-02.html"><span class="day">2</span>What changes for your scripts</a></li><li><a href="day-03.html"><span class="day">3</span>New language features</a></li><li><a href="day-04.html"><span class="day">4</span>Windows Terminal and VS Code</a></li><li><a href="day-05.html"><span class="day">5</span>Remoting over SSH and cross-platform</a></li><li><a href="day-06.html" class="current" aria-current="page"><span class="day">6</span>Secrets, modules and the gallery</a></li><li><a href="day-07.html"><span class="day">7</span>Automation beyond scripts</a></li><li><a href="day-08.html"><span class="day">8</span>AI and the shell</a></li><li><a href="day-09.html"><span class="day">9</span>Planning the move</a></li><li><a href="day-10.html"><span class="day">10</span>Keeping up</a></li></ol>
+
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">PowerShell 7</a> &rsaquo; Session 6</div>
+<h1 id="session-6-secrets-modules-and-the-gallery">Session 6: Secrets, modules and the gallery</h1>
+<p><strong>Goal:</strong> get passwords out of scripts with SecretManagement, install and update modules the newer way with PSResourceGet, and run an internal repository your team trusts.</p>
+<p><strong>Time:</strong> about 40 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-password-in-the-script">The password in the script</h3>
+<p>Most teams have at least one script like this, usually written in a hurry years ago:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$user</span> <span class="p">=</span> <span class="s1">'LAB\svc-report'</span>
+<span class="nv">$password</span> <span class="p">=</span> <span class="s1">'Not-A-Real-Passw0rd!'</span>
+<span class="nv">$secure</span> <span class="p">=</span> <span class="nb">ConvertTo-SecureString</span> <span class="n">-String</span> <span class="nv">$password</span> <span class="n">-AsPlainText</span> <span class="n">-Force</span>
+</code></pre></div>
+<p>Anyone who can read the file, its backups or the share it sits on has that password. It ends up in transcripts, in tickets when someone pastes the script, and in every copy of the folder. The Expert course showed <code>Get-Credential</code> and <code>Export-Clixml</code> for credentials stored by one user on one machine. SecretManagement is the general answer.</p>
+<h3 id="secretmanagement">SecretManagement</h3>
+<p>Two modules from Microsoft, which work in Windows PowerShell 5.1 and PowerShell 7:</p>
+<ul>
+<li><strong>Microsoft.PowerShell.SecretManagement:</strong> one set of commands (<code>Get-Secret</code>, <code>Set-Secret</code>, <code>Get-SecretInfo</code>, <code>Remove-Secret</code>) that works with any <strong>vault</strong>.</li>
+<li><strong>A vault extension:</strong> where the secrets really live. <strong>Microsoft.PowerShell.SecretStore</strong> is a local, encrypted vault for one user. Other extensions talk to enterprise vaults, so the same script can read a secret from whatever your organization runs.</li>
+</ul>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="c"># One-time setup, as the account that will run the script</span>
+<span class="nb">Install-PSResource</span> <span class="n">-Name</span> <span class="n">Microsoft</span><span class="p">.</span><span class="n">PowerShell</span><span class="p">.</span><span class="n">SecretManagement</span><span class="p">,</span> <span class="n">Microsoft</span><span class="p">.</span><span class="n">PowerShell</span><span class="p">.</span><span class="n">SecretStore</span>
+<span class="nb">Register-SecretVault</span> <span class="n">-Name</span> <span class="n">TeamLocal</span> <span class="n">-ModuleName</span> <span class="n">Microsoft</span><span class="p">.</span><span class="n">PowerShell</span><span class="p">.</span><span class="n">SecretStore</span> <span class="n">-DefaultVault</span>
+<span class="nb">Set-Secret</span> <span class="n">-Name</span> <span class="n">svc-report</span> <span class="n">-Secret</span> <span class="p">(</span><span class="nb">Get-Credential</span> <span class="n">-UserName</span> <span class="s1">'LAB\svc-report'</span><span class="p">)</span>
+
+<span class="c"># In the script, no password anywhere</span>
+<span class="nv">$cred</span> <span class="p">=</span> <span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">svc-report</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-Credential</span> <span class="nv">$cred</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">D</span><span class="p">:\</span><span class="n">Reports</span> <span class="p">}</span>
+</code></pre></div>
+<p>The script now holds a <strong>name</strong>, not a password. Rotating the password means updating the vault, not editing and redeploying every script.</p>
+<p>Two things to know:</p>
+<ul>
+<li><strong>SecretStore belongs to one user on one machine.</strong> A scheduled task running as a service account needs the vault set up as that account. SecretStore asks for its own password by default; turning that off for unattended use (<code>Set-SecretStoreConfiguration -Authentication None</code>) means anyone who can run as that account can read the secrets, so it's a decision for your security team.</li>
+<li><strong>Better still is no password at all.</strong> A group managed service account (gMSA) for the scheduled task, or Kerberos with the right group membership, removes the secret entirely. Use a vault for the secrets you genuinely can't avoid.</li>
+</ul>
+<h3 id="psresourceget-the-newer-way-to-install-modules">PSResourceGet: the newer way to install modules</h3>
+<p>Windows PowerShell 5.1 installs modules with <strong>PowerShellGet</strong> (<code>Find-Module</code>, <code>Install-Module</code>, <code>Update-Module</code>). PowerShell 7.4 and later include its successor, <strong>Microsoft.PowerShell.PSResourceGet</strong>, which also installs on 5.1:</p>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>PowerShellGet (old)</th>
+<th>PSResourceGet (new)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Search</td>
+<td><code>Find-Module</code></td>
+<td><code>Find-PSResource</code></td>
+</tr>
+<tr>
+<td>Install</td>
+<td><code>Install-Module</code></td>
+<td><code>Install-PSResource</code></td>
+</tr>
+<tr>
+<td>Update</td>
+<td><code>Update-Module</code></td>
+<td><code>Update-PSResource</code></td>
+</tr>
+<tr>
+<td>What's installed</td>
+<td><code>Get-InstalledModule</code></td>
+<td><code>Get-InstalledPSResource</code></td>
+</tr>
+<tr>
+<td>Download without installing</td>
+<td><code>Save-Module</code></td>
+<td><code>Save-PSResource</code></td>
+</tr>
+<tr>
+<td>Repositories</td>
+<td><code>Register-PSRepository</code></td>
+<td><code>Register-PSResourceRepository</code></td>
+</tr>
+</tbody>
+</table>
+<p>It's faster, doesn't need the old NuGet provider prompt, and installs for the current user by default.</p>
+<h3 id="an-internal-repository">An internal repository</h3>
+<p>On a managed network, servers usually can't, and shouldn't, reach the public PowerShell Gallery. The usual pattern:</p>
+<ol>
+<li>Someone approved downloads a module with <code>Save-PSResource</code>, has it scanned and reviewed, and records the version.</li>
+<li>It goes into an <strong>internal repository</strong>: as simple as a file share, or a package server your organization runs.</li>
+<li>Everyone installs from there, and the repository is marked trusted:</li>
+</ol>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Register-PSResourceRepository</span> <span class="n">-Name</span> <span class="n">TeamRepo</span> <span class="n">-Uri</span> <span class="s1">'\\LAB-FS01\PSRepo'</span> <span class="n">-Trusted</span>
+<span class="nb">Find-PSResource</span> <span class="n">-Name</span> <span class="n">LabTools</span> <span class="n">-Repository</span> <span class="n">TeamRepo</span>
+<span class="nb">Install-PSResource</span> <span class="n">-Name</span> <span class="n">LabTools</span> <span class="n">-Repository</span> <span class="n">TeamRepo</span> <span class="n">-Version</span> <span class="n">1</span><span class="p">.</span><span class="n">2</span><span class="p">.</span><span class="n">0</span>
+</code></pre></div>
+<p>Your own modules can go there too, with <code>Publish-PSResource -Path .\LabTools -Repository TeamRepo</code>. Sign them first (<code>Set-AuthenticodeSignature</code> on the <code>.psm1</code> and <code>.psd1</code>, as in the Expert course), so anyone installing can check they came from your team unchanged.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Getting a password into a script that runs unattended, from worst to best:</p>
+<ul>
+<li><strong>Typed into the script:</strong> readable by anyone who can read the file. Never.</li>
+<li><strong>From a vault with SecretManagement:</strong> <code>Get-Secret -Name svc-report</code>. The script holds a name; the vault holds the secret.</li>
+<li><strong>No password at all:</strong> a group managed service account or Kerberos with the right rights, so there's nothing to steal.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>Removing a stored password is a change: which script and which servers it runs on, by name, where the secret moved to, who can read that vault, and that the old password was changed afterwards. A password that sat in a file has to be treated as known.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Install modules only from your approved repository, at approved versions, after whatever scan or review your organization requires. Never mark the public gallery as trusted on a server. Vault access is access to every secret in it: give it to the account that needs it and no one else, and record who has it.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>First, find the problem. Search every script in the lab for passwords typed in as text:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\*.</span><span class="n">ps1</span><span class="p">,</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">PS7</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\*.</span><span class="n">ps1</span> <span class="n">-Pattern</span> <span class="s1">'(password|secret|token|apikey)\s*=\s*[''"]'</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Filename</span><span class="p">,</span> <span class="n">LineNumber</span><span class="p">,</span> <span class="n">Line</span>
+</code></pre></div>
+<p>One script has a password in it. See what the script does with it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Send-NightlyReport</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre></div>
+<p>It even writes the password into the verbose output, so it ends up in any transcript. Now look at where modules come from on this machine, and whether the team's scripts are signed:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-PSRepository</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$file</span> <span class="k">in</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">PS7</span><span class="p">\</span><span class="n">Scripts</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">ps1</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Get-AuthenticodeSignature</span> <span class="n">-FilePath</span> <span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Status</span><span class="p">,</span> <span class="n">Path</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Only the public gallery is registered, and it's untrusted, which is what you want until an internal repository exists. None of the scripts are signed yet.</p>
+<h2 id="exercise">Exercise</h2>
+<p>On your lab VM:</p>
+<ol>
+<li>Run the password search from Try it against your own team's script folders (a copy, if you're not sure). Count what you find, without opening the secrets in a ticket or a chat.</li>
+<li>Install SecretManagement and SecretStore from your approved source, register a vault, and store a lab credential with <code>Set-Secret</code>.</li>
+<li>Rewrite a copy of <code>Send-NightlyReport.ps1</code> to use <code>Get-Secret</code>, and remove the line that writes the password to verbose output.</li>
+<li>Make a file share repository on a lab server, <code>Save-PSResource</code> a module into it, register it with <code>-Trusted</code>, and install from it.</li>
+<li>Sign a small module of your own and publish it to that repository with <code>Publish-PSResource</code>.</li>
+<li>Write the ticket for removing one stored password, with everything in the Ticket it box.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does a script hold instead of a password when it uses SecretManagement?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The secret's name. The vault holds the secret itself, so rotating it doesn't mean editing the script.</p>
+</details>
+</li>
+<li>
+<p>Why isn't a SecretStore vault set up by you any use to a scheduled task running as a service account?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>SecretStore belongs to one user on one machine. The vault has to be set up as the account that runs the task.</p>
+</details>
+</li>
+<li>
+<p>What's better than storing a password in a vault?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Not needing one: a group managed service account or Kerberos with the right rights.</p>
+</details>
+</li>
+<li>
+<p>Which command replaces <code>Install-Module</code> in PSResourceGet?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Install-PSResource.</p>
+</details>
+</li>
+<li>
+<p>After you take a password out of a script, what else has to happen?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Change the password. Anyone who read the file, a backup or a copy may know it.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-05.html"><small>&larr; Previous</small>Session 5: Remoting over SSH and cross-platform</a><a class="next" href="day-07.html"><small>Next &rarr;</small>Session 7: Automation beyond scripts</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 5: PSScriptAnalyzer: automatic script review · PowerShell Academy</title>
+<meta name="description" content="Session 5: PSScriptAnalyzer: automatic script review">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Extras course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>Git: a history for your scripts</a></li><li><a href="day-02.html"><span class="day">2</span>Sharing with GitHub and pull requests</a></li><li><a href="day-03.html"><span class="day">3</span>Pester: tests for your functions</a></li><li><a href="day-04.html"><span class="day">4</span>Pester: tests for your servers</a></li><li><a href="day-05.html" class="current" aria-current="page"><span class="day">5</span>PSScriptAnalyzer: automatic script review</a></li><li><a href="day-06.html"><span class="day">6</span>Desired State Configuration in Windows PowerShell</a></li><li><a href="day-07.html"><span class="day">7</span>Putting it together: a checked change</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Extras</a> &rsaquo; Session 5</div>
+<h1 id="session-5-psscriptanalyzer-automatic-script-review">Session 5: PSScriptAnalyzer: automatic script review</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> check scripts automatically for common mistakes and unsafe habits with PSScriptAnalyzer, fix what it finds, and agree a team settings file so every script is checked the same way.</p>
+<p><strong>Time:</strong> about 40 minutes, including the exercise.</p>
+<h2 id="read">Read</h2>
+<h3 id="a-reviewer-that-never-gets-tired">A reviewer that never gets tired</h3>
+<p>Some review comments come up again and again: "use the full cmdlet name, not the alias", "this function deletes things but has no <code>-WhatIf</code>", "there's a password in here", "this variable is never used". A person shouldn't have to spot those every time.</p>
+<p><strong>PSScriptAnalyzer</strong> is a free module from Microsoft that reads a script, without running it, and reports anything that breaks its rules. VS Code's PowerShell extension uses it to put the squiggly lines under problems as you type (PowerShell 7 course, Session 4).</p>
+<h3 id="running-it">Running it</h3>
+<p>Install it from your approved repository, then point it at a file or folder:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Install-PSResource</span> <span class="n">-Name</span> <span class="n">PSScriptAnalyzer</span>
+<span class="nb">Invoke-ScriptAnalyzer</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Extras</span><span class="p">\</span><span class="nb">Remove-OldReport</span><span class="p">.</span><span class="n">ps1</span>
+<span class="nb">Invoke-ScriptAnalyzer</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">TeamScripts</span> <span class="n">-Recurse</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">Severity</span><span class="p">,</span> <span class="n">ScriptName</span>
+</code></pre></div>
+<p>Each result has a <strong>rule name</strong>, a <strong>severity</strong> (Error, Warning or Information), the file and line, and a message. For the lab's <code>Remove-OldReport.ps1</code>, you'd see results like these:</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Severity</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PSAvoidUsingCmdletAliases</td>
+<td>Warning</td>
+<td><code>gci</code>, <code>?</code> and <code>rm</code> are aliases. Fine at the prompt, unclear in a script.</td>
+</tr>
+<tr>
+<td>PSUseShouldProcessForStateChangingFunctions</td>
+<td>Warning</td>
+<td>A <code>Remove-</code> function should support <code>-WhatIf</code> and <code>-Confirm</code>.</td>
+</tr>
+<tr>
+<td>PSUseDeclaredVarsMoreThanAssignments</td>
+<td>Warning</td>
+<td><code>$password</code> is set and never used.</td>
+</tr>
+<tr>
+<td>PSAvoidUsingWriteHost</td>
+<td>Warning</td>
+<td><code>Write-Host</code> output can't be captured or redirected. Use <code>Write-Output</code>, <code>Write-Verbose</code> or <code>Write-Information</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rules-worth-knowing">Rules worth knowing</h3>
+<p><code>Get-ScriptAnalyzerRule</code> lists them all. The ones that matter most for admin scripts:</p>
+<ul>
+<li><strong>PSAvoidUsingPlainTextForPassword</strong> and <strong>PSAvoidUsingConvertToSecureStringWithPlainText:</strong> passwords as plain strings.</li>
+<li><strong>PSUseShouldProcessForStateChangingFunctions:</strong> changes without <code>-WhatIf</code>.</li>
+<li><strong>PSAvoidUsingInvokeExpression:</strong> running a string as code, a common way to get injected.</li>
+<li><strong>PSAvoidUsingCmdletAliases</strong> and <strong>PSAvoidUsingPositionalParameters:</strong> scripts other people can read.</li>
+<li><strong>PSUseApprovedVerbs:</strong> function names that follow <code>Get-Verb</code>.</li>
+<li><strong>PSAvoidGlobalVars</strong> and <strong>PSAvoidUsingEmptyCatchBlock:</strong> habits that hide bugs.</li>
+</ul>
+<h3 id="a-team-settings-file">A team settings file</h3>
+<p>Not every rule suits every team. Agree which ones apply in a settings file, <code>PSScriptAnalyzerSettings.psd1</code>, kept with the scripts:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="p">@{</span>
+    <span class="n">Severity</span>     <span class="p">=</span> <span class="p">@(</span><span class="s1">'Error'</span><span class="p">,</span> <span class="s1">'Warning'</span><span class="p">)</span>
+    <span class="n">ExcludeRules</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'PSAvoidUsingWriteHost'</span><span class="p">)</span>     <span class="c"># allowed in our interactive menu scripts</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Invoke-ScriptAnalyzer</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">TeamScripts</span> <span class="n">-Recurse</span> <span class="n">-Settings</span> <span class="p">.\</span><span class="n">PSScriptAnalyzerSettings</span><span class="p">.</span><span class="n">psd1</span>
+</code></pre></div>
+<p>VS Code picks the same file up automatically when it's in the folder you open. Every exclusion should have a reason next to it; "it was annoying" isn't one.</p>
+<h3 id="formatting-too">Formatting too</h3>
+<p><code>Invoke-Formatter</code> tidies indentation and spacing in a script's text, so every script looks the same and diffs show real changes instead of whitespace:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$text</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="p">.\</span><span class="nb">Remove-OldReport</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Raw</span>
+<span class="nb">Invoke-Formatter</span> <span class="n">-ScriptDefinition</span> <span class="nv">$text</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="p">.\</span><span class="nb">Remove-OldReport</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Run the analyzer on every pull request (Session 2), with the team settings file, and fail the check on any Error or Warning. Combined with Pester tests, a change can't reach main until a machine has checked the boring things and a person has checked the rest.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>The analyzer catches the common patterns, not every problem: a clean result doesn't make a script safe. Still read every change. And never exclude the password or <code>Invoke-Expression</code> rules to make a warning go away: fix the script instead.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The lab console doesn't have PSScriptAnalyzer, but three of its checks are easy to imitate, which shows how it works: read each line, look for known patterns, report the line number. Here they are, run against <code>Remove-OldReport.ps1</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Extras</span><span class="p">\</span><span class="nb">Remove-OldReport</span><span class="p">.</span><span class="n">ps1</span>
+<span class="nv">$aliases</span> <span class="p">=</span> <span class="nb">Get-Alias</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-ExpandProperty</span> <span class="n">Name</span>
+<span class="nv">$lines</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Extras</span><span class="p">\</span><span class="nb">Remove-OldReport</span><span class="p">.</span><span class="n">ps1</span>
+<span class="nv">$n</span> <span class="p">=</span> <span class="n">0</span>
+<span class="nv">$findings</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$line</span> <span class="k">in</span> <span class="nv">$lines</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$n</span><span class="p">++</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$word</span> <span class="k">in</span> <span class="p">(</span><span class="nv">$line</span> <span class="n">-split</span> <span class="s1">'[\s|{}()]+'</span><span class="p">))</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$word</span> <span class="o">-and</span> <span class="nv">$word</span> <span class="n">-in</span> <span class="nv">$aliases</span><span class="p">)</span> <span class="p">{</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Line</span> <span class="p">=</span> <span class="nv">$n</span><span class="p">;</span> <span class="n">Rule</span> <span class="p">=</span> <span class="s1">'Alias in a script'</span><span class="p">;</span> <span class="n">Text</span> <span class="p">=</span> <span class="nv">$word</span> <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$line</span> <span class="o">-match</span> <span class="s1">'Write-Host'</span><span class="p">)</span> <span class="p">{</span> <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Line</span> <span class="p">=</span> <span class="nv">$n</span><span class="p">;</span> <span class="n">Rule</span> <span class="p">=</span> <span class="s1">'Write-Host'</span><span class="p">;</span> <span class="n">Text</span> <span class="p">=</span> <span class="s1">'Write-Host'</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$line</span> <span class="o">-match</span> <span class="s1">'(password|secret)\s*=\s*["'']'</span><span class="p">)</span> <span class="p">{</span> <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Line</span> <span class="p">=</span> <span class="nv">$n</span><span class="p">;</span> <span class="n">Rule</span> <span class="p">=</span> <span class="s1">'Password in the script'</span><span class="p">;</span> <span class="n">Text</span> <span class="p">=</span> <span class="nv">$Matches</span><span class="p">[</span><span class="n">0</span><span class="p">]</span> <span class="p">}</span> <span class="p">}</span>
+<span class="p">}</span>
+<span class="nv">$findings</span>
+</code></pre></div>
+<p>Five findings: a password in the script, three aliases and <code>Write-Host</code>. The real analyzer would add the missing <code>-WhatIf</code> support and the unused variable, because it understands the script's structure instead of just matching text. Session 7 fixes all of them.</p>
+<h2 id="exercise">Exercise</h2>
+<p>On your lab VM:</p>
+<ol>
+<li>Install PSScriptAnalyzer from your approved source and run <code>Get-ScriptAnalyzerRule | Measure-Object</code>.</li>
+<li>Copy <code>Remove-OldReport.ps1</code> from the practice console (or type it out) and run <code>Invoke-ScriptAnalyzer</code> on it. Compare the results with the table in the reading.</li>
+<li>Run it on the whole folder of course scripts with <code>-Recurse</code>. Which rule comes up most?</li>
+<li>Write a team settings file. Exclude at most one rule, with a comment saying why.</li>
+<li>Fix every finding in <code>Remove-OldReport.ps1</code> until the analyzer reports nothing, then run <code>Invoke-Formatter</code> on it.</li>
+<li>Open the folder in VS Code and check the squiggly lines match what the command line reported.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Does PSScriptAnalyzer run your script?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No. It reads the script's text and structure and reports rule breaks without running it.</p>
+</details>
+</li>
+<li>
+<p>What's wrong with aliases like <code>gci</code> and <code>?</code> in a script?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>They're harder to read for the next person, and aliases can differ between machines and versions. Use full command names in scripts.</p>
+</details>
+</li>
+<li>
+<p>A function is named <code>Remove-OldReport</code>. Which rule expects it to support <code>-WhatIf</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>PSUseShouldProcessForStateChangingFunctions.</p>
+</details>
+</li>
+<li>
+<p>Where does the team agree which rules apply?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>In a settings file, PSScriptAnalyzerSettings.psd1, kept with the scripts and used by the command line and VS Code alike.</p>
+</details>
+</li>
+<li>
+<p>The analyzer reports nothing. Is the script safe?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Not necessarily. It catches common patterns, not everything. A person still reviews every change.</p>
+</details>
+</li>
+</ol>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-04.html"><small>&larr; Previous</small>Session 4: Pester: tests for your servers</a><a class="next" href="day-06.html"><small>Next &rarr;</small>Session 6: Desired State Configuration in Windows PowerShell</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>
