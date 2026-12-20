@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 8: URL Rewrite and ARR · PowerShell Academy</title>
+<meta name="description" content="Day 8: URL Rewrite and ARR">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-08.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>IIS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>How IIS handles a request</a></li><li><a href="day-02.html"><span class="day">2</span>applicationHost.config and web.config, in depth</a></li><li><a href="day-03.html"><span class="day">3</span>App pools: identity, recycling and health</a></li><li><a href="day-04.html"><span class="day">4</span>Bindings, host names and SNI at scale</a></li><li><a href="day-05.html"><span class="day">5</span>HTTPS done properly</a></li><li><a href="day-06.html"><span class="day">6</span>Authentication and authorization</a></li><li><a href="day-07.html"><span class="day">7</span>Hardening IIS</a></li><li><a href="day-08.html" class="current" aria-current="page"><span class="day">8</span>URL Rewrite and ARR</a></li><li><a href="day-09.html"><span class="day">9</span>Deploying sites to many servers</a></li><li><a href="day-10.html"><span class="day">10</span>Logging and log analysis</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Failed Request Tracing and deeper troubleshooting</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>Performance</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Backup, restore and rebuild</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>IIS configuration as code</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">IIS</a> &rsaquo; Day 8</div>
+<h1 id="day-8-url-rewrite-and-arr">Day 8: URL Rewrite and ARR</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-08.html">Start the Day 8 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> read and write URL Rewrite rules, tell a redirect from a rewrite, test a rule with <code>Invoke-WebRequest</code> before users meet it, and know what Application Request Routing adds.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="two-add-ons-one-family">Two add-ons, one family</h3>
+<p><strong>URL Rewrite</strong> and <strong>Application Request Routing (ARR)</strong> are free Microsoft add-ons for IIS, installed separately (the lab servers have them). URL Rewrite changes or redirects URLs by rules; ARR uses those rules to forward requests to other servers.</p>
+<h3 id="redirect-or-rewrite">Redirect or rewrite?</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Redirect</th>
+<th>Rewrite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What happens</td>
+<td>IIS answers 301 or 302 with a <code>Location</code> header; the browser asks again at the new URL</td>
+<td>IIS quietly serves a different path; the browser never knows</td>
+</tr>
+<tr>
+<td>Address bar</td>
+<td>Changes</td>
+<td>Stays the same</td>
+</tr>
+<tr>
+<td>Use it for</td>
+<td>Moved pages, HTTP to HTTPS, old names to new names</td>
+<td>Friendly URLs, hiding the real file layout</td>
+</tr>
+<tr>
+<td>Status codes</td>
+<td>301 (permanent, browsers and search engines remember it), 302 or 307 (temporary)</td>
+<td>Whatever the real page returns</td>
+</tr>
+</tbody>
+</table>
+<p>Use 302 while you test and 301 once you're sure: browsers cache a 301, so a wrong one is hard to take back.</p>
+<h3 id="a-rule-piece-by-piece">A rule, piece by piece</h3>
+<p>Rules live in <code>system.webServer/rewrite/rules</code>, usually in the site's web.config:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="p">&lt;</span><span class="n">rule</span> <span class="n">name</span><span class="p">=</span><span class="s2">"Old help"</span> <span class="n">stopProcessing</span><span class="p">=</span><span class="s2">"true"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="n">match</span> <span class="n">url</span><span class="p">=</span><span class="s2">"^old-help/(.*)"</span> <span class="p">/&gt;</span>
+  <span class="p">&lt;</span><span class="n">action</span> <span class="n">type</span><span class="p">=</span><span class="s2">"Redirect"</span> <span class="n">url</span><span class="p">=</span><span class="s2">"help/{R:1}"</span> <span class="n">redirectType</span><span class="p">=</span><span class="s2">"Permanent"</span> <span class="p">/&gt;</span>
+<span class="p">&lt;/</span><span class="n">rule</span><span class="p">&gt;</span>
+</code></pre></div>
+<ul>
+<li><strong>match url:</strong> a regular expression tested against the path <strong>without</strong> the leading slash (<code>old-help/tls.html</code>, not <code>/old-help/tls.html</code>). It ignores case unless <code>ignoreCase="false"</code>.</li>
+<li><strong>{R:1}:</strong> the first captured group from the match, <code>(.*)</code> here. <code>{R:0}</code> is the whole match.</li>
+<li><strong>conditions</strong> (optional): extra tests on server variables, like <code>{HTTPS}</code> is <code>off</code> or <code>{HTTP_HOST}</code> matches a name. The classic HTTP-to-HTTPS rule is a match on everything plus a condition on <code>{HTTPS}</code>.</li>
+<li><strong>action:</strong> <code>Redirect</code>, <code>Rewrite</code>, <code>AbortRequest</code> or <code>CustomResponse</code>.</li>
+<li><strong>stopProcessing:</strong> when this rule matches, don't run the rules after it. Rules run top to bottom, so order matters.</li>
+</ul>
+<h3 id="test-before-it-goes-live">Test before it goes live</h3>
+<p><code>Invoke-WebRequest</code> follows redirects by itself, which hides them. Add <code>-MaximumRedirection 0</code> to see the redirect itself: Windows PowerShell 5.1 reports "maximum redirection count exceeded" as an error, but still gives you the response with its status code and <code>Location</code> header if you add <code>-ErrorAction SilentlyContinue</code>.</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$r</span> <span class="p">=</span> <span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">:</span><span class="n">8080</span><span class="p">/</span><span class="n">old-help</span><span class="p">/</span><span class="n">tls</span><span class="p">.</span><span class="n">html</span> <span class="n">-MaximumRedirection</span> <span class="n">0</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+<span class="nv">$r</span><span class="p">.</span><span class="n">StatusCode</span>
+<span class="nv">$r</span><span class="p">.</span><span class="n">Headers</span><span class="p">.</span><span class="n">Location</span>
+</code></pre></div>
+<p>For a rewrite, check the content: the URL you asked for, the page you meant.</p>
+<h3 id="arr-in-one-paragraph">ARR in one paragraph</h3>
+<p>ARR turns a server into a <strong>reverse proxy</strong>: a rewrite rule whose target is another server (<code>http://lab-web02:8080/{R:1}</code>) forwards the request there and passes the answer back. With a <strong>server farm</strong> it can spread requests over several servers, check their health and keep a user on one server. Many sites use a dedicated load balancer instead; where ARR is used, its rules are read and tested exactly like any other rewrite rule.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Adding a redirect rule:</p>
+<ul>
+<li><strong>Click:</strong> IIS Manager &gt; LabApp &gt; <strong>URL Rewrite</strong> &gt; <strong>Add Rule(s)</strong> &gt; Blank rule, fill in the pattern and action.</li>
+<li><strong>Command:</strong> <code>Add-WebConfigurationProperty</code> to add the rule, then <code>Set-WebConfigurationProperty</code> for its <code>match</code> and <code>action</code>, as in Try it.</li>
+<li><strong>At scale:</strong> keep the rules in the site's web.config in your deployment package (Day 9), so every server gets exactly the same rules.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For a rule change: the rule name, pattern and action, the server or package it went into, and the test results: each test URL with the status code and <code>Location</code> (or content) you expected and got.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Test the rule on every server behind the load balancer by its own name, not just through the shared name: a rule missing from one server shows up as "it works sometimes".</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Never redirect to a URL built from the user's input without checking it: an open redirect lets attackers send your users to their site through your trusted name. Test patterns for what they match by accident, not just what you meant.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The site's web.config has no rules yet:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">inetpub</span><span class="p">\</span><span class="n">LabApp</span><span class="p">\</span><span class="n">web</span><span class="p">.</span><span class="n">config</span>
+</code></pre></div>
+<p>Add a redirect from the old help address to the new one, as a temporary redirect (302) while you test:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$site</span> <span class="p">=</span> <span class="s1">'IIS:\Sites\LabApp'</span>
+<span class="nb">Add-WebConfigurationProperty</span> <span class="n">-PSPath</span> <span class="nv">$site</span> <span class="n">-Filter</span> <span class="n">system</span><span class="p">.</span><span class="n">webServer</span><span class="p">/</span><span class="n">rewrite</span><span class="p">/</span><span class="n">rules</span> <span class="n">-Name</span> <span class="p">.</span> <span class="n">-Value</span> <span class="p">@{</span> <span class="n">name</span> <span class="p">=</span> <span class="s1">'Old help'</span><span class="p">;</span> <span class="n">stopProcessing</span> <span class="p">=</span> <span class="s1">'True'</span> <span class="p">}</span>
+<span class="nb">Set-WebConfigurationProperty</span> <span class="n">-PSPath</span> <span class="nv">$site</span> <span class="n">-Filter</span> <span class="s2">"system.webServer/rewrite/rules/rule[@name='Old help']/match"</span> <span class="n">-Name</span> <span class="n">url</span> <span class="n">-Value</span> <span class="s1">'^old-help/(.*)'</span>
+<span class="nb">Set-WebConfigurationProperty</span> <span class="n">-PSPath</span> <span class="nv">$site</span> <span class="n">-Filter</span> <span class="s2">"system.webServer/rewrite/rules/rule[@name='Old help']/action"</span> <span class="n">-Name</span> <span class="p">.</span> <span class="n">-Value</span> <span class="p">@{</span> <span class="nb">type </span><span class="p">=</span> <span class="s1">'Redirect'</span><span class="p">;</span> <span class="n">url</span> <span class="p">=</span> <span class="s1">'help/{R:1}'</span><span class="p">;</span> <span class="n">redirectType</span> <span class="p">=</span> <span class="s1">'Found'</span> <span class="p">}</span>
+</code></pre></div>
+<p>Test the redirect itself, then follow it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$r</span> <span class="p">=</span> <span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">:</span><span class="n">8080</span><span class="p">/</span><span class="n">old-help</span><span class="p">/</span><span class="n">tls</span><span class="p">.</span><span class="n">html</span> <span class="n">-MaximumRedirection</span> <span class="n">0</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+<span class="s1">'{0} -&gt; {1}'</span> <span class="o">-f</span> <span class="nv">$r</span><span class="p">.</span><span class="n">StatusCode</span><span class="p">,</span> <span class="nv">$r</span><span class="p">.</span><span class="n">Headers</span><span class="p">.</span><span class="n">Location</span>
+<span class="p">(</span><span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">:</span><span class="n">8080</span><span class="p">/</span><span class="n">old-help</span><span class="p">/</span><span class="n">tls</span><span class="p">.</span><span class="n">html</span><span class="p">).</span><span class="n">Content</span>
+</code></pre></div>
+<p>A rewrite: short addresses like <code>/h/tls</code> serve <code>/help/tls.html</code>, and the address stays the same.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Add-WebConfigurationProperty</span> <span class="n">-PSPath</span> <span class="nv">$site</span> <span class="n">-Filter</span> <span class="n">system</span><span class="p">.</span><span class="n">webServer</span><span class="p">/</span><span class="n">rewrite</span><span class="p">/</span><span class="n">rules</span> <span class="n">-Name</span> <span class="p">.</span> <span class="n">-Value</span> <span class="p">@{</span> <span class="n">name</span> <span class="p">=</span> <span class="s1">'Short help'</span><span class="p">;</span> <span class="n">stopProcessing</span> <span class="p">=</span> <span class="s1">'True'</span> <span class="p">}</span>
+<span class="nb">Set-WebConfigurationProperty</span> <span class="n">-PSPath</span> <span class="nv">$site</span> <span class="n">-Filter</span> <span class="s2">"system.webServer/rewrite/rules/rule[@name='Short help']/match"</span> <span class="n">-Name</span> <span class="n">url</span> <span class="n">-Value</span> <span class="s1">'^h/(\w+)$'</span>
+<span class="nb">Set-WebConfigurationProperty</span> <span class="n">-PSPath</span> <span class="nv">$site</span> <span class="n">-Filter</span> <span class="s2">"system.webServer/rewrite/rules/rule[@name='Short help']/action"</span> <span class="n">-Name</span> <span class="p">.</span> <span class="n">-Value</span> <span class="p">@{</span> <span class="nb">type </span><span class="p">=</span> <span class="s1">'Rewrite'</span><span class="p">;</span> <span class="n">url</span> <span class="p">=</span> <span class="s1">'help/{R:1}.html'</span> <span class="p">}</span>
+<span class="p">(</span><span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">lab-web01</span><span class="p">:</span><span class="n">8080</span><span class="p">/</span><span class="n">h</span><span class="p">/</span><span class="n">tls</span><span class="p">).</span><span class="n">Content</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    IIS Day 8 example: test URL Rewrite rules against a list of expected results.</span>
+
+<span class="cm">    Each test says what a URL should do: redirect (with the status code and</span>
+<span class="cm">    target) or answer 200 with some text in the page. Run it after every rule</span>
+<span class="cm">    change, on every server, and attach the output to the ticket.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span><span class="no">[string[]]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'lab-web01'</span><span class="p">,</span> <span class="s1">'lab-web02'</span><span class="p">))</span>
+
+<span class="nv">$tests</span> <span class="p">=</span> <span class="p">@(</span>
+    <span class="p">@{</span> <span class="n">Path</span> <span class="p">=</span> <span class="s1">'/old-help/tls.html'</span><span class="p">;</span> <span class="n">Status</span> <span class="p">=</span> <span class="n">302</span><span class="p">;</span> <span class="n">Location</span> <span class="p">=</span> <span class="s1">'/help/tls.html'</span> <span class="p">}</span>
+    <span class="p">@{</span> <span class="n">Path</span> <span class="p">=</span> <span class="s1">'/h/tls'</span><span class="p">;</span> <span class="n">Status</span> <span class="p">=</span> <span class="n">200</span><span class="p">;</span> <span class="n">Contains</span> <span class="p">=</span> <span class="s1">'TLS help'</span> <span class="p">}</span>
+    <span class="p">@{</span> <span class="n">Path</span> <span class="p">=</span> <span class="s1">'/help/index.html'</span><span class="p">;</span> <span class="n">Status</span> <span class="p">=</span> <span class="n">200</span><span class="p">;</span> <span class="n">Contains</span> <span class="p">=</span> <span class="s1">'LabApp help'</span> <span class="p">}</span>
+<span class="p">)</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$t</span> <span class="k">in</span> <span class="nv">$tests</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$uri</span> <span class="p">=</span> <span class="s2">"http://</span><span class="p">$(</span><span class="nv">$server</span><span class="p">)</span><span class="s2">:8080</span><span class="p">$(</span><span class="nv">$t</span><span class="p">.</span><span class="n">Path</span><span class="p">)</span><span class="s2">"</span>
+        <span class="k">try</span> <span class="p">{</span> <span class="nv">$r</span> <span class="p">=</span> <span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="nv">$uri</span> <span class="n">-MaximumRedirection</span> <span class="n">0</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span><span class="p">;</span> <span class="nv">$got</span> <span class="p">=</span> <span class="nv">$r</span><span class="p">.</span><span class="n">StatusCode</span> <span class="p">}</span>
+        <span class="k">catch</span> <span class="p">{</span> <span class="nv">$r</span> <span class="p">=</span> <span class="nv">$null</span><span class="p">;</span> <span class="nv">$got</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span> <span class="p">}</span>
+        <span class="nv">$ok</span> <span class="p">=</span> <span class="nv">$r</span> <span class="o">-and</span> <span class="nv">$r</span><span class="p">.</span><span class="n">StatusCode</span> <span class="o">-eq</span> <span class="nv">$t</span><span class="p">.</span><span class="n">Status</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$ok</span> <span class="o">-and</span> <span class="nv">$t</span><span class="p">.</span><span class="n">Location</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$ok</span> <span class="p">=</span> <span class="nv">$r</span><span class="p">.</span><span class="n">Headers</span><span class="p">.</span><span class="n">Location</span> <span class="o">-like</span> <span class="s2">"*</span><span class="p">$(</span><span class="nv">$t</span><span class="p">.</span><span class="n">Location</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$ok</span> <span class="o">-and</span> <span class="nv">$t</span><span class="p">.</span><span class="n">Contains</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$ok</span> <span class="p">=</span> <span class="nv">$r</span><span class="p">.</span><span class="n">Content</span> <span class="o">-like</span> <span class="s2">"*</span><span class="p">$(</span><span class="nv">$t</span><span class="p">.</span><span class="n">Contains</span><span class="p">)</span><span class="s2">*"</span> <span class="p">}</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">Path</span> <span class="p">=</span> <span class="nv">$t</span><span class="p">.</span><span class="n">Path</span><span class="p">;</span> <span class="n">Got</span> <span class="p">=</span> <span class="nv">$got</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$ok</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'PASS'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'FAIL'</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-08.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Read LabApp's web.config on LAB-WEB01. Is there a <code>rewrite</code> section?</li>
+<li>Add the "Old help" redirect as a 302, and test it with and without <code>-MaximumRedirection 0</code>.</li>
+<li>Add the "Short help" rewrite and test it. How can you tell it was a rewrite, not a redirect?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-08-Test-RewriteRule.ps1</code>). LAB-WEB02 answers 503: its app pool is still stopped by the database name typo from Day 1. Fix <code>Database.Name</code> in its <code>appsettings.json</code> (it should be <code>LabApp</code>), keeping a backup, and start <code>LabAppPool</code> there. Why does LAB-WEB02 still fail the rule tests?</li>
+<li>Copy LabApp's web.config to LAB-WEB02 (keeping a backup of its old one), and run the tests again.</li>
+<li>Change the redirect to 301 (<code>redirectType = 'Permanent'</code>) on both servers, now that it's tested, and update the test.</li>
+<li>On your lab VM, if URL Rewrite is installed: write the HTTP-to-HTTPS rule in IIS Manager with a condition on <code>{HTTPS}</code>, and read the XML it wrote.</li>
+<li>Write the ticket note: the two rules, where they live, and the test results per server.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between a redirect and a rewrite?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A redirect sends the browser a 301 or 302 to ask again at a new URL. A rewrite serves a different path without the browser knowing.</p>
+</details>
+</li>
+<li>
+<p>Why start with a 302 and switch to 301 later?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Browsers cache a 301, so a wrong permanent redirect is hard to take back.</p>
+</details>
+</li>
+<li>
+<p>What does <code>{R:1}</code> mean in a rule's action?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The first group captured by the match pattern's regular expression.</p>
+</details>
+</li>
+<li>
+<p>Why does <code>Invoke-WebRequest</code> need <code>-MaximumRedirection 0</code> to test a redirect?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Otherwise it follows the redirect and you only see the final page.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/iis-admin/day-08-Test-RewriteRule.ps1" download>Download this lesson&rsquo;s example script (day-08-Test-RewriteRule.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-08-Test-RewriteRule.ps1": "<#\n    IIS Day 8 example: test URL Rewrite rules against a list of expected results.\n\n    Each test says what a URL should do: redirect (with the status code and\n    target) or answer 200 with some text in the page. Run it after every rule\n    change, on every server, and attach the output to the ticket.\n#>\nparam([string[]]$ComputerName = @('lab-web01', 'lab-web02'))\n\n$tests = @(\n    @{ Path = '/old-help/tls.html'; Status = 302; Location = '/help/tls.html' }\n    @{ Path = '/h/tls'; Status = 200; Contains = 'TLS help' }\n    @{ Path = '/help/index.html'; Status = 200; Contains = 'LabApp help' }\n)\n\nforeach ($server in $ComputerName) {\n    foreach ($t in $tests) {\n        $uri = \"http://$($server):8080$($t.Path)\"\n        try { $r = Invoke-WebRequest -Uri $uri -MaximumRedirection 0 -ErrorAction SilentlyContinue; $got = $r.StatusCode }\n        catch { $r = $null; $got = $_.Exception.Message }\n        $ok = $r -and $r.StatusCode -eq $t.Status\n        if ($ok -and $t.Location) { $ok = $r.Headers.Location -like \"*$($t.Location)\" }\n        if ($ok -and $t.Contains) { $ok = $r.Content -like \"*$($t.Contains)*\" }\n        [pscustomobject]@{ Server = $server; Path = $t.Path; Got = $got; Result = if ($ok) { 'PASS' } else { 'FAIL' } }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-07.html"><small>&larr; Previous</small>Day 7: Hardening IIS</a><a class="next" href="day-09.html"><small>Next &rarr;</small>Day 9: Deploying sites to many servers</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

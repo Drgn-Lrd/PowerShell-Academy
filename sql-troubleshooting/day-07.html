@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 7: Disk space and file growth · PowerShell Academy</title>
+<meta name="description" content="Day 7: Disk space and file growth">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-07.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>SQL course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>A SQL Server from the outside</a></li><li><a href="day-02.html"><span class="day">2</span>Reading the logs</a></li><li><a href="day-03.html"><span class="day">3</span>Connection problems</a></li><li><a href="day-04.html"><span class="day">4</span>Logins, users and permissions</a></li><li><a href="day-05.html"><span class="day">5</span>Backups that work</a></li><li><a href="day-06.html"><span class="day">6</span>Restores you&#x27;ve practiced</a></li><li><a href="day-07.html" class="current" aria-current="page"><span class="day">7</span>Disk space and file growth</a></li><li><a href="day-08.html"><span class="day">8</span>SQL Agent jobs</a></li><li><a href="day-09.html"><span class="day">9</span>Blocking and slow queries, without writing queries</a></li><li><a href="day-10.html"><span class="day">10</span>Index and statistics maintenance</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Corruption and DBCC CHECKDB</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>Patching SQL Server</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Hardening and compliance</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Health checks at scale</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">SQL</a> &rsaquo; Day 7</div>
+<h1 id="day-7-disk-space-and-file-growth">Day 7: Disk space and file growth</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-07.html">Start the Day 7 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> tell what's using a database's space, find out why a transaction log is full, and fix the cause rather than shrinking the file.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="data-files-and-log-files">Data files and log files</h3>
+<p>Each database has at least one <strong>data file</strong> (<code>.mdf</code>, the tables and indexes) and one <strong>log file</strong> (<code>.ldf</code>, every change, in order). They grow differently:</p>
+<ul>
+<li>The data file grows as data grows. Steady growth is normal; sudden growth means something changed.</li>
+<li>The log file holds changes until they're no longer needed. In SIMPLE recovery that's soon after each change finishes; in FULL recovery it's after a <strong>log backup</strong> (Day 5). Then the space inside is reused, and the file doesn't need to grow.</li>
+</ul>
+<h3 id="why-a-log-fills-up">Why a log fills up</h3>
+<p>A log file that keeps growing, or is full, has something stopping its space being reused. SQL Server tells you what in <code>sys.databases.log_reuse_wait_desc</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Means</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NOTHING</code></td>
+<td>Space can be reused</td>
+<td>Nothing to do</td>
+</tr>
+<tr>
+<td><code>LOG_BACKUP</code></td>
+<td>Waiting for a log backup (FULL recovery)</td>
+<td>Fix or run the log backup job</td>
+</tr>
+<tr>
+<td><code>ACTIVE_TRANSACTION</code></td>
+<td>A transaction is still open, so everything after its start must be kept</td>
+<td>Find it (<code>DBCC OPENTRAN</code>), find who owns it, end it</td>
+</tr>
+<tr>
+<td><code>REPLICATION</code>, <code>AVAILABILITY_REPLICA</code></td>
+<td>Replication or an availability group is behind</td>
+<td>The team that runs those</td>
+</tr>
+</tbody>
+</table>
+<p>When a log can't grow any more (its maximum size, or a full disk), every change in that database fails with <strong>error 9002</strong>: "The transaction log for database ... is full due to ...". The reason at the end of that message is the same <code>log_reuse_wait_desc</code>.</p>
+<h3 id="why-shrinking-isnt-the-fix">Why shrinking isn't the fix</h3>
+<p>Shrinking the log gives disk space back, but the cause is still there, so the log grows again, often within hours, and growing it is slow work for the server while users wait. Shrink only after a one-off cause (like a single huge change) is fixed, and only to a sensible size, once. A log you shrink every week is a log backup problem.</p>
+<h3 id="growth-settings">Growth settings</h3>
+<p>Each file has an <strong>autogrowth</strong> setting and an optional maximum size. Growth in <strong>fixed MB</strong> (like 256 MB for a log) is predictable; <strong>percent</strong> growth gets bigger every time and can stall the server on a large file. A maximum size stops one database filling the whole drive, but when it's reached, that database stops taking changes.</p>
+<h3 id="tempdb">tempdb</h3>
+<p>tempdb is rebuilt at every start and used by every database for sorts, temporary tables and row versions. It fills up when a query or job uses a lot of it. Look at what's running (Day 9) before adding space.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Seeing how full each log is:</p>
+<ul>
+<li><strong>Click:</strong> SSMS &gt; right-click a database &gt; <strong>Reports</strong> &gt; <strong>Standard Reports</strong> &gt; <strong>Disk Usage</strong>.</li>
+<li><strong>Command:</strong> <code>DBCC SQLPERF(LOGSPACE)</code> for every database at once, through <code>Invoke-Sqlcmd</code>.</li>
+<li><strong>At scale:</strong> today's example script checks log use and the reuse reason on every instance, in the daily health check.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For a full log: the database and server, the log size and percent used, the reuse reason, the cause (the session and its owner, or the failed job), the fix and who approved it, and the log use afterward. If you shrank anything, say why and to what size.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Name the session and the person: "LAB\jsmith-adm's SSMS session 64 from LAB-ADM01, open since Thursday 4:48 PM". The owner is the one person who knows whether their change should be kept.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Ending a session rolls back its open transaction: whatever it changed is undone. Ask the owner first if you can reach them, and record who approved it. Don't kill sessions you can't explain.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>How full is each log?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'DBCC SQLPERF(LOGSPACE)'</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+</code></pre></div>
+<p>Why can't LabApp's log reuse its space?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT name, recovery_model_desc, log_reuse_wait_desc FROM sys.databases'</span>
+</code></pre></div>
+<p>The error log says the same thing:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"EXEC sp_readerrorlog 0, 1, N'is full due to'"</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">LogDate</span><span class="p">,</span> <span class="n">Text</span>
+</code></pre></div>
+<p>The oldest open transaction in LabApp, and whose session it is:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Database</span> <span class="n">LabApp</span> <span class="n">-Query</span> <span class="s1">'DBCC OPENTRAN WITH TABLERESULTS'</span>
+<span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT session_id, login_name, host_name, program_name, status, open_transaction_count, last_request_end_time FROM sys.dm_exec_sessions WHERE session_id = 64'</span> <span class="p">|</span>
+    <span class="nb">Format-List</span>
+</code></pre></div>
+<p>The log file's growth settings:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Database</span> <span class="n">LabApp</span> <span class="n">-Query</span> <span class="s1">'SELECT name, type_desc, size / 128 AS SizeMB, max_size, growth, is_percent_growth FROM sys.database_files'</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    SQL Day 7 example: why is a transaction log filling up?</span>
+
+<span class="cm">    For each database: log size and percent used, and the reason its space</span>
+<span class="cm">    can't be reused. For ACTIVE_TRANSACTION, it names the oldest open</span>
+<span class="cm">    transaction's session, login, computer and program, so you know who to ask.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$ServerInstance</span> <span class="p">=</span> <span class="s1">'LAB-SQL01'</span><span class="p">,</span>
+    <span class="no">[int]</span><span class="nv">$WarnPercent</span> <span class="p">=</span> <span class="n">80</span>
+<span class="p">)</span>
+
+<span class="nv">$space</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$ServerInstance</span> <span class="n">-Query</span> <span class="s1">'DBCC SQLPERF(LOGSPACE)'</span>
+<span class="nv">$reuse</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$ServerInstance</span> <span class="n">-Query</span> <span class="s1">'SELECT name, log_reuse_wait_desc FROM sys.databases'</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$db</span> <span class="k">in</span> <span class="nv">$space</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$name</span> <span class="p">=</span> <span class="nv">$db</span><span class="p">.</span><span class="s1">'Database Name'</span>
+    <span class="nv">$why</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$reuse</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">name</span> <span class="o">-eq</span> <span class="nv">$name</span><span class="p">).</span><span class="n">log_reuse_wait_desc</span>
+    <span class="nv">$who</span> <span class="p">=</span> <span class="s1">''</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$why</span> <span class="o">-eq</span> <span class="s1">'ACTIVE_TRANSACTION'</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$open</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$ServerInstance</span> <span class="n">-Database</span> <span class="nv">$name</span> <span class="n">-Query</span> <span class="s1">'DBCC OPENTRAN WITH TABLERESULTS'</span>
+        <span class="nv">$spid</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$open</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Field</span> <span class="o">-eq</span> <span class="s1">'OLDACT_SPID'</span><span class="p">).</span><span class="n">Value</span>
+        <span class="nv">$s</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$ServerInstance</span> <span class="n">-Query</span> <span class="s2">"SELECT login_name, host_name, program_name FROM sys.dm_exec_sessions WHERE session_id = $spid"</span>
+        <span class="nv">$who</span> <span class="p">=</span> <span class="s2">"session $spid, </span><span class="p">$(</span><span class="nv">$s</span><span class="p">.</span><span class="n">login_name</span><span class="p">)</span><span class="s2"> on </span><span class="p">$(</span><span class="nv">$s</span><span class="p">.</span><span class="n">host_name</span><span class="p">)</span><span class="s2"> (</span><span class="p">$(</span><span class="nv">$s</span><span class="p">.</span><span class="n">program_name</span><span class="p">)</span><span class="s2">), open since </span><span class="p">$((</span><span class="nv">$open</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Field</span> <span class="o">-eq</span> <span class="s1">'OLDACT_STARTTIME'</span><span class="p">).</span><span class="n">Value</span><span class="p">)</span><span class="s2">"</span>
+    <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Database</span>  <span class="p">=</span> <span class="nv">$name</span>
+        <span class="n">LogMB</span>     <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$db</span><span class="p">.</span><span class="s1">'Log Size (MB)'</span><span class="p">)</span>
+        <span class="n">UsedPct</span>   <span class="p">=</span> <span class="nv">$db</span><span class="p">.</span><span class="s1">'Log Space Used (%)'</span>
+        <span class="n">WaitingOn</span> <span class="p">=</span> <span class="nv">$why</span>
+        <span class="n">Result</span>    <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$db</span><span class="p">.</span><span class="s1">'Log Space Used (%)'</span> <span class="o">-ge</span> <span class="nv">$WarnPercent</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"CHECK: $who"</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'OK'</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-07.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Check log use on every database. Which log is nearly full?</li>
+<li>Read <code>log_reuse_wait_desc</code>. What is LabApp's log waiting for?</li>
+<li>Find the 9002 errors in the error log. When did changes start failing?</li>
+<li>Find the oldest open transaction in LabApp and the session's owner, computer and program. How long has it been open?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-07-Get-LogSpaceCause.ps1</code>) and save its output for the ticket.</li>
+<li>Suppose you've reached the owner, who says the session was a forgotten test and nothing in it should be kept. End it: <code>Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'KILL 64'</code>.</li>
+<li>Check <code>log_reuse_wait_desc</code> again. Why does it now say <code>LOG_BACKUP</code>? Take a log backup: <code>Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query "BACKUP LOG [LabApp] TO DISK = N'D:\Backup\LabApp\LabApp_LOG_manual.trn' WITH COMPRESSION, CHECKSUM"</code>, then check log use again.</li>
+<li>The log is 2 GB with 10 percent growth and a 2 GB maximum. Write what you'd change and why, but leave the size alone: it's sized for the real workload.</li>
+<li>Write the ticket note: the database, the symptom, the cause and owner, who approved ending the session, and the log use before and after.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does <code>ACTIVE_TRANSACTION</code> in <code>log_reuse_wait_desc</code> mean?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>An open transaction is stopping the log's space being reused. Find it with DBCC OPENTRAN.</p>
+</details>
+</li>
+<li>
+<p>What does error 9002 mean?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The transaction log is full and can't grow, so changes in that database fail.</p>
+</details>
+</li>
+<li>
+<p>Why isn't shrinking the log the fix for a full log?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The cause is still there, so the log fills and grows again. Fix why it can't reuse space.</p>
+</details>
+</li>
+<li>
+<p>What happens to an open transaction's changes when you end its session?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>They're rolled back: undone.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sql-troubleshooting/day-07-Get-LogSpaceCause.ps1" download>Download this lesson&rsquo;s example script (day-07-Get-LogSpaceCause.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-07-Get-LogSpaceCause.ps1": "<#\n    SQL Day 7 example: why is a transaction log filling up?\n\n    For each database: log size and percent used, and the reason its space\n    can't be reused. For ACTIVE_TRANSACTION, it names the oldest open\n    transaction's session, login, computer and program, so you know who to ask.\n#>\nparam(\n    [string]$ServerInstance = 'LAB-SQL01',\n    [int]$WarnPercent = 80\n)\n\n$space = Invoke-Sqlcmd -ServerInstance $ServerInstance -Query 'DBCC SQLPERF(LOGSPACE)'\n$reuse = Invoke-Sqlcmd -ServerInstance $ServerInstance -Query 'SELECT name, log_reuse_wait_desc FROM sys.databases'\n\nforeach ($db in $space) {\n    $name = $db.'Database Name'\n    $why = ($reuse | Where-Object name -eq $name).log_reuse_wait_desc\n    $who = ''\n    if ($why -eq 'ACTIVE_TRANSACTION') {\n        $open = Invoke-Sqlcmd -ServerInstance $ServerInstance -Database $name -Query 'DBCC OPENTRAN WITH TABLERESULTS'\n        $spid = ($open | Where-Object Field -eq 'OLDACT_SPID').Value\n        $s = Invoke-Sqlcmd -ServerInstance $ServerInstance -Query \"SELECT login_name, host_name, program_name FROM sys.dm_exec_sessions WHERE session_id = $spid\"\n        $who = \"session $spid, $($s.login_name) on $($s.host_name) ($($s.program_name)), open since $(($open | Where-Object Field -eq 'OLDACT_STARTTIME').Value)\"\n    }\n    [pscustomobject]@{\n        Database  = $name\n        LogMB     = [math]::Round($db.'Log Size (MB)')\n        UsedPct   = $db.'Log Space Used (%)'\n        WaitingOn = $why\n        Result    = if ($db.'Log Space Used (%)' -ge $WarnPercent) { \"CHECK: $who\" } else { 'OK' }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-06.html"><small>&larr; Previous</small>Day 6: Restores you&#x27;ve practiced</a><a class="next" href="day-08.html"><small>Next &rarr;</small>Day 8: SQL Agent jobs</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 11: Regex for logs and config files · PowerShell Academy</title>
+<meta name="description" content="Day 11: Regex for logs and config files">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-11.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li><li><a href="day-06.html"><span class="day">6</span>What defenders see</a></li><li><a href="day-07.html"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="day-08.html"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="day-09.html"><span class="day">9</span>Secrets at scale</a></li><li><a href="day-10.html"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="day-11.html" class="current" aria-current="page"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="day-12.html"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="day-13.html"><span class="day">13</span>Performance</a></li><li><a href="day-14.html"><span class="day">14</span>Parallel work</a></li><li><a href="day-15.html"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="day-16.html"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="day-17.html"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="day-18.html"><span class="day">18</span>Documenting your tools</a></li><li><a href="day-19.html"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 11</div>
+<h1 id="day-11-regex-for-logs-and-config-files">Day 11: Regex for logs and config files</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-11.html">Start the Day 11 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> search many log files at once, turn IIS log lines into objects you can group and sort, read multi-line text, and change one value in a config file without touching anything else.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 40 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="select-string-across-many-files">Select-String across many files</h3>
+<p><code>Select-String</code> is the PowerShell version of searching a folder of files. Three parameters make it much more useful on logs:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-Path C:\Logs\*.log</code></td>
+<td>searches every matching file, and each result says which file and line</td>
+</tr>
+<tr>
+<td><code>-AllMatches</code></td>
+<td>finds every match on a line, not only the first, in <code>.Matches</code></td>
+</tr>
+<tr>
+<td><code>-Context 2, 1</code></td>
+<td>includes 2 lines before and 1 after each match, in <code>.Context</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each result is a <code>MatchInfo</code> object with <code>.Filename</code>, <code>.LineNumber</code>, <code>.Line</code> and <code>.Matches</code>, so you can keep working with it in the pipeline:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">WebLogs</span><span class="p">\</span><span class="n">iis</span><span class="p">\*.</span><span class="n">log</span> <span class="n">-Pattern</span> <span class="s1">' 500 \d+ \d+ \d+$'</span> <span class="p">|</span>
+    <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">Filename</span> <span class="n">-NoElement</span>
+</code></pre></div>
+<p><code>-Context</code> is how you see what led up to an error, which matters more than the error line itself:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">WebLogs</span><span class="p">\</span><span class="n">app</span><span class="p">-</span><span class="n">1218</span><span class="p">.</span><span class="n">log</span> <span class="n">-Pattern</span> <span class="s1">'E3007'</span> <span class="n">-Context</span> <span class="n">2</span><span class="p">,</span> <span class="n">0</span>
+</code></pre></div>
+<h3 id="iis-logs-as-objects">IIS logs as objects</h3>
+<p>IIS writes W3C log files. The line starting <code>#Fields:</code> names the columns, and every other line that doesn't start with <code>#</code> is one request with the values separated by spaces:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="c">#Fields: date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs(User-Agent) cs(Referer) sc-status sc-substatus sc-win32-status time-taken</span>
+<span class="n">2026</span><span class="p">-</span><span class="n">12</span><span class="p">-</span><span class="n">17</span> <span class="n">08</span><span class="p">:</span><span class="n">12</span><span class="p">:</span><span class="n">59</span> <span class="n">10</span><span class="p">.</span><span class="n">10</span><span class="p">.</span><span class="n">20</span><span class="p">.</span><span class="n">21</span> <span class="n">GET</span> <span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">orders</span> <span class="p">-</span> <span class="n">8080</span> <span class="p">-</span> <span class="n">10</span><span class="p">.</span><span class="n">10</span><span class="p">.</span><span class="n">30</span><span class="p">.</span><span class="n">102</span> <span class="n">Mozilla</span><span class="p">/</span><span class="n">5</span><span class="p">.</span><span class="n">0</span><span class="p">+(</span><span class="n">Windows</span><span class="p">+</span><span class="n">NT</span><span class="p">+</span><span class="n">10</span><span class="p">.</span><span class="n">0</span><span class="p">)</span> <span class="p">-</span> <span class="n">200</span> <span class="n">0</span> <span class="n">0</span> <span class="n">148</span>
+</code></pre></div>
+<p>A regex with named captures turns each line into an object. Matching the column <em>shapes</em> (a date, an IP, a three-digit status) means a malformed line simply doesn't match, instead of quietly giving wrong values:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$pattern</span> <span class="p">=</span> <span class="s1">'^(?&lt;date&gt;\S+) (?&lt;time&gt;\S+) (?&lt;server&gt;[\d.]+) (?&lt;method&gt;[A-Z]+) (?&lt;url&gt;\S+) \S+ \d+ \S+ (?&lt;client&gt;[\d.]+) \S+ \S+ (?&lt;status&gt;\d{3}) \d+ \d+ (?&lt;ms&gt;\d+)$'</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">WebLogs</span><span class="p">\</span><span class="n">iis</span><span class="p">\</span><span class="n">LAB-WEB01_u_ex</span><span class="p">*.</span><span class="n">log</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$_</span> <span class="o">-match</span> <span class="nv">$pattern</span><span class="p">)</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Url</span> <span class="p">=</span> <span class="nv">$Matches</span><span class="p">.</span><span class="n">url</span><span class="p">;</span> <span class="n">Status</span> <span class="p">=</span> <span class="no">[int]</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">status</span><span class="p">;</span> <span class="n">Ms</span> <span class="p">=</span> <span class="no">[int]</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">ms</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Status</span> <span class="o">-ge</span> <span class="n">500</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">Url</span> <span class="n">-NoElement</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">Count</span> <span class="n">-Descending</span>
+</code></pre></div>
+<p>Once they're objects, everything from Month 1 works: <code>Where-Object</code>, <code>Group-Object</code>, <code>Measure-Object</code>, <code>Export-Csv</code>.</p>
+<h3 id="multi-line-text">Multi-line text</h3>
+<p><code>Get-Content</code> normally gives one string per line, so a pattern can't span lines. Two changes let it:</p>
+<ol>
+<li>Read the file as one string with <code>Get-Content -Raw</code>.</li>
+<li>Tell the regex how to treat line breaks:<ul>
+<li><strong><code>(?s)</code></strong> (Singleline): <code>.</code> also matches a line break, so <code>&lt;appSettings&gt;(.*?)&lt;/appSettings&gt;</code> can span lines.</li>
+<li><strong><code>(?m)</code></strong> (Multiline): <code>^</code> and <code>$</code> match at the start and end of <em>each line</em>.</li>
+</ul>
+</li>
+</ol>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$text</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span> <span class="n">-Raw</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$text</span> <span class="o">-match</span> <span class="s1">'(?s)&lt;appSettings&gt;(?&lt;settings&gt;.*?)&lt;/appSettings&gt;'</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$Matches</span><span class="p">.</span><span class="n">settings</span> <span class="p">}</span>
+<span class="no">[regex]</span><span class="p">::</span><span class="n">Matches</span><span class="p">(</span><span class="nv">$text</span><span class="p">,</span> <span class="s1">'(?m)^\s*&lt;add key="(?&lt;key&gt;\w+)"'</span><span class="p">)</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Groups</span><span class="p">[</span><span class="s1">'key'</span><span class="p">].</span><span class="n">Value</span> <span class="p">}</span>
+</code></pre></div>
+<p>Event log messages are often several lines too, which is why the Day 6 script used <code>-split</code> on a marker rather than reading line by line.</p>
+<h3 id="changing-one-value-safely">Changing one value safely</h3>
+<p>To change <code>LogLevel</code> in a config file, <code>-replace</code> with capture groups keeps everything around the value exactly as it was: the indentation, the quotes, the other attributes.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span><span class="p">)</span> <span class="o">-replace</span> <span class="s1">'(&lt;add key="LogLevel" value=")[^"]*(")'</span><span class="p">,</span> <span class="s1">'${1}Info$2'</span>
+</code></pre></div>
+<ul>
+<li><code>(&lt;add key="LogLevel" value=")</code> captures everything before the value as group 1.</li>
+<li><code>[^"]*</code> is the old value: anything up to the next quote.</li>
+<li><code>(")</code> captures the closing quote as group 2.</li>
+<li><code>'${1}Info$2'</code> puts group 1 back, then the new value, then group 2. Use <code>${1}</code> when a digit or letter follows, because <code>$1Info</code> would mean a group called <code>1Info</code>.</li>
+</ul>
+<p>Use <strong>single quotes</strong> around the replacement, or PowerShell will try to expand <code>$1</code> as a variable before the regex ever sees it.</p>
+<p>For XML files, <code>[xml]</code> (Month 2) is often safer still, because it understands the structure. <code>-replace</code> wins when you must keep the file byte-for-byte the same apart from the one value, or when the file isn't XML.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Before writing a changed config file back, check that exactly one line changed. A pattern that's slightly too loose can change a value in a comment, a second <code>&lt;add&gt;</code> element, or a connection string, and the service still starts with the wrong setting. Compare before and after with <code>Compare-Object</code> and keep the backup (Month 3, Day 1).</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>You'll see the files given to <code>Select-String</code> as <code>-Path C:\Logs\*.log</code>, as <code>Get-ChildItem C:\Logs -Filter *.log | Select-String -Pattern ...</code>, or with <code>-LiteralPath</code> when a file name contains brackets. They search the same files.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>How many server errors (status 500) are in each IIS log?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">WebLogs</span><span class="p">\</span><span class="n">iis</span><span class="p">\*.</span><span class="n">log</span> <span class="n">-Pattern</span> <span class="s1">' 500 \d+ \d+ \d+$'</span> <span class="p">|</span>
+    <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">Filename</span> <span class="n">-NoElement</span>
+</code></pre></div>
+<p>What happened just before the database timeout?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">WebLogs</span><span class="p">\</span><span class="n">app</span><span class="p">-</span><span class="n">1218</span><span class="p">.</span><span class="n">log</span> <span class="n">-Pattern</span> <span class="s1">'E3007'</span> <span class="n">-Context</span> <span class="n">2</span><span class="p">,</span> <span class="n">0</span>
+</code></pre></div>
+<p>Every error code on every line, not just the first:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">WebLogs</span><span class="p">\*.</span><span class="n">log</span> <span class="n">-Pattern</span> <span class="s1">'E\d{4}'</span> <span class="n">-AllMatches</span> <span class="p">|</span>
+    <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Matches</span><span class="p">.</span><span class="n">Value</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-NoElement</span>
+</code></pre></div>
+<p>Read a multi-line block out of a config file:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$text</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span> <span class="n">-Raw</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$text</span> <span class="o">-match</span> <span class="s1">'(?s)&lt;appSettings&gt;(?&lt;settings&gt;.*?)&lt;/appSettings&gt;'</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$Matches</span><span class="p">.</span><span class="n">settings</span> <span class="p">}</span>
+</code></pre></div>
+<p>Change one value and check that only one line changed:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$before</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span>
+<span class="nv">$after</span> <span class="p">=</span> <span class="nv">$before</span> <span class="o">-replace</span> <span class="s1">'(&lt;add key="LogLevel" value=")[^"]*(")'</span><span class="p">,</span> <span class="s1">'${1}Info$2'</span>
+<span class="nb">Compare-Object</span> <span class="n">-ReferenceObject</span> <span class="nv">$before</span> <span class="n">-DifferenceObject</span> <span class="nv">$after</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Reads IIS W3C log files and reports the URLs with the most errors,</span>
+<span class="cm">    with how many errors, which status codes, and the slowest time.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Each request line is matched against a pattern built from the column</span>
+<span class="cm">    shapes. Lines that don't fit are counted and reported with -Verbose,</span>
+<span class="cm">    rather than being turned into wrong values.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-11-Get-IisErrorReport.ps1 -Path C:\Lab\WebLogs\iis -Top 5 -Verbose</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$_</span> <span class="n">-PathType</span> <span class="n">Container</span> <span class="p">})]</span>
+    <span class="no">[string]</span><span class="nv">$Path</span><span class="p">,</span>
+
+    <span class="no">[int]</span><span class="nv">$Top</span> <span class="p">=</span> <span class="n">10</span><span class="p">,</span>
+
+    <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">400</span><span class="p">,</span> <span class="n">599</span><span class="p">)]</span>
+    <span class="no">[int]</span><span class="nv">$MinStatus</span> <span class="p">=</span> <span class="n">500</span>
+<span class="p">)</span>
+
+<span class="c"># date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs(User-Agent) cs(Referer) sc-status sc-substatus sc-win32-status time-taken</span>
+<span class="nv">$pattern</span> <span class="p">=</span> <span class="s1">'^(?&lt;date&gt;\S+) (?&lt;time&gt;\S+) (?&lt;server&gt;[\d.]+) (?&lt;method&gt;[A-Z]+) (?&lt;url&gt;\S+) \S+ \d+ \S+ (?&lt;client&gt;[\d.]+) \S+ \S+ (?&lt;status&gt;\d{3}) \d+ \d+ (?&lt;ms&gt;\d+)$'</span>
+
+<span class="nv">$bad</span> <span class="p">=</span> <span class="n">0</span>
+<span class="nv">$requests</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$file</span> <span class="k">in</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">log</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$line</span> <span class="k">in</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$line</span><span class="p">.</span><span class="n">StartsWith</span><span class="p">(</span><span class="s1">'#'</span><span class="p">))</span> <span class="p">{</span> <span class="k">continue</span> <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$line</span> <span class="o">-match</span> <span class="nv">$pattern</span><span class="p">)</span> <span class="p">{</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span>
+                <span class="n">Log</span>    <span class="p">=</span> <span class="nv">$file</span><span class="p">.</span><span class="n">Name</span>
+                <span class="n">Url</span>    <span class="p">=</span> <span class="nv">$Matches</span><span class="p">.</span><span class="n">url</span>
+                <span class="n">Status</span> <span class="p">=</span> <span class="no">[int]</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">status</span>
+                <span class="n">Ms</span>     <span class="p">=</span> <span class="no">[int]</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">ms</span>
+            <span class="p">}</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nv">$bad</span><span class="p">++</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="nb">Write-Verbose</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$requests</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> requests read, $bad lines didn't match the pattern."</span>
+
+<span class="nv">$requests</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">Status</span> <span class="o">-ge</span> <span class="nv">$MinStatus</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">Url</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Url</span>      <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Name</span>
+        <span class="n">Errors</span>   <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Count</span>
+        <span class="n">Statuses</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Group</span><span class="p">.</span><span class="n">Status</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">', '</span>
+        <span class="n">Logs</span>     <span class="p">=</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Group</span><span class="p">.</span><span class="n">Log</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">', '</span>
+        <span class="n">SlowMs</span>   <span class="p">=</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Group</span><span class="p">.</span><span class="n">Ms</span> <span class="p">|</span> <span class="nb">Measure-Object</span> <span class="n">-Maximum</span><span class="p">).</span><span class="n">Maximum</span>
+    <span class="p">}</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">Errors</span> <span class="n">-Descending</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="nv">$Top</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to read IIS logs into objects:</p>
+<ul>
+<li><strong>A regex per line</strong>, as here: checks each line's shape, so a broken line is counted, not misread.</li>
+<li><strong>Read the <code>#Fields:</code> header and use <code>ConvertFrom-Csv -Delimiter ' ' -Header $fields</code></strong> on the other lines: shorter, and adapts if the logged columns change, but a line with an unexpected space shifts every value after it.</li>
+</ul>
+<p>The lab has you write the second one and compare.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Run the report every morning against the logs from each web server, by name, and keep the CSV. A URL that moves up the list over a week is a problem you can fix before anyone calls.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-11.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first <strong>Try it</strong> block. Which log has the most status 500 lines?</li>
+<li>Run the <code>-Context</code> block. What happened two lines before the timeout?</li>
+<li>Run the example script against <code>C:\Lab\WebLogs\iis</code> with <code>-Verbose</code>. Which URL has the most errors? How many lines didn't match?</li>
+<li>Run it again with <code>-MinStatus 400</code>. Does anything change?</li>
+<li>Write the same report using string splitting instead of a regex: read the <code>#Fields:</code> line, then <code>ConvertFrom-Csv -Delimiter ' ' -Header $fields</code> on the lines that don't start with <code>#</code>. Do you get the same top URL? Which version would you rather maintain?</li>
+<li>Change <code>LogLevel</code> to <code>Info</code> in <code>web1.config</code>, <code>web2.config</code> and <code>web3.config</code> with <code>-replace</code>, checking with <code>Compare-Object</code> that exactly one line changes in each before you save it with <code>Set-Content</code>. Why do two of the files show no change, and why is that fine?</li>
+<li>Write a pattern that changes the server name inside the connection string in <code>web1.config</code> to <code>LAB-SQL02</code>, without touching the <code>SqlServer</code> setting.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does <code>-AllMatches</code> change about <code>Select-String</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It finds every match on each line, not just the first, and puts them all in <code>.Matches</code>.</p>
+</details>
+</li>
+<li>
+<p>Why match IIS log columns by shape (a three-digit status, an IP) instead of just splitting on spaces?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A line that doesn't fit the shape doesn't match and can be counted. Splitting would silently shift values into the wrong columns.</p>
+</details>
+</li>
+<li>
+<p>What do <code>(?s)</code> and <code>(?m)</code> do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>(?s)</code> makes <code>.</code> match line breaks too. <code>(?m)</code> makes <code>^</code> and <code>$</code> match at the start and end of each line.</p>
+</details>
+</li>
+<li>
+<p>Why <code>'${1}Info$2'</code> and not <code>"$1Info$2"</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Single quotes stop PowerShell expanding <code>$1</code> and <code>$2</code> as variables, and <code>${1}</code> stops the regex reading <code>$1Info</code> as a group called <code>1Info</code>.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-11-Get-IisErrorReport.ps1" download>Download this lesson&rsquo;s example script (day-11-Get-IisErrorReport.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-10.html"><small>&larr; Previous</small>Day 10: Regular expressions, deeper</a><a class="next" href="day-12.html"><small>Next &rarr;</small>Day 12: CIM and WMI in depth</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

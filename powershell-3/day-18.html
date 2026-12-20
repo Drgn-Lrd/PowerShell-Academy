@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 18: Documenting your tools · PowerShell Academy</title>
+<meta name="description" content="Day 18: Documenting your tools">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-18.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li><li><a href="day-06.html"><span class="day">6</span>What defenders see</a></li><li><a href="day-07.html"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="day-08.html"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="day-09.html"><span class="day">9</span>Secrets at scale</a></li><li><a href="day-10.html"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="day-11.html"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="day-12.html"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="day-13.html"><span class="day">13</span>Performance</a></li><li><a href="day-14.html"><span class="day">14</span>Parallel work</a></li><li><a href="day-15.html"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="day-16.html"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="day-17.html"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="day-18.html" class="current" aria-current="page"><span class="day">18</span>Documenting your tools</a></li><li><a href="day-19.html"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 18</div>
+<h1 id="day-18-documenting-your-tools">Day 18: Documenting your tools</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-18.html">Start the Day 18 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> document every function in a module so <code>Get-Help</code> answers a new coworker's questions, add an <code>about_</code> topic for the module, and keep a change history in the files themselves.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 40 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="who-reads-the-help">Who reads the help</h3>
+<p>A new coworker opens the module a year from now, at 2 AM, with a server down. They type <code>Get-Help Restart-LabSite -Full</code>. Whatever they find there is all the documentation that exists, because the wiki page is out of date and you're asleep. Write for them.</p>
+<p>The questions they'll ask:</p>
+<ol>
+<li>What does this do? (<strong>SYNOPSIS</strong>, one line)</li>
+<li>What exactly happens, and what doesn't? (<strong>DESCRIPTION</strong>)</li>
+<li>What do I give it? (<strong>PARAMETER</strong>, one per parameter)</li>
+<li>Show me. (<strong>EXAMPLE</strong>, at least one, ideally the common case and the careful case)</li>
+<li>What does it take from the pipeline, and what comes out? (<strong>INPUTS</strong>, <strong>OUTPUTS</strong>)</li>
+<li>Anything I should know? Who to ask? What changed? (<strong>NOTES</strong>)</li>
+<li>Where do I go next? (<strong>LINK</strong>)</li>
+</ol>
+<h3 id="comment-based-help-all-of-it">Comment-based help, all of it</h3>
+<p>Month 1 introduced comment-based help. For a module, every function gets the full set, inside the function, just after the opening brace:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Restart-LabSite</span> <span class="p">{</span>
+    <span class="cm">&lt;#</span>
+<span class="cm">    </span><span class="sd">.SYNOPSIS</span>
+<span class="cm">        Restarts the LabApp application pool on this server.</span>
+
+<span class="cm">    </span><span class="sd">.DESCRIPTION</span>
+<span class="cm">        Recycles LabAppPool only. IIS itself and other sites keep running,</span>
+<span class="cm">        so this is the first thing to try when LabApp stops answering.</span>
+<span class="cm">        Writes event 1010 (source LabTools) with who ran it.</span>
+
+<span class="cm">    </span><span class="sd">.PARAMETER</span><span class="cm"> Force</span>
+<span class="cm">        Restart even if the pool is already stopped (starts it instead).</span>
+
+<span class="cm">    </span><span class="sd">.EXAMPLE</span>
+<span class="cm">        Restart-LabSite</span>
+<span class="cm">        Restarts LabAppPool on this server.</span>
+
+<span class="cm">    </span><span class="sd">.EXAMPLE</span>
+<span class="cm">        Invoke-Command -ComputerName LAB-WEB02 -ConfigurationName WebOps -ScriptBlock { Restart-LabSite }</span>
+<span class="cm">        Restarts it on LAB-WEB02 through the WebOps JEA endpoint.</span>
+
+<span class="cm">    </span><span class="sd">.INPUTS</span>
+<span class="cm">        None. It doesn't take pipeline input.</span>
+
+<span class="cm">    </span><span class="sd">.OUTPUTS</span>
+<span class="cm">        System.String. A line saying which server's pool was restarted.</span>
+
+<span class="cm">    </span><span class="sd">.NOTES</span>
+<span class="cm">        Owner: Web team. Safe during business hours: users see one slow request.</span>
+
+<span class="cm">    </span><span class="sd">.LINK</span>
+<span class="cm">        Get-LabCertStatus</span>
+<span class="cm">    #&gt;</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[switch]</span><span class="nv">$Force</span><span class="p">)</span>
+    <span class="p">...</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Things that make help useful rather than present:</p>
+<ul>
+<li>An <strong>example per real use</strong>, with a line underneath saying what it does. Examples are what people copy.</li>
+<li>Say what it <strong>won't</strong> do: "Recycles LabAppPool only. IIS itself keeps running."</li>
+<li><strong>Parameter descriptions say what values make sense</strong>, not just repeat the name: "The number of days before expiry to warn. 30 matches the certificate team's lead time."</li>
+<li><code>.LINK</code> to the related functions, so <code>Get-Help</code> becomes a map of the module.</li>
+</ul>
+<h3 id="about_-topics">about_ topics</h3>
+<p>A module-wide topic explains what no single function can: what the module is for, how the functions fit together, setup steps, event IDs. Save it as plain text in an <code>en-US</code> folder inside the module, named <code>about_&lt;ModuleName&gt;.help.txt</code>:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">C</span><span class="p">:\</span><span class="n">Program</span> <span class="n">Files</span><span class="p">\</span><span class="n">WindowsPowerShell</span><span class="p">\</span><span class="n">Modules</span><span class="p">\</span><span class="n">LabTools</span><span class="p">\</span><span class="n">en-US</span><span class="p">\</span><span class="n">about_LabTools</span><span class="p">.</span><span class="n">help</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<p>The usual layout:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">TOPIC</span>
+    <span class="n">about_LabTools</span>
+
+<span class="n">SHORT</span> <span class="n">DESCRIPTION</span>
+    <span class="n">Helpers</span> <span class="k">for</span> <span class="n">the</span> <span class="n">LabApp</span> <span class="n">web</span> <span class="n">servers</span><span class="p">:</span> <span class="n">certificate</span> <span class="n">checks</span><span class="p">,</span> <span class="n">restarts</span><span class="p">,</span> <span class="n">reports</span><span class="p">.</span>
+
+<span class="n">LONG</span> <span class="n">DESCRIPTION</span>
+    <span class="p">...</span>
+
+<span class="n">EVENT</span> <span class="n">IDS</span>
+    <span class="n">1000</span><span class="p">-</span><span class="n">1003</span>  <span class="n">config</span> <span class="n">changes</span> <span class="p">(</span><span class="n">see</span> <span class="nb">Set-AppSettingSafely</span><span class="p">)</span>
+    <span class="n">1010</span>       <span class="nb">Restart-LabSite</span>
+
+<span class="n">SEE</span> <span class="n">ALSO</span>
+    <span class="nb">Get-LabCertStatus</span><span class="p">,</span> <span class="nb">Restart-LabSite</span>
+</code></pre></div>
+<p>Then <code>Get-Help about_LabTools</code> shows it.</p>
+<h3 id="regions-history-and-comments-that-explain-why">Regions, history and comments that explain why</h3>
+<ul>
+<li><strong><code>#region Name</code> ... <code>#endregion</code></strong> groups the parts of a long module (Private helpers, Certificate functions, Restart functions). The ISE folds them, which makes a 600-line module navigable.</li>
+<li><strong>A change history</strong> at the top of the <code>.psm1</code> (or in <code>.NOTES</code>): date, version, what changed, who. "1.3.0, 2026-12-20: Restart-LabSite writes event 1010." The ticket number goes there too.</li>
+<li><strong>Comments say why, not what.</strong> <code># Restart the pool</code> above <code>Restart-WebAppPool</code> tells the reader nothing. <code># Recycle, don't stop: stopping drops in-flight requests</code> tells them something they'd otherwise have to learn the hard way.</li>
+</ul>
+<h3 id="checking-it">Checking it</h3>
+<p><code>Get-Help Name -Full</code>, <code>-Examples</code>, and <code>-Parameter Name</code> show what a coworker will see. Read them as if you'd never seen the code. If you have to look at the code to understand the help, the help isn't done.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Help text is read by everyone and copied into tickets and wikis. Never put a password, an API key, an internal-only address that shouldn't be widely known, or "temporary" workaround credentials in help or comments, even as an example. Use made-up values that are obviously fake, like the lab names in this course.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>You'll see help placed <strong>inside</strong> the function after the opening brace, <strong>just before</strong> the <code>function</code> keyword, or at the end of the function before the closing brace. All three work. Pick one for your module (inside, at the top, is the most common) and keep to it.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Write a function with full comment-based help:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Get-LabUptime</span> <span class="p">{</span>
+    <span class="cm">&lt;#</span>
+<span class="cm">    </span><span class="sd">.SYNOPSIS</span>
+<span class="cm">        Shows how long each named server has been up.</span>
+
+<span class="cm">    </span><span class="sd">.DESCRIPTION</span>
+<span class="cm">        Reads the last boot time over CIM. Read-only: changes nothing.</span>
+<span class="cm">        Servers that don't answer get a row with Reached set to False.</span>
+
+<span class="cm">    </span><span class="sd">.PARAMETER</span><span class="cm"> ComputerName</span>
+<span class="cm">        The servers to check, by name. Use exact names, not groups.</span>
+
+<span class="cm">    </span><span class="sd">.EXAMPLE</span>
+<span class="cm">        Get-LabUptime -ComputerName LAB-WEB01, LAB-WEB02</span>
+<span class="cm">        Uptime for both web servers.</span>
+
+<span class="cm">    </span><span class="sd">.OUTPUTS</span>
+<span class="cm">        PSCustomObject with Server, Reached, LastBoot and UpDays.</span>
+
+<span class="cm">    </span><span class="sd">.NOTES</span>
+<span class="cm">        1.0.0, 2026-12-20: first version.</span>
+
+<span class="cm">    </span><span class="sd">.LINK</span>
+<span class="cm">        Get-LabCertStatus</span>
+<span class="cm">    #&gt;</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+    <span class="k">param</span><span class="p">([</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string[]]</span><span class="nv">$ComputerName</span><span class="p">)</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$name</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">try</span> <span class="p">{</span>
+            <span class="nv">$os</span> <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">-ComputerName</span> <span class="nv">$name</span> <span class="n">-ClassName</span> <span class="n">Win32_OperatingSystem</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$name</span><span class="p">;</span> <span class="n">Reached</span> <span class="p">=</span> <span class="nv">$true</span><span class="p">;</span> <span class="n">LastBoot</span> <span class="p">=</span> <span class="nv">$os</span><span class="p">.</span><span class="n">LastBootUpTime</span><span class="p">;</span> <span class="n">UpDays</span> <span class="p">=</span> <span class="no">[int]</span><span class="p">((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="nv">$os</span><span class="p">.</span><span class="n">LastBootUpTime</span><span class="p">).</span><span class="n">TotalDays</span> <span class="p">}</span>
+        <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$name</span><span class="p">;</span> <span class="n">Reached</span> <span class="p">=</span> <span class="nv">$false</span><span class="p">;</span> <span class="n">LastBoot</span> <span class="p">=</span> <span class="nv">$null</span><span class="p">;</span> <span class="n">UpDays</span> <span class="p">=</span> <span class="nv">$null</span> <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Read it the way a coworker would:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Help</span> <span class="nb">Get-LabUptime</span>
+<span class="nb">Get-Help</span> <span class="nb">Get-LabUptime</span> <span class="n">-Examples</span>
+<span class="nb">Get-Help</span> <span class="nb">Get-LabUptime</span> <span class="n">-Parameter</span> <span class="n">ComputerName</span>
+</code></pre></div>
+<p>Now look at a module with no help at all:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Command</span> <span class="n">-Module</span> <span class="n">LabTools</span>
+<span class="nb">Get-Help</span> <span class="nb">Get-LabCertStatus</span>
+</code></pre></div>
+<p>Add an <code>about_</code> topic for LabTools and read it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-Path</span> <span class="s1">'C:\Program Files\WindowsPowerShell\Modules\LabTools\en-US'</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="sh">@'</span>
+<span class="sh">TOPIC</span>
+<span class="sh">    about_LabTools</span>
+
+<span class="sh">SHORT DESCRIPTION</span>
+<span class="sh">    Helpers for the LabApp web servers: certificate checks, restarts, reports.</span>
+
+<span class="sh">LONG DESCRIPTION</span>
+<span class="sh">    Import-Module LabTools, then Get-Command -Module LabTools for the list.</span>
+<span class="sh">    Get-LabCertStatus and Restart-LabSite are also available to the</span>
+<span class="sh">    Web Operators group through the WebOps JEA endpoint.</span>
+
+<span class="sh">SEE ALSO</span>
+<span class="sh">    Get-LabCertStatus, Restart-LabSite</span>
+<span class="sh">'@</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="s1">'C:\Program Files\WindowsPowerShell\Modules\LabTools\en-US\about_LabTools.help.txt'</span>
+<span class="nb">Get-Help</span> <span class="n">about_LabTools</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Checks every function in a module file for complete comment-based help:</span>
+<span class="cm">    synopsis, description, at least one example, and a </span><span class="sd">.PARAMETER</span><span class="cm"> entry</span>
+<span class="cm">    for every parameter.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Reads the .psm1 as text, so it works before the module is imported and</span>
+<span class="cm">    on a module that won't import. It's a quick check, not a full parser:</span>
+<span class="cm">    help placed before the function keyword isn't seen.</span>
+
+<span class="sd">.PARAMETER</span><span class="cm"> Path</span>
+<span class="cm">    The .psm1 file to check.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-18-Test-HelpCoverage.ps1 -Path 'C:\Program Files\WindowsPowerShell\Modules\LabTools\LabTools.psm1'</span>
+<span class="cm">    One row per function, with what's missing.</span>
+
+<span class="sd">.OUTPUTS</span>
+<span class="cm">    PSCustomObject with Function, Synopsis, Description, Examples, MissingParameters and Complete.</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$_</span> <span class="n">-PathType</span> <span class="n">Leaf</span> <span class="p">})]</span>
+    <span class="no">[string]</span><span class="nv">$Path</span>
+<span class="p">)</span>
+
+<span class="nv">$text</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Raw</span>
+
+<span class="c"># A function runs from "function Name {" to a closing brace at the start of a line.</span>
+<span class="nv">$functions</span> <span class="p">=</span> <span class="no">[regex]</span><span class="p">::</span><span class="n">Matches</span><span class="p">(</span><span class="nv">$text</span><span class="p">,</span> <span class="s1">'(?ms)^function\s+(?&lt;name&gt;[\w-]+)\s*\{(?&lt;body&gt;.*?)^\}'</span><span class="p">)</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$f</span> <span class="k">in</span> <span class="nv">$functions</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$name</span> <span class="p">=</span> <span class="nv">$f</span><span class="p">.</span><span class="n">Groups</span><span class="p">[</span><span class="s1">'name'</span><span class="p">].</span><span class="n">Value</span>
+    <span class="nv">$body</span> <span class="p">=</span> <span class="nv">$f</span><span class="p">.</span><span class="n">Groups</span><span class="p">[</span><span class="s1">'body'</span><span class="p">].</span><span class="n">Value</span>
+    <span class="nv">$help</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$body</span> <span class="o">-match</span> <span class="s1">'(?s)&lt;#(?&lt;help&gt;.*?)#&gt;'</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$Matches</span><span class="p">.</span><span class="n">help</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">''</span> <span class="p">}</span>
+
+    <span class="c"># Parameter names: every $name inside param( ... ), skipping automatic variables.</span>
+    <span class="nv">$params</span> <span class="p">=</span> <span class="p">@()</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$body</span> <span class="o">-match</span> <span class="s1">'(?s)param\s*\((?&lt;p&gt;.*?)\)\s*\r?\n'</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$params</span> <span class="p">=</span> <span class="no">[regex]</span><span class="p">::</span><span class="n">Matches</span><span class="p">(</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">p</span><span class="p">,</span> <span class="s1">'\$(?!_\b|true\b|false\b|null\b|env:)(?&lt;n&gt;\w+)'</span><span class="p">)</span> <span class="p">|</span>
+            <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Groups</span><span class="p">[</span><span class="s1">'n'</span><span class="p">].</span><span class="n">Value</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span>
+    <span class="p">}</span>
+    <span class="nv">$missing</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$p</span> <span class="k">in</span> <span class="nv">$params</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$help</span> <span class="o">-notmatch</span> <span class="s2">"(?m)^\s*\.PARAMETER\s+$p\b"</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$p</span> <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="nv">$examples</span> <span class="p">=</span> <span class="no">[regex]</span><span class="p">::</span><span class="n">Matches</span><span class="p">(</span><span class="nv">$help</span><span class="p">,</span> <span class="s1">'(?m)^\s*\.EXAMPLE'</span><span class="p">).</span><span class="n">Count</span>
+
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="k">Function</span>          <span class="p">=</span> <span class="nv">$name</span>
+        <span class="n">Synopsis</span>          <span class="p">=</span> <span class="nv">$help</span> <span class="o">-match</span> <span class="s1">'(?m)^\s*\.SYNOPSIS'</span>
+        <span class="n">Description</span>       <span class="p">=</span> <span class="nv">$help</span> <span class="o">-match</span> <span class="s1">'(?m)^\s*\.DESCRIPTION'</span>
+        <span class="n">Examples</span>          <span class="p">=</span> <span class="nv">$examples</span>
+        <span class="n">MissingParameters</span> <span class="p">=</span> <span class="nv">$missing</span> <span class="n">-join</span> <span class="s1">', '</span>
+        <span class="n">Complete</span>          <span class="p">=</span> <span class="p">(</span><span class="nv">$help</span> <span class="o">-match</span> <span class="s1">'\.SYNOPSIS'</span><span class="p">)</span> <span class="o">-and</span> <span class="p">(</span><span class="nv">$help</span> <span class="o">-match</span> <span class="s1">'\.DESCRIPTION'</span><span class="p">)</span> <span class="o">-and</span> <span class="nv">$examples</span> <span class="o">-gt</span> <span class="n">0</span> <span class="o">-and</span> <span class="o">-not</span> <span class="nv">$missing</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to check that help is complete:</p>
+<ul>
+<li><strong>Read the source text</strong>, as here: works on a file that won't import, and in Constrained Language Mode.</li>
+<li><strong>Ask <code>Get-Help</code> for its object</strong>: on your lab VM, <code>(Get-Help Restart-LabSite).Synopsis</code>, <code>.examples.example</code> and <code>.parameters.parameter</code> show what PowerShell actually parsed, including help placed before the <code>function</code> keyword. More accurate, but the module must import first.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Run the coverage check as part of review (Day 19): a module with a function that isn't <code>Complete</code> doesn't get signed. Help that's checked every release stays current; help that's written once goes stale.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-18.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first <strong>Try it</strong> blocks. Does <code>Get-Help Get-LabUptime</code> answer all seven questions from <strong>Read</strong>? Which are missing?</li>
+<li>Run <code>Get-Help Get-LabCertStatus</code>. What would a new coworker learn from it?</li>
+<li>Add the <code>about_LabTools</code> topic and read it with <code>Get-Help</code>.</li>
+<li>Run the example script against <code>LabTools.psm1</code>. How many functions are complete?</li>
+<li>Add full comment-based help to <code>Get-LabCertStatus</code> and <code>Restart-LabSite</code> in <code>LabTools.psm1</code> (with <code>Get-Content</code>, your edit, and <code>Set-Content</code>, or on your lab VM in the ISE). Run the coverage check again until both show <code>Complete</code>.</li>
+<li>Add <code>#region</code> blocks and a change history to the top of the module.</li>
+<li>On your lab VM: document every function in your own module until <code>Get-Help -Full</code> answers every question without opening the code, and the coverage check shows every function complete.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Which comment-based help keywords answer "what do I give it?" and "show me"?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>.PARAMETER</code> (one per parameter) and <code>.EXAMPLE</code>.</p>
+</details>
+</li>
+<li>
+<p>Where does an <code>about_</code> topic for a module go?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>In an <code>en-US</code> folder inside the module folder, named <code>about_&lt;ModuleName&gt;.help.txt</code>.</p>
+</details>
+</li>
+<li>
+<p>Which comment is more useful, and why: <code># Restart the pool</code> or <code># Recycle, don't stop: stopping drops in-flight requests</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The second. It explains why the code is written that way, which the code itself can't tell the reader.</p>
+</details>
+</li>
+<li>
+<p>How do you know the help is finished?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>When someone reading <code>Get-Help -Full</code> can use the function correctly without opening the code.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-18-Test-HelpCoverage.ps1" download>Download this lesson&rsquo;s example script (day-18-Test-HelpCoverage.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-17.html"><small>&larr; Previous</small>Day 17: Patterns for safe changes</a><a class="next" href="day-19.html"><small>Next &rarr;</small>Day 19: Reviewing and sharing tools</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

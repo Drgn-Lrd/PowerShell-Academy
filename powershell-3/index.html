@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PowerShell, Month 3: Expert (building in progress) · PowerShell Academy</title>
+<title>PowerShell, Month 3: Expert · PowerShell Academy</title>
 <meta name="description" content="Debugging, regex, signing, JEA and documented modules, all with what is built into Windows PowerShell 5.1.">
 <meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
 <script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -13,28 +13,137 @@
 <body>
 <header class="site-header"><div class="inner">
 <a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
-<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
 <button type="button" class="theme-toggle">Theme: Auto</button>
 </div></header>
 <main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
 <h2>Expert course</h2>
 <ol><li><a href="index.html" class="current" aria-current="page"><span class="day">&#9776;</span>Overview</a></li></ol>
-<h2>Ready now</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li></ol>
-<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-6" data-tour-at="6"><span class="day">6</span>What defenders see</a></li><li><a href="index.html#tour-7" data-tour-at="7"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="index.html#tour-8" data-tour-at="8"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="index.html#tour-9" data-tour-at="9"><span class="day">9</span>Secrets at scale</a></li><li><a href="index.html#tour-10" data-tour-at="10"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Performance</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Parallel work</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="index.html#tour-16" data-tour-at="16"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="index.html#tour-17" data-tour-at="17"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="index.html#tour-18" data-tour-at="18"><span class="day">18</span>Documenting your tools</a></li><li><a href="index.html#tour-19" data-tour-at="19"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="index.html#tour-20" data-tour-at="20"><span class="day">20</span>Capstone</a></li></ol>
-<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li></ol></details>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li><li><a href="day-06.html"><span class="day">6</span>What defenders see</a></li><li><a href="day-07.html"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="day-08.html"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="day-09.html"><span class="day">9</span>Secrets at scale</a></li><li><a href="day-10.html"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="day-11.html"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="day-12.html"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="day-13.html"><span class="day">13</span>Performance</a></li><li><a href="day-14.html"><span class="day">14</span>Parallel work</a></li><li><a href="day-15.html"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="day-16.html"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="day-17.html"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="day-18.html"><span class="day">18</span>Documenting your tools</a></li><li><a href="day-19.html"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
 <h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
 <li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
 <li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
 </details></aside>
 <article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; Expert</div>
-<h1>PowerShell, Month 3: Expert</h1>
-<p><span class="badge wip">Building in progress</span> <span class="muted">Days 1 to 5 are ready to take. The rest are planned, and you can look through them now.</span></p>
-<p><a class="btn btn-primary" href="day-01.html">Start Day 1 &rarr;</a>
-<button type="button" class="btn btn-ghost" data-tour>See what&rsquo;s planned &rsaquo;</button></p>
-<p>your scripts are well documented, signed, safe to hand to someone else, easy to debug, and built so a mistake is caught before it reaches a server.</p>
-<h2>Days</h2>
-<table class="plan-table"><thead><tr><th>Day</th><th>Lesson</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td><a href="day-01.html">Designing automation</a><br><span class="muted">idempotency (safe to run twice), pre-flight checks, dry runs, plan then apply, rollback.</span></td><td><span class="badge ok">Ready</span></td></tr><tr><td>2</td><td><a href="day-02.html">Advanced parameters</a><br><span class="muted">parameter sets, <code>[ValidateScript()]</code>, <code>[ValidateSet()]</code> and <code>[ValidatePattern()]</code>, pipeline binding by property name, argument completers so Tab offers valid values.</span></td><td><span class="badge ok">Ready</span></td></tr><tr><td>3</td><td><a href="day-03.html">Debugging</a><br><span class="muted">breakpoints in the ISE and VS Code, <code>Set-PSBreakpoint</code> on lines, variables and commands, stepping through code, <code>Write-Debug</code> and <code>$DebugPreference</code>, reading <code>$Error[0]</code> and its <code>InvocationInfo</code> and <code>ScriptStackTrace</code>.</span></td><td><span class="badge ok">Ready</span></td></tr><tr><td>4</td><td><a href="day-04.html">Proving it worked</a><br><span class="muted">verification functions that read state back after a change and return pass or fail per server; <code>Test-</code> functions; comparing before and after snapshots with <code>Compare-Object</code>; all with built-in commands.</span></td><td><span class="badge ok">Ready</span></td></tr><tr><td>5</td><td><a href="day-05.html">Script signing</a><br><span class="muted">code signing certificates, <code>Set-AuthenticodeSignature</code>, <code>Get-AuthenticodeSignature</code>, timestamping, the AllSigned execution policy, what a signature does and doesn&#x27;t prove.</span></td><td><span class="badge ok">Ready</span></td></tr><tr><td>6</td><td><a href="#tour-6" data-tour-at="6">What defenders see</a><br><span class="muted">script block logging, module logging, transcription, AMSI; writing scripts that are easy to audit.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>7</td><td><a href="#tour-7" data-tour-at="7">Constrained Language Mode and application control</a><br><span class="muted">Constrained Language Mode, AppLocker and WDAC, what breaks in your scripts and why.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>8</td><td><a href="#tour-8" data-tour-at="8">Just Enough Administration (JEA)</a><br><span class="muted">role capabilities, session configurations, letting someone run one task without full admin rights.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>9</td><td><a href="#tour-9" data-tour-at="9">Secrets at scale</a><br><span class="muted">SecretManagement vaults, keeping secrets out of logs, transcripts and error messages; what to do if a secret leaks.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>10</td><td><a href="#tour-10" data-tour-at="10">Regular expressions, deeper</a><br><span class="muted">named captures, lookaheads and lookbehinds, greedy vs lazy matching, <code>switch -Regex</code>, the <code>[regex]</code> class and its options; reading a regex someone else wrote, piece by piece.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>11</td><td><a href="#tour-11" data-tour-at="11">Regex for logs and config files</a><br><span class="muted"><code>Select-String</code> with <code>-AllMatches</code> and <code>-Context</code> across many files, parsing IIS logs and event messages into objects, multi-line matches, safely changing values in config files with <code>-replace</code> and capture groups.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>12</td><td><a href="#tour-12" data-tour-at="12">CIM and WMI in depth</a><br><span class="muted">CIM classes, WQL filters, CIM sessions (and DCOM for older machines), <code>Invoke-CimMethod</code>, finding the class you need with <code>Get-CimClass</code>.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>13</td><td><a href="#tour-13" data-tour-at="13">Performance</a><br><span class="muted"><code>Measure-Command</code>, why <code>+=</code> on arrays is slow, generic lists, filtering at the source, avoiding the pipeline in hot loops.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>14</td><td><a href="#tour-14" data-tour-at="14">Parallel work</a><br><span class="muted">background jobs, runspaces and runspace pools, throttling, collecting results and errors; how <code>ForEach-Object -Parallel</code> in PowerShell 7 compares.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>15</td><td><a href="#tour-15" data-tour-at="15">GUIs for coworkers</a><br><span class="muted">Windows Forms front ends for scripts, STA mode, keeping the window responsive, when a GUI helps people avoid mistakes and when it just hides what&#x27;s happening.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>16</td><td><a href="#tour-16" data-tour-at="16">.NET, classes and enums</a><br><span class="muted">.NET types and static methods, <code>Add-Type</code>, when to reach past cmdlets; defining your own classes and enums.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>17</td><td><a href="#tour-17" data-tour-at="17">Patterns for safe changes</a><br><span class="muted">retries with limits, timeouts, confirmation prompts for risky steps, maintenance-window checks, automatic rollback, writing to the Windows event log.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>18</td><td><a href="#tour-18" data-tour-at="18">Documenting your tools</a><br><span class="muted">comment-based help for every function in a module (<code>.SYNOPSIS</code>, <code>.DESCRIPTION</code>, <code>.PARAMETER</code>, <code>.EXAMPLE</code>, <code>.INPUTS</code>, <code>.OUTPUTS</code>, <code>.NOTES</code>, <code>.LINK</code>); <code>about_</code> help topics for a module; <code>#region</code> blocks; a change history in the header; comments that explain why; checking it all with <code>Get-Help</code>.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>19</td><td><a href="#tour-19" data-tour-at="19">Reviewing and sharing tools</a><br><span class="muted">a review checklist for bugs, safety and security; reading code written in unfamiliar styles; reviewing AI-written code; module versioning and an internal module repository on a file share.</span></td><td><span class="badge wip">Planned</span></td></tr><tr><td>20</td><td><a href="#tour-20" data-tour-at="20">Capstone</a><br><span class="muted"></span></td><td><span class="badge wip">Planned</span></td></tr></tbody></table>
-<script type="application/json" id="plan-tour">{"course": "PowerShell, Month 3: Expert", "unit": "Day", "intro": "your scripts are well documented, signed, safe to hand to someone else, easy to debug, and built so a mistake is caught before it reaches a server.", "items": [{"num": 1, "title": "Designing automation", "covers": "idempotency (safe to run twice), pre-flight checks, dry runs, plan then apply, rollback.", "labKind": "Lab", "lab": "redesign your Month 2 config-change script on paper with every check it should make.", "href": "day-01.html"}, {"num": 2, "title": "Advanced parameters", "covers": "parameter sets, <code>[ValidateScript()]<\/code>, <code>[ValidateSet()]<\/code> and <code>[ValidatePattern()]<\/code>, pipeline binding by property name, argument completers so Tab offers valid values.", "labKind": "Lab", "lab": "give one of your Month 2 functions two parameter sets and Tab-completable server names.", "href": "day-02.html"}, {"num": 3, "title": "Debugging", "covers": "breakpoints in the ISE and VS Code, <code>Set-PSBreakpoint<\/code> on lines, variables and commands, stepping through code, <code>Write-Debug<\/code> and <code>$DebugPreference<\/code>, reading <code>$Error[0]<\/code> and its <code>InvocationInfo<\/code> and <code>ScriptStackTrace<\/code>.", "labKind": "Lab", "lab": "find and fix three planted bugs in a sample script using only the debugger.", "href": "day-03.html"}, {"num": 4, "title": "Proving it worked", "covers": "verification functions that read state back after a change and return pass or fail per server; <code>Test-<\/code> functions; comparing before and after snapshots with <code>Compare-Object<\/code>; all with built-in commands.", "labKind": "Lab", "lab": "write a verification function that proves a setting is in place on every named server, and run it before and after a change.", "href": "day-04.html"}, {"num": 5, "title": "Script signing", "covers": "code signing certificates, <code>Set-AuthenticodeSignature<\/code>, <code>Get-AuthenticodeSignature<\/code>, timestamping, the AllSigned execution policy, what a signature does and doesn&#x27;t prove.", "labKind": "Lab", "lab": "sign your module and see what happens when one character changes.", "href": "day-05.html"}, {"num": 6, "title": "What defenders see", "covers": "script block logging, module logging, transcription, AMSI; writing scripts that are easy to audit.", "labKind": "Lab", "lab": "turn on logging in the lab, run your module, and read the event log entries it created.", "href": null}, {"num": 7, "title": "Constrained Language Mode and application control", "covers": "Constrained Language Mode, AppLocker and WDAC, what breaks in your scripts and why.", "labKind": "Lab", "lab": "run your module under Constrained Language Mode and fix what fails.", "href": null}, {"num": 8, "title": "Just Enough Administration (JEA)", "covers": "role capabilities, session configurations, letting someone run one task without full admin rights.", "labKind": "Lab", "lab": "build a JEA endpoint that only lets a user run the certificate check and restart IIS.", "href": null}, {"num": 9, "title": "Secrets at scale", "covers": "SecretManagement vaults, keeping secrets out of logs, transcripts and error messages; what to do if a secret leaks.", "labKind": "Lab", "lab": "find a planted password in a script and its transcript, and move it into a vault.", "href": null}, {"num": 10, "title": "Regular expressions, deeper", "covers": "named captures, lookaheads and lookbehinds, greedy vs lazy matching, <code>switch -Regex<\/code>, the <code>[regex]<\/code> class and its options; reading a regex someone else wrote, piece by piece.", "labKind": "Lab", "lab": "rewrite three string-method scripts with regex, and three regex scripts with string methods, and decide which version of each is clearer.", "href": null}, {"num": 11, "title": "Regex for logs and config files", "covers": "<code>Select-String<\/code> with <code>-AllMatches<\/code> and <code>-Context<\/code> across many files, parsing IIS logs and event messages into objects, multi-line matches, safely changing values in config files with <code>-replace<\/code> and capture groups.", "labKind": "Lab", "lab": "turn a folder of sample IIS logs into a report of the top errors by URL, once with regex and once with string splitting.", "href": null}, {"num": 12, "title": "CIM and WMI in depth", "covers": "CIM classes, WQL filters, CIM sessions (and DCOM for older machines), <code>Invoke-CimMethod<\/code>, finding the class you need with <code>Get-CimClass<\/code>.", "labKind": "Lab", "lab": "collect hardware, disk and service details from every named server over one set of CIM sessions.", "href": null}, {"num": 13, "title": "Performance", "covers": "<code>Measure-Command<\/code>, why <code>+=<\/code> on arrays is slow, generic lists, filtering at the source, avoiding the pipeline in hot loops.", "labKind": "Lab", "lab": "speed up a slow sample script and measure the difference.", "href": null}, {"num": 14, "title": "Parallel work", "covers": "background jobs, runspaces and runspace pools, throttling, collecting results and errors; how <code>ForEach-Object -Parallel<\/code> in PowerShell 7 compares.", "labKind": "Lab", "lab": "run a health check across the server list in parallel and compare times.", "href": null}, {"num": 15, "title": "GUIs for coworkers", "covers": "Windows Forms front ends for scripts, STA mode, keeping the window responsive, when a GUI helps people avoid mistakes and when it just hides what&#x27;s happening.", "labKind": "Lab", "lab": "put a window in front of one of your scripts so people pick from a list instead of typing values.", "href": null}, {"num": 16, "title": ".NET, classes and enums", "covers": ".NET types and static methods, <code>Add-Type<\/code>, when to reach past cmdlets; defining your own classes and enums.", "labKind": "Lab", "lab": "check a remote site&#x27;s TLS certificate using .NET classes, and model the result as a class.", "href": null}, {"num": 17, "title": "Patterns for safe changes", "covers": "retries with limits, timeouts, confirmation prompts for risky steps, maintenance-window checks, automatic rollback, writing to the Windows event log.", "labKind": "Lab", "lab": "add retry and rollback to your config-change script and break it on purpose to prove rollback works.", "href": null}, {"num": 18, "title": "Documenting your tools", "covers": "comment-based help for every function in a module (<code>.SYNOPSIS<\/code>, <code>.DESCRIPTION<\/code>, <code>.PARAMETER<\/code>, <code>.EXAMPLE<\/code>, <code>.INPUTS<\/code>, <code>.OUTPUTS<\/code>, <code>.NOTES<\/code>, <code>.LINK<\/code>); <code>about_<\/code> help topics for a module; <code>#region<\/code> blocks; a change history in the header; comments that explain why; checking it all with <code>Get-Help<\/code>.", "labKind": "Lab", "lab": "document every function in your module until <code>Get-Help<\/code> answers every question a new coworker would ask.", "href": null}, {"num": 19, "title": "Reviewing and sharing tools", "covers": "a review checklist for bugs, safety and security; reading code written in unfamiliar styles; reviewing AI-written code; module versioning and an internal module repository on a file share.", "labKind": "Lab", "lab": "review a classmate&#x27;s module with the checklist, then publish yours to a lab file-share repository and install it on another machine.", "href": null}, {"num": 20, "title": "Capstone", "covers": "", "labKind": "", "lab": "", "href": null}]}</script></article></main>
+<h1 id="powershell-month-3-expert">PowerShell, Month 3: Expert</h1>
+<p><a class="btn btn-primary" href="day-01.html">Start Day 1 &rarr;</a> <a class="btn btn-ghost" href="../labs/setup.html">Set up your lab first</a></p>
+<p>Twenty lessons, one per workday, each about 20 to 25 minutes of reading and 30 to 40 minutes of lab.</p>
+<p><strong>By the end of the month</strong> you design changes that are safe to run on every server, prove they worked, and roll back on their own when they don't. You know what defenders see when your scripts run, you can hand a task to people without admin rights through JEA, and you share signed, documented modules through the team's own repository.</p>
+<p><strong>Before Day 1:</strong> finish the Intermediate course, or be comfortable with everything in its capstone. You'll use the module you built in Month 2 in several labs.</p>
+<h2 id="what-this-course-is-about">What this course is about</h2>
+<p>Month 2 was about writing tools other people can run. Month 3 is about tools the whole team can <strong>trust</strong>: on many servers, under the security controls of a locked-down network, and a year from now when you're not there to explain them. Everything uses what's built into Windows PowerShell 5.1, so it works on the servers you already have.</p>
+<p>A few labs open windows, compile code or use the network in ways the practice console can't. Those steps say so, and you do them on your lab VM.</p>
+<h2 id="boxes-youll-see-on-the-pages">Boxes you'll see on the pages</h2>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Where a job you'd do by hand can be scripted, and why that's worth it.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Genuinely different tools or approaches that get the same result, and when to pick each one.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>Aliases and short forms you'll meet when reading other people's scripts. Write in one clear style; recognize the others.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>What to watch for so the work stays safe.</p>
+</div>
+<h2 id="lessons">Lessons</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="day-01.html">Designing automation</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="day-02.html">Advanced parameters</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="day-03.html">Debugging</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="day-04.html">Proving it worked</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="day-05.html">Script signing</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="day-06.html">What defenders see</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="day-07.html">Constrained Language Mode and application control</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="day-08.html">Just Enough Administration (JEA)</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="day-09.html">Secrets at scale</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="day-10.html">Regular expressions, deeper</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="day-11.html">Regex for logs and config files</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="day-12.html">CIM and WMI in depth</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="day-13.html">Performance</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="day-14.html">Parallel work</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="day-15.html">GUIs for coworkers</a></td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="day-16.html">.NET, classes and enums</a></td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="day-17.html">Patterns for safe changes</a></td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="day-18.html">Documenting your tools</a></td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="day-19.html">Reviewing and sharing tools</a></td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="day-20.html">Capstone</a></td>
+</tr>
+</tbody>
+</table></article></main>
 <footer class="site-footer"><div class="inner">
 Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
 </div></footer>

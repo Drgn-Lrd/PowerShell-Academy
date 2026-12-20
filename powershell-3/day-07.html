@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 7: Constrained Language Mode and application control · PowerShell Academy</title>
+<meta name="description" content="Day 7: Constrained Language Mode and application control">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-07.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li><li><a href="day-06.html"><span class="day">6</span>What defenders see</a></li><li><a href="day-07.html" class="current" aria-current="page"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="day-08.html"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="day-09.html"><span class="day">9</span>Secrets at scale</a></li><li><a href="day-10.html"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="day-11.html"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="day-12.html"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="day-13.html"><span class="day">13</span>Performance</a></li><li><a href="day-14.html"><span class="day">14</span>Parallel work</a></li><li><a href="day-15.html"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="day-16.html"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="day-17.html"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="day-18.html"><span class="day">18</span>Documenting your tools</a></li><li><a href="day-19.html"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 7</div>
+<h1 id="day-7-constrained-language-mode-and-application-control">Day 7: Constrained Language Mode and application control</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-07.html">Start the Day 7 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> know what Constrained Language Mode blocks, why servers locked down with AppLocker or WDAC run your scripts in it, and how to write modules that still work there.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="application-control">Application control</h3>
+<p>On a locked-down server, not every program is allowed to run. <strong>Application control</strong> decides which ones are. Windows has two kinds:</p>
+<ul>
+<li><strong>AppLocker</strong>: rules by publisher, path or file hash, set by Group Policy. Older and simpler.</li>
+<li><strong>WDAC</strong> (Windows Defender Application Control, now also called <strong>App Control for Business</strong>): rules enforced by the operating system itself, harder to get around. Microsoft's recommended choice for new deployments.</li>
+</ul>
+<p>Both can name which scripts are trusted, usually by signature (Day 5) or by path.</p>
+<h3 id="what-happens-to-powershell">What happens to PowerShell</h3>
+<p>When application control is enforcing, PowerShell checks each script:</p>
+<ul>
+<li>A script the policy <strong>trusts</strong> runs in <strong>FullLanguage</strong> mode, as normal.</li>
+<li>Anything else, including what you type at the console, runs in <strong>Constrained Language Mode</strong> (CLM).</li>
+</ul>
+<p>CLM keeps PowerShell useful for administration but takes away the parts attackers need to reach deep into Windows:</p>
+<table>
+<thead>
+<tr>
+<th>Blocked in CLM</th>
+<th>Still works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>calling methods on most .NET types: <code>[System.IO.File]::ReadAllText()</code></td>
+<td>cmdlets: <code>Get-Content</code>, <code>Get-ChildItem</code>, <code>Restart-Service</code></td>
+</tr>
+<tr>
+<td><code>New-Object</code> for .NET and COM types: <code>New-Object Net.WebClient</code></td>
+<td>core types: strings, numbers, dates, <code>[math]</code>, <code>[regex]</code>, hashtables, arrays</td>
+</tr>
+<tr>
+<td><code>Add-Type</code>, so no compiling C#</td>
+<td><code>[pscustomobject]</code>, functions, modules, <code>if</code>, <code>foreach</code>, pipelines</td>
+</tr>
+<tr>
+<td>setting properties on non-core objects</td>
+<td><code>Invoke-RestMethod</code>, <code>ConvertFrom-Json</code>, <code>Select-String</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="checking-the-mode">Checking the mode</h3>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$ExecutionContext</span><span class="p">.</span><span class="n">SessionState</span><span class="p">.</span><span class="n">LanguageMode</span>
+</code></pre></div>
+<p><code>FullLanguage</code> is normal. <code>ConstrainedLanguage</code> means CLM. You'll also see <code>RestrictedLanguage</code> and <code>NoLanguage</code>, used by JEA endpoints (Day 8).</p>
+<p>You can switch yourself into CLM to test, but you can't switch back: going back to <code>FullLanguage</code> would defeat the point. Close the window, or in the practice console press <strong>Reset Lab</strong>.</p>
+<h3 id="writing-scripts-that-survive-clm">Writing scripts that survive CLM</h3>
+<p>The fix is nearly always the same: <strong>use the cmdlet instead of the .NET call.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Instead of</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[System.IO.File]::ReadAllText($p)</code></td>
+<td><code>Get-Content -Path $p -Raw</code></td>
+</tr>
+<tr>
+<td><code>[System.IO.File]::WriteAllText($p, $t)</code></td>
+<td><code>Set-Content -Path $p -Value $t</code></td>
+</tr>
+<tr>
+<td><code>(New-Object Net.WebClient).DownloadString($u)</code></td>
+<td><code>Invoke-RestMethod -Uri $u</code></td>
+</tr>
+<tr>
+<td><code>Add-Type</code> with C#</td>
+<td>a cmdlet, or a signed module the policy trusts</td>
+</tr>
+</tbody>
+</table>
+<p>The .NET calls are often faster, which is why people use them (Day 13). If you need one, the right answer is to sign the module so the policy trusts it, not to look for a way around CLM.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>CLM is a security boundary set by the security team. Never try to get around it: no <code>-Version 2</code> (PowerShell 2 has no CLM and should be removed from servers), no copying <code>powershell.exe</code>, no tricks from the internet. If a script you need is blocked, the fix is to get it reviewed and signed so the policy trusts it.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>You'll see the mode checked as <code>$ExecutionContext.SessionState.LanguageMode</code>, <code>$ExecutionContext.SessionState.LanguageMode -eq 'ConstrainedLanguage'</code>, or by reading <code>$Host.Runspace.LanguageMode</code> in some older scripts. Same setting, read from different places.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The practice console has a module called <strong>LabTools</strong> in <code>C:\Program Files\WindowsPowerShell\Modules</code>. It works in FullLanguage. Load it and try its functions:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Import-Module</span> <span class="n">LabTools</span>
+<span class="nb">Get-Command</span> <span class="n">-Module</span> <span class="n">LabTools</span>
+<span class="nb">Get-LabFileText</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">appsettings</span><span class="p">.</span><span class="n">json</span>
+<span class="nb">New-LabReportName</span>
+</code></pre></div>
+<p>Now drop into Constrained Language Mode, the way a locked-down server would run it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$ExecutionContext</span><span class="p">.</span><span class="n">SessionState</span><span class="p">.</span><span class="n">LanguageMode</span> <span class="p">=</span> <span class="s1">'ConstrainedLanguage'</span>
+<span class="nv">$ExecutionContext</span><span class="p">.</span><span class="n">SessionState</span><span class="p">.</span><span class="n">LanguageMode</span>
+</code></pre></div>
+<p>Try the functions again. Which fail?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-LabFileText</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">appsettings</span><span class="p">.</span><span class="n">json</span>
+<span class="nb">Send-LabAlert</span> <span class="n">-Message</span> <span class="s1">'Test alert'</span>
+<span class="nb">Get-LabCertStatus</span>
+<span class="nb">New-LabReportName</span>
+</code></pre></div>
+<p>Look at why:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="s1">'C:\Program Files\WindowsPowerShell\Modules\LabTools\LabTools.psm1'</span>
+</code></pre></div>
+<p>Try to switch back. (Then press <strong>Reset Lab</strong> to get FullLanguage back.)</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$ExecutionContext</span><span class="p">.</span><span class="n">SessionState</span><span class="p">.</span><span class="n">LanguageMode</span> <span class="p">=</span> <span class="s1">'FullLanguage'</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Scans PowerShell files for calls that fail under Constrained Language</span>
+<span class="cm">    Mode, and suggests the cmdlet to use instead.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Reads each .ps1 and .psm1 file under -Path and reports every line that</span>
+<span class="cm">    calls a .NET method on a non-core type, uses New-Object for a .NET or COM</span>
+<span class="cm">    type, or uses Add-Type. It's a quick check, not a full parser, so read</span>
+<span class="cm">    each hit before changing anything.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-07-Find-ClmProblem.ps1 -Path 'C:\Program Files\WindowsPowerShell\Modules\LabTools'</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$_</span> <span class="p">})]</span>
+    <span class="no">[string]</span><span class="nv">$Path</span>
+<span class="p">)</span>
+
+<span class="nv">$checks</span> <span class="p">=</span> <span class="p">@(</span>
+    <span class="p">@{</span> <span class="n">Pattern</span> <span class="p">=</span> <span class="s1">'\[System\.IO\.File\]::ReadAll'</span><span class="p">;</span> <span class="n">Fix</span> <span class="p">=</span> <span class="s1">'Get-Content -Raw'</span> <span class="p">}</span>
+    <span class="p">@{</span> <span class="n">Pattern</span> <span class="p">=</span> <span class="s1">'\[System\.IO\.File\]::Write'</span><span class="p">;</span>   <span class="n">Fix</span> <span class="p">=</span> <span class="s1">'Set-Content'</span> <span class="p">}</span>
+    <span class="p">@{</span> <span class="n">Pattern</span> <span class="p">=</span> <span class="s1">'Net\.WebClient'</span><span class="p">;</span>                <span class="n">Fix</span> <span class="p">=</span> <span class="s1">'Invoke-RestMethod or Invoke-WebRequest'</span> <span class="p">}</span>
+    <span class="p">@{</span> <span class="n">Pattern</span> <span class="p">=</span> <span class="s1">'New-Object\s+-ComObject'</span><span class="p">;</span>       <span class="n">Fix</span> <span class="p">=</span> <span class="s1">'a cmdlet, or a signed module'</span> <span class="p">}</span>
+    <span class="p">@{</span> <span class="n">Pattern</span> <span class="p">=</span> <span class="s1">'Add-Type'</span><span class="p">;</span>                      <span class="n">Fix</span> <span class="p">=</span> <span class="s1">'a cmdlet, or a signed module'</span> <span class="p">}</span>
+<span class="p">)</span>
+
+<span class="nv">$files</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Recurse</span> <span class="n">-Include</span> <span class="p">*.</span><span class="n">ps1</span><span class="p">,</span> <span class="p">*.</span><span class="n">psm1</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$file</span> <span class="k">in</span> <span class="nv">$files</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$check</span> <span class="k">in</span> <span class="nv">$checks</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">Select-String</span> <span class="n">-Path</span> <span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span> <span class="n">-Pattern</span> <span class="nv">$check</span><span class="p">.</span><span class="n">Pattern</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span>
+                <span class="n">File</span> <span class="p">=</span> <span class="nv">$file</span><span class="p">.</span><span class="n">Name</span>
+                <span class="n">Line</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LineNumber</span>
+                <span class="n">Code</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Line</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span>
+                <span class="n">Fix</span>  <span class="p">=</span> <span class="nv">$check</span><span class="p">.</span><span class="n">Fix</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to find what breaks under CLM:</p>
+<ul>
+<li><strong>Read the code</strong>, as the example script does: quick, and finds problems in code paths you didn't run.</li>
+<li><strong>Run it in CLM</strong> and see what fails, as in Try it: proves what really breaks, but only for the code you actually ran.</li>
+</ul>
+<p>Use both: scan first, then run the module in CLM on a test VM.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Add the scan to your review checklist (Day 19). A module that passes it today keeps working the day the security team turns on WDAC, instead of failing on every server at once.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-07.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Load LabTools and run all four functions in FullLanguage.</li>
+<li>Switch to CLM. Which functions fail, and what does each error say?</li>
+<li>Read <code>LabTools.psm1</code>. Which line in each failing function is the problem?</li>
+<li>Run the example script against the LabTools folder. Does it find the same lines?</li>
+<li>Press <strong>Reset Lab</strong>. Write CLM-safe versions of <code>Get-LabFileText</code> and <code>Send-LabAlert</code> using the cmdlets from the table, switch to CLM, and run them. (For <code>Send-LabAlert</code>, <code>Invoke-RestMethod -Uri ... -Method Post -Body $Message</code> is the cmdlet. The lab monitoring address doesn't exist, so expect a connection error, not a language mode error.)</li>
+<li>On your lab VM: run your Month 2 module in a CLM window (<code>$ExecutionContext.SessionState.LanguageMode = 'ConstrainedLanguage'</code>) and fix what fails.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>When does PowerShell run a script in Constrained Language Mode?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>When application control (AppLocker or WDAC) is enforcing and the script isn't trusted by the policy. Interactive commands run in CLM too.</p>
+</details>
+</li>
+<li>
+<p>Why does <code>[System.IO.File]::ReadAllText()</code> fail in CLM when <code>Get-Content -Raw</code> works?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>CLM blocks method calls on most .NET types, but cmdlets are allowed.</p>
+</details>
+</li>
+<li>
+<p>You switched to CLM to test. How do you get back to FullLanguage?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Start a new PowerShell window. You can't switch back from inside a CLM session.</p>
+</details>
+</li>
+<li>
+<p>A needed script is blocked by CLM and can't be rewritten with cmdlets. What's the right fix?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Get it reviewed and signed so the application control policy trusts it and it runs in FullLanguage.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-07-Find-ClmProblem.ps1" download>Download this lesson&rsquo;s example script (day-07-Find-ClmProblem.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-06.html"><small>&larr; Previous</small>Day 6: What defenders see</a><a class="next" href="day-08.html"><small>Next &rarr;</small>Day 8: Just Enough Administration (JEA)</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

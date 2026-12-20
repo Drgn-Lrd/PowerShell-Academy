@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 20: Capstone · PowerShell Academy</title>
+<meta name="description" content="Day 20: Capstone">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-20.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li><li><a href="day-06.html"><span class="day">6</span>What defenders see</a></li><li><a href="day-07.html"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="day-08.html"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="day-09.html"><span class="day">9</span>Secrets at scale</a></li><li><a href="day-10.html"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="day-11.html"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="day-12.html"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="day-13.html"><span class="day">13</span>Performance</a></li><li><a href="day-14.html"><span class="day">14</span>Parallel work</a></li><li><a href="day-15.html"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="day-16.html"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="day-17.html"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="day-18.html"><span class="day">18</span>Documenting your tools</a></li><li><a href="day-19.html"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="day-20.html" class="current" aria-current="page"><span class="day">20</span>Capstone</a></li></ol>
+
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 20</div>
+<h1 id="day-20-capstone">Day 20: Capstone</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-20.html">Start the Day 20 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> turn a repetitive task from your own job into a module the team can trust: signed, fully documented, with a dry run, logging, verification, rollback, a per-server report, and a JEA endpoint so people without admin rights can use the safe part.</p>
+<p><strong>Time:</strong> the full lunch hour, and more. This is the month's project: take a week of lunches if you need them.</p>
+<h2 id="the-job">The job</h2>
+<p>Pick a task you or your team do by hand, on several servers, more than once a month. Good candidates are the ones that are boring, easy to get slightly wrong, and need proving afterwards. For example:</p>
+<ul>
+<li>turning an application's log level up for troubleshooting and back down afterwards, on exact servers;</li>
+<li>recycling application pools and checking the site answers afterwards;</li>
+<li>clearing old log files with a retention rule, and reporting what was removed;</li>
+<li>checking and fixing a setting that keeps drifting, like a service's start mode.</li>
+</ul>
+<p>Choose something small enough to finish. A tool that does one job completely is worth more than one that does five jobs halfway.</p>
+<p>If nothing from your own work fits yet, use the reference task below: <strong>change the application log level on named servers, safely</strong>.</p>
+<h2 id="requirements">Requirements</h2>
+<p>Your module must:</p>
+<ol>
+<li><strong>Be a module</strong>: a <code>.psm1</code> with a manifest (<code>.psd1</code>) that has a version, author, description and an explicit <code>FunctionsToExport</code> list.</li>
+<li>Have a <strong>read</strong> function (Get-) and a <strong>change</strong> function (Set-, Restart-, Clear-...), each taking exact server names with <code>-ComputerName</code>.</li>
+<li>Support <strong><code>-WhatIf</code></strong> on every change, with <code>ConfirmImpact</code> set to match the risk (Day 17).</li>
+<li><strong>Check before acting</strong>: reachable, the file or service exists, the value isn't already right (idempotent, Day 1).</li>
+<li><strong>Back up</strong> before changing, <strong>verify</strong> by reading the real state back afterwards (Day 4), and <strong>roll back automatically</strong> if verification fails, then verify the rollback (Day 17).</li>
+<li>Give <strong>one result row per server</strong>, including servers that couldn't be reached, and never stop the whole run because one server failed.</li>
+<li><strong>Log</strong> to the event log with documented event IDs (Day 17), and never write a secret anywhere (Day 9).</li>
+<li>Have <strong>complete comment-based help</strong> for every function, an <strong>about_ topic</strong>, and pass the Day 18 coverage check.</li>
+<li><strong>Pass the Day 19 review</strong> script and the full checklist, reviewed by someone else.</li>
+<li>Run under <strong>Constrained Language Mode</strong>, or be <strong>signed</strong> (Day 5), and preferably both.</li>
+<li>Have a <strong>JEA endpoint</strong> (Day 8) that lets a non-admin group run the read function and, if it's safe, the change function with limited values.</li>
+<li>Be <strong>published</strong> to the team's file-share repository (Day 19) at version 1.0.0.</li>
+</ol>
+<p>Try it yourself first. The reference solution below covers requirements 2 to 7 for the log level task; the lab walks through the rest.</p>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Picture the manual version: sign in to each server, find the config file, take a copy, change one value by hand, restart the pool, check the site, remember to change it back on Friday, and write it all into the ticket. The module does each server the same way every time, proves the result, puts it back if it goes wrong, and leaves an event behind that says so.</p>
+</div>
+<h2 id="reference-solution">Reference solution</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    LabLogLevel: read and change the LabApp log level on named servers, with</span>
+<span class="cm">    a dry run, backup, verification, automatic rollback and event log entries.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Dot-source this file to try the functions, or save it as</span>
+<span class="cm">    LabLogLevel\LabLogLevel.psm1 in a module folder.</span>
+
+<span class="cm">    Event IDs (source LabTools, Application log):</span>
+<span class="cm">      1100 change started   1101 change verified</span>
+<span class="cm">      1102 rolled back      1103 rollback FAILED - needs a person</span>
+
+<span class="cm">    Change history:</span>
+<span class="cm">      1.0.0  2026-12-20  First version.</span>
+<span class="cm">#&gt;</span>
+
+<span class="c">#region Read</span>
+<span class="k">function</span> <span class="nb">Get-LabLogLevel</span> <span class="p">{</span>
+    <span class="cm">&lt;#</span>
+<span class="cm">    </span><span class="sd">.SYNOPSIS</span>
+<span class="cm">        Shows the LabApp default log level on each named server.</span>
+<span class="cm">    </span><span class="sd">.DESCRIPTION</span>
+<span class="cm">        Reads Logging.LogLevel.Default from appsettings.json. Read-only.</span>
+<span class="cm">        Servers that can't be reached get a row with Reached set to False.</span>
+<span class="cm">    </span><span class="sd">.PARAMETER</span><span class="cm"> ComputerName</span>
+<span class="cm">        The servers to check, by exact name.</span>
+<span class="cm">    </span><span class="sd">.PARAMETER</span><span class="cm"> ConfigPath</span>
+<span class="cm">        Where appsettings.json is on each server.</span>
+<span class="cm">    </span><span class="sd">.EXAMPLE</span>
+<span class="cm">        Get-LabLogLevel -ComputerName LAB-WEB01, LAB-WEB02</span>
+<span class="cm">        The log level on both web servers.</span>
+<span class="cm">    </span><span class="sd">.OUTPUTS</span>
+<span class="cm">        PSCustomObject with Server, Reached, Level and Detail.</span>
+<span class="cm">    </span><span class="sd">.LINK</span>
+<span class="cm">        Set-LabLogLevel</span>
+<span class="cm">    #&gt;</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string[]]</span><span class="nv">$ComputerName</span><span class="p">,</span>
+        <span class="no">[string]</span><span class="nv">$ConfigPath</span> <span class="p">=</span> <span class="s1">'C:\Lab\Config\appsettings.json'</span>
+    <span class="p">)</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$name</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">try</span> <span class="p">{</span>
+            <span class="nv">$level</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$name</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+                <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$using</span><span class="p">:</span><span class="n">ConfigPath</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span><span class="p">).</span><span class="n">Logging</span><span class="p">.</span><span class="n">LogLevel</span><span class="p">.</span><span class="k">Default</span>
+            <span class="p">}</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$name</span><span class="p">;</span> <span class="n">Reached</span> <span class="p">=</span> <span class="nv">$true</span><span class="p">;</span> <span class="n">Level</span> <span class="p">=</span> <span class="s2">"$level"</span><span class="p">;</span> <span class="n">Detail</span> <span class="p">=</span> <span class="s1">''</span> <span class="p">}</span>
+        <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$name</span><span class="p">;</span> <span class="n">Reached</span> <span class="p">=</span> <span class="nv">$false</span><span class="p">;</span> <span class="n">Level</span> <span class="p">=</span> <span class="s1">''</span><span class="p">;</span> <span class="n">Detail</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span> <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="c">#endregion</span>
+
+<span class="c">#region Change</span>
+<span class="k">function</span> <span class="nb">Set-LabLogLevel</span> <span class="p">{</span>
+    <span class="cm">&lt;#</span>
+<span class="cm">    </span><span class="sd">.SYNOPSIS</span>
+<span class="cm">        Changes the LabApp default log level on each named server, safely.</span>
+<span class="cm">    </span><span class="sd">.DESCRIPTION</span>
+<span class="cm">        For each server: checks the file, skips it if the level is already</span>
+<span class="cm">        right, backs the file up, changes the level, recycles LabAppPool,</span>
+<span class="cm">        reads the level back, and restores the backup if anything fails.</span>
+<span class="cm">        Writes events 1100-1103 (source LabTools). Never stops the whole run</span>
+<span class="cm">        because one server failed.</span>
+<span class="cm">    </span><span class="sd">.PARAMETER</span><span class="cm"> ComputerName</span>
+<span class="cm">        The servers to change, by exact name.</span>
+<span class="cm">    </span><span class="sd">.PARAMETER</span><span class="cm"> Level</span>
+<span class="cm">        The new default log level. Debug is for troubleshooting only:</span>
+<span class="cm">        set it back to Warning when you're done.</span>
+<span class="cm">    </span><span class="sd">.PARAMETER</span><span class="cm"> ConfigPath</span>
+<span class="cm">        Where appsettings.json is on each server.</span>
+<span class="cm">    </span><span class="sd">.EXAMPLE</span>
+<span class="cm">        Set-LabLogLevel -ComputerName LAB-WEB01, LAB-WEB02 -Level Debug -WhatIf</span>
+<span class="cm">        Shows what would change, and changes nothing.</span>
+<span class="cm">    </span><span class="sd">.EXAMPLE</span>
+<span class="cm">        Set-LabLogLevel -ComputerName LAB-WEB01 -Level Warning</span>
+<span class="cm">        Puts LAB-WEB01 back to the normal level after troubleshooting.</span>
+<span class="cm">    </span><span class="sd">.OUTPUTS</span>
+<span class="cm">        PSCustomObject with Server, Old, New and Result, one per server.</span>
+<span class="cm">    </span><span class="sd">.LINK</span>
+<span class="cm">        Get-LabLogLevel</span>
+<span class="cm">    #&gt;</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">,</span> <span class="n">ConfirmImpact</span> <span class="p">=</span> <span class="s1">'Medium'</span><span class="p">)]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string[]]</span><span class="nv">$ComputerName</span><span class="p">,</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)][</span><span class="k">ValidateSet</span><span class="p">(</span><span class="s1">'Debug'</span><span class="p">,</span> <span class="s1">'Information'</span><span class="p">,</span> <span class="s1">'Warning'</span><span class="p">,</span> <span class="s1">'Error'</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Level</span><span class="p">,</span>
+        <span class="no">[string]</span><span class="nv">$ConfigPath</span> <span class="p">=</span> <span class="s1">'C:\Lab\Config\appsettings.json'</span>
+    <span class="p">)</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$name</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$row</span> <span class="p">=</span> <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$name</span><span class="p">;</span> <span class="n">Old</span> <span class="p">=</span> <span class="s1">''</span><span class="p">;</span> <span class="n">New</span> <span class="p">=</span> <span class="nv">$Level</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="s1">''</span> <span class="p">}</span>
+        <span class="k">try</span> <span class="p">{</span>
+            <span class="nv">$old</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-LabLogLevel</span> <span class="n">-ComputerName</span> <span class="nv">$name</span> <span class="n">-ConfigPath</span> <span class="nv">$ConfigPath</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$old</span><span class="p">.</span><span class="n">Reached</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$row</span><span class="p">.</span><span class="n">Result</span> <span class="p">=</span> <span class="s2">"Not reached: </span><span class="p">$(</span><span class="nv">$old</span><span class="p">.</span><span class="n">Detail</span><span class="p">)</span><span class="s2">"</span><span class="p">;</span> <span class="nv">$row</span><span class="p">;</span> <span class="k">continue</span> <span class="p">}</span>
+            <span class="nv">$row</span><span class="p">.</span><span class="n">Old</span> <span class="p">=</span> <span class="nv">$old</span><span class="p">.</span><span class="n">Level</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$old</span><span class="p">.</span><span class="n">Level</span> <span class="o">-eq</span> <span class="nv">$Level</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$row</span><span class="p">.</span><span class="n">Result</span> <span class="p">=</span> <span class="s1">'No change needed'</span><span class="p">;</span> <span class="nv">$row</span><span class="p">;</span> <span class="k">continue</span> <span class="p">}</span>
+            <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="s2">"$name $ConfigPath"</span><span class="p">,</span> <span class="s2">"Set log level from </span><span class="p">$(</span><span class="nv">$old</span><span class="p">.</span><span class="n">Level</span><span class="p">)</span><span class="s2"> to $Level"</span><span class="p">))</span> <span class="p">{</span> <span class="nv">$row</span><span class="p">.</span><span class="n">Result</span> <span class="p">=</span> <span class="s1">'Preview only'</span><span class="p">;</span> <span class="nv">$row</span><span class="p">;</span> <span class="k">continue</span> <span class="p">}</span>
+
+            <span class="nv">$row</span><span class="p">.</span><span class="n">Result</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$name</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
+                <span class="nv">$path</span> <span class="p">=</span> <span class="nv">$using</span><span class="p">:</span><span class="n">ConfigPath</span><span class="p">;</span> <span class="nv">$new</span> <span class="p">=</span> <span class="nv">$using</span><span class="p">:</span><span class="n">Level</span>
+                <span class="k">function</span> <span class="nb">Write-Change</span><span class="p">(</span><span class="no">[int]</span><span class="nv">$Id</span><span class="p">,</span> <span class="no">[string]</span><span class="nv">$Type</span><span class="p">,</span> <span class="no">[string]</span><span class="nv">$Msg</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="k">try</span> <span class="p">{</span> <span class="nb">Write-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">LabTools</span> <span class="n">-EventId</span> <span class="nv">$Id</span> <span class="n">-EntryType</span> <span class="nv">$Type</span> <span class="n">-Message</span> <span class="nv">$Msg</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span> <span class="p">}</span>
+                <span class="p">}</span>
+                <span class="nv">$backup</span> <span class="p">=</span> <span class="s2">"$path.</span><span class="p">$((</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'yyyyMMdd-HHmmss'</span><span class="p">))</span><span class="s2">.bak"</span>
+                <span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="nv">$path</span> <span class="n">-Destination</span> <span class="nv">$backup</span>
+                <span class="nb">Write-Change</span> <span class="n">1100</span> <span class="n">Information</span> <span class="s2">"Log level change started on ${env:COMPUTERNAME}: $new. Backup $backup"</span>
+                <span class="k">try</span> <span class="p">{</span>
+                    <span class="nv">$cfg</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$path</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+                    <span class="nv">$cfg</span><span class="p">.</span><span class="n">Logging</span><span class="p">.</span><span class="n">LogLevel</span><span class="p">.</span><span class="k">Default</span> <span class="p">=</span> <span class="nv">$new</span>
+                    <span class="nv">$cfg</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">10</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="nv">$path</span>
+                    <span class="nb">Restart-WebAppPool</span> <span class="n">-Name</span> <span class="n">LabAppPool</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+                    <span class="nv">$check</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$path</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span><span class="p">).</span><span class="n">Logging</span><span class="p">.</span><span class="n">LogLevel</span><span class="p">.</span><span class="k">Default</span>
+                    <span class="k">if</span> <span class="p">(</span><span class="nv">$check</span> <span class="o">-ne</span> <span class="nv">$new</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"Read back '$check', expected '$new'."</span> <span class="p">}</span>
+                    <span class="nb">Write-Change</span> <span class="n">1101</span> <span class="n">Information</span> <span class="s2">"Log level verified on ${env:COMPUTERNAME}: $new"</span>
+                    <span class="s1">'Changed and verified'</span>
+                <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+                    <span class="nv">$reason</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span>
+                    <span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="nv">$backup</span> <span class="n">-Destination</span> <span class="nv">$path</span> <span class="n">-Force</span>
+                    <span class="k">try</span> <span class="p">{</span> <span class="nb">Restart-WebAppPool</span> <span class="n">-Name</span> <span class="n">LabAppPool</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span> <span class="p">}</span>
+                    <span class="k">if</span> <span class="p">((</span><span class="nb">Get-FileHash</span> <span class="n">-Path</span> <span class="nv">$path</span><span class="p">).</span><span class="n">Hash</span> <span class="o">-eq</span> <span class="p">(</span><span class="nb">Get-FileHash</span> <span class="n">-Path</span> <span class="nv">$backup</span><span class="p">).</span><span class="n">Hash</span><span class="p">)</span> <span class="p">{</span>
+                        <span class="nb">Write-Change</span> <span class="n">1102</span> <span class="n">Warning</span> <span class="s2">"Rolled back on ${env:COMPUTERNAME}: $reason"</span>
+                        <span class="s2">"Rolled back: $reason"</span>
+                    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                        <span class="nb">Write-Change</span> <span class="n">1103</span> <span class="n">Error</span> <span class="s2">"ROLLBACK FAILED on ${env:COMPUTERNAME}: $reason. Restore $backup by hand."</span>
+                        <span class="s2">"ROLLBACK FAILED: restore $backup by hand"</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+            <span class="nv">$row</span><span class="p">.</span><span class="n">Result</span> <span class="p">=</span> <span class="s2">"Failed: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+        <span class="p">}</span>
+        <span class="nv">$row</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="c">#endregion</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-20.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<p>The first steps work in the practice console with the reference solution. The rest are for your lab VM, with your own module or the reference one. In the practice console, all the lab servers share one pretend <code>C:\Lab</code> folder, so a change made on LAB-WEB01 also shows on LAB-WEB02; on real servers, each has its own file.</p>
+<ol>
+<li>Load the reference solution (<code>. C:\Lab\Scripts\day-20-LabLogLevel.ps1</code>) and run <code>Get-LabLogLevel -ComputerName LAB-WEB01, LAB-WEB02, LAB-FAKE99</code>. What does each server get?</li>
+<li>Run <code>Set-LabLogLevel -ComputerName LAB-WEB01, LAB-WEB02, LAB-FAKE99 -Level Debug -WhatIf</code>. Does anything change?</li>
+<li>Register the event source (<code>New-EventLog -LogName Application -Source LabTools</code>) if you haven't, run it without <code>-WhatIf</code>, then run exactly the same command again. What's different the second time, and which events were written?</li>
+<li>Put the level back to <code>Warning</code>, and check with <code>Get-LabLogLevel</code>.</li>
+<li>Run the Day 18 coverage check and the Day 19 review script against the reference solution. What would you still need to add before it could be shared?</li>
+<li>On your lab VM, for your own module (or the reference one):<ul>
+<li>Make it a module folder with a <code>.psm1</code>, a manifest at 1.0.0, and an <code>about_</code> topic.</li>
+<li>Break it on purpose (for example, make the verification expect the wrong value) and prove the rollback works and writes the right event.</li>
+<li>Run it in Constrained Language Mode. Fix what fails, or sign it.</li>
+<li>Have a classmate review it with the Day 19 checklist.</li>
+<li>Build a JEA endpoint that lets a test group run the Get- function, and the Set- function with <code>-Level</code> limited to <code>Warning</code> and <code>Information</code>.</li>
+<li>Publish it to the lab file-share repository and install it on another lab machine.</li>
+</ul>
+</li>
+<li>Write a one-page note for your team: what the tool does, who can run it and how, the event IDs, and how to roll back by hand if the automatic rollback ever fails.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Which requirements make the module safe to run on many servers, and which make it safe to hand to other people?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Running on many servers: <code>-WhatIf</code>, checks before acting, backup, verification, rollback, one row per server, never stopping the whole run. Handing to others: help and an about_ topic, review, signing or CLM-safe code, the JEA endpoint, versioning and the repository.</p>
+</details>
+</li>
+<li>
+<p>Why does the reference solution read the level back after changing it, instead of trusting that <code>Set-Content</code> worked?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Because "done" has to mean checked, not assumed. Reading the real state back is what proves the change, and it's what triggers the rollback if something went wrong.</p>
+</details>
+</li>
+<li>
+<p>Why does the second run of the same command report "No change needed"?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It checks the current value first and only changes servers that need it, so it's safe to run again (idempotent).</p>
+</details>
+</li>
+<li>
+<p>The reference module lets the help desk set the level to Debug through JEA. What would you think about before allowing that?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Debug logging can fill disks and record more detail than usual, possibly including sensitive data. Limit who can do it, to which values, and make sure there's a way (and a reminder) to set it back.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-20-LabLogLevel.ps1" download>Download this lesson&rsquo;s example script (day-20-LabLogLevel.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-20-LabLogLevel.ps1": "<#\n.SYNOPSIS\n    LabLogLevel: read and change the LabApp log level on named servers, with\n    a dry run, backup, verification, automatic rollback and event log entries.\n\n.DESCRIPTION\n    Dot-source this file to try the functions, or save it as\n    LabLogLevel\\LabLogLevel.psm1 in a module folder.\n\n    Event IDs (source LabTools, Application log):\n      1100 change started   1101 change verified\n      1102 rolled back      1103 rollback FAILED - needs a person\n\n    Change history:\n      1.0.0  2026-12-20  First version.\n#>\n\n#region Read\nfunction Get-LabLogLevel {\n    <#\n    .SYNOPSIS\n        Shows the LabApp default log level on each named server.\n    .DESCRIPTION\n        Reads Logging.LogLevel.Default from appsettings.json. Read-only.\n        Servers that can't be reached get a row with Reached set to False.\n    .PARAMETER ComputerName\n        The servers to check, by exact name.\n    .PARAMETER ConfigPath\n        Where appsettings.json is on each server.\n    .EXAMPLE\n        Get-LabLogLevel -ComputerName LAB-WEB01, LAB-WEB02\n        The log level on both web servers.\n    .OUTPUTS\n        PSCustomObject with Server, Reached, Level and Detail.\n    .LINK\n        Set-LabLogLevel\n    #>\n    [CmdletBinding()]\n    param(\n        [Parameter(Mandatory)][string[]]$ComputerName,\n        [string]$ConfigPath = 'C:\\Lab\\Config\\appsettings.json'\n    )\n    foreach ($name in $ComputerName) {\n        try {\n            $level = Invoke-Command -ComputerName $name -ErrorAction Stop -ScriptBlock {\n                (Get-Content -Path $using:ConfigPath -Raw | ConvertFrom-Json).Logging.LogLevel.Default\n            }\n            [pscustomobject]@{ Server = $name; Reached = $true; Level = \"$level\"; Detail = '' }\n        } catch {\n            [pscustomobject]@{ Server = $name; Reached = $false; Level = ''; Detail = $_.Exception.Message }\n        }\n    }\n}\n#endregion\n\n#region Change\nfunction Set-LabLogLevel {\n    <#\n    .SYNOPSIS\n        Changes the LabApp default log level on each named server, safely.\n    .DESCRIPTION\n        For each server: checks the file, skips it if the level is already\n        right, backs the file up, changes the level, recycles LabAppPool,\n        reads the level back, and restores the backup if anything fails.\n        Writes events 1100-1103 (source LabTools). Never stops the whole run\n        because one server failed.\n    .PARAMETER ComputerName\n        The servers to change, by exact name.\n    .PARAMETER Level\n        The new default log level. Debug is for troubleshooting only:\n        set it back to Warning when you're done.\n    .PARAMETER ConfigPath\n        Where appsettings.json is on each server.\n    .EXAMPLE\n        Set-LabLogLevel -ComputerName LAB-WEB01, LAB-WEB02 -Level Debug -WhatIf\n        Shows what would change, and changes nothing.\n    .EXAMPLE\n        Set-LabLogLevel -ComputerName LAB-WEB01 -Level Warning\n        Puts LAB-WEB01 back to the normal level after troubleshooting.\n    .OUTPUTS\n        PSCustomObject with Server, Old, New and Result, one per server.\n    .LINK\n        Get-LabLogLevel\n    #>\n    [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]\n    param(\n        [Parameter(Mandatory)][string[]]$ComputerName,\n        [Parameter(Mandatory)][ValidateSet('Debug', 'Information', 'Warning', 'Error')][string]$Level,\n        [string]$ConfigPath = 'C:\\Lab\\Config\\appsettings.json'\n    )\n    foreach ($name in $ComputerName) {\n        $row = [pscustomobject]@{ Server = $name; Old = ''; New = $Level; Result = '' }\n        try {\n            $old = (Get-LabLogLevel -ComputerName $name -ConfigPath $ConfigPath)\n            if (-not $old.Reached) { $row.Result = \"Not reached: $($old.Detail)\"; $row; continue }\n            $row.Old = $old.Level\n            if ($old.Level -eq $Level) { $row.Result = 'No change needed'; $row; continue }\n            if (-not $PSCmdlet.ShouldProcess(\"$name $ConfigPath\", \"Set log level from $($old.Level) to $Level\")) { $row.Result = 'Preview only'; $row; continue }\n\n            $row.Result = Invoke-Command -ComputerName $name -ErrorAction Stop -ScriptBlock {\n                $path = $using:ConfigPath; $new = $using:Level\n                function Write-Change([int]$Id, [string]$Type, [string]$Msg) {\n                    try { Write-EventLog -LogName Application -Source LabTools -EventId $Id -EntryType $Type -Message $Msg -ErrorAction Stop } catch { }\n                }\n                $backup = \"$path.$((Get-Date).ToString('yyyyMMdd-HHmmss')).bak\"\n                Copy-Item -Path $path -Destination $backup\n                Write-Change 1100 Information \"Log level change started on ${env:COMPUTERNAME}: $new. Backup $backup\"\n                try {\n                    $cfg = Get-Content -Path $path -Raw | ConvertFrom-Json\n                    $cfg.Logging.LogLevel.Default = $new\n                    $cfg | ConvertTo-Json -Depth 10 | Set-Content -Path $path\n                    Restart-WebAppPool -Name LabAppPool -ErrorAction Stop\n                    $check = (Get-Content -Path $path -Raw | ConvertFrom-Json).Logging.LogLevel.Default\n                    if ($check -ne $new) { throw \"Read back '$check', expected '$new'.\" }\n                    Write-Change 1101 Information \"Log level verified on ${env:COMPUTERNAME}: $new\"\n                    'Changed and verified'\n                } catch {\n                    $reason = $_.Exception.Message\n                    Copy-Item -Path $backup -Destination $path -Force\n                    try { Restart-WebAppPool -Name LabAppPool -ErrorAction Stop } catch { }\n                    if ((Get-FileHash -Path $path).Hash -eq (Get-FileHash -Path $backup).Hash) {\n                        Write-Change 1102 Warning \"Rolled back on ${env:COMPUTERNAME}: $reason\"\n                        \"Rolled back: $reason\"\n                    } else {\n                        Write-Change 1103 Error \"ROLLBACK FAILED on ${env:COMPUTERNAME}: $reason. Restore $backup by hand.\"\n                        \"ROLLBACK FAILED: restore $backup by hand\"\n                    }\n                }\n            }\n        } catch {\n            $row.Result = \"Failed: $($_.Exception.Message)\"\n        }\n        $row\n    }\n}\n#endregion\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-19.html"><small>&larr; Previous</small>Day 19: Reviewing and sharing tools</a><a class="next" href="../index.html"><small>Finished &rarr;</small>Back to all courses</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

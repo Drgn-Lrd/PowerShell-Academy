@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 6: Restores you&#x27;ve practiced · PowerShell Academy</title>
+<meta name="description" content="Day 6: Restores you&#x27;ve practiced">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-06.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>SQL course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>A SQL Server from the outside</a></li><li><a href="day-02.html"><span class="day">2</span>Reading the logs</a></li><li><a href="day-03.html"><span class="day">3</span>Connection problems</a></li><li><a href="day-04.html"><span class="day">4</span>Logins, users and permissions</a></li><li><a href="day-05.html"><span class="day">5</span>Backups that work</a></li><li><a href="day-06.html" class="current" aria-current="page"><span class="day">6</span>Restores you&#x27;ve practiced</a></li><li><a href="day-07.html"><span class="day">7</span>Disk space and file growth</a></li><li><a href="day-08.html"><span class="day">8</span>SQL Agent jobs</a></li><li><a href="day-09.html"><span class="day">9</span>Blocking and slow queries, without writing queries</a></li><li><a href="day-10.html"><span class="day">10</span>Index and statistics maintenance</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Corruption and DBCC CHECKDB</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>Patching SQL Server</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Hardening and compliance</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Health checks at scale</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">SQL</a> &rsaquo; Day 6</div>
+<h1 id="day-6-restores-youve-practiced">Day 6: Restores you've practiced</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-06.html">Start the Day 6 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> restore a database to a new name and to a point in time from a full backup and its log backups, using msdb to find the files, so you get deleted data back without touching the live database.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="why-practice">Why practice</h3>
+<p>A restore is the moment the backups from Day 5 earn their keep, and it usually happens under pressure: data is missing, people are waiting, and the steps are ones you rarely do. Practicing on a quiet day is how you find out the files are readable, the steps are right, and how long it takes.</p>
+<h3 id="the-restore-sequence">The restore sequence</h3>
+<p>For a database in the FULL recovery model, getting back to a point in time takes three parts:</p>
+<ol>
+<li><strong>The full backup</strong>, restored <code>WITH NORECOVERY</code>: the database stays in the RESTORING state, ready for more.</li>
+<li><strong>Every log backup since that full, in order</strong>, each <code>WITH NORECOVERY</code>. The last one gets <code>STOPAT = '&lt;time&gt;'</code> to stop just before the mistake.</li>
+<li><strong><code>RESTORE DATABASE ... WITH RECOVERY</code></strong>: rolls back anything unfinished and brings the database online.</li>
+</ol>
+<p><code>NORECOVERY</code> means "more is coming". Forget it on a step and the database comes online early, and no more logs can be applied: start again from the full.</p>
+<h3 id="restore-a-copy-not-over-the-live-database">Restore a copy, not over the live database</h3>
+<p>When someone deleted rows, the rest of the database is still right, and work has gone on since the mistake. Restoring over the live database throws away everything after the stop point. So:</p>
+<ul>
+<li><strong>Restore under a new name</strong> (<code>LabApp_Restore</code>), next to the live one.</li>
+<li>Use <strong><code>WITH MOVE</code></strong> to give the copy its own file names: without it, SQL Server tries to write the copy over the live database's files and refuses.</li>
+<li>Let the app team copy the missing rows back from the copy, or do it together, with a change record.</li>
+<li>Drop the copy when everyone agrees it's done.</li>
+</ul>
+<p>SQL Server protects you here too: restoring over a database whose latest log isn't backed up stops with "The tail of the log ... has not been backed up". That message means "you'd lose recent work", not "add REPLACE".</p>
+<h3 id="finding-the-files">Finding the files</h3>
+<p>msdb records every backup and the file it went to (<code>backupset</code> and <code>backupmediafamily</code>). Ask it for the newest full backup before the mistake and every log backup after that full, in order, instead of guessing from folder listings. <code>RESTORE HEADERONLY</code> and <code>RESTORE FILELISTONLY</code> tell you what's inside one file: its dates and LSNs, and the logical file names <code>WITH MOVE</code> needs.</p>
+<h3 id="choosing-the-stop-time">Choosing the stop time</h3>
+<p>People's times are rough: "between 11:20 and 11:30". Start a few minutes <strong>before</strong> the earliest time anyone gave, check the copy, and move later only if needed. A stop time too early loses a few minutes of good work in the copy; one too late includes the mistake.</p>
+<h3 id="how-long-it-takes">How long it takes</h3>
+<p>Time the restore in the lab and write it down: the full restore of LabApp plus a day of log backups is your real recovery time, and it's the number to give when someone asks "how long until it's back?" The practice console restores instantly, so time a real restore on your lab VM.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Restoring to a point in time:</p>
+<ul>
+<li><strong>Click:</strong> SSMS &gt; right-click Databases &gt; <strong>Restore Database</strong>, choose the device, tick the backups, set the <strong>Timeline</strong> to a point in time, and on <strong>Files</strong> tick <em>Relocate all files</em>.</li>
+<li><strong>Command:</strong> the <code>RESTORE DATABASE</code> and <code>RESTORE LOG</code> statements, one by one.</li>
+<li><strong>At scale:</strong> today's example script reads msdb, runs the whole chain in order with <code>STOPAT</code>, recovers, and times it.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For a restore: the incident, the backup files used (full and logs, by name), the stop time and why, the name of the copy, how long it took, the check that proved it (row counts before and after), who copied the rows back, and when the copy was dropped.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Name the database, the copy and the server: "restored LabApp to LabApp_Restore on LAB-SQL01, stopped at 11:18:00". "Restored the database" doesn't say which, where, or to when.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A restored copy holds the same data as production, so it needs the same protection. Don't restore production data to a test server without the data owner's approval, and drop copies when the work is done.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The incident note:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Notes</span><span class="p">\</span><span class="n">INC-open-orders</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<p>The live database has no open orders left:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Database</span> <span class="n">LabApp</span> <span class="n">-Query</span> <span class="s2">"SELECT COUNT(*) AS OpenOrders FROM dbo.Orders WHERE Status = 'Open'"</span>
+</code></pre></div>
+<p>The backups msdb knows about, newest first:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"SELECT TOP 4 b.type, b.backup_finish_date, m.physical_device_name</span>
+<span class="s2">FROM msdb.dbo.backupset AS b JOIN msdb.dbo.backupmediafamily AS m ON b.media_set_id = m.media_set_id</span>
+<span class="s2">WHERE b.database_name = 'LabApp' ORDER BY b.backup_finish_date DESC"</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+</code></pre></div>
+<p>What's inside the full backup, and the logical names for <code>WITH MOVE</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$full</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"SELECT TOP 1 m.physical_device_name FROM msdb.dbo.backupset AS b</span>
+<span class="s2">JOIN msdb.dbo.backupmediafamily AS m ON b.media_set_id = m.media_set_id WHERE b.database_name = 'LabApp' AND b.type = 'D' ORDER BY b.backup_finish_date DESC"</span>
+<span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"RESTORE FILELISTONLY FROM DISK = N'</span><span class="p">$(</span><span class="nv">$full</span><span class="p">.</span><span class="n">physical_device_name</span><span class="p">)</span><span class="s2">'"</span>
+</code></pre></div>
+<p>Try to restore over the live database, and read why SQL Server stops you:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"RESTORE DATABASE [LabApp] FROM DISK = N'</span><span class="p">$(</span><span class="nv">$full</span><span class="p">.</span><span class="n">physical_device_name</span><span class="p">)</span><span class="s2">' WITH NORECOVERY"</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    SQL Day 6 example: restore a copy of a database to a point in time.</span>
+
+<span class="cm">    Reads msdb for the newest full backup before -StopAt and every log backup</span>
+<span class="cm">    after it, restores them in order to -NewName WITH MOVE and NORECOVERY,</span>
+<span class="cm">    stops at -StopAt, recovers the copy, and reports how long it took.</span>
+<span class="cm">    It never touches the live database.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$ServerInstance</span> <span class="p">=</span> <span class="s1">'LAB-SQL01'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$Database</span> <span class="p">=</span> <span class="s1">'LabApp'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$NewName</span> <span class="p">=</span> <span class="s1">'LabApp_Restore'</span><span class="p">,</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="no">[datetime]</span><span class="nv">$StopAt</span>
+<span class="p">)</span>
+
+<span class="nv">$sql</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">ServerInstance</span> <span class="p">=</span> <span class="nv">$ServerInstance</span> <span class="p">}</span>
+<span class="nv">$stop</span> <span class="p">=</span> <span class="nv">$StopAt</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'yyyy-MM-ddTHH:mm:ss'</span><span class="p">)</span>
+<span class="nv">$history</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Query</span> <span class="s2">"SELECT b.type, b.backup_finish_date, m.physical_device_name</span>
+<span class="s2">    FROM msdb.dbo.backupset AS b JOIN msdb.dbo.backupmediafamily AS m ON b.media_set_id = m.media_set_id</span>
+<span class="s2">    WHERE b.database_name = '$Database' ORDER BY b.backup_finish_date"</span>
+
+<span class="nv">$full</span> <span class="p">=</span> <span class="nv">$history</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="nb">type </span><span class="o">-eq</span> <span class="s1">'D'</span> <span class="o">-and</span> <span class="nv">$_</span><span class="p">.</span><span class="n">backup_finish_date</span> <span class="o">-lt</span> <span class="nv">$StopAt</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Last</span> <span class="n">1</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$full</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"No full backup of $Database before $stop."</span> <span class="p">}</span>
+<span class="nv">$logs</span> <span class="p">=</span> <span class="nv">$history</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="nb">type </span><span class="o">-eq</span> <span class="s1">'L'</span> <span class="o">-and</span> <span class="nv">$_</span><span class="p">.</span><span class="n">backup_finish_date</span> <span class="o">-gt</span> <span class="nv">$full</span><span class="p">.</span><span class="n">backup_finish_date</span> <span class="p">}</span>
+
+<span class="nv">$time</span> <span class="p">=</span> <span class="nb">Measure-Command</span> <span class="p">{</span>
+    <span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Query</span> <span class="s2">"RESTORE DATABASE [$NewName] FROM DISK = N'</span><span class="p">$(</span><span class="nv">$full</span><span class="p">.</span><span class="n">physical_device_name</span><span class="p">)</span><span class="s2">'</span>
+<span class="s2">        WITH MOVE N'$Database' TO N'D:\SQLData\$NewName.mdf', MOVE N'</span><span class="p">$(</span><span class="nv">$Database</span><span class="p">)</span><span class="s2">_log' TO N'D:\SQLLogs\</span><span class="p">$(</span><span class="nv">$NewName</span><span class="p">)</span><span class="s2">_log.ldf', NORECOVERY"</span>
+    <span class="nv">$applied</span> <span class="p">=</span> <span class="n">0</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$log</span> <span class="k">in</span> <span class="nv">$logs</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Query</span> <span class="s2">"RESTORE LOG [$NewName] FROM DISK = N'</span><span class="p">$(</span><span class="nv">$log</span><span class="p">.</span><span class="n">physical_device_name</span><span class="p">)</span><span class="s2">' WITH NORECOVERY, STOPAT = '$stop'"</span>
+        <span class="nv">$applied</span><span class="p">++</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$log</span><span class="p">.</span><span class="n">backup_finish_date</span> <span class="o">-ge</span> <span class="nv">$StopAt</span><span class="p">)</span> <span class="p">{</span> <span class="k">break</span> <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="nb">Invoke-Sqlcmd</span> <span class="nv">@sql</span> <span class="n">-Query</span> <span class="s2">"RESTORE DATABASE [$NewName] WITH RECOVERY"</span>
+<span class="p">}</span>
+
+<span class="no">[pscustomobject]</span><span class="p">@{</span>
+    <span class="nb">Copy </span>       <span class="p">=</span> <span class="nv">$NewName</span>
+    <span class="n">StoppedAt</span>   <span class="p">=</span> <span class="nv">$stop</span>
+    <span class="n">FullBackup</span>  <span class="p">=</span> <span class="nb">Split-Path</span> <span class="n">-Path</span> <span class="nv">$full</span><span class="p">.</span><span class="n">physical_device_name</span> <span class="n">-Leaf</span>
+    <span class="n">LogsApplied</span> <span class="p">=</span> <span class="nv">$applied</span>
+    <span class="n">Seconds</span>     <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$time</span><span class="p">.</span><span class="n">TotalSeconds</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-06.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Read the incident note. What's the earliest time anyone gave for the mistake?</li>
+<li>Count the open orders in the live LabApp.</li>
+<li>List the newest backups from msdb. How often are log backups taken, and when was the last full?</li>
+<li>Read the full backup's file list. What are the two logical names <code>WITH MOVE</code> needs?</li>
+<li>Try to restore over LabApp. What does the error protect you from?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-06-Restore-ToPointInTime.ps1</code>) with <code>-StopAt</code> set a few minutes before the earliest time in the note.</li>
+<li>Count the open orders in <code>LabApp_Restore</code>. If it's 0, your stop time was too late: work out why, drop nothing, and run again with a new name (<code>-NewName LabApp_Restore2</code>) and an earlier time.</li>
+<li>Write the ticket note: files used, stop time, the copy's name, how long it took, the row counts, and what happens next (the app team copies the rows back, then the copy is dropped).</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does <code>WITH NORECOVERY</code> do, and when do you leave it off?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It keeps the database in the RESTORING state so more backups can be applied. Leave it off (or use WITH RECOVERY) only at the very end.</p>
+</details>
+</li>
+<li>
+<p>Why restore to a new name instead of over the live database?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The live database has good work since the mistake. A copy lets you take back only the lost rows.</p>
+</details>
+</li>
+<li>
+<p>Why does a restore to a new name need <code>WITH MOVE</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Otherwise SQL Server tries to use the live database's file names, which are in use.</p>
+</details>
+</li>
+<li>
+<p>Someone says the mistake happened "around 11:20". Where do you start your stop time?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A few minutes before the earliest time given, check the copy, and move later only if needed.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sql-troubleshooting/day-06-Restore-ToPointInTime.ps1" download>Download this lesson&rsquo;s example script (day-06-Restore-ToPointInTime.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-06-Restore-ToPointInTime.ps1": "<#\n    SQL Day 6 example: restore a copy of a database to a point in time.\n\n    Reads msdb for the newest full backup before -StopAt and every log backup\n    after it, restores them in order to -NewName WITH MOVE and NORECOVERY,\n    stops at -StopAt, recovers the copy, and reports how long it took.\n    It never touches the live database.\n#>\nparam(\n    [string]$ServerInstance = 'LAB-SQL01',\n    [string]$Database = 'LabApp',\n    [string]$NewName = 'LabApp_Restore',\n    [Parameter(Mandatory)]\n    [datetime]$StopAt\n)\n\n$sql = @{ ServerInstance = $ServerInstance }\n$stop = $StopAt.ToString('yyyy-MM-ddTHH:mm:ss')\n$history = Invoke-Sqlcmd @sql -Query \"SELECT b.type, b.backup_finish_date, m.physical_device_name\n    FROM msdb.dbo.backupset AS b JOIN msdb.dbo.backupmediafamily AS m ON b.media_set_id = m.media_set_id\n    WHERE b.database_name = '$Database' ORDER BY b.backup_finish_date\"\n\n$full = $history | Where-Object { $_.type -eq 'D' -and $_.backup_finish_date -lt $StopAt } | Select-Object -Last 1\nif (-not $full) { throw \"No full backup of $Database before $stop.\" }\n$logs = $history | Where-Object { $_.type -eq 'L' -and $_.backup_finish_date -gt $full.backup_finish_date }\n\n$time = Measure-Command {\n    Invoke-Sqlcmd @sql -Query \"RESTORE DATABASE [$NewName] FROM DISK = N'$($full.physical_device_name)'\n        WITH MOVE N'$Database' TO N'D:\\SQLData\\$NewName.mdf', MOVE N'$($Database)_log' TO N'D:\\SQLLogs\\$($NewName)_log.ldf', NORECOVERY\"\n    $applied = 0\n    foreach ($log in $logs) {\n        Invoke-Sqlcmd @sql -Query \"RESTORE LOG [$NewName] FROM DISK = N'$($log.physical_device_name)' WITH NORECOVERY, STOPAT = '$stop'\"\n        $applied++\n        if ($log.backup_finish_date -ge $StopAt) { break }\n    }\n    Invoke-Sqlcmd @sql -Query \"RESTORE DATABASE [$NewName] WITH RECOVERY\"\n}\n\n[pscustomobject]@{\n    Copy        = $NewName\n    StoppedAt   = $stop\n    FullBackup  = Split-Path -Path $full.physical_device_name -Leaf\n    LogsApplied = $applied\n    Seconds     = [math]::Round($time.TotalSeconds, 1)\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-05.html"><small>&larr; Previous</small>Day 5: Backups that work</a><a class="next" href="day-07.html"><small>Next &rarr;</small>Day 7: Disk space and file growth</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

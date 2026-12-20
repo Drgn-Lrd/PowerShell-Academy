@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 17: Patterns for safe changes · PowerShell Academy</title>
+<meta name="description" content="Day 17: Patterns for safe changes">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-17.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li><li><a href="day-06.html"><span class="day">6</span>What defenders see</a></li><li><a href="day-07.html"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="day-08.html"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="day-09.html"><span class="day">9</span>Secrets at scale</a></li><li><a href="day-10.html"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="day-11.html"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="day-12.html"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="day-13.html"><span class="day">13</span>Performance</a></li><li><a href="day-14.html"><span class="day">14</span>Parallel work</a></li><li><a href="day-15.html"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="day-16.html"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="day-17.html" class="current" aria-current="page"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="day-18.html"><span class="day">18</span>Documenting your tools</a></li><li><a href="day-19.html"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 17</div>
+<h1 id="day-17-patterns-for-safe-changes">Day 17: Patterns for safe changes</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-17.html">Start the Day 17 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> wrap a change in the patterns that keep a bad night from becoming a bad week: retries with limits, timeouts, confirmation for risky steps, maintenance-window checks, automatic rollback, and a record in the Windows event log.</p>
+<p><strong>Time:</strong> about 25 minutes reading, 40 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-shape-of-a-safe-change">The shape of a safe change</h3>
+<p>Month 3, Day 1 designed changes to be idempotent, checked before acting, and previewed. Today adds what happens <strong>during</strong> and <strong>after</strong> the change:</p>
+<ol>
+<li><strong>Check the window</strong>: are we allowed to change this now?</li>
+<li><strong>Back up</strong> what you're about to change.</li>
+<li><strong>Make the change</strong>, retrying steps that sometimes fail for a moment.</li>
+<li><strong>Verify</strong> the result by reading the real state back (Day 4).</li>
+<li><strong>Roll back automatically</strong> if verification fails.</li>
+<li><strong>Record</strong> what happened where the team and the security tools can see it.</li>
+</ol>
+<h3 id="retries-with-limits">Retries, with limits</h3>
+<p>Some failures fix themselves: a service that takes a few seconds to stop, a file locked by antivirus, a network blip. A <strong>retry</strong> tries again after a short wait. Three rules:</p>
+<ul>
+<li><strong>Always set a limit.</strong> A loop that retries forever turns a five-second blip into a hung script at 3 AM.</li>
+<li><strong>Wait between tries</strong>, and wait a little longer each time.</li>
+<li><strong>Only retry things that can fail for a moment.</strong> Retrying "access denied" or "file not found" just fails three times.</li>
+</ul>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Invoke-WithRetry</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[scriptblock]</span><span class="nv">$ScriptBlock</span><span class="p">,</span>
+        <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">10</span><span class="p">)]</span><span class="no">[int]</span><span class="nv">$MaxAttempts</span> <span class="p">=</span> <span class="n">3</span><span class="p">,</span>
+        <span class="no">[int]</span><span class="nv">$DelaySeconds</span> <span class="p">=</span> <span class="n">2</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="p">(</span><span class="nv">$attempt</span> <span class="p">=</span> <span class="n">1</span><span class="p">;</span> <span class="nv">$attempt</span> <span class="o">-le</span> <span class="nv">$MaxAttempts</span><span class="p">;</span> <span class="nv">$attempt</span><span class="p">++)</span> <span class="p">{</span>
+        <span class="k">try</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="p">(&amp;</span> <span class="nv">$ScriptBlock</span><span class="p">)</span>
+        <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+            <span class="nb">Write-Warning</span> <span class="s2">"Attempt $attempt of $MaxAttempts failed: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$attempt</span> <span class="o">-eq</span> <span class="nv">$MaxAttempts</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="p">}</span>
+            <span class="nb">Start-Sleep</span> <span class="n">-Seconds</span> <span class="p">(</span><span class="nv">$DelaySeconds</span> <span class="p">*</span> <span class="nv">$attempt</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>throw</code> on its own inside <code>catch</code> re-throws the same error, so the caller sees what really went wrong.</p>
+<h3 id="timeouts">Timeouts</h3>
+<p>A step that might hang needs a timeout as much as a retry needs a limit. Many cmdlets have one built in: <code>Wait-Job -Timeout</code>, <code>Invoke-WebRequest -TimeoutSec</code>, <code>Restart-Computer -Wait -Timeout</code>, <code>Stop-Service</code> with a wait loop of your own. For your own waits, loop with a deadline:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$deadline</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddSeconds</span><span class="p">(</span><span class="n">30</span><span class="p">)</span>
+<span class="k">while</span> <span class="p">((</span><span class="nb">Get-WebAppPoolState</span> <span class="n">-Name</span> <span class="n">LabAppPool</span><span class="p">).</span><span class="n">Value</span> <span class="o">-ne</span> <span class="s1">'Started'</span> <span class="o">-and</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="o">-lt</span> <span class="nv">$deadline</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Start-Sleep</span> <span class="n">-Seconds</span> <span class="n">1</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="confirmation-for-risky-steps">Confirmation for risky steps</h3>
+<p><code>SupportsShouldProcess</code> gives <code>-WhatIf</code> and <code>-Confirm</code>. Add <strong><code>ConfirmImpact = 'High'</code></strong> to a function that does something hard to undo, and PowerShell asks "Are you sure?" every time it's run, unless the caller adds <code>-Confirm:$false</code>:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">,</span> <span class="n">ConfirmImpact</span> <span class="p">=</span> <span class="s1">'High'</span><span class="p">)]</span>
+</code></pre></div>
+<p>That's the right default for a restart of every web server, and wrong for a read-only report. For a single extra question in the middle of a function, <code>$PSCmdlet.ShouldContinue('Restart all 3 servers?', 'Confirm')</code> always asks, even when <code>-Confirm:$false</code> was given, so keep it for the truly dangerous step.</p>
+<h3 id="maintenance-windows">Maintenance windows</h3>
+<p>A script that changes production should know when it's allowed to:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Test-MaintenanceWindow</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[int]</span><span class="nv">$StartHour</span> <span class="p">=</span> <span class="n">22</span><span class="p">,</span> <span class="no">[int]</span><span class="nv">$EndHour</span> <span class="p">=</span> <span class="n">5</span><span class="p">,</span> <span class="no">[string[]]</span><span class="nv">$Days</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'Saturday'</span><span class="p">,</span> <span class="s1">'Sunday'</span><span class="p">))</span>
+    <span class="nv">$now</span> <span class="p">=</span> <span class="nb">Get-Date</span>
+    <span class="nv">$inHours</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$now</span><span class="p">.</span><span class="n">Hour</span> <span class="o">-ge</span> <span class="nv">$StartHour</span><span class="p">)</span> <span class="o">-or</span> <span class="p">(</span><span class="nv">$now</span><span class="p">.</span><span class="n">Hour</span> <span class="o">-lt</span> <span class="nv">$EndHour</span><span class="p">)</span>
+    <span class="p">(</span><span class="nv">$Days</span> <span class="o">-contains</span> <span class="nv">$now</span><span class="p">.</span><span class="n">DayOfWeek</span><span class="p">.</span><span class="n">ToString</span><span class="p">())</span> <span class="o">-or</span> <span class="nv">$inHours</span>
+<span class="p">}</span>
+<span class="nb">Test-MaintenanceWindow</span>
+</code></pre></div>
+<p>Outside the window, the script stops with a clear message. An override switch is fine for emergencies, as long as using it is logged.</p>
+<h3 id="automatic-rollback">Automatic rollback</h3>
+<p>You already make a backup before a change. <strong>Automatic rollback</strong> means the script uses it, without waiting for a person:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="k">try</span> <span class="p">{</span>
+    <span class="n">Make-Change</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Change</span><span class="p">))</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Verification failed.'</span> <span class="p">}</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+    <span class="nb">Restore-Backup</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Backup</span><span class="p">))</span> <span class="p">{</span> <span class="nb">Write-Error</span> <span class="s1">'Rollback failed. Server needs a person now.'</span> <span class="p">}</span>
+    <span class="k">throw</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Two things make rollback trustworthy: it's <strong>tested on purpose</strong> (break the change and watch it roll back, in the lab), and it's <strong>verified too</strong>. A rollback that fails silently is worse than no rollback, because everyone thinks the server is fine.</p>
+<h3 id="writing-to-the-event-log">Writing to the event log</h3>
+<p>The Windows event log is where the rest of the team, SolarWinds and the security tools already look. Register your script as a <strong>source</strong> once per server (needs admin), then write events with IDs you document:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">New-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">LabTools</span>
+<span class="nb">Write-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">LabTools</span> <span class="n">-EventId</span> <span class="n">1000</span> <span class="n">-EntryType</span> <span class="n">Information</span> <span class="n">-Message</span> <span class="s1">'Config change started on LAB-WEB01: Port 443 to 8443'</span>
+<span class="nb">Get-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">LabTools</span> <span class="n">-Newest</span> <span class="n">5</span>
+</code></pre></div>
+<p>Pick a small, documented set of IDs (1000 started, 1001 succeeded, 1002 rolled back, 1003 rollback failed) so monitoring can alert on 1003 without anyone reading the messages.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A rollback restores the old state; it doesn't undo what happened in between. If a change exposed something (a wrong certificate, an open permission), rolling back closes it, but you still need to record and report that it was open and for how long. Never let an automatic rollback be the end of the story.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>You'll see events written with <code>Write-EventLog -LogName Application -Source LabTools ...</code>, with <code>New-WinEvent</code> for event providers that have a manifest, and in PowerShell 7 (which doesn't have <code>Write-EventLog</code>) with <code>[System.Diagnostics.EventLog]::WriteEntry('LabTools', 'message', 'Information', 1000)</code>. They all end up in the same Application log.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>A retry, against something that fails twice and then works:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Invoke-WithRetry</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">([</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[scriptblock]</span><span class="nv">$ScriptBlock</span><span class="p">,</span> <span class="no">[int]</span><span class="nv">$MaxAttempts</span> <span class="p">=</span> <span class="n">3</span><span class="p">,</span> <span class="no">[int]</span><span class="nv">$DelaySeconds</span> <span class="p">=</span> <span class="n">2</span><span class="p">)</span>
+    <span class="k">for</span> <span class="p">(</span><span class="nv">$attempt</span> <span class="p">=</span> <span class="n">1</span><span class="p">;</span> <span class="nv">$attempt</span> <span class="o">-le</span> <span class="nv">$MaxAttempts</span><span class="p">;</span> <span class="nv">$attempt</span><span class="p">++)</span> <span class="p">{</span>
+        <span class="k">try</span> <span class="p">{</span> <span class="k">return</span> <span class="p">(&amp;</span> <span class="nv">$ScriptBlock</span><span class="p">)</span> <span class="p">}</span>
+        <span class="k">catch</span> <span class="p">{</span>
+            <span class="nb">Write-Warning</span> <span class="s2">"Attempt $attempt of $MaxAttempts failed: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$attempt</span> <span class="o">-eq</span> <span class="nv">$MaxAttempts</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="p">}</span>
+            <span class="nb">Start-Sleep</span> <span class="n">-Seconds</span> <span class="p">(</span><span class="nv">$DelaySeconds</span> <span class="p">*</span> <span class="nv">$attempt</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="nv">$global:tries</span> <span class="p">=</span> <span class="n">0</span>
+<span class="nv">$flaky</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$global:tries</span><span class="p">++;</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$global:tries</span> <span class="o">-lt</span> <span class="n">3</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"Timed out (try $global:tries)"</span> <span class="p">};</span> <span class="s2">"Worked on try $global:tries"</span> <span class="p">}</span>
+<span class="nb">Invoke-WithRetry</span> <span class="n">-ScriptBlock</span> <span class="nv">$flaky</span>
+</code></pre></div>
+<p>And against something that never works: the limit stops it, and the real error comes through.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$global:tries</span> <span class="p">=</span> <span class="p">-</span><span class="n">10</span>
+<span class="nb">Invoke-WithRetry</span> <span class="n">-ScriptBlock</span> <span class="nv">$flaky</span>
+</code></pre></div>
+<p>A confirmation prompt, and how a caller skips it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Restart-AllLabSites</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">,</span> <span class="n">ConfirmImpact</span> <span class="p">=</span> <span class="s1">'High'</span><span class="p">)]</span>
+    <span class="k">param</span><span class="p">()</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="s1">'LAB-WEB01, LAB-WEB02'</span><span class="p">,</span> <span class="s1">'Restart LabAppPool'</span><span class="p">))</span> <span class="p">{</span> <span class="s1">'Restarting...'</span> <span class="p">}</span>
+<span class="p">}</span>
+<span class="nb">Restart-AllLabSites</span>
+<span class="nb">Restart-AllLabSites</span> <span class="n">-Confirm</span><span class="p">:</span><span class="nv">$false</span>
+</code></pre></div>
+<p>The event log:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">LabTools</span>
+<span class="nb">Write-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">LabTools</span> <span class="n">-EventId</span> <span class="n">1000</span> <span class="n">-EntryType</span> <span class="n">Information</span> <span class="n">-Message</span> <span class="s1">'Practice event from Day 17'</span>
+<span class="nb">Get-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">LabTools</span> <span class="n">-Newest</span> <span class="n">5</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Changes one top-level setting in appsettings.json with a maintenance-</span>
+<span class="cm">    window check, a backup, a retried app pool restart, verification, and</span>
+<span class="cm">    automatic rollback, writing each outcome to the event log.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Event IDs (source LabTools, Application log):</span>
+<span class="cm">      1000 change started   1001 change verified</span>
+<span class="cm">      1002 rolled back      1003 rollback FAILED - needs a person</span>
+<span class="cm">    Register the source once per server first:</span>
+<span class="cm">      New-EventLog -LogName Application -Source LabTools</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-17-Set-AppSettingSafely.ps1 -Name Port -Value 8443 -IgnoreWindow -Confirm:$false</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">,</span> <span class="n">ConfirmImpact</span> <span class="p">=</span> <span class="s1">'High'</span><span class="p">)]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$Path</span> <span class="p">=</span> <span class="s1">'C:\Lab\Config\appsettings.json'</span><span class="p">,</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)][</span><span class="k">ValidateSet</span><span class="p">(</span><span class="s1">'Server'</span><span class="p">,</span> <span class="s1">'Port'</span><span class="p">,</span> <span class="s1">'AllowedHosts'</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Name</span><span class="p">,</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Value</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$AppPool</span> <span class="p">=</span> <span class="s1">'LabAppPool'</span><span class="p">,</span>
+    <span class="no">[switch]</span><span class="nv">$IgnoreWindow</span>
+<span class="p">)</span>
+
+<span class="k">function</span> <span class="nb">Write-ChangeEvent</span><span class="p">(</span><span class="no">[int]</span><span class="nv">$Id</span><span class="p">,</span> <span class="no">[string]</span><span class="nv">$Type</span><span class="p">,</span> <span class="no">[string]</span><span class="nv">$Message</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">try</span> <span class="p">{</span> <span class="nb">Write-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">LabTools</span> <span class="n">-EventId</span> <span class="nv">$Id</span> <span class="n">-EntryType</span> <span class="nv">$Type</span> <span class="n">-Message</span> <span class="nv">$Message</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="p">}</span>
+    <span class="k">catch</span> <span class="p">{</span> <span class="nb">Write-Warning</span> <span class="s2">"Couldn't write event $Id (</span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">). Message was: $Message"</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">function</span> <span class="nb">Invoke-WithRetry</span><span class="p">(</span><span class="no">[scriptblock]</span><span class="nv">$ScriptBlock</span><span class="p">,</span> <span class="no">[int]</span><span class="nv">$MaxAttempts</span> <span class="p">=</span> <span class="n">3</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">for</span> <span class="p">(</span><span class="nv">$attempt</span> <span class="p">=</span> <span class="n">1</span><span class="p">;</span> <span class="nv">$attempt</span> <span class="o">-le</span> <span class="nv">$MaxAttempts</span><span class="p">;</span> <span class="nv">$attempt</span><span class="p">++)</span> <span class="p">{</span>
+        <span class="k">try</span> <span class="p">{</span> <span class="k">return</span> <span class="p">(&amp;</span> <span class="nv">$ScriptBlock</span><span class="p">)</span> <span class="p">}</span>
+        <span class="k">catch</span> <span class="p">{</span>
+            <span class="nb">Write-Warning</span> <span class="s2">"Attempt $attempt of $MaxAttempts failed: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$attempt</span> <span class="o">-eq</span> <span class="nv">$MaxAttempts</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="p">}</span>
+            <span class="nb">Start-Sleep</span> <span class="n">-Seconds</span> <span class="p">(</span><span class="n">2</span> <span class="p">*</span> <span class="nv">$attempt</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">function</span> <span class="nb">Test-Setting</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$File</span><span class="p">)</span> <span class="p">{</span>
+    <span class="c"># Valid JSON, the value is what we asked for, and the port (if changed) is a real port number.</span>
+    <span class="k">try</span> <span class="p">{</span> <span class="nv">$cfg</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$File</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span> <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span> <span class="k">return</span> <span class="nv">$false</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="s2">"</span><span class="p">$(</span><span class="nv">$cfg</span><span class="p">.</span><span class="nv">$Name</span><span class="p">)</span><span class="s2">"</span> <span class="o">-ne</span> <span class="nv">$Value</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="nv">$false</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$Name</span> <span class="o">-eq</span> <span class="s1">'Port'</span> <span class="o">-and</span> <span class="o">-not</span> <span class="p">(</span><span class="nv">$Value</span> <span class="o">-match</span> <span class="s1">'^\d+$'</span> <span class="o">-and</span> <span class="no">[int]</span><span class="nv">$Value</span> <span class="o">-ge</span> <span class="n">1</span> <span class="o">-and</span> <span class="no">[int]</span><span class="nv">$Value</span> <span class="o">-le</span> <span class="n">65535</span><span class="p">))</span> <span class="p">{</span> <span class="k">return</span> <span class="nv">$false</span> <span class="p">}</span>
+    <span class="k">return</span> <span class="nv">$true</span>
+<span class="p">}</span>
+
+<span class="c"># 1. Window</span>
+<span class="nv">$now</span> <span class="p">=</span> <span class="nb">Get-Date</span>
+<span class="nv">$inWindow</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$now</span><span class="p">.</span><span class="n">DayOfWeek</span> <span class="n">-in</span> <span class="s1">'Saturday'</span><span class="p">,</span> <span class="s1">'Sunday'</span><span class="p">)</span> <span class="o">-or</span> <span class="nv">$now</span><span class="p">.</span><span class="n">Hour</span> <span class="o">-ge</span> <span class="n">22</span> <span class="o">-or</span> <span class="nv">$now</span><span class="p">.</span><span class="n">Hour</span> <span class="o">-lt</span> <span class="n">5</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$inWindow</span> <span class="o">-and</span> <span class="o">-not</span> <span class="nv">$IgnoreWindow</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"Outside the maintenance window (weekends, or 22:00 to 05:00). Use -IgnoreWindow only with approval."</span> <span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$inWindow</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Write-Warning</span> <span class="s1">'Running outside the maintenance window because -IgnoreWindow was used.'</span> <span class="p">}</span>
+
+<span class="nv">$old</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span><span class="p">).</span><span class="nv">$Name</span>
+<span class="k">if</span> <span class="p">(</span><span class="s2">"$old"</span> <span class="o">-eq</span> <span class="nv">$Value</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"No change needed: $Name is already $Value."</span><span class="p">;</span> <span class="k">return</span> <span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="s2">"$env:COMPUTERNAME $Path"</span><span class="p">,</span> <span class="s2">"Set $Name from '$old' to '$Value'"</span><span class="p">))</span> <span class="p">{</span> <span class="k">return</span> <span class="p">}</span>
+
+<span class="c"># 2. Backup</span>
+<span class="nv">$backup</span> <span class="p">=</span> <span class="s2">"$Path.</span><span class="p">$((</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'yyyyMMdd-HHmmss'</span><span class="p">))</span><span class="s2">.bak"</span>
+<span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Destination</span> <span class="nv">$backup</span>
+<span class="nb">Write-ChangeEvent</span> <span class="n">1000</span> <span class="n">Information</span> <span class="s2">"Change started on ${env:COMPUTERNAME}: $Name '$old' to '$Value'. Backup: $backup"</span>
+
+<span class="k">try</span> <span class="p">{</span>
+    <span class="c"># 3. Change and restart, with retries</span>
+    <span class="nv">$cfg</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+    <span class="nv">$cfg</span><span class="p">.</span><span class="nv">$Name</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$Value</span> <span class="o">-match</span> <span class="s1">'^\d+$'</span><span class="p">)</span> <span class="p">{</span> <span class="no">[int]</span><span class="nv">$Value</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="nv">$Value</span> <span class="p">}</span>
+    <span class="nv">$cfg</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">10</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span>
+    <span class="nb">Invoke-WithRetry</span> <span class="p">{</span> <span class="nb">Restart-WebAppPool</span> <span class="n">-Name</span> <span class="nv">$AppPool</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="p">}</span>
+
+    <span class="c"># 4. Verify</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Setting</span> <span class="o">-File</span> <span class="nv">$Path</span><span class="p">))</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"Verification failed: $Name doesn't read back as a valid '$Value'."</span> <span class="p">}</span>
+    <span class="nb">Write-ChangeEvent</span> <span class="n">1001</span> <span class="n">Information</span> <span class="s2">"Change verified on ${env:COMPUTERNAME}: $Name is now '$Value'."</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span><span class="p">;</span> <span class="n">Setting</span> <span class="p">=</span> <span class="nv">$Name</span><span class="p">;</span> <span class="n">Old</span> <span class="p">=</span> <span class="nv">$old</span><span class="p">;</span> <span class="n">New</span> <span class="p">=</span> <span class="nv">$Value</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="s1">'Changed and verified'</span> <span class="p">}</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+    <span class="c"># 5. Roll back, and verify the rollback</span>
+    <span class="nv">$reason</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span>
+    <span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="nv">$backup</span> <span class="n">-Destination</span> <span class="nv">$Path</span> <span class="n">-Force</span>
+    <span class="k">try</span> <span class="p">{</span> <span class="nb">Invoke-WithRetry</span> <span class="p">{</span> <span class="nb">Restart-WebAppPool</span> <span class="n">-Name</span> <span class="nv">$AppPool</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="p">}</span> <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span> <span class="p">}</span>
+    <span class="nv">$restored</span> <span class="p">=</span> <span class="s2">"</span><span class="p">$((</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span><span class="p">).</span><span class="nv">$Name</span><span class="p">)</span><span class="s2">"</span> <span class="o">-eq</span> <span class="s2">"$old"</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$restored</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">Write-ChangeEvent</span> <span class="n">1002</span> <span class="n">Warning</span> <span class="s2">"Rolled back on ${env:COMPUTERNAME}: $reason"</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$env:COMPUTERNAME</span><span class="p">;</span> <span class="n">Setting</span> <span class="p">=</span> <span class="nv">$Name</span><span class="p">;</span> <span class="n">Old</span> <span class="p">=</span> <span class="nv">$old</span><span class="p">;</span> <span class="n">New</span> <span class="p">=</span> <span class="nv">$Value</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="s2">"Rolled back: $reason"</span> <span class="p">}</span>
+    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+        <span class="nb">Write-ChangeEvent</span> <span class="n">1003</span> <span class="n">Error</span> <span class="s2">"ROLLBACK FAILED on ${env:COMPUTERNAME}: $reason. Restore $backup by hand."</span>
+        <span class="k">throw</span> <span class="s2">"Rollback failed on ${env:COMPUTERNAME}. Restore $backup by hand."</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to make sure a failed change doesn't stay:</p>
+<ul>
+<li><strong>Automatic rollback</strong>, as here: the script restores the backup the moment verification fails, at 3 AM, without anyone awake.</li>
+<li><strong>Stage and swap</strong>: write the new config to a separate file, verify it there, and only then swap it in (rename, or point IIS at the new folder, as in the IIS course's deploy day). Nothing live changes until the new version has passed.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>With documented event IDs, monitoring can alert on 1003 ("rollback failed") at once and on 1002 the next morning. The change record then needs only the event IDs and the per-server result, not a story.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-17.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the retry <strong>Try it</strong> blocks. How many attempts did the first take? What error did the second end with?</li>
+<li>Run the confirmation block. When does PowerShell ask, and how does <code>-Confirm:$false</code> change that?</li>
+<li>Register the <code>LabTools</code> source and write an event. Find it with <code>Get-EventLog</code> and with <code>Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'LabTools' }</code>.</li>
+<li>Run the example script with <code>-Name Port -Value 8443 -IgnoreWindow -Confirm:$false</code>. What result do you get, and which events were written? Check <code>appsettings.json</code>.</li>
+<li>Break it on purpose: run it with <code>-Name Port -Value 99999 -IgnoreWindow -Confirm:$false</code>. What happens to the file? Which event ID was written?</li>
+<li>Run it without <code>-IgnoreWindow</code>. Does the window check let it through today? Why?</li>
+<li>Add the same window check, backup, verification and rollback to your Month 2 config-change script, then break it on purpose in the lab and prove the rollback works.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What three things should every retry loop have?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A limit on attempts, a wait between attempts (ideally growing), and a filter so only failures that can clear by themselves are retried.</p>
+</details>
+</li>
+<li>
+<p>What does <code>throw</code> with nothing after it do inside a <code>catch</code> block?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Re-throws the error being handled, so the caller sees the original error.</p>
+</details>
+</li>
+<li>
+<p>What does <code>ConfirmImpact = 'High'</code> change?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>PowerShell asks for confirmation every time the function's <code>ShouldProcess</code> is called, unless the caller passes <code>-Confirm:$false</code>.</p>
+</details>
+</li>
+<li>
+<p>Why must a rollback be verified too?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A rollback that fails silently leaves everyone believing the server is back to normal when it isn't.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-17-Set-AppSettingSafely.ps1" download>Download this lesson&rsquo;s example script (day-17-Set-AppSettingSafely.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-16.html"><small>&larr; Previous</small>Day 16: .NET, classes and enums</a><a class="next" href="day-18.html"><small>Next &rarr;</small>Day 18: Documenting your tools</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

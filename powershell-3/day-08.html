@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 8: Just Enough Administration (JEA) · PowerShell Academy</title>
+<meta name="description" content="Day 8: Just Enough Administration (JEA)">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-08.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li><li><a href="day-06.html"><span class="day">6</span>What defenders see</a></li><li><a href="day-07.html"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="day-08.html" class="current" aria-current="page"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="day-09.html"><span class="day">9</span>Secrets at scale</a></li><li><a href="day-10.html"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="day-11.html"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="day-12.html"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="day-13.html"><span class="day">13</span>Performance</a></li><li><a href="day-14.html"><span class="day">14</span>Parallel work</a></li><li><a href="day-15.html"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="day-16.html"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="day-17.html"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="day-18.html"><span class="day">18</span>Documenting your tools</a></li><li><a href="day-19.html"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 8</div>
+<h1 id="day-8-just-enough-administration-jea">Day 8: Just Enough Administration (JEA)</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-08.html">Start the Day 8 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> build an endpoint that lets someone check certificates and restart IIS on a server, and nothing else, without making them an administrator.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 40 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-problem-jea-solves">The problem JEA solves</h3>
+<p>The help desk needs to restart IIS on the web servers when the site hangs. Today that means one of two bad choices: give them admin rights on every web server, or have them call you at 2 AM.</p>
+<p><strong>Just Enough Administration</strong> (JEA) is the third choice. It's a special PowerShell remoting endpoint where:</p>
+<ul>
+<li>people connect with their <strong>own</strong> account, which has <strong>no</strong> admin rights on the server,</li>
+<li>they can run <strong>only</strong> the commands you list, with <strong>only</strong> the parameter values you allow,</li>
+<li>the commands run as a temporary admin account that exists only for that session, and</li>
+<li>everything they type is recorded in a transcript.</li>
+</ul>
+<h3 id="the-two-files">The two files</h3>
+<p>A JEA endpoint is built from two files:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Extension</th>
+<th>Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Role capability</strong></td>
+<td><code>.psrc</code></td>
+<td><em>what</em> can be run: which cmdlets, functions and programs, and which parameter values</td>
+</tr>
+<tr>
+<td><strong>Session configuration</strong></td>
+<td><code>.pssc</code></td>
+<td><em>who</em> gets which role, <em>as which account</em> it runs, and where transcripts go</td>
+</tr>
+</tbody>
+</table>
+<p>Roles are reusable: one <code>WebOperator.psrc</code> can be given to the help desk on every web server.</p>
+<h3 id="role-capability-files">Role capability files</h3>
+<p>You make one with <code>New-PSRoleCapabilityFile</code>. It must live in a folder called <strong>RoleCapabilities</strong> inside a module folder, because that's where PowerShell looks for it by name:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">C</span><span class="p">:\</span><span class="n">Program</span> <span class="n">Files</span><span class="p">\</span><span class="n">WindowsPowerShell</span><span class="p">\</span><span class="n">Modules</span><span class="p">\</span><span class="n">LabTools</span><span class="p">\</span><span class="n">RoleCapabilities</span><span class="p">\</span><span class="n">WebOperator</span><span class="p">.</span><span class="n">psrc</span>
+</code></pre></div>
+<p>The key settings:</p>
+<ul>
+<li>
+<p><strong><code>VisibleCmdlets</code></strong>: cmdlets they may run. A plain name allows every parameter. A hashtable limits the parameters and their values:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Restart-Service'</span><span class="p">;</span> <span class="n">Parameters</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Name'</span><span class="p">;</span> <span class="k">ValidateSet</span> <span class="p">=</span> <span class="s1">'W3SVC'</span><span class="p">,</span> <span class="s1">'WAS'</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<p>That allows <code>Restart-Service -Name W3SVC</code> and <code>-Name WAS</code>, and nothing else.</p>
+</li>
+<li>
+<p><strong><code>VisibleFunctions</code></strong>: functions they may run, usually from a module you wrote. A function runs with full access <em>inside</em>, so a function that wraps several steps is often safer than allowing each cmdlet.</p>
+</li>
+<li><strong><code>VisibleExternalCommands</code></strong>: programs like <code>C:\Windows\System32\whoami.exe</code>, by full path.</li>
+</ul>
+<h3 id="session-configuration-files">Session configuration files</h3>
+<p><code>New-PSSessionConfigurationFile</code> makes the <code>.pssc</code>. The settings that matter most:</p>
+<ul>
+<li><strong><code>SessionType = 'RestrictedRemoteServer'</code></strong>: start with almost nothing visible. Always use this for JEA.</li>
+<li><strong><code>RunAsVirtualAccount = $true</code></strong>: commands run as a temporary local admin account created for the session and removed after.</li>
+<li><strong><code>TranscriptDirectory</code></strong>: where every session's transcript goes.</li>
+<li><strong><code>RoleDefinitions</code></strong>: which group gets which role: <code>@{ 'LAB\Web Operators' = @{ RoleCapabilities = 'WebOperator' } }</code>.</li>
+</ul>
+<p>Check the file with <code>Test-PSSessionConfigurationFile</code>, then register it with <code>Register-PSSessionConfiguration</code>. Registering restarts WinRM, so plan it.</p>
+<h3 id="connecting">Connecting</h3>
+<p>People connect by naming the endpoint:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Enter-PSSession</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-ConfigurationName</span> <span class="n">WebOps</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-ConfigurationName</span> <span class="n">WebOps</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Restart-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span> <span class="p">}</span>
+</code></pre></div>
+<p>Inside, <code>Get-Command</code> lists only what they're allowed. Anything else is "not recognized", as if it didn't exist.</p>
+<h3 id="what-to-be-careful-of">What to be careful of</h3>
+<p>A JEA role is only as safe as the commands in it. Some commands hand back everything:</p>
+<ul>
+<li><code>Invoke-Expression</code>, <code>Start-Process</code>, <code>Add-Type</code>, <code>New-Service</code>: run anything.</li>
+<li><code>Set-Content</code> or <code>Copy-Item</code> with any path: overwrite a script that an admin runs later.</li>
+<li>A function that takes a script block or a path and runs it.</li>
+</ul>
+<p>Allow the narrowest thing that does the job: a function with a fixed task beats a cmdlet with open parameters.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Never put <code>Invoke-Expression</code>, <code>Start-Process</code>, <code>Add-Type</code>, or an unrestricted <code>Set-Content</code> in a role capability. Any one of them turns "can restart IIS" into "can do anything as an administrator". Review a role file as carefully as you'd review admin group membership, because that's what it is.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>You'll see an endpoint used with <code>Enter-PSSession -ComputerName LAB-WEB01 -ConfigurationName WebOps</code>, with <code>Invoke-Command ... -ConfigurationName WebOps</code>, or with <code>New-PSSession -ConfigurationName WebOps</code> followed by <code>Invoke-Command -Session $s</code>. All three connect to the same endpoint with the same limits.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The practice console plays the part of LAB-WEB01, and your account is in the pretend <strong>LAB\Web Operators</strong> group. Make the role capability file:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$role</span> <span class="p">=</span> <span class="s1">'C:\Program Files\WindowsPowerShell\Modules\LabTools\RoleCapabilities\WebOperator.psrc'</span>
+<span class="nb">New-PSRoleCapabilityFile</span> <span class="n">-Path</span> <span class="nv">$role</span> <span class="n">-Description</span> <span class="s1">'Check certificates and restart IIS'</span> <span class="p">`</span>
+    <span class="n">-VisibleCmdlets</span> <span class="s1">'Get-Service'</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Restart-Service'</span><span class="p">;</span> <span class="n">Parameters</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Name'</span><span class="p">;</span> <span class="k">ValidateSet</span> <span class="p">=</span> <span class="s1">'W3SVC'</span><span class="p">,</span> <span class="s1">'WAS'</span> <span class="p">}</span> <span class="p">}</span> <span class="p">`</span>
+    <span class="n">-VisibleFunctions</span> <span class="s1">'Get-LabCertStatus'</span><span class="p">,</span> <span class="s1">'Restart-LabSite'</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$role</span>
+</code></pre></div>
+<p>Make the session configuration file, check it and register it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-PSSessionConfigurationFile</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">JEA</span><span class="p">\</span><span class="n">WebOps</span><span class="p">.</span><span class="n">pssc</span> <span class="n">-SessionType</span> <span class="n">RestrictedRemoteServer</span> <span class="p">`</span>
+    <span class="n">-RunAsVirtualAccount</span> <span class="n">-TranscriptDirectory</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Transcripts</span> <span class="p">`</span>
+    <span class="n">-RoleDefinitions</span> <span class="p">@{</span> <span class="s1">'LAB\Web Operators'</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">RoleCapabilities</span> <span class="p">=</span> <span class="s1">'WebOperator'</span> <span class="p">}</span> <span class="p">}</span>
+<span class="nb">Test-PSSessionConfigurationFile</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">JEA</span><span class="p">\</span><span class="n">WebOps</span><span class="p">.</span><span class="n">pssc</span>
+<span class="nb">Register-PSSessionConfiguration</span> <span class="n">-Name</span> <span class="n">WebOps</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">JEA</span><span class="p">\</span><span class="n">WebOps</span><span class="p">.</span><span class="n">pssc</span>
+<span class="nb">Get-PSSessionConfiguration</span> <span class="n">-Name</span> <span class="n">WebOps</span>
+</code></pre></div>
+<p>Connect and see what's visible:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-ConfigurationName</span> <span class="n">WebOps</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-Command</span> <span class="p">}</span>
+</code></pre></div>
+<p>What's allowed, and what isn't:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-ConfigurationName</span> <span class="n">WebOps</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-LabCertStatus</span> <span class="p">}</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-ConfigurationName</span> <span class="n">WebOps</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Restart-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span> <span class="n">-PassThru</span> <span class="p">}</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-ConfigurationName</span> <span class="n">WebOps</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Restart-Service</span> <span class="n">-Name</span> <span class="n">WinRM</span> <span class="p">}</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span> <span class="n">-ConfigurationName</span> <span class="n">WebOps</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Remove-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">appsettings</span><span class="p">.</span><span class="n">json</span> <span class="p">}</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Builds and registers the WebOps JEA endpoint: certificate checks and</span>
+<span class="cm">    IIS restarts for the Web Operators group, nothing else.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Writes the role capability file into the LabTools module, writes the</span>
+<span class="cm">    session configuration file, tests it, and registers it. With -WhatIf it</span>
+<span class="cm">    shows what it would do. Run it on each web server, by name.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-08-New-WebOpsEndpoint.ps1 -WhatIf</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$Group</span> <span class="p">=</span> <span class="s1">'LAB\Web Operators'</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$EndpointName</span> <span class="p">=</span> <span class="s1">'WebOps'</span>
+<span class="p">)</span>
+
+<span class="nv">$moduleRoot</span> <span class="p">=</span> <span class="s1">'C:\Program Files\WindowsPowerShell\Modules\LabTools'</span>
+<span class="nv">$rolePath</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$moduleRoot</span> <span class="n">-ChildPath</span> <span class="s1">'RoleCapabilities\WebOperator.psrc'</span>
+<span class="nv">$confPath</span> <span class="p">=</span> <span class="s2">"C:\Lab\JEA\$EndpointName.pssc"</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$moduleRoot</span><span class="p">))</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"LabTools module not found at $moduleRoot"</span> <span class="p">}</span>
+
+<span class="nv">$roleSplat</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="n">Path</span>             <span class="p">=</span> <span class="nv">$rolePath</span>
+    <span class="n">Description</span>      <span class="p">=</span> <span class="s1">'Check certificates and restart IIS'</span>
+    <span class="n">VisibleCmdlets</span>   <span class="p">=</span> <span class="s1">'Get-Service'</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Restart-Service'</span><span class="p">;</span> <span class="n">Parameters</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Name'</span><span class="p">;</span> <span class="k">ValidateSet</span> <span class="p">=</span> <span class="s1">'W3SVC'</span><span class="p">,</span> <span class="s1">'WAS'</span> <span class="p">}</span> <span class="p">}</span>
+    <span class="n">VisibleFunctions</span> <span class="p">=</span> <span class="s1">'Get-LabCertStatus'</span><span class="p">,</span> <span class="s1">'Restart-LabSite'</span>
+<span class="p">}</span>
+<span class="nv">$confSplat</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="n">Path</span>                <span class="p">=</span> <span class="nv">$confPath</span>
+    <span class="n">SessionType</span>         <span class="p">=</span> <span class="s1">'RestrictedRemoteServer'</span>
+    <span class="n">RunAsVirtualAccount</span> <span class="p">=</span> <span class="nv">$true</span>
+    <span class="n">TranscriptDirectory</span> <span class="p">=</span> <span class="s1">'C:\Lab\Transcripts'</span>
+    <span class="n">RoleDefinitions</span>     <span class="p">=</span> <span class="p">@{</span> <span class="nv">$Group</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">RoleCapabilities</span> <span class="p">=</span> <span class="s1">'WebOperator'</span> <span class="p">}</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$rolePath</span><span class="p">,</span> <span class="s1">'Write role capability file'</span><span class="p">))</span> <span class="p">{</span>
+    <span class="nb">New-PSRoleCapabilityFile</span> <span class="nv">@roleSplat</span>
+<span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$confPath</span><span class="p">,</span> <span class="s1">'Write session configuration file'</span><span class="p">))</span> <span class="p">{</span>
+    <span class="nb">New-PSSessionConfigurationFile</span> <span class="nv">@confSplat</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-PSSessionConfigurationFile</span> <span class="n">-Path</span> <span class="nv">$confPath</span><span class="p">))</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"$confPath isn't valid. Nothing was registered."</span> <span class="p">}</span>
+<span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="s2">"$env:COMPUTERNAME endpoint $EndpointName"</span><span class="p">,</span> <span class="s1">'Register (restarts WinRM)'</span><span class="p">))</span> <span class="p">{</span>
+    <span class="nb">Register-PSSessionConfiguration</span> <span class="n">-Name</span> <span class="nv">$EndpointName</span> <span class="n">-Path</span> <span class="nv">$confPath</span> <span class="n">-Force</span>
+    <span class="nb">Get-PSSessionConfiguration</span> <span class="n">-Name</span> <span class="nv">$EndpointName</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">RunAsUser</span><span class="p">,</span> <span class="n">Permission</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to let the help desk restart IIS:</p>
+<ul>
+<li><strong>A JEA endpoint</strong>, as here: they connect with their own account, can run only the listed commands, and everything is transcribed.</li>
+<li><strong>A scheduled task they can trigger</strong>, which runs a fixed script as a service account: simpler to set up, but they can't pass any values and there's no record of who started it unless you add one.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>The example script makes the endpoint the same on every web server. Run it on each server by name, record the names in the change, and check each with <code>Get-PSSessionConfiguration -Name WebOps</code>.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-08.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Build the role capability and session configuration files from <strong>Try it</strong>, test the configuration, and register it.</li>
+<li>Connect and run <code>Get-Command</code>. How many commands can a Web Operator see?</li>
+<li>Restart W3SVC through the endpoint. Then try WinRM. What stops it?</li>
+<li>Try <code>Remove-Item</code> and <code>Stop-Computer</code> through the endpoint. What error do you get, and why is it "not recognized" rather than "access denied"?</li>
+<li>Try connecting to LAB-WEB02 with <code>-ConfigurationName WebOps</code>. Why does it fail?</li>
+<li>Unregister the endpoint (<code>Unregister-PSSessionConfiguration -Name WebOps</code>), then run the example script with <code>-WhatIf</code> and then without it. Connect again and check it works.</li>
+<li>On your lab VM: add <code>Restart-LabSite</code> and <code>Get-LabCertStatus</code> to your own module, build a JEA endpoint for them, and connect with a non-admin test account. Find the session's transcript afterwards.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does the role capability file decide, and what does the session configuration file decide?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The role capability (<code>.psrc</code>) decides what can be run. The session configuration (<code>.pssc</code>) decides who gets which role, which account the commands run as, and where transcripts go.</p>
+</details>
+</li>
+<li>
+<p>Where must a <code>.psrc</code> file be saved?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>In a folder called <code>RoleCapabilities</code> inside a module folder, such as <code>C:\Program Files\WindowsPowerShell\Modules\LabTools\RoleCapabilities</code>.</p>
+</details>
+</li>
+<li>
+<p>Why is allowing <code>Restart-Service</code> with <code>ValidateSet = 'W3SVC', 'WAS'</code> safer than allowing <code>Restart-Service</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It limits which services they can restart. Plain <code>Restart-Service</code> would let them restart anything, including services the server depends on.</p>
+</details>
+</li>
+<li>
+<p>Name a command that should never be in a JEA role, and say why.</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>Invoke-Expression</code> (or <code>Start-Process</code>, <code>Add-Type</code>, unrestricted <code>Set-Content</code>): each can run or plant any code, which turns a limited role into full admin rights.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-08-New-WebOpsEndpoint.ps1" download>Download this lesson&rsquo;s example script (day-08-New-WebOpsEndpoint.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-07.html"><small>&larr; Previous</small>Day 7: Constrained Language Mode and application control</a><a class="next" href="day-09.html"><small>Next &rarr;</small>Day 9: Secrets at scale</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

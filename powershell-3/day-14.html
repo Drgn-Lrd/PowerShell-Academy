@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 14: Parallel work · PowerShell Academy</title>
+<meta name="description" content="Day 14: Parallel work">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-14.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li><li><a href="day-06.html"><span class="day">6</span>What defenders see</a></li><li><a href="day-07.html"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="day-08.html"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="day-09.html"><span class="day">9</span>Secrets at scale</a></li><li><a href="day-10.html"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="day-11.html"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="day-12.html"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="day-13.html"><span class="day">13</span>Performance</a></li><li><a href="day-14.html" class="current" aria-current="page"><span class="day">14</span>Parallel work</a></li><li><a href="day-15.html"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="day-16.html"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="day-17.html"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="day-18.html"><span class="day">18</span>Documenting your tools</a></li><li><a href="day-19.html"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 14</div>
+<h1 id="day-14-parallel-work">Day 14: Parallel work</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-14.html">Start the Day 14 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> run the same check against many servers at the same time with background jobs and <code>Invoke-Command</code>, limit how many run at once, and collect every result and every error.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="why-parallel">Why parallel</h3>
+<p>Day 13 showed that most of a multi-server script's time is spent <strong>waiting</strong>: for a connection, for a ping, for a remote command to answer. While one server is thinking, your script could be asking the next one. Doing them at the same time turns "the sum of every server's wait" into "about the slowest server's wait".</p>
+<p>There are four ways to do it in Windows PowerShell 5.1, from easiest to hardest:</p>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Good for</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>Invoke-Command -ComputerName $list</code></strong></td>
+<td>running the same script block on many servers</td>
+<td>needs PowerShell remoting; already parallel, 32 at a time by default</td>
+</tr>
+<tr>
+<td><strong>Background jobs</strong> (<code>Start-Job</code>)</td>
+<td>any local work you want to run side by side</td>
+<td>each job starts a whole new PowerShell process: slow to start, heavy on memory</td>
+</tr>
+<tr>
+<td><strong>Runspaces</strong></td>
+<td>many small tasks, fast</td>
+<td>much more code, and easy to get wrong</td>
+</tr>
+<tr>
+<td><strong><code>ForEach-Object -Parallel</code></strong></td>
+<td>the same as runspaces, in one line</td>
+<td><strong>PowerShell 7 only</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Start with the first one. Reach for jobs when the work isn't a remote script block. Runspaces are for when you've measured and jobs are too slow.</p>
+<h3 id="invoke-command-is-already-parallel">Invoke-Command is already parallel</h3>
+<p><code>Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01</code> connects to all three at once and returns results as they arrive, each tagged with <code>PSComputerName</code>. <code>-ThrottleLimit</code> sets how many at a time (32 by default). Results can come back in any order, so sort them if order matters.</p>
+<p>Errors from each server come back as normal errors, tagged with the server. Collect them with <code>-ErrorVariable</code>:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$ok</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">WinRM</span> <span class="p">}</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-ErrorVariable</span> <span class="n">failed</span>
+<span class="nv">$failed</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">TargetObject</span><span class="p">)</span><span class="s2">: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+</code></pre></div>
+<h3 id="background-jobs">Background jobs</h3>
+<p>A <strong>job</strong> runs a script block in another PowerShell process while yours carries on:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$job</span> <span class="p">=</span> <span class="nb">Start-Job</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span> <span class="n">-Recurse</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">log</span> <span class="p">}</span>
+<span class="nb">Get-Job</span>
+<span class="nb">Wait-Job</span> <span class="n">-Job</span> <span class="nv">$job</span> <span class="p">|</span> <span class="nb">Receive-Job</span>
+</code></pre></div>
+<p>The commands:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Start-Job -ScriptBlock { } -ArgumentList</code></td>
+<td>starts one</td>
+</tr>
+<tr>
+<td><code>Get-Job</code></td>
+<td>lists jobs and their <code>State</code>: Running, Completed, Failed</td>
+</tr>
+<tr>
+<td><code>Wait-Job</code></td>
+<td>waits until they finish (<code>-Timeout</code> to stop waiting after a number of seconds)</td>
+</tr>
+<tr>
+<td><code>Receive-Job</code></td>
+<td>gets their output and errors; once only, unless <code>-Keep</code></td>
+</tr>
+<tr>
+<td><code>Remove-Job</code></td>
+<td>cleans up; jobs stay in your session until removed</td>
+</tr>
+</tbody>
+</table>
+<p>A job runs in a <strong>separate process</strong>, so it can't see your variables. Pass values in with <code>-ArgumentList</code> and a <code>param()</code> block, or with <code>$using:name</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$server</span> <span class="p">=</span> <span class="s1">'LAB-SQL01'</span>
+<span class="nb">Start-Job</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Test-Connection</span> <span class="n">-ComputerName</span> <span class="nv">$using</span><span class="p">:</span><span class="n">server</span> <span class="n">-Count</span> <span class="n">1</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Wait-Job</span> <span class="p">|</span> <span class="nb">Receive-Job</span>
+</code></pre></div>
+<h3 id="throttling">Throttling</h3>
+<p>Starting a hundred jobs at once starts a hundred PowerShell processes, which can bring the machine you're on to its knees. Keep a limit: start jobs until there are, say, five running, then wait for one to finish before starting the next. The example script does exactly this.</p>
+<h3 id="runspaces-and-powershell-7">Runspaces and PowerShell 7</h3>
+<p>A <strong>runspace</strong> is a PowerShell engine inside your process, without starting a new one, so it's much faster to start than a job. Using them directly means building a runspace pool and managing handles yourself:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$pool</span> <span class="p">=</span> <span class="no">[runspacefactory]</span><span class="p">::</span><span class="n">CreateRunspacePool</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">5</span><span class="p">)</span>
+<span class="nv">$pool</span><span class="p">.</span><span class="n">Open</span><span class="p">()</span>
+<span class="nv">$ps</span> <span class="p">=</span> <span class="no">[powershell]</span><span class="p">::</span><span class="n">Create</span><span class="p">().</span><span class="n">AddScript</span><span class="p">({</span> <span class="k">param</span><span class="p">(</span><span class="nv">$n</span><span class="p">)</span> <span class="nb">Test-Connection</span> <span class="n">-ComputerName</span> <span class="nv">$n</span> <span class="n">-Count</span> <span class="n">1</span> <span class="n">-Quiet</span> <span class="p">}).</span><span class="n">AddArgument</span><span class="p">(</span><span class="s1">'LAB-WEB01'</span><span class="p">)</span>
+<span class="nv">$ps</span><span class="p">.</span><span class="n">RunspacePool</span> <span class="p">=</span> <span class="nv">$pool</span>
+<span class="nv">$handle</span> <span class="p">=</span> <span class="nv">$ps</span><span class="p">.</span><span class="n">BeginInvoke</span><span class="p">()</span>
+<span class="nv">$ps</span><span class="p">.</span><span class="n">EndInvoke</span><span class="p">(</span><span class="nv">$handle</span><span class="p">)</span>
+<span class="nv">$ps</span><span class="p">.</span><span class="n">Dispose</span><span class="p">();</span> <span class="nv">$pool</span><span class="p">.</span><span class="n">Close</span><span class="p">()</span>
+</code></pre></div>
+<p>In PowerShell 7, <code>ForEach-Object -Parallel</code> does the same in one line:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$servers</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="n">-Parallel</span> <span class="p">{</span> <span class="nb">Test-Connection</span> <span class="n">-ComputerName</span> <span class="nv">$_</span> <span class="n">-Count</span> <span class="n">1</span> <span class="n">-Quiet</span> <span class="p">}</span> <span class="n">-ThrottleLimit</span> <span class="n">5</span>
+</code></pre></div>
+<p>If your servers have PowerShell 7 (see the PowerShell 7 course), that's the one to use for local parallel work.</p>
+<h3 id="parallel-doesnt-mean-safe">Parallel doesn't mean safe</h3>
+<p>Running a <em>change</em> on ten servers at once means a mistake happens on ten servers at once. For changes, the patterns from Month 3, Day 1 still apply: try one server, check it, then do the rest. Parallel is for checks and reports, or for changes you've already proven.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Don't run changes in parallel against every server at once on the first run. Do one server, verify it, then the rest. And keep the per-server results: a parallel script that only says "done" can't tell you which server it failed on.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>You'll see jobs started as <code>Start-Job -ScriptBlock { ... }</code>, as <code>Invoke-Command -ComputerName $servers -ScriptBlock { ... } -AsJob</code> (one job with a child job per server), or as <code>Start-ThreadJob</code> from the ThreadJob module (runspaces behind the familiar job commands). They all end in <code>Wait-Job</code> and <code>Receive-Job</code>.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Three servers, one at a time, timed:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$servers</span> <span class="p">=</span> <span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">,</span> <span class="s1">'LAB-SQL01'</span>
+<span class="p">(</span><span class="nb">Measure-Command</span> <span class="p">{</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$s</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$s</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">WinRM</span> <span class="p">}</span> <span class="p">}</span>
+<span class="p">}).</span><span class="n">TotalMilliseconds</span>
+</code></pre></div>
+<p>The same three at once:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">(</span><span class="nb">Measure-Command</span> <span class="p">{</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">WinRM</span> <span class="p">}</span> <span class="p">}).</span><span class="n">TotalMilliseconds</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">WinRM</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">PSComputerName</span>
+</code></pre></div>
+<p>Collect the errors too, including a server that doesn't exist:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$ok</span> <span class="p">=</span> <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-FAKE99</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nv">$env:COMPUTERNAME</span> <span class="p">}</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-ErrorVariable</span> <span class="n">failed</span>
+<span class="nv">$ok</span>
+<span class="nv">$failed</span><span class="p">.</span><span class="n">Count</span>
+</code></pre></div>
+<p>Background jobs:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$jobs</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$s</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Start-Job</span> <span class="n">-Name</span> <span class="s2">"Ping-$s"</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="k">param</span><span class="p">(</span><span class="nv">$name</span><span class="p">)</span> <span class="nb">Test-Connection</span> <span class="n">-ComputerName</span> <span class="nv">$name</span> <span class="n">-Count</span> <span class="n">1</span> <span class="n">-Quiet</span> <span class="p">}</span> <span class="n">-ArgumentList</span> <span class="nv">$s</span>
+<span class="p">}</span>
+<span class="nb">Get-Job</span>
+<span class="nv">$jobs</span> <span class="p">|</span> <span class="nb">Wait-Job</span> <span class="p">|</span> <span class="nb">Receive-Job</span>
+<span class="nb">Get-Job</span> <span class="p">|</span> <span class="nb">Remove-Job</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Runs a health check against each named server using background jobs,</span>
+<span class="cm">    with no more than -Throttle jobs running at once, and returns one row</span>
+<span class="cm">    per server including the ones that failed.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-14-Invoke-ParallelCheck.ps1 -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01, LAB-FAKE99 -Throttle 2</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span><span class="p">,</span>
+
+    <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">16</span><span class="p">)]</span>
+    <span class="no">[int]</span><span class="nv">$Throttle</span> <span class="p">=</span> <span class="n">4</span>
+<span class="p">)</span>
+
+<span class="nv">$check</span> <span class="p">=</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="nv">$name</span><span class="p">)</span>
+    <span class="nv">$up</span> <span class="p">=</span> <span class="nb">Test-Connection</span> <span class="n">-ComputerName</span> <span class="nv">$name</span> <span class="n">-Count</span> <span class="n">1</span> <span class="n">-Quiet</span>
+    <span class="nv">$w3svc</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$up</span><span class="p">)</span> <span class="p">{</span> <span class="p">(</span><span class="nb">Get-Service</span> <span class="n">-ComputerName</span> <span class="nv">$name</span> <span class="n">-Name</span> <span class="n">W3SVC</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span><span class="p">).</span><span class="n">Status</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="nv">$null</span> <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$name</span><span class="p">;</span> <span class="n">Ping</span> <span class="p">=</span> <span class="nv">$up</span><span class="p">;</span> <span class="n">W3SVC</span> <span class="p">=</span> <span class="s2">"$w3svc"</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$jobs</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$name</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+    <span class="c"># Wait while the limit is reached.</span>
+    <span class="k">while</span> <span class="p">(@(</span><span class="nb">Get-Job</span> <span class="n">-State</span> <span class="n">Running</span><span class="p">).</span><span class="n">Count</span> <span class="o">-ge</span> <span class="nv">$Throttle</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">Start-Sleep</span> <span class="n">-Milliseconds</span> <span class="n">200</span>
+    <span class="p">}</span>
+    <span class="nb">Write-Verbose</span> <span class="s2">"Starting check for $name"</span>
+    <span class="nb">Start-Job</span> <span class="n">-Name</span> <span class="s2">"Check-$name"</span> <span class="n">-ScriptBlock</span> <span class="nv">$check</span> <span class="n">-ArgumentList</span> <span class="nv">$name</span>
+<span class="p">}</span>
+
+<span class="nv">$jobs</span> <span class="p">|</span> <span class="nb">Wait-Job</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$job</span> <span class="k">in</span> <span class="nv">$jobs</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$result</span> <span class="p">=</span> <span class="nb">Receive-Job</span> <span class="n">-Job</span> <span class="nv">$job</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="n">-ErrorVariable</span> <span class="n">jobErrors</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$job</span><span class="p">.</span><span class="n">State</span> <span class="o">-eq</span> <span class="s1">'Failed'</span> <span class="o">-or</span> <span class="o">-not</span> <span class="nv">$result</span><span class="p">)</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$job</span><span class="p">.</span><span class="n">Name</span> <span class="o">-replace</span> <span class="s1">'^Check-'</span><span class="p">,</span> <span class="s1">''</span><span class="p">;</span> <span class="n">Ping</span> <span class="p">=</span> <span class="nv">$false</span><span class="p">;</span> <span class="n">W3SVC</span> <span class="p">=</span> <span class="s2">"Job failed: $jobErrors"</span> <span class="p">}</span>
+    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+        <span class="nv">$result</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Server</span><span class="p">,</span> <span class="n">Ping</span><span class="p">,</span> <span class="n">W3SVC</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="nv">$jobs</span> <span class="p">|</span> <span class="nb">Remove-Job</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to check many servers at once:</p>
+<ul>
+<li><strong><code>Invoke-Command -ComputerName $list</code></strong>: the work runs <em>on</em> each server, all at the same time. The simplest and fastest when remoting is allowed.</li>
+<li><strong>Background jobs</strong>, as in the example: the work runs on <em>your</em> machine, side by side. Use it when the check isn't a remote script block, like pinging or calling a web page on each server.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A health check that takes thirty seconds instead of five minutes can run every fifteen minutes. Keep the one-row-per-server output from Month 3, Day 4, so a parallel run still proves each server by name.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-14.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first two <strong>Try it</strong> blocks. How much faster is the parallel <code>Invoke-Command</code>?</li>
+<li>Run the error block. What's in <code>$failed</code>, and which server does it name?</li>
+<li>Run the jobs block. What <code>State</code> do the jobs have after <code>Wait-Job</code>? What happens if you run <code>Receive-Job</code> a second time on the same job?</li>
+<li>Run the example script with <code>LAB-WEB01, LAB-WEB02, LAB-SQL01, LAB-FAKE99</code> and <code>-Throttle 2 -Verbose</code>. Time it with <code>Measure-Command</code>, then time it with <code>-Throttle 4</code>. Why is the difference small here, and when would it be large?</li>
+<li>Write the same check with one <code>Invoke-Command -ComputerName</code> call instead of jobs. Which servers' rows are missing, and how would you add them back?</li>
+<li>On your lab VM: time a check against your lab servers one at a time, with jobs and with <code>Invoke-Command</code>. If your VM has PowerShell 7, try <code>ForEach-Object -Parallel</code> too.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why does running checks in parallel save time?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Most of the time is spent waiting on each server. Running them at the same time means waiting for about the slowest one, instead of all of them added up.</p>
+</details>
+</li>
+<li>
+<p>A job can't see a variable from your script. How do you pass it in?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>With <code>-ArgumentList</code> and a <code>param()</code> block in the script block, or with <code>$using:variable</code>.</p>
+</details>
+</li>
+<li>
+<p>Why throttle background jobs?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Each job starts a whole PowerShell process. Too many at once can exhaust the memory and CPU of the machine running them.</p>
+</details>
+</li>
+<li>
+<p>Why not run a new change on every server in parallel the first time?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A mistake would hit every server at once. Change one server, verify it, then do the rest.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-14-Invoke-ParallelCheck.ps1" download>Download this lesson&rsquo;s example script (day-14-Invoke-ParallelCheck.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-13.html"><small>&larr; Previous</small>Day 13: Performance</a><a class="next" href="day-15.html"><small>Next &rarr;</small>Day 15: GUIs for coworkers</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

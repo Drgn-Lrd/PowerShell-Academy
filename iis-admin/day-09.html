@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 9: Deploying sites to many servers · PowerShell Academy</title>
+<meta name="description" content="Day 9: Deploying sites to many servers">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-09.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>IIS course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>How IIS handles a request</a></li><li><a href="day-02.html"><span class="day">2</span>applicationHost.config and web.config, in depth</a></li><li><a href="day-03.html"><span class="day">3</span>App pools: identity, recycling and health</a></li><li><a href="day-04.html"><span class="day">4</span>Bindings, host names and SNI at scale</a></li><li><a href="day-05.html"><span class="day">5</span>HTTPS done properly</a></li><li><a href="day-06.html"><span class="day">6</span>Authentication and authorization</a></li><li><a href="day-07.html"><span class="day">7</span>Hardening IIS</a></li><li><a href="day-08.html"><span class="day">8</span>URL Rewrite and ARR</a></li><li><a href="day-09.html" class="current" aria-current="page"><span class="day">9</span>Deploying sites to many servers</a></li><li><a href="day-10.html"><span class="day">10</span>Logging and log analysis</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Failed Request Tracing and deeper troubleshooting</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>Performance</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Backup, restore and rebuild</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>IIS configuration as code</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">IIS</a> &rsaquo; Day 9</div>
+<h1 id="day-9-deploying-sites-to-many-servers">Day 9: Deploying sites to many servers</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-09.html">Start the Day 9 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> deploy a release to every web server from one package, keep each server's own settings, and prove by hash that every server matches the package, file for file.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="one-package-many-servers">One package, many servers</h3>
+<p>Servers behind a load balancer have to be identical: if LAB-WEB02 has an older DLL or a missing rule, users get different results depending on which server answers, and the problem looks random. The way to keep them identical:</p>
+<ol>
+<li><strong>One package:</strong> a folder (or zip) holding exactly what a release puts on a server, built once and never edited after.</li>
+<li><strong>The same steps on every server:</strong> a script, not hand copying.</li>
+<li><strong>Proof afterward:</strong> compare every file on every server with the package, by hash.</li>
+</ol>
+<p>The Sysadmin course did this for one copy (Day 11, copy and verify). Here it's a whole site, repeated per server.</p>
+<h3 id="what-differs-per-server-stays-out-of-the-package">What differs per server stays out of the package</h3>
+<p>Some files must differ: a connection string, a server name, a certificate thumbprint. Keep those out of the package and leave them in place on each server. LabApp keeps them in <code>appsettings.json</code>, which the package doesn't include. Two rules:</p>
+<ul>
+<li>The deploy never overwrites per-server files, so it can't wipe a server's settings.</li>
+<li>The check knows which files are per-server and compares them differently (with each other's structure, or against an expected value), not with the package.</li>
+</ul>
+<h3 id="mirror-dont-just-copy">Mirror, don't just copy</h3>
+<p>Copying the new files over the old leaves anything the new release deleted. An old <code>LabApp.Legacy.dll</code> left in <code>bin</code> can still be loaded, and a hand-added test page is still served. A deploy should <strong>mirror</strong>: make the server's folder match the package, removing files that aren't in it, except the per-server files.</p>
+<p><code>robocopy source dest /MIR /XF appsettings.json</code> mirrors in one command (with <code>/L</code> to list first, like <code>-WhatIf</code>). In PowerShell, compare the two file lists first, copy, then remove the extras.</p>
+<h3 id="the-order-of-a-safe-deploy">The order of a safe deploy</h3>
+<ol>
+<li>Take a server out of the load balancer (or deploy in a quiet window).</li>
+<li>Stop the app pool, so no file is in use.</li>
+<li>Back up the current site folder.</li>
+<li>Mirror the package in, keeping per-server files.</li>
+<li>Start the app pool, request the site, and check the hashes.</li>
+<li>Put it back in the load balancer, and do the next server.</li>
+</ol>
+<p>One server at a time means users are always served by a working server.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Proving a server matches the package:</p>
+<ul>
+<li><strong>Click:</strong> open both folders and compare sizes and dates. Quick, but sizes can match while content differs.</li>
+<li><strong>Command:</strong> <code>Get-FileHash</code> on both and <code>Compare-Object</code> on the hashes, for one server.</li>
+<li><strong>At scale:</strong> today's example script: every file, every server, extras and missing files included, with one line per difference.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For a deploy: the release and package location, each server by name with its backup location, the time it was done, and the hash comparison result for each (all match, or the differences and what you did about them).</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>"Deployed to the web servers" can't be checked. "LabApp 2.5 mirrored to LAB-WEB01 and LAB-WEB02, all 12 files match the package by SHA-256 on both, appsettings.json kept" can.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A deploy script that runs the same steps on every server, and checks itself afterward, is the difference between "we think they match" and "they match".</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Only deploy packages from an approved, controlled location, and keep a hash of the package itself in the change record, so you can prove what you installed. Don't leave backups of config files in a site folder where IIS might serve them.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The package and what's in it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$package</span> <span class="p">=</span> <span class="s1">'C:\Lab\Deploy\LabApp-2.5'</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$package</span> <span class="n">-Recurse</span> <span class="o">-File</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">FullName</span><span class="p">,</span> <span class="n">Length</span>
+<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="s2">"$package\Release-notes.txt"</span>
+</code></pre></div>
+<p>Compare LAB-WEB02's site folder with the package by relative path and hash:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Get-SiteHash</span> <span class="p">{</span>
+    <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Path</span><span class="p">,</span> <span class="no">[string[]]</span><span class="nv">$Exclude</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'appsettings.json'</span><span class="p">))</span>
+    <span class="nv">$root</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="nv">$Path</span><span class="p">).</span><span class="n">FullName</span>
+    <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Recurse</span> <span class="o">-File</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$Exclude</span> <span class="o">-notcontains</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Name</span> <span class="p">}</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">RelativePath</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">FullName</span><span class="p">.</span><span class="n">Substring</span><span class="p">(</span><span class="nv">$root</span><span class="p">.</span><span class="n">Length</span><span class="p">).</span><span class="n">TrimStart</span><span class="p">(</span><span class="s1">'\'</span><span class="p">);</span> <span class="n">Hash</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-FileHash</span> <span class="n">-Path</span> <span class="nv">$_</span><span class="p">.</span><span class="n">FullName</span><span class="p">).</span><span class="n">Hash</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="nv">$want</span> <span class="p">=</span> <span class="nb">Get-SiteHash</span> <span class="n">-Path</span> <span class="s1">'C:\Lab\Deploy\LabApp-2.5'</span>
+<span class="nv">$have</span> <span class="p">=</span> <span class="nb">Get-SiteHash</span> <span class="n">-Path</span> <span class="s1">'\\LAB-WEB02\C$\inetpub\LabApp'</span>
+<span class="nb">Compare-Object</span> <span class="n">-ReferenceObject</span> <span class="nv">$want</span> <span class="n">-DifferenceObject</span> <span class="nv">$have</span> <span class="n">-Property</span> <span class="n">RelativePath</span><span class="p">,</span> <span class="n">Hash</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">RelativePath</span>
+</code></pre></div>
+<p><code>&lt;=</code> means in the package but not on the server (or different); <code>=&gt;</code> means on the server but not in the package. Note <code>bin\LabApp.Legacy.dll</code>, left by an old deploy, and <code>appsettings.json.bak</code>, a backup someone left where IIS can serve it.</p>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    IIS Day 9 example: mirror a package to each web server and prove it matches.</span>
+
+<span class="cm">    For each server: backs up the site folder, stops the app pool, copies the</span>
+<span class="cm">    package in, removes files that aren't in the package (except per-server</span>
+<span class="cm">    files), starts the pool, requests the site, and compares every file by hash.</span>
+<span class="cm">    Use -WhatIf to see what it would do first.</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$Package</span> <span class="p">=</span> <span class="s1">'C:\Lab\Deploy\LabApp-2.5'</span><span class="p">,</span>
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">),</span>
+    <span class="no">[string[]]</span><span class="nv">$KeepFiles</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'appsettings.json'</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="k">function</span> <span class="nb">Get-SiteHash</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Path</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$root</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="nv">$Path</span><span class="p">).</span><span class="n">FullName</span>
+    <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="n">-Recurse</span> <span class="o">-File</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$KeepFiles</span> <span class="o">-notcontains</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Name</span> <span class="p">}</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">RelativePath</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">FullName</span><span class="p">.</span><span class="n">Substring</span><span class="p">(</span><span class="nv">$root</span><span class="p">.</span><span class="n">Length</span><span class="p">).</span><span class="n">TrimStart</span><span class="p">(</span><span class="s1">'\'</span><span class="p">);</span> <span class="n">Hash</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-FileHash</span> <span class="n">-Path</span> <span class="nv">$_</span><span class="p">.</span><span class="n">FullName</span><span class="p">).</span><span class="n">Hash</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$want</span> <span class="p">=</span> <span class="nb">Get-SiteHash</span> <span class="nv">$Package</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$site</span> <span class="p">=</span> <span class="s2">"\\$server\C$\inetpub\LabApp"</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$server</span><span class="p">,</span> <span class="s2">"Deploy </span><span class="p">$(</span><span class="nb">Split-Path</span> <span class="nv">$Package</span> <span class="n">-Leaf</span><span class="p">)</span><span class="s2">"</span><span class="p">))</span> <span class="p">{</span>
+        <span class="nb">New-Item</span> <span class="n">-Path</span> <span class="s2">"\\$server\C$\Lab\Backup"</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+        <span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="nv">$site</span> <span class="n">-Destination</span> <span class="s2">"\\$server\C$\Lab\Backup\LabApp-</span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="n">yyyyMMdd-HHmm</span><span class="p">)</span><span class="s2">"</span> <span class="n">-Recurse</span>
+        <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Stop-WebAppPool</span> <span class="n">-Name</span> <span class="n">LabAppPool</span> <span class="p">}</span>
+        <span class="nb">Copy-Item</span> <span class="n">-Path</span> <span class="s2">"$Package\*"</span> <span class="n">-Destination</span> <span class="nv">$site</span> <span class="n">-Recurse</span> <span class="n">-Force</span>
+        <span class="nv">$extra</span> <span class="p">=</span> <span class="nb">Compare-Object</span> <span class="n">-ReferenceObject</span> <span class="nv">$want</span><span class="p">.</span><span class="n">RelativePath</span> <span class="n">-DifferenceObject</span> <span class="p">(</span><span class="nb">Get-SiteHash</span> <span class="nv">$site</span><span class="p">).</span><span class="n">RelativePath</span> <span class="p">|</span>
+            <span class="nb">Where-Object</span> <span class="n">SideIndicator</span> <span class="o">-eq</span> <span class="s1">'=&gt;'</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$e</span> <span class="k">in</span> <span class="nv">$extra</span><span class="p">)</span> <span class="p">{</span> <span class="nb">Remove-Item</span> <span class="n">-Path</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$site</span> <span class="n">-ChildPath</span> <span class="nv">$e</span><span class="p">.</span><span class="n">InputObject</span><span class="p">)</span> <span class="p">}</span>
+        <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$server</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Start-WebAppPool</span> <span class="n">-Name</span> <span class="n">LabAppPool</span> <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="nv">$diff</span> <span class="p">=</span> <span class="nb">Compare-Object</span> <span class="n">-ReferenceObject</span> <span class="nv">$want</span> <span class="n">-DifferenceObject</span> <span class="p">(</span><span class="nb">Get-SiteHash</span> <span class="nv">$site</span><span class="p">)</span> <span class="n">-Property</span> <span class="n">RelativePath</span><span class="p">,</span> <span class="n">Hash</span>
+    <span class="k">try</span> <span class="p">{</span> <span class="nv">$status</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="s2">"http://</span><span class="p">$(</span><span class="nv">$server</span><span class="p">)</span><span class="s2">:8080/"</span><span class="p">).</span><span class="n">StatusCode</span> <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span> <span class="nv">$status</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span> <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Server</span>      <span class="p">=</span> <span class="nv">$server</span>
+        <span class="n">Status</span>      <span class="p">=</span> <span class="nv">$status</span>
+        <span class="n">Differences</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$diff</span><span class="p">).</span><span class="n">Count</span>
+        <span class="n">Result</span>      <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$diff</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'MATCHES PACKAGE'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'DIFFERENT'</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-09.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>List the LabApp 2.5 package. Which file is per-server and not in the package?</li>
+<li>Compare LAB-WEB02's site folder with the package. List each difference and what it means.</li>
+<li>Do the same for LAB-WEB01. Why do both show differences before the deploy?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-09-Deploy-LabApp.ps1</code>) with <code>-WhatIf</code>, and read what it would do.</li>
+<li>LAB-WEB02's app pool is stopped by the database name typo from Day 1: fix <code>Database.Name</code> in its <code>appsettings.json</code> first (keep a backup outside the site folder), then run the script for real.</li>
+<li>Read its output. Both servers should match the package, with LabApp answering 200, and <code>LabApp.Legacy.dll</code> gone from LAB-WEB02.</li>
+<li>Check <code>appsettings.json</code> on both servers is unchanged, and that each still names its own certificate thumbprint.</li>
+<li>Write the ticket note: package, servers, backups, and the hash result per server.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why must load-balanced servers be identical?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Users are served by whichever server answers. A difference shows up as a problem that seems to come and go.</p>
+</details>
+</li>
+<li>
+<p>What's wrong with copying a new release over the old one?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Files the new release removed stay behind and can still be loaded or served. Mirror instead.</p>
+</details>
+</li>
+<li>
+<p>Why keep per-server settings out of the package?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So a deploy can't overwrite them, and every server gets the same package.</p>
+</details>
+</li>
+<li>
+<p>Why deploy one server at a time?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So a working server is always there for users, and a bad release stops after one server.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/iis-admin/day-09-Deploy-LabApp.ps1" download>Download this lesson&rsquo;s example script (day-09-Deploy-LabApp.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-09-Deploy-LabApp.ps1": "<#\n    IIS Day 9 example: mirror a package to each web server and prove it matches.\n\n    For each server: backs up the site folder, stops the app pool, copies the\n    package in, removes files that aren't in the package (except per-server\n    files), starts the pool, requests the site, and compares every file by hash.\n    Use -WhatIf to see what it would do first.\n#>\n[CmdletBinding(SupportsShouldProcess)]\nparam(\n    [string]$Package = 'C:\\Lab\\Deploy\\LabApp-2.5',\n    [string[]]$ComputerName = @('LAB-WEB01', 'LAB-WEB02'),\n    [string[]]$KeepFiles = @('appsettings.json')\n)\n\nfunction Get-SiteHash([string]$Path) {\n    $root = (Get-Item -Path $Path).FullName\n    Get-ChildItem -Path $Path -Recurse -File | Where-Object { $KeepFiles -notcontains $_.Name } | ForEach-Object {\n        [pscustomobject]@{ RelativePath = $_.FullName.Substring($root.Length).TrimStart('\\'); Hash = (Get-FileHash -Path $_.FullName).Hash }\n    }\n}\n\n$want = Get-SiteHash $Package\nforeach ($server in $ComputerName) {\n    $site = \"\\\\$server\\C$\\inetpub\\LabApp\"\n    if ($PSCmdlet.ShouldProcess($server, \"Deploy $(Split-Path $Package -Leaf)\")) {\n        New-Item -Path \"\\\\$server\\C$\\Lab\\Backup\" -ItemType Directory -Force | Out-Null\n        Copy-Item -Path $site -Destination \"\\\\$server\\C$\\Lab\\Backup\\LabApp-$(Get-Date -Format yyyyMMdd-HHmm)\" -Recurse\n        Invoke-Command -ComputerName $server -ScriptBlock { Stop-WebAppPool -Name LabAppPool }\n        Copy-Item -Path \"$Package\\*\" -Destination $site -Recurse -Force\n        $extra = Compare-Object -ReferenceObject $want.RelativePath -DifferenceObject (Get-SiteHash $site).RelativePath |\n            Where-Object SideIndicator -eq '=>'\n        foreach ($e in $extra) { Remove-Item -Path (Join-Path -Path $site -ChildPath $e.InputObject) }\n        Invoke-Command -ComputerName $server -ScriptBlock { Start-WebAppPool -Name LabAppPool }\n    }\n    $diff = Compare-Object -ReferenceObject $want -DifferenceObject (Get-SiteHash $site) -Property RelativePath, Hash\n    try { $status = (Invoke-WebRequest -Uri \"http://$($server):8080/\").StatusCode } catch { $status = $_.Exception.Message }\n    [pscustomobject]@{\n        Server      = $server\n        Status      = $status\n        Differences = @($diff).Count\n        Result      = if (-not $diff) { 'MATCHES PACKAGE' } else { 'DIFFERENT' }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-08.html"><small>&larr; Previous</small>Day 8: URL Rewrite and ARR</a><a class="next" href="day-10.html"><small>Next &rarr;</small>Day 10: Logging and log analysis</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

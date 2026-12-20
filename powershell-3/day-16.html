@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 16: .NET, classes and enums · PowerShell Academy</title>
+<meta name="description" content="Day 16: .NET, classes and enums">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-16.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li><li><a href="day-06.html"><span class="day">6</span>What defenders see</a></li><li><a href="day-07.html"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="day-08.html"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="day-09.html"><span class="day">9</span>Secrets at scale</a></li><li><a href="day-10.html"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="day-11.html"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="day-12.html"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="day-13.html"><span class="day">13</span>Performance</a></li><li><a href="day-14.html"><span class="day">14</span>Parallel work</a></li><li><a href="day-15.html"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="day-16.html" class="current" aria-current="page"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="day-17.html"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="day-18.html"><span class="day">18</span>Documenting your tools</a></li><li><a href="day-19.html"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 16</div>
+<h1 id="day-16-net-classes-and-enums">Day 16: .NET, classes and enums</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-16.html">Start the Day 16 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> use .NET types and static methods when a cmdlet doesn't do the job, and define your own classes and enums to give your module's output a fixed shape.</p>
+<p><strong>Time:</strong> about 25 minutes reading, 40 minutes lab (the class and TLS parts on your lab VM).</p>
+<h2 id="read">Read</h2>
+<h3 id="powershell-sits-on-net">PowerShell sits on .NET</h3>
+<p>Every object in PowerShell is a .NET object. A date is a <code>System.DateTime</code>, a file is a <code>System.IO.FileInfo</code>, a certificate is a <code>System.Security.Cryptography.X509Certificates.X509Certificate2</code>. <code>Get-Member</code> and <code>.GetType().FullName</code> tell you which:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">GetType</span><span class="p">().</span><span class="n">FullName</span>
+<span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span> <span class="p">|</span> <span class="nb">Get-Member</span> <span class="n">-MemberType</span> <span class="n">Method</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">5</span>
+</code></pre></div>
+<p>Cmdlets cover most of what you need. Reach past them when:</p>
+<ul>
+<li>there's <strong>no cmdlet</strong> for it (checking a remote site's TLS certificate, parsing a URL into its parts),</li>
+<li>you need a <strong>conversion or calculation</strong> that's built into a type (<code>[datetime]::ParseExact</code>, <code>[math]::Round</code>),</li>
+<li>a hot loop is too slow with cmdlets (Day 13), and the module will run in FullLanguage.</li>
+</ul>
+<h3 id="static-members">Static members</h3>
+<p>A <strong>static</strong> method belongs to the type, not to an object, and you call it with <code>::</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="n">7</span><span class="p">.</span><span class="n">4567</span><span class="p">,</span> <span class="n">2</span><span class="p">)</span>
+<span class="no">[datetime]</span><span class="p">::</span><span class="n">ParseExact</span><span class="p">(</span><span class="s1">'20261218'</span><span class="p">,</span> <span class="s1">'yyyyMMdd'</span><span class="p">,</span> <span class="nv">$null</span><span class="p">)</span>
+<span class="no">[System.IO.Path]</span><span class="p">::</span><span class="n">GetFileNameWithoutExtension</span><span class="p">(</span><span class="s1">'C:\Lab\Scripts\day-11-Get-IisErrorReport.ps1'</span><span class="p">)</span>
+<span class="no">[System.Net.IPAddress]</span><span class="p">::</span><span class="n">Parse</span><span class="p">(</span><span class="s1">'10.10.20.21'</span><span class="p">)</span>
+<span class="no">[timespan]</span><span class="p">::</span><span class="n">FromMinutes</span><span class="p">(</span><span class="n">90</span><span class="p">).</span><span class="n">TotalHours</span>
+</code></pre></div>
+<p>A <strong>cast</strong> turns a value into a type, and checks it at the same time:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$u</span> <span class="p">=</span> <span class="no">[uri]</span><span class="s1">'https://lab-web01.lab.local:8443/api/orders?id=5'</span>
+<span class="nv">$u</span><span class="p">.</span><span class="n">Host</span>
+<span class="nv">$u</span><span class="p">.</span><span class="n">Port</span>
+</code></pre></div>
+<p>Type names can drop the <code>System.</code> at the front: <code>[System.Math]</code> and <code>[math]</code> are the same. To find what a type offers, use <code>[math] | Get-Member -Static</code> on your lab VM, or the .NET documentation on learn.microsoft.com.</p>
+<h3 id="add-type">Add-Type</h3>
+<p><code>Add-Type</code> does two things:</p>
+<ul>
+<li><strong><code>-AssemblyName</code></strong> loads a .NET library that isn't loaded by default, like <code>System.Windows.Forms</code> (Day 15) or <code>System.Web</code>.</li>
+<li><strong><code>-TypeDefinition</code></strong> compiles C# code into a type on the fly.</li>
+</ul>
+<p>The second is powerful and risky: it's blocked under Constrained Language Mode (Day 7), it's one of the things defenders watch for, and a reviewer has to read C# as well as PowerShell. Use it only when there's no other way, and get it reviewed.</p>
+<h3 id="enums">Enums</h3>
+<p>An <strong>enum</strong> is a fixed list of named values. It stops a status from being any string someone happens to type:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">enum</span> <span class="n">CertState</span> <span class="p">{</span>
+    <span class="n">Valid</span>
+    <span class="n">ExpiringSoon</span>
+    <span class="n">Expired</span>
+    <span class="n">NotFound</span>
+<span class="p">}</span>
+<span class="no">[CertState]</span><span class="p">::</span><span class="n">ExpiringSoon</span>
+<span class="no">[CertState]</span><span class="s1">'Expired'</span>
+<span class="no">[CertState]</span><span class="s1">'Expird'</span>      <span class="c"># error: not one of the values</span>
+</code></pre></div>
+<p>Use an enum as a parameter type and PowerShell checks the value and offers Tab completion, like <code>ValidateSet</code> but reusable across functions.</p>
+<h3 id="classes">Classes</h3>
+<p>A <strong>class</strong> defines the shape of an object: its properties, their types, and code that belongs with them. Compared with <code>[pscustomobject]@{ }</code>, a class guarantees every object has the same properties with the right types, and can have a constructor and methods:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="n">class</span> <span class="n">SiteCertCheck</span> <span class="p">{</span>
+    <span class="no">[string]</span><span class="nv">$Server</span>
+    <span class="no">[string]</span><span class="nv">$Subject</span>
+    <span class="no">[datetime]</span><span class="nv">$NotAfter</span>
+    <span class="no">[CertState]</span><span class="nv">$State</span>
+
+    <span class="n">SiteCertCheck</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$server</span><span class="p">,</span> <span class="no">[string]</span><span class="nv">$subject</span><span class="p">,</span> <span class="no">[datetime]</span><span class="nv">$notAfter</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$this</span><span class="p">.</span><span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span>
+        <span class="nv">$this</span><span class="p">.</span><span class="n">Subject</span> <span class="p">=</span> <span class="nv">$subject</span>
+        <span class="nv">$this</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">=</span> <span class="nv">$notAfter</span>
+        <span class="nv">$this</span><span class="p">.</span><span class="n">State</span> <span class="p">=</span> <span class="nv">$this</span><span class="p">.</span><span class="n">GetState</span><span class="p">(</span><span class="n">30</span><span class="p">)</span>
+    <span class="p">}</span>
+
+    <span class="no">[CertState]</span> <span class="n">GetState</span><span class="p">(</span><span class="no">[int]</span><span class="nv">$warnDays</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$this</span><span class="p">.</span><span class="n">NotAfter</span> <span class="o">-lt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">))</span> <span class="p">{</span> <span class="k">return</span> <span class="no">[CertState]</span><span class="p">::</span><span class="n">Expired</span> <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$this</span><span class="p">.</span><span class="n">NotAfter</span> <span class="o">-lt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(</span><span class="nv">$warnDays</span><span class="p">))</span> <span class="p">{</span> <span class="k">return</span> <span class="no">[CertState]</span><span class="p">::</span><span class="n">ExpiringSoon</span> <span class="p">}</span>
+        <span class="k">return</span> <span class="no">[CertState]</span><span class="p">::</span><span class="n">Valid</span>
+    <span class="p">}</span>
+
+    <span class="no">[string]</span> <span class="n">ToString</span><span class="p">()</span> <span class="p">{</span> <span class="k">return</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$this</span><span class="p">.</span><span class="n">Server</span><span class="p">)</span><span class="s2">: </span><span class="p">$(</span><span class="nv">$this</span><span class="p">.</span><span class="n">State</span><span class="p">)</span><span class="s2"> until </span><span class="p">$(</span><span class="nv">$this</span><span class="p">.</span><span class="n">NotAfter</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'yyyy-MM-dd'</span><span class="p">))</span><span class="s2">"</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$check</span> <span class="p">=</span> <span class="no">[SiteCertCheck]</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'CN=lab-web01.lab.local'</span><span class="p">,</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(</span><span class="n">12</span><span class="p">))</span>
+<span class="nv">$check</span><span class="p">.</span><span class="n">State</span>
+</code></pre></div>
+<p>Things that catch people out:</p>
+<ul>
+<li>Methods must say what they return (<code>[CertState]</code>, <code>[void]</code>) and must use <code>return</code>; output doesn't fall out of a method the way it does from a function.</li>
+<li>Inside a class, refer to properties with <code>$this.</code>.</li>
+<li>A class defined in a module isn't visible to the caller after <code>Import-Module</code>. Use <code>using module LabTools</code> at the top of the script instead.</li>
+<li>Changing a class means starting a new PowerShell window: the old definition stays loaded.</li>
+</ul>
+<p>For most module output, <code>[pscustomobject]</code> with a consistent set of properties is enough. Reach for a class when several functions pass the same kind of object between them, or when the object needs its own methods.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A TLS check written with .NET can skip certificate validation (a callback that returns <code>$true</code> for everything). Use that only to <em>read</em> a certificate you're checking, never in code that sends data or credentials, and say so in a comment. Code that trusts every certificate is exactly what an attacker in the middle of a connection hopes for.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>You'll see objects created as <code>New-Object System.Net.Sockets.TcpClient</code>, as <code>[System.Net.Sockets.TcpClient]::new()</code>, and from a class as <code>[SiteCertCheck]::new(...)</code> or <code>New-Object SiteCertCheck -ArgumentList ...</code>. Same object; <code>::new()</code> is faster and shows the constructor's parameters with Ctrl+Space in the ISE.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>What type is it, and what can it do?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">GetType</span><span class="p">().</span><span class="n">FullName</span>
+<span class="nb">Get-Item</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Config</span><span class="p">\</span><span class="n">web1</span><span class="p">.</span><span class="n">config</span> <span class="p">|</span> <span class="nb">Get-Member</span> <span class="n">-MemberType</span> <span class="n">Method</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">5</span>
+</code></pre></div>
+<p>Static methods:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="n">7</span><span class="p">.</span><span class="n">4567</span><span class="p">,</span> <span class="n">2</span><span class="p">)</span>
+<span class="no">[datetime]</span><span class="p">::</span><span class="n">ParseExact</span><span class="p">(</span><span class="s1">'20261218'</span><span class="p">,</span> <span class="s1">'yyyyMMdd'</span><span class="p">,</span> <span class="nv">$null</span><span class="p">)</span>
+<span class="no">[System.IO.Path]</span><span class="p">::</span><span class="n">GetFileNameWithoutExtension</span><span class="p">(</span><span class="s1">'C:\Lab\Scripts\day-11-Get-IisErrorReport.ps1'</span><span class="p">)</span>
+<span class="no">[System.IO.Path]</span><span class="p">::</span><span class="n">GetExtension</span><span class="p">(</span><span class="s1">'C:\Lab\Config\web1.config'</span><span class="p">)</span>
+<span class="no">[timespan]</span><span class="p">::</span><span class="n">FromMinutes</span><span class="p">(</span><span class="n">90</span><span class="p">).</span><span class="n">TotalHours</span>
+</code></pre></div>
+<p>A cast as a check:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$u</span> <span class="p">=</span> <span class="no">[uri]</span><span class="s1">'https://lab-web01.lab.local:8443/api/orders?id=5'</span>
+<span class="nv">$u</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Scheme</span><span class="p">,</span> <span class="n">Host</span><span class="p">,</span> <span class="n">Port</span><span class="p">,</span> <span class="n">AbsolutePath</span><span class="p">,</span> <span class="n">Query</span>
+<span class="no">[System.Net.IPAddress]</span><span class="p">::</span><span class="n">Parse</span><span class="p">(</span><span class="s1">'10.10.20.21'</span><span class="p">)</span>
+<span class="no">[System.Net.IPAddress]</span><span class="p">::</span><span class="n">Parse</span><span class="p">(</span><span class="s1">'10.10.20.300'</span><span class="p">)</span>
+</code></pre></div>
+<p>The practice console doesn't have PowerShell classes, enums, or network sockets. Run the <strong>Read</strong> examples for those on your lab VM.</p>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Connects to each site's HTTPS port, reads the certificate the site</span>
+<span class="cm">    actually presents, and returns one SiteCertCheck object per site.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Run this on your lab VM: it uses .NET network classes and a PowerShell</span>
+<span class="cm">    class, which the practice console doesn't have.</span>
+<span class="cm">    Certificate validation is turned off for this connection ONLY so an</span>
+<span class="cm">    expired or untrusted certificate can still be read and reported.</span>
+<span class="cm">    No data is sent over the connection.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-16-Test-SiteCertificate.ps1 -Site lab-web01.lab.local, lab-web02.lab.local -WarnDays 30</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="no">[string[]]</span><span class="nv">$Site</span><span class="p">,</span>
+
+    <span class="no">[int]</span><span class="nv">$Port</span> <span class="p">=</span> <span class="n">443</span><span class="p">,</span>
+
+    <span class="no">[int]</span><span class="nv">$WarnDays</span> <span class="p">=</span> <span class="n">30</span>
+<span class="p">)</span>
+
+<span class="n">enum</span> <span class="n">CertState</span> <span class="p">{</span> <span class="n">Valid</span><span class="p">;</span> <span class="n">ExpiringSoon</span><span class="p">;</span> <span class="n">Expired</span><span class="p">;</span> <span class="n">Unreachable</span> <span class="p">}</span>
+
+<span class="n">class</span> <span class="n">SiteCertCheck</span> <span class="p">{</span>
+    <span class="no">[string]</span><span class="nv">$Site</span>
+    <span class="no">[string]</span><span class="nv">$Subject</span>
+    <span class="no">[string]</span><span class="nv">$Thumbprint</span>
+    <span class="no">[Nullable[datetime]]</span><span class="nv">$NotAfter</span>
+    <span class="no">[CertState]</span><span class="nv">$State</span>
+    <span class="no">[string]</span><span class="nv">$Detail</span>
+<span class="p">}</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$name</span> <span class="k">in</span> <span class="nv">$Site</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$result</span> <span class="p">=</span> <span class="no">[SiteCertCheck]</span><span class="p">::</span><span class="n">new</span><span class="p">()</span>
+    <span class="nv">$result</span><span class="p">.</span><span class="n">Site</span> <span class="p">=</span> <span class="s2">"${name}:$Port"</span>
+    <span class="nv">$tcp</span> <span class="p">=</span> <span class="nv">$null</span><span class="p">;</span> <span class="nv">$ssl</span> <span class="p">=</span> <span class="nv">$null</span>
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="nv">$tcp</span> <span class="p">=</span> <span class="no">[System.Net.Sockets.TcpClient]</span><span class="p">::</span><span class="n">new</span><span class="p">()</span>
+        <span class="nv">$tcp</span><span class="p">.</span><span class="n">ReceiveTimeout</span> <span class="p">=</span> <span class="n">5000</span>
+        <span class="nv">$tcp</span><span class="p">.</span><span class="n">Connect</span><span class="p">(</span><span class="nv">$name</span><span class="p">,</span> <span class="nv">$Port</span><span class="p">)</span>
+        <span class="c"># Read-only check: accept any certificate so expired ones can be reported. Never reuse this callback to send data.</span>
+        <span class="nv">$ssl</span> <span class="p">=</span> <span class="no">[System.Net.Security.SslStream]</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="nv">$tcp</span><span class="p">.</span><span class="n">GetStream</span><span class="p">(),</span> <span class="nv">$false</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$true</span> <span class="p">})</span>
+        <span class="nv">$ssl</span><span class="p">.</span><span class="n">AuthenticateAsClient</span><span class="p">(</span><span class="nv">$name</span><span class="p">)</span>
+        <span class="nv">$cert</span> <span class="p">=</span> <span class="no">[System.Security.Cryptography.X509Certificates.X509Certificate2]</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="nv">$ssl</span><span class="p">.</span><span class="n">RemoteCertificate</span><span class="p">)</span>
+
+        <span class="nv">$result</span><span class="p">.</span><span class="n">Subject</span> <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">Subject</span>
+        <span class="nv">$result</span><span class="p">.</span><span class="n">Thumbprint</span> <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">Thumbprint</span>
+        <span class="nv">$result</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">=</span> <span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span>
+        <span class="nv">$result</span><span class="p">.</span><span class="n">State</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span> <span class="o">-lt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">))</span> <span class="p">{</span> <span class="no">[CertState]</span><span class="p">::</span><span class="n">Expired</span> <span class="p">}</span>
+                        <span class="k">elseif</span> <span class="p">(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span> <span class="o">-lt</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(</span><span class="nv">$WarnDays</span><span class="p">))</span> <span class="p">{</span> <span class="no">[CertState]</span><span class="p">::</span><span class="n">ExpiringSoon</span> <span class="p">}</span>
+                        <span class="k">else</span> <span class="p">{</span> <span class="no">[CertState]</span><span class="p">::</span><span class="n">Valid</span> <span class="p">}</span>
+        <span class="nv">$result</span><span class="p">.</span><span class="n">Detail</span> <span class="p">=</span> <span class="s2">"</span><span class="p">$(</span><span class="no">[int]</span><span class="p">(</span><span class="nv">$cert</span><span class="p">.</span><span class="n">NotAfter</span> <span class="p">-</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)).</span><span class="n">TotalDays</span><span class="p">)</span><span class="s2"> days left"</span>
+    <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+        <span class="nv">$result</span><span class="p">.</span><span class="n">State</span> <span class="p">=</span> <span class="no">[CertState]</span><span class="p">::</span><span class="n">Unreachable</span>
+        <span class="nv">$result</span><span class="p">.</span><span class="n">Detail</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">InnerException</span><span class="p">.</span><span class="n">Message</span>
+        <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$result</span><span class="p">.</span><span class="n">Detail</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$result</span><span class="p">.</span><span class="n">Detail</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span> <span class="p">}</span>
+    <span class="p">}</span> <span class="k">finally</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$ssl</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$ssl</span><span class="p">.</span><span class="n">Dispose</span><span class="p">()</span> <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$tcp</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$tcp</span><span class="p">.</span><span class="n">Dispose</span><span class="p">()</span> <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="nv">$result</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to check a site's certificate:</p>
+<ul>
+<li><strong>Connect and read what the site presents</strong>, as here, with .NET: proves what clients actually see, including a wrong certificate bound to the site.</li>
+<li><strong>Read the certificate store on the server</strong>: <code>Get-ChildItem Cert:\LocalMachine\My</code> (Month 1) or <code>Get-LabCertStatus</code>. Simple, works in Constrained Language Mode, but shows what's installed, not what IIS is serving.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Run the site check against every site, by name, once a week, and compare it with the store check. When they disagree, IIS is serving a different certificate from the one you think, which is exactly what goes wrong after a certificate renewal.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-16.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the <strong>Try it</strong> blocks. What type does <code>Get-Date</code> return? What does the bad IP address do?</li>
+<li>Use <code>[datetime]::ParseExact</code> to turn <code>18/12/2026 08:12</code> into a date. What format string do you need?</li>
+<li>Pull the host and port out of <code>https://lab-sql01.lab.local:1433/</code> with a <code>[uri]</code> cast.</li>
+<li>On your lab VM: create the <code>CertState</code> enum and the <code>SiteCertCheck</code> class from <strong>Read</strong>. Make one with a date 12 days away and one 60 days away, and check their <code>State</code>. Try casting <code>'Expird'</code> to <code>[CertState]</code>.</li>
+<li>On your lab VM: run the example script against your lab web server and a name that doesn't exist. What <code>State</code> and <code>Detail</code> does each get?</li>
+<li>On your lab VM: compare the example script's thumbprint with <code>Get-ChildItem Cert:\LocalMachine\My</code> on the same server. Do they match?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>When should you reach past cmdlets to .NET?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>When there's no cmdlet for the job, when a type has a built-in conversion or calculation you need, or when a hot loop is too slow, as long as the code won't run under Constrained Language Mode.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>[math]::Round(2.5)</code> and <code>$x.Round()</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>::</code> calls a static method on the type itself. <code>.</code> calls a method on an object. <code>Round</code> is static, so it's called on <code>[math]</code>.</p>
+</details>
+</li>
+<li>
+<p>What does an enum give you over a plain string?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Only the listed values are accepted, a typo is an error, and it works as a parameter type with Tab completion.</p>
+</details>
+</li>
+<li>
+<p>A class method outputs a value but the caller gets nothing. Why?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Class methods don't send output like functions do. The method must declare a return type and use <code>return</code>.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-16-Test-SiteCertificate.ps1" download>Download this lesson&rsquo;s example script (day-16-Test-SiteCertificate.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-11-Get-IisErrorReport.ps1": "<#\n.SYNOPSIS\n    Reads IIS W3C log files and reports the URLs with the most errors,\n    with how many errors, which status codes, and the slowest time.\n\n.DESCRIPTION\n    Each request line is matched against a pattern built from the column\n    shapes. Lines that don't fit are counted and reported with -Verbose,\n    rather than being turned into wrong values.\n\n.EXAMPLE\n    .\\day-11-Get-IisErrorReport.ps1 -Path C:\\Lab\\WebLogs\\iis -Top 5 -Verbose\n#>\n[CmdletBinding()]\nparam(\n    [Parameter(Mandatory)]\n    [ValidateScript({ Test-Path -Path $_ -PathType Container })]\n    [string]$Path,\n\n    [int]$Top = 10,\n\n    [ValidateRange(400, 599)]\n    [int]$MinStatus = 500\n)\n\n# date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs(User-Agent) cs(Referer) sc-status sc-substatus sc-win32-status time-taken\n$pattern = '^(?<date>\\S+) (?<time>\\S+) (?<server>[\\d.]+) (?<method>[A-Z]+) (?<url>\\S+) \\S+ \\d+ \\S+ (?<client>[\\d.]+) \\S+ \\S+ (?<status>\\d{3}) \\d+ \\d+ (?<ms>\\d+)$'\n\n$bad = 0\n$requests = foreach ($file in Get-ChildItem -Path $Path -Filter *.log) {\n    foreach ($line in Get-Content -Path $file.FullName) {\n        if ($line.StartsWith('#')) { continue }\n        if ($line -match $pattern) {\n            [pscustomobject]@{\n                Log    = $file.Name\n                Url    = $Matches.url\n                Status = [int]$Matches.status\n                Ms     = [int]$Matches.ms\n            }\n        } else {\n            $bad++\n        }\n    }\n}\nWrite-Verbose \"$($requests.Count) requests read, $bad lines didn't match the pattern.\"\n\n$requests | Where-Object Status -ge $MinStatus | Group-Object -Property Url | ForEach-Object {\n    [pscustomobject]@{\n        Url      = $_.Name\n        Errors   = $_.Count\n        Statuses = ($_.Group.Status | Sort-Object -Unique) -join ', '\n        Logs     = ($_.Group.Log | Sort-Object -Unique) -join ', '\n        SlowMs   = ($_.Group.Ms | Measure-Object -Maximum).Maximum\n    }\n} | Sort-Object -Property Errors -Descending | Select-Object -First $Top\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-15.html"><small>&larr; Previous</small>Day 15: GUIs for coworkers</a><a class="next" href="day-17.html"><small>Next &rarr;</small>Day 17: Patterns for safe changes</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

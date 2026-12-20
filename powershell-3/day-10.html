@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 10: Regular expressions, deeper · PowerShell Academy</title>
+<meta name="description" content="Day 10: Regular expressions, deeper">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-10.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li><li><a href="day-06.html"><span class="day">6</span>What defenders see</a></li><li><a href="day-07.html"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="day-08.html"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="day-09.html"><span class="day">9</span>Secrets at scale</a></li><li><a href="day-10.html" class="current" aria-current="page"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="day-11.html"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="day-12.html"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="day-13.html"><span class="day">13</span>Performance</a></li><li><a href="day-14.html"><span class="day">14</span>Parallel work</a></li><li><a href="day-15.html"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="day-16.html"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="day-17.html"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="day-18.html"><span class="day">18</span>Documenting your tools</a></li><li><a href="day-19.html"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 10</div>
+<h1 id="day-10-regular-expressions-deeper">Day 10: Regular expressions, deeper</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-10.html">Start the Day 10 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> use named captures, lookarounds, lazy matching and <code>switch -Regex</code>, read someone else's regex piece by piece, and decide when a string method is clearer.</p>
+<p><strong>Time:</strong> about 25 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="where-month-1-left-off">Where Month 1 left off</h3>
+<p>You already know <code>-match</code>, <code>-replace</code>, <code>\d</code>, <code>\w</code>, <code>+</code>, <code>*</code>, <code>^</code>, <code>$</code> and numbered groups like <code>(\d+)</code> with <code>$Matches[1]</code>. Today adds the pieces that make a regex readable and precise.</p>
+<h3 id="named-captures">Named captures</h3>
+<p><code>(?&lt;name&gt;...)</code> gives a group a name. Instead of remembering that the status code is group 3, you write:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$line</span> <span class="p">=</span> <span class="s1">'2026-12-18 08:12:44 ERROR Request from 192.0.2.34 /api/orders 500 Error code E1043'</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$line</span> <span class="o">-match</span> <span class="s1">'(?&lt;level&gt;ERROR|WARN) Request from (?&lt;ip&gt;[\d.]+) (?&lt;url&gt;\S+) (?&lt;status&gt;\d{3})'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$Matches</span><span class="p">.</span><span class="n">level</span>
+    <span class="nv">$Matches</span><span class="p">.</span><span class="n">ip</span>
+    <span class="nv">$Matches</span><span class="p">.</span><span class="n">status</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Names turn a regex into something close to documentation, and make the code after it easy to read: <code>$Matches.status</code> explains itself, <code>$Matches[4]</code> doesn't.</p>
+<h3 id="greedy-and-lazy">Greedy and lazy</h3>
+<p><code>+</code> and <code>*</code> are <strong>greedy</strong>: they match as much as they can, then give back only what they must. Add <code>?</code> to make them <strong>lazy</strong>: as little as possible.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="s1">'&lt;add key="Port" value="443" /&gt;'</span> <span class="o">-match</span> <span class="s1">'key="(.+)"'</span>
+<span class="nv">$Matches</span><span class="p">[</span><span class="n">1</span><span class="p">]</span>
+<span class="s1">'&lt;add key="Port" value="443" /&gt;'</span> <span class="o">-match</span> <span class="s1">'key="(.+?)"'</span>
+<span class="nv">$Matches</span><span class="p">[</span><span class="n">1</span><span class="p">]</span>
+</code></pre></div>
+<p>The greedy version runs to the <em>last</em> quote on the line. The lazy one stops at the first. A more precise pattern is often better still: <code>key="([^"]+)"</code> means "anything but a quote", so it can't run past the closing quote at all.</p>
+<h3 id="lookarounds">Lookarounds</h3>
+<p>A <strong>lookaround</strong> checks what's next to the match without including it:</p>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Means</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(?=...)</code></td>
+<td>followed by</td>
+<td><code>\d+(?= ms)</code> matches <code>250</code> in <code>250 ms</code></td>
+</tr>
+<tr>
+<td><code>(?!...)</code></td>
+<td>not followed by</td>
+<td><code>LAB-WEB\d+(?!\.lab)</code> matches names without the domain</td>
+</tr>
+<tr>
+<td><code>(?&lt;=...)</code></td>
+<td>preceded by</td>
+<td><code>(?&lt;=code )E\d+</code> matches <code>E1043</code> in <code>Error code E1043</code></td>
+</tr>
+<tr>
+<td><code>(?&lt;!...)</code></td>
+<td>not preceded by</td>
+<td><code>(?&lt;!#)\bpassword\b</code> skips commented-out lines that start the word with <code>#</code></td>
+</tr>
+</tbody>
+</table>
+<p>They're useful with <code>-replace</code>, because only the matched part changes:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="s1">'Server=LAB-SQL01;Port=1433'</span> <span class="o">-replace</span> <span class="s1">'(?&lt;=Server=)[^;]+'</span><span class="p">,</span> <span class="s1">'LAB-SQL02'</span>
+</code></pre></div>
+<h3 id="switch-regex">switch -Regex</h3>
+<p>When one line could match several patterns, <code>switch -Regex</code> reads better than a chain of <code>if</code>/<code>elseif</code>, and <code>$Matches</code> is set inside each branch:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$lines</span> <span class="p">=</span> <span class="s1">'ERROR Disk full on D:'</span><span class="p">,</span> <span class="s1">'WARN Slow response 3400 ms'</span><span class="p">,</span> <span class="s1">'INFO Started'</span>
+<span class="k">switch</span> <span class="o">-Regex</span> <span class="p">(</span><span class="nv">$lines</span><span class="p">)</span> <span class="p">{</span>
+    <span class="s1">'^ERROR (?&lt;msg&gt;.+)'</span>          <span class="p">{</span> <span class="s2">"Error: </span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">msg</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+    <span class="s1">'^WARN .+ (?&lt;ms&gt;\d+) ms'</span>     <span class="p">{</span> <span class="s2">"Slow: </span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">ms</span><span class="p">)</span><span class="s2"> ms"</span> <span class="p">}</span>
+    <span class="k">default</span>                      <span class="p">{</span> <span class="s2">"Skipped: $_"</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="the-regex-class">The [regex] class</h3>
+<p><code>-match</code> finds the first match. The <code>[regex]</code> class does more:</p>
+<ul>
+<li><code>[regex]::Matches($text, $pattern)</code> returns <strong>every</strong> match, each with <code>.Value</code> and <code>.Groups</code>.</li>
+<li><code>[regex]::new($pattern, 'IgnoreCase, Multiline')</code> builds a reusable pattern with options. <code>Multiline</code> makes <code>^</code> and <code>$</code> match at each line, not just the start and end of the text.</li>
+<li><code>[regex]::Escape($text)</code> puts <code>\</code> before special characters, so a server name or path with dots can be matched literally.</li>
+</ul>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$text</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">WebLogs</span><span class="p">\</span><span class="n">app</span><span class="p">-</span><span class="n">1218</span><span class="p">.</span><span class="n">log</span> <span class="n">-Raw</span>
+<span class="no">[regex]</span><span class="p">::</span><span class="n">Matches</span><span class="p">(</span><span class="nv">$text</span><span class="p">,</span> <span class="s1">'E\d{4}'</span><span class="p">)</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">Value</span> <span class="n">-NoElement</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">Count</span> <span class="n">-Descending</span>
+</code></pre></div>
+<h3 id="reading-a-regex-someone-else-wrote">Reading a regex someone else wrote</h3>
+<p>Take it apart left to right, and write each piece on its own line. This pattern from a monitoring script:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="s1">'^(?&lt;host&gt;LAB-[A-Z]+\d{2})\s+(?&lt;svc&gt;\w+)\s+(?!Running)(?&lt;state&gt;\w+)$'</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>^</code></td>
+<td>start of the line</td>
+</tr>
+<tr>
+<td><code>(?&lt;host&gt;LAB-[A-Z]+\d{2})</code></td>
+<td><code>LAB-</code>, letters, two digits, saved as <strong>host</strong></td>
+</tr>
+<tr>
+<td><code>\s+</code></td>
+<td>one or more spaces</td>
+</tr>
+<tr>
+<td><code>(?&lt;svc&gt;\w+)</code></td>
+<td>a word, saved as <strong>svc</strong></td>
+</tr>
+<tr>
+<td><code>\s+</code></td>
+<td>spaces</td>
+</tr>
+<tr>
+<td><code>(?!Running)</code></td>
+<td>as long as the next word isn't <code>Running</code></td>
+</tr>
+<tr>
+<td><code>(?&lt;state&gt;\w+)$</code></td>
+<td>the last word, saved as <strong>state</strong>, at the end of the line</td>
+</tr>
+</tbody>
+</table>
+<p>So: "lines for a lab server whose service isn't running". Writing it out like that is also the best comment to leave above the regex.</p>
+<h3 id="when-not-to-use-a-regex">When not to use a regex</h3>
+<p>A string method is often clearer for simple jobs: <code>.StartsWith('ERROR')</code>, <code>.Contains('/api/')</code>, <code>.Split(' ')</code>, <code>.Replace('LabAp', 'LabApp')</code>. String methods are literal, so dots and brackets mean themselves. Reach for a regex when the text has a pattern, not just a fixed piece.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A regex used to validate input (a server name, a path) must be anchored with <code>^</code> and <code>$</code>. <code>'LAB-WEB01; Remove-Item C:\' -match 'LAB-WEB\d+'</code> is <code>True</code>, because the pattern only has to match <em>somewhere</em>. <code>'^LAB-WEB\d{2}$'</code> only accepts the whole value. The same goes for <code>[ValidatePattern()]</code>.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>You'll see regex matching written as <code>-match</code>, <code>[regex]::IsMatch($text, $pattern)</code>, <code>Select-String -Pattern</code>, or <code>$text -cmatch</code> for case-sensitive matching. And <code>-replace</code> is the same engine as <code>[regex]::Replace()</code>.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Pull the pieces out of a log line with named captures:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$line</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">WebLogs</span><span class="p">\</span><span class="n">app</span><span class="p">-</span><span class="n">1218</span><span class="p">.</span><span class="n">log</span> <span class="p">|</span> <span class="nb">Select-String</span> <span class="n">-Pattern</span> <span class="s1">'ERROR'</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span>
+<span class="nv">$line</span><span class="p">.</span><span class="n">Line</span> <span class="o">-match</span> <span class="s1">'^(?&lt;date&gt;\S+) (?&lt;time&gt;\S+) (?&lt;level&gt;\w+) .+ from (?&lt;ip&gt;[\d.]+) (?&lt;url&gt;\S+) (?&lt;status&gt;\d{3}).+code (?&lt;code&gt;E\d+)'</span>
+<span class="nv">$Matches</span>
+</code></pre></div>
+<p>Greedy versus lazy versus "anything but":</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$xml</span> <span class="p">=</span> <span class="s1">'&lt;add key="Port" value="443" /&gt;'</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$xml</span> <span class="o">-match</span> <span class="s1">'key="(.+)"'</span><span class="p">)</span>     <span class="p">{</span> <span class="s2">"greedy:     </span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">[</span><span class="n">1</span><span class="p">])</span><span class="s2">"</span> <span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$xml</span> <span class="o">-match</span> <span class="s1">'key="(.+?)"'</span><span class="p">)</span>    <span class="p">{</span> <span class="s2">"lazy:       </span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">[</span><span class="n">1</span><span class="p">])</span><span class="s2">"</span> <span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$xml</span> <span class="o">-match</span> <span class="s1">'key="([^"]+)"'</span><span class="p">)</span>  <span class="p">{</span> <span class="s2">"not-quote:  </span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">[</span><span class="n">1</span><span class="p">])</span><span class="s2">"</span> <span class="p">}</span>
+</code></pre></div>
+<p>Lookarounds:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="no">[regex]</span><span class="p">::</span><span class="n">Matches</span><span class="p">(</span><span class="s1">'took 250 ms, then 3400 ms'</span><span class="p">,</span> <span class="s1">'\d+(?= ms)'</span><span class="p">)</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="n">Value</span>
+<span class="s1">'Error code E1043'</span> <span class="o">-match</span> <span class="s1">'(?&lt;=code )E\d+'</span>
+<span class="nv">$Matches</span><span class="p">[</span><span class="n">0</span><span class="p">]</span>
+<span class="s1">'Server=LAB-SQL01;Port=1433'</span> <span class="o">-replace</span> <span class="s1">'(?&lt;=Server=)[^;]+'</span><span class="p">,</span> <span class="s1">'LAB-SQL02'</span>
+</code></pre></div>
+<p>Why anchors matter for validation:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="s1">'LAB-WEB01; Remove-Item C:\'</span> <span class="o">-match</span> <span class="s1">'LAB-WEB\d+'</span>
+<span class="s1">'LAB-WEB01; Remove-Item C:\'</span> <span class="o">-match</span> <span class="s1">'^LAB-WEB\d{2}$'</span>
+<span class="s1">'LAB-WEB01'</span> <span class="o">-match</span> <span class="s1">'^LAB-WEB\d{2}$'</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Sorts application log lines into request errors, other errors and</span>
+<span class="cm">    warnings with switch -Regex, and returns one object for each.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-10-Read-AppLog.ps1 -Path C:\Lab\WebLogs\app-1218.log -Verbose</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="p">[</span><span class="n">ValidateScript</span><span class="p">({</span> <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$_</span> <span class="n">-PathType</span> <span class="n">Leaf</span> <span class="p">})]</span>
+    <span class="no">[string]</span><span class="nv">$Path</span>
+<span class="p">)</span>
+
+<span class="nv">$skipped</span> <span class="p">=</span> <span class="n">0</span>
+<span class="k">switch</span> <span class="o">-Regex</span> <span class="p">(</span><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$Path</span><span class="p">)</span> <span class="p">{</span>
+    <span class="c"># date, time, ERROR Request from &lt;ip&gt; &lt;url&gt; &lt;status&gt; ... code &lt;code&gt;</span>
+    <span class="s1">'^(?&lt;date&gt;\S+) (?&lt;time&gt;\S+) ERROR Request from (?&lt;ip&gt;[\d.]+) (?&lt;url&gt;\S+) (?&lt;status&gt;\d{3}).*code (?&lt;code&gt;E\d+)'</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Time</span>   <span class="p">=</span> <span class="no">[datetime]</span><span class="s2">"</span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">date</span><span class="p">)</span><span class="s2"> </span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">time</span><span class="p">)</span><span class="s2">"</span>
+            <span class="n">Kind</span>   <span class="p">=</span> <span class="s1">'Request error'</span>
+            <span class="n">Detail</span> <span class="p">=</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">url</span><span class="p">)</span><span class="s2"> returned </span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">status</span><span class="p">)</span><span class="s2"> (</span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">code</span><span class="p">)</span><span class="s2">) for </span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">ip</span><span class="p">)</span><span class="s2">"</span>
+        <span class="p">}</span>
+        <span class="k">continue</span>
+    <span class="p">}</span>
+    <span class="c"># date, time, ERROR &lt;message&gt; Error code &lt;code&gt;</span>
+    <span class="s1">'^(?&lt;date&gt;\S+) (?&lt;time&gt;\S+) ERROR (?&lt;msg&gt;.+?)\s+Error code (?&lt;code&gt;E\d+)'</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Time</span>   <span class="p">=</span> <span class="no">[datetime]</span><span class="s2">"</span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">date</span><span class="p">)</span><span class="s2"> </span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">time</span><span class="p">)</span><span class="s2">"</span>
+            <span class="n">Kind</span>   <span class="p">=</span> <span class="s1">'Error'</span>
+            <span class="n">Detail</span> <span class="p">=</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">msg</span><span class="p">)</span><span class="s2"> (</span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">code</span><span class="p">)</span><span class="s2">)"</span>
+        <span class="p">}</span>
+        <span class="k">continue</span>
+    <span class="p">}</span>
+    <span class="c"># date, time, WARN &lt;message&gt;</span>
+    <span class="s1">'^(?&lt;date&gt;\S+) (?&lt;time&gt;\S+) WARN\s+(?&lt;msg&gt;.+)'</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Time</span>   <span class="p">=</span> <span class="no">[datetime]</span><span class="s2">"</span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">date</span><span class="p">)</span><span class="s2"> </span><span class="p">$(</span><span class="nv">$Matches</span><span class="p">.</span><span class="n">time</span><span class="p">)</span><span class="s2">"</span>
+            <span class="n">Kind</span>   <span class="p">=</span> <span class="s1">'Warning'</span>
+            <span class="n">Detail</span> <span class="p">=</span> <span class="nv">$Matches</span><span class="p">.</span><span class="n">msg</span>
+        <span class="p">}</span>
+        <span class="k">continue</span>
+    <span class="p">}</span>
+    <span class="k">default</span> <span class="p">{</span> <span class="nv">$skipped</span><span class="p">++</span> <span class="p">}</span>
+<span class="p">}</span>
+<span class="nb">Write-Verbose</span> <span class="s2">"$skipped lines matched none of the patterns."</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to take a log line apart:</p>
+<ul>
+<li><strong>A regex with named captures</strong>, as here: one pattern describes the whole line and checks its shape at the same time.</li>
+<li><strong><code>.Split()</code> by spaces</strong> and picking fields by position: easy to read when every line has the same columns, but it silently gives wrong answers when a line has an extra space or a missing field.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Once a regex is written and tested, keep it in one function in your module with a comment that breaks it down. Every script that reads that log then uses the same, tested pattern instead of its own slightly different one.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-10.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first <strong>Try it</strong> block. Which named groups came back, and what's in <code>code</code>?</li>
+<li>Run the greedy and lazy block. Explain in one sentence why the greedy result is so long.</li>
+<li>Write a regex that pulls just the value out of <code>&lt;add key="Port" value="443" /&gt;</code>, using a lookbehind for <code>value="</code>.</li>
+<li>Run the example script against <code>C:\Lab\WebLogs\app-1218.log</code> with <code>-Verbose</code>. How many request errors, other errors and warnings, and how many lines were skipped?</li>
+<li>Rewrite these three with a regex instead of string methods, then decide which version of each is clearer:<ul>
+<li><code>$line.StartsWith('ERROR')</code></li>
+<li><code>$line.Split(' ')[3]</code></li>
+<li><code>$name.Replace('.lab.local', '')</code></li>
+</ul>
+</li>
+<li>Rewrite these three with string methods instead of a regex, and decide again:<ul>
+<li><code>$line -match '^WARN'</code></li>
+<li><code>$path -replace '\\$', ''</code></li>
+<li><code>$text -match 'LAB-SQL01'</code></li>
+</ul>
+</li>
+<li>Break down this regex piece by piece in a table, as in <strong>Read</strong>: <code>'^(?&lt;ip&gt;\d{1,3}(\.\d{1,3}){3})\s+-\s+(?!-)(?&lt;user&gt;\S+)'</code>.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the advantage of <code>(?&lt;status&gt;\d{3})</code> over <code>(\d{3})</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>You read it as <code>$Matches.status</code> instead of a number, so the regex and the code that uses it explain themselves, and adding a group earlier doesn't change the numbering.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>.+</code> and <code>.+?</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>.+</code> is greedy and matches as much as it can; <code>.+?</code> is lazy and matches as little as it can.</p>
+</details>
+</li>
+<li>
+<p>What does <code>(?&lt;=Server=)[^;]+</code> match in <code>Server=LAB-SQL01;Port=1433</code>, and why is it handy with <code>-replace</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>LAB-SQL01</code>. The lookbehind checks for <code>Server=</code> without including it, so <code>-replace</code> changes only the server name.</p>
+</details>
+</li>
+<li>
+<p>Why must a validation pattern start with <code>^</code> and end with <code>$</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Without them the pattern only has to match part of the value, so extra text, including commands, would be accepted.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-10-Read-AppLog.ps1" download>Download this lesson&rsquo;s example script (day-10-Read-AppLog.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-09.html"><small>&larr; Previous</small>Day 9: Secrets at scale</a><a class="next" href="day-11.html"><small>Next &rarr;</small>Day 11: Regex for logs and config files</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

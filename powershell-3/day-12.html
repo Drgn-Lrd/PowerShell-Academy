@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 12: CIM and WMI in depth · PowerShell Academy</title>
+<meta name="description" content="Day 12: CIM and WMI in depth">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-12.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li><li><a href="day-06.html"><span class="day">6</span>What defenders see</a></li><li><a href="day-07.html"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="day-08.html"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="day-09.html"><span class="day">9</span>Secrets at scale</a></li><li><a href="day-10.html"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="day-11.html"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="day-12.html" class="current" aria-current="page"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="day-13.html"><span class="day">13</span>Performance</a></li><li><a href="day-14.html"><span class="day">14</span>Parallel work</a></li><li><a href="day-15.html"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="day-16.html"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="day-17.html"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="day-18.html"><span class="day">18</span>Documenting your tools</a></li><li><a href="day-19.html"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 12</div>
+<h1 id="day-12-cim-and-wmi-in-depth">Day 12: CIM and WMI in depth</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-12.html">Start the Day 12 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> find the CIM class that holds what you need, filter it at the server with WQL, query many servers over one set of CIM sessions, and call CIM methods safely.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="cim-wmi-and-why-there-are-two-names">CIM, WMI and why there are two names</h3>
+<p><strong>WMI</strong> (Windows Management Instrumentation) is the database of facts Windows keeps about itself: disks, services, the operating system, hardware, installed updates. <strong>CIM</strong> is the open standard WMI is built on. In PowerShell:</p>
+<ul>
+<li>The <strong>CIM cmdlets</strong> (<code>Get-CimInstance</code>, <code>Invoke-CimMethod</code>, <code>New-CimSession</code>) are the current ones. They talk over WinRM, the same as PowerShell remoting.</li>
+<li>The old <strong>WMI cmdlets</strong> (<code>Get-WmiObject</code>) use DCOM, are gone from PowerShell 7, and you'll only meet them in old scripts.</li>
+</ul>
+<p>The data is the same: <code>Win32_Service</code> is <code>Win32_Service</code> either way.</p>
+<h3 id="finding-the-class">Finding the class</h3>
+<p>Classes are named <code>Win32_Something</code>. <code>Get-CimClass</code> finds them by name, with wildcards, and shows their properties and methods:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-CimClass</span> <span class="n">-ClassName</span> <span class="n">Win32_</span><span class="p">*</span><span class="n">Disk</span><span class="p">*</span>
+<span class="p">(</span><span class="nb">Get-CimClass</span> <span class="n">-ClassName</span> <span class="n">Win32_Service</span><span class="p">).</span><span class="n">CimClassMethods</span><span class="p">.</span><span class="n">Name</span>
+</code></pre></div>
+<p>The ones you'll use most:</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Win32_OperatingSystem</code></td>
+<td>version, last boot time, free memory</td>
+</tr>
+<tr>
+<td><code>Win32_ComputerSystem</code></td>
+<td>manufacturer, model, total memory, domain</td>
+</tr>
+<tr>
+<td><code>Win32_Processor</code></td>
+<td>CPU name, cores, logical processors</td>
+</tr>
+<tr>
+<td><code>Win32_LogicalDisk</code></td>
+<td>drives, size, free space (<code>DriveType = 3</code> is a local disk)</td>
+</tr>
+<tr>
+<td><code>Win32_Service</code></td>
+<td>services, including <strong>start mode</strong> and <strong>the account each runs as</strong>, which <code>Get-Service</code> doesn't show in 5.1</td>
+</tr>
+<tr>
+<td><code>Win32_QuickFixEngineering</code></td>
+<td>installed updates</td>
+</tr>
+</tbody>
+</table>
+<h3 id="filtering-at-the-source-with-wql">Filtering at the source with WQL</h3>
+<p><code>-Filter</code> and <code>-Query</code> use <strong>WQL</strong>, a small SQL-like language. The filter runs <strong>on the server</strong>, so only matching objects come back over the network:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_Service</span> <span class="n">-Filter</span> <span class="s2">"StartMode = 'Auto' AND State &lt;&gt; 'Running'"</span>
+<span class="nb">Get-CimInstance</span> <span class="n">-Query</span> <span class="s2">"SELECT Name, StartName FROM Win32_Service WHERE StartName LIKE '%svc-%'"</span>
+</code></pre></div>
+<p>WQL uses <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>AND</code>, <code>OR</code>, and <code>LIKE</code> with <code>%</code> as the wildcard. Strings go in <strong>single quotes</strong> inside the double-quoted filter. Compare with <code>| Where-Object</code>, which fetches <em>every</em> service from every server and throws most away on your machine.</p>
+<h3 id="cim-sessions">CIM sessions</h3>
+<p>Each <code>Get-CimInstance -ComputerName</code> makes a new connection and closes it. For several queries against the same servers, open <strong>CIM sessions</strong> once and reuse them:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$servers</span> <span class="p">=</span> <span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">,</span> <span class="s1">'LAB-SQL01'</span>
+<span class="nv">$sessions</span> <span class="p">=</span> <span class="nb">New-CimSession</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span>
+<span class="nb">Get-CimInstance</span> <span class="n">-CimSession</span> <span class="nv">$sessions</span> <span class="n">-ClassName</span> <span class="n">Win32_OperatingSystem</span>
+<span class="nb">Get-CimInstance</span> <span class="n">-CimSession</span> <span class="nv">$sessions</span> <span class="n">-ClassName</span> <span class="n">Win32_LogicalDisk</span> <span class="n">-Filter</span> <span class="s1">'DriveType = 3'</span>
+<span class="nv">$sessions</span> <span class="p">|</span> <span class="nb">Remove-CimSession</span>
+</code></pre></div>
+<p>Every result has <code>PSComputerName</code>, so you always know which server it came from. Remove the sessions when you're done.</p>
+<p>For an old server where WinRM isn't set up, a session can use <strong>DCOM</strong> instead:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$dcom</span> <span class="p">=</span> <span class="nb">New-CimSessionOption</span> <span class="n">-Protocol</span> <span class="n">Dcom</span>
+<span class="nb">New-CimSession</span> <span class="n">-ComputerName</span> <span class="n">LAB-OLD01</span> <span class="n">-SessionOption</span> <span class="nv">$dcom</span>
+</code></pre></div>
+<p>DCOM needs more firewall ports open and is harder to secure. Fixing WinRM on that server is the better long-term answer.</p>
+<h3 id="calling-methods">Calling methods</h3>
+<p>Some classes have <strong>methods</strong> that do something: <code>Win32_Service</code> has <code>StartService</code> and <code>StopService</code>, <code>Win32_Process</code> has <code>Create</code>. Get the instance first, check it's the one you meant, then pipe it to <code>Invoke-CimMethod</code>:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Get-CimInstance</span> <span class="n">-ClassName</span> <span class="n">Win32_Service</span> <span class="n">-Filter</span> <span class="s2">"Name = 'Spooler'"</span> <span class="p">|</span> <span class="nb">Invoke-CimMethod</span> <span class="n">-MethodName</span> <span class="n">StopService</span>
+</code></pre></div>
+<p>The result's <code>ReturnValue</code> is <code>0</code> for success. Anything else is an error code to look up for that method, and the cmdlet does <strong>not</strong> throw an error for it, so check it yourself.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p><code>Win32_Process.Create</code> runs a program on a remote server, and is a common way attackers move between machines. Defenders watch for it. Use <code>Invoke-Command</code> or a JEA endpoint (Day 8) for running things remotely, so it shows up as normal PowerShell remoting, and keep CIM for reading facts and for service methods.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>You'll see <code>Get-CimInstance -ClassName Win32_Service</code>, <code>Get-CimInstance Win32_Service</code> (positional), <code>gcim Win32_Service</code> (alias), and in old scripts <code>Get-WmiObject -Class Win32_Service</code> or <code>gwmi</code>. The first three are the same cmdlet. <code>Get-WmiObject</code> is the old DCOM one.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Find classes and their methods:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-CimClass</span> <span class="n">-ClassName</span> <span class="n">Win32_</span><span class="p">*</span><span class="n">Disk</span><span class="p">*</span>
+<span class="p">(</span><span class="nb">Get-CimClass</span> <span class="n">-ClassName</span> <span class="n">Win32_Service</span><span class="p">).</span><span class="n">CimClassMethods</span><span class="p">.</span><span class="n">Name</span>
+</code></pre></div>
+<p>Open sessions to three servers by name, and query all of them at once:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$servers</span> <span class="p">=</span> <span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">,</span> <span class="s1">'LAB-SQL01'</span>
+<span class="nv">$sessions</span> <span class="p">=</span> <span class="nb">New-CimSession</span> <span class="n">-ComputerName</span> <span class="nv">$servers</span>
+<span class="nv">$sessions</span>
+<span class="nb">Get-CimInstance</span> <span class="n">-CimSession</span> <span class="nv">$sessions</span> <span class="n">-ClassName</span> <span class="n">Win32_OperatingSystem</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">Caption</span><span class="p">,</span> <span class="n">LastBootUpTime</span>
+</code></pre></div>
+<p>Disks, with free space as a percentage:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-CimInstance</span> <span class="n">-CimSession</span> <span class="nv">$sessions</span> <span class="n">-ClassName</span> <span class="n">Win32_LogicalDisk</span> <span class="n">-Filter</span> <span class="s1">'DriveType = 3'</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">PSComputerName</span><span class="p">,</span> <span class="n">DeviceID</span><span class="p">,</span>
+        <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'SizeGB'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Size</span> <span class="p">/</span> <span class="n">1GB</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span> <span class="p">}</span> <span class="p">},</span>
+        <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'FreePct'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">FreeSpace</span> <span class="p">/</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Size</span> <span class="p">*</span> <span class="n">100</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre></div>
+<p>Automatic services that aren't running, filtered on the servers with WQL:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-CimInstance</span> <span class="n">-CimSession</span> <span class="nv">$sessions</span> <span class="n">-Query</span> <span class="s2">"SELECT Name, State, StartMode FROM Win32_Service WHERE StartMode = 'Auto' AND State &lt;&gt; 'Running'"</span>
+</code></pre></div>
+<p>A server that doesn't exist, then clean up:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-CimSession</span> <span class="n">-ComputerName</span> <span class="n">LAB-FAKE99</span>
+<span class="nb">Get-CimSession</span> <span class="p">|</span> <span class="nb">Remove-CimSession</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Collects hardware, disk and service details from each named server over</span>
+<span class="cm">    one set of CIM sessions, one row per server.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Servers that can't be reached get a row too, with the error, so the</span>
+<span class="cm">    report always has one row for every name asked for.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-12-Get-ServerInventory.ps1 -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01, LAB-FAKE99</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="no">[string[]]</span><span class="nv">$ComputerName</span><span class="p">,</span>
+
+    <span class="no">[int]</span><span class="nv">$LowDiskPct</span> <span class="p">=</span> <span class="n">15</span>
+<span class="p">)</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$name</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="nv">$session</span> <span class="p">=</span> <span class="nb">New-CimSession</span> <span class="n">-ComputerName</span> <span class="nv">$name</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+    <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$name</span><span class="p">;</span> <span class="n">Reached</span> <span class="p">=</span> <span class="nv">$false</span><span class="p">;</span> <span class="n">Error</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span> <span class="p">}</span>
+        <span class="k">continue</span>
+    <span class="p">}</span>
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="nv">$os</span>    <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">-CimSession</span> <span class="nv">$session</span> <span class="n">-ClassName</span> <span class="n">Win32_OperatingSystem</span>
+        <span class="nv">$cs</span>    <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">-CimSession</span> <span class="nv">$session</span> <span class="n">-ClassName</span> <span class="n">Win32_ComputerSystem</span>
+        <span class="nv">$disks</span> <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">-CimSession</span> <span class="nv">$session</span> <span class="n">-ClassName</span> <span class="n">Win32_LogicalDisk</span> <span class="n">-Filter</span> <span class="s1">'DriveType = 3'</span>
+        <span class="nv">$down</span>  <span class="p">=</span> <span class="nb">Get-CimInstance</span> <span class="n">-CimSession</span> <span class="nv">$session</span> <span class="n">-Query</span> <span class="s2">"SELECT Name FROM Win32_Service WHERE StartMode = 'Auto' AND State &lt;&gt; 'Running'"</span>
+
+        <span class="nv">$low</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$d</span> <span class="k">in</span> <span class="nv">$disks</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$pct</span> <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$d</span><span class="p">.</span><span class="n">FreeSpace</span> <span class="p">/</span> <span class="nv">$d</span><span class="p">.</span><span class="n">Size</span> <span class="p">*</span> <span class="n">100</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$pct</span> <span class="o">-lt</span> <span class="nv">$LowDiskPct</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$d</span><span class="p">.</span><span class="n">DeviceID</span><span class="p">)</span><span class="s2"> $pct%"</span> <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="no">[pscustomobject]</span><span class="p">@{</span>
+            <span class="n">Server</span>       <span class="p">=</span> <span class="nv">$name</span>
+            <span class="n">Reached</span>      <span class="p">=</span> <span class="nv">$true</span>
+            <span class="n">OS</span>           <span class="p">=</span> <span class="nv">$os</span><span class="p">.</span><span class="n">Caption</span>
+            <span class="n">LastBoot</span>     <span class="p">=</span> <span class="nv">$os</span><span class="p">.</span><span class="n">LastBootUpTime</span>
+            <span class="n">MemoryGB</span>     <span class="p">=</span> <span class="no">[math]</span><span class="p">::</span><span class="n">Round</span><span class="p">(</span><span class="nv">$cs</span><span class="p">.</span><span class="n">TotalPhysicalMemory</span> <span class="p">/</span> <span class="n">1GB</span><span class="p">,</span> <span class="n">1</span><span class="p">)</span>
+            <span class="n">LowDisks</span>     <span class="p">=</span> <span class="nv">$low</span> <span class="n">-join</span> <span class="s1">', '</span>
+            <span class="n">AutoNotRun</span>   <span class="p">=</span> <span class="p">(</span><span class="nv">$down</span><span class="p">.</span><span class="n">Name</span> <span class="p">|</span> <span class="nb">Sort-Object</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">', '</span>
+            <span class="n">Error</span>        <span class="p">=</span> <span class="s1">''</span>
+        <span class="p">}</span>
+    <span class="p">}</span> <span class="k">finally</span> <span class="p">{</span>
+        <span class="nb">Remove-CimSession</span> <span class="n">-CimSession</span> <span class="nv">$session</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to read facts from many servers:</p>
+<ul>
+<li><strong>CIM sessions</strong>, as here: structured objects straight from WMI, filtered on the server with WQL. Works even where you can't run scripts remotely.</li>
+<li><strong><code>Invoke-Command</code></strong> with a script block that runs <code>Get-Volume</code>, <code>Get-Service</code> and friends on each server: any command you like, run where the data is, but it needs PowerShell remoting and runs your code on every server.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Run the inventory every week for every server by name and keep the CSVs. "When did LAB-WEB02's disk start filling up?" then has an answer, and the row for an unreachable server is its own finding.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-12.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Find the class that holds installed updates with <code>Get-CimClass</code>. What methods does <code>Win32_Service</code> have?</li>
+<li>Open CIM sessions to LAB-WEB01, LAB-WEB02 and LAB-SQL01. Which server booted most recently?</li>
+<li>Which server has a disk under 15% free?</li>
+<li>Write a WQL query for services whose <code>StartName</code> contains <code>svc-</code>. Which accounts do they run as?</li>
+<li>Do the same as step 4 with <code>Get-CimInstance -ClassName Win32_Service | Where-Object StartName -like '*svc-*'</code>. Same result? Which one sends less over the network, and why?</li>
+<li>Run the example script with <code>-ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01, LAB-FAKE99</code>. Why is it useful that LAB-FAKE99 still gets a row?</li>
+<li>On your lab VM: stop the Print Spooler through CIM (<code>Get-CimInstance ... | Invoke-CimMethod -MethodName StopService</code>), check <code>ReturnValue</code>, then start it again the same way.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why open CIM sessions instead of using <code>-ComputerName</code> on every <code>Get-CimInstance</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Each <code>-ComputerName</code> call opens and closes its own connection. Sessions connect once and are reused for every query.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>-Filter "State &lt;&gt; 'Running'"</code> and <code>| Where-Object State -ne 'Running'</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>-Filter</code> runs on the server, so only matching objects come back. <code>Where-Object</code> fetches everything and filters on your machine.</p>
+</details>
+</li>
+<li>
+<p><code>Invoke-CimMethod</code> returns <code>ReturnValue : 2</code>. Did it fail?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Yes. Anything other than 0 is an error code, and the cmdlet doesn't raise an error for it, so the script must check.</p>
+</details>
+</li>
+<li>
+<p>Why prefer <code>Get-CimInstance</code> over <code>Get-WmiObject</code> in new scripts?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The CIM cmdlets are current, use WinRM, and work in PowerShell 7. <code>Get-WmiObject</code> uses DCOM and was removed from PowerShell 7.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-12-Get-ServerInventory.ps1" download>Download this lesson&rsquo;s example script (day-12-Get-ServerInventory.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-11.html"><small>&larr; Previous</small>Day 11: Regex for logs and config files</a><a class="next" href="day-13.html"><small>Next &rarr;</small>Day 13: Performance</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

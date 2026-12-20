@@ -24,6 +24,7 @@
   --ok-soft: #e3ebd6;
   --wip: #8f5a12;
   --wip-soft: #f5e6c6;
+  --test: #6e5a00; --test-soft: #f8eca0;
   --info: #66717a; --note: #a24e33; --tip: #5f7d4c; --warn: #b4501f; --question: #4b7536;
   --console-bg: #012456;
   --console-ink: #eef2f8;
@@ -39,7 +40,7 @@
     --bg: #151514; --panel: #1e1e1c; --raised: #282826; --text: #ece9e2; --muted: #a8a7a1; --border: #363633;
     --accent: #d97757; --accent-ink: #1a1310; --accent-soft: #3a2820; --steel: #9aa3ab;
     --header: #0f0f0e; --header-ink: #ece9e2; --header-link: #b9bdc1; --hero-from: #1b1b1a; --hero-to: #34373a;
-    --code-bg: #232321; --editor-bg: #1a1a19; --ok: #93c078; --ok-soft: #223020; --wip: #e3b25e; --wip-soft: #3a2f18;
+    --code-bg: #232321; --editor-bg: #1a1a19; --ok: #93c078; --ok-soft: #223020; --wip: #e3b25e; --wip-soft: #3a2f18; --test: #f1d548; --test-soft: #3a3410;
     --info: #9aa3ab; --note: #d97757; --tip: #93b07c; --warn: #e08a5a; --question: #93c078;
     --overlay: rgba(0, 0, 0, .65); --shadow: none; color-scheme: dark;
   }
@@ -48,7 +49,7 @@
     --bg: #151514; --panel: #1e1e1c; --raised: #282826; --text: #ece9e2; --muted: #a8a7a1; --border: #363633;
     --accent: #d97757; --accent-ink: #1a1310; --accent-soft: #3a2820; --steel: #9aa3ab;
     --header: #0f0f0e; --header-ink: #ece9e2; --header-link: #b9bdc1; --hero-from: #1b1b1a; --hero-to: #34373a;
-    --code-bg: #232321; --editor-bg: #1a1a19; --ok: #93c078; --ok-soft: #223020; --wip: #e3b25e; --wip-soft: #3a2f18;
+    --code-bg: #232321; --editor-bg: #1a1a19; --ok: #93c078; --ok-soft: #223020; --wip: #e3b25e; --wip-soft: #3a2f18; --test: #f1d548; --test-soft: #3a3410;
     --info: #9aa3ab; --note: #d97757; --tip: #93b07c; --warn: #e08a5a; --question: #93c078;
     --overlay: rgba(0, 0, 0, .65); --shadow: none; color-scheme: dark;
 }
@@ -152,6 +153,10 @@ details.question[open] summary { margin-bottom: 6px; }
 .badge { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; letter-spacing: .02em; }
 .badge.ok { background: var(--ok-soft); color: var(--ok); }
 .badge.wip { background: var(--wip-soft); color: var(--wip); }
+.badge.test { background: var(--test-soft); color: var(--test); }
+.testing-note { margin: .3rem 0 1rem; }
+.nav-menu-list .nm-note.nm-testing { color: var(--test); font-weight: 600; }
+.sidebar h2.side-testing { color: var(--test); }
 
 /* ---- home ---- */
 .hero { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: var(--text); border-bottom: 1px solid var(--border); }

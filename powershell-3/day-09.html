@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 9: Secrets at scale · PowerShell Academy</title>
+<meta name="description" content="Day 9: Secrets at scale">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-09.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li><li><a href="day-06.html"><span class="day">6</span>What defenders see</a></li><li><a href="day-07.html"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="day-08.html"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="day-09.html" class="current" aria-current="page"><span class="day">9</span>Secrets at scale</a></li><li><a href="day-10.html"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="day-11.html"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="day-12.html"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="day-13.html"><span class="day">13</span>Performance</a></li><li><a href="day-14.html"><span class="day">14</span>Parallel work</a></li><li><a href="day-15.html"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="day-16.html"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="day-17.html"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="day-18.html"><span class="day">18</span>Documenting your tools</a></li><li><a href="day-19.html"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 9</div>
+<h1 id="day-9-secrets-at-scale">Day 9: Secrets at scale</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-09.html">Start the Day 9 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> find passwords that have leaked into scripts, transcripts and logs, move them into a vault, and know what to do when a secret has already leaked.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="where-secrets-leak">Where secrets leak</h3>
+<p>Month 2 introduced SecretManagement for one script. With many scripts on many servers, the question changes from "how do I store this password?" to "where has this password already ended up?" The usual places:</p>
+<table>
+<thead>
+<tr>
+<th>Place</th>
+<th>How it gets there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The script itself</strong></td>
+<td><code>$password = '...'</code> typed in "just to test" and never removed</td>
+</tr>
+<tr>
+<td><strong>Transcripts</strong></td>
+<td>a verbose message or a variable printed to the screen while transcription was on</td>
+</tr>
+<tr>
+<td><strong>Script block logging</strong></td>
+<td>event 4104 records the code's text (Day 6), so a literal password goes into the event log</td>
+</tr>
+<tr>
+<td><strong>Error messages</strong></td>
+<td>a failed command echoes its arguments, sometimes including a connection string</td>
+</tr>
+<tr>
+<td><strong>History</strong></td>
+<td><code>Get-History</code> and the PSReadLine history file <code>ConsoleHost_history.txt</code> keep every line typed</td>
+</tr>
+<tr>
+<td><strong>Shared folders and tickets</strong></td>
+<td>a script pasted into a ticket or copied to a share for someone else</td>
+</tr>
+</tbody>
+</table>
+<p>Every one of these is readable by more people than the password was meant for, and most are kept for a long time.</p>
+<h3 id="the-vault">The vault</h3>
+<p><strong>SecretManagement</strong> gives every script the same commands whatever vault sits behind them:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Install-Module</span> <span class="n">-Name</span> <span class="n">Microsoft</span><span class="p">.</span><span class="n">PowerShell</span><span class="p">.</span><span class="n">SecretManagement</span><span class="p">,</span> <span class="n">Microsoft</span><span class="p">.</span><span class="n">PowerShell</span><span class="p">.</span><span class="n">SecretStore</span>
+<span class="nb">Register-SecretVault</span> <span class="n">-Name</span> <span class="n">LabVault</span> <span class="n">-ModuleName</span> <span class="n">Microsoft</span><span class="p">.</span><span class="n">PowerShell</span><span class="p">.</span><span class="n">SecretStore</span> <span class="n">-DefaultVault</span>
+</code></pre></div>
+<p>Then:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Set-Secret -Name LabSvc -Secret $cred</code></td>
+<td>stores a credential, string or SecureString</td>
+</tr>
+<tr>
+<td><code>Get-Secret -Name LabSvc</code></td>
+<td>returns it as a PSCredential or SecureString, never as plain text unless you ask</td>
+</tr>
+<tr>
+<td><code>Get-SecretInfo</code></td>
+<td>lists names and types, never values</td>
+</tr>
+<tr>
+<td><code>Remove-Secret -Name LabSvc</code></td>
+<td>deletes it</td>
+</tr>
+</tbody>
+</table>
+<p>The SecretStore vault is per user and per machine, and encrypted. In a company you may have a central vault instead; SecretManagement has extension modules for several, so scripts stay the same.</p>
+<h3 id="keeping-secrets-out-of-output">Keeping secrets out of output</h3>
+<p>Getting the password from a vault isn't enough if the script then prints it. Rules for scripts that handle secrets:</p>
+<ul>
+<li><strong>Pass the credential object, not the password.</strong> Most cmdlets take <code>-Credential</code>. Only call <code>.GetNetworkCredential().Password</code> when something truly needs plain text, and never print the result.</li>
+<li><strong>Never put a secret in <code>Write-Verbose</code>, <code>Write-Host</code>, <code>Write-Output</code> or an error message.</strong> Log the account name, not the password.</li>
+<li><strong>Never use <code>-AsPlainText</code> with <code>Get-Secret</code> in a script</strong> unless the next line hands it straight to something that needs it.</li>
+<li><strong>Use <code>Start-Transcript</code> with care</strong> in scripts that touch secrets, and check the transcript folder's permissions.</li>
+</ul>
+<h3 id="when-a-secret-has-leaked">When a secret has leaked</h3>
+<p>Finding a password in a transcript means it has leaked, even if you think nobody read it. In order:</p>
+<ol>
+<li><strong>Change the password</strong> (rotate it). This is the only step that actually fixes the leak. Do it first.</li>
+<li><strong>Tell the security team</strong>, with where it was found and how long it was there. They may need to check whether the account was used.</li>
+<li><strong>Update everything that uses it</strong>: put the new password in the vault, and change scripts to read it from there.</li>
+<li><strong>Remove the old copies</strong> from scripts, transcripts and shares, and record what you removed and where.</li>
+</ol>
+<p>Removing the copies without changing the password does nothing for anyone who already copied it.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A password found in a file is compromised. Change it before anything else, and report it. Don't quietly delete the line and move on: logs and backups keep old copies, and the security team needs to know the account may have been used.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>You'll see secrets read as <code>Get-Secret -Name LabSvc</code>, <code>Get-Secret LabSvc</code> (positional name), or <code>Get-Secret -Name LabSvc -Vault LabVault</code> when there's more than one vault. They all return the same credential.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Somewhere in <code>C:\Lab</code> there's a script with a password in it. Search the scripts and the transcripts:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\*.</span><span class="n">ps1</span><span class="p">,</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Transcripts</span><span class="p">\*.</span><span class="n">txt</span> <span class="n">-Pattern</span> <span class="s1">'passw'</span>
+</code></pre></div>
+<p>Look at the script, and at the transcript that leaked it:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="nb">Send-NightlyReport</span><span class="p">.</span><span class="n">ps1</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Transcripts</span>
+</code></pre></div>
+<p>The account it uses, <code>LAB\svc-report</code>, already has a credential in the vault:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-SecretInfo</span>
+<span class="nv">$cred</span> <span class="p">=</span> <span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabSvc</span>
+<span class="nv">$cred</span><span class="p">.</span><span class="n">UserName</span>
+</code></pre></div>
+<p>The safe version passes <code>$cred</code> straight to <code>-Credential</code>, and logs only the account name:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Write-Verbose</span> <span class="s2">"Connecting to LAB-SQL01 as </span><span class="p">$(</span><span class="nv">$cred</span><span class="p">.</span><span class="n">UserName</span><span class="p">)</span><span class="s2">"</span> <span class="n">-Verbose</span>
+<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-Credential</span> <span class="nv">$cred</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">D</span><span class="p">:\</span><span class="n">Reports</span> <span class="p">}</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Searches script, transcript and log files for things that look like</span>
+<span class="cm">    passwords, keys or connection strings.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Reports the file, line number and the kind of secret found. The matched</span>
+<span class="cm">    value itself is masked, so the report is safe to attach to a ticket.</span>
+<span class="cm">    Expect some false alarms: read each hit.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-09-Find-LeakedSecret.ps1 -Path C:\Lab\Scripts, C:\Lab\Transcripts</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+    <span class="no">[string[]]</span><span class="nv">$Path</span>
+<span class="p">)</span>
+
+<span class="nv">$patterns</span> <span class="p">=</span> <span class="no">[ordered]</span><span class="p">@{</span>
+    <span class="s1">'Password in code'</span>      <span class="p">=</span> <span class="s1">'(password|passwd|pwd)\s*=\s*[''"][^''"]+[''"]'</span>
+    <span class="s1">'Password in output'</span>    <span class="p">=</span> <span class="s1">'\bwith\s+\S*passw\S*|password\s*[:=]\s*\S+'</span>
+    <span class="s1">'Plain text conversion'</span> <span class="p">=</span> <span class="s1">'ConvertTo-SecureString\s+.*-AsPlainText'</span>
+    <span class="s1">'Connection string'</span>     <span class="p">=</span> <span class="s1">'Password=[^;]+;'</span>
+    <span class="s1">'API key'</span>               <span class="p">=</span> <span class="s1">'(api[_-]?key|token)\s*[:=]\s*[''"]?[A-Za-z0-9]{16,}'</span>
+<span class="p">}</span>
+
+<span class="nv">$files</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$Path</span> <span class="o">-File</span> <span class="n">-Include</span> <span class="p">*.</span><span class="n">ps1</span><span class="p">,</span> <span class="p">*.</span><span class="n">psm1</span><span class="p">,</span> <span class="p">*.</span><span class="n">txt</span><span class="p">,</span> <span class="p">*.</span><span class="n">log</span><span class="p">,</span> <span class="p">*.</span><span class="n">config</span><span class="p">,</span> <span class="p">*.</span><span class="n">json</span> <span class="n">-Recurse</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$file</span> <span class="k">in</span> <span class="nv">$files</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$kind</span> <span class="k">in</span> <span class="nv">$patterns</span><span class="p">.</span><span class="n">Keys</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nb">Select-String</span> <span class="n">-Path</span> <span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span> <span class="n">-Pattern</span> <span class="nv">$patterns</span><span class="p">[</span><span class="nv">$kind</span><span class="p">]</span> <span class="n">-AllMatches</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+            <span class="nv">$masked</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Line</span>
+            <span class="k">foreach</span> <span class="p">(</span><span class="nv">$m</span> <span class="k">in</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Matches</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nv">$masked</span> <span class="p">=</span> <span class="nv">$masked</span><span class="p">.</span><span class="n">Replace</span><span class="p">(</span><span class="nv">$m</span><span class="p">.</span><span class="n">Value</span><span class="p">,</span> <span class="p">(</span><span class="nv">$m</span><span class="p">.</span><span class="n">Value</span><span class="p">.</span><span class="n">Substring</span><span class="p">(</span><span class="n">0</span><span class="p">,</span> <span class="no">[Math]</span><span class="p">::</span><span class="n">Min</span><span class="p">(</span><span class="n">6</span><span class="p">,</span> <span class="nv">$m</span><span class="p">.</span><span class="n">Value</span><span class="p">.</span><span class="n">Length</span><span class="p">))</span> <span class="p">+</span> <span class="s1">'****'</span><span class="p">))</span>
+            <span class="p">}</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span>
+                <span class="n">File</span> <span class="p">=</span> <span class="nv">$file</span><span class="p">.</span><span class="n">FullName</span>
+                <span class="n">Line</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LineNumber</span>
+                <span class="n">Kind</span> <span class="p">=</span> <span class="nv">$kind</span>
+                <span class="n">Text</span> <span class="p">=</span> <span class="nv">$masked</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to keep a service account's password out of scripts:</p>
+<ul>
+<li><strong>A vault</strong>, as here: the script asks SecretManagement for the credential at run time.</li>
+<li><strong>A group managed service account (gMSA)</strong>: Active Directory manages the password and changes it automatically, and a scheduled task or service runs as that account with no password anywhere. Best for jobs that run on a schedule, but it needs AD setup by the domain admins.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Run the example script across your script share every week and before every review (Day 19). A secret found the week it was added has leaked to far fewer places than one found a year later.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-09.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Run the first <strong>Try it</strong> block. Which files and lines mention a password?</li>
+<li>Read <code>Send-NightlyReport.ps1</code>. List every line that leaks the password, and where each leak ends up (the file, the transcript, the event log).</li>
+<li>Run the example script against <code>C:\Lab\Scripts</code> and <code>C:\Lab\Transcripts</code>. Is the masked report safe to paste into a ticket? Why does the example script report a line in itself?</li>
+<li>Write the fixed script: read the credential with <code>Get-Secret -Name LabSvc</code>, pass it to <code>-Credential</code>, and log only the account name. Save it over <code>Send-NightlyReport.ps1</code> and run the example script again. What's left?</li>
+<li>The transcript still holds the old password. Write down, in order, the four steps from <strong>When a secret has leaked</strong> as they'd apply here. Which step actually stops someone using the password?</li>
+<li>On your lab VM: search your own script folders with the example script. For anything real you find, follow the four steps and tell your security team.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Name three places a password typed into a script can end up besides the script.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any three of: transcripts, the PowerShell event log (script block logging), error messages, command history, tickets or shared folders the script was copied to.</p>
+</details>
+</li>
+<li>
+<p>What does <code>Get-Secret -Name LabSvc</code> return for a stored credential?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A PSCredential object, with the password as a SecureString, not plain text.</p>
+</details>
+</li>
+<li>
+<p>You find a password in a transcript. What's the first thing to do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Change the password. Removing the copies doesn't help if someone has already read it.</p>
+</details>
+</li>
+<li>
+<p>Why log <code>$cred.UserName</code> and not the password?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The account name tells someone reading the log what happened. The password tells them nothing useful and leaks it to everyone who can read the log.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-09-Find-LeakedSecret.ps1" download>Download this lesson&rsquo;s example script (day-09-Find-LeakedSecret.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-08.html"><small>&larr; Previous</small>Day 8: Just Enough Administration (JEA)</a><a class="next" href="day-10.html"><small>Next &rarr;</small>Day 10: Regular expressions, deeper</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

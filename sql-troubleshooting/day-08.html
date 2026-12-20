@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 8: SQL Agent jobs · PowerShell Academy</title>
+<meta name="description" content="Day 8: SQL Agent jobs">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-08.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>SQL course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>A SQL Server from the outside</a></li><li><a href="day-02.html"><span class="day">2</span>Reading the logs</a></li><li><a href="day-03.html"><span class="day">3</span>Connection problems</a></li><li><a href="day-04.html"><span class="day">4</span>Logins, users and permissions</a></li><li><a href="day-05.html"><span class="day">5</span>Backups that work</a></li><li><a href="day-06.html"><span class="day">6</span>Restores you&#x27;ve practiced</a></li><li><a href="day-07.html"><span class="day">7</span>Disk space and file growth</a></li><li><a href="day-08.html" class="current" aria-current="page"><span class="day">8</span>SQL Agent jobs</a></li><li><a href="day-09.html"><span class="day">9</span>Blocking and slow queries, without writing queries</a></li><li><a href="day-10.html"><span class="day">10</span>Index and statistics maintenance</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Corruption and DBCC CHECKDB</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>Patching SQL Server</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Hardening and compliance</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Health checks at scale</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">SQL</a> &rsaquo; Day 8</div>
+<h1 id="day-8-sql-agent-jobs">Day 8: SQL Agent jobs</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-08.html">Start the Day 8 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> read a job's steps, owner and history, fix a job that's been failing quietly, and set up a notification so the next failure reaches a person the same morning.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="what-a-job-is">What a job is</h3>
+<p>SQL Server Agent runs <strong>jobs</strong>: scheduled work like backups, loads and maintenance. A job has:</p>
+<ul>
+<li><strong>Steps</strong>, run in order, each with a type (usually T-SQL), a database it runs in, and what to do on success or failure (go to the next step, or quit reporting failure).</li>
+<li><strong>Schedules</strong>: when it runs.</li>
+<li>An <strong>owner</strong>: the login the job belongs to.</li>
+<li><strong>Notifications</strong>: who's told when it fails.</li>
+</ul>
+<p>msdb holds all of it: <code>sysjobs</code>, <code>sysjobsteps</code>, <code>sysjobschedules</code>, <code>sysjobhistory</code>, <code>sysoperators</code>.</p>
+<h3 id="quiet-failures-are-the-dangerous-ones">Quiet failures are the dangerous ones</h3>
+<p>A job that fails loudly gets fixed. A job that fails quietly, every night, with nobody told, is how LabReports went nine days without a backup (Day 5). The step that failed was the load, and the backup was a later step in the same job, so it never ran. Three habits prevent this:</p>
+<ol>
+<li><strong>Every job that matters notifies someone on failure</strong>, through an <strong>operator</strong> (a name and an email address) and Database Mail.</li>
+<li><strong>Backups are their own jobs</strong>, not the last step of something else.</li>
+<li><strong>Someone checks job history</strong> as part of the daily health check, by job name, not "any red in SSMS".</li>
+</ol>
+<h3 id="owners">Owners</h3>
+<p>Jobs run with their owner's rights (T-SQL steps owned by a sysadmin run as the Agent service account). A job owned by a person's login breaks when that person leaves and their account is disabled, often months later, at night. Give jobs a stable owner: <code>sa</code> (often disabled but still valid as an owner) or a dedicated login your standards name.</p>
+<h3 id="reading-history">Reading history</h3>
+<p><code>sysjobhistory</code> holds one row per step per run, plus a job outcome row (step 0). The message for a failed step usually says exactly what went wrong: "Cannot open database "LabReports_Stage" requested by the login" is a missing or renamed database, not a mystery.</p>
+<h3 id="changing-jobs-safely">Changing jobs safely</h3>
+<ul>
+<li>Change a step with <code>msdb.dbo.sp_update_jobstep</code> (or SSMS), the job with <code>sp_update_job</code>.</li>
+<li>Run it now with <code>sp_start_job</code> to test: it returns as soon as the job starts, so check the history afterward.</li>
+<li>Record what you changed: the step's old and new settings.</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Finding why a job failed:</p>
+<ul>
+<li><strong>Click:</strong> SSMS &gt; SQL Server Agent &gt; Jobs &gt; right-click the job &gt; <strong>View History</strong>, and expand the failed run.</li>
+<li><strong>Command:</strong> a query on <code>msdb.dbo.sysjobhistory</code> joined to <code>sysjobs</code>, newest first.</li>
+<li><strong>At scale:</strong> today's example script lists every job on every instance with its last outcome, owner and notification, and flags the risky ones.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For a job fix: the job and server, how long it had been failing (from history), the cause, each setting changed (old and new), the test run's result, and the notification now in place.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Name the job and its steps exactly. "Fixed the nightly job" leaves people guessing on a server with twenty jobs; "LabReports - Nightly load, step 1, database changed from LabReports_Stage to LabReports" doesn't.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Jobs run with high rights. Review new jobs and changed steps like any other change, keep job owners to stable logins, and don't put passwords in job steps: use credentials and proxies.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Every job, its owner and last outcome:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT name, enabled, owner, LastRunOutcome, LastRun FROM msdb.dbo.sysjobs'</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+</code></pre></div>
+<p>The failing job's history:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"SELECT TOP 10 j.name, h.run_date, h.run_status, h.message FROM msdb.dbo.sysjobhistory AS h</span>
+<span class="s2">JOIN msdb.dbo.sysjobs AS j ON j.job_id = h.job_id WHERE j.name = N'LabReports - Nightly load' ORDER BY h.instance_id DESC"</span> <span class="p">|</span>
+    <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">JobName</span><span class="p">,</span> <span class="n">RunTime</span><span class="p">,</span> <span class="n">Status</span> <span class="n">-AutoSize</span>
+</code></pre></div>
+<p>Its steps, and which database each runs in:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s2">"SELECT j.name, s.step_id, s.step_name, s.database_name, s.command FROM msdb.dbo.sysjobsteps AS s</span>
+<span class="s2">JOIN msdb.dbo.sysjobs AS j ON j.job_id = s.job_id WHERE j.name = N'LabReports - Nightly load'"</span> <span class="p">|</span> <span class="nb">Format-List</span>
+</code></pre></div>
+<p>Does <code>LabReports_Stage</code> exist?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT name, state_desc FROM sys.databases'</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    SQL Day 8 example: a quick risk check of every SQL Agent job on an instance.</span>
+
+<span class="cm">    One line per job: enabled, owner, last outcome, and whether anyone is told</span>
+<span class="cm">    when it fails. Flags failed jobs, jobs owned by a person's login, and</span>
+<span class="cm">    enabled jobs with no failure notification.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$ServerInstance</span> <span class="p">=</span> <span class="s1">'LAB-SQL01'</span><span class="p">,</span>
+    <span class="no">[string[]]</span><span class="nv">$StableOwners</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'sa'</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="nv">$jobs</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$ServerInstance</span> <span class="n">-Query</span> <span class="s1">'SELECT name, enabled, owner, LastRunOutcome, LastRun, NotifyEmail FROM msdb.dbo.sysjobs'</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$j</span> <span class="k">in</span> <span class="nv">$jobs</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$risks</span> <span class="p">=</span> <span class="p">@()</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$j</span><span class="p">.</span><span class="n">LastRunOutcome</span> <span class="o">-eq</span> <span class="s1">'Failed'</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$risks</span> <span class="p">+=</span> <span class="s1">'last run failed'</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$StableOwners</span> <span class="o">-notcontains</span> <span class="nv">$j</span><span class="p">.</span><span class="n">owner</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$risks</span> <span class="p">+=</span> <span class="s2">"owned by </span><span class="p">$(</span><span class="nv">$j</span><span class="p">.</span><span class="n">owner</span><span class="p">)</span><span class="s2">"</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$j</span><span class="p">.</span><span class="n">enabled</span> <span class="o">-eq</span> <span class="n">1</span> <span class="o">-and</span> <span class="o">-not</span> <span class="nv">$j</span><span class="p">.</span><span class="n">NotifyEmail</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$risks</span> <span class="p">+=</span> <span class="s1">'nobody told on failure'</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$j</span><span class="p">.</span><span class="n">enabled</span> <span class="o">-eq</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$risks</span> <span class="p">+=</span> <span class="s1">'disabled'</span> <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Job</span>     <span class="p">=</span> <span class="nv">$j</span><span class="p">.</span><span class="n">name</span>
+        <span class="n">LastRun</span> <span class="p">=</span> <span class="nv">$j</span><span class="p">.</span><span class="n">LastRun</span>
+        <span class="n">Outcome</span> <span class="p">=</span> <span class="nv">$j</span><span class="p">.</span><span class="n">LastRunOutcome</span>
+        <span class="n">Risks</span>   <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$risks</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$risks</span> <span class="n">-join</span> <span class="s1">'; '</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'none'</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-08.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>List the jobs. Which one failed last time, and who owns it?</li>
+<li>Read its history. How many nights in a row has it failed, and when did it last succeed?</li>
+<li>Read its steps. Which database does step 1 use, and does it exist? (The LabReports team moved staging into a schema inside <code>LabReports</code> and dropped <code>LabReports_Stage</code>.)</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-08-Get-JobRisk.ps1</code>) and save its output for the ticket.</li>
+<li>Point step 1 at <code>LabReports</code>: <code>Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query "EXEC msdb.dbo.sp_update_jobstep @job_name = N'LabReports - Nightly load', @step_id = 1, @database_name = N'LabReports'"</code>.</li>
+<li>Give the job a stable owner with <code>sp_update_job</code> and <code>@owner_login_name = N'sa'</code>.</li>
+<li>Add an operator (<code>EXEC msdb.dbo.sp_add_operator @name = N'DBA Team', @email_address = N'dba-team@lab.local'</code>) and tell it about failures (<code>sp_update_job</code> with <code>@notify_level_email = 2, @notify_email_operator_name = N'DBA Team'</code>).</li>
+<li>Run the job now with <code>EXEC msdb.dbo.sp_start_job @job_name = N'LabReports - Nightly load'</code>, then read its history. Did it succeed?</li>
+<li>Run the example script again. Which risks are left, and which would you fix next? (Hint: every other job has nobody told.)</li>
+<li>Write the ticket note: how long it failed, the cause, each change, the test run, and the notification. Add a follow-up to move the LabReports backup into its own job.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why did LabReports' backup stop when the load failed?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The backup was a later step in the same job, and the job quit when step 1 failed.</p>
+</details>
+</li>
+<li>
+<p>What's wrong with a job owned by a person's login?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>When that person leaves and the login is disabled, the job starts failing.</p>
+</details>
+</li>
+<li>
+<p>Where do you read why a job step failed?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>In msdb.dbo.sysjobhistory (or View History in SSMS): the failed step's message.</p>
+</details>
+</li>
+<li>
+<p>What does <code>sp_start_job</code> tell you about whether the job worked?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Nothing: it returns when the job starts. Check the history afterward.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sql-troubleshooting/day-08-Get-JobRisk.ps1" download>Download this lesson&rsquo;s example script (day-08-Get-JobRisk.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-08-Get-JobRisk.ps1": "<#\n    SQL Day 8 example: a quick risk check of every SQL Agent job on an instance.\n\n    One line per job: enabled, owner, last outcome, and whether anyone is told\n    when it fails. Flags failed jobs, jobs owned by a person's login, and\n    enabled jobs with no failure notification.\n#>\nparam(\n    [string]$ServerInstance = 'LAB-SQL01',\n    [string[]]$StableOwners = @('sa')\n)\n\n$jobs = Invoke-Sqlcmd -ServerInstance $ServerInstance -Query 'SELECT name, enabled, owner, LastRunOutcome, LastRun, NotifyEmail FROM msdb.dbo.sysjobs'\nforeach ($j in $jobs) {\n    $risks = @()\n    if ($j.LastRunOutcome -eq 'Failed') { $risks += 'last run failed' }\n    if ($StableOwners -notcontains $j.owner) { $risks += \"owned by $($j.owner)\" }\n    if ($j.enabled -eq 1 -and -not $j.NotifyEmail) { $risks += 'nobody told on failure' }\n    if ($j.enabled -eq 0) { $risks += 'disabled' }\n    [pscustomobject]@{\n        Job     = $j.name\n        LastRun = $j.LastRun\n        Outcome = $j.LastRunOutcome\n        Risks   = if ($risks) { $risks -join '; ' } else { 'none' }\n    }\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-07.html"><small>&larr; Previous</small>Day 7: Disk space and file growth</a><a class="next" href="day-09.html"><small>Next &rarr;</small>Day 9: Blocking and slow queries, without writing queries</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 6: What defenders see · PowerShell Academy</title>
+<meta name="description" content="Day 6: What defenders see">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-06.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li><li><a href="day-06.html" class="current" aria-current="page"><span class="day">6</span>What defenders see</a></li><li><a href="day-07.html"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="day-08.html"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="day-09.html"><span class="day">9</span>Secrets at scale</a></li><li><a href="day-10.html"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="day-11.html"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="day-12.html"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="day-13.html"><span class="day">13</span>Performance</a></li><li><a href="day-14.html"><span class="day">14</span>Parallel work</a></li><li><a href="day-15.html"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="day-16.html"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="day-17.html"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="day-18.html"><span class="day">18</span>Documenting your tools</a></li><li><a href="day-19.html"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 6</div>
+<h1 id="day-6-what-defenders-see">Day 6: What defenders see</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-06.html">Start the Day 6 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> know what PowerShell records about what you run, turn script block logging on and read it, and write scripts that are easy for a defender to read back.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="powershell-keeps-a-record">PowerShell keeps a record</h3>
+<p>Attackers like PowerShell because it's on every Windows machine and can do almost anything. That's exactly why Windows can record what PowerShell runs, and why security teams turn that recording on. Everything you run on a monitored server can end up in front of a defender. That's a good thing: it's how they tell your 2 AM certificate fix apart from an intruder.</p>
+<p>There are four sources to know:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it records</th>
+<th>Where it goes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Script block logging</strong></td>
+<td>the text of every script block PowerShell compiles, after it has been decoded</td>
+<td>event <strong>4104</strong> in <code>Microsoft-Windows-PowerShell/Operational</code></td>
+</tr>
+<tr>
+<td><strong>Module logging</strong></td>
+<td>each command run from the modules you name, with its parameter values</td>
+<td>event <strong>4103</strong> in the same log</td>
+</tr>
+<tr>
+<td><strong>Transcription</strong></td>
+<td>everything typed and everything printed, like a recording of the console</td>
+<td>text files in a folder you choose</td>
+</tr>
+<tr>
+<td><strong>AMSI</strong></td>
+<td>hands script text to the antivirus before it runs</td>
+<td>antivirus alerts, not a log you read</td>
+</tr>
+</tbody>
+</table>
+<p>Script block logging is the one to understand best. It records the code itself, even code that was hidden: if someone runs a base64-encoded command, the log shows the decoded text, because PowerShell has to decode it before it can run it.</p>
+<h3 id="suspicious-script-blocks-are-always-logged">Suspicious script blocks are always logged</h3>
+<p>Even with script block logging turned off, PowerShell logs a script block as a <strong>Warning</strong> (event 4104, level 3) when it contains words attackers commonly use, such as <code>DownloadString</code>, <code>IEX</code>, <code>FromBase64String</code> or <code>VirtualAlloc</code>. So a defender filtering for warnings sees those whatever the policy says.</p>
+<h3 id="how-its-turned-on">How it's turned on</h3>
+<p>In a company it's set by Group Policy: <strong>Computer Configuration &gt; Administrative Templates &gt; Windows Components &gt; Windows PowerShell</strong>. Behind the policy is a registry value, which is how you check it from PowerShell:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$key</span> <span class="p">=</span> <span class="s1">'HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging'</span>
+<span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$key</span>
+<span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$key</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+</code></pre></div>
+<p><code>EnableScriptBlockLogging</code> set to <code>1</code> means it's on. Module logging and transcription have their own keys beside it, <code>ModuleLogging</code> and <code>Transcription</code>.</p>
+<h3 id="reading-it-back">Reading it back</h3>
+<p><code>Get-WinEvent</code> reads the log. <code>-FilterHashtable</code> filters in the event log service itself, which is much faster than reading everything and using <code>Where-Object</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'Microsoft-Windows-PowerShell/Operational'</span><span class="p">;</span> <span class="n">Id</span> <span class="p">=</span> <span class="n">4104</span> <span class="p">}</span> <span class="n">-MaxEvents</span> <span class="n">5</span>
+</code></pre></div>
+<p>Add <code>Level = 3</code> to see only the warnings: the script blocks PowerShell itself found suspicious.</p>
+<h3 id="writing-scripts-that-read-well-in-a-log">Writing scripts that read well in a log</h3>
+<p>A defender reading your script in event 4104 sees exactly the text you wrote. Help them:</p>
+<ul>
+<li><strong>Use full command and parameter names.</strong> <code>Get-ChildItem -Path</code> reads clearly. <code>gci -pa</code> looks like someone trying to hide.</li>
+<li><strong>Don't encode or obfuscate.</strong> <code>-EncodedCommand</code> has a few honest uses, but in a log it looks the same as an attack. Run a <code>.ps1</code> file instead.</li>
+<li><strong>Don't download and run code.</strong> <code>IEX (New-Object Net.WebClient).DownloadString(...)</code> is the classic attacker line. Copy reviewed scripts to the server instead.</li>
+<li><strong>Say what you're doing.</strong> A comment at the top with the purpose and ticket number travels into the log with the code.</li>
+<li><strong>Keep secrets out of the code.</strong> The log records the text, so a password in a script ends up in the event log, readable by anyone who can read the log (Day 9).</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Never turn logging off to make a problem go away or to hide what you ran. Turning off script block logging is itself something defenders watch for, and on a military-aligned network it's a reportable event. If logging gets in your way, talk to the security team.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>You'll see the log read as <code>Get-WinEvent -LogName Microsoft-Windows-PowerShell/Operational</code>, as <code>Get-WinEvent -FilterHashtable @{ LogName = '...'; Id = 4104 }</code>, or in Event Viewer under <strong>Applications and Services Logs &gt; Microsoft &gt; Windows &gt; PowerShell &gt; Operational</strong>. It's one log either way.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The practice console has a pretend <code>Microsoft-Windows-PowerShell/Operational</code> log, and it already holds one suspicious event from a couple of days ago.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$key</span> <span class="p">=</span> <span class="s1">'HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging'</span>
+<span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$key</span>
+</code></pre></div>
+<p>Turn script block logging on the way Group Policy would:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-Path</span> <span class="nv">$key</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="nv">$key</span> <span class="n">-Name</span> <span class="n">EnableScriptBlockLogging</span> <span class="n">-Value</span> <span class="n">1</span>
+</code></pre></div>
+<p>Now run something, so there's something to record:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span>
+</code></pre></div>
+<p>Read what was recorded:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'Microsoft-Windows-PowerShell/Operational'</span><span class="p">;</span> <span class="n">Id</span> <span class="p">=</span> <span class="n">4104</span> <span class="p">}</span> <span class="n">-MaxEvents</span> <span class="n">3</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">UserId</span><span class="p">,</span> <span class="n">Message</span>
+</code></pre></div>
+<p>Now look only at the warnings. Who ran it, and what did it try to do?</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span> <span class="n">LogName</span> <span class="p">=</span> <span class="s1">'Microsoft-Windows-PowerShell/Operational'</span><span class="p">;</span> <span class="n">Id</span> <span class="p">=</span> <span class="n">4104</span><span class="p">;</span> <span class="n">Level</span> <span class="p">=</span> <span class="n">3</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Format-List</span> <span class="n">-Property</span> <span class="n">TimeCreated</span><span class="p">,</span> <span class="n">UserId</span><span class="p">,</span> <span class="n">Message</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    Lists the PowerShell script blocks recorded on this server in the last</span>
+<span class="cm">    few hours, with the suspicious ones first.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Reads event 4104 from the PowerShell Operational log. Warnings (level 3)</span>
+<span class="cm">    are script blocks PowerShell itself flagged as suspicious. Each result</span>
+<span class="cm">    shows who ran it and the first line of the code.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-06-Get-PowerShellActivity.ps1 -Hours 72</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">720</span><span class="p">)]</span>
+    <span class="no">[int]</span><span class="nv">$Hours</span> <span class="p">=</span> <span class="n">24</span>
+<span class="p">)</span>
+
+<span class="nv">$filter</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="n">LogName</span>   <span class="p">=</span> <span class="s1">'Microsoft-Windows-PowerShell/Operational'</span>
+    <span class="n">Id</span>        <span class="p">=</span> <span class="n">4104</span>
+    <span class="n">StartTime</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddHours</span><span class="p">(-</span><span class="nv">$Hours</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="nv">$events</span> <span class="p">=</span> <span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="nv">$filter</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$events</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Write-Warning</span> <span class="s2">"No script blocks recorded in the last $Hours hours. Is script block logging turned on?"</span>
+    <span class="k">return</span>
+<span class="p">}</span>
+
+<span class="nv">$events</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="c"># The message starts with a fixed phrase, then the code itself.</span>
+    <span class="nv">$code</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Message</span> <span class="o">-replace</span> <span class="s1">'^Creating Scriptblock text \(\d+ of \d+\):\s*'</span><span class="p">,</span> <span class="s1">''</span>
+    <span class="nv">$code</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$code</span> <span class="n">-split</span> <span class="s1">'ScriptBlock ID:'</span><span class="p">)[</span><span class="n">0</span><span class="p">].</span><span class="n">Trim</span><span class="p">()</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Time</span>       <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">TimeCreated</span>
+        <span class="n">User</span>       <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">UserId</span>
+        <span class="n">Suspicious</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Level</span> <span class="o">-eq</span> <span class="n">3</span><span class="p">)</span>
+        <span class="n">Code</span>       <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$code</span><span class="p">.</span><span class="n">Length</span> <span class="o">-gt</span> <span class="n">80</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$code</span><span class="p">.</span><span class="n">Substring</span><span class="p">(</span><span class="n">0</span><span class="p">,</span> <span class="n">80</span><span class="p">)</span> <span class="p">+</span> <span class="s1">'...'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="nv">$code</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="p">@{</span> <span class="n">Expression</span> <span class="p">=</span> <span class="s1">'Suspicious'</span><span class="p">;</span> <span class="n">Descending</span> <span class="p">=</span> <span class="nv">$true</span> <span class="p">},</span> <span class="p">@{</span> <span class="n">Expression</span> <span class="p">=</span> <span class="s1">'Time'</span><span class="p">;</span> <span class="n">Descending</span> <span class="p">=</span> <span class="nv">$true</span> <span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to see what was run on a server:</p>
+<ul>
+<li><strong>The event log</strong>, as here. Every script block, searchable with <code>Get-WinEvent</code>, and forwarded to the security team's tools if your network collects logs centrally.</li>
+<li><strong>Transcripts</strong>: text files of whole sessions, made by <code>Start-Transcript</code> or by the transcription policy. Easier for a person to read start to finish, but they're files on disk that someone has to collect.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>Run the example script after a change window and attach its output to the change record. It shows exactly what PowerShell ran on that server during the window, which answers "what did you do?" before anyone asks.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-06.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>Check whether script block logging is on in the practice console. Turn it on and run two commands.</li>
+<li>Read the last three 4104 events. Find your two commands.</li>
+<li>Filter for warnings only. Who ran the suspicious script block, when, and what address did it try to download from?</li>
+<li>Run <code>IEX 'Get-Date'</code>. The practice console won't run <code>IEX</code>, but it still records it, just like real PowerShell. Read the warnings again: why was a harmless command flagged?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-06-Get-PowerShellActivity.ps1 -Hours 72</code>). Which row is first?</li>
+<li>On your lab VM: check <code>HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell</code> for all three logging keys. Run your Month 2 module, then find its commands in Event Viewer. Would a defender understand what your module did from the log alone?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Which event ID holds the text of script blocks, and in which log?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Event 4104 in <code>Microsoft-Windows-PowerShell/Operational</code>.</p>
+</details>
+</li>
+<li>
+<p>Someone runs a base64-encoded command. What does script block logging record?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The decoded code, because PowerShell has to decode it before it can run it.</p>
+</details>
+</li>
+<li>
+<p>Script block logging is off. Can a script block still be logged?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Yes. Script blocks containing words attackers commonly use are logged as warnings anyway.</p>
+</details>
+</li>
+<li>
+<p>Why use full command and parameter names in scripts that run on servers?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The log records exactly what you wrote. Full names are easy for a defender to read, while short aliases and abbreviations look like someone hiding what they did.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-06-Get-PowerShellActivity.ps1" download>Download this lesson&rsquo;s example script (day-06-Get-PowerShellActivity.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-06-Get-PowerShellActivity.ps1": "<#\n.SYNOPSIS\n    Lists the PowerShell script blocks recorded on this server in the last\n    few hours, with the suspicious ones first.\n\n.DESCRIPTION\n    Reads event 4104 from the PowerShell Operational log. Warnings (level 3)\n    are script blocks PowerShell itself flagged as suspicious. Each result\n    shows who ran it and the first line of the code.\n\n.EXAMPLE\n    .\\day-06-Get-PowerShellActivity.ps1 -Hours 72\n#>\n[CmdletBinding()]\nparam(\n    [ValidateRange(1, 720)]\n    [int]$Hours = 24\n)\n\n$filter = @{\n    LogName   = 'Microsoft-Windows-PowerShell/Operational'\n    Id        = 4104\n    StartTime = (Get-Date).AddHours(-$Hours)\n}\n$events = Get-WinEvent -FilterHashtable $filter -ErrorAction SilentlyContinue\nif (-not $events) {\n    Write-Warning \"No script blocks recorded in the last $Hours hours. Is script block logging turned on?\"\n    return\n}\n\n$events | ForEach-Object {\n    # The message starts with a fixed phrase, then the code itself.\n    $code = $_.Message -replace '^Creating Scriptblock text \\(\\d+ of \\d+\\):\\s*', ''\n    $code = ($code -split 'ScriptBlock ID:')[0].Trim()\n    [pscustomobject]@{\n        Time       = $_.TimeCreated\n        User       = $_.UserId\n        Suspicious = ($_.Level -eq 3)\n        Code       = if ($code.Length -gt 80) { $code.Substring(0, 80) + '...' } else { $code }\n    }\n} | Sort-Object -Property @{ Expression = 'Suspicious'; Descending = $true }, @{ Expression = 'Time'; Descending = $true }\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-05.html"><small>&larr; Previous</small>Day 5: Script signing</a><a class="next" href="day-07.html"><small>Next &rarr;</small>Day 7: Constrained Language Mode and application control</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

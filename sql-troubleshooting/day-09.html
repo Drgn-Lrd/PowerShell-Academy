@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 9: Blocking and slow queries, without writing queries · PowerShell Academy</title>
+<meta name="description" content="Day 9: Blocking and slow queries, without writing queries">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-09.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>SQL course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html"><span class="day">1</span>A SQL Server from the outside</a></li><li><a href="day-02.html"><span class="day">2</span>Reading the logs</a></li><li><a href="day-03.html"><span class="day">3</span>Connection problems</a></li><li><a href="day-04.html"><span class="day">4</span>Logins, users and permissions</a></li><li><a href="day-05.html"><span class="day">5</span>Backups that work</a></li><li><a href="day-06.html"><span class="day">6</span>Restores you&#x27;ve practiced</a></li><li><a href="day-07.html"><span class="day">7</span>Disk space and file growth</a></li><li><a href="day-08.html"><span class="day">8</span>SQL Agent jobs</a></li><li><a href="day-09.html" class="current" aria-current="page"><span class="day">9</span>Blocking and slow queries, without writing queries</a></li><li><a href="day-10.html"><span class="day">10</span>Index and statistics maintenance</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="index.html#tour-11" data-tour-at="11"><span class="day">11</span>Corruption and DBCC CHECKDB</a></li><li><a href="index.html#tour-12" data-tour-at="12"><span class="day">12</span>Patching SQL Server</a></li><li><a href="index.html#tour-13" data-tour-at="13"><span class="day">13</span>Hardening and compliance</a></li><li><a href="index.html#tour-14" data-tour-at="14"><span class="day">14</span>Health checks at scale</a></li><li><a href="index.html#tour-15" data-tour-at="15"><span class="day">15</span>Capstone</a></li></ol>
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">SQL</a> &rsaquo; Day 9</div>
+<h1 id="day-9-blocking-and-slow-queries-without-writing-queries">Day 9: Blocking and slow queries, without writing queries</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-09.html">Start the Day 9 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> find the session at the head of a blocking chain, see what it's doing and who owns it, and decide what to do, using ready-made commands rather than writing SQL of your own.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="blocking-is-normal-until-it-isnt">Blocking is normal, until it isn't</h3>
+<p>When one session changes a row, it <strong>locks</strong> it until its transaction finishes, so others can't read half-changed data. Another session that wants the same row <strong>waits</strong>. That's blocking, and for a few milliseconds it's normal. It becomes a problem when the first session holds its locks for a long time: everything behind it waits, and users see the app hang.</p>
+<h3 id="the-chain-and-its-head">The chain and its head</h3>
+<p>Blocking forms chains: 73 waits for 71, which waits for 64. Only the <strong>head blocker</strong> (64) matters: it's the one session not waiting on anyone, and every other session in the chain is a victim. Ending a victim loses its work and fixes nothing.</p>
+<p>The head blocker is often <strong>not busy</strong>. The classic is a session in SSMS that ran <code>BEGIN TRAN</code> and an <code>UPDATE</code>, and then whoever ran it went to lunch: it's "sleeping" with an open transaction, holding its locks.</p>
+<h3 id="the-ready-made-tools">The ready-made tools</h3>
+<p>You don't need to write queries for this:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sp_who2</code></td>
+<td>Every session: status, login, computer, the database, and <strong>BlkBy</strong> (who it's waiting on)</td>
+</tr>
+<tr>
+<td><code>sys.dm_exec_requests</code></td>
+<td>What's running now, <code>blocking_session_id</code>, the wait type and how long it's waited</td>
+</tr>
+<tr>
+<td><code>sys.dm_exec_sessions</code></td>
+<td>Who each session is: login, computer, program, open transactions</td>
+</tr>
+<tr>
+<td><code>DBCC INPUTBUFFER(spid)</code></td>
+<td>The last command a session sent</td>
+</tr>
+<tr>
+<td>Activity Monitor (SSMS)</td>
+<td>The same, with a "Head Blocker" column</td>
+</tr>
+</tbody>
+</table>
+<p>Keep these as saved one-liners, like today's example script.</p>
+<h3 id="what-to-do-about-it">What to do about it</h3>
+<ol>
+<li><strong>Find the head blocker</strong> and what it's doing (<code>DBCC INPUTBUFFER</code>).</li>
+<li><strong>Find its owner</strong> (login, computer, program). If it's a person, ask them to commit or roll back. If it's the app, it's usually a bug or a missing index: tell the developers, with the command and how long it blocked.</li>
+<li><strong>Only if it can't wait</strong>, and with approval, end it with <code>KILL</code>. Its transaction rolls back, which can itself take time for a big change.</li>
+<li><strong>Record it</strong>, because a blocker that happened once will happen again.</li>
+</ol>
+<h3 id="when-its-slow-not-blocked">When it's slow, not blocked</h3>
+<p>A query that's slow without being blocked is usually doing too much work: scanning a big table, missing an index, or out-of-date statistics (Day 10). The built-in SSMS reports (<strong>Performance - Top Queries by Average CPU Time</strong>) show the worst. That's the point to hand over to the developer or DBA with the facts: the query, its duration and how often it runs.</p>
+<div class="admonition example">
+<p class="admonition-title">Three ways</p>
+<p>Finding the head blocker:</p>
+<ul>
+<li><strong>Click:</strong> SSMS &gt; right-click the server &gt; <strong>Activity Monitor</strong> &gt; <strong>Processes</strong>, sort by <strong>Head Blocker</strong>.</li>
+<li><strong>Command:</strong> <code>EXEC sp_who2</code> and follow <strong>BlkBy</strong> back to the session that isn't waiting on anyone.</li>
+<li><strong>At scale:</strong> today's example script follows the chain for you and prints the head blocker with its owner and last command.</li>
+</ul>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Ticket it</p>
+<p>For blocking: when it started and ended, the head blocker's session, login, computer, program and last command, how many sessions waited and for how long, what you did (asked the owner, or KILL with whose approval), and the follow-up for the app team.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Name it</p>
+<p>Name the person or app and the computer, not just "a session": the owner is the one who can say whether their change is safe to roll back.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p><code>KILL</code> rolls back the session's work. Never kill sessions you can't identify, never kill SQL Server's own system sessions, and get approval for anything that belongs to a person or the app.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Every user session and who it's waiting on:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'EXEC sp_who2'</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">SPID</span> <span class="o">-gt</span> <span class="n">50</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">SPID</span><span class="p">,</span> <span class="n">Status</span><span class="p">,</span> <span class="n">Login</span><span class="p">,</span> <span class="n">HostName</span><span class="p">,</span> <span class="n">BlkBy</span><span class="p">,</span> <span class="n">DBName</span><span class="p">,</span> <span class="n">Command</span><span class="p">,</span> <span class="n">ProgramName</span> <span class="n">-AutoSize</span>
+</code></pre></div>
+<p>What's running and waiting right now:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT session_id, status, command, blocking_session_id, wait_type, wait_time_ms FROM sys.dm_exec_requests WHERE blocking_session_id &lt;&gt; 0'</span> <span class="p">|</span>
+    <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+</code></pre></div>
+<p>The head of the chain: what it last ran, and who it is.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'DBCC INPUTBUFFER(64)'</span> <span class="p">|</span> <span class="nb">Format-List</span>
+<span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'SELECT session_id, login_name, host_name, program_name, status, open_transaction_count, last_request_end_time FROM sys.dm_exec_sessions WHERE session_id = 64'</span> <span class="p">|</span> <span class="nb">Format-List</span>
+</code></pre></div>
+<p>Try to end a victim instead, and read what happens:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="n">LAB-SQL01</span> <span class="n">-Query</span> <span class="s1">'KILL 73'</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    SQL Day 9 example: find the head blocker(s) and who they are.</span>
+
+<span class="cm">    Follows each blocked session's chain back to the session that isn't</span>
+<span class="cm">    waiting on anyone, then prints that session's owner, computer, program,</span>
+<span class="cm">    open transactions, last command and how many sessions are behind it.</span>
+<span class="cm">#&gt;</span>
+<span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$ServerInstance</span> <span class="p">=</span> <span class="s1">'LAB-SQL01'</span><span class="p">)</span>
+
+<span class="nv">$who</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$ServerInstance</span> <span class="n">-Query</span> <span class="s1">'EXEC sp_who2'</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">SPID</span> <span class="o">-gt</span> <span class="n">50</span> <span class="p">}</span>
+<span class="nv">$blockedBy</span> <span class="p">=</span> <span class="p">@{}</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$s</span> <span class="k">in</span> <span class="nv">$who</span><span class="p">)</span> <span class="p">{</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$s</span><span class="p">.</span><span class="n">BlkBy</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="o">-ne</span> <span class="s1">'.'</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$blockedBy</span><span class="no">[[int]</span><span class="nv">$s</span><span class="p">.</span><span class="n">SPID</span><span class="p">]</span> <span class="p">=</span> <span class="no">[int]</span><span class="nv">$s</span><span class="p">.</span><span class="n">BlkBy</span> <span class="p">}</span> <span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$blockedBy</span><span class="p">.</span><span class="n">Count</span> <span class="o">-eq</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'No blocking right now.'</span><span class="p">;</span> <span class="k">return</span> <span class="p">}</span>
+
+<span class="nv">$heads</span> <span class="p">=</span> <span class="p">@{}</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$spid</span> <span class="k">in</span> <span class="nv">$blockedBy</span><span class="p">.</span><span class="n">Keys</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$head</span> <span class="p">=</span> <span class="nv">$spid</span>
+    <span class="k">while</span> <span class="p">(</span><span class="nv">$blockedBy</span><span class="p">.</span><span class="n">ContainsKey</span><span class="p">(</span><span class="nv">$head</span><span class="p">))</span> <span class="p">{</span> <span class="nv">$head</span> <span class="p">=</span> <span class="nv">$blockedBy</span><span class="p">[</span><span class="nv">$head</span><span class="p">]</span> <span class="p">}</span>
+    <span class="nv">$heads</span><span class="p">[</span><span class="nv">$head</span><span class="p">]</span> <span class="p">=</span> <span class="n">1</span> <span class="p">+</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$heads</span><span class="p">.</span><span class="n">ContainsKey</span><span class="p">(</span><span class="nv">$head</span><span class="p">))</span> <span class="p">{</span> <span class="nv">$heads</span><span class="p">[</span><span class="nv">$head</span><span class="p">]</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="n">0</span> <span class="p">})</span>
+<span class="p">}</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$head</span> <span class="k">in</span> <span class="nv">$heads</span><span class="p">.</span><span class="n">Keys</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$s</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$ServerInstance</span> <span class="n">-Query</span> <span class="s2">"SELECT login_name, host_name, program_name, open_transaction_count, last_request_end_time FROM sys.dm_exec_sessions WHERE session_id = $head"</span>
+    <span class="nv">$cmd</span> <span class="p">=</span> <span class="nb">Invoke-Sqlcmd</span> <span class="n">-ServerInstance</span> <span class="nv">$ServerInstance</span> <span class="n">-Query</span> <span class="s2">"DBCC INPUTBUFFER($head)"</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">HeadBlocker</span>   <span class="p">=</span> <span class="nv">$head</span>
+        <span class="n">Login</span>         <span class="p">=</span> <span class="nv">$s</span><span class="p">.</span><span class="n">login_name</span>
+        <span class="n">Computer</span>      <span class="p">=</span> <span class="nv">$s</span><span class="p">.</span><span class="n">host_name</span>
+        <span class="n">Program</span>       <span class="p">=</span> <span class="nv">$s</span><span class="p">.</span><span class="n">program_name</span>
+        <span class="n">OpenTran</span>      <span class="p">=</span> <span class="nv">$s</span><span class="p">.</span><span class="n">open_transaction_count</span>
+        <span class="n">IdleSince</span>     <span class="p">=</span> <span class="nv">$s</span><span class="p">.</span><span class="n">last_request_end_time</span>
+        <span class="n">SessionsBehind</span> <span class="p">=</span> <span class="nv">$heads</span><span class="p">[</span><span class="nv">$head</span><span class="p">]</span>
+        <span class="n">LastCommand</span>   <span class="p">=</span> <span class="nv">$cmd</span><span class="p">.</span><span class="n">event_info</span>
+    <span class="p">}</span> <span class="p">|</span> <span class="nb">Format-List</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-09.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<ol>
+<li>List the user sessions with <code>sp_who2</code>. Which ones are waiting, and on whom?</li>
+<li>Draw the chain on paper: who waits for whom, and which session is the head?</li>
+<li>Read the head blocker's last command and who it belongs to. Why is it "sleeping" but still blocking?</li>
+<li>Try to end session 73. Why is that the wrong session?</li>
+<li>Run the example script (<code>C:\Lab\Scripts\day-09-Get-HeadBlocker.ps1</code>) and save its output for the ticket.</li>
+<li>Is this the same session that filled LabApp's log on Day 7? What does that tell you about one cause showing up two ways?</li>
+<li>You've reached the owner, who confirms the change was a test. With that approval, end session 64 and run the example script again.</li>
+<li>Write the ticket note: the chain, the head blocker and owner, who approved the KILL, and a follow-up so admin changes in production are done in a transaction that's committed straight away (or not in SSMS at all).</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's a head blocker?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The session at the start of a blocking chain: it blocks others but isn't waiting on anyone itself.</p>
+</details>
+</li>
+<li>
+<p>Why can a "sleeping" session block others?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It has an open transaction holding locks, even though it isn't running anything.</p>
+</details>
+</li>
+<li>
+<p>Why not kill a session that's waiting?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It's a victim: killing it loses its work and the head blocker still blocks everyone else.</p>
+</details>
+</li>
+<li>
+<p>What does <code>DBCC INPUTBUFFER</code> show?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The last command a session sent to the server.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/sql-troubleshooting/day-09-Get-HeadBlocker.ps1" download>Download this lesson&rsquo;s example script (day-09-Get-HeadBlocker.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-09-Get-HeadBlocker.ps1": "<#\n    SQL Day 9 example: find the head blocker(s) and who they are.\n\n    Follows each blocked session's chain back to the session that isn't\n    waiting on anyone, then prints that session's owner, computer, program,\n    open transactions, last command and how many sessions are behind it.\n#>\nparam([string]$ServerInstance = 'LAB-SQL01')\n\n$who = Invoke-Sqlcmd -ServerInstance $ServerInstance -Query 'EXEC sp_who2' | Where-Object { $_.SPID -gt 50 }\n$blockedBy = @{}\nforeach ($s in $who) { if ($s.BlkBy.Trim() -ne '.') { $blockedBy[[int]$s.SPID] = [int]$s.BlkBy } }\nif ($blockedBy.Count -eq 0) { 'No blocking right now.'; return }\n\n$heads = @{}\nforeach ($spid in $blockedBy.Keys) {\n    $head = $spid\n    while ($blockedBy.ContainsKey($head)) { $head = $blockedBy[$head] }\n    $heads[$head] = 1 + $(if ($heads.ContainsKey($head)) { $heads[$head] } else { 0 })\n}\n\nforeach ($head in $heads.Keys) {\n    $s = Invoke-Sqlcmd -ServerInstance $ServerInstance -Query \"SELECT login_name, host_name, program_name, open_transaction_count, last_request_end_time FROM sys.dm_exec_sessions WHERE session_id = $head\"\n    $cmd = Invoke-Sqlcmd -ServerInstance $ServerInstance -Query \"DBCC INPUTBUFFER($head)\"\n    [pscustomobject]@{\n        HeadBlocker   = $head\n        Login         = $s.login_name\n        Computer      = $s.host_name\n        Program       = $s.program_name\n        OpenTran      = $s.open_transaction_count\n        IdleSince     = $s.last_request_end_time\n        SessionsBehind = $heads[$head]\n        LastCommand   = $cmd.event_info\n    } | Format-List\n}\n"}</script>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-08.html"><small>&larr; Previous</small>Day 8: SQL Agent jobs</a><a class="next" href="day-10.html"><small>Next &rarr;</small>Day 10: Index and statistics maintenance</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 15: GUIs for coworkers · PowerShell Academy</title>
+<meta name="description" content="Day 15: GUIs for coworkers">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-lab-href="lab-15.html">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">PowerShell Academy<small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/index.html"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/index.html"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/index.html"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/index.html"><span class="nm-title">Sysadmin for our stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/index.html"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/index.html"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/index.html"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../ai-workflow/index.html"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../powershell-future/index.html"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">First lessons ready</span></a><a role="menuitem" href="../extras/index.html"><span class="nm-title">After the course: optional extras</span><span class="nm-note">Planned</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Expert course</h2>
+<ol><li><a href="index.html"><span class="day">&#9776;</span>Overview</a></li></ol>
+<h2>Lessons</h2><ol><li><a href="day-01.html"><span class="day">1</span>Designing automation</a></li><li><a href="day-02.html"><span class="day">2</span>Advanced parameters</a></li><li><a href="day-03.html"><span class="day">3</span>Debugging</a></li><li><a href="day-04.html"><span class="day">4</span>Proving it worked</a></li><li><a href="day-05.html"><span class="day">5</span>Script signing</a></li><li><a href="day-06.html"><span class="day">6</span>What defenders see</a></li><li><a href="day-07.html"><span class="day">7</span>Constrained Language Mode and application control</a></li><li><a href="day-08.html"><span class="day">8</span>Just Enough Administration (JEA)</a></li><li><a href="day-09.html"><span class="day">9</span>Secrets at scale</a></li><li><a href="day-10.html"><span class="day">10</span>Regular expressions, deeper</a></li><li><a href="day-11.html"><span class="day">11</span>Regex for logs and config files</a></li><li><a href="day-12.html"><span class="day">12</span>CIM and WMI in depth</a></li><li><a href="day-13.html"><span class="day">13</span>Performance</a></li><li><a href="day-14.html"><span class="day">14</span>Parallel work</a></li><li><a href="day-15.html" class="current" aria-current="page"><span class="day">15</span>GUIs for coworkers</a></li><li><a href="day-16.html"><span class="day">16</span>.NET, classes and enums</a></li><li><a href="day-17.html"><span class="day">17</span>Patterns for safe changes</a></li><li><a href="day-18.html"><span class="day">18</span>Documenting your tools</a></li><li><a href="day-19.html"><span class="day">19</span>Reviewing and sharing tools</a></li><li><a href="day-20.html"><span class="day">20</span>Capstone</a></li></ol>
+
+
+<details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li><li><a href="lab-16.html"><span class="day">16</span>Day 16 lab</a></li><li><a href="lab-17.html"><span class="day">17</span>Day 17 lab</a></li><li><a href="lab-18.html"><span class="day">18</span>Day 18 lab</a></li><li><a href="lab-19.html"><span class="day">19</span>Day 19 lab</a></li><li><a href="lab-20.html"><span class="day">20</span>Day 20 lab</a></li></ol></details>
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">Expert</a> &rsaquo; Day 15</div>
+<h1 id="day-15-guis-for-coworkers">Day 15: GUIs for coworkers</h1>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-15.html">Start the Day 15 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<p><strong>Goal:</strong> put a simple Windows Forms window in front of a script so coworkers pick from a list instead of typing values, and know when a window helps and when it just hides what's happening.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 40 minutes lab on your lab VM.</p>
+<h2 id="read">Read</h2>
+<h3 id="when-a-window-helps">When a window helps</h3>
+<p>A window in front of a script is worth it when:</p>
+<ul>
+<li>the people running it aren't comfortable at a prompt, and would otherwise call you;</li>
+<li>the main risk is a <strong>typo</strong> in a value: a server name, a site name, a date;</li>
+<li>the choices come from a fixed list, so picking is safer than typing.</li>
+</ul>
+<p>It's not worth it, and can be harmful, when:</p>
+<ul>
+<li>the script is run by people who'd be faster with parameters and <code>-WhatIf</code>;</li>
+<li>the window <strong>hides</strong> what the script does: a single "Fix it" button with no preview and no log;</li>
+<li>the script needs to run unattended, on a schedule or across many servers.</li>
+</ul>
+<p>A good rule: <strong>the window should only collect choices and show results.</strong> The real work stays in a function with parameters, <code>-WhatIf</code> and logging, which you can test and run without the window.</p>
+<h3 id="out-gridview-a-window-with-no-code">Out-GridView: a window with no code</h3>
+<p>Before writing a form, check whether <code>Out-GridView -PassThru</code> is enough. It shows any objects in a sortable, filterable grid, and returns the rows someone selects:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$picked</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">servers</span><span class="p">.</span><span class="n">txt</span> <span class="p">|</span> <span class="nb">Out-GridView</span> <span class="n">-Title</span> <span class="s1">'Pick the servers'</span> <span class="n">-PassThru</span>
+<span class="nb">Restart-LabSite</span> <span class="n">-ComputerName</span> <span class="nv">$picked</span> <span class="n">-WhatIf</span>
+</code></pre></div>
+<p>It needs the PowerShell ISE feature or a desktop session, and it's in Windows PowerShell 5.1 out of the box.</p>
+<h3 id="windows-forms-basics">Windows Forms basics</h3>
+<p><strong>Windows Forms</strong> is the .NET library behind classic Windows dialog boxes. A form is built from <strong>controls</strong>: labels, list boxes, check boxes, buttons, text boxes. Each has a position and size in pixels, and <strong>events</strong> like <code>Add_Click</code> that run a script block.</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nb">Add-Type</span> <span class="n">-AssemblyName</span> <span class="n">System</span><span class="p">.</span><span class="n">Windows</span><span class="p">.</span><span class="n">Forms</span>
+
+<span class="nv">$form</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Windows</span><span class="p">.</span><span class="n">Forms</span><span class="p">.</span><span class="n">Form</span>
+<span class="nv">$form</span><span class="p">.</span><span class="n">Text</span> <span class="p">=</span> <span class="s1">'Restart LabApp'</span>
+<span class="nv">$form</span><span class="p">.</span><span class="n">Size</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Drawing</span><span class="p">.</span><span class="n">Size</span><span class="p">(</span><span class="n">360</span><span class="p">,</span> <span class="n">300</span><span class="p">)</span>
+<span class="nv">$form</span><span class="p">.</span><span class="n">StartPosition</span> <span class="p">=</span> <span class="s1">'CenterScreen'</span>
+
+<span class="nv">$list</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Windows</span><span class="p">.</span><span class="n">Forms</span><span class="p">.</span><span class="n">ListBox</span>
+<span class="nv">$list</span><span class="p">.</span><span class="n">Location</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Drawing</span><span class="p">.</span><span class="n">Point</span><span class="p">(</span><span class="n">10</span><span class="p">,</span> <span class="n">10</span><span class="p">)</span>
+<span class="nv">$list</span><span class="p">.</span><span class="n">Size</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Drawing</span><span class="p">.</span><span class="n">Size</span><span class="p">(</span><span class="n">320</span><span class="p">,</span> <span class="n">120</span><span class="p">)</span>
+<span class="nv">$list</span><span class="p">.</span><span class="n">SelectionMode</span> <span class="p">=</span> <span class="s1">'MultiExtended'</span>
+<span class="nv">$list</span><span class="p">.</span><span class="n">Items</span><span class="p">.</span><span class="n">AddRange</span><span class="p">(@(</span><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">))</span>
+<span class="nv">$form</span><span class="p">.</span><span class="n">Controls</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="nv">$list</span><span class="p">)</span>
+
+<span class="nv">$ok</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Windows</span><span class="p">.</span><span class="n">Forms</span><span class="p">.</span><span class="n">Button</span>
+<span class="nv">$ok</span><span class="p">.</span><span class="n">Text</span> <span class="p">=</span> <span class="s1">'OK'</span>
+<span class="nv">$ok</span><span class="p">.</span><span class="n">Location</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Drawing</span><span class="p">.</span><span class="n">Point</span><span class="p">(</span><span class="n">10</span><span class="p">,</span> <span class="n">140</span><span class="p">)</span>
+<span class="nv">$ok</span><span class="p">.</span><span class="n">DialogResult</span> <span class="p">=</span> <span class="no">[System.Windows.Forms.DialogResult]</span><span class="p">::</span><span class="n">OK</span>
+<span class="nv">$form</span><span class="p">.</span><span class="n">AcceptButton</span> <span class="p">=</span> <span class="nv">$ok</span>
+<span class="nv">$form</span><span class="p">.</span><span class="n">Controls</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="nv">$ok</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$form</span><span class="p">.</span><span class="n">ShowDialog</span><span class="p">()</span> <span class="o">-eq</span> <span class="s1">'OK'</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$list</span><span class="p">.</span><span class="n">SelectedItems</span> <span class="p">}</span>
+</code></pre></div>
+<p><code>ShowDialog()</code> shows the window and waits until it closes. Setting <code>DialogResult</code> on a button makes clicking it close the form and return that result.</p>
+<h3 id="sta-mode">STA mode</h3>
+<p>Windows Forms needs the PowerShell window to run in <strong>STA</strong> (single-threaded apartment) mode. Windows PowerShell 5.1 starts in STA by default, and so does the ISE, so this usually just works. If you start a form from a scheduled task or another program, start PowerShell with <code>-STA</code>. Check with:</p>
+<div class="language-powershell no-try highlight"><pre><span></span><code><span class="no">[System.Threading.Thread]</span><span class="p">::</span><span class="n">CurrentThread</span><span class="p">.</span><span class="n">ApartmentState</span>
+</code></pre></div>
+<h3 id="keeping-the-window-responsive">Keeping the window responsive</h3>
+<p>While a button's script block runs, the window can't redraw or respond, so a long task makes it look frozen and people click again or close it. For short tasks, disable the button while it runs and set the mouse cursor to wait. For long ones, run the work as a background job (Day 14) and check on it with a timer, or show progress in a text box after each server.</p>
+<h3 id="safety-in-a-window">Safety in a window</h3>
+<p>Everything from Month 3 still applies, and a window makes some of it easier:</p>
+<ul>
+<li><strong>A Preview check box, ticked by default</strong>, that runs with <code>-WhatIf</code> and shows the plan.</li>
+<li><strong>A confirmation dialog</strong> that names the servers before anything changes.</li>
+<li><strong>A results box</strong> that shows each server and its result, not just "Done".</li>
+<li><strong>The same log</strong> as when the function runs without the window.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A window doesn't give anyone rights they don't have: the script still runs as the person who opened it. Never embed credentials in a GUI script to "let the help desk do it". For that, put the window in front of a JEA endpoint (Day 8), so the window collects choices and JEA decides what's allowed.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Same command, different spelling</p>
+<p>You'll see controls created as <code>New-Object System.Windows.Forms.Button</code>, as <code>[System.Windows.Forms.Button]::new()</code>, or with properties set in one go: <code>New-Object System.Windows.Forms.Button -Property @{ Text = 'OK'; Location = '10, 140' }</code>. They make the same control.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>The practice console runs in your browser, so it can't open Windows Forms windows. What you can do here is the important half: the function the window calls. Keeping it separate is what makes a GUI script safe to test.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="k">function</span> <span class="nb">Invoke-SiteRestart</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+    <span class="k">param</span><span class="p">(</span>
+        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
+        <span class="p">[</span><span class="k">ValidateSet</span><span class="p">(</span><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">)]</span>
+        <span class="no">[string[]]</span><span class="nv">$ComputerName</span>
+    <span class="p">)</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$name</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$name</span><span class="p">,</span> <span class="s1">'Restart LabAppPool'</span><span class="p">))</span> <span class="p">{</span>
+            <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$name</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Restart-WebAppPool</span> <span class="n">-Name</span> <span class="n">LabAppPool</span> <span class="p">}</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$name</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="s1">'Restarted'</span><span class="p">;</span> <span class="n">Time</span> <span class="p">=</span> <span class="nb">Get-Date</span> <span class="p">}</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$name</span><span class="p">;</span> <span class="n">Result</span> <span class="p">=</span> <span class="s1">'Preview only'</span><span class="p">;</span> <span class="n">Time</span> <span class="p">=</span> <span class="nb">Get-Date</span> <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>This is what the window's <strong>Run</strong> button will do, with Preview ticked and then unticked:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-SiteRestart</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span><span class="p">,</span> <span class="n">LAB-WEB02</span> <span class="n">-WhatIf</span>
+<span class="nb">Invoke-SiteRestart</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB01</span>
+</code></pre></div>
+<p>And the typo the window is there to prevent:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-SiteRestart</span> <span class="n">-ComputerName</span> <span class="n">LAB-WEB2</span>
+</code></pre></div>
+<h2 id="example-script">Example script</h2>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="sd">.SYNOPSIS</span>
+<span class="cm">    A small window for restarting LabApp: pick servers from a list, preview,</span>
+<span class="cm">    confirm, and see the result for each server.</span>
+
+<span class="sd">.DESCRIPTION</span>
+<span class="cm">    Run this on your lab VM: the practice console can't open windows.</span>
+<span class="cm">    The window only collects choices and shows results; the work is done by</span>
+<span class="cm">    Invoke-SiteRestart, which also runs fine without the window.</span>
+
+<span class="sd">.EXAMPLE</span>
+<span class="cm">    .\day-15-Show-RestartWindow.ps1</span>
+<span class="cm">#&gt;</span>
+<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">()]</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string[]]</span><span class="nv">$Servers</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">'LAB-WEB01'</span><span class="p">,</span> <span class="s1">'LAB-WEB02'</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="k">function</span> <span class="nb">Invoke-SiteRestart</span> <span class="p">{</span>
+    <span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
+    <span class="k">param</span><span class="p">([</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string[]]</span><span class="nv">$ComputerName</span><span class="p">)</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$name</span> <span class="k">in</span> <span class="nv">$ComputerName</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$name</span><span class="p">,</span> <span class="s1">'Restart LabAppPool'</span><span class="p">))</span> <span class="p">{</span>
+            <span class="k">try</span> <span class="p">{</span>
+                <span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="nv">$name</span> <span class="n">-ScriptBlock</span> <span class="p">{</span> <span class="nb">Restart-WebAppPool</span> <span class="n">-Name</span> <span class="n">LabAppPool</span> <span class="p">}</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+                <span class="s2">"$name : restarted"</span>
+            <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
+                <span class="s2">"$name : FAILED - </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+            <span class="p">}</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="s2">"$name : preview only, nothing changed"</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nb">Add-Type</span> <span class="n">-AssemblyName</span> <span class="n">System</span><span class="p">.</span><span class="n">Windows</span><span class="p">.</span><span class="n">Forms</span>
+
+<span class="nv">$form</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Windows</span><span class="p">.</span><span class="n">Forms</span><span class="p">.</span><span class="n">Form</span>
+<span class="nv">$form</span><span class="p">.</span><span class="n">Text</span> <span class="p">=</span> <span class="s1">'Restart LabApp'</span>
+<span class="nv">$form</span><span class="p">.</span><span class="n">Size</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Drawing</span><span class="p">.</span><span class="n">Size</span><span class="p">(</span><span class="n">380</span><span class="p">,</span> <span class="n">400</span><span class="p">)</span>
+<span class="nv">$form</span><span class="p">.</span><span class="n">StartPosition</span> <span class="p">=</span> <span class="s1">'CenterScreen'</span>
+
+<span class="nv">$label</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Windows</span><span class="p">.</span><span class="n">Forms</span><span class="p">.</span><span class="n">Label</span>
+<span class="nv">$label</span><span class="p">.</span><span class="n">Text</span> <span class="p">=</span> <span class="s1">'Pick one or more servers (Ctrl+click for several):'</span>
+<span class="nv">$label</span><span class="p">.</span><span class="n">Location</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Drawing</span><span class="p">.</span><span class="n">Point</span><span class="p">(</span><span class="n">10</span><span class="p">,</span> <span class="n">10</span><span class="p">)</span>
+<span class="nv">$label</span><span class="p">.</span><span class="n">AutoSize</span> <span class="p">=</span> <span class="nv">$true</span>
+<span class="nv">$form</span><span class="p">.</span><span class="n">Controls</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="nv">$label</span><span class="p">)</span>
+
+<span class="nv">$list</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Windows</span><span class="p">.</span><span class="n">Forms</span><span class="p">.</span><span class="n">ListBox</span>
+<span class="nv">$list</span><span class="p">.</span><span class="n">Location</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Drawing</span><span class="p">.</span><span class="n">Point</span><span class="p">(</span><span class="n">10</span><span class="p">,</span> <span class="n">32</span><span class="p">)</span>
+<span class="nv">$list</span><span class="p">.</span><span class="n">Size</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Drawing</span><span class="p">.</span><span class="n">Size</span><span class="p">(</span><span class="n">340</span><span class="p">,</span> <span class="n">90</span><span class="p">)</span>
+<span class="nv">$list</span><span class="p">.</span><span class="n">SelectionMode</span> <span class="p">=</span> <span class="s1">'MultiExtended'</span>
+<span class="nv">$list</span><span class="p">.</span><span class="n">Items</span><span class="p">.</span><span class="n">AddRange</span><span class="p">(</span><span class="nv">$Servers</span><span class="p">)</span>
+<span class="nv">$form</span><span class="p">.</span><span class="n">Controls</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="nv">$list</span><span class="p">)</span>
+
+<span class="nv">$preview</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Windows</span><span class="p">.</span><span class="n">Forms</span><span class="p">.</span><span class="n">CheckBox</span>
+<span class="nv">$preview</span><span class="p">.</span><span class="n">Text</span> <span class="p">=</span> <span class="s1">'Preview only (nothing changes)'</span>
+<span class="nv">$preview</span><span class="p">.</span><span class="n">Checked</span> <span class="p">=</span> <span class="nv">$true</span>
+<span class="nv">$preview</span><span class="p">.</span><span class="n">Location</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Drawing</span><span class="p">.</span><span class="n">Point</span><span class="p">(</span><span class="n">10</span><span class="p">,</span> <span class="n">130</span><span class="p">)</span>
+<span class="nv">$preview</span><span class="p">.</span><span class="n">AutoSize</span> <span class="p">=</span> <span class="nv">$true</span>
+<span class="nv">$form</span><span class="p">.</span><span class="n">Controls</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="nv">$preview</span><span class="p">)</span>
+
+<span class="nv">$results</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Windows</span><span class="p">.</span><span class="n">Forms</span><span class="p">.</span><span class="n">TextBox</span>
+<span class="nv">$results</span><span class="p">.</span><span class="n">Multiline</span> <span class="p">=</span> <span class="nv">$true</span>
+<span class="nv">$results</span><span class="p">.</span><span class="n">ReadOnly</span> <span class="p">=</span> <span class="nv">$true</span>
+<span class="nv">$results</span><span class="p">.</span><span class="n">ScrollBars</span> <span class="p">=</span> <span class="s1">'Vertical'</span>
+<span class="nv">$results</span><span class="p">.</span><span class="n">Location</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Drawing</span><span class="p">.</span><span class="n">Point</span><span class="p">(</span><span class="n">10</span><span class="p">,</span> <span class="n">200</span><span class="p">)</span>
+<span class="nv">$results</span><span class="p">.</span><span class="n">Size</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Drawing</span><span class="p">.</span><span class="n">Size</span><span class="p">(</span><span class="n">340</span><span class="p">,</span> <span class="n">140</span><span class="p">)</span>
+<span class="nv">$form</span><span class="p">.</span><span class="n">Controls</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="nv">$results</span><span class="p">)</span>
+
+<span class="nv">$run</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Windows</span><span class="p">.</span><span class="n">Forms</span><span class="p">.</span><span class="n">Button</span>
+<span class="nv">$run</span><span class="p">.</span><span class="n">Text</span> <span class="p">=</span> <span class="s1">'Run'</span>
+<span class="nv">$run</span><span class="p">.</span><span class="n">Location</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Drawing</span><span class="p">.</span><span class="n">Point</span><span class="p">(</span><span class="n">10</span><span class="p">,</span> <span class="n">160</span><span class="p">)</span>
+<span class="nv">$run</span><span class="p">.</span><span class="n">Add_Click</span><span class="p">({</span>
+    <span class="nv">$picked</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$list</span><span class="p">.</span><span class="n">SelectedItems</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$picked</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$results</span><span class="p">.</span><span class="n">Text</span> <span class="p">=</span> <span class="s1">'Pick at least one server.'</span><span class="p">;</span> <span class="k">return</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$preview</span><span class="p">.</span><span class="n">Checked</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$answer</span> <span class="p">=</span> <span class="no">[System.Windows.Forms.MessageBox]</span><span class="p">::</span><span class="n">Show</span><span class="p">(</span><span class="s2">"Restart LabAppPool on:</span><span class="se">`r`n</span><span class="p">$(</span><span class="nv">$picked</span> <span class="n">-join</span> <span class="s2">"</span><span class="se">`r`n</span><span class="s2">"</span><span class="p">)</span><span class="s2">"</span><span class="p">,</span> <span class="s1">'Confirm'</span><span class="p">,</span> <span class="s1">'YesNo'</span><span class="p">,</span> <span class="s1">'Warning'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$answer</span> <span class="o">-ne</span> <span class="s1">'Yes'</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$results</span><span class="p">.</span><span class="n">Text</span> <span class="p">=</span> <span class="s1">'Cancelled. Nothing changed.'</span><span class="p">;</span> <span class="k">return</span> <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="nv">$run</span><span class="p">.</span><span class="n">Enabled</span> <span class="p">=</span> <span class="nv">$false</span>
+    <span class="nv">$form</span><span class="p">.</span><span class="n">Cursor</span> <span class="p">=</span> <span class="s1">'WaitCursor'</span>
+    <span class="nv">$lines</span> <span class="p">=</span> <span class="nb">Invoke-SiteRestart</span> <span class="n">-ComputerName</span> <span class="nv">$picked</span> <span class="n">-WhatIf</span><span class="p">:</span><span class="nv">$preview</span><span class="p">.</span><span class="n">Checked</span>
+    <span class="nv">$results</span><span class="p">.</span><span class="n">Text</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$lines</span> <span class="n">-join</span> <span class="s2">"</span><span class="se">`r`n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nv">$form</span><span class="p">.</span><span class="n">Cursor</span> <span class="p">=</span> <span class="s1">'Default'</span>
+    <span class="nv">$run</span><span class="p">.</span><span class="n">Enabled</span> <span class="p">=</span> <span class="nv">$true</span>
+<span class="p">})</span>
+<span class="nv">$form</span><span class="p">.</span><span class="n">Controls</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="nv">$run</span><span class="p">)</span>
+
+<span class="no">[void]</span><span class="nv">$form</span><span class="p">.</span><span class="n">ShowDialog</span><span class="p">()</span>
+<span class="nv">$form</span><span class="p">.</span><span class="n">Dispose</span><span class="p">()</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Two genuinely different ways to give coworkers something to click:</p>
+<ul>
+<li><strong>A Windows Forms window</strong>, as here: full control over the layout, the preview box and the confirmation, but you write and maintain every control.</li>
+<li><strong><code>Out-GridView -PassThru</code></strong> to pick from a list, followed by the normal function with <code>-WhatIf</code>: no form code at all, and often enough.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Automate it</p>
+<p>A window that stops one mistyped server name a month is worth its hundred lines. Keep the window script in the same module as the function, and give it the same review and signing (Day 5), because coworkers will trust it more than a prompt.</p>
+</div>
+<h2 id="lab">Lab</h2>
+<div class="lab-open"><a class="btn btn-primary" href="lab-15.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<p>Do this lab on your lab VM, in the ISE or a Windows PowerShell window.</p>
+<ol>
+<li>In the practice console: run the <strong>Try it</strong> blocks. What does the <code>ValidateSet</code> do with the typo <code>LAB-WEB2</code>?</li>
+<li>On your lab VM: save the example script and run it. Pick a server and press <strong>Run</strong> with Preview ticked. What does the results box say?</li>
+<li>Untick Preview and run again. What does the confirmation dialog show? Press <strong>No</strong>: what changed?</li>
+<li>Try <code>Out-GridView -PassThru</code> with the same server list. Which would your coworkers find easier?</li>
+<li>Change the example so the server list comes from a text file (<code>Get-Content</code>), and add a third server name that doesn't exist. What does the results box show for it?</li>
+<li>Pick one of your own scripts that coworkers ask you to run. Write down which values they'd pick from a list, what the preview should show, and whether a window or <code>Out-GridView</code> is the better fit.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why keep the work in a separate function instead of inside the button's click handler?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The function can be tested and run without the window, with parameters, <code>-WhatIf</code> and logging. The window only collects choices and shows results.</p>
+</details>
+</li>
+<li>
+<p>What does <code>ShowDialog()</code> do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Shows the form and waits until it's closed, then returns the dialog result, such as <code>OK</code>.</p>
+</details>
+</li>
+<li>
+<p>Why does a long task make a form look frozen?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The window can't redraw or respond while the click handler is still running.</p>
+</details>
+</li>
+<li>
+<p>The help desk needs to restart IIS but isn't admin. Is a GUI with an admin password inside the answer?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No. Embedded credentials leak. Put the window in front of a JEA endpoint, which allows only the restart.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/powershell-3/day-15-Show-RestartWindow.ps1" download>Download this lesson&rsquo;s example script (day-15-Show-RestartWindow.ps1)</a></p>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-14.html"><small>&larr; Previous</small>Day 14: Parallel work</a><a class="next" href="day-16.html"><small>Next &rarr;</small>Day 16: .NET, classes and enums</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Training material for coworkers. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>
