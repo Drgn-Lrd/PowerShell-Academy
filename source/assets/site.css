@@ -553,3 +553,12 @@ kbd { font-family: var(--mono); font-size: .85em; padding: 1px 6px; border: 1px 
   .ne-pane + .ne-pane { border-left: 0; border-top: 1px solid var(--border); }
   .ne-split .ne-out, .ne-split .ne-area { min-height: 260px; }
 }
+
+/* Note editor: roomier table cells, pane titles, Templates menu */
+.ne-area td, .ne-area th { height: 1.9em; min-width: 90px; padding: 6px 10px; vertical-align: top; }
+.ne-page .ne-pane-title { font-size: .8rem; margin: 0; padding: 6px 12px; border-top: 0; }
+.ne-tpl-wrap { position: relative; display: inline-block; }
+.ne-tpl-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 260px; padding: 6px; display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.ne-tpl-menu[hidden] { display: none; }
+.ne-tpl-item { font: inherit; text-align: left; padding: 8px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--text); cursor: pointer; }
+.ne-tpl-item:hover, .ne-tpl-item:focus-visible { background: var(--accent-soft, var(--raised)); outline: none; }

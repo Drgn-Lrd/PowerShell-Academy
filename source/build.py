@@ -714,7 +714,7 @@ def build_labs():
 def build_assets():
     dst = os.path.join(OUT, 'assets')
     os.makedirs(dst, exist_ok=True)
-    for f in ('site.css', 'site.js', 'learn.js', 'noteeditor.js', 'pssim.js', 'explain.js', 'tryit.js'):
+    for f in ('site.css', 'site.js', 'learn.js', 'noteeditor.js', 'notetemplates.js', 'pssim.js', 'explain.js', 'tryit.js'):
         shutil.copy2(os.path.join(ASSETS, f), os.path.join(dst, f))
     light = HtmlFormatter(style='gruvbox-light').get_style_defs('.highlight')
     dark = HtmlFormatter(style='gruvbox-dark').get_style_defs('.highlight')
@@ -738,7 +738,8 @@ def build_editor():
     tools = [('bold', '<b>B</b>', 'Bold'), ('italic', '<i>I</i>', 'Italic'), ('underline', '<u>U</u>', 'Underline (Textile only)'),
              ('strike', '<s>S</s>', 'Strikethrough'), ('code', '&lt;/&gt;', 'Inline code'), ('|', '', ''),
              ('h1', 'H1', 'Big heading'), ('h2', 'H2', 'Heading'), ('h3', 'H3', 'Small heading'), ('p', '&para;', 'Plain paragraph'), ('|', '', ''),
-             ('ul', '&bull; List', 'Bulleted list'), ('ol', '1. List', 'Numbered list'), ('check', '&#9745; Checklist', 'Checklist: click a box to tick it'),
+             ('ul', '&bull; List', 'Bulleted list'), ('ol', '1. List', 'Numbered list'), ('check', '&#9744; Checklist', 'Make a checklist, or turn the list back into a plain one'),
+             ('tick', '&#9745; Tick', 'Tick or untick the checklist item the cursor is on (or click the box)'),
              ('quote', '&ldquo; Quote', 'Quote'), ('pre', '{ } Code block', 'Code or command output block'), ('|', '', ''),
              ('link', 'Link', 'Link'), ('table', '', ''), ('hr', '&mdash;', 'Horizontal line'), ('|', '', ''),
              ('clear', 'Clear format', 'Remove formatting from the selection'), ('undo', '&#8630;', 'Undo'), ('redo', '&#8631;', 'Redo')]
@@ -766,7 +767,8 @@ def build_editor():
 <fieldset class="ne-format"><legend>Format</legend>
 <label><input type="radio" name="ne-format" value="textile" checked> Textile (Redmine default)</label>
 <label><input type="radio" name="ne-format" value="markdown"> Markdown</label></fieldset>
-<button type="button" class="btn btn-ghost ne-template">Change note template</button>
+<span class="ne-tpl-wrap"><button type="button" class="btn btn-ghost ne-tpl-btn" aria-haspopup="true" aria-expanded="false" title="Start the note from a template">Templates &#9662;</button>
+<span class="ne-tpl-menu" role="menu" hidden></span></span>
 </div>
 <div class="ne-toolbar" role="toolbar" aria-label="Formatting">{bar}</div>
 <div class="ne-split">
@@ -782,14 +784,15 @@ def build_editor():
 <h2>Tips</h2>
 <ul>
 <li><strong>Which format?</strong> Redmine uses the text formatting its administrator chose for the whole site, usually Textile. Markdown has no underline, so underlined words come across as plain text there.</li>
-<li><strong>Checklists:</strong> click a box in the Visual side to tick it. Textile has no checkbox of its own, so in Textile the boxes are the characters &#9744; and &#9745; at the start of each item, and Redmine shows them just as they look here. In Markdown they&rsquo;re written <code>- [ ]</code> and <code>- [x]</code>. Redmine shows those as real checkboxes from Redmine 5.0 on, when the site uses the CommonMark Markdown formatter; older Markdown shows the brackets as plain text.</li>
+<li><strong>Templates:</strong> the Templates menu starts a note for a change, a troubleshooting update or close-out, or an authorized service interruption (ASI). Hover over one to see what it&rsquo;s for, and replace the text in [square brackets].</li>
+<li><strong>Checklists:</strong> click a box in the Visual side to tick it, or put the cursor on the item and press Tick. Tick works on the code side too. Textile has no checkbox of its own, so in Textile the boxes are the characters &#9744; and &#9745; at the start of each item, and Redmine shows them just as they look here. In Markdown they&rsquo;re written <code>- [ ]</code> and <code>- [x]</code>. Redmine shows those as real checkboxes from Redmine 5.0 on, when the site uses the CommonMark Markdown formatter; older Markdown shows the brackets as plain text.</li>
 <li><strong>Code blocks:</strong> in the Visual side, Enter starts a new line inside the block. Press Enter on an empty last line to leave it.</li>
-<li><strong>Tables:</strong> the Table button opens a grid. Move over it to pick the size, then click. Arrow keys and Enter work too.</li>
+<li><strong>Tables:</strong> the Table button opens a grid. Move over it to pick the size, then click. Arrow keys and Enter work too. In the Visual side, Tab moves to the next cell, and Tab in the last cell adds a row.</li>
 <li>The Visual side shows the formatting most notes use. Redmine&rsquo;s own Preview tab is the final word.</li>
 </ul>
 </article></main>'''
     write(os.path.join(OUT, 'editor.html'), page('Note editor', body, '', 'editor', desc='Write a Redmine note in Textile or Markdown and see it formatted side by side, or the other way round.')
-          .replace('<script src="assets/learn.js"></script>', '<script src="assets/learn.js"></script>\n<script src="assets/noteeditor.js"></script>'))
+          .replace('<script src="assets/learn.js"></script>', '<script src="assets/learn.js"></script>\n<script src="assets/notetemplates.js"></script>\n<script src="assets/noteeditor.js"></script>'))
 
 
 # ---------------------------------------------------------------------------

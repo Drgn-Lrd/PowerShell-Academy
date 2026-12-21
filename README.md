@@ -88,7 +88,15 @@ The **Note editor** helps you write a good ticket note, whether or not you know 
 - **Code:** the note as Textile (Redmine's default) or Markdown. Type markup here and watch it take shape on the right.
 - **Visual:** the note formatted, like a word processor. Write here, or paste from Word, Outlook or a web page, and the code on the left writes itself, without the fonts and colors.
 
-The toolbar works in whichever side you're typing in. It has headings, lists, checklists (click a box to tick it), code blocks, links, and a **Table** button that opens a grid where you pick the size. **Copy the code** puts the markup on your clipboard, ready to paste into Redmine or anywhere else. A **Change note template** button starts you off with a summary, the steps, a table of results per server and the command output.
+The toolbar works in whichever side you're typing in. It has headings, lists, checklists (click a box, or use **Tick**, to tick it), code blocks, links, and a **Table** button that opens a grid where you pick the size; in a table, Tab moves to the next cell. **Copy the code** puts the markup on your clipboard, ready to paste into Redmine or anywhere else.
+
+The **Templates** menu starts a note for you. Hover over each one to see what it's for:
+
+- **Change note:** a summary, the steps, the result on each server, the command output and the follow-up.
+- **Troubleshooting: working note:** an update while you're still on a problem: what was reported, what you've checked, what you found and what's next.
+- **Troubleshooting: closing note:** the problem, root cause, fix, how you proved it worked, and how to stop it happening again.
+- **ASI: working note:** for an authorized service interruption that's planned or under way: the window, servers, impact, approval, steps and rollback plan.
+- **ASI: closing note:** planned and actual times, the result on each server, the checks afterwards and anything that went differently.
 
 The page is static: it doesn't save, store or send anything, and the note is gone when you close the tab. Even so, best practice is not to put sensitive data into it.
 
@@ -136,7 +144,7 @@ You don't have to run that script yourself. A GitHub Actions workflow runs it wh
 | `source/content/images/` | Screenshots. A lesson shows "Screenshot coming" until its picture is added here under the name the lesson gives. |
 | `source/content/labs/setup.md` | The **Lab setup** page. |
 | `source/curriculum/` | The course plans, including the lessons still to be written. |
-| `source/assets/` | Styles and JavaScript: `site.css` (theme), `site.js` (menus and theme switch), `learn.js` (progress, quizzes, search, offline), `pssim.js` (the pretend lab server), `explain.js` (the side pane and tab completion), `tryit.js` (the practice console layout), `noteeditor.js` (the note editor). |
+| `source/assets/` | Styles and JavaScript: `site.css` (theme), `site.js` (menus and theme switch), `learn.js` (progress, quizzes, search, offline), `pssim.js` (the pretend lab server), `explain.js` (the side pane and tab completion), `tryit.js` (the practice console layout), `noteeditor.js` (the note editor), `notetemplates.js` (the note editor's templates, written in Textile, so you can change them or add your own). |
 | `source/build.py` | The script that builds the site. |
 | `source/requirements.txt` | The Python packages `build.py` needs, at fixed versions. |
 | `.github/workflows/build-site.yml` | The GitHub Actions workflow that runs `build.py` and commits the result. |

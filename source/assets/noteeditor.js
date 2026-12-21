@@ -224,7 +224,8 @@
       return '<tr>' + splitRow(l).map(function (c) {
         var th = fmt === 'textile' ? /^_\.\s/.test(c.trim()) : (hasSep && i === 0);
         c = c.trim().replace(/^_\.\s*/, '');
-        return th ? '<th>' + inl(c) + '</th>' : '<td>' + inl(c) + '</td>';
+        var html = inl(c) || '<br>';   // an empty cell keeps a line, so you can click into it
+        return th ? '<th>' + html + '</th>' : '<td>' + html + '</td>';
       }).join('') + '</tr>';
     }).join('') + '</table>';
   }
@@ -392,6 +393,15 @@
         }
         toCode();
       },
+      tick: function () {
+        area.focus();
+        var r = range(), n = r.startContainer, li = (n.nodeType === 1 ? n : n.parentNode).closest('li');
+        if (!li || !area.contains(li)) { say('Put the cursor in a checklist item to tick it.'); return; }
+        var bx = li.querySelector(':scope > .ne-check');
+        if (bx) bx.textContent = bx.textContent === '\u2611' ? '\u2610' : '\u2611';
+        else { li.insertBefore(document.createTextNode(' '), li.firstChild); li.insertBefore(boxNode(true), li.firstChild); }
+        toCode();
+      },
       pre: function () {
         area.focus();
         var r = range(), t = r.collapsed ? '' : r.toString();
@@ -481,6 +491,17 @@
         if (MARK.textile[k] && Array.isArray(MARK.textile[k])) return textAct.wrap(k);
         if (typeof MARK.textile[k] === 'string') return textAct.prefix(k);
         if (k === 'link') return textAct.link();
+        if (k === 'tick') return codeEdit(function (v, a, b) {
+          var lr = lineRange(v, a, b), part = v.slice(lr[0], lr[1]).split('\n').map(function (l) {
+            if (/^[*#]+\s+\u2610/.test(l)) return l.replace('\u2610', '\u2611');
+            if (/^[*#]+\s+\u2611/.test(l)) return l.replace('\u2611', '\u2610');
+            if (/^\s*(?:[-*+]|\d+[.)])\s+\[ \]/.test(l)) return l.replace('[ ]', '[x]');
+            if (/^\s*(?:[-*+]|\d+[.)])\s+\[[xX]\]/.test(l)) return l.replace(/\[[xX]\]/, '[ ]');
+            if (/^\s*(?:[*#]+|[-+]|\d+[.)])\s+/.test(l) || !l.trim()) return l;
+            return (fmt === 'textile' ? '* \u2611 ' : '- [x] ') + l;
+          }).join('\n');
+          return { v: v.slice(0, lr[0]) + part + v.slice(lr[1]), a: lr[0], b: lr[0] + part.length };
+        });
         if (k === 'hr') return textAct.block('---');
         if (k === 'pre') return codeEdit(function (v, a, b) { var sel = v.slice(a, b) || 'Paste command output here'; return blockText(v, a, b, fmt === 'textile' ? '<pre>\n' + sel + '\n</pre>' : '```\n' + sel + '\n```'); });
         if (k === 'table') return textAct.block(textTable(extra.r, extra.c, extra.head));
@@ -493,16 +514,36 @@
       btn.addEventListener('mousedown', function (e) { e.preventDefault(); });   // keep the cursor where it was
       btn.addEventListener('click', function () { doAction(btn.getAttribute('data-ne')); });
     });
-    root.querySelector('.ne-template').addEventListener('click', function () {
-      if ((area.textContent.trim() || code.value.trim()) && !window.confirm('Replace the note with the change note template?')) return;
-      area.innerHTML = '<h3>Summary</h3><p>One line: what was done and the result.</p>' +
-        '<h3>What was done</h3><ul><li>' + checkBox(true) + ' Step, with the exact command or setting</li><li>' + checkBox(false) + ' Next step</li></ul>' +
-        '<h3>Result per server</h3><table><tr><th>Server</th><th>Result</th><th>Evidence</th></tr>' +
-        '<tr><td>LAB-WEB01</td><td>Done</td><td>Attached screenshot</td></tr><tr><td>LAB-WEB02</td><td>Done</td><td>Command output below</td></tr></table>' +
-        '<h3>Command output</h3><pre>PS&gt; Get-Service -Name W3SVC -ComputerName LAB-WEB02\nStatus   Name   DisplayName\n------   ----   -----------\nRunning  W3SVC  World Wide Web Publishing Service</pre>' +
-        '<h3>Follow-up</h3><p>What is left, and who has it.</p>';
-      toCode();
+    // ---- the Templates menu (the templates themselves are in notetemplates.js) ----
+    var tplBtn = root.querySelector('.ne-tpl-btn'), tplMenu = root.querySelector('.ne-tpl-menu');
+    (window.PSNoteTemplates || []).forEach(function (t, i) {
+      var it = document.createElement('button');
+      it.type = 'button'; it.className = 'ne-tpl-item'; it.setAttribute('role', 'menuitem');
+      it.title = t.tip || ''; it.setAttribute('data-tpl', i);
+      it.innerHTML = '<span class="ne-tpl-name">' + esc(t.name) + '</span>';
+      tplMenu.appendChild(it);
     });
+    function tplItems() { return tplMenu.querySelectorAll('.ne-tpl-item'); }
+    function openTpl() { tplMenu.hidden = false; tplBtn.setAttribute('aria-expanded', 'true'); if (tplItems()[0]) tplItems()[0].focus(); }
+    function closeTpl(back) { tplMenu.hidden = true; tplBtn.setAttribute('aria-expanded', 'false'); if (back) tplBtn.focus(); }
+    function useTemplate(i) {
+      var t = (window.PSNoteTemplates || [])[i];
+      closeTpl(false);
+      if (!t) return;
+      if ((area.textContent.trim() || code.value.trim()) && !window.confirm('Replace the note with the "' + t.name + '" template?')) return;
+      area.innerHTML = render(t.text.join('\n'), 'textile');
+      toCode();
+      say('Started from the ' + t.name + ' template. Replace the text in [square brackets].');
+    }
+    tplBtn.addEventListener('click', function () { if (tplMenu.hidden) openTpl(); else closeTpl(true); });
+    tplMenu.addEventListener('click', function (e) { var it = e.target.closest && e.target.closest('.ne-tpl-item'); if (it) useTemplate(+it.getAttribute('data-tpl')); });
+    tplMenu.addEventListener('keydown', function (e) {
+      var items = Array.prototype.slice.call(tplItems()), i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+      else if (e.key === 'Escape') closeTpl(true);
+    });
+    document.addEventListener('mousedown', function (e) { if (!tplMenu.hidden && !tplMenu.contains(e.target) && e.target !== tplBtn && !tplBtn.contains(e.target)) closeTpl(false); });
 
     // ---- the table size picker ----
     var tbtn = root.querySelector('.ne-table-btn'), pop = root.querySelector('.ne-grid-pop'), grid = root.querySelector('.ne-grid'), glabel = root.querySelector('.ne-grid-label');
@@ -564,9 +605,10 @@
     });
     area.addEventListener('keyup', toCode);
     // Click a box to tick or untick it.
-    area.addEventListener('click', function (e) {
+    area.addEventListener('mousedown', function (e) {
       var bx = e.target.closest && e.target.closest('.ne-check');
       if (!bx) return;
+      e.preventDefault();
       bx.textContent = bx.textContent === '\u2611' ? '\u2610' : '\u2611';
       toCode();
     });
@@ -588,6 +630,25 @@
       });
       try { document.execCommand('insertHTML', false, tmp.innerHTML); } catch (err) { area.insertAdjacentHTML('beforeend', tmp.innerHTML); }
       toCode();
+    });
+    // In a table, Tab moves to the next cell (and adds a row at the end); Shift+Tab goes back.
+    area.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var n = range().startContainer, cellEl = (n.nodeType === 1 ? n : n.parentNode).closest('td, th');
+      if (!cellEl || !area.contains(cellEl)) return;
+      e.preventDefault();
+      var tbl = cellEl.closest('table'), cells = Array.prototype.slice.call(tbl.querySelectorAll('td, th')), i = cells.indexOf(cellEl);
+      var next = cells[i + (e.shiftKey ? -1 : 1)];
+      if (!next && !e.shiftKey) {
+        var last = tbl.rows[tbl.rows.length - 1], tr = document.createElement('tr');
+        for (var j = 0; j < last.cells.length; j++) { var td = document.createElement('td'); td.innerHTML = '<br>'; tr.appendChild(td); }
+        last.parentNode.appendChild(tr); next = tr.cells[0]; toCode();
+      }
+      if (next) {
+        var rr = document.createRange(); rr.selectNodeContents(next);
+        if (!next.textContent.trim()) rr.collapse(true);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(rr); lastRange = rr.cloneRange();
+      }
     });
     // In a code block, Enter makes a new line in the block; Enter on an empty last line leaves it.
     area.addEventListener('keydown', function (e) {
