@@ -39,7 +39,7 @@ A **Plan of Action and Milestones** is the record of a weakness that won't be fi
 | Scheduled completion | Jan 10 |
 | Status | Ongoing |
 
-The accept risk rule in Tenable.sc (Day 13) and the POA&M should point at each other: same finding, same end date.
+The accept risk rule the ISSM creates in Tenable.sc (Day 13) and the POA&M should point at each other: same finding, same end date.
 
 !!! example "Three ways"
     A one-page summary of open findings by server:

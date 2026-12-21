@@ -15,7 +15,7 @@ The notice, the plugin and the servers are made up for the course, but the steps
 - A ticket that lists **every server in the inventory by name**, each with: affected or not, how you know (credentialed scan result ID), and what happened.
 - Every server you said is not affected was scanned **with credentials**.
 - Every server you fixed has a **re-scan** after the fix that no longer has plugin 900230.
-- Any server you couldn't fix has a reason, an owner, a date, and a **POA&M entry** (and, if approved, an accept risk rule with the same end date).
+- Any server you couldn't fix has a reason, an owner, a date, and a **POA&M entry** (and, if the ISSM approves it, the accept risk rule the ISSM creates, with the same end date).
 - The ticket's last note says plainly what's done and what's still open.
 
 ## The run
@@ -30,7 +30,7 @@ Work through these in order. Use the scripts from the course (they're all in `C:
 6. **Check with the owner.** Read `C:\Lab\ACAS\Notes\labzip-owner.txt`. Which servers can be fixed now?
 7. **Fix** the ones you can. LabZip's uninstaller is `C:\Program Files\LabZip\labzip-uninstall.exe`, and `/S` runs it without asking. Preview what's there first, and note each server.
 8. **Re-scan** the servers you fixed, and compare by plugin ID (Days 7 and 12).
-9. **Record what can't be fixed yet:** a POA&M entry, and the accept risk request with its end date (Days 13 and 14).
+9. **Record what can't be fixed yet:** a POA&M entry, and the risk acceptance request to the ISSM with its end date (Days 13 and 14).
 10. **Write the closing note** for the acknowledge date: every server, its status, the scan result IDs, and what's left with its date.
 
 !!! abstract "Ticket it"
@@ -130,4 +130,4 @@ C:\Lab\Scripts\day-15-Get-NoticeStatus.ps1
 4. What does a server you can't fix yet need?
 
     ??? question "Answer"
-        A reason, an owner, a date and a POA&M entry, and if approved, an accept risk rule with the same end date.
+        A reason, an owner, a date and a POA&M entry, and if the ISSM approves it, the ISSM's accept risk rule with the same end date.

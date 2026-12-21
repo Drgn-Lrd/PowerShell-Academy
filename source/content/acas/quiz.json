@@ -99,15 +99,15 @@
   },
   {
    "day": 13,
-   "q": "What does an accept risk rule do?",
+   "q": "Your role in Tenable.sc has the Accept Risk permission. Who approves a risk acceptance and creates the accept risk rule?",
    "o": [
-    "Fixes the finding",
-    "Hides the finding from the usual views until a date, recording a decision",
-    "Deletes the plugin",
-    "Changes the CVSS score"
+    "You, since your role allows it",
+    "Only the ISSM, even when others have the permission",
+    "Whoever owns the server",
+    "The scanner, after the next scan"
    ],
    "a": 1,
-   "why": "Accepting risk records a decision. It fixes nothing, so it needs an end date and an approver."
+   "why": "Only the ISSM approves and creates it. You send the request with the evidence, the mitigation, the end date and the plan. The rule records a decision; it fixes nothing."
   },
   {
    "day": 14,

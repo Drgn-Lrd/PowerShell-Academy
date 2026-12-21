@@ -866,35 +866,42 @@
     ]
    },
    {
-    "say": "Build the risk acceptance request for the self-signed certificate.",
-    "cmd": "C:\\Lab\\Scripts\\day-13-New-RiskRequest.ps1 -PluginId 57582 -ComputerName LAB-SQL01 -Port 1433 -Reason 'CA certificate planned for the next window' -Ticket 120",
+    "say": "Build the risk acceptance request for the ISSM, for the self-signed certificate.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-New-RiskRequest.ps1 -PluginId 57582 -ComputerName LAB-SQL01 -Port 1433 -Reason 'CA certificate planned for the next window' -Mitigation 'Port 1433 open to the web servers only' -Ticket 120",
     "require": [
      "day-13-new-riskrequest",
      "57582"
     ]
    },
    {
-    "say": "Preview submitting it.",
-    "cmd": "C:\\Lab\\Scripts\\day-13-New-RiskRequest.ps1 -PluginId 57582 -ComputerName LAB-SQL01 -Port 1433 -Reason 'CA certificate planned for the next window' -Ticket 120 -Submit -WhatIf",
+    "say": "Preview sending it to the ISSM.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-New-RiskRequest.ps1 -PluginId 57582 -ComputerName LAB-SQL01 -Port 1433 -Reason 'CA certificate planned for the next window' -Mitigation 'Port 1433 open to the web servers only' -Ticket 120 -Send -WhatIf",
     "require": [
      "day-13-new-riskrequest",
-     "-submit",
+     "-send",
      "-whatif"
     ]
    },
    {
-    "say": "Submit it.",
-    "cmd": "C:\\Lab\\Scripts\\day-13-New-RiskRequest.ps1 -PluginId 57582 -ComputerName LAB-SQL01 -Port 1433 -Reason 'CA certificate planned for the next window' -Ticket 120 -Submit",
+    "say": "Send it to the ISSM. Only the ISSM approves it and creates the rule.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-New-RiskRequest.ps1 -PluginId 57582 -ComputerName LAB-SQL01 -Port 1433 -Reason 'CA certificate planned for the next window' -Mitigation 'Port 1433 open to the web servers only' -Ticket 120 -Send",
     "require": [
      "day-13-new-riskrequest",
-     "-submit"
+     "-send"
     ]
    },
    {
-    "say": "Check it's listed with the accepted ones.",
+    "say": "Once the ISSM has approved it, check it's listed with the accepted ones.",
     "cmd": "Get-AcasVuln -Filter @{ pluginID = '57582'; acceptRiskStatus = 'accepted' } | Select-Object -Property dnsName, ip, port",
     "require": [
      "acceptriskstatus"
+    ]
+   },
+   {
+    "say": "See who created the rule: the ISSM, not you.",
+    "cmd": "Invoke-AcasApi -Path acceptRiskRule | Select-Object -Property id, hostValue, port, @{ Name = 'CreatedBy'; Expression = { $_.user.username } }, comments",
+    "require": [
+     "acceptriskrule"
     ]
    }
   ],
@@ -1035,13 +1042,13 @@
     ]
    },
    {
-    "say": "Record LAB-WEB01: submit the risk acceptance with an end date.",
-    "cmd": "C:\\Lab\\Scripts\\day-13-New-RiskRequest.ps1 -PluginId 900230 -ComputerName LAB-WEB01 -Port 445 -Reason 'LabReports export needs LabZip until version 2.5 ships' -Ticket 121 -Submit",
+    "say": "Record LAB-WEB01: send the risk acceptance request to the ISSM, with an end date.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-New-RiskRequest.ps1 -PluginId 900230 -ComputerName LAB-WEB01 -Port 445 -Reason 'LabReports export needs LabZip until version 2.5 ships' -Ticket 121 -Send",
     "require": [
      "day-13-new-riskrequest",
      "900230",
      "lab-web01",
-     "-submit"
+     "-send"
     ]
    },
    {
