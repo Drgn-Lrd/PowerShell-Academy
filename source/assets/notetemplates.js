@@ -9,7 +9,11 @@
   Templates are written in Textile even when the editor is set to Markdown:
   the editor converts them. In a checklist line, use the characters
   "* ☐ " for a box to tick and "* ☑ " for a box that starts ticked.
-  Text in [square brackets] is for you to replace.
+  Text in [square brackets] is for you to replace. A line that reads
+  {{server checklist}} becomes the server1 checklist from PSServerChecklist.
+
+  PSServerChecklist (at the bottom) is the checklist that the "+ Server checklist"
+  button adds, once per server: server1 the first time, then server2, and so on.
 */
 window.PSNoteTemplates = [
   {
@@ -107,23 +111,29 @@ window.PSNoteTemplates = [
   },
   {
     name: 'ASI: working note',
-    tip: 'For an authorized service interruption that is planned or under way: the window, the servers, what users will notice, the approval, the steps done and left, and the rollback plan.',
+    tip: 'For an authorized service interruption that is planned or under way, built around a checklist of servers: tick each one as it is done. Use + Server checklist to add the full checklist for each server.',
     text: [
-      'h3. ASI: planned',
+      'h3. ASI: in progress',
       '',
       '|_. Window |_. Start |_. End |',
       '| Planned | [date and time] | [date and time] |',
       '',
-      '*Servers:* LAB-WEB01, LAB-WEB02',
+      '*Work:* [What is being done, for example monthly patches.]',
       '*Impact:* [What users will notice, and for how long.]',
       '*Approved by:* [Name, and the approval reference.]',
       '',
+      'h3. Servers',
+      '',
+      'Use + Server checklist to add the next server. Rename each serverN to the real server name.',
+      '',
+      '{{server checklist}}',
+      '',
       'h3. Steps',
       '',
-      '* ☐ Users and the help desk told about the window',
-      '* ☐ Backup or snapshot taken',
-      '* ☐ Change applied',
-      '* ☐ Services checked',
+      '* ☑ Users and the help desk told about the window',
+      '* ☑ Backup or snapshot taken',
+      '* ☐ Updates installed and servers restarted',
+      '* ☐ Services checked on every server',
       '* ☐ Users told it is over',
       '',
       'h3. Rollback plan',
@@ -133,7 +143,7 @@ window.PSNoteTemplates = [
   },
   {
     name: 'ASI: closing note',
-    tip: 'After an authorized service interruption: planned and actual times, the result on each server, the checks afterwards and anything that went differently from the plan.',
+    tip: 'After an authorized service interruption: planned and actual times, the server checklist with a count of what is done and not done, the checks afterwards and anything that went differently from the plan.',
     text: [
       'h3. ASI complete',
       '',
@@ -141,11 +151,18 @@ window.PSNoteTemplates = [
       '| Planned | [date and time] | [date and time] |',
       '| Actual | [date and time] | [date and time] |',
       '',
-      'h3. Result per server',
+      'h3. Servers',
       '',
-      '|_. Server |_. Result |_. Notes |',
-      '| LAB-WEB01 | Done | |',
-      '| LAB-WEB02 | Done | |',
+      '[Paste the server checklist from your working note here. Then put the cursor on the next line and press Count to add the totals.]',
+      '',
+      '* ☑ LAB-WEB01',
+      '* ☑ LAB-WEB02',
+      '* ☑ LAB-WEB03',
+      '* ☑ LAB-SQL01',
+      '* ☐ LAB-FS01',
+      '',
+      '*Done (4 of 5):* LAB-WEB01, LAB-WEB02, LAB-WEB03, LAB-SQL01',
+      '*Not done (1):* LAB-FS01 [and why, and when it will be done]',
       '',
       'h3. Checks afterwards',
       '',
@@ -160,3 +177,21 @@ window.PSNoteTemplates = [
     ]
   }
 ];
+
+// The checklist that "+ Server checklist" adds for each server. One step per line.
+// PLACEHOLDER STEPS: these are stand-ins until the real checklist is added here.
+window.PSServerChecklist = {
+  server: 'server',          // the first click gives server1, the next server2, and so on
+  steps: [
+    'confirm the backup completed',
+    'take a snapshot (if virtual)',
+    'install patches',
+    'verify the patches installed successfully',
+    'restart the server',
+    'confirm the server is back online',
+    'confirm services are running',
+    'check the event logs for new errors',
+    'confirm monitoring alerts have cleared',
+    'confirm the application or site works'
+  ]
+};

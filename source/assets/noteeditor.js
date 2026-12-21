@@ -487,7 +487,7 @@
       return convert(tmp, fmt).replace(/\n$/, '');
     }
     function doAction(k, extra) {
-      if (focusPane === 'code' && k !== 'undo' && k !== 'redo' && k !== 'clear') {
+      if (focusPane === 'code' && k !== 'undo' && k !== 'redo' && k !== 'clear' && k !== 'count') {
         if (MARK.textile[k] && Array.isArray(MARK.textile[k])) return textAct.wrap(k);
         if (typeof MARK.textile[k] === 'string') return textAct.prefix(k);
         if (k === 'link') return textAct.link();
@@ -507,6 +507,7 @@
         if (k === 'table') return textAct.block(textTable(extra.r, extra.c, extra.head));
       }
       if (k === 'table') return visual.table(extra.r, extra.c, extra.head);
+      if (k === 'count') return countAction();
       if (focusPane === 'code' && (k === 'undo' || k === 'redo')) { code.focus(); try { document.execCommand(k); } catch (e) { /* ignore */ } toVisual(); return; }
       if (visual[k]) visual[k]();
     }
@@ -514,6 +515,86 @@
       btn.addEventListener('mousedown', function (e) { e.preventDefault(); });   // keep the cursor where it was
       btn.addEventListener('click', function () { doAction(btn.getAttribute('data-ne')); });
     });
+    // ---- Server checklist: each click adds the whole checklist for the next server (server1, server2, ...).
+    //      The steps are in notetemplates.js (window.PSServerChecklist), so they're easy to change. ----
+    // A server block is a list whose items are the checklist steps, each after "name: ".
+    function serverBlocks(cfg) {
+      var stepSet = {};
+      cfg.steps.forEach(function (st) { stepSet[st.toLowerCase()] = true; });
+      return Array.prototype.filter.call(area.children, function (el) {
+        if (el.tagName !== 'UL' && el.tagName !== 'OL') return false;
+        var lis = Array.prototype.filter.call(el.children, function (li) { return li.tagName === 'LI'; });
+        return lis.length && lis.every(function (li) {
+          var m = /^[\u2610\u2611]?\s*[^:]+:\s*(.+)$/.exec(li.textContent.replace(/[\u00a0\s]+/g, ' ').trim());
+          return m && stepSet[m[1].toLowerCase()];
+        });
+      });
+    }
+    function nextServerNumber(cfg, blocks) {
+      var esc2 = cfg.server.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var re = new RegExp('(^|[^A-Za-z0-9])' + esc2 + '(\\d+):', 'gim'), m, max = 0, text = area.textContent + '\n' + code.value;
+      while ((m = re.exec(text))) max = Math.max(max, +m[2]);
+      // Renamed blocks still count, so the next one doesn't reuse a number.
+      return Math.max(max, blocks.length) + 1;
+    }
+    function addServerChecklist() {
+      var cfg = window.PSServerChecklist || { server: 'server', steps: [] };
+      if (!cfg.steps.length) { say('There are no server checklist steps set up yet.'); return; }
+      var blocks = serverBlocks(cfg), name = cfg.server + nextServerNumber(cfg, blocks);
+      var items = cfg.steps.map(function (st) { return name + ': ' + st; });
+      if (focusPane === 'code') {
+        var text = items.map(function (x) { return fmt === 'textile' ? '* \u2610 ' + x : '- [ ] ' + x; }).join('\n');
+        codeEdit(function (v, a, b) { var res = blockText(v, a, b, text), end = res.b + 1; return { v: res.v, a: end, b: end }; });
+      } else {
+        area.focus();
+        var ul = document.createElement('ul');
+        items.forEach(function (x) { var li = document.createElement('li'); li.appendChild(boxNode(false)); li.appendChild(document.createTextNode(' ' + x)); ul.appendChild(li); });
+        // The new server goes right after the last server block, wherever the cursor is.
+        if (blocks.length) {
+          var lastB = blocks[blocks.length - 1];
+          area.insertBefore(ul, lastB.nextSibling);
+          var gap = document.createElement('p'); gap.innerHTML = '<br>';
+          if (!ul.nextSibling || ul.nextSibling.tagName === 'UL' || ul.nextSibling.tagName === 'OL') area.insertBefore(gap, ul.nextSibling);
+          ul.scrollIntoView && ul.scrollIntoView({ block: 'nearest' });
+          caretIn(ul.lastChild);
+        } else { var after = placeBlock(ul); caretIn(after); }
+        toCode();
+      }
+      say('Added the checklist for ' + name + '. Rename ' + name + ' to the real server name in your copy.');
+    }
+    root.querySelector('.ne-server-btn').addEventListener('mousedown', function (e) { e.preventDefault(); });
+    root.querySelector('.ne-server-btn').addEventListener('click', addServerChecklist);
+
+    // ---- Count: how many checklist items are ticked, and which are not ----
+    function checklistTally() {
+      var done = [], notDone = [];
+      Array.prototype.forEach.call(area.querySelectorAll('li'), function (li) {
+        var bx = li.querySelector(':scope > .ne-check');
+        if (!bx) return;
+        var name = li.textContent.replace(bx.textContent, '').replace(/[\u00a0\s]+/g, ' ').trim();
+        if (!name) return;
+        (bx.textContent === '\u2611' ? done : notDone).push(name);
+      });
+      return { done: done, notDone: notDone };
+    }
+    function countAction() {
+      var t = checklistTally(), total = t.done.length + t.notDone.length;
+      if (!total) { say('There are no checklist items to count yet.'); return; }
+      var lineDone = 'Done (' + t.done.length + ' of ' + total + '): ', lineNot = 'Not done (' + t.notDone.length + '): ';
+      var dl = t.done.join(', ') || 'none', nl = t.notDone.join(', ') || 'none';
+      if (focusPane === 'code') {
+        var b = MARK[fmt].bold;
+        var text = b[0] + lineDone.trim() + b[1] + ' ' + dl + '\n' + b[0] + lineNot.trim() + b[1] + ' ' + nl;
+        codeEdit(function (v, a, bb) { return blockText(v, a, bb, text); });
+      } else {
+        area.focus();
+        var p = document.createElement('p');
+        p.innerHTML = '<strong>' + esc(lineDone.trim()) + '</strong> ' + esc(dl) + '<br><strong>' + esc(lineNot.trim()) + '</strong> ' + esc(nl);
+        var after = placeBlock(p); caretIn(after); toCode();
+      }
+      say(t.done.length + ' of ' + total + ' ticked.');
+    }
+
     // ---- the Templates menu (the templates themselves are in notetemplates.js) ----
     var tplBtn = root.querySelector('.ne-tpl-btn'), tplMenu = root.querySelector('.ne-tpl-menu');
     (window.PSNoteTemplates || []).forEach(function (t, i) {
@@ -531,7 +612,13 @@
       closeTpl(false);
       if (!t) return;
       if ((area.textContent.trim() || code.value.trim()) && !window.confirm('Replace the note with the "' + t.name + '" template?')) return;
-      area.innerHTML = render(t.text.join('\n'), 'textile');
+      var cfg = window.PSServerChecklist || { server: 'server', steps: [] };
+      var lines = [];
+      t.text.forEach(function (l) {
+        if (l.trim() === '{{server checklist}}') cfg.steps.forEach(function (st) { lines.push('* \u2610 ' + cfg.server + '1: ' + st); });
+        else lines.push(l);
+      });
+      area.innerHTML = render(lines.join('\n'), 'textile');
       toCode();
       say('Started from the ' + t.name + ' template. Replace the text in [square brackets].');
     }
