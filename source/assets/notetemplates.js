@@ -179,19 +179,17 @@ window.PSNoteTemplates = [
 ];
 
 // The checklist that "+ Server checklist" adds for each server. One step per line.
-// PLACEHOLDER STEPS: these are stand-ins until the real checklist is added here.
 window.PSServerChecklist = {
   server: 'server',          // the first click gives server1, the next server2, and so on
   steps: [
-    'confirm the backup completed',
-    'take a snapshot (if virtual)',
+    'verify the backup completed',
+    'place the server as unmonitored in SolarWinds',
     'install patches',
     'verify the patches installed successfully',
     'restart the server',
     'confirm the server is back online',
     'confirm services are running',
-    'check the event logs for new errors',
-    'confirm monitoring alerts have cleared',
-    'confirm the application or site works'
+    'confirm the application or site works',
+    'place the server as monitored again in SolarWinds and verify monitoring alerts have cleared'
   ]
 };
