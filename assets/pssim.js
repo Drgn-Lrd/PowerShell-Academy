@@ -5763,12 +5763,12 @@
     var fs = _makeFsAC();
     function dir(p, age) { if (!fs[p.toLowerCase()]) fs[p.toLowerCase()] = { type: 'dir', path: p, mtime: daysAgo(age || 10, 9), ctime: daysAgo(200, 9) }; }
     function file(p, content, age, size) { var d = daysAgo(age === undefined ? 1 : age, 14); fs[p.toLowerCase()] = { type: 'file', path: p, content: content || '', mtime: d, ctime: d, size: size }; }
-    ['C:\\Lab\\ACAS', 'C:\\Lab\\ACAS\\Notices', 'C:\\Lab\\ACAS\\Notes', 'C:\\Lab\\ACAS\\Exports', 'C:\\Program Files', 'C:\\Program Files\\LabZip',
+    ['C:\\Lab\\ACAS', 'C:\\Lab\\ACAS\\Requests', 'C:\\Lab\\ACAS\\Notices', 'C:\\Lab\\ACAS\\Notes', 'C:\\Lab\\ACAS\\Exports', 'C:\\Program Files', 'C:\\Program Files\\LabZip',
       '\\\\LAB-WEB02\\C$\\Program Files', '\\\\LAB-WEB02\\C$\\Program Files\\LabZip', '\\\\LAB-SQL01\\C$\\Program Files'].forEach(function (d) { dir(d, 60); });
     ['C:\\Program Files\\LabZip', '\\\\LAB-WEB02\\C$\\Program Files\\LabZip'].forEach(function (p) {
       file(p + '\\labzip.exe', 'MZ (pretend program)', 400, 1482752); file(p + '\\labzip.dll', 'MZ (pretend library)', 400, 2207744); file(p + '\\labzip-uninstall.exe', 'MZ (pretend uninstaller)', 400, 98304);
     });
-    file('C:\\Lab\\ACAS\\README.txt', 'Lab ACAS (Tenable.sc) for the course\r\n\r\nWeb console:  https://lab-acas\r\nREST API:     https://lab-acas/rest/\r\nAPI key:      in the vault as LabAcasApiKey. Send it in an x-apikey header:\r\n              $headers = @{ \'x-apikey\' = (Get-Secret -Name LabAcasApiKey -AsPlainText) }\r\nYour account: lab.test (role: Security Analyst, group: Lab Servers)\r\n\r\nEverything here is made up for the course: servers, findings, plugin IDs above 900000, CVEs, IAVAs and scores.\r\n', 20);
+    file('C:\\Lab\\ACAS\\README.txt', 'Lab ACAS (Tenable.sc) for the course\r\n\r\nWeb console:  https://lab-acas\r\nREST API:     https://lab-acas/rest/\r\nAPI key:      in the vault as LabAcasApiKey. Send it in an x-apikey header:\r\n              $headers = @{ \'x-apikey\' = (Get-Secret -Name LabAcasApiKey -AsPlainText) }\r\nYour account: lab.test (role: Security Analyst, group: Lab Servers)\r\nRisk acceptance: only the ISSM approves it and creates accept risk rules, even though\r\n              your role has the permission. Save requests in C:\\Lab\\ACAS\\Requests\r\n              (Day 13); the lab ISSM (lab.issm) reviews them.\r\n\r\nEverything here is made up for the course: servers, findings, plugin IDs above 900000, CVEs, IAVAs and scores.\r\n', 20);
     file('C:\\Lab\\ACAS\\inventory.csv', 'Name,Role,Owner,Notes\r\nLAB-WEB01,Web (LabApp),Web team,\r\nLAB-WEB02,Web (LabApp),Web team,\r\nLAB-SQL01,SQL Server,Database team,Rebuilt last month\r\n', 12);
     file('C:\\Lab\\ACAS\\Notes\\labzip-owner.txt', 'From: LabReports app owner\r\nSubject: RE: LabZip on the web servers\r\n\r\nLAB-WEB02: nothing uses LabZip there. Remove it whenever you like.\r\nLAB-WEB01: the nightly LabReports export still calls labzip.exe. Version 2.5 of LabReports drops it,\r\nand that ships in about 4 weeks. Please leave LabZip on LAB-WEB01 until then.\r\n', 1);
     file('C:\\Lab\\ACAS\\Notices\\IAVA-2026-A-0907.txt', 'LAB NOTICE (made up for the course, not a real IAVM)\r\n\r\nIAVA:        2026-A-0907\r\nTitle:       LabZip remote code execution\r\nAffects:     LabZip versions before 24.07\r\nFix:         update to 24.07 or later, or remove LabZip where it is not needed\r\nPlugin:      900230 (LabZip < 24.07 Remote Code Execution)\r\nRelease:     ' + daysAgo(1).toDateString() + '\r\nAcknowledge: 5 days after release\r\nComply by:   21 days after release, or have an approved POA&M\r\n', 1);
@@ -5995,6 +5995,7 @@
     var ks = toStr(key || '').replace(/\s+/g, '').toLowerCase();
     if (ks !== 'accesskey=lab-access-not-real;secretkey=lab-secret-not-real') throw new PSError(cmdName + ' : The remote server returned an error: (403) Forbidden.' + (key ? ' (The API keys are wrong.)' : ' (Tenable.sc wants your API keys in an x-apikey header. They are in the vault as LabAcasApiKey.)'));
     var A = this.acas(), lp = path.toLowerCase().replace(/^\/rest/, '');
+    this.issmReview(A);
     function body() {
       var raw = b.get('Body');
       if (raw === undefined) throw new PSError(cmdName + ' : The remote server returned an error: (400) Bad Request. (Send the request as JSON with -Body and -ContentType \'application/json\'.)');
@@ -6080,6 +6081,7 @@
     if (lp === '/acceptriskrule' || lp === '/recastriskrule') {
       var isAcc = lp === '/acceptriskrule', store = isAcc ? A.accept : A.recast;
       if (method === 'GET') return { status: 200, body: wrap(store) };
+      if (method === 'POST' && isAcc) throw new PSError(cmdName + ' : The remote server returned an error: (403) Forbidden. (Only the ISSM approves a risk acceptance and creates accept risk rules, even though your role has the permission. Send the ISSM the request instead: Day 13.)');
       if (method === 'POST') {
         var rb = body();
         if (!rb.plugin || !rb.plugin.id) throw new PSError(cmdName + ' : The remote server returned an error: (400) Bad Request. (A rule needs plugin = @{ id = ... }.)');
@@ -6092,6 +6094,23 @@
       }
     }
     throw new PSError(cmdName + ' : The remote server returned an error: (404) Not Found.');
+  };
+  // The lab's ISSM: approves each risk acceptance request saved in C:\Lab\ACAS\Requests
+  // and creates the accept risk rule as lab.issm. (At work, the ISSM decides in their own time.)
+  Session.prototype.issmReview = function (A) {
+    var fs = this.fs, pre = 'c:\\lab\\acas\\requests\\';
+    A.reviewed = A.reviewed || {};
+    Object.keys(fs).forEach(function (k) {
+      if (k.indexOf(pre) !== 0 || !/\.txt$/.test(k) || A.reviewed[k] || fs[k].type !== 'file') return;
+      A.reviewed[k] = true;
+      var t = toStr(fs[k].content || ''), m;
+      var ip = (m = /\((\d+\.\d+\.\d+\.\d+)\), port (\S+)/.exec(t)) ? m : null, plug = /^Finding:\s+(\d+)/m.exec(t);
+      if (!ip || !plug) return;
+      var tk = /\(ticket ([^)]+)\)/.exec(t), why = /^Reason:\s+(.*)$/m.exec(t), until = /^Until:\s+(\d{4})-(\d{2})-(\d{2})/m.exec(t);
+      var exp = until ? String(epoch(new Date(+until[1], +until[2] - 1, +until[3], 23, 59, 59))) : String(epoch(new Date()) + 30 * 86400);
+      A.accept.push({ id: String(A.nextRule++), plugin: { id: plug[1] }, hostType: 'ip', hostValue: ip[1], port: ip[2].replace(/,$/, ''), protocol: '6',
+        comments: 'Approved by the ISSM. Ticket ' + (tk ? tk[1] : '?') + '. ' + (why ? why[1].trim() : ''), expires: exp, createdTime: String(epoch(new Date())), user: { username: 'lab.issm' } });
+    });
   };
   var _apiCallAC = Session.prototype.apiCall;
   Session.prototype.apiCall = function (b, cmdName) {
