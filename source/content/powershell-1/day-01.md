@@ -1,6 +1,6 @@
 # Day 1: Why PowerShell, and why automate
 
-**Goal:** know what PowerShell is, find your way around the console, the ISE and the terminal, and see why doing a job with a command beats doing it by hand.
+**Goal:** To know what PowerShell is, find your way around the console, the ISE and the terminal, and see why doing a job with a command beats doing it by hand.
 
 **Time:** about 20 minutes reading, 20 minutes lab.
 
