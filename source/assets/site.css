@@ -562,3 +562,12 @@ kbd { font-family: var(--mono); font-size: .85em; padding: 1px 6px; border: 1px 
 .ne-tpl-menu[hidden] { display: none; }
 .ne-tpl-item { font: inherit; text-align: left; padding: 8px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--text); cursor: pointer; }
 .ne-tpl-item:hover, .ne-tpl-item:focus-visible { background: var(--accent-soft, var(--raised)); outline: none; }
+.ne-fill-pop { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; width: 320px; max-width: 90vw; padding: 10px; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.ne-fill-pop[hidden] { display: none; }
+.ne-fill-title { font-weight: 600; font-size: .9rem; }
+.ne-fill-rows { display: flex; flex-direction: column; gap: 6px; max-height: 50vh; overflow: auto; }
+.ne-fill-row { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; align-items: center; font-size: .9rem; }
+.ne-fill-word { font-family: var(--mono); }
+.ne-fill-row input { font: inherit; font-family: var(--mono); padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--editor-bg); color: var(--text); min-width: 0; }
+.ne-fill-hint { font-size: .8rem; color: var(--muted); }
+.ne-list-actions { display: flex; gap: 8px; }

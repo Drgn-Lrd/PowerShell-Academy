@@ -27,7 +27,11 @@
 <fieldset class="ne-format"><legend>Format</legend>
 <label><input type="radio" name="ne-format" value="textile" checked> Textile (Redmine default)</label>
 <label><input type="radio" name="ne-format" value="markdown"> Markdown</label></fieldset>
-<span class="ne-tpl-wrap"><button type="button" class="btn btn-ghost ne-server-btn" title="Add the server checklist for the next server: server1 the first time, then server2, and so on. Rename each one to the real server name.">+ Server checklist</button>
+<span class="ne-tpl-wrap"><button type="button" class="btn btn-ghost ne-server-btn" title="Add the server checklist for the next server: Server1 the first time, then Server2, and so on. Use Fill in to swap in the real host names.">+ Server checklist</button>
+<span class="ne-table-wrap"><button type="button" class="btn btn-ghost ne-fill-btn" aria-haspopup="true" aria-expanded="false" title="Change every Server1, Server2 and so on to a host name, and every Patch to a KB article, in one step">Fill in &#9662;</button>
+<span class="ne-fill-pop" hidden><span class="ne-fill-title">Change every one of these in the note</span><span class="ne-fill-rows"></span>
+<span class="ne-fill-hint">Leave a box empty to leave that word as it is. Nothing you type here is kept.</span>
+<span class="ne-list-actions"><button type="button" class="btn btn-primary ne-fill-apply">Fill in</button> <button type="button" class="btn btn-ghost ne-fill-cancel">Cancel</button></span></span></span>
 <button type="button" class="btn btn-ghost ne-tpl-btn" aria-haspopup="true" aria-expanded="false" title="Start the note from a template">Templates &#9662;</button>
 <span class="ne-tpl-menu" role="menu" hidden></span></span>
 </div>
@@ -48,7 +52,7 @@
 <li><strong>Templates:</strong> the Templates menu starts a note for a change, a troubleshooting update or close-out, or an authorized service interruption (ASI). Hover over one to see what it&rsquo;s for, and replace the text in [square brackets].</li>
 <li><strong>Checklists:</strong> click a box in the Visual side to tick it, or put the cursor on the item and press Tick. Tick works on the code side too. Textile has no checkbox of its own, so in Textile the boxes are the characters &#9744; and &#9745; at the start of each item, and Redmine shows them just as they look here. In Markdown they&rsquo;re written <code>- [ ]</code> and <code>- [x]</code>. Redmine shows those as real checkboxes from Redmine 5.0 on, when the site uses the CommonMark Markdown formatter; older Markdown shows the brackets as plain text.</li>
 <li><strong>Code blocks:</strong> in the Visual side, Enter starts a new line inside the block. Press Enter on an empty last line to leave it.</li>
-<li><strong>Server checklist:</strong> each click on + Server checklist adds the full checklist for one more server, as server1, then server2, and so on. Rename each one to the real server name. Count adds a line with how many items are ticked and which ones aren&rsquo;t, ready for a closing note.</li>
+<li><strong>Server checklist:</strong> each click on + Server checklist adds the full patch checklist for one more server, as Server1, then Server2, and so on. Then Fill in changes every Server1, Server2 and so on to the real host names, and every Patch to the KB article, all at once. Count adds a line with how many items are ticked and which ones aren&rsquo;t, ready for a closing note.</li>
 <li><strong>Tables:</strong> the Table button opens a grid. Move over it to pick the size, then click. Arrow keys and Enter work too. In the Visual side, Tab moves to the next cell, and Tab in the last cell adds a row.</li>
 <li>The Visual side shows the formatting most notes use. Redmine&rsquo;s own Preview tab is the final word.</li>
 </ul>

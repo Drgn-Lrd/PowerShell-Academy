@@ -179,17 +179,24 @@ window.PSNoteTemplates = [
 ];
 
 // The checklist that "+ Server checklist" adds for each server. One step per line.
+// Each line comes out as "Server1: <step>", then "Server2: <step>" for the next server, and so on.
 window.PSServerChecklist = {
-  server: 'server',          // the first click gives server1, the next server2, and so on
+  server: 'Server',          // the first click gives Server1, the next Server2, and so on
   steps: [
-    'verify the backup completed',
-    'place the server as unmonitored in SolarWinds',
-    'install patches',
-    'verify the patches installed successfully',
-    'restart the server',
-    'confirm the server is back online',
-    'confirm services are running',
-    'confirm the application or site works',
-    'place the server as monitored again in SolarWinds and verify monitoring alerts have cleared'
+    'Verify backups have been completed successfully',
+    'Verify server and iDRAC node are set to unmanaged in SolarWinds',
+    'Stop Services',
+    'Install Patch',
+    'Verify Patch installed correctly',
+    'Reboot Server',
+    'Verify Server Reboots successfully',
+    'Test application to validate it is functioning correctly',
+    'Set Server and iDRAC node back to managed in SolarWinds',
+    'Verify Server and iDRAC node come back as all green in SolarWinds'
+  ],
+  // Words that "Fill in" offers to replace everywhere in the note in one step, as well as
+  // each Server1, Server2 and so on. Matching is whole words, with the same capitals.
+  fill: [
+    { word: 'Patch', label: 'Patch', hint: 'KB article, for example KB5034441' }
   ]
 };

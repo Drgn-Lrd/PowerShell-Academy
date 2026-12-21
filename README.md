@@ -98,7 +98,7 @@ The **Templates** menu starts a note for you. Hover over each one to see what it
 - **ASI: working note:** for an authorized service interruption that's planned or under way: the window, impact and approval, a server checklist, the overall steps and the rollback plan.
 - **ASI: closing note:** planned and actual times, the server checklist with a count of what's done and not done, the checks afterwards and anything that went differently.
 
-**+ Server checklist** adds the full checklist for one more server each time you click it: every line reads "server1: ..." the first time, then "server2: ...", and so on. Rename each one to the real server name in your copy. The working ASI note starts with server1 already in it.
+**+ Server checklist** adds the full patch checklist for one more server each time you click it: every line reads "Server1: ..." the first time, then "Server2: ...", and so on. The working ASI note starts with Server1 already in it. **Fill in** then changes every Server1, Server2 and so on to the real host names, and every "Patch" to the KB article, in one step. What you type there is used once and not kept.
 
 The page is static: it doesn't save, store or send anything, and the note is gone when you close the tab. Even so, best practice is not to put sensitive data into it.
 
@@ -146,7 +146,7 @@ You don't have to run that script yourself. A GitHub Actions workflow runs it wh
 | `source/content/images/` | Screenshots. A lesson shows "Screenshot coming" until its picture is added here under the name the lesson gives. |
 | `source/content/labs/setup.md` | The **Lab setup** page. |
 | `source/curriculum/` | The course plans, including the lessons still to be written. |
-| `source/assets/` | Styles and JavaScript: `site.css` (theme), `site.js` (menus and theme switch), `learn.js` (progress, quizzes, search, offline), `pssim.js` (the pretend lab server), `explain.js` (the side pane and tab completion), `tryit.js` (the practice console layout), `noteeditor.js` (the note editor), `notetemplates.js` (the note editor's templates, written in Textile, and the steps in the server checklist, so you can change them or add your own). |
+| `source/assets/` | Styles and JavaScript: `site.css` (theme), `site.js` (menus and theme switch), `learn.js` (progress, quizzes, search, offline), `pssim.js` (the pretend lab server), `explain.js` (the side pane and tab completion), `tryit.js` (the practice console layout), `noteeditor.js` (the note editor), `notetemplates.js` (the note editor's templates, written in Textile, the steps in the server checklist, and the words Fill in offers to replace, so you can change them or add your own). |
 | `source/build.py` | The script that builds the site. |
 | `source/requirements.txt` | The Python packages `build.py` needs, at fixed versions. |
 | `.github/workflows/build-site.yml` | The GitHub Actions workflow that runs `build.py` and commits the result. |

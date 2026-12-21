@@ -518,15 +518,21 @@
     // ---- Server checklist: each click adds the whole checklist for the next server (server1, server2, ...).
     //      The steps are in notetemplates.js (window.PSServerChecklist), so they're easy to change. ----
     // A server block is a list whose items are the checklist steps, each after "name: ".
+    function reEsc(t) { return String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
     function serverBlocks(cfg) {
-      var stepSet = {};
-      cfg.steps.forEach(function (st) { stepSet[st.toLowerCase()] = true; });
+      // A filled-in word (like Patch -> KB5034441) still counts as the same step.
+      var stepRes = cfg.steps.map(function (st) {
+        var r = reEsc(st);
+        (cfg.fill || []).forEach(function (f) { r = r.replace(new RegExp('\\b' + reEsc(f.word) + '\\b', 'g'), '\\S+'); });
+        return new RegExp('^' + r + '$', 'i');
+      });
+      var stepSet = { test: function (t) { return stepRes.some(function (re) { return re.test(t); }); } };
       return Array.prototype.filter.call(area.children, function (el) {
         if (el.tagName !== 'UL' && el.tagName !== 'OL') return false;
         var lis = Array.prototype.filter.call(el.children, function (li) { return li.tagName === 'LI'; });
         return lis.length && lis.every(function (li) {
           var m = /^[\u2610\u2611]?\s*[^:]+:\s*(.+)$/.exec(li.textContent.replace(/[\u00a0\s]+/g, ' ').trim());
-          return m && stepSet[m[1].toLowerCase()];
+          return m && stepSet.test(m[1]);
         });
       });
     }
@@ -564,6 +570,60 @@
     }
     root.querySelector('.ne-server-btn').addEventListener('mousedown', function (e) { e.preventDefault(); });
     root.querySelector('.ne-server-btn').addEventListener('click', addServerChecklist);
+
+    // ---- Fill in: replace every Server1, Server2 ... and words like Patch, in one step.
+    //      What you type is used once and then cleared; nothing is kept. ----
+    var fillBtn = root.querySelector('.ne-fill-btn'), fillPop = root.querySelector('.ne-fill-pop'), fillRows = root.querySelector('.ne-fill-rows');
+    function fillTargets() {
+      var cfg = window.PSServerChecklist || { server: 'server', fill: [] }, found = [], seen = {}, m;
+      var re = new RegExp('(^|[^A-Za-z0-9])(' + reEsc(cfg.server) + '\\d+)(?![A-Za-z0-9])', 'gi');
+      while ((m = re.exec(code.value))) {
+        var key = m[2].toLowerCase();
+        if (!seen[key]) { seen[key] = 1; found.push({ word: m[2], label: m[2], hint: 'Host name', ci: true }); }
+      }
+      found.sort(function (a, b) { return (+a.word.replace(/\D/g, '')) - (+b.word.replace(/\D/g, '')); });
+      (cfg.fill || []).forEach(function (f) {
+        if (new RegExp('\\b' + reEsc(f.word) + '\\b').test(code.value)) found.push({ word: f.word, label: f.label || f.word, hint: f.hint || '', ci: false });
+      });
+      return found;
+    }
+    function openFill() {
+      var t = fillTargets();
+      fillRows.innerHTML = '';
+      if (!t.length) { say('There is nothing to fill in yet. Add a server checklist first.'); return; }
+      t.forEach(function (x, i) {
+        var row = document.createElement('label'); row.className = 'ne-fill-row';
+        row.innerHTML = '<span class="ne-fill-word"></span><input type="text" spellcheck="false" autocomplete="off">';
+        row.firstChild.textContent = x.label;
+        var inp = row.lastChild; inp.placeholder = x.hint; inp.setAttribute('data-word', x.word); inp.setAttribute('data-ci', x.ci ? '1' : '');
+        fillRows.appendChild(row);
+        if (i === 0) setTimeout(function () { inp.focus(); }, 0);
+      });
+      popFrom = focusPane; fillPop.hidden = false; fillBtn.setAttribute('aria-expanded', 'true');
+    }
+    function closeFill(back) { fillPop.hidden = true; fillBtn.setAttribute('aria-expanded', 'false'); fillRows.innerHTML = ''; if (back) (popFrom === 'code' ? code : area).focus(); }
+    function applyFill() {
+      var v = code.value, n = 0;
+      Array.prototype.forEach.call(fillRows.querySelectorAll('input'), function (inp) {
+        var to = inp.value.trim();
+        if (!to) return;
+        var re = new RegExp('(^|[^A-Za-z0-9])' + reEsc(inp.getAttribute('data-word')) + '(?![A-Za-z0-9])', inp.getAttribute('data-ci') ? 'gi' : 'g');
+        v = v.replace(re, function (m0, pre) { n++; return pre + to; });
+      });
+      closeFill(false);
+      if (!n) { say('Nothing was filled in.'); return; }
+      code.value = v; toVisual();
+      say('Filled in ' + n + ' place' + (n === 1 ? '' : 's') + '.');
+    }
+    fillBtn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    fillBtn.addEventListener('click', function () { if (fillPop.hidden) openFill(); else closeFill(true); });
+    root.querySelector('.ne-fill-apply').addEventListener('click', applyFill);
+    root.querySelector('.ne-fill-cancel').addEventListener('click', function () { closeFill(true); });
+    fillPop.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeFill(true);
+      else if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); applyFill(); }
+    });
+    document.addEventListener('mousedown', function (e) { if (!fillPop.hidden && !fillPop.contains(e.target) && e.target !== fillBtn) closeFill(false); });
 
     // ---- Count: how many checklist items are ticked, and which are not ----
     function checklistTally() {
