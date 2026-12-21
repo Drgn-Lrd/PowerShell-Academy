@@ -95,10 +95,11 @@ The **Templates** menu starts a note for you. Hover over each one to see what it
 - **Change note:** a summary, the steps, the result on each server, the command output and the follow-up.
 - **Troubleshooting: working note:** an update while you're still on a problem: what was reported, what you've checked, what you found and what's next.
 - **Troubleshooting: closing note:** the problem, root cause, fix, how you proved it worked, and how to stop it happening again.
-- **ASI: working note:** for an authorized service interruption that's planned or under way: the window, impact and approval, a server checklist, the overall steps and the rollback plan.
+- **ASI: main ticket:** the main ticket for an authorized service interruption: the window, impact and approval, the full checklist for each server, the overall steps and the rollback plan.
+- **ASI: working note:** an update partway through: which updates each server has finished, any issues so far, the services and products verified running, and what's left.
 - **ASI: closing note:** planned and actual times, the server checklist with a count of what's done and not done, the checks afterwards and anything that went differently.
 
-**+ Server checklist** adds the full patch checklist for one more server each time you click it: every line reads "Server1: ..." the first time, then "Server2: ...", and so on. The working ASI note starts with Server1 already in it. **Fill in** then changes every Server1, Server2 and so on to the real host names, and every "Patch" to the KB article, in one step. What you type there is used once and not kept.
+**+ Server checklist** adds the full patch checklist for one more server each time you click it: every line reads "Server1: ..." the first time, then "Server2: ...", and so on. The ASI main ticket starts with Server1 already in it. **Fill in** then changes every Server1, Server2 and so on to the real host names, and every "Patch" to the KB article, in one step. What you type there is used once and not kept.
 
 The page is static: it doesn't save, store or send anything, and the note is gone when you close the tab. Even so, best practice is not to put sensitive data into it.
 

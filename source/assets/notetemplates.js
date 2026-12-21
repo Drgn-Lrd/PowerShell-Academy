@@ -110,10 +110,10 @@ window.PSNoteTemplates = [
     ]
   },
   {
-    name: 'ASI: working note',
-    tip: 'For an authorized service interruption that is planned or under way, built around a checklist of servers: tick each one as it is done. Use + Server checklist to add the full checklist for each server.',
+    name: 'ASI: main ticket',
+    tip: 'The main ticket for an authorized service interruption: the window, the work, what users will notice, the approval, the full checklist for each server, the overall steps and the rollback plan.',
     text: [
-      'h3. ASI: in progress',
+      'h3. ASI: planned',
       '',
       '|_. Window |_. Start |_. End |',
       '| Planned | [date and time] | [date and time] |',
@@ -124,7 +124,7 @@ window.PSNoteTemplates = [
       '',
       'h3. Servers',
       '',
-      'Use + Server checklist to add the next server. Rename each serverN to the real server name.',
+      'Use + Server checklist to add the next server, then Fill in to change each Server1, Server2 and Patch to the real host names and KB article.',
       '',
       '{{server checklist}}',
       '',
@@ -142,6 +142,39 @@ window.PSNoteTemplates = [
     ]
   },
   {
+    name: 'ASI: working note',
+    tip: 'An update partway through an authorized service interruption: which updates each server has finished, any issues so far, the services and products verified running, and what is left.',
+    text: [
+      'h3. ASI update: [time]',
+      '',
+      '*Status:* In progress, [2 of 5] servers done so far.',
+      '',
+      'h3. Updates completed',
+      '',
+      '|_. Server |_. Update |_. Rebooted |_. Result |',
+      '| Server1 | Patch | Yes | Done |',
+      '| Server2 | Patch | Yes | Done |',
+      '| Server3 | Patch | Not yet | Installing |',
+      '',
+      'h3. Issues',
+      '',
+      '* [What went wrong, on which server, and what you did about it. Or "None so far".]',
+      '',
+      'h3. Verified running',
+      '',
+      '* ☑ Server1: services running',
+      '* ☑ Server1: application tested and working',
+      '* ☑ Server2: services running',
+      '* ☑ Server2: application tested and working',
+      '* ☐ Server3: services running',
+      '* ☐ Server3: application tested and working',
+      '',
+      'h3. Next',
+      '',
+      '[What is left, and when you expect to finish.]'
+    ]
+  },
+  {
     name: 'ASI: closing note',
     tip: 'After an authorized service interruption: planned and actual times, the server checklist with a count of what is done and not done, the checks afterwards and anything that went differently from the plan.',
     text: [
@@ -155,14 +188,13 @@ window.PSNoteTemplates = [
       '',
       '[Paste the server checklist from your working note here. Then put the cursor on the next line and press Count to add the totals.]',
       '',
-      '* ☑ LAB-WEB01',
-      '* ☑ LAB-WEB02',
-      '* ☑ LAB-WEB03',
-      '* ☑ LAB-SQL01',
-      '* ☐ LAB-FS01',
+      '* ☑ Server1: Patch installed and verified',
+      '* ☑ Server2: Patch installed and verified',
+      '* ☑ Server3: Patch installed and verified',
+      '* ☐ Server4: Patch installed and verified',
       '',
-      '*Done (4 of 5):* LAB-WEB01, LAB-WEB02, LAB-WEB03, LAB-SQL01',
-      '*Not done (1):* LAB-FS01 [and why, and when it will be done]',
+      '*Done (3 of 4):* Server1, Server2, Server3',
+      '*Not done (1):* Server4 [and why, and when it will be done]',
       '',
       'h3. Checks afterwards',
       '',
@@ -183,16 +215,16 @@ window.PSNoteTemplates = [
 window.PSServerChecklist = {
   server: 'Server',          // the first click gives Server1, the next Server2, and so on
   steps: [
-    'Verify backups have been completed successfully',
-    'Verify server and iDRAC node are set to unmanaged in SolarWinds',
-    'Stop Services',
+    'Verify the backup completed successfully',
+    'Set the server and its iDRAC node to Unmanaged in SolarWinds',
+    'Stop the application services before patching',
     'Install Patch',
-    'Verify Patch installed correctly',
-    'Reboot Server',
-    'Verify Server Reboots successfully',
-    'Test application to validate it is functioning correctly',
-    'Set Server and iDRAC node back to managed in SolarWinds',
-    'Verify Server and iDRAC node come back as all green in SolarWinds'
+    'Verify Patch installed successfully',
+    'Reboot the server',
+    'Verify the server rebooted cleanly and is back online',
+    'Test the application and confirm it is working correctly',
+    'Set the server and its iDRAC node back to Managed in SolarWinds',
+    'Verify the server and iDRAC node are all green in SolarWinds'
   ],
   // Words that "Fill in" offers to replace everywhere in the note in one step, as well as
   // each Server1, Server2 and so on. Matching is whole words, with the same capitals.

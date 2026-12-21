@@ -571,3 +571,10 @@ kbd { font-family: var(--mono); font-size: .85em; padding: 1px 6px; border: 1px 
 .ne-fill-row input { font: inherit; font-family: var(--mono); padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--editor-bg); color: var(--text); min-width: 0; }
 .ne-fill-hint { font-size: .8rem; color: var(--muted); }
 .ne-list-actions { display: flex; gap: 8px; }
+
+/* Header byline, styled as a PowerShell block comment */
+:root { --comment: #7a6e60; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --comment: #9a8c7c; } }
+:root[data-theme=dark] { --comment: #9a8c7c; }
+.brand-title { display: inline-flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+.brand-by { font-family: var(--mono); font-size: .6rem; font-weight: 400; font-style: italic; color: var(--comment); letter-spacing: .02em; white-space: nowrap; }

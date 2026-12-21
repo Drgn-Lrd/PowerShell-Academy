@@ -150,7 +150,7 @@ def page(title, body, rel, active='', scripts=False, desc='', body_class='', bod
 </head>
 <body{' class="' + body_class + '"' if body_class else ''}{body_attrs} data-rel="{rel}">
 <header class="site-header"><div class="inner">
-<a class="brand" href="{rel}index.html"><span class="logo">PS&gt;_</span> <span class="brand-text">{SITE_NAME}<small>{SITE_TAGLINE}</small></span></a>
+<a class="brand" href="{rel}index.html"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">{SITE_NAME}<span class="brand-by" aria-label="by {SITE_BY}">&lt;# by {SITE_BY} #&gt;</span></span><small>{SITE_TAGLINE}</small></span></a>
 <nav class="site-nav" aria-label="Main">{nav_html}</nav>
 <button type="button" class="theme-toggle">Theme: Auto</button>
 </div></header>
