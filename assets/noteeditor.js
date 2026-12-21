@@ -640,7 +640,7 @@
     function countAction() {
       var t = checklistTally(), total = t.done.length + t.notDone.length;
       if (!total) { say('There are no checklist items to count yet.'); return; }
-      var lineDone = 'Done (' + t.done.length + ' of ' + total + '): ', lineNot = 'Not done (' + t.notDone.length + '): ';
+      var lineDone = 'Completed (' + t.done.length + ' of ' + total + '): ', lineNot = 'Not completed (' + t.notDone.length + '): ';
       var dl = t.done.join(', ') || 'none', nl = t.notDone.join(', ') || 'none';
       if (focusPane === 'code') {
         var b = MARK[fmt].bold;
