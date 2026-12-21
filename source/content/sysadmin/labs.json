@@ -1,0 +1,1434 @@
+{
+ "user": "Test",
+ "start": "C:\\Users\\Test",
+ "files": {},
+ "labs": {
+  "1": [
+   {
+    "say": "Which account are you using?",
+    "cmd": "whoami"
+   },
+   {
+    "say": "Which server are you on?",
+    "cmd": "hostname"
+   },
+   {
+    "say": "Show the IP settings in full.",
+    "cmd": "ipconfig /all"
+   },
+   {
+    "say": "Ping LAB-WEB01 twice.",
+    "cmd": "ping LAB-WEB01 -n 2",
+    "require": [
+     "ping",
+     "lab-web01"
+    ]
+   },
+   {
+    "say": "Is port 1433 open on LAB-SQL01?",
+    "cmd": "Test-NetConnection -ComputerName LAB-SQL01 -Port 1433",
+    "require": [
+     "test-netconnection",
+     "lab-sql01",
+     "1433"
+    ]
+   },
+   {
+    "say": "Is remote desktop (3389) open on LAB-WEB01?",
+    "cmd": "Test-NetConnection -ComputerName LAB-WEB01 -Port 3389",
+    "require": [
+     "test-netconnection",
+     "lab-web01",
+     "3389"
+    ]
+   },
+   {
+    "say": "Look up LAB-WEB02 with the cmdlet.",
+    "cmd": "Resolve-DnsName -Name LAB-WEB02",
+    "accept": [
+     "Resolve-DnsName LAB-WEB02"
+    ]
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-01-Test-Toolbox.ps1",
+    "note": "LAB-FAKE99 has no DNS record."
+   },
+   {
+    "say": "Read the sample incident in the lesson and list three things that would have turned it from a day into ten minutes.",
+    "think": true
+   },
+   {
+    "say": "On your lab VM: check Windows Time all three ways.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "2": [
+   {
+    "say": "Build the one-line note from Try it.",
+    "cmd": "$when   = Get-Date -Format 'yyyy-MM-dd HH:mm'\n$who    = whoami\n$server = $env:COMPUTERNAME\n$svc    = Get-Service -Name W3SVC\n\"$when  $who on $server  W3SVC is $($svc.Status)\"",
+    "require": [
+     "get-date",
+     "whoami",
+     "computername",
+     "w3svc"
+    ]
+   },
+   {
+    "say": "Run the example script as a preview.",
+    "cmd": "C:\\Lab\\Scripts\\day-02-Restart-WithNote.ps1 -WhatIf",
+    "require": [
+     "day-02-restart-withnote\\.ps1",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Run it for real and save its note to C:\\Lab\\Notes\\restart.txt.",
+    "cmd": "C:\\Lab\\Scripts\\day-02-Restart-WithNote.ps1 | Out-File -FilePath C:\\Lab\\Notes\\restart.txt",
+    "require": [
+     "day-02-restart-withnote\\.ps1",
+     "notes"
+    ]
+   },
+   {
+    "say": "On your lab Redmine: open an issue for restarting the Print Spooler on LAB-WEB01 and LAB-WEB02, assign it to yourself and set it to In Progress.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Add one note per server (what, where, when, result) with the command output in a code block.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Add a watcher, then resolve the issue with a closing note that proves the result on both servers.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "3": [
+   {
+    "say": "Show the lab server list.",
+    "cmd": "Get-Content -Path C:\\Lab\\servers.txt",
+    "accept": [
+     "Get-Content C:\\Lab\\servers.txt"
+    ]
+   },
+   {
+    "say": "Count the names.",
+    "cmd": "(Get-Content -Path C:\\Lab\\servers.txt).Count",
+    "require": [
+     "servers\\.txt",
+     "\\.count"
+    ]
+   },
+   {
+    "say": "Check every server and report a row for each.",
+    "cmd": "$servers = Get-Content -Path C:\\Lab\\servers.txt\nforeach ($server in $servers) {\n    $ok = Test-Connection -ComputerName $server -Count 1 -Quiet\n    $result = if ($ok) { 'Reached' } else { 'Not reached' }\n    [pscustomobject]@{ Server = $server; Result = $result }\n}",
+    "require": [
+     "servers\\.txt",
+     "foreach",
+     "test-connection"
+    ]
+   },
+   {
+    "say": "Find the names that dropped out of a remote command.",
+    "cmd": "$answered = Invoke-Command -ComputerName $servers -ScriptBlock { $env:COMPUTERNAME } -ErrorAction SilentlyContinue\n$servers | Where-Object { $_ -notin $answered }",
+    "require": [
+     "invoke-command",
+     "notin"
+    ]
+   },
+   {
+    "say": "Run the example script and save its table to C:\\Lab\\Notes.",
+    "cmd": "C:\\Lab\\Scripts\\day-03-Get-ServerChecklist.ps1 | Out-File -FilePath C:\\Lab\\Notes\\checklist.txt",
+    "accept": [
+     "C:\\Lab\\Scripts\\day-03-Get-ServerChecklist.ps1"
+    ],
+    "require": [
+     "day-03-get-serverchecklist\\.ps1"
+    ]
+   },
+   {
+    "say": "Rewrite \"Patch the web servers tonight\", \"Update the certificate at the east site\" and \"Restart IIS on prod\" as questions that pin down the exact list.",
+    "think": true
+   },
+   {
+    "say": "On your lab Redmine: open an issue with the server list in the description, then close it with the result table.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "4": [
+   {
+    "say": "Save service status to a dated file and show it.",
+    "cmd": "$stamp = Get-Date -Format 'yyyy-MM-dd_HHmm'\nGet-Service -Name W3SVC, WAS, W32Time | Tee-Object -FilePath \"C:\\Lab\\Notes\\services-$stamp.txt\"",
+    "require": [
+     "get-date",
+     "tee-object",
+     "notes"
+    ]
+   },
+   {
+    "say": "List the notes folder.",
+    "cmd": "Get-ChildItem -Path C:\\Lab\\Notes",
+    "accept": [
+     "Get-ChildItem C:\\Lab\\Notes"
+    ]
+   },
+   {
+    "say": "Make an error to copy into a note.",
+    "cmd": "Get-Item -Path C:\\Lab\\NotThere -ErrorAction SilentlyContinue",
+    "require": [
+     "get-item",
+     "notthere"
+    ]
+   },
+   {
+    "say": "Get its exact message as text.",
+    "cmd": "$Error[0].Exception.Message"
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-04-Restart-WithEvidence.ps1"
+   },
+   {
+    "say": "On your lab VM: screenshot the Print Spooler row in Services (Win+Shift+S), cropped, named with the server name.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "On your lab Redmine: attach the evidence files and the screenshot to an issue, and show the screenshot inline in a note.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "5": [
+   {
+    "say": "Make the three pretend ticket notes from Try it.",
+    "cmd": "New-Item -Path C:\\Lab\\Notes\\Tickets -ItemType Directory -Force | Out-Null\nSet-Content -Path C:\\Lab\\Notes\\Tickets\\412.txt -Value 'LAB-SQL01 Windows Update failed 0x80070005. Cause: permissions on the update cache. Fixed by resetting them.'\nSet-Content -Path C:\\Lab\\Notes\\Tickets\\430.txt -Value 'LAB-WEB02 IIS 503 after app pool crash, Event 5002. Cause: identity password expired.'\nSet-Content -Path C:\\Lab\\Notes\\Tickets\\455.txt -Value 'LAB-WEB01 certificate renewed and bound. Verified 200 OK.'",
+    "require": [
+     "tickets",
+     "412",
+     "430",
+     "455"
+    ]
+   },
+   {
+    "say": "Search them for the error code 0x80070005.",
+    "cmd": "Select-String -Path C:\\Lab\\Notes\\Tickets\\*.txt -Pattern '0x80070005'",
+    "require": [
+     "select-string",
+     "0x80070005"
+    ]
+   },
+   {
+    "say": "Search for IIS.",
+    "cmd": "Select-String -Path C:\\Lab\\Notes\\Tickets\\*.txt -Pattern 'IIS'",
+    "require": [
+     "select-string",
+     "iis"
+    ]
+   },
+   {
+    "say": "Search for Event 5002.",
+    "cmd": "Select-String -Path C:\\Lab\\Notes\\Tickets\\*.txt -Pattern 'Event 5002'",
+    "require": [
+     "select-string",
+     "5002"
+    ]
+   },
+   {
+    "say": "Run the example script for LAB-WEB01.",
+    "cmd": "C:\\Lab\\Scripts\\day-05-Find-PastFix.ps1 -Pattern LAB-WEB01",
+    "require": [
+     "day-05-find-pastfix\\.ps1"
+    ]
+   },
+   {
+    "say": "Rewrite the titles \"Website issue\", \"Fixed the thing on SQL\" and \"Cert\" so the next person could find them.",
+    "think": true
+   },
+   {
+    "say": "On your lab Redmine: search including closed issues, save the filter as a custom query, and link an old issue to a new one.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "On your lab Redmine: write a wiki how-to for a fix you have done twice.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "6": [
+   {
+    "say": "Sort the incident evidence into a timeline.",
+    "cmd": "Import-Csv -Path C:\\Lab\\Incidents\\INC-reports-down.csv |\n    Sort-Object -Property Time |\n    Format-Table -Property Time, Source, What -AutoSize",
+    "require": [
+     "import-csv",
+     "inc-reports-down",
+     "sort-object"
+    ]
+   },
+   {
+    "say": "Load the sorted events into a variable.",
+    "cmd": "$events = Import-Csv -Path C:\\Lab\\Incidents\\INC-reports-down.csv | Sort-Object -Property Time",
+    "require": [
+     "\\$events",
+     "import-csv"
+    ]
+   },
+   {
+    "say": "Find the time of the change, the alert and the first user report.",
+    "cmd": "$change = [datetime]($events | Where-Object What -like '*Debug*')[0].Time\n$alert  = [datetime]($events | Where-Object Source -eq 'SolarWinds')[0].Time\n$user   = [datetime]($events | Where-Object Source -eq 'User report')[0].Time",
+    "require": [
+     "\\$change",
+     "\\$alert",
+     "\\$user"
+    ]
+   },
+   {
+    "say": "How long did the problem build before the alert?",
+    "cmd": "($alert - $change).TotalHours",
+    "require": [
+     "\\$alert",
+     "\\$change"
+    ]
+   },
+   {
+    "say": "And from the alert to the first user report?",
+    "cmd": "($user - $alert).TotalMinutes",
+    "require": [
+     "\\$user",
+     "\\$alert"
+    ]
+   },
+   {
+    "say": "Write the five whys for this incident, ending at something a process could change (not a person).",
+    "think": true
+   },
+   {
+    "say": "Start the cause-and-effect note with the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-06-New-CauseReport.ps1 -TimelinePath C:\\Lab\\Incidents\\INC-reports-down.csv -Ticket 77",
+    "require": [
+     "day-06-new-causereport\\.ps1",
+     "-timelinepath"
+    ]
+   },
+   {
+    "say": "Fill in the five headings in C:\\Lab\\Notes\\77-cause-and-effect.txt, including one prevention step that names servers, the check and where it is recorded.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "On your lab Redmine: attach the file to an issue and link it to the change ticket that caused it.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "7": [
+   {
+    "say": "List the IIS parts installed on this server.",
+    "cmd": "Get-WindowsFeature -Name Web-*",
+    "require": [
+     "get-windowsfeature",
+     "web-"
+    ]
+   },
+   {
+    "say": "Check the Tracing role service on every lab server.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01 -ScriptBlock {\n    Get-WindowsFeature -Name Web-Http-Tracing\n} | Select-Object -Property PSComputerName, Name, InstallState",
+    "require": [
+     "invoke-command",
+     "web-http-tracing"
+    ]
+   },
+   {
+    "say": "Look at the same feature the DISM way.",
+    "cmd": "dism /online /get-featureinfo /featurename:IIS-HttpTracing",
+    "require": [
+     "dism",
+     "iis-httptracing"
+    ]
+   },
+   {
+    "say": "Preview adding it to LAB-WEB02.",
+    "cmd": "Install-WindowsFeature -Name Web-Http-Tracing -ComputerName LAB-WEB02 -WhatIf",
+    "require": [
+     "install-windowsfeature",
+     "web-http-tracing",
+     "lab-web02",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Add it.",
+    "cmd": "Install-WindowsFeature -Name Web-Http-Tracing -ComputerName LAB-WEB02",
+    "require": [
+     "install-windowsfeature",
+     "web-http-tracing",
+     "lab-web02"
+    ],
+    "note": "Restart Needed: No. That goes in the ticket."
+   },
+   {
+    "say": "Report every server on the list with the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-07-Get-FeatureReport.ps1 -Name Web-Http-Tracing",
+    "require": [
+     "day-07-get-featurereport\\.ps1",
+     "web-http-tracing"
+    ],
+    "note": "LAB-FAKE99 is NOT REACHED: it is on the list but does not answer, so it can't count as done."
+   },
+   {
+    "say": "On your lab VM: add a feature with Server Manager, remove it with Uninstall-WindowsFeature, and check with Get-WindowsFeature each time.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Write the ticket note: the way you used, the exact feature name, each server by name, and whether it needed a restart.",
+    "think": true
+   }
+  ],
+  "8": [
+   {
+    "say": "What state is the Lab Monitoring Agent in, and how is it set to start?",
+    "cmd": "Get-Service -Name LabAgent | Select-Object -Property Name, Status, StartType",
+    "require": [
+     "get-service",
+     "labagent"
+    ]
+   },
+   {
+    "say": "Is it running on the other servers?",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01 { Get-Service -Name LabAgent } |\n    Select-Object -Property PSComputerName, Name, Status",
+    "require": [
+     "invoke-command",
+     "labagent"
+    ]
+   },
+   {
+    "say": "What did the Service Control Manager record?",
+    "cmd": "Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 7031, 7034, 7000, 7024 } -MaxEvents 5 |\n    Format-List -Property TimeCreated, Id, ProviderName, Message",
+    "require": [
+     "get-winevent",
+     "filterhashtable",
+     "7031"
+    ]
+   },
+   {
+    "say": "What does the agent itself say?",
+    "cmd": "Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'LabAgent' } |\n    Format-List -Property TimeCreated, Id, Message",
+    "require": [
+     "get-winevent",
+     "labagent"
+    ]
+   },
+   {
+    "say": "Look in its folder.",
+    "cmd": "Get-ChildItem -Path C:\\ProgramData\\LabAgent",
+    "require": [
+     "get-childitem",
+     "labagent"
+    ]
+   },
+   {
+    "say": "Read its README.",
+    "cmd": "Get-Content -Path C:\\ProgramData\\LabAgent\\README.txt",
+    "require": [
+     "get-content",
+     "readme"
+    ]
+   },
+   {
+    "say": "Try to start it as it is.",
+    "cmd": "Start-Service -Name LabAgent",
+    "note": "It fails again: the config file it needs is still missing."
+   },
+   {
+    "say": "Restore the config from the last good copy.",
+    "cmd": "Copy-Item -Path C:\\ProgramData\\LabAgent\\agent.config.bak -Destination C:\\ProgramData\\LabAgent\\agent.config",
+    "require": [
+     "copy-item",
+     "agent\\.config\\.bak"
+    ]
+   },
+   {
+    "say": "Start the service and check it stays running.",
+    "cmd": "Start-Service -Name LabAgent\nGet-Service -Name LabAgent",
+    "require": [
+     "start-service",
+     "labagent"
+    ]
+   },
+   {
+    "say": "Run the example script for LabAgent.",
+    "cmd": "C:\\Lab\\Scripts\\day-08-Get-ServiceCrash.ps1 -ServiceName LabAgent",
+    "require": [
+     "day-08-get-servicecrash\\.ps1",
+     "labagent"
+    ]
+   },
+   {
+    "say": "Write the note for ticket #101: the event IDs and text, the cause (what removed the config), the fix and the check, with the server name.",
+    "think": true
+   }
+  ],
+  "9": [
+   {
+    "say": "The newest updates on this server.",
+    "cmd": "Get-HotFix | Sort-Object -Property InstalledOn -Descending | Select-Object -First 3",
+    "require": [
+     "get-hotfix"
+    ]
+   },
+   {
+    "say": "The newest update on each lab server.",
+    "cmd": "Get-HotFix -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01 |\n    Group-Object -Property Source |\n    ForEach-Object { $_.Group | Sort-Object -Property InstalledOn -Descending | Select-Object -First 1 } |\n    Select-Object -Property Source, HotFixID, InstalledOn",
+    "require": [
+     "get-hotfix",
+     "-computername"
+    ],
+    "note": "LAB-SQL01 is behind: it is missing the two newest updates."
+   },
+   {
+    "say": "Is KB5035857 on LAB-SQL01?",
+    "cmd": "Get-HotFix -Id KB5035857 -ComputerName LAB-SQL01",
+    "require": [
+     "get-hotfix",
+     "kb5035857"
+    ]
+   },
+   {
+    "say": "Which servers are waiting for a reboot, and when did each last restart?",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01 -ScriptBlock {\n    [pscustomobject]@{\n        Server        = $env:COMPUTERNAME\n        RebootPending = Test-Path -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\RebootPending'\n        LastBoot      = (Get-CimInstance -ClassName Win32_OperatingSystem).LastBootUpTime\n    }\n} | Select-Object -Property Server, RebootPending, LastBoot",
+    "require": [
+     "invoke-command",
+     "rebootpending",
+     "lastbootuptime"
+    ]
+   },
+   {
+    "say": "Run the patch status report.",
+    "cmd": "C:\\Lab\\Scripts\\day-09-Get-PatchStatus.ps1",
+    "require": [
+     "day-09-get-patchstatus\\.ps1"
+    ]
+   },
+   {
+    "say": "Open the CSV it saved.",
+    "cmd": "Get-ChildItem -Path C:\\Lab\\Notes -Filter 'patch-status-*.csv' | Select-Object -Last 1 | Import-Csv",
+    "require": [
+     "patch-status",
+     "import-csv"
+    ]
+   },
+   {
+    "say": "Preview a restart of the server that needs one.",
+    "cmd": "Restart-Computer -ComputerName LAB-WEB02 -WhatIf",
+    "require": [
+     "restart-computer",
+     "lab-web02",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Write a reboot plan for the three lab servers: order, one at a time, and the check after each.",
+    "think": true
+   },
+   {
+    "say": "On your lab Redmine: open a patching issue with the report attached and a checklist with one line per server.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "10": [
+   {
+    "say": "Read the baseline file.",
+    "cmd": "Import-Csv -Path C:\\Lab\\Baseline\\baseline.csv | Format-Table -Property Setting, Name, Expected",
+    "require": [
+     "import-csv",
+     "baseline\\.csv"
+    ]
+   },
+   {
+    "say": "Check both settings on every server.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01 -ScriptBlock {\n    $key = Get-ItemProperty -Path HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\n    [pscustomobject]@{\n        Server                  = $env:COMPUTERNAME\n        DontDisplayLastUserName = $key.DontDisplayLastUserName\n        InactivityTimeoutSecs   = $key.InactivityTimeoutSecs\n    }\n} | Select-Object -Property Server, DontDisplayLastUserName, InactivityTimeoutSecs",
+    "require": [
+     "invoke-command",
+     "dontdisplaylastusername"
+    ]
+   },
+   {
+    "say": "Which server still has SMB 1.0?",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01 { Get-WindowsFeature -Name FS-SMB1 } |\n    Select-Object -Property PSComputerName, Name, InstallState",
+    "require": [
+     "fs-smb1"
+    ]
+   },
+   {
+    "say": "Save the before report with the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-10-Test-Baseline.ps1 | Export-Csv -Path C:\\Lab\\Notes\\baseline-before.csv -NoTypeInformation",
+    "require": [
+     "day-10-test-baseline\\.ps1",
+     "baseline-before"
+    ]
+   },
+   {
+    "say": "Fix DontDisplayLastUserName on LAB-SQL01 the command way.",
+    "cmd": "Invoke-Command -ComputerName LAB-SQL01 -ScriptBlock {\n    Set-ItemProperty -Path HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System -Name DontDisplayLastUserName -Value 1\n    Get-ItemPropertyValue -Path HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System -Name DontDisplayLastUserName\n}",
+    "require": [
+     "lab-sql01",
+     "set-itemproperty",
+     "dontdisplaylastusername"
+    ]
+   },
+   {
+    "say": "Fix InactivityTimeoutSecs on LAB-WEB02 with a security template.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB02 -ScriptBlock {\n    secedit /export /cfg C:\\Lab\\before.inf /areas SECURITYPOLICY\n    $fix = @(\n        '[Unicode]', 'Unicode=yes', '[Registry Values]',\n        'MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\InactivityTimeoutSecs=4,900',\n        '[Version]', 'signature=\"$CHICAGO$\"', 'Revision=1'\n    )\n    Set-Content -Path C:\\Lab\\fix.inf -Value $fix\n    secedit /configure /db C:\\Lab\\fix.sdb /cfg C:\\Lab\\fix.inf /areas SECURITYPOLICY\n}",
+    "require": [
+     "lab-web02",
+     "secedit",
+     "inactivitytimeoutsecs"
+    ]
+   },
+   {
+    "say": "Remove SMB 1.0 from LAB-SQL01.",
+    "cmd": "Uninstall-WindowsFeature -Name FS-SMB1 -ComputerName LAB-SQL01",
+    "require": [
+     "uninstall-windowsfeature",
+     "fs-smb1",
+     "lab-sql01"
+    ],
+    "note": "Restart Needed: Yes. Plan the restart and note it in the ticket."
+   },
+   {
+    "say": "Run the check again. Every row should PASS.",
+    "cmd": "C:\\Lab\\Scripts\\day-10-Test-Baseline.ps1",
+    "require": [
+     "day-10-test-baseline\\.ps1"
+    ]
+   },
+   {
+    "say": "On your lab VM: open secpol.msc and find both settings under Local Policies > Security Options.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "11": [
+   {
+    "say": "What is in the LabApp 2.4 package?",
+    "cmd": "Get-ChildItem -Path C:\\Lab\\Deploy\\LabApp-2.4 -Recurse -File | Select-Object -Property FullName, Length",
+    "require": [
+     "get-childitem",
+     "labapp-2\\.4"
+    ]
+   },
+   {
+    "say": "Open sessions to both web servers.",
+    "cmd": "$s = New-PSSession -ComputerName LAB-WEB01, LAB-WEB02\n$s",
+    "require": [
+     "new-pssession",
+     "lab-web02"
+    ]
+   },
+   {
+    "say": "Make the target folder on both.",
+    "cmd": "Invoke-Command -Session $s -ScriptBlock { New-Item -Path C:\\Deploy -ItemType Directory -Force | Out-Null }",
+    "require": [
+     "invoke-command",
+     "-session",
+     "deploy"
+    ]
+   },
+   {
+    "say": "Copy the package to LAB-WEB02 through its session.",
+    "cmd": "$web02 = $s | Where-Object ComputerName -eq 'LAB-WEB02'\nCopy-Item -Path C:\\Lab\\Deploy\\LabApp-2.4 -Destination C:\\Deploy -ToSession $web02 -Recurse",
+    "require": [
+     "copy-item",
+     "-tosession"
+    ]
+   },
+   {
+    "say": "Hash both ends and compare.",
+    "cmd": "$local  = Get-ChildItem -Path C:\\Lab\\Deploy\\LabApp-2.4 -Recurse -File | Get-FileHash\n$remote = Invoke-Command -Session $web02 -ScriptBlock { Get-ChildItem -Path C:\\Deploy\\LabApp-2.4 -Recurse -File | Get-FileHash }\n\"Files: $($local.Count) here, $($remote.Count) on LAB-WEB02\"\nCompare-Object -ReferenceObject $local.Hash -DifferenceObject $remote.Hash",
+    "require": [
+     "get-filehash",
+     "compare-object"
+    ],
+    "note": "No output from Compare-Object means every hash matched."
+   },
+   {
+    "say": "Close the sessions.",
+    "cmd": "Remove-PSSession -Session $s",
+    "require": [
+     "remove-pssession"
+    ]
+   },
+   {
+    "say": "Copy the robocopy way, with a log.",
+    "cmd": "robocopy C:\\Lab\\Deploy\\LabApp-2.4 \\\\LAB-WEB02\\C$\\Deploy\\LabApp-2.4-robo /E /Z /R:3 /W:10 /LOG:C:\\Lab\\Notes\\robocopy-web02.log",
+    "require": [
+     "robocopy",
+     "/log"
+    ]
+   },
+   {
+    "say": "Read the end of the log.",
+    "cmd": "Get-Content -Path C:\\Lab\\Notes\\robocopy-web02.log | Select-Object -Last 3",
+    "require": [
+     "get-content",
+     "robocopy-web02"
+    ]
+   },
+   {
+    "say": "Run it again: it skips what is already there, which is how it resumes.",
+    "cmd": "robocopy C:\\Lab\\Deploy\\LabApp-2.4 \\\\LAB-WEB02\\C$\\Deploy\\LabApp-2.4-robo /E /Z /R:3 /W:10",
+    "require": [
+     "robocopy"
+    ]
+   },
+   {
+    "say": "Put an extra file in the robocopy folder.",
+    "cmd": "Set-Content -Path \\\\LAB-WEB02\\C$\\Deploy\\LabApp-2.4-robo\\old.txt -Value x",
+    "require": [
+     "set-content",
+     "old\\.txt"
+    ]
+   },
+   {
+    "say": "See what /MIR would delete, without deleting it.",
+    "cmd": "robocopy C:\\Lab\\Deploy\\LabApp-2.4 \\\\LAB-WEB02\\C$\\Deploy\\LabApp-2.4-robo /MIR /L",
+    "require": [
+     "robocopy",
+     "/mir",
+     "/l"
+    ]
+   },
+   {
+    "say": "Copy and verify both web servers with the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-11-Copy-Verified.ps1 -Source C:\\Lab\\Deploy\\LabApp-2.4",
+    "require": [
+     "day-11-copy-verified\\.ps1"
+    ]
+   },
+   {
+    "say": "On your lab VMs: copy a large folder with robocopy /Z, stop it with Ctrl+C, run it again and read the log.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Write the note for ticket #104: the way used, each server by name, file counts and the hash result.",
+    "think": true
+   }
+  ],
+  "12": [
+   {
+    "say": "List the sites.",
+    "cmd": "Get-IISSite"
+   },
+   {
+    "say": "List the app pools.",
+    "cmd": "Get-IISAppPool"
+   },
+   {
+    "say": "Every binding on both web servers.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02 -ScriptBlock { Get-WebBinding } |\n    Select-Object -Property PSComputerName, protocol, bindingInformation, sslFlags",
+    "require": [
+     "invoke-command",
+     "get-webbinding"
+    ]
+   },
+   {
+    "say": "The same, from appcmd.",
+    "cmd": "C:\\Windows\\System32\\inetsrv\\appcmd.exe list site",
+    "accept": [
+     "appcmd list site"
+    ],
+    "require": [
+     "appcmd",
+     "list site"
+    ]
+   },
+   {
+    "say": "Make the folder and page for a test site.",
+    "cmd": "New-Item -Path C:\\inetpub\\LabTest -ItemType Directory -Force | Out-Null\nSet-Content -Path C:\\inetpub\\LabTest\\index.html -Value '<h1>LabTest</h1>'",
+    "require": [
+     "labtest"
+    ]
+   },
+   {
+    "say": "Create its app pool and site the PowerShell way.",
+    "cmd": "New-WebAppPool -Name LabTestPool\nNew-Website -Name LabTest -Port 8081 -PhysicalPath C:\\inetpub\\LabTest -ApplicationPool LabTestPool",
+    "require": [
+     "new-webapppool",
+     "new-website"
+    ]
+   },
+   {
+    "say": "Check which pool it runs in.",
+    "cmd": "Get-ItemProperty -Path 'IIS:\\Sites\\LabTest' -Name applicationPool",
+    "require": [
+     "get-itemproperty",
+     "labtest"
+    ]
+   },
+   {
+    "say": "Create LabTest2 on port 8082 the appcmd way.",
+    "cmd": "C:\\Windows\\System32\\inetsrv\\appcmd.exe add apppool /name:LabTest2Pool\nC:\\Windows\\System32\\inetsrv\\appcmd.exe add site /name:LabTest2 /physicalPath:C:\\inetpub\\LabTest /bindings:http/*:8082:\nC:\\Windows\\System32\\inetsrv\\appcmd.exe set app \"LabTest2/\" /applicationPool:LabTest2Pool",
+    "require": [
+     "appcmd",
+     "labtest2"
+    ]
+   },
+   {
+    "say": "Run the IIS inventory.",
+    "cmd": "C:\\Lab\\Scripts\\day-12-Get-IISInventory.ps1",
+    "require": [
+     "day-12-get-iisinventory\\.ps1"
+    ],
+    "note": "LabAppPool on LAB-WEB02 is stopped. Day 20 is about that."
+   },
+   {
+    "say": "On your lab VM: open IIS Manager, find LabTest and its binding, and change its pool in Basic Settings.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Write the ticket note for the new site: name, folder, binding, pool and server.",
+    "think": true
+   }
+  ],
+  "13": [
+   {
+    "say": "Which certificate does LabApp's https binding use?",
+    "cmd": "$hash = (Get-WebBinding -Name LabApp -Protocol https).certificateHash\n$hash",
+    "require": [
+     "get-webbinding",
+     "certificatehash"
+    ]
+   },
+   {
+    "say": "When does it expire?",
+    "cmd": "Get-ChildItem -Path Cert:\\LocalMachine\\My |\n    Where-Object Thumbprint -eq $hash |\n    Select-Object -Property Subject, NotAfter, @{ Name = 'DaysLeft'; Expression = { ($_.NotAfter - (Get-Date)).Days } }",
+    "require": [
+     "cert:",
+     "\\$hash"
+    ]
+   },
+   {
+    "say": "What does HTTP.sys say it serves?",
+    "cmd": "netsh http show sslcert hostnameport=lab-web01.lab.local:443",
+    "require": [
+     "netsh",
+     "sslcert"
+    ]
+   },
+   {
+    "say": "Import the renewed certificate, with its password from the vault.",
+    "cmd": "$pw  = Get-Secret -Name LabPfxPassword\n$new = Import-PfxCertificate -FilePath C:\\Lab\\Certs\\lab-web01-2027.pfx -CertStoreLocation Cert:\\LocalMachine\\My -Password $pw\n$new | Select-Object -Property Thumbprint, Subject, NotAfter, HasPrivateKey",
+    "require": [
+     "get-secret",
+     "import-pfxcertificate"
+    ]
+   },
+   {
+    "say": "Bind it to the https binding.",
+    "cmd": "$binding = Get-WebBinding -Name LabApp -Protocol https\n$binding.AddSslCertificate($new.Thumbprint, 'My')",
+    "require": [
+     "addsslcertificate"
+    ]
+   },
+   {
+    "say": "Prove it: netsh and a request over https.",
+    "cmd": "netsh http show sslcert hostnameport=lab-web01.lab.local:443\n(Invoke-WebRequest -Uri https://lab-web01.lab.local/ -UseBasicParsing).StatusCode",
+    "require": [
+     "netsh",
+     "invoke-webrequest"
+    ]
+   },
+   {
+    "say": "Which config files still hold the old thumbprint?",
+    "cmd": "Select-String -Path C:\\inetpub\\LabApp\\*.json, C:\\inetpub\\LabApp\\*.config -Pattern $hash -SimpleMatch |\n    Select-Object -Property Path, LineNumber",
+    "require": [
+     "select-string",
+     "\\$hash"
+    ],
+    "note": "appsettings.json still points at the old certificate. Changing it is its own careful change, with its own ticket."
+   },
+   {
+    "say": "Run the certificate report on both web servers.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-Test-SiteCertificate.ps1",
+    "require": [
+     "day-13-test-sitecertificate\\.ps1"
+    ]
+   },
+   {
+    "say": "On your lab VM: open certlm.msc, find the certificate, and look at All Tasks > Manage Private Keys.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Write the renewal note: old and new thumbprints, expiry, server and site, the netsh proof, the config file to update, and a follow-up for LAB-WEB02.",
+    "think": true
+   }
+  ],
+  "14": [
+   {
+    "say": "What does the reports page return?",
+    "cmd": "try { Invoke-WebRequest -Uri http://lab-web01:8080/reports/ -UseBasicParsing }\ncatch { $_.Exception.Message }",
+    "require": [
+     "invoke-webrequest",
+     "reports"
+    ]
+   },
+   {
+    "say": "Find today's LabApp log.",
+    "cmd": "$log = Get-ChildItem -Path C:\\inetpub\\logs\\LogFiles\\W3SVC2 | Sort-Object -Property LastWriteTime | Select-Object -Last 1\n$log.Name",
+    "require": [
+     "\\$log",
+     "w3svc2"
+    ]
+   },
+   {
+    "say": "Find the failing lines.",
+    "cmd": "Select-String -Path $log.FullName -Pattern ' 500 '",
+    "require": [
+     "select-string",
+     "500"
+    ]
+   },
+   {
+    "say": "Turn the log into objects.",
+    "cmd": "$rows = Get-Content -Path $log.FullName | Where-Object { $_ -notmatch '^#' } |\n    ConvertFrom-Csv -Delimiter ' ' -Header date, time, sip, method, uri, query, port, user, cip, agent, referer, status, substatus, win32, taken",
+    "require": [
+     "convertfrom-csv",
+     "-header"
+    ]
+   },
+   {
+    "say": "Count the errors by status, substatus and page.",
+    "cmd": "$rows | Where-Object status -ne 200 | Group-Object -Property status, substatus, uri | Select-Object -Property Count, Name",
+    "require": [
+     "group-object"
+    ]
+   },
+   {
+    "say": "Does the reports web.config load as XML?",
+    "cmd": "[xml](Get-Content -Path C:\\inetpub\\LabApp\\reports\\web.config -Raw)",
+    "require": [
+     "\\[xml\\]",
+     "web\\.config"
+    ]
+   },
+   {
+    "say": "Compare it with LAB-WEB02's, where the page works.",
+    "cmd": "Compare-Object -ReferenceObject (Get-Content -Path C:\\inetpub\\LabApp\\reports\\web.config) -DifferenceObject (Get-Content -Path \\\\LAB-WEB02\\C$\\inetpub\\LabApp\\reports\\web.config)",
+    "require": [
+     "compare-object"
+    ]
+   },
+   {
+    "say": "Keep a copy of the broken file.",
+    "cmd": "Copy-Item -Path C:\\inetpub\\LabApp\\reports\\web.config -Destination C:\\inetpub\\LabApp\\reports\\web.config.bad",
+    "require": [
+     "copy-item",
+     "web\\.config\\.bad"
+    ]
+   },
+   {
+    "say": "Copy the good file from LAB-WEB02.",
+    "cmd": "Copy-Item -Path \\\\LAB-WEB02\\C$\\inetpub\\LabApp\\reports\\web.config -Destination C:\\inetpub\\LabApp\\reports\\web.config",
+    "require": [
+     "copy-item",
+     "lab-web02"
+    ]
+   },
+   {
+    "say": "Test the XML and the page.",
+    "cmd": "[xml](Get-Content -Path C:\\inetpub\\LabApp\\reports\\web.config -Raw) | Out-Null\n(Invoke-WebRequest -Uri http://lab-web01:8080/reports/ -UseBasicParsing).StatusCode",
+    "require": [
+     "invoke-webrequest"
+    ]
+   },
+   {
+    "say": "Run the error summary.",
+    "cmd": "C:\\Lab\\Scripts\\day-14-Get-IisErrorSummary.ps1",
+    "require": [
+     "day-14-get-iiserrorsummary\\.ps1"
+    ],
+    "note": "No recycle or iisreset was needed: IIS read the fixed web.config on the next request."
+   },
+   {
+    "say": "Write the ticket note: the log lines (as text), the cause, the fix, the proof, and the server.",
+    "think": true
+   }
+  ],
+  "15": [
+   {
+    "say": "Which version and edition is LAB-SQL01?",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT @@VERSION' | Format-List",
+    "require": [
+     "invoke-sqlcmd",
+     "@@version"
+    ]
+   },
+   {
+    "say": "Connect by IP instead of name.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance 192.0.2.30 -Query 'SELECT 1'",
+    "require": [
+     "invoke-sqlcmd",
+     "192\\.0\\.2\\.30"
+    ],
+    "note": "The certificate names lab-sql01.lab.local, not the IP. Connect by name; don't turn the check off."
+   },
+   {
+    "say": "Which databases, and which recovery model?",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT name, state_desc, recovery_model_desc FROM sys.databases'",
+    "require": [
+     "sys\\.databases"
+    ]
+   },
+   {
+    "say": "Free space on the database drives.",
+    "cmd": "$q = @'\nSELECT DISTINCT vs.volume_mount_point AS Drive,\n       CAST(vs.total_bytes / 1073741824.0 AS decimal(10,2)) AS TotalGB,\n       CAST(vs.available_bytes / 1073741824.0 AS decimal(10,2)) AS FreeGB,\n       CAST(vs.available_bytes * 100.0 / vs.total_bytes AS decimal(5,1)) AS PctFree\nFROM sys.master_files AS mf\nCROSS APPLY sys.dm_os_volume_stats(mf.database_id, mf.file_id) AS vs\n'@\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query $q",
+    "require": [
+     "dm_os_volume_stats"
+    ]
+   },
+   {
+    "say": "Who can log in?",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"SELECT name, type_desc, is_disabled FROM sys.server_principals WHERE type IN ('S','U','G')\"",
+    "require": [
+     "server_principals"
+    ]
+   },
+   {
+    "say": "Run the SQL check script.",
+    "cmd": "C:\\Lab\\Scripts\\day-15-Invoke-SqlCheck.ps1",
+    "require": [
+     "day-15-invoke-sqlcheck\\.ps1"
+    ]
+   },
+   {
+    "say": "On your lab VM: run the same checks (version, databases, logins) in SSMS and compare with the PowerShell results.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "16": [
+   {
+    "say": "When was each database last backed up?",
+    "cmd": "$q = @'\nSELECT d.name AS DatabaseName,\n       MAX(CASE WHEN b.type = 'D' THEN b.backup_finish_date END) AS LastFull,\n       MAX(CASE WHEN b.type = 'L' THEN b.backup_finish_date END) AS LastLog,\n       DATEDIFF(hour, MAX(CASE WHEN b.type = 'D' THEN b.backup_finish_date END), GETDATE()) AS HoursSinceFull\nFROM sys.databases AS d\nLEFT JOIN msdb.dbo.backupset AS b ON b.database_name = d.name\nWHERE d.name <> 'tempdb'\nGROUP BY d.name\n'@\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Database msdb -Query $q | Format-Table",
+    "require": [
+     "backupset"
+    ]
+   },
+   {
+    "say": "Did any SQL Agent jobs fail?",
+    "cmd": "$q = @'\nSELECT j.name AS JobName, msdb.dbo.agent_datetime(h.run_date, h.run_time) AS RunTime, 'Failed' AS Status, h.message AS Message\nFROM msdb.dbo.sysjobhistory AS h\nJOIN msdb.dbo.sysjobs AS j ON j.job_id = h.job_id\nWHERE h.run_status = 0 AND h.step_id = 0\n'@\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Database msdb -Query $q | Format-List",
+    "require": [
+     "sysjobhistory"
+    ]
+   },
+   {
+    "say": "What does the error log say?",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC sp_readerrorlog 0, 1, N'Login failed'\" | Format-List",
+    "require": [
+     "sp_readerrorlog"
+    ]
+   },
+   {
+    "say": "Find the newest LabReports backup file.",
+    "cmd": "$file = Invoke-Command -ComputerName LAB-SQL01 -ScriptBlock {\n    Get-ChildItem -Path C:\\Backup -Filter 'LabReports_FULL_*.bak' | Sort-Object -Property LastWriteTime | Select-Object -Last 1\n}\n$file.FullName",
+    "require": [
+     "\\$file",
+     "labreports_full"
+    ]
+   },
+   {
+    "say": "Check it is readable.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"RESTORE VERIFYONLY FROM DISK = N'$($file.FullName)'\" -Verbose",
+    "require": [
+     "verifyonly"
+    ]
+   },
+   {
+    "say": "Restore it under a test name, with its own file names.",
+    "cmd": "$restore = \"RESTORE DATABASE LabReports_RestoreTest FROM DISK = N'$($file.FullName)' WITH MOVE 'LabReports' TO 'D:\\SQLData\\LabReports_RestoreTest.mdf', MOVE 'LabReports_log' TO 'D:\\SQLData\\LabReports_RestoreTest_log.ldf'\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query $restore -Verbose",
+    "require": [
+     "restore database",
+     "move"
+    ]
+   },
+   {
+    "say": "Count the rows in the restored copy.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabReports_RestoreTest -Query 'SELECT COUNT(*) AS Rows FROM dbo.ReportRuns'",
+    "require": [
+     "restoretest",
+     "count"
+    ]
+   },
+   {
+    "say": "Check it for corruption.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'DBCC CHECKDB ([LabReports_RestoreTest]) WITH NO_INFOMSGS' -Verbose",
+    "require": [
+     "checkdb"
+    ]
+   },
+   {
+    "say": "Drop the test copy.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'DROP DATABASE LabReports_RestoreTest'",
+    "require": [
+     "drop database"
+    ]
+   },
+   {
+    "say": "Run the SQL health check.",
+    "cmd": "C:\\Lab\\Scripts\\day-16-Get-SqlHealth.ps1",
+    "require": [
+     "day-16-get-sqlhealth\\.ps1"
+    ]
+   },
+   {
+    "say": "Write the ticket note: the findings with server and database names, the restore test result, and what needs fixing (the job and the missing backups).",
+    "think": true
+   }
+  ],
+  "17": [
+   {
+    "say": "Read the key from the vault and list your open issues.",
+    "cmd": "$key = Get-Secret -Name LabRedmineKey -AsPlainText\n$headers = @{ 'X-Redmine-API-Key' = $key }\n(Invoke-RestMethod -Uri 'http://lab-redmine/issues.json?assigned_to_id=me' -Headers $headers).issues |\n    Select-Object -Property id, subject, @{ Name = 'status'; Expression = { $_.status.name } }",
+    "require": [
+     "get-secret",
+     "invoke-restmethod"
+    ]
+   },
+   {
+    "say": "Call it without the key.",
+    "cmd": "Invoke-RestMethod -Uri 'http://lab-redmine/issues.json'",
+    "require": [
+     "invoke-restmethod",
+     "lab-redmine"
+    ],
+    "note": "401 Unauthorized: Redmine refuses without the key."
+   },
+   {
+    "say": "Add a note to issue #96.",
+    "cmd": "$body = @{ issue = @{ notes = \"Test note from PowerShell on $env:COMPUTERNAME.\" } } | ConvertTo-Json -Depth 4\nInvoke-RestMethod -Uri 'http://lab-redmine/issues/96.json' -Method Put -Headers $headers -Body $body -ContentType 'application/json'",
+    "require": [
+     "-method put",
+     "issues/96"
+    ]
+   },
+   {
+    "say": "Save the service states to a CSV.",
+    "cmd": "Get-Service -Name W3SVC, WAS, LabAgent | Select-Object -Property Name, Status | Export-Csv -Path C:\\Lab\\Notes\\services.csv -NoTypeInformation",
+    "require": [
+     "export-csv",
+     "services\\.csv"
+    ]
+   },
+   {
+    "say": "Upload it and attach it to #96.",
+    "cmd": "$up = Invoke-RestMethod -Uri 'http://lab-redmine/uploads.json?filename=services.csv' -Method Post -Headers $headers -InFile C:\\Lab\\Notes\\services.csv -ContentType 'application/octet-stream'\n$body = @{ issue = @{ notes = 'Service states attached.'; uploads = @(@{ token = $up.upload.token; filename = 'services.csv'; content_type = 'text/csv' }) } } | ConvertTo-Json -Depth 4\nInvoke-RestMethod -Uri 'http://lab-redmine/issues/96.json' -Method Put -Headers $headers -Body $body -ContentType 'application/json'",
+    "require": [
+     "uploads\\.json",
+     "-infile"
+    ]
+   },
+   {
+    "say": "Read the issue back.",
+    "cmd": "$issue = (Invoke-RestMethod -Uri 'http://lab-redmine/issues/96.json?include=journals,attachments' -Headers $headers).issue\n$issue.journals | Select-Object -Property @{ Name = 'by'; Expression = { $_.user.name } }, notes\n$issue.attachments | Select-Object -Property filename, filesize",
+    "require": [
+     "include=journals"
+    ]
+   },
+   {
+    "say": "Post a note and the file with the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-17-Add-TicketNote.ps1 -IssueId 96 -Note 'day-17-Add-TicketNote.ps1: LAB-WEB01 services checked.' -AttachPath C:\\Lab\\Notes\\services.csv",
+    "require": [
+     "day-17-add-ticketnote\\.ps1",
+     "-issueid"
+    ]
+   },
+   {
+    "say": "Search Redmine for disk.",
+    "cmd": "(Invoke-RestMethod -Uri 'http://lab-redmine/search.json?q=disk' -Headers $headers).results | Select-Object -Property id, title",
+    "require": [
+     "search\\.json"
+    ]
+   },
+   {
+    "say": "Open the example script: where does the key come from, and could it leak into the ticket?",
+    "think": true
+   }
+  ],
+  "18": [
+   {
+    "say": "Read the alert.",
+    "cmd": "Get-Content -Path C:\\Lab\\Alerts\\LAB-WEB02-disk.txt",
+    "require": [
+     "get-content",
+     "lab-web02-disk"
+    ]
+   },
+   {
+    "say": "On your lab SolarWinds: acknowledge the alert with a note \"Working it, ticket to follow\", and look at the node's volume history.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Search past tickets first.",
+    "cmd": "$headers = @{ 'X-Redmine-API-Key' = (Get-Secret -Name LabRedmineKey -AsPlainText) }\n(Invoke-RestMethod -Uri 'http://lab-redmine/search.json?q=disk' -Headers $headers).results | Select-Object -Property id, title",
+    "require": [
+     "search\\.json"
+    ]
+   },
+   {
+    "say": "Read what ticket #91 found and fixed.",
+    "cmd": "(Invoke-RestMethod -Uri 'http://lab-redmine/issues/91.json?include=journals' -Headers $headers).issue.journals.notes",
+    "require": [
+     "issues/91"
+    ]
+   },
+   {
+    "say": "Open a ticket with the alert text.",
+    "cmd": "$body = @{ issue = @{ project_id = 'lab'; subject = 'LAB-WEB02: C: over 90% (SolarWinds volume alert)'; description = (Get-Content -Path C:\\Lab\\Alerts\\LAB-WEB02-disk.txt -Raw) } } | ConvertTo-Json -Depth 4\n$new = Invoke-RestMethod -Uri 'http://lab-redmine/issues.json' -Method Post -Headers $headers -Body $body -ContentType 'application/json'\n$ticket = $new.issue.id\n$ticket",
+    "require": [
+     "-method post",
+     "issues\\.json"
+    ]
+   },
+   {
+    "say": "How full is it, and is it the IIS logs?",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB02 -ScriptBlock {\n    $d = Get-PSDrive -Name C\n    \"C: is $([math]::Round($d.Used / ($d.Used + $d.Free) * 100))% used, $([math]::Round($d.Free / 1GB, 1)) GB free\"\n    Get-ChildItem -Path C:\\inetpub\\logs\\LogFiles -Recurse -File |\n        Measure-Object -Property Length -Sum |\n        Select-Object -Property Count, @{ Name = 'GB'; Expression = { [math]::Round($_.Sum / 1GB, 1) } }\n}",
+    "require": [
+     "lab-web02",
+     "get-psdrive"
+    ]
+   },
+   {
+    "say": "Run the before check.",
+    "cmd": "C:\\Lab\\Scripts\\day-18-Get-DiskAlertCheck.ps1",
+    "require": [
+     "day-18-get-diskalertcheck\\.ps1"
+    ]
+   },
+   {
+    "say": "Preview removing logs older than 30 days.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB02 -ScriptBlock {\n    Get-ChildItem -Path C:\\inetpub\\logs\\LogFiles -Recurse -File | Where-Object LastWriteTime -lt (Get-Date).AddDays(-30) | Remove-Item -WhatIf\n}",
+    "require": [
+     "remove-item",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Remove them.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB02 -ScriptBlock {\n    Get-ChildItem -Path C:\\inetpub\\logs\\LogFiles -Recurse -File | Where-Object LastWriteTime -lt (Get-Date).AddDays(-30) | Remove-Item\n}",
+    "require": [
+     "remove-item",
+     "adddays\\(-30\\)"
+    ]
+   },
+   {
+    "say": "Run the after check.",
+    "cmd": "C:\\Lab\\Scripts\\day-18-Get-DiskAlertCheck.ps1",
+    "require": [
+     "day-18-get-diskalertcheck\\.ps1"
+    ],
+    "note": "Under 90%: the alert can clear on the next poll."
+   },
+   {
+    "say": "Close the ticket with cause, fix and prevention.",
+    "cmd": "$note = 'Cause: IIS logs on LAB-WEB02 not cleaned up (the cleanup task is missing again). Fix: removed logs older than 30 days (preview first); C: from 93% to 86% used. Prevention: recreate the cleanup task on LAB-WEB02 and add it to the server build checklist. Checked LAB-WEB01 too.'\n$body = @{ issue = @{ notes = $note; status_id = 5 } } | ConvertTo-Json -Depth 4\nInvoke-RestMethod -Uri \"http://lab-redmine/issues/$ticket.json\" -Method Put -Headers $headers -Body $body -ContentType 'application/json'",
+    "require": [
+     "status_id",
+     "-method put"
+    ]
+   },
+   {
+    "say": "On your lab SolarWinds: check the alert cleared after the next poll, and note the time in the ticket.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "19": [
+   {
+    "say": "Required services by role, on each server.",
+    "cmd": "$roles = @{ 'LAB-WEB01' = 'Web'; 'LAB-WEB02' = 'Web'; 'LAB-SQL01' = 'SQL' }\n$needed = @{ 'Web' = 'WinRM', 'LabAgent', 'W3SVC', 'WAS'; 'SQL' = 'WinRM', 'LabAgent', 'MSSQLSERVER', 'SQLSERVERAGENT' }\nforeach ($server in $roles.Keys | Sort-Object) {\n    Get-Service -ComputerName $server -Name $needed[$roles[$server]] |\n        Select-Object -Property MachineName, Name, Status\n}",
+    "require": [
+     "\\$roles",
+     "get-service"
+    ]
+   },
+   {
+    "say": "C: free space on each server.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01 -ScriptBlock {\n    $d = Get-PSDrive -Name C\n    [pscustomobject]@{ Server = $env:COMPUTERNAME; PctFree = [math]::Round($d.Free / ($d.Used + $d.Free) * 100) }\n} | Select-Object -Property Server, PctFree",
+    "require": [
+     "get-psdrive",
+     "pctfree"
+    ]
+   },
+   {
+    "say": "App pools on the web servers.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02 -ScriptBlock { Get-IISAppPool } |\n    Select-Object -Property PSComputerName, Name, State",
+    "require": [
+     "get-iisapppool"
+    ]
+   },
+   {
+    "say": "Run the whole health check.",
+    "cmd": "C:\\Lab\\Scripts\\day-19-Invoke-HealthCheck.ps1 | Format-Table -AutoSize",
+    "require": [
+     "day-19-invoke-healthcheck\\.ps1"
+    ]
+   },
+   {
+    "say": "For each FAIL, name the lesson that fixes it: LabAgent (Day 8), disk (Day 18), backup (Day 16), app pool (Day 20).",
+    "think": true
+   },
+   {
+    "say": "Fix the LabAgent on LAB-WEB01.",
+    "cmd": "Copy-Item -Path C:\\ProgramData\\LabAgent\\agent.config.bak -Destination C:\\ProgramData\\LabAgent\\agent.config\nStart-Service -Name LabAgent",
+    "require": [
+     "agent\\.config\\.bak",
+     "start-service"
+    ]
+   },
+   {
+    "say": "Run it again and post the results to #96.",
+    "cmd": "C:\\Lab\\Scripts\\day-19-Invoke-HealthCheck.ps1 -TicketId 96",
+    "require": [
+     "day-19-invoke-healthcheck\\.ps1",
+     "-ticketid 96"
+    ],
+    "note": "The LabAgent row is PASS now. The summary and the CSV are on issue #96."
+   },
+   {
+    "say": "Read #96 back.",
+    "cmd": "$headers = @{ 'X-Redmine-API-Key' = (Get-Secret -Name LabRedmineKey -AsPlainText) }\n(Invoke-RestMethod -Uri 'http://lab-redmine/issues/96.json?include=journals,attachments' -Headers $headers).issue.journals | Select-Object -Last 1 -ExpandProperty notes",
+    "require": [
+     "issues/96"
+    ]
+   },
+   {
+    "say": "On your lab VM: add a role or a check of your own (for example the Day 10 baseline settings) and run it again.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "20": [
+   {
+    "say": "Read the alert, search past tickets, and check the app pool on both web servers.",
+    "cmd": "Get-Content -Path C:\\Lab\\Alerts\\LAB-WEB02-LabApp.txt\n$headers = @{ 'X-Redmine-API-Key' = (Get-Secret -Name LabRedmineKey -AsPlainText) }\n(Invoke-RestMethod -Uri 'http://lab-redmine/search.json?q=LabApp 503' -Headers $headers).results | Select-Object -Property id, title\nInvoke-Command -ComputerName LAB-WEB01, LAB-WEB02 -ScriptBlock { Get-IISAppPool -Name LabAppPool } |\n    Select-Object -Property PSComputerName, Name, State",
+    "require": [
+     "lab-web02-labapp",
+     "search\\.json"
+    ]
+   },
+   {
+    "say": "On your lab SolarWinds: acknowledge the alert with \"Working it, ticket to follow\".",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Read the closed ticket the search found.",
+    "cmd": "(Invoke-RestMethod -Uri 'http://lab-redmine/issues/88.json?include=journals' -Headers $headers).issue.journals.notes",
+    "require": [
+     "issues/88"
+    ]
+   },
+   {
+    "say": "Open the ticket with a searchable title and a per-server checklist.",
+    "cmd": "$description = \"Alert: LabApp HTTP monitor down on LAB-WEB02 (503), LAB-WEB01 up.`r`nChecklist:`r`n[ ] LAB-WEB01`r`n[ ] LAB-WEB02\"\n$body = @{ issue = @{ project_id = 'lab'; subject = 'LAB-WEB02: LabApp 503, LabAppPool disabled (SolarWinds HTTP monitor)'; description = $description } } | ConvertTo-Json -Depth 4\n$ticket = (Invoke-RestMethod -Uri 'http://lab-redmine/issues.json' -Method Post -Headers $headers -Body $body -ContentType 'application/json').issue.id\n$ticket",
+    "require": [
+     "-method post",
+     "checklist"
+    ]
+   },
+   {
+    "say": "What do the logs on LAB-WEB02 say?",
+    "cmd": "Get-WinEvent -ComputerName LAB-WEB02 -FilterHashtable @{ LogName = 'System'; ProviderName = 'Microsoft-Windows-WAS' } -MaxEvents 3 |\n    Format-List -Property TimeCreated, Id, Message\nGet-WinEvent -ComputerName LAB-WEB02 -FilterHashtable @{ LogName = 'Application'; ProviderName = 'LabApp' } |\n    Format-List -Property TimeCreated, Id, Message",
+    "require": [
+     "get-winevent",
+     "lab-web02"
+    ]
+   },
+   {
+    "say": "Try the quick fix: start the pool, request the site, check the pool again.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB02 { Start-WebAppPool -Name LabAppPool }\ntry { (Invoke-WebRequest -Uri http://lab-web02:8080/ -UseBasicParsing).StatusCode } catch { $_.Exception.Message }\nInvoke-Command -ComputerName LAB-WEB02 { (Get-WebAppPoolState -Name LabAppPool).Value }",
+    "require": [
+     "start-webapppool",
+     "invoke-webrequest"
+    ],
+    "note": "Still 503, and the pool is stopped again: the cause is still there."
+   },
+   {
+    "say": "Find the difference between the two servers.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02 { (Get-Content C:\\inetpub\\LabApp\\appsettings.json -Raw | ConvertFrom-Json).Database.Name }",
+    "require": [
+     "appsettings\\.json"
+    ]
+   },
+   {
+    "say": "Run the reference script to check both servers.",
+    "cmd": "C:\\Lab\\Scripts\\day-20-Repair-LabAppConfig.ps1",
+    "require": [
+     "day-20-repair-labappconfig\\.ps1"
+    ]
+   },
+   {
+    "say": "Preview the fix.",
+    "cmd": "C:\\Lab\\Scripts\\day-20-Repair-LabAppConfig.ps1 -Fix -WhatIf",
+    "require": [
+     "day-20-repair-labappconfig\\.ps1",
+     "-fix",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Make the fix.",
+    "cmd": "C:\\Lab\\Scripts\\day-20-Repair-LabAppConfig.ps1 -Fix",
+    "require": [
+     "day-20-repair-labappconfig\\.ps1",
+     "-fix"
+    ],
+    "note": "Both servers: database LabApp, pool Started, HTTP 200."
+   },
+   {
+    "say": "Post the result and attach the script you ran.",
+    "cmd": "C:\\Lab\\Scripts\\day-17-Add-TicketNote.ps1 -IssueId $ticket -Note 'Ran day-20-Repair-LabAppConfig.ps1 -Fix: LAB-WEB01 LabApp 200 (no change needed), LAB-WEB02 Database.Name corrected, LabAppPool started, 200.' -AttachPath C:\\Lab\\Scripts\\day-20-Repair-LabAppConfig.ps1",
+    "require": [
+     "day-17-add-ticketnote\\.ps1",
+     "-attachpath"
+    ]
+   },
+   {
+    "say": "On your lab SolarWinds: confirm the alert cleared and note the time.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Close the ticket with the cause and effect.",
+    "cmd": "$note = 'Cause: the deploy job wrote a mistyped database name (LabAp) into appsettings.json on LAB-WEB02. Effect: LabApp could not open its database, IIS disabled LabAppPool, 503 for users sent to LAB-WEB02. Fix: corrected Database.Name on LAB-WEB02 (backup kept), started LabAppPool; LAB-WEB01 checked, no change. Verified 200 on both. Prevention: compare appsettings.json on every web server after each deployment (day-20 script without -Fix), as #88 recommended.'\n$body = @{ issue = @{ notes = $note; status_id = 5 } } | ConvertTo-Json -Depth 4\nInvoke-RestMethod -Uri \"http://lab-redmine/issues/$ticket.json\" -Method Put -Headers $headers -Body $body -ContentType 'application/json'",
+    "require": [
+     "status_id",
+     "cause"
+    ]
+   },
+   {
+    "say": "Read it back as the next person.",
+    "cmd": "(Invoke-RestMethod -Uri \"http://lab-redmine/issues/$($ticket).json?include=journals,attachments\" -Headers $headers).issue | Format-List -Property subject, @{ Name = 'status'; Expression = { $_.status.name } }, @{ Name = 'notes'; Expression = { $_.journals.Count } }, @{ Name = 'files'; Expression = { $_.attachments.filename } }",
+    "require": [
+     "include=journals"
+    ]
+   },
+   {
+    "say": "Could someone find this ticket by searching \"LabApp 503\" next time? Is anything missing?",
+    "think": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "day": 1,
+   "q": "Which way of doing a job fits \"the same action on many servers by exact name, with results collected\"?",
+   "o": [
+    "Click",
+    "Command",
+    "At scale",
+    "Ticket"
+   ],
+   "a": 2,
+   "why": "At scale means one script across an exact list of servers, with a result per server."
+  },
+  {
+   "day": 2,
+   "q": "What four things belong in every change note?",
+   "o": [
+    "Who, why, cost and risk",
+    "What was done, where (exact server), when, and the result",
+    "The ticket number only",
+    "A screenshot and a title"
+   ],
+   "a": 1,
+   "why": "Those four let anyone see exactly what happened on which server."
+  },
+  {
+   "day": 3,
+   "q": "A request says \"patch the web servers\". What do you do first?",
+   "o": [
+    "Patch every server with WEB in its name",
+    "Turn it into a list of exact names from a reliable source and confirm it with the requester",
+    "Ask for a screenshot",
+    "Close the ticket"
+   ],
+   "a": 1,
+   "why": "A group name can't be checked off. An exact list can, one server at a time."
+  },
+  {
+   "day": 4,
+   "q": "Why paste an error as text even when you attach a screenshot?",
+   "o": [
+    "Screenshots are too big",
+    "Text can be searched and copied by the next person with the same error",
+    "Redmine can't show pictures",
+    "It's required by law"
+   ],
+   "a": 1,
+   "why": "People search for the exact words or code of an error."
+  },
+  {
+   "day": 7,
+   "q": "Why report \"NOT REACHED\" instead of skipping a server?",
+   "o": [
+    "It looks better",
+    "A server that didn't answer hasn't been checked or changed, and skipping it is how servers get missed",
+    "Skipping is slower",
+    "The report needs a fixed number of rows"
+   ],
+   "a": 1,
+   "why": "Every server on the list gets a row, so a gap is visible."
+  },
+  {
+   "day": 8,
+   "q": "Why use `Get-WinEvent -FilterHashtable` instead of piping to `Where-Object`?",
+   "o": [
+    "It shows more columns",
+    "The server filters the log first, which is much faster",
+    "It includes deleted events",
+    "Where-Object can't read events"
+   ],
+   "a": 1,
+   "why": "Filtering at the source means far less data crosses the network."
+  },
+  {
+   "day": 9,
+   "q": "Why isn't an installed update enough on its own?",
+   "o": [
+    "It might be the wrong update",
+    "Many updates only take effect after a restart",
+    "Updates expire",
+    "It needs a ticket first"
+   ],
+   "a": 1,
+   "why": "Until the restart, the server isn't protected by the update."
+  },
+  {
+   "day": 13,
+   "q": "What does SNI let you do in IIS?",
+   "o": [
+    "Use HTTP/3",
+    "Run several https sites on port 443, each with its own certificate chosen by host name",
+    "Skip certificates",
+    "Bind to every IP address"
+   ],
+   "a": 1,
+   "why": "Server Name Indication picks the certificate by the host name the browser asks for."
+  },
+  {
+   "day": 14,
+   "q": "What does an IIS 503 usually mean?",
+   "o": [
+    "A missing page",
+    "The app pool is stopped, often disabled after repeated failures",
+    "The certificate expired",
+    "The site is in maintenance mode"
+   ],
+   "a": 1,
+   "why": "Check the pool's state and the System log for events 5002 and 5011."
+  },
+  {
+   "day": 16,
+   "q": "Why doesn't `RESTORE VERIFYONLY` prove a backup is good?",
+   "o": [
+    "It's too slow",
+    "It checks the file is readable, not that a restore works or the data is sound",
+    "It only works on full backups",
+    "It deletes the backup"
+   ],
+   "a": 1,
+   "why": "Only a real restore and a check of the restored copy prove the backup."
+  }
+ ]
+}

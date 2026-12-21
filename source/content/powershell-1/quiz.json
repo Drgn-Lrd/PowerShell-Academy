@@ -1,0 +1,125 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "day": 1,
+   "q": "What does a PowerShell command hand back that the Command Prompt doesn't?",
+   "o": [
+    "Plain text, like the Command Prompt",
+    "Objects with properties you can sort and filter",
+    "Only error messages",
+    "A file on disk"
+   ],
+   "a": 1,
+   "why": "PowerShell commands return objects, so you can ask for a property like `Status` by name instead of cutting text apart."
+  },
+  {
+   "day": 4,
+   "q": "Which `Get-Help` parameter is usually the fastest way to learn a new command?",
+   "o": [
+    "`-Full`",
+    "`-Online`",
+    "`-Examples`",
+    "`-Detailed`"
+   ],
+   "a": 2,
+   "why": "`-Examples` shows working examples straight away, which is the quickest way in."
+  },
+  {
+   "day": 5,
+   "q": "What's the difference between `-WhatIf` and `-Confirm`?",
+   "o": [
+    "They do the same thing",
+    "`-WhatIf` describes the change and does nothing; `-Confirm` asks before each change",
+    "`-WhatIf` asks before each change; `-Confirm` describes it",
+    "`-Confirm` undoes the change afterwards"
+   ],
+   "a": 1,
+   "why": "`-WhatIf` only reports what would happen. `-Confirm` asks, and makes the change if you say yes."
+  },
+  {
+   "day": 7,
+   "q": "What does `Get-Member` show?",
+   "o": [
+    "The values of every property",
+    "The type, and the names and kinds of the properties and methods",
+    "Only the methods",
+    "The help for the command"
+   ],
+   "a": 1,
+   "why": "It shows the type and every property and method name, but not their values."
+  },
+  {
+   "day": 8,
+   "q": "What does `Select-Object -ExpandProperty Name` give you that `-Property Name` doesn't?",
+   "o": [
+    "The bare values themselves",
+    "A table with a Name column",
+    "The property sorted",
+    "Nothing different"
+   ],
+   "a": 0,
+   "why": "`-ExpandProperty` hands back the bare value instead of an object that holds it."
+  },
+  {
+   "day": 9,
+   "q": "What does \"filter left\" mean?",
+   "o": [
+    "Put Where-Object at the end",
+    "Filter as early as possible, ideally in the first command's own parameters",
+    "Sort before filtering",
+    "Filter only on the left-hand server"
+   ],
+   "a": 1,
+   "why": "Filtering early means less data is collected and passed along, which is much faster, above all across a network."
+  },
+  {
+   "day": 10,
+   "q": "Why does `Format-Table` have to come last in a pipeline?",
+   "o": [
+    "It's slow",
+    "It turns objects into formatting instructions, so later commands get formatting junk",
+    "It sorts the output",
+    "It only works on one object"
+   ],
+   "a": 1,
+   "why": "After `Format-Table` there are no real objects left, so `Export-Csv` or `Where-Object` after it get nonsense."
+  },
+  {
+   "day": 13,
+   "q": "What does `\"Status: $svc.Status\"` print?",
+   "o": [
+    "The service's status",
+    "The service object, then the text `.Status`",
+    "An error",
+    "Nothing"
+   ],
+   "a": 1,
+   "why": "Only `$svc` is filled in. Use `\"Status: $($svc.Status)\"` to fill in the property."
+  },
+  {
+   "day": 17,
+   "q": "Is execution policy a security boundary?",
+   "o": [
+    "Yes, it stops all attackers",
+    "No: it prevents accidents but is easy to bypass",
+    "Only when set to Restricted",
+    "Only on servers"
+   ],
+   "a": 1,
+   "why": "Execution policy stops accidental runs. Real protection comes from application control and code signing."
+  },
+  {
+   "day": 19,
+   "q": "A local variable doesn't work inside an `Invoke-Command` script block. How do you fix it?",
+   "o": [
+    "Make it global",
+    "Use `$using:variableName`",
+    "Put it in quotes",
+    "Run the block twice"
+   ],
+   "a": 1,
+   "why": "The block runs on the other machine, where your variable doesn't exist. `$using:` sends its value along."
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+# What build.py needs. Exact versions, so GitHub builds the same pages as a build on any other machine.
+Markdown==3.11.4
+pymdown-extensions==14.0
+Pygments==2.21.0

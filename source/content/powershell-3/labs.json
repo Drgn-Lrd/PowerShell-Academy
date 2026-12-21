@@ -1,0 +1,1509 @@
+{
+ "user": "Test",
+ "start": "C:\\Users\\Test",
+ "files": {},
+ "labs": {
+  "1": [
+   {
+    "say": "Make the sample config file.",
+    "cmd": "Set-Content -Path C:\\Lab\\app.config -Value 'Server=LAB-SQL01', 'LogLevel=Debug', 'Timeout=30'",
+    "require": [
+     "set-content",
+     "app\\.config"
+    ]
+   },
+   {
+    "say": "Define Set-ConfigValue from Try it.",
+    "cmd": "function Set-ConfigValue {\n    [CmdletBinding(SupportsShouldProcess)]\n    param(\n        [Parameter(Mandatory)][string]$Path,\n        [Parameter(Mandatory)][string]$Name,\n        [Parameter(Mandatory)][string]$Value\n    )\n    if (-not (Test-Path -Path $Path)) { throw \"Pre-flight: $Path doesn't exist.\" }\n    $lines   = Get-Content -Path $Path\n    $current = ($lines | Where-Object { $_ -like \"$Name=*\" }) -replace \"^$Name=\", ''\n    if ($current -eq $Value) { \"$Name is already $Value. Nothing to do.\"; return }\n    if ($PSCmdlet.ShouldProcess($Path, \"Set $Name from '$current' to '$Value'\")) {\n        Copy-Item -Path $Path -Destination \"$Path.bak\"\n        $lines -replace \"^$Name=.*\", \"$Name=$Value\" | Set-Content -Path $Path\n        \"Changed $Name from '$current' to '$Value'. Backup: $Path.bak\"\n    }\n}",
+    "require": [
+     "function set-configvalue",
+     "supportsshouldprocess",
+     "test-path"
+    ]
+   },
+   {
+    "say": "Preview changing LogLevel to Info.",
+    "cmd": "Set-ConfigValue -Path C:\\Lab\\app.config -Name LogLevel -Value Info -WhatIf",
+    "require": [
+     "set-configvalue",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Now change it for real.",
+    "cmd": "Set-ConfigValue -Path C:\\Lab\\app.config -Name LogLevel -Value Info",
+    "require": [
+     "set-configvalue",
+     "loglevel",
+     "info"
+    ]
+   },
+   {
+    "say": "Run exactly the same command again.",
+    "cmd": "Set-ConfigValue -Path C:\\Lab\\app.config -Name LogLevel -Value Info",
+    "require": [
+     "set-configvalue",
+     "loglevel",
+     "info"
+    ],
+    "note": "Nothing to do: that's idempotent."
+   },
+   {
+    "say": "Trigger the pre-flight check with a missing file.",
+    "cmd": "Set-ConfigValue -Path C:\\Lab\\missing.config -Name LogLevel -Value Info",
+    "require": [
+     "set-configvalue",
+     "missing"
+    ]
+   },
+   {
+    "say": "Dot-source the example script. It builds a plan and previews it, and $plan and both functions stay afterwards.",
+    "cmd": ". C:\\Lab\\Scripts\\day-01-ConfigPlan.ps1"
+   },
+   {
+    "say": "Apply the plan for real.",
+    "cmd": "$plan | Invoke-ConfigPlan -Verbose",
+    "require": [
+     "\\$plan",
+     "invoke-configplan"
+    ]
+   },
+   {
+    "say": "Build the plan again. Every file that exists should now say NoChange.",
+    "cmd": "Get-ConfigPlan -Path C:\\Lab\\web1.config, C:\\Lab\\web2.config, C:\\Lab\\web3.config -Name LogLevel -Value Info",
+    "require": [
+     "get-configplan",
+     "web1",
+     "loglevel"
+    ]
+   },
+   {
+    "say": "On paper: list every pre-flight check, the plan rows and the rollback for your Month 2 config-change script.",
+    "think": true
+   }
+  ],
+  "2": [
+   {
+    "say": "Define Get-LabCert from Try it.",
+    "cmd": "function Get-LabCert {\n    [CmdletBinding(DefaultParameterSetName = 'ByThumbprint')]\n    param(\n        [Parameter(Mandatory, ParameterSetName = 'ByThumbprint')]\n        [ValidatePattern('^[0-9A-F]{40}$')]\n        [string]$Thumbprint,\n\n        [Parameter(Mandatory, ParameterSetName = 'BySubject')]\n        [string]$Subject\n    )\n    Write-Verbose \"Parameter set: $($PSCmdlet.ParameterSetName)\"\n    $all = Get-ChildItem -Path Cert:\\LocalMachine\\My\n    if ($PSCmdlet.ParameterSetName -eq 'BySubject') {\n        $all | Where-Object Subject -like \"*$Subject*\"\n    } else {\n        $all | Where-Object Thumbprint -eq $Thumbprint\n    }\n}",
+    "require": [
+     "function get-labcert",
+     "parametersetname",
+     "validatepattern"
+    ]
+   },
+   {
+    "say": "Find a certificate by subject, with -Verbose.",
+    "cmd": "Get-LabCert -Subject lab-web01 -Verbose",
+    "require": [
+     "get-labcert",
+     "-subject"
+    ]
+   },
+   {
+    "say": "Find one by thumbprint.",
+    "cmd": "Get-LabCert -Thumbprint 1A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D",
+    "require": [
+     "get-labcert",
+     "-thumbprint"
+    ]
+   },
+   {
+    "say": "Give a thumbprint that's too short.",
+    "cmd": "Get-LabCert -Thumbprint 1A2B",
+    "require": [
+     "get-labcert",
+     "1a2b$"
+    ]
+   },
+   {
+    "say": "Give both a subject and a thumbprint.",
+    "cmd": "Get-LabCert -Subject lab -Thumbprint 1A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D",
+    "require": [
+     "-subject",
+     "-thumbprint"
+    ],
+    "note": "Two sets at once: PowerShell refuses before the function runs."
+   },
+   {
+    "say": "Show its help. How many SYNTAX lines?",
+    "cmd": "Get-Help Get-LabCert",
+    "require": [
+     "get-help get-labcert"
+    ]
+   },
+   {
+    "say": "Dot-source the example script, so its Get-LabCert (the one that takes pipeline input) replaces yours.",
+    "cmd": ". C:\\Lab\\Scripts\\day-02-Get-LabCert.ps1"
+   },
+   {
+    "say": "Pipe an object with a Server property into it.",
+    "cmd": "[pscustomobject]@{ Server = 'LAB-WEB02' } | Get-LabCert -Subject lab",
+    "require": [
+     "server",
+     "get-labcert"
+    ]
+   },
+   {
+    "say": "On your lab VM: add the Register-ArgumentCompleter block to your profile and Tab through server names.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "3": [
+   {
+    "say": "Define Get-Cutoff from Try it.",
+    "cmd": "function Get-Cutoff {\n    [CmdletBinding()]\n    param([int]$Days = 30)\n    $cutoff = (Get-Date).AddDays(-$Days)\n    Write-Debug \"Days is $Days, so the cutoff is $cutoff\"\n    $cutoff\n}",
+    "require": [
+     "function get-cutoff",
+     "write-debug"
+    ]
+   },
+   {
+    "say": "Run it with -Debug.",
+    "cmd": "Get-Cutoff -Debug",
+    "require": [
+     "get-cutoff",
+     "-debug"
+    ]
+   },
+   {
+    "say": "Turn debug messages on for the whole session.",
+    "cmd": "$DebugPreference = 'Continue'",
+    "require": [
+     "debugpreference",
+     "continue"
+    ]
+   },
+   {
+    "say": "Run it without -Debug.",
+    "cmd": "Get-Cutoff"
+   },
+   {
+    "say": "Turn them back off.",
+    "cmd": "$DebugPreference = 'SilentlyContinue'",
+    "require": [
+     "debugpreference",
+     "silentlycontinue"
+    ]
+   },
+   {
+    "say": "Run the example script with -Debug and read the cutoff.",
+    "cmd": "C:\\Lab\\Scripts\\day-03-Debug-Me.ps1 -Debug",
+    "require": [
+     "day-03-debug-me\\.ps1",
+     "-debug"
+    ],
+    "note": "The cutoff is a month in the future, so every file counts as old."
+   },
+   {
+    "say": "On your lab VM: open day-03-Debug-Me.ps1 in the ISE, set a breakpoint (F9) on the foreach line, press F5, and check $cutoff at the [DBG] prompt.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "On your lab VM: find and fix the three planted bugs in day-03-Three-Bugs.ps1 using only the debugger.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "4": [
+   {
+    "say": "Define Test-ServiceRunning from Try it.",
+    "cmd": "function Test-ServiceRunning {\n    param([Parameter(Mandatory)][string[]]$Name)\n    foreach ($n in $Name) {\n        $svc = Get-Service -Name $n -ErrorAction SilentlyContinue\n        $actual = if ($svc) { $svc.Status } else { 'Not found' }\n        $result = if ($actual -eq 'Running') { 'Pass' } else { 'Fail' }\n        [pscustomobject]@{ Service = $n; Wanted = 'Running'; Actual = $actual; Result = $result }\n    }\n}",
+    "require": [
+     "function test-servicerunning",
+     "pass",
+     "fail"
+    ]
+   },
+   {
+    "say": "Test four services, one that doesn't exist.",
+    "cmd": "Test-ServiceRunning -Name Spooler, W32Time, wuauserv, NoSuchService",
+    "require": [
+     "test-servicerunning",
+     "nosuchservice"
+    ]
+   },
+   {
+    "say": "Take a \"before\" snapshot of every service.",
+    "cmd": "$before = Get-Service | Select-Object -Property Name, Status",
+    "require": [
+     "\\$before",
+     "get-service",
+     "select-object"
+    ]
+   },
+   {
+    "say": "Stop Spooler and start wuauserv.",
+    "cmd": "Stop-Service -Name Spooler; Start-Service -Name wuauserv",
+    "require": [
+     "stop-service",
+     "spooler",
+     "start-service",
+     "wuauserv"
+    ]
+   },
+   {
+    "say": "Take the \"after\" snapshot.",
+    "cmd": "$after = Get-Service | Select-Object -Property Name, Status",
+    "require": [
+     "\\$after",
+     "get-service",
+     "select-object"
+    ]
+   },
+   {
+    "say": "Compare them.",
+    "cmd": "Compare-Object -ReferenceObject $before -DifferenceObject $after -Property Name, Status",
+    "require": [
+     "compare-object",
+     "\\$before",
+     "\\$after"
+    ]
+   },
+   {
+    "say": "Dot-source the example script, so $results stays for the next step.",
+    "cmd": ". C:\\Lab\\Scripts\\day-04-Test-ServerBaseline.ps1",
+    "note": "LAB-FAKE99 is reported as Not checked, not left out."
+   },
+   {
+    "say": "Save the results for the ticket.",
+    "cmd": "$results | Export-Csv -Path C:\\Lab\\Reports\\baseline.csv -NoTypeInformation",
+    "require": [
+     "\\$results",
+     "export-csv",
+     "baseline"
+    ]
+   }
+  ],
+  "5": [
+   {
+    "say": "Find your code signing certificate.",
+    "cmd": "$cert = Get-ChildItem -Path Cert:\\CurrentUser\\My -CodeSigningCert",
+    "require": [
+     "\\$cert",
+     "currentuser",
+     "codesigningcert"
+    ]
+   },
+   {
+    "say": "Check the signature on Where-AmI.ps1 before signing.",
+    "cmd": "Get-AuthenticodeSignature -FilePath C:\\Lab\\Scripts\\Where-AmI.ps1",
+    "require": [
+     "get-authenticodesignature",
+     "where-ami"
+    ]
+   },
+   {
+    "say": "Sign it.",
+    "cmd": "Set-AuthenticodeSignature -FilePath C:\\Lab\\Scripts\\Where-AmI.ps1 -Certificate $cert",
+    "require": [
+     "set-authenticodesignature",
+     "where-ami",
+     "\\$cert"
+    ]
+   },
+   {
+    "say": "Look at the end of the file.",
+    "cmd": "Get-Content -Path C:\\Lab\\Scripts\\Where-AmI.ps1",
+    "accept": [
+     "Get-Content C:\\Lab\\Scripts\\Where-AmI.ps1"
+    ]
+   },
+   {
+    "say": "Change one character in it.",
+    "cmd": "(Get-Content -Path C:\\Lab\\Scripts\\Where-AmI.ps1) -replace 'Machine', 'Machinf' | Set-Content -Path C:\\Lab\\Scripts\\Where-AmI.ps1",
+    "require": [
+     "get-content",
+     "-replace",
+     "set-content",
+     "where-ami"
+    ]
+   },
+   {
+    "say": "Check the status now.",
+    "cmd": "(Get-AuthenticodeSignature -FilePath C:\\Lab\\Scripts\\Where-AmI.ps1).Status",
+    "require": [
+     "get-authenticodesignature",
+     "status"
+    ]
+   },
+   {
+    "say": "Sign it again and check: is it back to Valid?",
+    "cmd": "(Set-AuthenticodeSignature -FilePath C:\\Lab\\Scripts\\Where-AmI.ps1 -Certificate $cert).Status",
+    "require": [
+     "set-authenticodesignature",
+     "where-ami"
+    ]
+   },
+   {
+    "say": "Run the signing script as a preview.",
+    "cmd": "C:\\Lab\\Scripts\\day-05-Sign-Scripts.ps1 -WhatIf -Verbose",
+    "require": [
+     "day-05-sign-scripts\\.ps1",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Now sign for real.",
+    "cmd": "C:\\Lab\\Scripts\\day-05-Sign-Scripts.ps1",
+    "require": [
+     "day-05-sign-scripts\\.ps1"
+    ]
+   },
+   {
+    "say": "Run it once more, with -Verbose. What does it do the second time?",
+    "cmd": "C:\\Lab\\Scripts\\day-05-Sign-Scripts.ps1 -Verbose",
+    "require": [
+     "day-05-sign-scripts\\.ps1",
+     "-verbose"
+    ],
+    "note": "Nothing: every file is already signed and unchanged, so it skips them. Safe to run again."
+   }
+  ],
+  "6": [
+   {
+    "say": "Check whether script block logging is turned on.",
+    "cmd": "Test-Path -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging'",
+    "require": [
+     "test-path",
+     "scriptblocklogging"
+    ]
+   },
+   {
+    "say": "Turn it on the way Group Policy would: create the key.",
+    "cmd": "New-Item -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging' -Force",
+    "require": [
+     "new-item",
+     "scriptblocklogging"
+    ]
+   },
+   {
+    "say": "Set EnableScriptBlockLogging to 1.",
+    "cmd": "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging' -Name EnableScriptBlockLogging -Value 1",
+    "require": [
+     "set-itemproperty",
+     "enablescriptblocklogging",
+     "1"
+    ]
+   },
+   {
+    "say": "Run something, so there is something to record.",
+    "cmd": "Get-Service -Name W3SVC",
+    "require": [
+     "get-service"
+    ]
+   },
+   {
+    "say": "Read the last three script block events.",
+    "cmd": "Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-PowerShell/Operational'; Id = 4104 } -MaxEvents 3",
+    "require": [
+     "get-winevent",
+     "4104"
+    ]
+   },
+   {
+    "say": "Now only the warnings. Who ran it, and what did it try to download?",
+    "cmd": "Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-PowerShell/Operational'; Id = 4104; Level = 3 } | Format-List -Property TimeCreated, UserId, Message",
+    "require": [
+     "get-winevent",
+     "level\\s*=\\s*3"
+    ]
+   },
+   {
+    "say": "Run IEX on something harmless. The practice console won't run it, but it still records it.",
+    "cmd": "IEX 'Get-Date'",
+    "require": [
+     "iex"
+    ]
+   },
+   {
+    "say": "Read the warnings again: why was it flagged?",
+    "cmd": "Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-PowerShell/Operational'; Id = 4104; Level = 3 } -MaxEvents 2 | Format-List -Property TimeCreated, Message",
+    "require": [
+     "get-winevent",
+     "level"
+    ],
+    "note": "IEX is one of the words attackers use, so PowerShell logs it as a warning whatever it runs."
+   },
+   {
+    "say": "Run the example script for the last 72 hours.",
+    "cmd": "C:\\Lab\\Scripts\\day-06-Get-PowerShellActivity.ps1 -Hours 72",
+    "require": [
+     "day-06-get-powershellactivity\\.ps1"
+    ]
+   },
+   {
+    "say": "On your lab VM: check HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell for all three logging keys, run your Month 2 module, and find its commands in Event Viewer.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "7": [
+   {
+    "say": "Load LabTools and list its functions.",
+    "cmd": "Import-Module LabTools; Get-Command -Module LabTools",
+    "require": [
+     "import-module",
+     "labtools"
+    ]
+   },
+   {
+    "say": "Read a file with it in FullLanguage.",
+    "cmd": "Get-LabFileText -Path C:\\Lab\\Config\\appsettings.json",
+    "require": [
+     "get-labfiletext"
+    ]
+   },
+   {
+    "say": "Switch to Constrained Language Mode.",
+    "cmd": "$ExecutionContext.SessionState.LanguageMode = 'ConstrainedLanguage'",
+    "require": [
+     "languagemode",
+     "constrainedlanguage"
+    ]
+   },
+   {
+    "say": "Check the mode.",
+    "cmd": "$ExecutionContext.SessionState.LanguageMode",
+    "require": [
+     "languagemode"
+    ]
+   },
+   {
+    "say": "Try Get-LabFileText again.",
+    "cmd": "Get-LabFileText -Path C:\\Lab\\Config\\appsettings.json",
+    "require": [
+     "get-labfiletext"
+    ],
+    "note": "A .NET method call on a non-core type: blocked."
+   },
+   {
+    "say": "Try Send-LabAlert.",
+    "cmd": "Send-LabAlert -Message 'Test alert'",
+    "require": [
+     "send-labalert"
+    ],
+    "note": "New-Object for a .NET type: blocked."
+   },
+   {
+    "say": "Get-LabCertStatus only uses cmdlets. Does it work?",
+    "cmd": "Get-LabCertStatus",
+    "require": [
+     "get-labcertstatus"
+    ]
+   },
+   {
+    "say": "Read why: look at the module.",
+    "cmd": "Get-Content -Path 'C:\\Program Files\\WindowsPowerShell\\Modules\\LabTools\\LabTools.psm1'",
+    "require": [
+     "get-content",
+     "labtools\\.psm1"
+    ]
+   },
+   {
+    "say": "Try to switch back to FullLanguage.",
+    "cmd": "$ExecutionContext.SessionState.LanguageMode = 'FullLanguage'",
+    "require": [
+     "languagemode",
+     "fulllanguage"
+    ],
+    "note": "No way back from inside the session. Press Reset Lab, or open a new window on a real server."
+   },
+   {
+    "say": "Run the example scan on the LabTools folder.",
+    "cmd": "C:\\Lab\\Scripts\\day-07-Find-ClmProblem.ps1 -Path 'C:\\Program Files\\WindowsPowerShell\\Modules\\LabTools'",
+    "require": [
+     "day-07-find-clmproblem\\.ps1",
+     "labtools"
+    ]
+   },
+   {
+    "say": "Write a CLM-safe Get-LabFileText with Get-Content -Raw, and run it.",
+    "cmd": "function Get-LabFileText { param([Parameter(Mandatory)][string]$Path) Get-Content -Path $Path -Raw }; Get-LabFileText -Path C:\\Lab\\Config\\appsettings.json",
+    "require": [
+     "function get-labfiletext",
+     "get-content",
+     "-raw"
+    ]
+   },
+   {
+    "say": "On your lab VM: run your Month 2 module in a CLM window and fix what fails.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "8": [
+   {
+    "say": "Make the role capability file.",
+    "cmd": "New-PSRoleCapabilityFile -Path 'C:\\Program Files\\WindowsPowerShell\\Modules\\LabTools\\RoleCapabilities\\WebOperator.psrc' -VisibleCmdlets 'Get-Service', @{ Name = 'Restart-Service'; Parameters = @{ Name = 'Name'; ValidateSet = 'W3SVC', 'WAS' } } -VisibleFunctions 'Get-LabCertStatus', 'Restart-LabSite'",
+    "require": [
+     "new-psrolecapabilityfile",
+     "rolecapabilities",
+     "validateset"
+    ]
+   },
+   {
+    "say": "Look at it.",
+    "cmd": "Get-Content -Path 'C:\\Program Files\\WindowsPowerShell\\Modules\\LabTools\\RoleCapabilities\\WebOperator.psrc'",
+    "require": [
+     "get-content",
+     "weboperator\\.psrc"
+    ]
+   },
+   {
+    "say": "Make the session configuration file.",
+    "cmd": "New-PSSessionConfigurationFile -Path C:\\Lab\\JEA\\WebOps.pssc -SessionType RestrictedRemoteServer -RunAsVirtualAccount -TranscriptDirectory C:\\Lab\\Transcripts -RoleDefinitions @{ 'LAB\\Web Operators' = @{ RoleCapabilities = 'WebOperator' } }",
+    "require": [
+     "new-pssessionconfigurationfile",
+     "restrictedremoteserver",
+     "roledefinitions"
+    ]
+   },
+   {
+    "say": "Test it.",
+    "cmd": "Test-PSSessionConfigurationFile -Path C:\\Lab\\JEA\\WebOps.pssc",
+    "require": [
+     "test-pssessionconfigurationfile"
+    ]
+   },
+   {
+    "say": "Register it as the WebOps endpoint.",
+    "cmd": "Register-PSSessionConfiguration -Name WebOps -Path C:\\Lab\\JEA\\WebOps.pssc",
+    "require": [
+     "register-pssessionconfiguration",
+     "webops"
+    ]
+   },
+   {
+    "say": "Connect and see what a Web Operator can run.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01 -ConfigurationName WebOps -ScriptBlock { Get-Command }",
+    "require": [
+     "invoke-command",
+     "configurationname webops",
+     "get-command"
+    ]
+   },
+   {
+    "say": "Restart W3SVC through the endpoint.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01 -ConfigurationName WebOps -ScriptBlock { Restart-Service -Name W3SVC -PassThru }",
+    "require": [
+     "configurationname webops",
+     "restart-service",
+     "w3svc"
+    ]
+   },
+   {
+    "say": "Now try WinRM.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01 -ConfigurationName WebOps -ScriptBlock { Restart-Service -Name WinRM }",
+    "require": [
+     "configurationname webops",
+     "restart-service",
+     "winrm"
+    ],
+    "note": "ValidateSet in the role allows only W3SVC and WAS."
+   },
+   {
+    "say": "Try to delete a file.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01 -ConfigurationName WebOps -ScriptBlock { Remove-Item -Path C:\\Lab\\Config\\appsettings.json }",
+    "require": [
+     "configurationname webops",
+     "remove-item"
+    ],
+    "note": "Commands outside the role don't exist in the session at all."
+   },
+   {
+    "say": "Use the function the role allows.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01 -ConfigurationName WebOps -ScriptBlock { Restart-LabSite }",
+    "require": [
+     "configurationname webops",
+     "restart-labsite"
+    ]
+   },
+   {
+    "say": "Try LAB-WEB02.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB02 -ConfigurationName WebOps -ScriptBlock { Get-Service -Name W3SVC }",
+    "require": [
+     "lab-web02",
+     "webops"
+    ],
+    "note": "The endpoint is registered per server, and only LAB-WEB01 has it."
+   },
+   {
+    "say": "Unregister it.",
+    "cmd": "Unregister-PSSessionConfiguration -Name WebOps",
+    "require": [
+     "unregister-pssessionconfiguration",
+     "webops"
+    ]
+   },
+   {
+    "say": "Rebuild it with the example script, as a preview first.",
+    "cmd": "C:\\Lab\\Scripts\\day-08-New-WebOpsEndpoint.ps1 -WhatIf",
+    "require": [
+     "day-08-new-webopsendpoint\\.ps1",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Now for real.",
+    "cmd": "C:\\Lab\\Scripts\\day-08-New-WebOpsEndpoint.ps1",
+    "require": [
+     "day-08-new-webopsendpoint\\.ps1"
+    ]
+   },
+   {
+    "say": "On your lab VM: build a JEA endpoint for your own module and connect with a non-admin test account. Find the session transcript afterwards.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "9": [
+   {
+    "say": "Search scripts and transcripts for a password.",
+    "cmd": "Select-String -Path C:\\Lab\\Scripts\\*.ps1, C:\\Lab\\Transcripts\\*.txt -Pattern 'passw'",
+    "require": [
+     "select-string",
+     "passw"
+    ]
+   },
+   {
+    "say": "Read the script that has it.",
+    "cmd": "Get-Content -Path C:\\Lab\\Scripts\\Send-NightlyReport.ps1",
+    "require": [
+     "get-content",
+     "send-nightlyreport"
+    ]
+   },
+   {
+    "say": "Run the example scan on both folders.",
+    "cmd": "C:\\Lab\\Scripts\\day-09-Find-LeakedSecret.ps1 -Path C:\\Lab\\Scripts, C:\\Lab\\Transcripts",
+    "require": [
+     "day-09-find-leakedsecret\\.ps1"
+    ]
+   },
+   {
+    "say": "List what's in the vault (names only, never values).",
+    "cmd": "Get-SecretInfo",
+    "require": [
+     "get-secretinfo"
+    ]
+   },
+   {
+    "say": "Get the service account credential from the vault.",
+    "cmd": "$cred = Get-Secret -Name LabSvc",
+    "require": [
+     "\\$cred",
+     "get-secret",
+     "labsvc"
+    ]
+   },
+   {
+    "say": "Check which account it is.",
+    "cmd": "$cred.UserName",
+    "require": [
+     "\\$cred\\.username"
+    ]
+   },
+   {
+    "say": "Write the fixed script: credential from the vault, account name only in the log.",
+    "cmd": "@'\n# Sends the nightly report to the share. Runs as a scheduled task on LAB-WEB01.\n$server = 'LAB-SQL01'\n$cred = Get-Secret -Name LabSvc\nWrite-Verbose \"Connecting to $server as $($cred.UserName)\"\nInvoke-Command -ComputerName $server -Credential $cred -ScriptBlock { Get-ChildItem -Path D:\\Reports }\n'@ | Set-Content -Path C:\\Lab\\Scripts\\Send-NightlyReport.ps1",
+    "require": [
+     "get-secret",
+     "set-content",
+     "send-nightlyreport"
+    ]
+   },
+   {
+    "say": "Scan again. What's left?",
+    "cmd": "C:\\Lab\\Scripts\\day-09-Find-LeakedSecret.ps1 -Path C:\\Lab\\Scripts, C:\\Lab\\Transcripts",
+    "require": [
+     "day-09-find-leakedsecret\\.ps1"
+    ],
+    "note": "The transcript still holds the old password. Only changing the password fixes that leak."
+   },
+   {
+    "say": "Run the fixed script.",
+    "cmd": "C:\\Lab\\Scripts\\Send-NightlyReport.ps1",
+    "require": [
+     "send-nightlyreport"
+    ]
+   },
+   {
+    "say": "Write down the four steps from \"When a secret has leaked\" as they apply to the svc-report password, in order.",
+    "think": true
+   }
+  ],
+  "10": [
+   {
+    "say": "Take a log line apart with named captures.",
+    "cmd": "'2026-12-18 08:12:44 ERROR Request from 192.0.2.34 /api/orders 500 Error code E1043' -match '(?<level>ERROR|WARN) Request from (?<ip>[\\d.]+) (?<url>\\S+) (?<status>\\d{3}).+code (?<code>E\\d+)'",
+    "require": [
+     "-match",
+     "\\(\\?<"
+    ]
+   },
+   {
+    "say": "Look at what came back.",
+    "cmd": "$Matches",
+    "require": [
+     "\\$matches"
+    ]
+   },
+   {
+    "say": "Greedy: what does .+ grab?",
+    "cmd": "if ('<add key=\"Port\" value=\"443\" />' -match 'key=\"(.+)\"') { $Matches[1] }",
+    "require": [
+     "-match",
+     "\\.\\+"
+    ]
+   },
+   {
+    "say": "Lazy: .+? instead.",
+    "cmd": "if ('<add key=\"Port\" value=\"443\" />' -match 'key=\"(.+?)\"') { $Matches[1] }",
+    "require": [
+     "-match",
+     "\\.\\+\\?"
+    ]
+   },
+   {
+    "say": "Pull out just the value with a lookbehind.",
+    "cmd": "if ('<add key=\"Port\" value=\"443\" />' -match '(?<=value=\")[^\"]+') { $Matches[0] }",
+    "require": [
+     "-match",
+     "\\(\\?<="
+    ]
+   },
+   {
+    "say": "Change only the server name with a lookbehind and -replace.",
+    "cmd": "'Server=LAB-SQL01;Port=1433' -replace '(?<=Server=)[^;]+', 'LAB-SQL02'",
+    "require": [
+     "-replace",
+     "\\(\\?<="
+    ]
+   },
+   {
+    "say": "See why validation needs anchors.",
+    "cmd": "'LAB-WEB01; Remove-Item C:\\' -match 'LAB-WEB\\d+'",
+    "require": [
+     "-match",
+     "remove-item"
+    ]
+   },
+   {
+    "say": "And with anchors.",
+    "cmd": "'LAB-WEB01; Remove-Item C:\\' -match '^LAB-WEB\\d{2}$'",
+    "require": [
+     "-match",
+     "\\^lab-web"
+    ]
+   },
+   {
+    "say": "Run the example script with -Verbose.",
+    "cmd": "C:\\Lab\\Scripts\\day-10-Read-AppLog.ps1 -Path C:\\Lab\\WebLogs\\app-1218.log -Verbose",
+    "require": [
+     "day-10-read-applog\\.ps1",
+     "-verbose"
+    ]
+   },
+   {
+    "say": "Count every error code in the log with [regex]::Matches.",
+    "cmd": "[regex]::Matches((Get-Content -Path C:\\Lab\\WebLogs\\app-1218.log -Raw), 'E\\d{4}') | Group-Object -Property Value -NoElement",
+    "require": [
+     "\\[regex\\]::matches",
+     "group-object"
+    ]
+   },
+   {
+    "say": "Rewrite $line.StartsWith('ERROR'), $line.Split(' ')[3] and $name.Replace('.lab.local', '') with regex, then the other way round for the three regex lines in the lesson. Which version of each is clearer?",
+    "think": true
+   }
+  ],
+  "11": [
+   {
+    "say": "Count status 500 lines in each IIS log.",
+    "cmd": "Select-String -Path C:\\Lab\\WebLogs\\iis\\*.log -Pattern ' 500 \\d+ \\d+ \\d+$' | Group-Object -Property Filename -NoElement",
+    "require": [
+     "select-string",
+     "iis",
+     "group-object"
+    ]
+   },
+   {
+    "say": "What happened just before the timeout?",
+    "cmd": "Select-String -Path C:\\Lab\\WebLogs\\app-1218.log -Pattern 'E3007' -Context 2, 0",
+    "require": [
+     "select-string",
+     "-context"
+    ]
+   },
+   {
+    "say": "Every error code on every line.",
+    "cmd": "Select-String -Path C:\\Lab\\WebLogs\\*.log -Pattern 'E\\d{4}' -AllMatches | ForEach-Object { $_.Matches.Value } | Group-Object -NoElement",
+    "require": [
+     "select-string",
+     "-allmatches"
+    ]
+   },
+   {
+    "say": "Run the IIS error report with -Verbose.",
+    "cmd": "C:\\Lab\\Scripts\\day-11-Get-IisErrorReport.ps1 -Path C:\\Lab\\WebLogs\\iis -Top 5 -Verbose",
+    "require": [
+     "day-11-get-iiserrorreport\\.ps1"
+    ]
+   },
+   {
+    "say": "Write the same report with string splitting and ConvertFrom-Csv.",
+    "cmd": "$rows = foreach ($file in Get-ChildItem -Path C:\\Lab\\WebLogs\\iis -Filter *.log) {\n    $lines = Get-Content -Path $file.FullName\n    $fields = (($lines | Where-Object { $_ -like '#Fields:*' }) -replace '^#Fields:\\s*', '') -split ' '\n    $lines | Where-Object { -not $_.StartsWith('#') } | ConvertFrom-Csv -Delimiter ' ' -Header $fields\n}\n$rows | Where-Object { [int]$_.'sc-status' -ge 500 } | Group-Object -Property 'cs-uri-stem' -NoElement | Sort-Object -Property Count -Descending",
+    "require": [
+     "convertfrom-csv",
+     "-header",
+     "group-object"
+    ]
+   },
+   {
+    "say": "Preview a LogLevel change in web1.config and compare.",
+    "cmd": "$before = Get-Content -Path C:\\Lab\\Config\\web1.config; $after = $before -replace '(<add key=\"LogLevel\" value=\")[^\"]*(\")', '${1}Info$2'; Compare-Object -ReferenceObject $before -DifferenceObject $after",
+    "require": [
+     "-replace",
+     "compare-object"
+    ]
+   },
+   {
+    "say": "Exactly one line changed, so save it.",
+    "cmd": "$after | Set-Content -Path C:\\Lab\\Config\\web1.config",
+    "require": [
+     "\\$after",
+     "set-content",
+     "web1"
+    ]
+   },
+   {
+    "say": "Change the connection string's server, not the SqlServer setting.",
+    "cmd": "(Get-Content -Path C:\\Lab\\Config\\web1.config) -replace '(?<=Server=)[^;]+', 'LAB-SQL02' | Select-String -Pattern 'SQL0'",
+    "require": [
+     "-replace",
+     "server="
+    ]
+   }
+  ],
+  "12": [
+   {
+    "say": "Find the class that holds installed updates.",
+    "cmd": "Get-CimClass -ClassName Win32_Quick*",
+    "require": [
+     "get-cimclass"
+    ]
+   },
+   {
+    "say": "What methods does Win32_Service have?",
+    "cmd": "(Get-CimClass -ClassName Win32_Service).CimClassMethods",
+    "require": [
+     "get-cimclass",
+     "win32_service",
+     "cimclassmethods"
+    ]
+   },
+   {
+    "say": "Open CIM sessions to three servers by name.",
+    "cmd": "$sessions = New-CimSession -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01",
+    "require": [
+     "\\$sessions",
+     "new-cimsession"
+    ]
+   },
+   {
+    "say": "Which server booted most recently?",
+    "cmd": "Get-CimInstance -CimSession $sessions -ClassName Win32_OperatingSystem | Select-Object -Property PSComputerName, LastBootUpTime",
+    "require": [
+     "get-ciminstance",
+     "-cimsession",
+     "win32_operatingsystem"
+    ]
+   },
+   {
+    "say": "Which disk is under 15% free?",
+    "cmd": "Get-CimInstance -CimSession $sessions -ClassName Win32_LogicalDisk -Filter 'DriveType = 3' | Select-Object -Property PSComputerName, DeviceID, @{ Name = 'FreePct'; Expression = { [math]::Round($_.FreeSpace / $_.Size * 100, 1) } }",
+    "require": [
+     "win32_logicaldisk",
+     "-filter"
+    ]
+   },
+   {
+    "say": "Which services run as a svc- account? Filter on the servers with WQL.",
+    "cmd": "Get-CimInstance -CimSession $sessions -Query \"SELECT Name, StartName FROM Win32_Service WHERE StartName LIKE '%svc-%'\"",
+    "require": [
+     "-query",
+     "startname",
+     "like"
+    ]
+   },
+   {
+    "say": "Run the inventory, including a server that doesn't exist.",
+    "cmd": "C:\\Lab\\Scripts\\day-12-Get-ServerInventory.ps1 -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01, LAB-FAKE99",
+    "require": [
+     "day-12-get-serverinventory\\.ps1",
+     "lab-fake99"
+    ]
+   },
+   {
+    "say": "Clean up the sessions.",
+    "cmd": "Get-CimSession | Remove-CimSession",
+    "require": [
+     "remove-cimsession"
+    ]
+   },
+   {
+    "say": "On your lab VM: stop and start the Print Spooler through Invoke-CimMethod, and check ReturnValue each time.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "13": [
+   {
+    "say": "Time collecting 5,000 items with +=.",
+    "cmd": "(Measure-Command { $a = @(); foreach ($i in 1..5000) { $a += $i } }).TotalMilliseconds",
+    "require": [
+     "measure-command",
+     "\\+="
+    ]
+   },
+   {
+    "say": "Now let foreach collect them.",
+    "cmd": "(Measure-Command { $a = foreach ($i in 1..5000) { $i } }).TotalMilliseconds",
+    "require": [
+     "measure-command",
+     "=\\s*foreach"
+    ]
+   },
+   {
+    "say": "One server at a time, three calls.",
+    "cmd": "(Measure-Command { foreach ($s in 'LAB-WEB01', 'LAB-WEB02', 'LAB-SQL01') { Invoke-Command -ComputerName $s -ScriptBlock { Get-Service -Name WinRM } } }).TotalMilliseconds",
+    "require": [
+     "measure-command",
+     "invoke-command"
+    ]
+   },
+   {
+    "say": "All three in one call.",
+    "cmd": "(Measure-Command { Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01 -ScriptBlock { Get-Service -Name WinRM } }).TotalMilliseconds",
+    "require": [
+     "measure-command",
+     "invoke-command"
+    ]
+   },
+   {
+    "say": "Default ping versus one ping.",
+    "cmd": "(Measure-Command { Test-Connection -ComputerName LAB-WEB01 -Quiet }).TotalMilliseconds; (Measure-Command { Test-Connection -ComputerName LAB-WEB01 -Count 1 -Quiet }).TotalMilliseconds",
+    "require": [
+     "test-connection",
+     "-count 1"
+    ]
+   },
+   {
+    "say": "Read the slow script.",
+    "cmd": "Get-Content -Path C:\\Lab\\Scripts\\Get-SlowReport.ps1",
+    "require": [
+     "get-content",
+     "get-slowreport"
+    ]
+   },
+   {
+    "say": "Time it.",
+    "cmd": "(Measure-Command { C:\\Lab\\Scripts\\Get-SlowReport.ps1 }).TotalSeconds",
+    "require": [
+     "measure-command",
+     "get-slowreport"
+    ]
+   },
+   {
+    "say": "Time the fast version.",
+    "cmd": "(Measure-Command { C:\\Lab\\Scripts\\day-13-Get-FastReport.ps1 }).TotalSeconds",
+    "require": [
+     "measure-command",
+     "day-13-get-fastreport"
+    ]
+   },
+   {
+    "say": "Do both give the same report?",
+    "cmd": "C:\\Lab\\Scripts\\day-13-Get-FastReport.ps1",
+    "require": [
+     "day-13-get-fastreport"
+    ]
+   },
+   {
+    "say": "On your lab VM: time one of your own scheduled scripts and fix its slowest part.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "14": [
+   {
+    "say": "Three servers in one parallel Invoke-Command, sorted.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01 -ScriptBlock { Get-Service -Name WinRM } | Sort-Object -Property PSComputerName",
+    "require": [
+     "invoke-command",
+     "sort-object"
+    ]
+   },
+   {
+    "say": "Collect errors too, with a server that doesn't exist.",
+    "cmd": "$ok = Invoke-Command -ComputerName LAB-WEB01, LAB-FAKE99 -ScriptBlock { $env:COMPUTERNAME } -ErrorAction SilentlyContinue -ErrorVariable failed",
+    "require": [
+     "-errorvariable"
+    ]
+   },
+   {
+    "say": "What's in $failed?",
+    "cmd": "$failed | ForEach-Object { \"$($_.TargetObject): $($_.Exception.Message)\" }",
+    "require": [
+     "\\$failed"
+    ]
+   },
+   {
+    "say": "Start a ping job for each server.",
+    "cmd": "$jobs = foreach ($s in 'LAB-WEB01', 'LAB-WEB02', 'LAB-SQL01') { Start-Job -Name \"Ping-$s\" -ScriptBlock { param($name) Test-Connection -ComputerName $name -Count 1 -Quiet } -ArgumentList $s }",
+    "require": [
+     "start-job",
+     "-argumentlist"
+    ]
+   },
+   {
+    "say": "Look at them straight away.",
+    "cmd": "Get-Job",
+    "require": [
+     "get-job"
+    ]
+   },
+   {
+    "say": "Wait for them and collect the results.",
+    "cmd": "$jobs | Wait-Job | Receive-Job",
+    "require": [
+     "wait-job",
+     "receive-job"
+    ]
+   },
+   {
+    "say": "Receive again: anything left?",
+    "cmd": "$jobs | Receive-Job",
+    "require": [
+     "receive-job"
+    ],
+    "note": "Results come out once unless you use -Keep."
+   },
+   {
+    "say": "Clean up.",
+    "cmd": "Get-Job | Remove-Job",
+    "require": [
+     "remove-job"
+    ]
+   },
+   {
+    "say": "Run the throttled check, two jobs at a time.",
+    "cmd": "C:\\Lab\\Scripts\\day-14-Invoke-ParallelCheck.ps1 -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01, LAB-FAKE99 -Throttle 2 -Verbose",
+    "require": [
+     "day-14-invoke-parallelcheck\\.ps1",
+     "-throttle"
+    ]
+   },
+   {
+    "say": "On your lab VM: time a check against your lab servers one at a time, with jobs and with Invoke-Command.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "15": [
+   {
+    "say": "Define the function the window will call.",
+    "cmd": "function Invoke-SiteRestart {\n    [CmdletBinding(SupportsShouldProcess)]\n    param([Parameter(Mandatory)][ValidateSet('LAB-WEB01', 'LAB-WEB02')][string[]]$ComputerName)\n    foreach ($name in $ComputerName) {\n        if ($PSCmdlet.ShouldProcess($name, 'Restart LabAppPool')) {\n            Invoke-Command -ComputerName $name -ScriptBlock { Restart-WebAppPool -Name LabAppPool }\n            [pscustomobject]@{ Server = $name; Result = 'Restarted' }\n        } else {\n            [pscustomobject]@{ Server = $name; Result = 'Preview only' }\n        }\n    }\n}",
+    "require": [
+     "function invoke-siterestart",
+     "supportsshouldprocess",
+     "validateset"
+    ]
+   },
+   {
+    "say": "Preview, as the window does with Preview ticked.",
+    "cmd": "Invoke-SiteRestart -ComputerName LAB-WEB01, LAB-WEB02 -WhatIf",
+    "require": [
+     "invoke-siterestart",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Try the typo the window is there to prevent.",
+    "cmd": "Invoke-SiteRestart -ComputerName LAB-WEB2",
+    "require": [
+     "invoke-siterestart",
+     "lab-web2\\b"
+    ]
+   },
+   {
+    "say": "Try to open a window here.",
+    "cmd": "Add-Type -AssemblyName System.Windows.Forms; $form = New-Object System.Windows.Forms.Form",
+    "require": [
+     "add-type",
+     "windows\\.forms"
+    ],
+    "note": "The practice console can't open windows. The rest of this lab is on your lab VM."
+   },
+   {
+    "say": "On your lab VM: run the example script, press Run with Preview ticked, then unticked, and press No in the confirmation.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "On your lab VM: try Out-GridView -PassThru with the same server list. Which would your coworkers find easier?",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Pick one of your own scripts that coworkers ask you to run: which values would they pick from a list, and what should the preview show?",
+    "think": true
+   }
+  ],
+  "16": [
+   {
+    "say": "What type is Get-Date?",
+    "cmd": "(Get-Date).GetType().FullName",
+    "require": [
+     "gettype"
+    ]
+   },
+   {
+    "say": "Round a number with a static method.",
+    "cmd": "[math]::Round(7.4567, 2)",
+    "require": [
+     "\\[math\\]::round"
+    ]
+   },
+   {
+    "say": "Parse a date in a fixed format.",
+    "cmd": "[datetime]::ParseExact('18/12/2026 08:12', 'dd/MM/yyyy HH:mm', $null)",
+    "require": [
+     "parseexact"
+    ]
+   },
+   {
+    "say": "Take a URL apart with a cast.",
+    "cmd": "[uri]'https://lab-sql01.lab.local:1433/' | Select-Object -Property Host, Port",
+    "require": [
+     "\\[uri\\]"
+    ]
+   },
+   {
+    "say": "Check an IP address.",
+    "cmd": "[System.Net.IPAddress]::Parse('10.10.20.300')",
+    "require": [
+     "ipaddress",
+     "::parse"
+    ]
+   },
+   {
+    "say": "On your lab VM: create the CertState enum and SiteCertCheck class from the lesson, and test them with dates 12 and 60 days away.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "On your lab VM: run the example script against your lab web server and a name that doesn't exist, then compare its thumbprint with Cert:\\LocalMachine\\My.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "17": [
+   {
+    "say": "Define Invoke-WithRetry.",
+    "cmd": "function Invoke-WithRetry {\n    param([Parameter(Mandatory)][scriptblock]$ScriptBlock, [int]$MaxAttempts = 3, [int]$DelaySeconds = 2)\n    for ($attempt = 1; $attempt -le $MaxAttempts; $attempt++) {\n        try { return (& $ScriptBlock) }\n        catch {\n            Write-Warning \"Attempt $attempt of $MaxAttempts failed: $($_.Exception.Message)\"\n            if ($attempt -eq $MaxAttempts) { throw }\n            Start-Sleep -Seconds ($DelaySeconds * $attempt)\n        }\n    }\n}",
+    "require": [
+     "function invoke-withretry",
+     "maxattempts",
+     "throw"
+    ]
+   },
+   {
+    "say": "Make something that fails twice, then works.",
+    "cmd": "$global:tries = 0; $flaky = { $global:tries++; if ($global:tries -lt 3) { throw \"Timed out (try $global:tries)\" }; \"Worked on try $global:tries\" }",
+    "require": [
+     "\\$flaky",
+     "throw"
+    ]
+   },
+   {
+    "say": "Retry it.",
+    "cmd": "Invoke-WithRetry -ScriptBlock $flaky",
+    "require": [
+     "invoke-withretry",
+     "\\$flaky"
+    ]
+   },
+   {
+    "say": "Now make it never work, and retry.",
+    "cmd": "$global:tries = -10; Invoke-WithRetry -ScriptBlock $flaky",
+    "require": [
+     "invoke-withretry"
+    ],
+    "note": "The limit stops it, and the real error comes through."
+   },
+   {
+    "say": "Register the LabTools event source.",
+    "cmd": "New-EventLog -LogName Application -Source LabTools",
+    "require": [
+     "new-eventlog",
+     "labtools"
+    ]
+   },
+   {
+    "say": "Change the port safely.",
+    "cmd": "C:\\Lab\\Scripts\\day-17-Set-AppSettingSafely.ps1 -Name Port -Value 8443 -IgnoreWindow -Confirm:$false",
+    "require": [
+     "day-17-set-appsettingsafely\\.ps1",
+     "8443"
+    ]
+   },
+   {
+    "say": "Which events were written?",
+    "cmd": "Get-EventLog -LogName Application -Source LabTools -Newest 3",
+    "require": [
+     "get-eventlog",
+     "labtools"
+    ]
+   },
+   {
+    "say": "Break it on purpose with a port that can't exist.",
+    "cmd": "C:\\Lab\\Scripts\\day-17-Set-AppSettingSafely.ps1 -Name Port -Value 99999 -IgnoreWindow -Confirm:$false",
+    "require": [
+     "day-17-set-appsettingsafely\\.ps1",
+     "99999"
+    ]
+   },
+   {
+    "say": "Did it roll back? Check the file.",
+    "cmd": "(Get-Content -Path C:\\Lab\\Config\\appsettings.json -Raw | ConvertFrom-Json).Port",
+    "require": [
+     "appsettings",
+     "port"
+    ]
+   },
+   {
+    "say": "Put it back to 443, and let it ask you first.",
+    "cmd": "C:\\Lab\\Scripts\\day-17-Set-AppSettingSafely.ps1 -Name Port -Value 443 -IgnoreWindow",
+    "require": [
+     "day-17-set-appsettingsafely\\.ps1",
+     "443"
+    ]
+   },
+   {
+    "say": "On your lab VM: add the window check, backup, verification and rollback to your Month 2 config-change script, and break it on purpose.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "18": [
+   {
+    "say": "List the functions in LabTools.",
+    "cmd": "Get-Command -Module LabTools",
+    "require": [
+     "get-command",
+     "labtools"
+    ]
+   },
+   {
+    "say": "What does its help say?",
+    "cmd": "Get-Help Get-LabCertStatus",
+    "require": [
+     "get-help",
+     "get-labcertstatus"
+    ]
+   },
+   {
+    "say": "Add an about_ topic.",
+    "cmd": "New-Item -Path 'C:\\Program Files\\WindowsPowerShell\\Modules\\LabTools\\en-US' -ItemType Directory -Force | Out-Null\n@'\nTOPIC\n    about_LabTools\n\nSHORT DESCRIPTION\n    Helpers for the LabApp web servers: certificate checks, restarts, reports.\n'@ | Set-Content -Path 'C:\\Program Files\\WindowsPowerShell\\Modules\\LabTools\\en-US\\about_LabTools.help.txt'",
+    "require": [
+     "about_labtools\\.help\\.txt",
+     "set-content"
+    ]
+   },
+   {
+    "say": "Read it.",
+    "cmd": "Get-Help about_LabTools",
+    "require": [
+     "get-help",
+     "about_labtools"
+    ]
+   },
+   {
+    "say": "Check help coverage for the module.",
+    "cmd": "C:\\Lab\\Scripts\\day-18-Test-HelpCoverage.ps1 -Path 'C:\\Program Files\\WindowsPowerShell\\Modules\\LabTools\\LabTools.psm1'",
+    "require": [
+     "day-18-test-helpcoverage\\.ps1",
+     "labtools\\.psm1"
+    ]
+   },
+   {
+    "say": "Add full comment-based help to Get-LabCertStatus and Restart-LabSite (on your lab VM in the ISE is easiest), then run the coverage check again until both are Complete.",
+    "think": true
+   }
+  ],
+  "19": [
+   {
+    "say": "Run the automatic review on LabTools.",
+    "cmd": "C:\\Lab\\Scripts\\day-19-Invoke-ToolReview.ps1 -Path 'C:\\Program Files\\WindowsPowerShell\\Modules\\LabTools'",
+    "require": [
+     "day-19-invoke-toolreview\\.ps1",
+     "labtools"
+    ]
+   },
+   {
+    "say": "Create a manifest at version 1.0.0.",
+    "cmd": "New-ModuleManifest -Path 'C:\\Program Files\\WindowsPowerShell\\Modules\\LabTools\\LabTools.psd1' -RootModule LabTools.psm1 -ModuleVersion 1.0.0 -Author Test -Description 'Helpers for the LabApp web servers' -FunctionsToExport 'Get-LabCertStatus', 'Get-LabFileText', 'New-LabReportName', 'Send-LabAlert', 'Restart-LabSite'",
+    "require": [
+     "new-modulemanifest",
+     "1\\.0\\.0",
+     "description"
+    ]
+   },
+   {
+    "say": "Register the file share as a repository.",
+    "cmd": "Register-PSRepository -Name LabRepo -SourceLocation \\\\LAB-FS01\\PSRepo -PublishLocation \\\\LAB-FS01\\PSRepo -InstallationPolicy Trusted",
+    "require": [
+     "register-psrepository",
+     "labrepo",
+     "lab-fs01"
+    ]
+   },
+   {
+    "say": "Publish LabTools to it.",
+    "cmd": "Publish-Module -Name LabTools -Repository LabRepo -Verbose",
+    "require": [
+     "publish-module",
+     "labrepo"
+    ]
+   },
+   {
+    "say": "Publish again without changing the version.",
+    "cmd": "Publish-Module -Name LabTools -Repository LabRepo",
+    "require": [
+     "publish-module",
+     "labrepo"
+    ],
+    "note": "A published version never changes. A fix is a new version."
+   },
+   {
+    "say": "Raise the version to 1.0.1.",
+    "cmd": "Update-ModuleManifest -Path 'C:\\Program Files\\WindowsPowerShell\\Modules\\LabTools\\LabTools.psd1' -ModuleVersion 1.0.1",
+    "require": [
+     "update-modulemanifest",
+     "1\\.0\\.1"
+    ]
+   },
+   {
+    "say": "Publish 1.0.1 and list every version.",
+    "cmd": "Publish-Module -Name LabTools -Repository LabRepo; Find-Module -Name LabTools -Repository LabRepo -AllVersions",
+    "require": [
+     "publish-module",
+     "find-module",
+     "-allversions"
+    ]
+   },
+   {
+    "say": "Install it the way a coworker would.",
+    "cmd": "Install-Module -Name LabTools -Repository LabRepo -Scope CurrentUser",
+    "require": [
+     "install-module",
+     "labrepo"
+    ]
+   },
+   {
+    "say": "Try publishing without -Repository.",
+    "cmd": "Publish-Module -Name LabTools",
+    "require": [
+     "publish-module"
+    ],
+    "note": "Work modules never go to the public PowerShell Gallery."
+   },
+   {
+    "say": "On your lab VM: review a classmate's module with the checklist, then publish yours to a lab file-share repository and install it on another machine.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "20": [
+   {
+    "say": "Load the reference solution.",
+    "cmd": ". C:\\Lab\\Scripts\\day-20-LabLogLevel.ps1",
+    "require": [
+     "day-20-labloglevel\\.ps1"
+    ]
+   },
+   {
+    "say": "Read the log level on two servers and one that doesn't exist.",
+    "cmd": "Get-LabLogLevel -ComputerName LAB-WEB01, LAB-WEB02, LAB-FAKE99",
+    "require": [
+     "get-labloglevel",
+     "lab-fake99"
+    ]
+   },
+   {
+    "say": "Preview a change to Debug.",
+    "cmd": "Set-LabLogLevel -ComputerName LAB-WEB01, LAB-WEB02, LAB-FAKE99 -Level Debug -WhatIf",
+    "require": [
+     "set-labloglevel",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Register the event source (skip the error if it already exists).",
+    "cmd": "New-EventLog -LogName Application -Source LabTools",
+    "require": [
+     "new-eventlog"
+    ]
+   },
+   {
+    "say": "Change it for real.",
+    "cmd": "Set-LabLogLevel -ComputerName LAB-WEB01, LAB-WEB02, LAB-FAKE99 -Level Debug",
+    "require": [
+     "set-labloglevel",
+     "debug"
+    ]
+   },
+   {
+    "say": "Run exactly the same command again.",
+    "cmd": "Set-LabLogLevel -ComputerName LAB-WEB01, LAB-WEB02, LAB-FAKE99 -Level Debug",
+    "require": [
+     "set-labloglevel",
+     "debug"
+    ],
+    "note": "No change needed: it checks before acting, so it's safe to repeat."
+   },
+   {
+    "say": "Which events were written?",
+    "cmd": "Get-EventLog -LogName Application -Source LabTools -Newest 4",
+    "require": [
+     "get-eventlog"
+    ]
+   },
+   {
+    "say": "Put it back to Warning and check.",
+    "cmd": "Set-LabLogLevel -ComputerName LAB-WEB01 -Level Warning; Get-LabLogLevel -ComputerName LAB-WEB01",
+    "require": [
+     "set-labloglevel",
+     "warning"
+    ]
+   },
+   {
+    "say": "Check its help coverage.",
+    "cmd": "C:\\Lab\\Scripts\\day-18-Test-HelpCoverage.ps1 -Path C:\\Lab\\Scripts\\day-20-LabLogLevel.ps1",
+    "require": [
+     "day-18-test-helpcoverage",
+     "day-20-labloglevel"
+    ]
+   },
+   {
+    "say": "On your lab VM: build your own capstone module with every requirement on the list, have it reviewed, give it a JEA endpoint, and publish 1.0.0 to the lab repository.",
+    "think": true,
+    "vm": true
+   }
+  ]
+ }
+}

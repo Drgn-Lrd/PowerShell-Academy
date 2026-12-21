@@ -1,0 +1,125 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "day": 1,
+   "q": "You committed a password last week and deleted it in the next commit. Is it gone?",
+   "o": [
+    "Yes",
+    "No: it's still in the history, so treat it as known and change it",
+    "Only from GitHub",
+    "Yes, if you push again"
+   ],
+   "a": 1,
+   "why": "Every commit keeps a snapshot, so the password is in the history."
+  },
+  {
+   "day": 1,
+   "q": "What's the safe way to undo a change that's already committed?",
+   "o": [
+    "Delete the repository",
+    "`git revert`, which adds a commit that reverses it",
+    "Edit the old commit",
+    "`git restore` on the server"
+   ],
+   "a": 1,
+   "why": "Revert keeps the history honest: it shows both the change and its undo."
+  },
+  {
+   "day": 2,
+   "q": "What does a protected main branch enforce?",
+   "o": [
+    "Nothing",
+    "No direct pushes: every change goes through a reviewed pull request with passing checks",
+    "It hides the branch",
+    "It encrypts the code"
+   ],
+   "a": 1,
+   "why": "Review becomes how the system works, not a request."
+  },
+  {
+   "day": 3,
+   "q": "How do you test that a block of code throws an error in Pester?",
+   "o": [
+    "`Should -Be $error`",
+    "`{ ... } | Should -Throw`",
+    "`Assert-Error`",
+    "`Invoke-Pester -Throw`"
+   ],
+   "a": 1,
+   "why": "Put the code in braces and pipe it to Should -Throw."
+  },
+  {
+   "day": 3,
+   "q": "Why use `Mock` in a Pester test?",
+   "o": [
+    "To make tests slower",
+    "To replace a command with a fake, so the test checks your logic without touching real servers",
+    "To print output",
+    "To skip a test"
+   ],
+   "a": 1,
+   "why": "Mocks also let you check a command was, or wasn't, called."
+  },
+  {
+   "day": 4,
+   "q": "In an infrastructure test, a server doesn't answer. What should its tests show?",
+   "o": [
+    "Nothing: skip it",
+    "Failed, by name",
+    "Passed, since nothing is wrong",
+    "A warning only"
+   ],
+   "a": 1,
+   "why": "A server that drops out of the report makes \"all passed\" untrue."
+  },
+  {
+   "day": 5,
+   "q": "Does PSScriptAnalyzer run your script?",
+   "o": [
+    "Yes, in a sandbox",
+    "No: it reads the script's text and structure without running it",
+    "Only with -WhatIf",
+    "Only on PowerShell 7"
+   ],
+   "a": 1,
+   "why": "It reports rule breaks from reading the code."
+  },
+  {
+   "day": 5,
+   "q": "A function named `Remove-OldReport` has no `-WhatIf`. Which analyzer rule flags it?",
+   "o": [
+    "PSAvoidUsingWriteHost",
+    "PSUseShouldProcessForStateChangingFunctions",
+    "PSAvoidGlobalVars",
+    "PSUseApprovedVerbs"
+   ],
+   "a": 1,
+   "why": "Functions that change things should support -WhatIf and -Confirm."
+  },
+  {
+   "day": 6,
+   "q": "What does running a DSC configuration like a function do to servers?",
+   "o": [
+    "Applies it",
+    "Nothing: it compiles one MOF file per node",
+    "Deletes old settings",
+    "Restarts the LCM"
+   ],
+   "a": 1,
+   "why": "Start-DscConfiguration is what applies it."
+  },
+  {
+   "day": 7,
+   "q": "Which test proves `-WhatIf` really stops a delete?",
+   "o": [
+    "Running the function for real",
+    "Running it with -WhatIf and checking the mocked Remove-Item was invoked 0 times",
+    "Reading the help",
+    "Counting files afterwards by hand"
+   ],
+   "a": 1,
+   "why": "Should -Invoke with -Times 0 proves nothing was removed."
+  }
+ ]
+}

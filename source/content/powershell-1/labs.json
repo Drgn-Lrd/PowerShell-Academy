@@ -1,0 +1,860 @@
+{
+ "about": "Guided lab steps for the Beginner course. Each step is either a command to type (cmd, with optional accept alternatives and require patterns) or a step to think about or do on the lab VM (think, vm). build.py puts these into the lab pages.",
+ "start": "C:\\Users\\Test",
+ "user": "Test",
+ "files": {
+  "C:\\Lab\\Scripts\\Mystery.ps1": "param([string]$Path = 'C:\\Lab\\Source', [int]$Days = 7)\n$t = (Get-Date).AddDays(-$Days)\n$d = Join-Path $Path ('archive_' + (Get-Date -Format yyyyMMdd))\nNew-Item -Path $d -ItemType Directory -Force | Out-Null\nGet-ChildItem -Path $Path -File | Where-Object LastWriteTime -lt $t | Move-Item -Destination $d\nGet-ChildItem -Path $Path -Directory -Filter 'archive_*' | Where-Object CreationTime -lt (Get-Date).AddDays(-90) | Remove-Item -Recurse -Force\n"
+ },
+ "labs": {
+  "1": [
+   {
+    "say": "On your lab VM: open the PowerShell console from the Start menu and check the prompt starts with PS. Then open the ISE and find the script pane, the console pane and the Commands add-on.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "On your lab VM: open services.msc, start a timer, and write down the Status of Print Spooler, Windows Update and Windows Time.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Now do the same with one command: get the services named Spooler, wuauserv and W32Time.",
+    "cmd": "Get-Service -Name Spooler, wuauserv, W32Time",
+    "note": "One line, three answers. Picture doing the clicking on every server instead."
+   },
+   {
+    "say": "Run the example script by typing its full path.",
+    "cmd": "C:\\Lab\\Scripts\\day-01-example.ps1",
+    "note": "On your lab VM you would open it in the ISE and press F5. Typing the path does the same thing."
+   }
+  ],
+  "2": [
+   {
+    "say": "Show which version of PowerShell this is.",
+    "cmd": "$PSVersionTable",
+    "accept": [
+     "$PSVersionTable.PSVersion"
+    ],
+    "note": "PSVersion 5.1 means Windows PowerShell, the version built into Windows Server 2022."
+   },
+   {
+    "say": "On your lab VM: open the ISE, run $PSVersionTable in its lower pane, and check it shows the same version. If PowerShell 7 is installed, compare it too.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Run the example script by its full path.",
+    "cmd": "C:\\Lab\\Scripts\\day-02-example.ps1"
+   },
+   {
+    "say": "Tab practice: type Get-Ch and press Tab a few times, then Shift+Tab, until you have Get-ChildItem. Then press Enter.",
+    "cmd": "Get-ChildItem",
+    "require": [
+     "^get-childitem"
+    ],
+    "note": "Now type Get-ChildItem - and press Ctrl+Space to see every parameter as a list."
+   },
+   {
+    "say": "Type Get-ChildItem -Re, press Tab to finish the parameter, and list C:\\Lab with every folder under it.",
+    "cmd": "Get-ChildItem -Path C:\\Lab -Recurse",
+    "require": [
+     "^get-childitem",
+     "-recurse"
+    ]
+   }
+  ],
+  "3": [
+   {
+    "say": "Find every command that works with processes.",
+    "cmd": "Get-Command -Noun Process",
+    "accept": [
+     "Get-Command *Process*",
+     "Get-Command -Noun *Process*"
+    ],
+    "note": "Stop-Process is the one that ends a process."
+   },
+   {
+    "say": "Find every command with Certificate in its noun.",
+    "cmd": "Get-Command -Noun *Certificate*",
+    "accept": [
+     "Get-Command *Certificate*"
+    ]
+   },
+   {
+    "say": "Find the commands that test something.",
+    "cmd": "Get-Command -Verb Test",
+    "note": "Test-Connection tests a network connection."
+   },
+   {
+    "say": "Find out what ls, cd and cls are aliases for.",
+    "cmd": "Get-Alias -Name ls, cd, cls"
+   },
+   {
+    "say": "Is ipconfig a cmdlet? Ask Get-Command.",
+    "cmd": "Get-Command ipconfig",
+    "require": [
+     "^get-command .*ipconfig"
+    ],
+    "note": "Its CommandType is Application: a Windows program, not a cmdlet, so its output is text."
+   },
+   {
+    "say": "On your lab VM: run Show-Command Stop-Service, fill in Spooler and tick WhatIf, then press Copy.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Type the command Show-Command builds: stop the Spooler service, but only preview it.",
+    "cmd": "Stop-Service -Name Spooler -WhatIf"
+   },
+   {
+    "say": "The example script finds commands for a topic. Do what it does by hand for the topic Item.",
+    "cmd": "Get-Command -Noun Item"
+   },
+   {
+    "say": "Now run the example script itself.",
+    "cmd": "C:\\Lab\\Scripts\\day-03-example.ps1"
+   }
+  ],
+  "4": [
+   {
+    "say": "Which parameter of Get-ChildItem shows hidden files? Look it up in the help.",
+    "cmd": "Get-Help Get-ChildItem -Full",
+    "require": [
+     "^get-help get-childitem"
+    ],
+    "note": "-Force shows hidden and system files."
+   },
+   {
+    "say": "What does -Force do on Stop-Service? Look up just that parameter.",
+    "cmd": "Get-Help Stop-Service -Parameter Force",
+    "require": [
+     "^get-help stop-service"
+    ],
+    "note": "It also stops the services that depend on that service."
+   },
+   {
+    "say": "Show only the examples for Get-Process.",
+    "cmd": "Get-Help Get-Process -Examples",
+    "note": "Look for Sort-Object in the examples to see what they sort by."
+   },
+   {
+    "say": "Find the about topic that explains -like.",
+    "cmd": "Get-Help about_Comparison_Operators",
+    "require": [
+     "^get-help about_"
+    ],
+    "note": "It is about_Comparison_Operators."
+   },
+   {
+    "say": "Read the full help for Restart-Computer.",
+    "cmd": "Get-Help Restart-Computer -Full",
+    "require": [
+     "^get-help restart-computer"
+    ],
+    "note": "-Wait makes it wait until the machine is back."
+   },
+   {
+    "say": "On your lab VM, if it has internet access: run Update-Help in an elevated window, then compare Get-Help Get-Service -Full before and after.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "5": [
+   {
+    "say": "Show the help for Get-Service and count the parameter sets.",
+    "cmd": "Get-Help Get-Service",
+    "note": "Each SYNTAX block is one parameter set. They differ by -Name, -DisplayName and -InputObject."
+   },
+   {
+    "say": "Predict, then preview: stop Spooler and W32Time with -WhatIf.",
+    "cmd": "Stop-Service -Name Spooler, W32Time -WhatIf"
+   },
+   {
+    "say": "Predict, then preview: delete C:\\Lab\\Logs and everything in it, with -WhatIf.",
+    "cmd": "Remove-Item -Path 'C:\\Lab\\Logs' -Recurse -WhatIf"
+   },
+   {
+    "say": "On your lab VM: run Restart-Computer -WhatIf and read what it says it would do.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Make five fake 45-day-old logs. Type it over several lines: Enter after { starts a new line.",
+    "cmd": "1..5 | ForEach-Object {\n    $file = New-Item -Path \"C:\\Lab\\Logs\\old$_.log\" -ItemType File -Force\n    $file.LastWriteTime = (Get-Date).AddDays(-45)\n}",
+    "require": [
+     "foreach-object",
+     "new-item",
+     "adddays\\(-45\\)"
+    ]
+   },
+   {
+    "say": "Make one new log.",
+    "cmd": "New-Item -Path 'C:\\Lab\\Logs\\new.log' -ItemType File -Force"
+   },
+   {
+    "say": "Run the example script. It only previews what it would delete.",
+    "cmd": "C:\\Lab\\Scripts\\day-05-example.ps1",
+    "note": "Check that only the old logs are listed, not new.log."
+   }
+  ],
+  "6": [
+   {
+    "say": "Count the running services.",
+    "cmd": "Get-Service | Where-Object Status -eq 'Running' | Measure-Object",
+    "accept": [
+     "Get-Service | Where-Object { $_.Status -eq 'Running' } | Measure-Object"
+    ]
+   },
+   {
+    "say": "Show the three largest .exe files in C:\\Windows\\System32.",
+    "cmd": "Get-ChildItem -Path C:\\Windows\\System32 -Filter *.exe | Sort-Object Length -Descending | Select-Object -First 3"
+   },
+   {
+    "say": "Preview restarting the Spooler service, handing it down the pipeline.",
+    "cmd": "Get-Service -Name Spooler | Restart-Service -WhatIf"
+   },
+   {
+    "say": "Your own pipeline: list the three oldest files in C:\\Windows\\Logs.",
+    "cmd": "Get-ChildItem -Path C:\\Windows\\Logs -File -Recurse | Sort-Object LastWriteTime | Select-Object -First 3",
+    "require": [
+     "get-childitem.*c:\\\\windows\\\\logs",
+     "sort-object.*lastwritetime",
+     "select-object.*-first.*3"
+    ]
+   },
+   {
+    "say": "On your lab VM: run ipconfig and Get-NetIPAddress -AddressFamily IPv4. Which output would be easier to put in a report, and why?",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "7": [
+   {
+    "say": "List the members of a service object.",
+    "cmd": "Get-Service | Get-Member",
+    "note": "StartType says how a service starts."
+   },
+   {
+    "say": "List the members of a process object.",
+    "cmd": "Get-Process | Get-Member",
+    "note": "StartTime holds when the process started."
+   },
+   {
+    "say": "Show Notepad's version information.",
+    "cmd": "(Get-Item C:\\Windows\\notepad.exe).VersionInfo",
+    "accept": [
+     "Get-Item C:\\Windows\\notepad.exe | Select-Object -ExpandProperty VersionInfo"
+    ]
+   },
+   {
+    "say": "Show the date 90 days from today.",
+    "cmd": "(Get-Date).AddDays(90)"
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-07-example.ps1"
+   }
+  ],
+  "8": [
+   {
+    "say": "Run the example script: the five largest files under C:\\Windows\\Logs, in MB.",
+    "cmd": "C:\\Lab\\Scripts\\day-08-example.ps1"
+   },
+   {
+    "say": "Now the ten oldest files instead, as one pipeline.",
+    "cmd": "Get-ChildItem -Path C:\\Windows\\Logs -File -Recurse | Sort-Object LastWriteTime | Select-Object -First 10",
+    "require": [
+     "get-childitem",
+     "sort-object.*lastwritetime",
+     "select-object.*-first.*10"
+    ]
+   },
+   {
+    "say": "Count the running services.",
+    "cmd": "Get-Service | Where-Object Status -eq 'Running' | Measure-Object",
+    "accept": [
+     "Get-Service | Where-Object { $_.Status -eq 'Running' } | Measure-Object"
+    ]
+   },
+   {
+    "say": "Now count the stopped ones.",
+    "cmd": "Get-Service | Where-Object Status -eq 'Stopped' | Measure-Object",
+    "accept": [
+     "Get-Service | Where-Object { $_.Status -eq 'Stopped' } | Measure-Object"
+    ]
+   },
+   {
+    "say": "Total size of C:\\Windows\\System32\\*.dll in GB, rounded to two places.",
+    "cmd": "[math]::Round((Get-ChildItem -Path C:\\Windows\\System32 -Filter *.dll | Measure-Object -Property Length -Sum).Sum / 1GB, 2)",
+    "require": [
+     "measure-object.*length.*-sum",
+     "1gb"
+    ]
+   },
+   {
+    "say": "Select the Spooler service's Status.",
+    "cmd": "Get-Service Spooler | Select-Object Status"
+   },
+   {
+    "say": "Now expand the property instead.",
+    "cmd": "Get-Service Spooler | Select-Object -ExpandProperty Status",
+    "note": "Select-Object Status gives an object with a Status column. -ExpandProperty gives just the value."
+   }
+  ],
+  "9": [
+   {
+    "say": "Run the example script: stopped services that should start automatically.",
+    "cmd": "C:\\Lab\\Scripts\\day-09-example.ps1"
+   },
+   {
+    "say": "Find processes using more than 50 MB of memory.",
+    "cmd": "Get-Process | Where-Object WorkingSet -gt 50MB",
+    "accept": [
+     "Get-Process | Where-Object { $_.WorkingSet -gt 50MB }"
+    ],
+    "require": [
+     "^get-process",
+     "where-object.*workingset.*-gt.*50mb"
+    ]
+   },
+   {
+    "say": "Find files at the top of C:\\Windows changed in the last 30 days.",
+    "cmd": "Get-ChildItem -Path C:\\Windows -File | Where-Object LastWriteTime -gt (Get-Date).AddDays(-30)",
+    "require": [
+     "get-childitem.*c:\\\\windows",
+     "where-object.*lastwritetime.*adddays\\(-30\\)"
+    ]
+   },
+   {
+    "say": "Find services whose display name contains Windows.",
+    "cmd": "Get-Service | Where-Object DisplayName -like '*Windows*'",
+    "require": [
+     "^get-service",
+     "where-object.*displayname.*-like.*windows"
+    ]
+   },
+   {
+    "say": "Time a \"filter left\" search with Measure-Command.",
+    "cmd": "Measure-Command { Get-ChildItem -Path C:\\Windows -Filter *.log -Recurse }",
+    "require": [
+     "^measure-command"
+    ]
+   }
+  ],
+  "10": [
+   {
+    "say": "Run the example script: it saves a CSV and an HTML report.",
+    "cmd": "C:\\Lab\\Scripts\\day-10-example.ps1"
+   },
+   {
+    "say": "Do it the wrong way on purpose: Format-Table piped to Export-Csv.",
+    "cmd": "Get-Service | Format-Table | Export-Csv -Path C:\\Lab\\Reports\\wrong.csv -NoTypeInformation",
+    "require": [
+     "format-table.*\\|.*export-csv"
+    ]
+   },
+   {
+    "say": "Export running processes (Name, Id, WorkingSet) to C:\\Lab\\Reports\\procs.csv.",
+    "cmd": "Get-Process | Select-Object Name, Id, WorkingSet | Export-Csv -Path C:\\Lab\\Reports\\procs.csv -NoTypeInformation",
+    "require": [
+     "select-object.*name.*id.*workingset",
+     "export-csv.*procs\\.csv"
+    ]
+   },
+   {
+    "say": "Read it back and sort by WorkingSet.",
+    "cmd": "Import-Csv -Path C:\\Lab\\Reports\\procs.csv | Sort-Object WorkingSet",
+    "require": [
+     "import-csv.*procs\\.csv",
+     "sort-object.*workingset"
+    ],
+    "note": "It sorts as text, so 9 comes after 100. CSV turns everything into text."
+   },
+   {
+    "say": "On your lab VM: run Get-Process | Out-GridView and filter the window for svchost.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "11": [
+   {
+    "say": "List the drives PowerShell can browse.",
+    "cmd": "Get-PSDrive",
+    "note": "Cert, Env, HKLM, HKCU, Alias, Function and Variable are not file system drives."
+   },
+   {
+    "say": "Read ProductName and CurrentBuild from the registry key HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion.",
+    "cmd": "Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' | Select-Object ProductName, CurrentBuild",
+    "require": [
+     "get-itemproperty.*currentversion"
+    ]
+   },
+   {
+    "say": "On your lab VM, if it has no certificates: make two test ones in an elevated window (the commands are in the lesson). The practice server already has three.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Run the example script. Which certificate expires first?",
+    "cmd": "C:\\Lab\\Scripts\\day-11-example.ps1"
+   },
+   {
+    "say": "Find certificates expiring in the next 30 days with Where-Object.",
+    "cmd": "Get-ChildItem -Path Cert:\\LocalMachine\\My | Where-Object NotAfter -lt (Get-Date).AddDays(30)",
+    "require": [
+     "cert:.*my",
+     "where-object.*notafter"
+    ]
+   },
+   {
+    "say": "Now the other way: the certificate drive's own -ExpiringInDays parameter.",
+    "cmd": "Get-ChildItem -Path Cert:\\LocalMachine\\My -ExpiringInDays 30",
+    "require": [
+     "cert:.*my.*-expiringindays"
+    ]
+   }
+  ],
+  "12": [
+   {
+    "say": "Make the folder C:\\Lab\\Source\\sub (it may already exist: -Force makes that fine).",
+    "cmd": "New-Item -Path C:\\Lab\\Source\\sub -ItemType Directory -Force"
+   },
+   {
+    "say": "Make 20 test files in it.",
+    "cmd": "1..20 | ForEach-Object { \"file $_\" | Out-File \"C:\\Lab\\Source\\sub\\small$_.txt\" }",
+    "require": [
+     "foreach-object",
+     "out-file"
+    ]
+   },
+   {
+    "say": "Make a folder C:\\Lab\\Temp.",
+    "cmd": "New-Item -Path C:\\Lab\\Temp -ItemType Directory"
+   },
+   {
+    "say": "Copy small1.txt into C:\\Lab\\Temp.",
+    "cmd": "Copy-Item -Path C:\\Lab\\Source\\sub\\small1.txt -Destination C:\\Lab\\Temp"
+   },
+   {
+    "say": "Rename the copy to renamed.txt.",
+    "cmd": "Rename-Item -Path C:\\Lab\\Temp\\small1.txt -NewName renamed.txt"
+   },
+   {
+    "say": "Move renamed.txt to C:\\Lab\\Source.",
+    "cmd": "Move-Item -Path C:\\Lab\\Temp\\renamed.txt -Destination C:\\Lab\\Source"
+   },
+   {
+    "say": "Check it arrived: list C:\\Lab\\Source.",
+    "cmd": "Get-ChildItem -Path C:\\Lab\\Source",
+    "require": [
+     "^get-childitem.*c:\\\\lab\\\\source"
+    ]
+   },
+   {
+    "say": "Preview deleting C:\\Lab\\Temp and everything in it.",
+    "cmd": "Remove-Item -Path C:\\Lab\\Temp -Recurse -WhatIf"
+   },
+   {
+    "say": "Now delete it for real.",
+    "cmd": "Remove-Item -Path C:\\Lab\\Temp -Recurse"
+   },
+   {
+    "say": "Run the example script: it copies with robocopy and checks every file by hash.",
+    "cmd": "C:\\Lab\\Scripts\\day-12-example.ps1"
+   },
+   {
+    "say": "On your lab VM: change one letter in C:\\Lab\\Archive\\sub\\small1.txt, then run only the hash steps of the script (select them in the ISE and press F8). What does it report?",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Move files four ways. First: Move-Item.",
+    "cmd": "Move-Item -Path C:\\Lab\\Source\\sub\\small3.txt -Destination C:\\Lab\\Archive"
+   },
+   {
+    "say": "Second: the old Command Prompt move.",
+    "cmd": "cmd /c move C:\\Lab\\Source\\sub\\small4.txt C:\\Lab\\Archive"
+   },
+   {
+    "say": "Third: robocopy with /MOV.",
+    "cmd": "robocopy C:\\Lab\\Source\\sub C:\\Lab\\Archive small2.txt /MOV"
+   },
+   {
+    "say": "Fourth: Get-ChildItem piped to Move-Item, as a preview.",
+    "cmd": "Get-ChildItem -Path C:\\Lab\\Source\\sub -Filter 'small1*' | Move-Item -Destination C:\\Lab\\Archive -WhatIf"
+   },
+   {
+    "say": "Which of the four would you pick for 10,000 files over the network, and why?",
+    "think": true,
+    "note": "robocopy: it retries, can restart where it stopped, and logs what it did."
+   },
+   {
+    "say": "Same commands, shorter spelling: make C:\\Lab\\Temp with md.",
+    "cmd": "md C:\\Lab\\Temp",
+    "aliases": true
+   },
+   {
+    "say": "Copy small5.txt into it with cp.",
+    "cmd": "cp C:\\Lab\\Source\\sub\\small5.txt C:\\Lab\\Temp",
+    "aliases": true
+   },
+   {
+    "say": "Rename it to short.txt with ren.",
+    "cmd": "ren C:\\Lab\\Temp\\small5.txt short.txt",
+    "aliases": true
+   },
+   {
+    "say": "Move it to C:\\Lab\\Source with mv.",
+    "cmd": "mv C:\\Lab\\Temp\\short.txt C:\\Lab\\Source",
+    "aliases": true,
+    "note": "Same commands as before, just spelled shorter. Which version would someone else find easier to read?"
+   }
+  ],
+  "13": [
+   {
+    "say": "Store your lab server's name in $server.",
+    "cmd": "$server = 'LAB-WEB01'",
+    "accept": [
+     "$server = $env:COMPUTERNAME"
+    ],
+    "require": [
+     "^\\$server\\s*="
+    ],
+    "check": "assign"
+   },
+   {
+    "say": "Print \"Checking $server\" with double quotes.",
+    "cmd": "\"Checking $server\""
+   },
+   {
+    "say": "Now the same with single quotes.",
+    "cmd": "'Checking $server'",
+    "note": "Single quotes print exactly what you typed. Only double quotes fill in variables."
+   },
+   {
+    "say": "Get the Spooler service into $svc.",
+    "cmd": "$svc = Get-Service -Name Spooler"
+   },
+   {
+    "say": "Print its status in a sentence the wrong way: \"Status: $svc.Status\"",
+    "cmd": "\"Status: $svc.Status\"",
+    "note": "PowerShell filled in $svc, then added the text \".Status\". That is why the next step uses $( )."
+   },
+   {
+    "say": "Now the right way, with $( ).",
+    "cmd": "\"Status: $($svc.Status)\""
+   },
+   {
+    "say": "Make a number: [int]$a = '5'",
+    "cmd": "[int]$a = '5'"
+   },
+   {
+    "say": "Make a string: $b = '5'",
+    "cmd": "$b = '5'"
+   },
+   {
+    "say": "What is $a + 1?",
+    "cmd": "$a + 1"
+   },
+   {
+    "say": "What is $b + 1?",
+    "cmd": "$b + 1",
+    "note": "51: $b is text, so + joins the two strings. $a was made a number with [int]."
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-example.ps1"
+   },
+   {
+    "say": "List C:\\Lab\\Reports to find the text file it saved.",
+    "cmd": "Get-ChildItem -Path C:\\Lab\\Reports",
+    "require": [
+     "^get-childitem.*reports"
+    ]
+   }
+  ],
+  "14": [
+   {
+    "say": "Add a messy line to the server file: 'LAB-WEB02 ' with a space at the end.",
+    "cmd": "Add-Content -Path C:\\Lab\\servers.txt -Value 'LAB-WEB02 '",
+    "require": [
+     "^add-content.*servers\\.txt"
+    ]
+   },
+   {
+    "say": "Read the file plainly and count the lines.",
+    "cmd": "(Get-Content -Path C:\\Lab\\servers.txt).Count"
+   },
+   {
+    "say": "Read it the cleaned-up way into $servers: trim each line and drop blank ones.",
+    "cmd": "$servers = Get-Content -Path C:\\Lab\\servers.txt | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' }",
+    "require": [
+     "^\\$servers\\s*=",
+     "get-content",
+     "trim"
+    ]
+   },
+   {
+    "say": "Count them again.",
+    "cmd": "$servers.Count"
+   },
+   {
+    "say": "Build a $roles hashtable, leaving one lab name out on purpose.",
+    "cmd": "$roles = @{ 'LAB-WEB01' = 'Web'; 'LAB-WEB02' = 'Web' }",
+    "require": [
+     "^\\$roles\\s*=\\s*@\\{"
+    ]
+   },
+   {
+    "say": "Run the example script. Does it flag a server with no role?",
+    "cmd": "C:\\Lab\\Scripts\\day-14-example.ps1"
+   },
+   {
+    "say": "Save the result to C:\\Lab\\Reports\\server-roles.csv.",
+    "cmd": "C:\\Lab\\Scripts\\day-14-example.ps1 | Export-Csv -Path C:\\Lab\\Reports\\server-roles.csv -NoTypeInformation",
+    "require": [
+     "day-14-example\\.ps1",
+     "export-csv.*server-roles\\.csv"
+    ]
+   }
+  ],
+  "15": [
+   {
+    "say": "Predict, then test: 'Server01' -eq 'server01'",
+    "cmd": "'Server01' -eq 'server01'"
+   },
+   {
+    "say": "Now with -ceq.",
+    "cmd": "'Server01' -ceq 'server01'",
+    "note": "-ceq is the case-sensitive version, so this one is False."
+   },
+   {
+    "say": "Test 'LAB-SQL01' -like '*SQL*'",
+    "cmd": "'LAB-SQL01' -like '*SQL*'"
+   },
+   {
+    "say": "Read the server list into $servers.",
+    "cmd": "$servers = Get-Content -Path C:\\Lab\\servers.txt",
+    "require": [
+     "^\\$servers\\s*=.*get-content"
+    ]
+   },
+   {
+    "say": "Is LAB-SQL01 in it? Use -contains.",
+    "cmd": "$servers -contains 'LAB-SQL01'"
+   },
+   {
+    "say": "Now ask the same with -in.",
+    "cmd": "'LAB-SQL01' -in $servers"
+   },
+   {
+    "say": "Store a pretend free-space number: $freePct = 15",
+    "cmd": "$freePct = 15"
+   },
+   {
+    "say": "Write an if that prints \"Low disk\" under 20 percent, otherwise \"Disk OK\".",
+    "cmd": "if ($freePct -lt 20) { 'Low disk' } else { 'Disk OK' }",
+    "require": [
+     "^if\\s*\\(.*-lt\\s*20",
+     "else"
+    ]
+   },
+   {
+    "say": "Write a switch -Wildcard that prints a role for each name pattern.",
+    "cmd": "switch -Wildcard ($servers) {\n    '*WEB*' { \"$_ is a web server\" }\n    '*SQL*' { \"$_ is a database server\" }\n    default { \"$_ has no role\" }\n}",
+    "require": [
+     "^switch\\s+-wildcard"
+    ]
+   },
+   {
+    "say": "Run the example script. The certificate expiring soon should say Warning.",
+    "cmd": "C:\\Lab\\Scripts\\day-15-example.ps1"
+   },
+   {
+    "say": "On your lab VM: change $warnDays to 20 in the script and run it again. What happens to the label?",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "16": [
+   {
+    "say": "Write a foreach that prints \"Server: name\" for every line of servers.txt.",
+    "cmd": "foreach ($server in Get-Content -Path C:\\Lab\\servers.txt) { \"Server: $server\" }",
+    "require": [
+     "^foreach\\s*\\("
+    ]
+   },
+   {
+    "say": "The same with ForEach-Object.",
+    "cmd": "Get-Content -Path C:\\Lab\\servers.txt | ForEach-Object { \"Server: $_\" }",
+    "require": [
+     "foreach-object"
+    ]
+   },
+   {
+    "say": "Use a for loop to print Attempt 1 to Attempt 5.",
+    "cmd": "for ($i = 1; $i -le 5; $i++) { \"Attempt $i\" }",
+    "require": [
+     "^for\\s*\\("
+    ]
+   },
+   {
+    "say": "Run the example script. LAB-FAKE99 should show as not reachable.",
+    "cmd": "C:\\Lab\\Scripts\\day-16-example.ps1"
+   },
+   {
+    "say": "Skip names containing FAKE with continue, printing \"Skipped name\" for them.",
+    "cmd": "foreach ($server in Get-Content -Path C:\\Lab\\servers.txt) {\n    if ($server -like '*FAKE*') { \"Skipped $server\"; continue }\n    \"Server: $server\"\n}",
+    "require": [
+     "continue",
+     "-like.*fake"
+    ]
+   },
+   {
+    "say": "On your lab VM: change the script to use Test-NetConnection -Port 3389. Do the results change?",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "17": [
+   {
+    "say": "Show the execution policy at every level.",
+    "cmd": "Get-ExecutionPolicy -List"
+   },
+   {
+    "say": "Run the certificate script by its full path.",
+    "cmd": "C:\\Lab\\Scripts\\Get-CertState.ps1"
+   },
+   {
+    "say": "Read its help like a real command.",
+    "cmd": "Get-Help C:\\Lab\\Scripts\\Get-CertState.ps1 -Full"
+   },
+   {
+    "say": "Run the second example from its help: save the report as a CSV.",
+    "cmd": "C:\\Lab\\Scripts\\Get-CertState.ps1 | Export-Csv -Path C:\\Lab\\Reports\\certs.csv -NoTypeInformation",
+    "require": [
+     "get-certstate\\.ps1",
+     "export-csv"
+    ]
+   },
+   {
+    "say": "Keep only the certificates that need attention.",
+    "cmd": "C:\\Lab\\Scripts\\Get-CertState.ps1 | Where-Object State -ne 'OK'",
+    "accept": [
+     "C:\\Lab\\Scripts\\Get-CertState.ps1 | Where-Object { $_.State -ne 'OK' }"
+    ]
+   },
+   {
+    "say": "On your lab VM: add a .NOTES header and a #region around the settings, then fold it shut in the ISE.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Find two comments in the script that only say what a line does, and rewrite them to say why.",
+    "think": true
+   }
+  ],
+  "18": [
+   {
+    "say": "Don't run Mystery.ps1. Use Select-String to list the lines in it that change things.",
+    "cmd": "Select-String -Path C:\\Lab\\Scripts\\Mystery.ps1 -Pattern 'New-Item|Move-Item|Remove-Item'",
+    "require": [
+     "^select-string.*mystery\\.ps1"
+    ]
+   },
+   {
+    "say": "Answer in writing: what are the inputs and defaults, what does it move and delete, what safety checks does it have, and what does it report?",
+    "think": true
+   },
+   {
+    "say": "Preview just the move line, with -WhatIf.",
+    "cmd": "Get-ChildItem -Path C:\\Lab\\Source -File | Where-Object LastWriteTime -lt (Get-Date).AddDays(-7) | Move-Item -Destination C:\\Lab\\Archive -WhatIf",
+    "require": [
+     "move-item.*-whatif"
+    ]
+   },
+   {
+    "say": "Which line is the most dangerous, and why?",
+    "think": true,
+    "note": "The Remove-Item -Recurse -Force line: it deletes folders and everything in them, with no preview and no confirmation."
+   },
+   {
+    "say": "Rewrite this with full command and parameter names: gci C:\\Lab -r | ? { $_.Length -gt 1mb } | sort Length -desc | select -f 3 Name, Length",
+    "cmd": "Get-ChildItem -Path C:\\Lab -Recurse | Where-Object { $_.Length -gt 1MB } | Sort-Object -Property Length -Descending | Select-Object -First 3 -Property Name, Length",
+    "fullnames": true
+   }
+  ],
+  "19": [
+   {
+    "say": "Check PowerShell remoting on every server in the list.",
+    "cmd": "Get-Content -Path C:\\Lab\\servers.txt | ForEach-Object { Test-WSMan -ComputerName $_ }",
+    "require": [
+     "test-wsman"
+    ]
+   },
+   {
+    "say": "On your lab VM: Enter-PSSession to one lab server, run hostname and Get-Service W3SVC, then Exit-PSSession.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Do the same in one go with Invoke-Command on LAB-WEB01.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01 -ScriptBlock { hostname; Get-Service -Name W3SVC }",
+    "require": [
+     "invoke-command.*lab-web01"
+    ]
+   },
+   {
+    "say": "Run the example script. LAB-FAKE99 should be under \"Did not answer\".",
+    "cmd": "C:\\Lab\\Scripts\\day-19-example.ps1"
+   },
+   {
+    "say": "Store a service name: $name = 'W3SVC'",
+    "cmd": "$name = 'W3SVC'"
+   },
+   {
+    "say": "Pass it into the script block with $using:",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02 -ScriptBlock { Get-Service -Name $using:name }",
+    "require": [
+     "invoke-command",
+     "\\$using:name"
+    ]
+   },
+   {
+    "say": "On your lab VM: after the example script, look at $remoteErrors[0]. Can you find why the fake server failed?",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "20": [
+   {
+    "say": "Write your own version first on your lab VM, using the requirements in the lesson. Use the reference only when stuck.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Run the reference solution by its full path.",
+    "cmd": "C:\\Lab\\Scripts\\day-20-Get-ServerInventory.ps1"
+   },
+   {
+    "say": "List the reports it saved.",
+    "cmd": "Get-ChildItem -Path C:\\Lab\\Reports",
+    "require": [
+     "^get-childitem.*reports"
+    ]
+   },
+   {
+    "say": "Read the newest CSV back in and check every server that answered is in it.",
+    "cmd": "Import-Csv -Path (Get-ChildItem -Path C:\\Lab\\Reports -Filter inventory_*.csv | Select-Object -Last 1).FullName",
+    "require": [
+     "import-csv"
+    ]
+   },
+   {
+    "say": "Find two lines in the reference that could be written another way (the Day 18 table helps), and rewrite them on your lab VM.",
+    "think": true,
+    "vm": true
+   }
+  ]
+ }
+}

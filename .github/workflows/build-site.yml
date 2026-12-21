@@ -1,0 +1,71 @@
+# .github/workflows/build-site.yml
+#
+# A GitHub Actions "workflow": instructions GitHub follows on its own computers
+# (called runners) when something happens in this repository.
+#
+# What this one does: whenever a file under source/ changes on the main branch,
+# GitHub starts a fresh Linux machine, installs Python, runs source/build.py to
+# turn the lesson Markdown into web pages, copies the pages to the top of the
+# repository, and commits them. GitHub Pages then serves the new pages, exactly
+# as it serves the ones pushed by hand. Nothing about the old way changes: a
+# rebuilt site can still be pushed straight to the repository as before.
+#
+# Read it top to bottom: "on" says WHEN it runs, "jobs" says WHAT it does,
+# and each "step" is one command, run in order. If a step fails, the run stops
+# and the Actions tab shows which step and why.
+
+name: Build the site
+
+on:
+  push:
+    branches: [main]
+    paths:                     # only when the lessons or the builder change
+      - 'source/**'
+      - '.github/workflows/build-site.yml'
+  workflow_dispatch:           # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write              # lets the workflow commit the rebuilt pages
+
+concurrency:                   # two quick edits in a row run one after the other
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get a copy of the repository
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install the three packages the builder uses
+        run: python -m pip install -r source/requirements.txt
+
+      - name: Build the site into a temporary folder
+        run: OUT_DIR="$RUNNER_TEMP/site" python source/build.py
+
+      - name: Copy the pages to the top of the repository
+        # --delete removes pages that no longer exist; the excludes keep
+        # the repository's own files (the source, this workflow, LICENSE, README, .nojekyll).
+        run: >-
+          rsync -a --delete
+          --exclude '.git/' --exclude '.github/' --exclude 'source/'
+          --exclude 'LICENSE' --exclude 'README.md' --exclude '.nojekyll'
+          "$RUNNER_TEMP/site/" ./
+
+      - name: Commit the rebuilt pages, if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The pages are already up to date. Nothing to commit."
+          else
+            git commit -m "Rebuild the site from source"
+            git push
+          fi

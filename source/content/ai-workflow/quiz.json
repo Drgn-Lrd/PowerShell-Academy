@@ -1,0 +1,125 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "day": 1,
+   "q": "Why does an assistant sound just as confident when it's wrong?",
+   "o": [
+    "It checks its answers",
+    "It writes likely-sounding text, not text it has checked",
+    "It's programmed to lie",
+    "It only answers when sure"
+   ],
+   "a": 1,
+   "why": "A wrong answer is written the same way as a right one, so you check everything."
+  },
+  {
+   "day": 2,
+   "q": "Your organization approved an AI tool. Can you paste a real server name and IP address into it?",
+   "o": [
+    "Yes, it's approved",
+    "No: approval covers where data goes, but the never-list still applies",
+    "Only on weekends",
+    "Only internal IPs"
+   ],
+   "a": 1,
+   "why": "Server names, addresses, secrets and personal data stay out even of approved tools."
+  },
+  {
+   "day": 3,
+   "q": "The assistant's explanation and the script disagree. Which wins?",
+   "o": [
+    "The explanation",
+    "The code, and the disagreement is worth asking about",
+    "Whichever is longer",
+    "Neither: delete the script"
+   ],
+   "a": 1,
+   "why": "The code is what runs. Disagreements are usually where you learn something."
+  },
+  {
+   "day": 4,
+   "q": "Who is responsible for a script an assistant drafted?",
+   "o": [
+    "The assistant",
+    "The company that made the assistant",
+    "You: the person who reviews, runs and signs it",
+    "Nobody"
+   ],
+   "a": 2,
+   "why": "AI output is a draft you own once you use it."
+  },
+  {
+   "day": 5,
+   "q": "What should always come from you, never from the assistant, in a ticket note?",
+   "o": [
+    "The wording",
+    "The exact server names and the real facts",
+    "The summary at the top",
+    "The formatting"
+   ],
+   "a": 1,
+   "why": "An assistant will happily write \"all web servers\" when your notes listed four names."
+  },
+  {
+   "day": 5,
+   "q": "Why add \"don't add anything that isn't in my notes\" to a request?",
+   "o": [
+    "To make it shorter",
+    "Assistants fill gaps with plausible detail that didn't happen",
+    "It makes the answer faster",
+    "It's required by policy"
+   ],
+   "a": 1,
+   "why": "A ticket note must only contain what really happened."
+  },
+  {
+   "day": 6,
+   "q": "An assistant lists five possible causes of an error. What are they?",
+   "o": [
+    "Findings to put in the ticket",
+    "Guesses to test with your own read-only checks",
+    "The fix",
+    "Proof of the cause"
+   ],
+   "a": 1,
+   "why": "A cause becomes a finding only when your own check confirms it."
+  },
+  {
+   "day": 6,
+   "q": "The assistant suggests giving an app pool full control of the whole drive. What's wrong?",
+   "o": [
+    "Nothing",
+    "It hides the problem and opens a security hole",
+    "It's too slow",
+    "It needs a reboot"
+   ],
+   "a": 1,
+   "why": "The fix should match the confirmed cause, with only the rights needed."
+  },
+  {
+   "day": 7,
+   "q": "Which step of the pre-paste check can a script never replace?",
+   "o": [
+    "Checking for IP addresses",
+    "Reading it yourself",
+    "Checking for passwords",
+    "Checking the tool is approved"
+   ],
+   "a": 1,
+   "why": "Automated checks only find the patterns someone thought of."
+  },
+  {
+   "day": 7,
+   "q": "Where should your prompt library live?",
+   "o": [
+    "Only in the assistant's history",
+    "Somewhere your organization allows, with blanks instead of real details",
+    "In a public forum",
+    "On a sticky note"
+   ],
+   "a": 1,
+   "why": "Keep it sanitized and somewhere you control."
+  }
+ ]
+}

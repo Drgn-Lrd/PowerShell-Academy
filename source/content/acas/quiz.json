@@ -1,0 +1,125 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "day": 1,
+   "q": "What's the difference between Tenable.sc and a Nessus scanner?",
+   "o": [
+    "They're the same program",
+    "Tenable.sc plans scans and keeps the results; Nessus does the scanning and reports back",
+    "Nessus is the console; Tenable.sc scans",
+    "Tenable.sc only scans Linux"
+   ],
+   "a": 1,
+   "why": "Tenable.sc is the console. Nessus scanners do the scanning."
+  },
+  {
+   "day": 3,
+   "q": "Why is a static IP asset list risky over time?",
+   "o": [
+    "It scans too fast",
+    "Servers get new addresses and new servers get built, so it silently stops covering servers",
+    "It can't be exported",
+    "It needs a license per IP"
+   ],
+   "a": 1,
+   "why": "Keep the list checked against the inventory: every name resolves into it, and every address belongs to a name."
+  },
+  {
+   "day": 4,
+   "q": "Why can a server get new findings when nothing on it changed?",
+   "o": [
+    "The scanner is broken",
+    "The plugin feed is updated almost daily with checks for newly found problems",
+    "Someone changed the server secretly",
+    "Findings are random"
+   ],
+   "a": 1,
+   "why": "New plugins find problems that existed all along but had no check yet."
+  },
+  {
+   "day": 5,
+   "q": "Which of these can an uncredentialed scan NOT see?",
+   "o": [
+    "Open ports",
+    "Installed updates and registry settings",
+    "The server's IP address",
+    "Whether the host answers"
+   ],
+   "a": 1,
+   "why": "Updates, program versions and STIG settings need a login to read."
+  },
+  {
+   "day": 6,
+   "q": "Which plugin tells you whether a host's scan was credentialed?",
+   "o": [
+    "19506, Nessus Scan Information",
+    "10180, Ping the remote host",
+    "26917, Registry not accessible",
+    "21643, SSL cipher suites"
+   ],
+   "a": 0,
+   "why": "Read the \"Credentialed checks\" line of plugin 19506."
+  },
+  {
+   "day": 8,
+   "q": "What's the most important part of a finding?",
+   "o": [
+    "Its severity color",
+    "The plugin output: the evidence of exactly what the scanner saw",
+    "The CVSS vector",
+    "The plugin family"
+   ],
+   "a": 1,
+   "why": "You check that evidence on the server and put it in the ticket."
+  },
+  {
+   "day": 9,
+   "q": "You want findings open more than 30 days. Which date do you filter on?",
+   "o": [
+    "Last seen, 30 or more days ago",
+    "First seen, 30 or more days ago",
+    "Plugin publication date",
+    "Patch publication date"
+   ],
+   "a": 1,
+   "why": "An old last seen means stale. First seen tells you how long it has been open."
+  },
+  {
+   "day": 12,
+   "q": "A finding is missing from the latest scan. What must you check before calling it fixed?",
+   "o": [
+    "Nothing: missing means fixed",
+    "That the host was scanned, with credentials if needed, using the same kind of policy",
+    "That the severity dropped",
+    "That someone closed the ticket"
+   ],
+   "a": 1,
+   "why": "A finding can vanish just because the host wasn't scanned or the login failed."
+  },
+  {
+   "day": 13,
+   "q": "What does an accept risk rule do?",
+   "o": [
+    "Fixes the finding",
+    "Hides the finding from the usual views until a date, recording a decision",
+    "Deletes the plugin",
+    "Changes the CVSS score"
+   ],
+   "a": 1,
+   "why": "Accepting risk records a decision. It fixes nothing, so it needs an end date and an approver."
+  },
+  {
+   "day": 14,
+   "q": "Why is scan coverage the number that makes the others believable?",
+   "o": [
+    "It's the biggest number",
+    "Totals only count servers scanned with credentials, so missing servers make totals look better than they are",
+    "It's required on every POA&M",
+    "It decides the IAVA dates"
+   ],
+   "a": 1,
+   "why": "A server that wasn't scanned adds nothing, which flatters the totals."
+  }
+ ]
+}

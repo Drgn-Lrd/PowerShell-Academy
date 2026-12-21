@@ -1,0 +1,1060 @@
+{
+ "user": "Test",
+ "start": "C:\\Users\\Test",
+ "files": {},
+ "labs": {
+  "1": [
+   {
+    "say": "Read the notes on how to reach the lab Tenable.sc.",
+    "cmd": "Get-Content -Path C:\\Lab\\ACAS\\README.txt",
+    "require": [
+     "get-content",
+     "readme"
+    ]
+   },
+   {
+    "say": "Put your API keys in a header, straight from the vault.",
+    "cmd": "$headers = @{ 'x-apikey' = (Get-Secret -Name LabAcasApiKey -AsPlainText) }",
+    "require": [
+     "x-apikey",
+     "get-secret",
+     "labacasapikey",
+     "-asplaintext"
+    ]
+   },
+   {
+    "say": "Who are you in Tenable.sc? Show your user name, role and group.",
+    "cmd": "(Invoke-RestMethod -Uri 'https://lab-acas/rest/currentUser' -Headers $headers).response | Select-Object -Property username, role, group",
+    "require": [
+     "invoke-restmethod",
+     "currentuser",
+     "\\$headers"
+    ]
+   },
+   {
+    "say": "Which repositories can you see?",
+    "cmd": "(Invoke-RestMethod -Uri 'https://lab-acas/rest/repository' -Headers $headers).response",
+    "require": [
+     "invoke-restmethod",
+     "repository"
+    ]
+   },
+   {
+    "say": "List the newest scan results, with their status and start time.",
+    "cmd": "$results = (Invoke-RestMethod -Uri 'https://lab-acas/rest/scanResult?fields=name,status,startTime,scannedIPs' -Headers $headers).response.usable\n$results | Select-Object -First 4",
+    "require": [
+     "scanresult",
+     "fields="
+    ]
+   },
+   {
+    "say": "When did the newest one start? Turn its Unix time into a date.",
+    "cmd": "[DateTimeOffset]::FromUnixTimeSeconds([int64]$results[0].startTime).LocalDateTime",
+    "require": [
+     "fromunixtimeseconds"
+    ]
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-01-Get-AcasInfo.ps1",
+    "require": [
+     "day-01-get-acasinfo"
+    ]
+   },
+   {
+    "say": "Write down who administers ACAS where you work, and who to ask for an account, a role change or a new scan.",
+    "think": true
+   }
+  ],
+  "2": [
+   {
+    "say": "Put your API keys in a header.",
+    "cmd": "$headers = @{ 'x-apikey' = (Get-Secret -Name LabAcasApiKey -AsPlainText) }",
+    "require": [
+     "x-apikey",
+     "labacasapikey"
+    ]
+   },
+   {
+    "say": "Run the IP Summary: one row per host, with counts by severity.",
+    "cmd": "$body = @{ type = 'vuln'; sourceType = 'cumulative'; query = @{ type = 'vuln'; tool = 'sumip'; filters = @() } } | ConvertTo-Json -Depth 6\n(Invoke-RestMethod -Uri 'https://lab-acas/rest/analysis' -Method Post -Headers $headers -Body $body -ContentType 'application/json').response.results |\n    Format-Table -Property dnsName, severityCritical, severityHigh, severityMedium -AutoSize",
+    "require": [
+     "sumip",
+     "convertto-json",
+     "-depth",
+     "analysis"
+    ]
+   },
+   {
+    "say": "Load the ACAS helper functions from Day 2.",
+    "cmd": ". C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1",
+    "require": [
+     "day-02-acashelpers"
+    ]
+   },
+   {
+    "say": "The five most severe findings on LAB-WEB01.",
+    "cmd": "Get-AcasVuln -Filter @{ dnsName = 'lab-web01.lab.local' } |\n    Select-Object -First 5 -Property pluginID, pluginName, @{ Name = 'Severity'; Expression = { $_.severity.name } }, port",
+    "require": [
+     "get-acasvuln",
+     "lab-web01"
+    ]
+   },
+   {
+    "say": "The Vulnerability Summary: which plugin is on the most hosts?",
+    "cmd": "Get-AcasVuln -Tool sumid | Select-Object -Property pluginID, name, hostTotal",
+    "require": [
+     "get-acasvuln",
+     "sumid"
+    ]
+   },
+   {
+    "say": "The newest scan result on its own. Is LAB-SQL01 in it?",
+    "cmd": "$newest = (Invoke-AcasApi -Path 'scanResult?fields=name,startTime').usable[0]\nGet-AcasVuln -Tool sumip -ScanResultId $newest.id | Select-Object -Property dnsName, ip",
+    "require": [
+     "scanresultid"
+    ],
+    "note": "Only the two web servers. Day 3 explains why."
+   },
+   {
+    "say": "When was LAB-SQL01 last scanned?",
+    "cmd": "Get-AcasVuln -Tool sumip -Filter @{ dnsName = 'lab-sql01.lab.local' } | Select-Object -Property dnsName, ip, @{ Name = 'LastSeen'; Expression = { ConvertFrom-AcasTime $_.lastSeen } }",
+    "require": [
+     "lab-sql01",
+     "convertfrom-acastime"
+    ]
+   }
+  ],
+  "3": [
+   {
+    "say": "Read the server inventory.",
+    "cmd": "$inventory = Import-Csv -Path C:\\Lab\\ACAS\\inventory.csv\n$inventory",
+    "require": [
+     "import-csv",
+     "inventory"
+    ]
+   },
+   {
+    "say": "Where does each name point now?",
+    "cmd": "foreach ($server in $inventory) { Resolve-DnsName -Name $server.Name | Select-Object -Property Name, IPAddress }",
+    "require": [
+     "resolve-dnsname"
+    ]
+   },
+   {
+    "say": "Load the ACAS helper functions from Day 2.",
+    "cmd": ". C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1",
+    "require": [
+     "day-02-acashelpers"
+    ]
+   },
+   {
+    "say": "What's in asset list 11, the one the weekly scan uses?",
+    "cmd": "(Invoke-AcasApi -Path 'asset/11?fields=name,type,definedIPs').definedIPs -split ','",
+    "require": [
+     "asset/11",
+     "definedips"
+    ],
+    "note": "10.10.20.23 belongs to nobody now: LAB-SQL01 moved to 10.10.20.31 when it was rebuilt."
+   },
+   {
+    "say": "Run the example script to compare the list with the inventory.",
+    "cmd": "C:\\Lab\\Scripts\\day-03-Compare-AssetList.ps1",
+    "require": [
+     "day-03-compare-assetlist"
+    ]
+   },
+   {
+    "say": "Fix the list: swap the stale address for LAB-SQL01's address now.",
+    "cmd": "Invoke-AcasApi -Path 'asset/11' -Method PATCH -Body @{ definedIPs = '10.10.20.21,10.10.20.22,10.10.20.31' } | Select-Object -Property name, definedIPs",
+    "require": [
+     "asset/11",
+     "patch",
+     "10\\.10\\.20\\.31"
+    ]
+   },
+   {
+    "say": "Run the comparison again.",
+    "cmd": "C:\\Lab\\Scripts\\day-03-Compare-AssetList.ps1",
+    "require": [
+     "day-03-compare-assetlist"
+    ]
+   },
+   {
+    "say": "Make a DNS name list too, so the next rebuild doesn't break it.",
+    "cmd": "Invoke-AcasApi -Path asset -Method POST -Body @{ name = 'Lab servers (DNS)'; type = 'dnsname'; definedDNSNames = 'lab-web01.lab.local,lab-web02.lab.local,lab-sql01.lab.local' } |\n    Select-Object -Property id, name, type",
+    "require": [
+     "invoke-acasapi",
+     "post",
+     "dnsname"
+    ]
+   },
+   {
+    "say": "Write the ticket note: the list's name and ID, the stale address and what replaced it, and how long LAB-SQL01 went unscanned.",
+    "think": true
+   }
+  ],
+  "4": [
+   {
+    "say": "Load the ACAS helper functions from Day 2.",
+    "cmd": ". C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1",
+    "require": [
+     "day-02-acashelpers"
+    ]
+   },
+   {
+    "say": "List the policies and their templates.",
+    "cmd": "(Invoke-AcasApi -Path 'policy?fields=name,policyTemplate').usable | Select-Object -Property id, name, @{ Name = 'Template'; Expression = { $_.policyTemplate.name } }",
+    "require": [
+     "policy",
+     "policytemplate"
+    ]
+   },
+   {
+    "say": "Which families does each policy run, and which uses an audit file?",
+    "cmd": "foreach ($id in '21', '22', '23') { Invoke-AcasApi -Path \"policy/$($id)?fields=name,families,auditFiles\" | Select-Object -Property id, name, families }",
+    "require": [
+     "policy/",
+     "families"
+    ]
+   },
+   {
+    "say": "Read plugin 42873.",
+    "cmd": "Invoke-AcasApi -Path 'plugin/42873' | Select-Object -Property id, name, riskFactor, synopsis, solution",
+    "require": [
+     "plugin/42873"
+    ]
+   },
+   {
+    "say": "List the scans with their policy and targets.",
+    "cmd": "(Invoke-AcasApi -Path 'scan?fields=name,policy,assets').usable | Select-Object -Property id, name, @{ Name = 'Policy'; Expression = { $_.policy.name } }, @{ Name = 'Targets'; Expression = { $_.assets.name -join ', ' } }",
+    "require": [
+     "scan\\?fields",
+     "policy"
+    ]
+   },
+   {
+    "say": "Run the example script for one table of every scan.",
+    "cmd": "C:\\Lab\\Scripts\\day-04-Get-ScanPlan.ps1",
+    "require": [
+     "day-04-get-scanplan"
+    ],
+    "note": "The host discovery scan has no credentials, which is fine for what it does."
+   },
+   {
+    "say": "Write a scan request for LAB-SQL01: policy by name and ID, asset list, and why.",
+    "think": true
+   }
+  ],
+  "5": [
+   {
+    "say": "Does SMB answer on each lab server, and can you reach the admin share?",
+    "cmd": "foreach ($server in 'LAB-WEB01', 'LAB-WEB02', 'LAB-SQL01') {\n    [pscustomobject]@{ Server = $server; Port445 = (Test-NetConnection -ComputerName $server -Port 445).TcpTestSucceeded; AdminShare = Test-Path -Path \"\\\\$server\\C$\" }\n}",
+    "require": [
+     "test-netconnection",
+     "445",
+     "test-path"
+    ]
+   },
+   {
+    "say": "What state is Remote Registry in on each server?",
+    "cmd": "Get-Service -Name RemoteRegistry -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01 | Select-Object -Property MachineName, Status, StartType",
+    "require": [
+     "get-service",
+     "remoteregistry",
+     "-computername"
+    ]
+   },
+   {
+    "say": "Load the ACAS helper functions from Day 2.",
+    "cmd": ". C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1",
+    "require": [
+     "day-02-acashelpers"
+    ]
+   },
+   {
+    "say": "What does the scan say? Look for plugins 26917 and 21745.",
+    "cmd": "Get-AcasVuln -Filter @{ pluginID = '26917,21745' } | Select-Object -Property dnsName, pluginID, pluginName",
+    "require": [
+     "26917",
+     "21745"
+    ]
+   },
+   {
+    "say": "Run the readiness check.",
+    "cmd": "C:\\Lab\\Scripts\\day-05-Test-ScanReadiness.ps1",
+    "require": [
+     "day-05-test-scanreadiness"
+    ]
+   },
+   {
+    "say": "Try starting Remote Registry on LAB-WEB02 as it is.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB02 -ScriptBlock { Start-Service -Name RemoteRegistry }",
+    "require": [
+     "invoke-command",
+     "lab-web02",
+     "start-service"
+    ],
+    "note": "It fails: a Disabled service can't be started."
+   },
+   {
+    "say": "Preview setting it to Automatic.",
+    "cmd": "Set-Service -Name RemoteRegistry -StartupType Automatic -ComputerName LAB-WEB02 -WhatIf",
+    "require": [
+     "set-service",
+     "remoteregistry",
+     "lab-web02",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Set it to Automatic and start it.",
+    "cmd": "Set-Service -Name RemoteRegistry -StartupType Automatic -Status Running -ComputerName LAB-WEB02",
+    "require": [
+     "set-service",
+     "remoteregistry",
+     "automatic",
+     "lab-web02"
+    ]
+   },
+   {
+    "say": "Run the readiness check again.",
+    "cmd": "C:\\Lab\\Scripts\\day-05-Test-ScanReadiness.ps1",
+    "require": [
+     "day-05-test-scanreadiness"
+    ]
+   },
+   {
+    "say": "Write the ticket note: the server, the setting before and after, and the readiness check before and after.",
+    "think": true
+   }
+  ],
+  "6": [
+   {
+    "say": "Load the ACAS helper functions from Day 2.",
+    "cmd": ". C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1",
+    "require": [
+     "day-02-acashelpers"
+    ]
+   },
+   {
+    "say": "Read the Credentialed checks line of plugin 19506 for every host.",
+    "cmd": "foreach ($row in Get-AcasVuln -Filter @{ pluginID = '19506' }) {\n    \"$($row.dnsName): $(($row.pluginText -split \"`n\") -match '^Credentialed checks')\"\n}",
+    "require": [
+     "19506",
+     "credentialed checks"
+    ]
+   },
+   {
+    "say": "Why didn't LAB-WEB02 log in? Read 21745 and 26917 for it.",
+    "cmd": "Get-AcasVuln -Filter @{ pluginID = '21745,26917'; dnsName = 'lab-web02.lab.local' } | ForEach-Object { $_.pluginText }",
+    "require": [
+     "21745",
+     "lab-web02"
+    ]
+   },
+   {
+    "say": "Compare the IP Summary for the three hosts.",
+    "cmd": "Get-AcasVuln -Tool sumip | Select-Object -Property dnsName, severityHigh, severityMedium, severityInfo",
+    "require": [
+     "sumip"
+    ],
+    "note": "LAB-WEB02 looks best only because its scan saw the least."
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-06-Get-CredentialStatus.ps1",
+    "require": [
+     "day-06-get-credentialstatus"
+    ]
+   },
+   {
+    "say": "Fix Remote Registry on LAB-WEB02.",
+    "cmd": "Set-Service -Name RemoteRegistry -StartupType Automatic -Status Running -ComputerName LAB-WEB02",
+    "require": [
+     "set-service",
+     "remoteregistry",
+     "lab-web02"
+    ]
+   },
+   {
+    "say": "Launch the weekly scan (ID 31).",
+    "cmd": "$new = (Invoke-AcasApi -Path 'scan/31/launch' -Method POST).scanResult\n$new | Select-Object -Property id, status",
+    "require": [
+     "scan/31/launch"
+    ]
+   },
+   {
+    "say": "Check every host in the new scan result.",
+    "cmd": "C:\\Lab\\Scripts\\day-06-Get-CredentialStatus.ps1 -ScanResultId $new.id",
+    "require": [
+     "day-06-get-credentialstatus",
+     "-scanresultid"
+    ]
+   },
+   {
+    "say": "What showed up on LAB-WEB02 now that the scan could log in?",
+    "cmd": "Get-AcasVuln -ScanResultId $new.id -Filter @{ dnsName = 'lab-web02.lab.local'; severity = '2,3,4' } | Select-Object -Property pluginID, pluginName",
+    "require": [
+     "scanresultid",
+     "lab-web02"
+    ],
+    "note": "LabZip (900230) was there all along."
+   },
+   {
+    "say": "Write the ticket note: the scan results before and after, the Credentialed checks line per host, the cause and fix, and what appeared.",
+    "think": true
+   }
+  ],
+  "7": [
+   {
+    "say": "Load the ACAS helper functions from Day 2.",
+    "cmd": ". C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1",
+    "require": [
+     "day-02-acashelpers"
+    ]
+   },
+   {
+    "say": "List the scans and how often they repeat.",
+    "cmd": "(Invoke-AcasApi -Path 'scan?fields=name,schedule').usable | Select-Object -Property id, name, @{ Name = 'Repeat'; Expression = { $_.schedule.repeatRule } }",
+    "require": [
+     "schedule"
+    ]
+   },
+   {
+    "say": "Create an on-demand scan of just LAB-WEB01.",
+    "cmd": "$scan = Invoke-AcasApi -Path scan -Method POST -Body @{\n    name = 'Re-scan LAB-WEB01 (Test)'; type = 'policy'; policy = @{ id = '21' }; credentials = @( @{ id = '41' } )\n    ipList = '10.10.20.21'; repository = @{ id = '1' }; schedule = @{ type = 'template' }\n}\n$scan | Select-Object -Property id, name, ipList",
+    "require": [
+     "invoke-acasapi",
+     "post",
+     "iplist",
+     "10\\.10\\.20\\.21"
+    ]
+   },
+   {
+    "say": "Launch it, and poll until it's finished.",
+    "cmd": "$resultId = (Invoke-AcasApi -Path \"scan/$($scan.id)/launch\" -Method POST).scanResult.id\ndo {\n    Start-Sleep -Seconds 30\n    $status = (Invoke-AcasApi -Path \"scanResult/$($resultId)?fields=status\").status\n    \"Status: $status\"\n} until ($status -in 'Completed', 'Error', 'Partial')",
+    "require": [
+     "launch",
+     "scanresult/",
+     "until"
+    ]
+   },
+   {
+    "say": "Did it scan one host, with credentials?",
+    "cmd": "Get-AcasVuln -ScanResultId $resultId -Filter @{ pluginID = '19506' } | ForEach-Object { $_.dnsName; ($_.pluginText -split \"`n\") -match 'Credentialed' }",
+    "require": [
+     "scanresultid",
+     "19506"
+    ]
+   },
+   {
+    "say": "Schedule a weekly scan of the DNS list for a Sunday window.",
+    "cmd": "Invoke-AcasApi -Path scan -Method POST -Body @{\n    name = 'Lab servers (DNS) - Sunday window'; type = 'policy'; policy = @{ id = '21' }; credentials = @( @{ id = '41' } )\n    assets = @( @{ id = '12' } ); repository = @{ id = '1' }\n    schedule = @{ type = 'ical'; start = 'TZID=America/New_York:20270103T010000'; repeatRule = 'FREQ=WEEKLY;INTERVAL=1;BYDAY=SU' }\n} | Select-Object -Property id, name",
+    "require": [
+     "ical",
+     "byday=su"
+    ]
+   },
+   {
+    "say": "Re-scan LAB-WEB02 and LAB-SQL01 with the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-07-Start-HostRescan.ps1 -ComputerName LAB-WEB02, LAB-SQL01",
+    "require": [
+     "day-07-start-hostrescan",
+     "lab-web02",
+     "lab-sql01"
+    ]
+   },
+   {
+    "say": "Write the note to the server owners before a scan in a window: servers by name, window, policy, and what they might notice.",
+    "think": true
+   }
+  ],
+  "8": [
+   {
+    "say": "Load the ACAS helper functions from Day 2.",
+    "cmd": ". C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1",
+    "require": [
+     "day-02-acashelpers"
+    ]
+   },
+   {
+    "say": "Read plugin 42873 on LAB-WEB01: severity, port and scores.",
+    "cmd": "$f = Get-AcasVuln -Filter @{ pluginID = '42873'; dnsName = 'lab-web01.lab.local' }\n$f | Select-Object -Property pluginID, @{ Name = 'Severity'; Expression = { $_.severity.name } }, port, cvssV3BaseScore, vprScore, cve",
+    "require": [
+     "42873",
+     "lab-web01"
+    ]
+   },
+   {
+    "say": "Read the evidence: the plugin output.",
+    "cmd": "$f.pluginText",
+    "require": [
+     "plugintext"
+    ]
+   },
+   {
+    "say": "How many days has it been open?",
+    "cmd": "((Get-Date) - (ConvertFrom-AcasTime $f.firstSeen)).Days",
+    "require": [
+     "firstseen"
+    ]
+   },
+   {
+    "say": "Read plugin 900230's output on LAB-WEB01.",
+    "cmd": "(Get-AcasVuln -Filter @{ pluginID = '900230'; dnsName = 'lab-web01.lab.local' }).pluginText",
+    "require": [
+     "900230"
+    ]
+   },
+   {
+    "say": "Check that evidence on the server: the folder and the uninstall entry.",
+    "cmd": "Get-ChildItem -Path 'C:\\Program Files\\LabZip'\nGet-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\LabZip' | Select-Object -Property DisplayName, DisplayVersion",
+    "require": [
+     "labzip"
+    ]
+   },
+   {
+    "say": "Which findings have a public exploit?",
+    "cmd": "Get-AcasVuln -Filter @{ exploitAvailable = 'true' } | Select-Object -Property dnsName, pluginID, pluginName, vprScore",
+    "require": [
+     "exploitavailable"
+    ]
+   },
+   {
+    "say": "One line per finding for LAB-WEB01, with the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-08-Format-Finding.ps1 -ComputerName LAB-WEB01",
+    "require": [
+     "day-08-format-finding",
+     "lab-web01"
+    ]
+   },
+   {
+    "say": "And for LAB-SQL01.",
+    "cmd": "C:\\Lab\\Scripts\\day-08-Format-Finding.ps1 -ComputerName LAB-SQL01",
+    "require": [
+     "day-08-format-finding",
+     "lab-sql01"
+    ],
+    "note": "Its findings are old: LAB-SQL01 hasn't been scanned since its rebuild (Day 3)."
+   },
+   {
+    "say": "Write three findings as one-line summaries with the plugin output under each, as in a ticket.",
+    "think": true
+   }
+  ],
+  "9": [
+   {
+    "say": "Load the ACAS helper functions from Day 2.",
+    "cmd": ". C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1",
+    "require": [
+     "day-02-acashelpers"
+    ]
+   },
+   {
+    "say": "Every critical and high finding.",
+    "cmd": "Get-AcasVuln -Filter @{ severity = '3,4' } | Select-Object -Property dnsName, pluginID, @{ Name = 'Severity'; Expression = { $_.severity.name } }",
+    "require": [
+     "severity",
+     "'3,4'"
+    ]
+   },
+   {
+    "say": "Only the ones first seen 30 or more days ago.",
+    "cmd": "Get-AcasVuln -Filter @{ severity = '3,4'; firstSeen = '30:all' } |\n    Select-Object -Property dnsName, pluginID, @{ Name = 'Days'; Expression = { ((Get-Date) - (ConvertFrom-AcasTime $_.firstSeen)).Days } }",
+    "require": [
+     "firstseen",
+     "30:all"
+    ]
+   },
+   {
+    "say": "Hosts not seen in two weeks.",
+    "cmd": "Get-AcasVuln -Tool sumip -Filter @{ lastSeen = '14:all' } | Select-Object -Property dnsName, ip",
+    "require": [
+     "lastseen",
+     "14:all"
+    ]
+   },
+   {
+    "say": "The most widespread medium-and-up problems.",
+    "cmd": "Get-AcasVuln -Tool sumid -Filter @{ severity = '2,3,4' } | Select-Object -Property pluginID, name, hostTotal",
+    "require": [
+     "sumid"
+    ]
+   },
+   {
+    "say": "Export the overdue list to a dated CSV.",
+    "cmd": "$file = \"C:\\Lab\\ACAS\\Exports\\overdue-high-$(Get-Date -Format 'yyyy-MM-dd').csv\"\nGet-AcasVuln -Filter @{ severity = '3,4'; firstSeen = '30:all' } |\n    Select-Object -Property dnsName, ip, pluginID, pluginName, port, solution |\n    Export-Csv -Path $file -NoTypeInformation\nImport-Csv -Path $file | Select-Object -Property dnsName, pluginID",
+    "require": [
+     "export-csv",
+     "import-csv"
+    ]
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-09-Export-AgedFindings.ps1",
+    "require": [
+     "day-09-export-agedfindings"
+    ]
+   },
+   {
+    "say": "Write the ticket note for the export: the filters, the time you ran it, and the file name.",
+    "think": true
+   }
+  ],
+  "10": [
+   {
+    "say": "List the notices.",
+    "cmd": "Get-ChildItem -Path C:\\Lab\\ACAS\\Notices",
+    "require": [
+     "notices"
+    ]
+   },
+   {
+    "say": "Read IAVA 2026-A-0901.",
+    "cmd": "Get-Content -Path C:\\Lab\\ACAS\\Notices\\IAVA-2026-A-0901.txt",
+    "require": [
+     "iava-2026-a-0901"
+    ]
+   },
+   {
+    "say": "Load the ACAS helper functions from Day 2.",
+    "cmd": ". C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1",
+    "require": [
+     "day-02-acashelpers"
+    ]
+   },
+   {
+    "say": "Every finding with an IAVA reference.",
+    "cmd": "Get-AcasVuln -Filter @{ xref = 'IAVA' } | Select-Object -Property dnsName, pluginID, xref",
+    "require": [
+     "xref",
+     "iava"
+    ]
+   },
+   {
+    "say": "Everything IAVA 2026-A-0901 covers.",
+    "cmd": "Get-AcasVuln -Filter @{ xref = 'IAVA 2026-A-0901' } | Select-Object -Property dnsName, ip, pluginID",
+    "require": [
+     "2026-a-0901"
+    ]
+   },
+   {
+    "say": "Group the medium-and-up findings by their fix.",
+    "cmd": "Get-AcasVuln -Filter @{ severity = '2,3,4' } | Group-Object -Property solution | Select-Object -Property Count, Name",
+    "require": [
+     "group-object",
+     "solution"
+    ]
+   },
+   {
+    "say": "Run the fix list.",
+    "cmd": "C:\\Lab\\Scripts\\day-10-Get-FixList.ps1",
+    "require": [
+     "day-10-get-fixlist"
+    ]
+   },
+   {
+    "say": "Was every server in the fix list scanned with credentials? What does that mean for the LabZip line? (Day 6.)",
+    "think": true
+   },
+   {
+    "say": "Write the first three fix lines as tickets: fix, plugins, servers by name, IAVA and date, window and reboot.",
+    "think": true
+   }
+  ],
+  "11": [
+   {
+    "say": "Load the ACAS helper functions from Day 2.",
+    "cmd": ". C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1",
+    "require": [
+     "day-02-acashelpers"
+    ]
+   },
+   {
+    "say": "List the failed compliance checks.",
+    "cmd": "Get-AcasVuln -Filter @{ pluginID = '21156'; severity = '3' } | Select-Object -Property dnsName, pluginName",
+    "require": [
+     "21156"
+    ]
+   },
+   {
+    "say": "Read LABSTIG-0020's output.",
+    "cmd": "(Get-AcasVuln -Filter @{ pluginID = '21156'; pluginName = 'LABSTIG-0020'; severity = '3' }).pluginText",
+    "require": [
+     "labstig-0020"
+    ]
+   },
+   {
+    "say": "Run the example script for the checklist.",
+    "cmd": "C:\\Lab\\Scripts\\day-11-Get-ComplianceFailures.ps1",
+    "require": [
+     "day-11-get-compliancefailures"
+    ]
+   },
+   {
+    "say": "Fix the asset list so LAB-SQL01 is scanned at its address now.",
+    "cmd": "Invoke-AcasApi -Path 'asset/11' -Method PATCH -Body @{ definedIPs = '10.10.20.21,10.10.20.22,10.10.20.31' } | Select-Object -Property name, definedIPs",
+    "require": [
+     "asset/11",
+     "10\\.10\\.20\\.31"
+    ]
+   },
+   {
+    "say": "Fix LABSTIG-0020 on LAB-SQL01 the command way.",
+    "cmd": "Invoke-Command -ComputerName LAB-SQL01 -ScriptBlock {\n    Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System' -Name DontDisplayLastUserName -Value 1\n    Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System' -Name DontDisplayLastUserName\n} | Select-Object -Property PSComputerName, DontDisplayLastUserName",
+    "require": [
+     "set-itemproperty",
+     "dontdisplaylastusername",
+     "lab-sql01"
+    ]
+   },
+   {
+    "say": "Preview removing SMB 1.0 from LAB-SQL01.",
+    "cmd": "Uninstall-WindowsFeature -Name FS-SMB1 -ComputerName LAB-SQL01 -WhatIf",
+    "require": [
+     "uninstall-windowsfeature",
+     "fs-smb1",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Remove it (on a real server, this waits for a window: it needs a restart).",
+    "cmd": "Uninstall-WindowsFeature -Name FS-SMB1 -ComputerName LAB-SQL01",
+    "require": [
+     "uninstall-windowsfeature",
+     "fs-smb1",
+     "lab-sql01"
+    ]
+   },
+   {
+    "say": "Re-scan LAB-SQL01 with the compliance policy.",
+    "cmd": "$scan = Invoke-AcasApi -Path scan -Method POST -Body @{ name = 'STIG re-scan LAB-SQL01 (Test)'; type = 'policy'; policy = @{ id = '23' }; credentials = @( @{ id = '41' } ); ipList = '10.10.20.31'; repository = @{ id = '1' }; schedule = @{ type = 'template' } }\n$resultId = (Invoke-AcasApi -Path \"scan/$($scan.id)/launch\" -Method POST).scanResult.id",
+    "require": [
+     "id = '23'",
+     "iplist"
+    ]
+   },
+   {
+    "say": "What's still failing in the new result?",
+    "cmd": "C:\\Lab\\Scripts\\day-11-Get-ComplianceFailures.ps1 -ScanResultId $resultId",
+    "require": [
+     "day-11-get-compliancefailures",
+     "-scanresultid"
+    ],
+    "note": "Nothing: both checks pass now."
+   },
+   {
+    "say": "Write the ticket note, with the click way and the at-scale way you'd use on a real network.",
+    "think": true
+   }
+  ],
+  "12": [
+   {
+    "say": "Load the ACAS helper functions from Day 2.",
+    "cmd": ". C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1",
+    "require": [
+     "day-02-acashelpers"
+    ]
+   },
+   {
+    "say": "Find the newest weekly scan result, and LAB-WEB01's findings in it.",
+    "cmd": "$before = (Invoke-AcasApi -Path 'scanResult?fields=name,startTime').usable | Where-Object name -like '*weekly*' | Select-Object -First 1\nGet-AcasVuln -ScanResultId $before.id -Filter @{ dnsName = 'lab-web01.lab.local'; severity = '2,3,4' } | Select-Object -Property pluginID, pluginName, port",
+    "require": [
+     "\\$before",
+     "scanresultid"
+    ]
+   },
+   {
+    "say": "Are the SCHANNEL keys there now?",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01 -ScriptBlock {\n    Test-Path -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\TLS 1.0\\Server'\n    Test-Path -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Ciphers\\Triple DES 168'\n}",
+    "require": [
+     "schannel",
+     "test-path"
+    ]
+   },
+   {
+    "say": "Turn off TLS 1.0 and 3DES on LAB-WEB01.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01 -ScriptBlock {\n    $base = 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL'\n    New-Item -Path \"$base\\Protocols\\TLS 1.0\\Server\" -Force | Out-Null\n    New-ItemProperty -Path \"$base\\Protocols\\TLS 1.0\\Server\" -Name Enabled -Value 0 -PropertyType DWord -Force | Out-Null\n    New-ItemProperty -Path \"$base\\Protocols\\TLS 1.0\\Server\" -Name DisabledByDefault -Value 1 -PropertyType DWord -Force | Out-Null\n    New-Item -Path \"$base\\Ciphers\\Triple DES 168\" -Force | Out-Null\n    New-ItemProperty -Path \"$base\\Ciphers\\Triple DES 168\" -Name Enabled -Value 0 -PropertyType DWord -Force | Out-Null\n}",
+    "require": [
+     "tls 1\\.0",
+     "triple des 168",
+     "new-itemproperty"
+    ]
+   },
+   {
+    "say": "Preview the restart a real server would need.",
+    "cmd": "Restart-Computer -ComputerName LAB-WEB01 -WhatIf",
+    "require": [
+     "restart-computer",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Re-scan LAB-WEB01 with Day 7's script.",
+    "cmd": "$after = C:\\Lab\\Scripts\\day-07-Start-HostRescan.ps1 -ComputerName LAB-WEB01\n$after",
+    "require": [
+     "day-07-start-hostrescan",
+     "lab-web01"
+    ]
+   },
+   {
+    "say": "Compare the two scan results for LAB-WEB01.",
+    "cmd": "C:\\Lab\\Scripts\\day-12-Compare-ScanResult.ps1 -BeforeId $before.id -AfterId $after.ScanResult -ComputerName LAB-WEB01",
+    "require": [
+     "day-12-compare-scanresult",
+     "-beforeid",
+     "-afterid"
+    ],
+    "note": "104743 and 42873 are FIXED. LabZip is STILL OPEN: a different fix."
+   },
+   {
+    "say": "Write the closing note: before and after scan result IDs, the comparison, and that LAB-WEB02 still needs the same fix.",
+    "think": true
+   }
+  ],
+  "13": [
+   {
+    "say": "Load the ACAS helper functions from Day 2.",
+    "cmd": ". C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1",
+    "require": [
+     "day-02-acashelpers"
+    ]
+   },
+   {
+    "say": "Read plugin 900301's output on LAB-SQL01.",
+    "cmd": "(Get-AcasVuln -Filter @{ pluginID = '900301' }).pluginText",
+    "require": [
+     "900301"
+    ]
+   },
+   {
+    "say": "Is the program on the server? Is its uninstall entry?",
+    "cmd": "Invoke-Command -ComputerName LAB-SQL01 -ScriptBlock {\n    Test-Path -Path 'C:\\Program Files\\LabReader'\n    Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*' | Where-Object DisplayName -like 'LabReader*' | Select-Object -Property DisplayName, InstallLocation\n}",
+    "require": [
+     "labreader",
+     "test-path"
+    ]
+   },
+   {
+    "say": "False positive, leftover, real-fixable or can't-fix-yet? Write your evidence as you would in the ticket.",
+    "think": true
+   },
+   {
+    "say": "Preview removing the leftover entry.",
+    "cmd": "Invoke-Command -ComputerName LAB-SQL01 -ScriptBlock { Remove-Item -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\LabReader' -WhatIf }",
+    "require": [
+     "remove-item",
+     "labreader",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Remove it.",
+    "cmd": "Invoke-Command -ComputerName LAB-SQL01 -ScriptBlock { Remove-Item -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\LabReader' }",
+    "require": [
+     "remove-item",
+     "labreader"
+    ]
+   },
+   {
+    "say": "Re-scan LAB-SQL01, and list what's still open.",
+    "cmd": "$rescan = C:\\Lab\\Scripts\\day-07-Start-HostRescan.ps1 -ComputerName LAB-SQL01\nGet-AcasVuln -ScanResultId $rescan.ScanResult -Filter @{ severity = '2,3,4' } | Select-Object -Property pluginID, pluginName, port",
+    "require": [
+     "day-07-start-hostrescan",
+     "lab-sql01"
+    ]
+   },
+   {
+    "say": "Build the risk acceptance request for the self-signed certificate.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-New-RiskRequest.ps1 -PluginId 57582 -ComputerName LAB-SQL01 -Port 1433 -Reason 'CA certificate planned for the next window' -Ticket 120",
+    "require": [
+     "day-13-new-riskrequest",
+     "57582"
+    ]
+   },
+   {
+    "say": "Preview submitting it.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-New-RiskRequest.ps1 -PluginId 57582 -ComputerName LAB-SQL01 -Port 1433 -Reason 'CA certificate planned for the next window' -Ticket 120 -Submit -WhatIf",
+    "require": [
+     "day-13-new-riskrequest",
+     "-submit",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Submit it.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-New-RiskRequest.ps1 -PluginId 57582 -ComputerName LAB-SQL01 -Port 1433 -Reason 'CA certificate planned for the next window' -Ticket 120 -Submit",
+    "require": [
+     "day-13-new-riskrequest",
+     "-submit"
+    ]
+   },
+   {
+    "say": "Check it's listed with the accepted ones.",
+    "cmd": "Get-AcasVuln -Filter @{ pluginID = '57582'; acceptRiskStatus = 'accepted' } | Select-Object -Property dnsName, ip, port",
+    "require": [
+     "acceptriskstatus"
+    ]
+   }
+  ],
+  "14": [
+   {
+    "say": "Load the ACAS helper functions from Day 2.",
+    "cmd": ". C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1",
+    "require": [
+     "day-02-acashelpers"
+    ]
+   },
+   {
+    "say": "Open findings by server.",
+    "cmd": "Get-AcasVuln -Tool sumip | Select-Object -Property dnsName, severityCritical, severityHigh, severityMedium",
+    "require": [
+     "sumip"
+    ]
+   },
+   {
+    "say": "Bucket the highs and criticals by age.",
+    "cmd": "Get-AcasVuln -Filter @{ severity = '3,4' } | ForEach-Object {\n    $days = ((Get-Date) - (ConvertFrom-AcasTime $_.firstSeen)).Days\n    if ($days -le 30) { '0-30' } elseif ($days -le 90) { '31-90' } else { 'over 90' }\n} | Group-Object | Select-Object -Property Name, Count",
+    "require": [
+     "firstseen",
+     "group-object"
+    ]
+   },
+   {
+    "say": "Run the report.",
+    "cmd": "C:\\Lab\\Scripts\\day-14-New-FindingReport.ps1",
+    "require": [
+     "day-14-new-findingreport"
+    ],
+    "note": "LAB-SQL01 shows nothing because it wasn't scanned at its new address. A total that leaves out a server isn't a good total."
+   },
+   {
+    "say": "Fix the coverage gap: the asset list, then the weekly scan.",
+    "cmd": "Invoke-AcasApi -Path 'asset/11' -Method PATCH -Body @{ definedIPs = '10.10.20.21,10.10.20.22,10.10.20.31' } | Select-Object -Property name, definedIPs\nSet-Service -Name RemoteRegistry -StartupType Automatic -Status Running -ComputerName LAB-WEB02\n(Invoke-AcasApi -Path 'scan/31/launch' -Method POST).scanResult | Select-Object -Property id, status",
+    "require": [
+     "asset/11",
+     "scan/31/launch"
+    ]
+   },
+   {
+    "say": "Run the report again.",
+    "cmd": "C:\\Lab\\Scripts\\day-14-New-FindingReport.ps1",
+    "require": [
+     "day-14-new-findingreport"
+    ]
+   },
+   {
+    "say": "Read the app owner's note about LabZip.",
+    "cmd": "Get-Content -Path C:\\Lab\\ACAS\\Notes\\labzip-owner.txt",
+    "require": [
+     "labzip-owner"
+    ]
+   },
+   {
+    "say": "Write a POA&M entry for LAB-WEB01's LabZip finding, with every field from the table in Read.",
+    "think": true
+   },
+   {
+    "say": "Say in two sentences, as you would to a manager, what the report shows.",
+    "think": true
+   }
+  ],
+  "15": [
+   {
+    "say": "Read the notice.",
+    "cmd": "Get-Content -Path C:\\Lab\\ACAS\\Notices\\IAVA-2026-A-0907.txt",
+    "require": [
+     "iava-2026-a-0907"
+    ]
+   },
+   {
+    "say": "Load the ACAS helper functions from Day 2.",
+    "cmd": ". C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1",
+    "require": [
+     "day-02-acashelpers"
+    ]
+   },
+   {
+    "say": "What does ACAS already show for plugin 900230?",
+    "cmd": "Get-AcasVuln -Filter @{ pluginID = '900230' } | Select-Object -Property dnsName, ip",
+    "require": [
+     "900230"
+    ]
+   },
+   {
+    "say": "Status of every server, before checking anything.",
+    "cmd": "C:\\Lab\\Scripts\\day-15-Get-NoticeStatus.ps1",
+    "require": [
+     "day-15-get-noticestatus"
+    ]
+   },
+   {
+    "say": "Fix what stops servers being scanned properly: the asset list and Remote Registry.",
+    "cmd": "Invoke-AcasApi -Path 'asset/11' -Method PATCH -Body @{ definedIPs = '10.10.20.21,10.10.20.22,10.10.20.31' } | Select-Object -Property name, definedIPs\nSet-Service -Name RemoteRegistry -StartupType Automatic -Status Running -ComputerName LAB-WEB02",
+    "require": [
+     "asset/11",
+     "set-service"
+    ]
+   },
+   {
+    "say": "Run the weekly scan, and check every host logged in.",
+    "cmd": "$scan = (Invoke-AcasApi -Path 'scan/31/launch' -Method POST).scanResult.id\nC:\\Lab\\Scripts\\day-06-Get-CredentialStatus.ps1 -ScanResultId $scan",
+    "require": [
+     "scan/31/launch",
+     "day-06-get-credentialstatus"
+    ]
+   },
+   {
+    "say": "Status of every server now.",
+    "cmd": "C:\\Lab\\Scripts\\day-15-Get-NoticeStatus.ps1",
+    "require": [
+     "day-15-get-noticestatus"
+    ],
+    "note": "LAB-WEB02 has LabZip too. LAB-SQL01 is not affected, and now you can prove it."
+   },
+   {
+    "say": "Open the ticket with every server and its status, and read C:\\Lab\\ACAS\\Notes\\labzip-owner.txt. Which servers can be fixed now?",
+    "think": true
+   },
+   {
+    "say": "Uninstall LabZip from LAB-WEB02.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB02 -ScriptBlock {\n    & 'C:\\Program Files\\LabZip\\labzip-uninstall.exe' /S\n    Test-Path -Path 'C:\\Program Files\\LabZip'\n}",
+    "require": [
+     "labzip-uninstall",
+     "lab-web02",
+     "/s"
+    ]
+   },
+   {
+    "say": "Re-scan LAB-WEB02 and compare.",
+    "cmd": "$after = C:\\Lab\\Scripts\\day-07-Start-HostRescan.ps1 -ComputerName LAB-WEB02\nC:\\Lab\\Scripts\\day-12-Compare-ScanResult.ps1 -BeforeId $scan -AfterId $after.ScanResult -ComputerName LAB-WEB02 -MinSeverity 3",
+    "require": [
+     "day-07-start-hostrescan",
+     "day-12-compare-scanresult"
+    ]
+   },
+   {
+    "say": "Record LAB-WEB01: submit the risk acceptance with an end date.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-New-RiskRequest.ps1 -PluginId 900230 -ComputerName LAB-WEB01 -Port 445 -Reason 'LabReports export needs LabZip until version 2.5 ships' -Ticket 121 -Submit",
+    "require": [
+     "day-13-new-riskrequest",
+     "900230",
+     "lab-web01",
+     "-submit"
+    ]
+   },
+   {
+    "say": "Status of every server, for the closing note.",
+    "cmd": "C:\\Lab\\Scripts\\day-15-Get-NoticeStatus.ps1",
+    "require": [
+     "day-15-get-noticestatus"
+    ]
+   },
+   {
+    "say": "Write the POA&M entry for LAB-WEB01 and the closing note: every server, its status, the scan result IDs, and what's left with its date.",
+    "think": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "day": 1,
+   "q": "Where does a script's `param()` block have to go?",
+   "o": [
+    "Anywhere in the script",
+    "At the end",
+    "At the top, before other code (only comments, help and `[CmdletBinding()]` may come first)",
+    "Inside a function only"
+   ],
+   "a": 2,
+   "why": "PowerShell only treats it as the script's parameters when it comes first."
+  },
+  {
+   "day": 2,
+   "q": "A function has `\"Starting\"` on one line and `$result` on the last. What comes out?",
+   "o": [
+    "Only `$result`",
+    "Only \"Starting\"",
+    "Both: anything left on the pipeline goes out",
+    "Nothing until you call return"
+   ],
+   "a": 2,
+   "why": "Every uncaptured value is output. Use `Write-Verbose` for messages instead."
+  },
+  {
+   "day": 3,
+   "q": "What does `$PSCmdlet.ShouldProcess()` return when the caller used `-WhatIf`?",
+   "o": [
+    "`$true`",
+    "`$false`, after printing a \"What if:\" line",
+    "An error",
+    "The number of changes"
+   ],
+   "a": 1,
+   "why": "It returns `$false`, so the code inside the `if` doesn't run."
+  },
+  {
+   "day": 4,
+   "q": "What goes wrong if a pipeline function has no `process` block?",
+   "o": [
+    "Nothing",
+    "It runs once per item twice",
+    "It only sees the last item that came down the pipe",
+    "It refuses pipeline input"
+   ],
+   "a": 2,
+   "why": "Without `process`, the code runs once at the end, with only the last item."
+  },
+  {
+   "day": 5,
+   "q": "Why will you use `-ErrorAction Stop` so often?",
+   "o": [
+    "It hides errors",
+    "It makes errors terminating, so `try` and `catch` can handle them",
+    "It retries the command",
+    "It writes errors to a log"
+   ],
+   "a": 1,
+   "why": "`catch` only sees terminating errors, and many cmdlet errors aren't terminating until you add it."
+  },
+  {
+   "day": 6,
+   "q": "When does a `finally` block run?",
+   "o": [
+    "Only after an error",
+    "Only when there's no error",
+    "Every time, after `try` or after `catch`",
+    "Never in scripts"
+   ],
+   "a": 2,
+   "why": "`finally` always runs, which makes it the place to clean up."
+  },
+  {
+   "day": 9,
+   "q": "Why must the replacement in `-replace '(\\w+)', 'TEST-$1'` be in single quotes?",
+   "o": [
+    "Double quotes are slower",
+    "In double quotes PowerShell treats `$1` as a variable before `-replace` sees it",
+    "Single quotes make it case-sensitive",
+    "It doesn't matter"
+   ],
+   "a": 1,
+   "why": "Double quotes expand `$1` (usually to nothing) before the operator runs."
+  },
+  {
+   "day": 13,
+   "q": "Why check every file before changing any of them?",
+   "o": [
+    "It's faster",
+    "So a problem found halfway doesn't leave some files changed and some not",
+    "To make a backup",
+    "Windows requires it"
+   ],
+   "a": 1,
+   "why": "If any check fails, nothing is touched, so the servers never end up half changed."
+  },
+  {
+   "day": 15,
+   "q": "How do you know which server a result from `Invoke-Command` came from?",
+   "o": [
+    "You can't",
+    "Results come back in the order you listed",
+    "Every result carries a `PSComputerName` property",
+    "From `$env:COMPUTERNAME` on your machine"
+   ],
+   "a": 2,
+   "why": "`PSComputerName` names the server each result came from."
+  },
+  {
+   "day": 16,
+   "q": "Why is a gMSA better than a normal user account for a scheduled task?",
+   "o": [
+    "It runs faster",
+    "Windows manages its password, so nothing is stored and it can't quietly expire",
+    "It doesn't need permissions",
+    "It works without a domain"
+   ],
+   "a": 1,
+   "why": "There's no password to type, store or update, and it can't expire and break the task."
+  }
+ ]
+}

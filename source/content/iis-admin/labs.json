@@ -1,0 +1,1048 @@
+{
+ "user": "Test",
+ "start": "C:\\Users\\Test",
+ "files": {},
+ "labs": {
+  "1": [
+   {
+    "say": "Request LabApp on both web servers.",
+    "cmd": "foreach ($server in 'lab-web01', 'lab-web02') {\n    try { \"$server : $((Invoke-WebRequest -Uri \"http://$($server):8080/\").StatusCode)\" }\n    catch { \"$server : $($_.Exception.Message)\" }\n}",
+    "require": [
+     "invoke-webrequest",
+     "8080"
+    ]
+   },
+   {
+    "say": "Check the app pools on LAB-WEB02.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB02 -ScriptBlock { Get-IISAppPool }",
+    "require": [
+     "invoke-command",
+     "lab-web02",
+     "get-iisapppool"
+    ]
+   },
+   {
+    "say": "Read LAB-WEB02's WAS events.",
+    "cmd": "Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Microsoft-Windows-WAS' } -ComputerName LAB-WEB02 -MaxEvents 3 |\n    Format-List -Property TimeCreated, Id, Message",
+    "require": [
+     "get-winevent",
+     "was"
+    ],
+    "note": "5011 twice, then 5002: rapid-fail protection stopped the pool."
+   },
+   {
+    "say": "Request /reports/ and /missing.png on LAB-WEB01.",
+    "cmd": "foreach ($path in '/reports/', '/missing.png') {\n    try { (Invoke-WebRequest -Uri \"http://lab-web01:8080$path\").StatusCode }\n    catch { \"$path : $($_.Exception.Message)\" }\n}",
+    "require": [
+     "reports",
+     "missing"
+    ]
+   },
+   {
+    "say": "Read the end of today's IIS log for site 2.",
+    "cmd": "$log = \"C:\\inetpub\\logs\\LogFiles\\W3SVC2\\u_ex$(Get-Date -Format 'yyMMdd').log\"\nGet-Content -Path $log | Where-Object { $_ -notlike '#*' } | Select-Object -Last 6",
+    "require": [
+     "w3svc2",
+     "get-content"
+    ]
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-01-Get-StatusSummary.ps1",
+    "require": [
+     "day-01-get-statussummary"
+    ]
+   },
+   {
+    "say": "Run it for LAB-WEB02's log.",
+    "cmd": "C:\\Lab\\Scripts\\day-01-Get-StatusSummary.ps1 -LogRoot '\\\\LAB-WEB02\\C$\\inetpub\\logs\\LogFiles'",
+    "require": [
+     "day-01-get-statussummary",
+     "lab-web02"
+    ],
+    "note": "No 503s: HTTP.sys answered them, so they're in the HTTPERR log, not the site's log."
+   },
+   {
+    "say": "Write the ticket note for one failure: URL, server, status with substatus and Windows error, the log line, and which step failed.",
+    "think": true
+   }
+  ],
+  "2": [
+   {
+    "say": "Read applicationHost.config as XML and list the sites.",
+    "cmd": "[xml]$config = Get-Content -Path C:\\Windows\\System32\\inetsrv\\config\\applicationHost.config\n$config.configuration.'system.applicationHost'.sites.site | Select-Object -Property name, id",
+    "require": [
+     "\\[xml\\]",
+     "applicationhost\\.config"
+    ]
+   },
+   {
+    "say": "And the app pools.",
+    "cmd": "$config.configuration.'system.applicationHost'.applicationPools.add | Select-Object -Property name, managedRuntimeVersion, startMode",
+    "require": [
+     "applicationpools"
+    ]
+   },
+   {
+    "say": "What's the server default for directory browsing?",
+    "cmd": "$config.configuration.'system.webServer'.directoryBrowse",
+    "require": [
+     "directorybrowse"
+    ]
+   },
+   {
+    "say": "Which <location> tags change it?",
+    "cmd": "$config.configuration.location | ForEach-Object { [pscustomobject]@{ Path = $_.path; DirectoryBrowse = $_.'system.webServer'.directoryBrowse.enabled } }",
+    "require": [
+     "location"
+    ]
+   },
+   {
+    "say": "Run the example script for LabApp/reports.",
+    "cmd": "C:\\Lab\\Scripts\\day-02-Get-SettingSource.ps1",
+    "require": [
+     "day-02-get-settingsource"
+    ],
+    "note": "reports\\web.config isn't valid XML: that's the 500.19 from Day 1."
+   },
+   {
+    "say": "List the configuration history.",
+    "cmd": "Get-ChildItem -Path C:\\inetpub\\history | Select-Object -Property Name, LastWriteTime",
+    "require": [
+     "history"
+    ]
+   },
+   {
+    "say": "What changed between the two history copies?",
+    "cmd": "Compare-Object -ReferenceObject (Get-Content -Path C:\\inetpub\\history\\CFGHISTORY_0000000007\\applicationHost.config) -DifferenceObject (Get-Content -Path C:\\inetpub\\history\\CFGHISTORY_0000000008\\applicationHost.config)",
+    "require": [
+     "compare-object",
+     "cfghistory"
+    ]
+   },
+   {
+    "say": "Compare LAB-WEB01's applicationHost.config with LAB-WEB02's.",
+    "cmd": "Compare-Object -ReferenceObject (Get-Content -Path C:\\Windows\\System32\\inetsrv\\config\\applicationHost.config) -DifferenceObject (Get-Content -Path '\\\\LAB-WEB02\\C$\\Windows\\System32\\inetsrv\\config\\applicationHost.config')",
+    "require": [
+     "compare-object",
+     "lab-web02"
+    ],
+    "note": "Only the host name in the https binding differs."
+   },
+   {
+    "say": "On your lab VM: make a backup with Backup-WebConfiguration, turn directory browsing off for a folder in IIS Manager, and see which file changed.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "3": [
+   {
+    "say": "Read LabAppPool's main settings.",
+    "cmd": "Get-ItemProperty -Path IIS:\\AppPools\\LabAppPool | Select-Object -Property name, state, startMode, autoStart",
+    "require": [
+     "iis:\\\\apppools\\\\labapppool"
+    ]
+   },
+   {
+    "say": "Its identity and idle time-out.",
+    "cmd": "(Get-ItemProperty -Path IIS:\\AppPools\\LabAppPool -Name processModel) | Select-Object -Property identityType, idleTimeout",
+    "require": [
+     "processmodel"
+    ]
+   },
+   {
+    "say": "Its recycle interval and rapid-fail settings.",
+    "cmd": "Get-ItemProperty -Path IIS:\\AppPools\\LabAppPool -Name recycling.periodicRestart.time\nGet-ItemProperty -Path IIS:\\AppPools\\LabAppPool -Name failure",
+    "require": [
+     "periodicrestart",
+     "failure"
+    ]
+   },
+   {
+    "say": "Compare the pool on both servers.",
+    "cmd": "C:\\Lab\\Scripts\\day-03-Compare-AppPool.ps1",
+    "require": [
+     "day-03-compare-apppool"
+    ]
+   },
+   {
+    "say": "Make LAB-WEB01's pool always ready, with a 3:00 AM recycle.",
+    "cmd": "Set-ItemProperty -Path IIS:\\AppPools\\LabAppPool -Name startMode -Value AlwaysRunning\nSet-ItemProperty -Path IIS:\\AppPools\\LabAppPool -Name processModel.idleTimeout -Value '00:00:00'\nSet-ItemProperty -Path IIS:\\AppPools\\LabAppPool -Name recycling.periodicRestart.time -Value '00:00:00'\nSet-ItemProperty -Path IIS:\\AppPools\\LabAppPool -Name recycling.periodicRestart.schedule -Value @{ value = '03:00:00' }",
+    "require": [
+     "alwaysrunning",
+     "idletimeout",
+     "schedule"
+    ]
+   },
+   {
+    "say": "Make LAB-WEB02's match.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB02 -ScriptBlock {\n    Set-ItemProperty -Path IIS:\\AppPools\\LabAppPool -Name startMode -Value AlwaysRunning\n    Set-ItemProperty -Path IIS:\\AppPools\\LabAppPool -Name processModel.idleTimeout -Value '00:00:00'\n    Set-ItemProperty -Path IIS:\\AppPools\\LabAppPool -Name recycling.periodicRestart.time -Value '00:00:00'\n    Set-ItemProperty -Path IIS:\\AppPools\\LabAppPool -Name recycling.periodicRestart.schedule -Value @{ value = '03:00:00' }\n}",
+    "require": [
+     "invoke-command",
+     "lab-web02",
+     "alwaysrunning"
+    ]
+   },
+   {
+    "say": "Compare again.",
+    "cmd": "C:\\Lab\\Scripts\\day-03-Compare-AppPool.ps1",
+    "require": [
+     "day-03-compare-apppool"
+    ],
+    "note": "Only State differs: LAB-WEB02's pool is still stopped by rapid-fail protection."
+   },
+   {
+    "say": "What's crashing LAB-WEB02's pool?",
+    "cmd": "Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'LabApp' } -ComputerName LAB-WEB02 -MaxEvents 2 | Format-List -Property TimeCreated, Id, Message",
+    "require": [
+     "get-winevent",
+     "labapp"
+    ]
+   },
+   {
+    "say": "Write the ticket note for the tuning change: pool, servers, each setting before and after, and the reason.",
+    "think": true
+   }
+  ],
+  "4": [
+   {
+    "say": "List the bindings on both web servers.",
+    "cmd": "Get-WebBinding | Select-Object -Property protocol, bindingInformation, sslFlags\nInvoke-Command -ComputerName LAB-WEB02 -ScriptBlock { Get-WebBinding | Select-Object -Property protocol, bindingInformation, sslFlags }",
+    "require": [
+     "get-webbinding"
+    ]
+   },
+   {
+    "say": "Write the sites CSV.",
+    "cmd": "@'\nName,HostName,Port,Folder\nApp1,app1.lab.local,80,C:\\inetpub\\app1\nApp2,app2.lab.local,80,C:\\inetpub\\app2\nApp3,app3.lab.local,80,C:\\inetpub\\app3\n'@ | Set-Content -Path C:\\Lab\\Notes\\sites.csv",
+    "require": [
+     "set-content",
+     "sites\\.csv"
+    ]
+   },
+   {
+    "say": "Add App1 by hand on LAB-WEB01, with its own pool.",
+    "cmd": "New-Item -Path C:\\inetpub\\app1 -ItemType Directory | Out-Null\nNew-WebAppPool -Name App1Pool | Out-Null\nNew-IISSite -Name App1 -PhysicalPath C:\\inetpub\\app1 -BindingInformation '*:80:app1.lab.local'\nSet-ItemProperty -Path IIS:\\Sites\\App1 -Name applicationPool -Value App1Pool",
+    "require": [
+     "new-iissite",
+     "app1\\.lab\\.local"
+    ]
+   },
+   {
+    "say": "Try a second site with the same binding.",
+    "cmd": "New-IISSite -Name App1Copy -PhysicalPath C:\\inetpub\\app1 -BindingInformation '*:80:app1.lab.local'",
+    "require": [
+     "new-iissite",
+     "app1copy"
+    ],
+    "note": "Refused: two sites can't have the same binding."
+   },
+   {
+    "say": "Add the rest on both servers, and compare.",
+    "cmd": "C:\\Lab\\Scripts\\day-04-Sync-IisSite.ps1 -CsvPath C:\\Lab\\Notes\\sites.csv -ComputerName LAB-WEB01, LAB-WEB02",
+    "require": [
+     "day-04-sync-iissite",
+     "-csvpath"
+    ]
+   },
+   {
+    "say": "Run it again.",
+    "cmd": "C:\\Lab\\Scripts\\day-04-Sync-IisSite.ps1 -CsvPath C:\\Lab\\Notes\\sites.csv -ComputerName LAB-WEB01, LAB-WEB02",
+    "require": [
+     "day-04-sync-iissite"
+    ],
+    "note": "Nothing added the second time: it only adds what's missing."
+   },
+   {
+    "say": "Write the ticket note: the CSV, each server's added sites, the comparison, and the DNS records someone needs to add.",
+    "think": true
+   }
+  ],
+  "5": [
+   {
+    "say": "Read the TLS protocol keys on LAB-WEB01.",
+    "cmd": "$base = 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL'\nforeach ($version in 'TLS 1.0', 'TLS 1.1', 'TLS 1.2') { [pscustomobject]@{ Protocol = $version; KeySet = Test-Path -Path \"$base\\Protocols\\$version\\Server\" } }",
+    "require": [
+     "schannel",
+     "test-path"
+    ]
+   },
+   {
+    "say": "Write the SCHANNEL baseline.",
+    "cmd": "@'\nPath,Name,Expected\nProtocols\\TLS 1.0\\Server,Enabled,0\nProtocols\\TLS 1.1\\Server,Enabled,0\nProtocols\\TLS 1.2\\Server,Enabled,1\nCiphers\\Triple DES 168,Enabled,0\n'@ | Set-Content -Path C:\\Lab\\Notes\\schannel-baseline.csv",
+    "require": [
+     "schannel-baseline\\.csv"
+    ]
+   },
+   {
+    "say": "Check both web servers against it.",
+    "cmd": "C:\\Lab\\Scripts\\day-05-Test-SchannelBaseline.ps1 -ComputerName LAB-WEB01, LAB-WEB02",
+    "require": [
+     "day-05-test-schannelbaseline"
+    ]
+   },
+   {
+    "say": "Set the protocols and turn off Triple DES on LAB-WEB01.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01 -ScriptBlock {\n    $base = 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL'\n    foreach ($version in 'TLS 1.0', 'TLS 1.1') {\n        New-Item -Path \"$base\\Protocols\\$version\\Server\" -Force | Out-Null\n        New-ItemProperty -Path \"$base\\Protocols\\$version\\Server\" -Name Enabled -Value 0 -PropertyType DWord -Force | Out-Null\n        New-ItemProperty -Path \"$base\\Protocols\\$version\\Server\" -Name DisabledByDefault -Value 1 -PropertyType DWord -Force | Out-Null\n    }\n    New-Item -Path \"$base\\Protocols\\TLS 1.2\\Server\" -Force | Out-Null\n    New-ItemProperty -Path \"$base\\Protocols\\TLS 1.2\\Server\" -Name Enabled -Value 1 -PropertyType DWord -Force | Out-Null\n    New-Item -Path \"$base\\Ciphers\\Triple DES 168\" -Force | Out-Null\n    New-ItemProperty -Path \"$base\\Ciphers\\Triple DES 168\" -Name Enabled -Value 0 -PropertyType DWord -Force | Out-Null\n}",
+    "require": [
+     "tls 1\\.0",
+     "triple des 168",
+     "lab-web01"
+    ]
+   },
+   {
+    "say": "Make LAB-WEB02 match.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB02 -ScriptBlock {\n    $base = 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL'\n    foreach ($version in 'TLS 1.0', 'TLS 1.1') {\n        New-Item -Path \"$base\\Protocols\\$version\\Server\" -Force | Out-Null\n        New-ItemProperty -Path \"$base\\Protocols\\$version\\Server\" -Name Enabled -Value 0 -PropertyType DWord -Force | Out-Null\n        New-ItemProperty -Path \"$base\\Protocols\\$version\\Server\" -Name DisabledByDefault -Value 1 -PropertyType DWord -Force | Out-Null\n    }\n    New-Item -Path \"$base\\Protocols\\TLS 1.2\\Server\" -Force | Out-Null\n    New-ItemProperty -Path \"$base\\Protocols\\TLS 1.2\\Server\" -Name Enabled -Value 1 -PropertyType DWord -Force | Out-Null\n    New-Item -Path \"$base\\Ciphers\\Triple DES 168\" -Force | Out-Null\n    New-ItemProperty -Path \"$base\\Ciphers\\Triple DES 168\" -Name Enabled -Value 0 -PropertyType DWord -Force | Out-Null\n}",
+    "require": [
+     "tls 1\\.0",
+     "triple des 168",
+     "lab-web02"
+    ]
+   },
+   {
+    "say": "Check again.",
+    "cmd": "C:\\Lab\\Scripts\\day-05-Test-SchannelBaseline.ps1 -ComputerName LAB-WEB01, LAB-WEB02",
+    "require": [
+     "day-05-test-schannelbaseline"
+    ],
+    "note": "All PASS. A real server still needs a restart."
+   },
+   {
+    "say": "On your lab VM: turn on HSTS for a test site with a short max-age, and check the Strict-Transport-Security header with Invoke-WebRequest.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Write the ticket note: the baseline, each server before and after, the restart, and the external check you'd run.",
+    "think": true
+   }
+  ],
+  "6": [
+   {
+    "say": "Read LabApp's three authentication methods.",
+    "cmd": "foreach ($method in 'anonymousAuthentication', 'windowsAuthentication', 'basicAuthentication') {\n    $value = Get-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Location 'LabApp' -Filter \"system.webServer/security/authentication/$method\" -Name enabled\n    '{0,-24} {1}' -f $method, $value.Value\n}",
+    "require": [
+     "get-webconfigurationproperty",
+     "authentication"
+    ],
+    "note": "Anonymous is on: anyone gets in."
+   },
+   {
+    "say": "Try to turn on Windows authentication in the site's web.config.",
+    "cmd": "Set-WebConfigurationProperty -PSPath 'IIS:\\Sites\\LabApp' -Filter system.webServer/security/authentication/windowsAuthentication -Name enabled -Value True",
+    "require": [
+     "iis:\\\\sites\\\\labapp",
+     "windowsauthentication"
+    ],
+    "note": "Locked at the server: set it in applicationHost.config instead."
+   },
+   {
+    "say": "Turn anonymous off and Windows on, in applicationHost.config.",
+    "cmd": "Set-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Location 'LabApp' -Filter system.webServer/security/authentication/anonymousAuthentication -Name enabled -Value False\nSet-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Location 'LabApp' -Filter system.webServer/security/authentication/windowsAuthentication -Name enabled -Value True",
+    "require": [
+     "machine/webroot/apphost",
+     "anonymousauthentication",
+     "windowsauthentication"
+    ]
+   },
+   {
+    "say": "Request the site without and with your credentials.",
+    "cmd": "try { (Invoke-WebRequest -Uri http://lab-web01.lab.local:8080/).StatusCode } catch { $_.Exception.Message }\ntry { (Invoke-WebRequest -Uri http://lab-web01.lab.local:8080/ -UseDefaultCredentials).StatusCode } catch { $_.Exception.Message }",
+    "require": [
+     "usedefaultcredentials"
+    ]
+   },
+   {
+    "say": "Read the Kerberos event.",
+    "cmd": "Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Microsoft-Windows-Security-Kerberos' } -MaxEvents 1 | Format-List -Property TimeCreated, Id, Message",
+    "require": [
+     "kerberos"
+    ]
+   },
+   {
+    "say": "Find who owns the SPN.",
+    "cmd": "setspn -Q HTTP/lab-web01.lab.local",
+    "require": [
+     "setspn",
+     "-q"
+    ]
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-06-Get-HttpSpnOwner.ps1",
+    "require": [
+     "day-06-get-httpspnowner"
+    ]
+   },
+   {
+    "say": "Remove the two misplaced SPNs and clear your tickets.",
+    "cmd": "setspn -D HTTP/lab-web01.lab.local LAB\\svc-report\nsetspn -D HTTP/lab-web01 LAB\\svc-report\nklist purge",
+    "require": [
+     "setspn",
+     "-d",
+     "klist"
+    ]
+   },
+   {
+    "say": "Request the site again with your credentials.",
+    "cmd": "(Invoke-WebRequest -Uri http://lab-web01.lab.local:8080/ -UseDefaultCredentials).StatusCode",
+    "require": [
+     "usedefaultcredentials"
+    ]
+   },
+   {
+    "say": "Run the example script again.",
+    "cmd": "C:\\Lab\\Scripts\\day-06-Get-HttpSpnOwner.ps1",
+    "require": [
+     "day-06-get-httpspnowner"
+    ],
+    "note": "All OK."
+   },
+   {
+    "say": "Write the ticket note: the symptom, the event, the SPN owner before and after, and the test.",
+    "think": true
+   }
+  ],
+  "7": [
+   {
+    "say": "Read LabApp's response headers.",
+    "cmd": "(Invoke-WebRequest -Uri http://lab-web01:8080/).Headers",
+    "require": [
+     "headers"
+    ],
+    "note": "Server and X-Powered-By give away versions."
+   },
+   {
+    "say": "Fix the broken reports web.config, keeping a backup.",
+    "cmd": "$file = 'C:\\inetpub\\LabApp\\reports\\web.config'\nCopy-Item -Path $file -Destination \"$file.bak\"\n(Get-Content -Path $file -Raw) -replace '<configuration>\\s*$', '</configuration>' | Set-Content -Path $file",
+    "require": [
+     "reports\\\\web\\.config",
+     "set-content"
+    ]
+   },
+   {
+    "say": "Read directory browsing and error mode for the reports folder.",
+    "cmd": "Get-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Location 'LabApp/reports' -Filter system.webServer/directoryBrowse -Name enabled\nGet-WebConfigurationProperty -PSPath 'IIS:\\Sites\\LabApp\\reports' -Filter system.webServer/httpErrors -Name errorMode",
+    "require": [
+     "directorybrowse",
+     "httperrors"
+    ]
+   },
+   {
+    "say": "Run the hardening check before any change.",
+    "cmd": "C:\\Lab\\Scripts\\day-07-Test-IisHardening.ps1",
+    "require": [
+     "day-07-test-iishardening"
+    ]
+   },
+   {
+    "say": "Fix the four failures on LAB-WEB01.",
+    "cmd": "Remove-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Filter system.webServer/httpProtocol/customHeaders -Name . -AtElement @{ name = 'X-Powered-By' }\nSet-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Filter system.webServer/security/requestFiltering -Name removeServerHeader -Value True\nSet-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Location 'LabApp/reports' -Filter system.webServer/directoryBrowse -Name enabled -Value False\nSet-WebConfigurationProperty -PSPath 'IIS:\\Sites\\LabApp\\reports' -Filter system.webServer/httpErrors -Name errorMode -Value DetailedLocalOnly",
+    "require": [
+     "x-powered-by",
+     "removeserverheader",
+     "directorybrowse",
+     "errormode"
+    ]
+   },
+   {
+    "say": "Make the same changes on LAB-WEB02.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB02 -ScriptBlock {\n    Remove-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Filter system.webServer/httpProtocol/customHeaders -Name . -AtElement @{ name = 'X-Powered-By' }\n    Set-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Filter system.webServer/security/requestFiltering -Name removeServerHeader -Value True\n    Set-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Location 'LabApp/reports' -Filter system.webServer/directoryBrowse -Name enabled -Value False\n    Set-WebConfigurationProperty -PSPath 'IIS:\\Sites\\LabApp\\reports' -Filter system.webServer/httpErrors -Name errorMode -Value DetailedLocalOnly\n}",
+    "require": [
+     "invoke-command",
+     "lab-web02",
+     "x-powered-by"
+    ]
+   },
+   {
+    "say": "Run the check again.",
+    "cmd": "C:\\Lab\\Scripts\\day-07-Test-IisHardening.ps1",
+    "require": [
+     "day-07-test-iishardening"
+    ],
+    "note": "Every item PASS on both servers."
+   },
+   {
+    "say": "On your lab VM: look at Request Filtering's File Name Extensions, Hidden Segments and Request Limits tabs in IIS Manager. Which defaults would your STIG want changed?",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Write the ticket note: each item, each server before and after, and where each fix was made.",
+    "think": true
+   }
+  ],
+  "8": [
+   {
+    "say": "Read LabApp's web.config.",
+    "cmd": "Get-Content -Path C:\\inetpub\\LabApp\\web.config",
+    "require": [
+     "web\\.config"
+    ]
+   },
+   {
+    "say": "Add the Old help redirect as a 302.",
+    "cmd": "$site = 'IIS:\\Sites\\LabApp'\nAdd-WebConfigurationProperty -PSPath $site -Filter system.webServer/rewrite/rules -Name . -Value @{ name = 'Old help'; stopProcessing = 'True' }\nSet-WebConfigurationProperty -PSPath $site -Filter \"system.webServer/rewrite/rules/rule[@name='Old help']/match\" -Name url -Value '^old-help/(.*)'\nSet-WebConfigurationProperty -PSPath $site -Filter \"system.webServer/rewrite/rules/rule[@name='Old help']/action\" -Name . -Value @{ type = 'Redirect'; url = 'help/{R:1}'; redirectType = 'Found' }",
+    "require": [
+     "old help",
+     "redirect"
+    ]
+   },
+   {
+    "say": "Test the redirect itself, then follow it.",
+    "cmd": "$r = Invoke-WebRequest -Uri http://lab-web01:8080/old-help/tls.html -MaximumRedirection 0 -ErrorAction SilentlyContinue\n'{0} -> {1}' -f $r.StatusCode, $r.Headers.Location\n(Invoke-WebRequest -Uri http://lab-web01:8080/old-help/tls.html).Content",
+    "require": [
+     "maximumredirection",
+     "old-help"
+    ]
+   },
+   {
+    "say": "Add the Short help rewrite and test it.",
+    "cmd": "$site = 'IIS:\\Sites\\LabApp'\nAdd-WebConfigurationProperty -PSPath $site -Filter system.webServer/rewrite/rules -Name . -Value @{ name = 'Short help'; stopProcessing = 'True' }\nSet-WebConfigurationProperty -PSPath $site -Filter \"system.webServer/rewrite/rules/rule[@name='Short help']/match\" -Name url -Value '^h/(\\w+)$'\nSet-WebConfigurationProperty -PSPath $site -Filter \"system.webServer/rewrite/rules/rule[@name='Short help']/action\" -Name . -Value @{ type = 'Rewrite'; url = 'help/{R:1}.html' }\n(Invoke-WebRequest -Uri http://lab-web01:8080/h/tls).Content",
+    "require": [
+     "short help",
+     "rewrite",
+     "/h/tls"
+    ]
+   },
+   {
+    "say": "Run the rule tests.",
+    "cmd": "C:\\Lab\\Scripts\\day-08-Test-RewriteRule.ps1",
+    "require": [
+     "day-08-test-rewriterule"
+    ],
+    "note": "LAB-WEB02: 503, then no rules."
+   },
+   {
+    "say": "Fix LAB-WEB02's database name and start its pool.",
+    "cmd": "$f = '\\\\LAB-WEB02\\C$\\inetpub\\LabApp\\appsettings.json'\nCopy-Item -Path $f -Destination '\\\\LAB-WEB02\\C$\\Lab\\appsettings.json.bak'\n(Get-Content -Path $f -Raw) -replace '\"LabAp\"', '\"LabApp\"' | Set-Content -Path $f\nInvoke-Command -ComputerName LAB-WEB02 -ScriptBlock { Start-WebAppPool -Name LabAppPool }",
+    "require": [
+     "appsettings",
+     "start-webapppool"
+    ]
+   },
+   {
+    "say": "Copy LabApp's web.config to LAB-WEB02, keeping its old one.",
+    "cmd": "Copy-Item -Path '\\\\LAB-WEB02\\C$\\inetpub\\LabApp\\web.config' -Destination '\\\\LAB-WEB02\\C$\\Lab\\web.config.bak'\nCopy-Item -Path C:\\inetpub\\LabApp\\web.config -Destination '\\\\LAB-WEB02\\C$\\inetpub\\LabApp\\web.config' -Force",
+    "require": [
+     "copy-item",
+     "lab-web02",
+     "web\\.config"
+    ]
+   },
+   {
+    "say": "Run the rule tests again.",
+    "cmd": "C:\\Lab\\Scripts\\day-08-Test-RewriteRule.ps1",
+    "require": [
+     "day-08-test-rewriterule"
+    ],
+    "note": "Every test PASS on both servers."
+   },
+   {
+    "say": "On your lab VM, if URL Rewrite is installed: write the HTTP-to-HTTPS rule with a condition on {HTTPS} in IIS Manager, and read the XML it wrote.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Write the ticket note: the two rules, where they live, and the test results per server.",
+    "think": true
+   }
+  ],
+  "9": [
+   {
+    "say": "List the LabApp 2.5 package.",
+    "cmd": "Get-ChildItem -Path C:\\Lab\\Deploy\\LabApp-2.5 -Recurse -File | Select-Object -Property FullName, Length",
+    "require": [
+     "labapp-2\\.5"
+    ]
+   },
+   {
+    "say": "Compare LAB-WEB02 with the package by hash.",
+    "cmd": "function Get-SiteHash {\n    param([string]$Path, [string[]]$Exclude = @('appsettings.json'))\n    $root = (Get-Item -Path $Path).FullName\n    Get-ChildItem -Path $Path -Recurse -File | Where-Object { $Exclude -notcontains $_.Name } | ForEach-Object {\n        [pscustomobject]@{ RelativePath = $_.FullName.Substring($root.Length).TrimStart('\\'); Hash = (Get-FileHash -Path $_.FullName).Hash }\n    }\n}\n$want = Get-SiteHash -Path 'C:\\Lab\\Deploy\\LabApp-2.5'\n$have = Get-SiteHash -Path '\\\\LAB-WEB02\\C$\\inetpub\\LabApp'\nCompare-Object -ReferenceObject $want -DifferenceObject $have -Property RelativePath, Hash | Sort-Object -Property RelativePath",
+    "require": [
+     "get-filehash",
+     "compare-object",
+     "lab-web02"
+    ]
+   },
+   {
+    "say": "Run the deploy script with -WhatIf.",
+    "cmd": "C:\\Lab\\Scripts\\day-09-Deploy-LabApp.ps1 -WhatIf",
+    "require": [
+     "day-09-deploy-labapp",
+     "whatif"
+    ]
+   },
+   {
+    "say": "Fix LAB-WEB02's database name, keeping the backup outside the site folder.",
+    "cmd": "$f = '\\\\LAB-WEB02\\C$\\inetpub\\LabApp\\appsettings.json'\nCopy-Item -Path $f -Destination '\\\\LAB-WEB02\\C$\\Lab\\appsettings.json.bak'\n(Get-Content -Path $f -Raw) -replace '\"LabAp\"', '\"LabApp\"' | Set-Content -Path $f",
+    "require": [
+     "appsettings",
+     "labapp"
+    ]
+   },
+   {
+    "say": "Deploy for real.",
+    "cmd": "C:\\Lab\\Scripts\\day-09-Deploy-LabApp.ps1",
+    "require": [
+     "day-09-deploy-labapp"
+    ],
+    "note": "Both servers match the package and answer 200."
+   },
+   {
+    "say": "Check appsettings.json is still each server's own.",
+    "cmd": "Get-Content -Path C:\\inetpub\\LabApp\\appsettings.json\nGet-Content -Path '\\\\LAB-WEB02\\C$\\inetpub\\LabApp\\appsettings.json'",
+    "require": [
+     "appsettings"
+    ]
+   },
+   {
+    "say": "Write the ticket note: the package, the servers, the backups, and the hash result per server.",
+    "think": true
+   }
+  ],
+  "10": [
+   {
+    "say": "Read the first lines of two days ago's log.",
+    "cmd": "$file = \"C:\\inetpub\\logs\\LogFiles\\W3SVC2\\u_ex$((Get-Date).AddDays(-2).ToString('yyMMdd')).log\"\nGet-Content -Path $file | Select-Object -First 6",
+    "require": [
+     "w3svc2",
+     "adddays"
+    ]
+   },
+   {
+    "say": "Turn it into objects with the #Fields: line.",
+    "cmd": "$file = \"C:\\inetpub\\logs\\LogFiles\\W3SVC2\\u_ex$((Get-Date).AddDays(-2).ToString('yyMMdd')).log\"\n$lines = Get-Content -Path $file\n$fields = ($lines | Where-Object { $_ -like '#Fields:*' } | Select-Object -Last 1) -replace '^#Fields:\\s*', '' -split ' '\n$log = $lines | Where-Object { $_ -notlike '#*' } | ConvertFrom-Csv -Delimiter ' ' -Header $fields\n$log.Count",
+    "require": [
+     "convertfrom-csv",
+     "#fields"
+    ]
+   },
+   {
+    "say": "Find the five slowest pages.",
+    "cmd": "$file = \"C:\\inetpub\\logs\\LogFiles\\W3SVC2\\u_ex$((Get-Date).AddDays(-2).ToString('yyMMdd')).log\"\n$lines = Get-Content -Path $file\n$fields = ($lines | Where-Object { $_ -like '#Fields:*' } | Select-Object -Last 1) -replace '^#Fields:\\s*', '' -split ' '\n$log = $lines | Where-Object { $_ -notlike '#*' } | ConvertFrom-Csv -Delimiter ' ' -Header $fields\n$log | Group-Object -Property cs-uri-stem | ForEach-Object {\n    [pscustomobject]@{ Page = $_.Name; Requests = $_.Count; AverageMs = [math]::Round(($_.Group | Measure-Object -Property time-taken -Average).Average) }\n} | Sort-Object -Property AverageMs -Descending | Select-Object -First 5",
+    "require": [
+     "group-object",
+     "time-taken",
+     "average"
+    ]
+   },
+   {
+    "say": "Find the busiest clients.",
+    "cmd": "$file = \"C:\\inetpub\\logs\\LogFiles\\W3SVC2\\u_ex$((Get-Date).AddDays(-2).ToString('yyMMdd')).log\"\n$lines = Get-Content -Path $file\n$fields = ($lines | Where-Object { $_ -like '#Fields:*' } | Select-Object -Last 1) -replace '^#Fields:\\s*', '' -split ' '\n$log = $lines | Where-Object { $_ -notlike '#*' } | ConvertFrom-Csv -Delimiter ' ' -Header $fields\n$log | Group-Object -Property c-ip | Sort-Object -Property Count -Descending | Select-Object -First 3 -Property Count, Name",
+    "require": [
+     "c-ip"
+    ]
+   },
+   {
+    "say": "The first request's time is UTC. What was the local time on the server (Eastern)?",
+    "think": true
+   },
+   {
+    "say": "Run the report for both servers.",
+    "cmd": "C:\\Lab\\Scripts\\day-10-Get-LogReport.ps1",
+    "require": [
+     "day-10-get-logreport"
+    ],
+    "note": "The export page is slow on both: look at the app."
+   },
+   {
+    "say": "Read the log fields setting.",
+    "cmd": "Get-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Filter system.applicationHost/sites/siteDefaults/logFile -Name logExtFileFlags",
+    "require": [
+     "logextfileflags"
+    ]
+   },
+   {
+    "say": "Write the ticket note for the slow page: the files read, the time range, and the table.",
+    "think": true
+   }
+  ],
+  "11": [
+   {
+    "say": "Request the legacy report page.",
+    "cmd": "try { (Invoke-WebRequest -Uri http://lab-web01/legacy/report.aspx -UseBasicParsing).StatusCode } catch { $_.Exception.Message }",
+    "require": [
+     "legacy/report\\.aspx"
+    ],
+    "note": "A bare 500, no detail."
+   },
+   {
+    "say": "Check the Tracing feature on both web servers.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02 -ScriptBlock { Get-WindowsFeature -Name Web-Http-Tracing } | Select-Object -Property PSComputerName, Name, InstallState",
+    "require": [
+     "web-http-tracing"
+    ]
+   },
+   {
+    "say": "Turn on tracing for the Default Web Site, with a rule for 500 to 599 on .aspx pages.",
+    "cmd": "$site = 'Default Web Site'\nSet-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Filter \"system.applicationHost/sites/site[@name='$site']/traceFailedRequestsLogging\" -Name enabled -Value True\nAdd-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Location $site -Filter system.webServer/tracing/traceFailedRequests -Name '.' -Value @{ path = '*.aspx' }\nSet-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Location $site -Filter \"system.webServer/tracing/traceFailedRequests/add[@path='*.aspx']/failureDefinitions\" -Name statusCodes -Value '500-599'",
+    "require": [
+     "tracefailedrequestslogging",
+     "tracefailedrequests",
+     "500"
+    ]
+   },
+   {
+    "say": "Request the page again and find the trace.",
+    "cmd": "try { (Invoke-WebRequest -Uri http://lab-web01/legacy/report.aspx -UseBasicParsing).StatusCode } catch { $_.Exception.Message }\nGet-ChildItem -Path C:\\inetpub\\logs\\FailedReqLogFiles\\W3SVC1 | Select-Object -Property Name, Length",
+    "require": [
+     "failedreqlogfiles"
+    ]
+   },
+   {
+    "say": "Read the failing event in the trace.",
+    "cmd": "$file = Get-ChildItem -Path C:\\inetpub\\logs\\FailedReqLogFiles\\W3SVC1 -Filter 'fr*.xml' | Sort-Object -Property LastWriteTime | Select-Object -Last 1\n[xml]$trace = Get-Content -Path $file.FullName\n($trace.failedRequest.Event | Where-Object { $_.RenderingInfo.Opcode -eq 'MODULE_SET_RESPONSE_ERROR_STATUS' }).EventData.Data | ForEach-Object { '{0,-20} {1}' -f $_.Name, $_.'#text' }",
+    "require": [
+     "\\[xml\\]",
+     "module_set_response_error_status"
+    ],
+    "note": "LegacyAudit, in BEGIN_REQUEST: not an IIS module."
+   },
+   {
+    "say": "Read the legacy web.config and the Application log event 1309.",
+    "cmd": "Get-Content -Path C:\\inetpub\\wwwroot\\legacy\\web.config\n(Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Id = 1309 } -MaxEvents 1).Message",
+    "require": [
+     "1309"
+    ]
+   },
+   {
+    "say": "Run the trace summary script for LAB-WEB01.",
+    "cmd": "C:\\Lab\\Scripts\\day-11-Get-FailedRequestTrace.ps1 -ComputerName LAB-WEB01 -SiteId 1",
+    "require": [
+     "day-11-get-failedrequesttrace"
+    ]
+   },
+   {
+    "say": "Create the folder the module needs, and request the page again.",
+    "cmd": "New-Item -Path D:\\LegacyAudit -ItemType Directory | Out-Null\ntry { (Invoke-WebRequest -Uri http://lab-web01/legacy/report.aspx -UseBasicParsing).StatusCode } catch { $_.Exception.Message }",
+    "require": [
+     "legacyaudit",
+     "new-item"
+    ],
+    "note": "200."
+   },
+   {
+    "say": "Turn the site's tracing switch off again.",
+    "cmd": "Set-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Filter \"system.applicationHost/sites/site[@name='Default Web Site']/traceFailedRequestsLogging\" -Name enabled -Value False",
+    "require": [
+     "tracefailedrequestslogging",
+     "false"
+    ]
+   },
+   {
+    "say": "Write the ticket note: the URL, the rule and the trace, the module and stage, the event, the cause, the fix, the request after, and LAB-WEB02 in the same change.",
+    "think": true
+   }
+  ],
+  "12": [
+   {
+    "say": "List the counters in two IIS counter sets.",
+    "cmd": "Get-Counter -ListSet 'Web Service', 'HTTP Service Request Queues' | Select-Object -Property CounterSetName, CounterSetType, Paths",
+    "require": [
+     "get-counter",
+     "-listset"
+    ]
+   },
+   {
+    "say": "Take a baseline on LAB-WEB01: three samples, five seconds apart.",
+    "cmd": "$counters = '\\Processor(_Total)\\% Processor Time', '\\ASP.NET\\Requests Queued', '\\ASP.NET\\Request Execution Time', '\\W3SVC_W3WP(_Total)\\Active Requests'\n$s = Get-Counter -Counter $counters -SampleInterval 5 -MaxSamples 3\n$s.CounterSamples | Group-Object -Property Path | ForEach-Object {\n    [pscustomobject]@{ Counter = $_.Name; Average = [math]::Round(($_.Group | Measure-Object -Property CookedValue -Average).Average, 1) }\n}",
+    "require": [
+     "get-counter",
+     "-maxsamples"
+    ]
+   },
+   {
+    "say": "Start the test load and check it's running.",
+    "cmd": "C:\\Lab\\Scripts\\Start-TestLoad.ps1 | Out-Null\nGet-Job",
+    "require": [
+     "start-testload"
+    ]
+   },
+   {
+    "say": "Run the performance check while the load runs.",
+    "cmd": "C:\\Lab\\Scripts\\day-12-Get-IisPerformance.ps1 -ComputerName LAB-WEB01",
+    "require": [
+     "day-12-get-iisperformance"
+    ],
+    "note": "WAITING APP: queued requests, low CPU."
+   },
+   {
+    "say": "Read blocked processes on LAB-SQL01 while the load runs.",
+    "cmd": "Get-Counter -ComputerName LAB-SQL01 -Counter '\\SQLServer:General Statistics\\Processes blocked'",
+    "require": [
+     "processes blocked"
+    ]
+   },
+   {
+    "say": "Read LAB-WEB02's rejected requests.",
+    "cmd": "(Get-Counter -ComputerName LAB-WEB02 -Counter '\\HTTP Service Request Queues(*)\\RejectedRequests').CounterSamples | Select-Object -Property InstanceName, CookedValue",
+    "require": [
+     "rejectedrequests"
+    ]
+   },
+   {
+    "say": "Check compression for a big and a small style sheet.",
+    "cmd": "foreach ($file in 'site.css', 'print.css') {\n    $r = Invoke-WebRequest -Uri \"http://lab-web01/styles/$file\" -Headers @{ 'Accept-Encoding' = 'gzip' } -UseBasicParsing\n    '{0,-10} {1}' -f $file, $r.Headers['Content-Encoding']\n}\nGet-WindowsFeature -Name Web-Dyn-Compression",
+    "require": [
+     "accept-encoding"
+    ]
+   },
+   {
+    "say": "Give the style sheets a week of client caching, and check the header.",
+    "cmd": "Set-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Location 'Default Web Site/styles' -Filter system.webServer/staticContent/clientCache -Name cacheControlMode -Value UseMaxAge\nSet-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Location 'Default Web Site/styles' -Filter system.webServer/staticContent/clientCache -Name cacheControlMaxAge -Value '7.00:00:00'\n(Invoke-WebRequest -Uri http://lab-web01/styles/site.css -UseBasicParsing).Headers['Cache-Control']",
+    "require": [
+     "clientcache",
+     "usemaxage"
+    ]
+   },
+   {
+    "say": "Wait for the load to finish, then take the baseline again.",
+    "cmd": "Wait-Job -Name TestLoad | Receive-Job\n$counters = '\\Processor(_Total)\\% Processor Time', '\\ASP.NET\\Requests Queued', '\\ASP.NET\\Request Execution Time', '\\W3SVC_W3WP(_Total)\\Active Requests'\n$s = Get-Counter -Counter $counters -SampleInterval 5 -MaxSamples 3\n$s.CounterSamples | Group-Object -Property Path | ForEach-Object {\n    [pscustomobject]@{ Counter = $_.Name; Average = [math]::Round(($_.Group | Measure-Object -Property CookedValue -Average).Average, 1) }\n}",
+    "require": [
+     "wait-job",
+     "get-counter"
+    ]
+   },
+   {
+    "say": "Write the ticket note: baseline and load numbers, the verdict and why, the SQL finding for the DBA team, and the caching change.",
+    "think": true
+   }
+  ],
+  "13": [
+   {
+    "say": "Back up LAB-WEB01's configuration for ticket CHG1234.",
+    "cmd": "Backup-WebConfiguration -Name 'CHG1234-LAB-WEB01-before'\nGet-WebConfigurationBackup",
+    "require": [
+     "backup-webconfiguration"
+    ]
+   },
+   {
+    "say": "Remove LabApp by mistake, then restore the backup.",
+    "cmd": "Remove-Website -Name LabApp\ntry { (Invoke-WebRequest -Uri http://lab-web01:8080/ -UseBasicParsing).StatusCode } catch { $_.Exception.Message }\nRestore-WebConfiguration -Name 'CHG1234-LAB-WEB01-before'\n(Invoke-WebRequest -Uri http://lab-web01:8080/ -UseBasicParsing).StatusCode",
+    "require": [
+     "remove-website",
+     "restore-webconfiguration"
+    ]
+   },
+   {
+    "say": "Look at LAB-WEB03.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB03 -ScriptBlock { Get-Website; Get-ChildItem -Path IIS:\\AppPools | Select-Object -Property Name; Get-ChildItem -Path Cert:\\LocalMachine\\My }",
+    "require": [
+     "lab-web03"
+    ]
+   },
+   {
+    "say": "Compare the two servers before the rebuild.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-Compare-IisServer.ps1",
+    "require": [
+     "day-13-compare-iisserver"
+    ]
+   },
+   {
+    "say": "Export LabApp's certificate with its key, and copy it to LAB-WEB03.",
+    "cmd": "$cert = Get-ChildItem -Path Cert:\\LocalMachine\\My | Where-Object -Property Subject -eq 'CN=lab-web01.lab.local'\nExport-PfxCertificate -Cert $cert -FilePath C:\\Lab\\Certs\\labapp-web01-rebuild.pfx -Password (Get-Secret -Name LabPfxPassword)\nCopy-Item -Path C:\\Lab\\Certs\\labapp-web01-rebuild.pfx -Destination '\\\\LAB-WEB03\\C$\\Lab\\'",
+    "require": [
+     "export-pfxcertificate",
+     "lab-web03"
+    ]
+   },
+   {
+    "say": "Copy LabApp's content to LAB-WEB03.",
+    "cmd": "Copy-Item -Path C:\\inetpub\\LabApp -Destination '\\\\LAB-WEB03\\C$\\inetpub\\LabApp' -Recurse",
+    "require": [
+     "copy-item",
+     "lab-web03"
+    ]
+   },
+   {
+    "say": "Rebuild LabApp on LAB-WEB03.",
+    "cmd": "$password = Get-Secret -Name LabPfxPassword\nInvoke-Command -ComputerName LAB-WEB03 -ArgumentList $password -ScriptBlock {\n    param($Password)\n    $cert = Import-PfxCertificate -FilePath C:\\Lab\\labapp-web01-rebuild.pfx -CertStoreLocation Cert:\\LocalMachine\\My -Password $Password\n    New-WebAppPool -Name LabAppPool | Out-Null\n    New-Website -Name LabApp -Port 8080 -PhysicalPath C:\\inetpub\\LabApp -ApplicationPool LabAppPool | Out-Null\n    New-WebBinding -Name LabApp -Protocol https -Port 443 -HostHeader lab-web01.lab.local -SslFlags 1\n    (Get-WebBinding -Name LabApp -Protocol https).AddSslCertificate($cert.Thumbprint, 'My')\n    Get-WebBinding -Name LabApp\n}",
+    "require": [
+     "import-pfxcertificate",
+     "new-website",
+     "addsslcertificate"
+    ]
+   },
+   {
+    "say": "Compare again.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-Compare-IisServer.ps1",
+    "require": [
+     "day-13-compare-iisserver"
+    ],
+    "note": "No differences after the header."
+   },
+   {
+    "say": "Request the site on LAB-WEB03, then delete the PFX copy there.",
+    "cmd": "(Invoke-WebRequest -Uri http://lab-web03:8080/ -UseBasicParsing).StatusCode\nRemove-Item -Path '\\\\LAB-WEB03\\C$\\Lab\\labapp-web01-rebuild.pfx'",
+    "require": [
+     "lab-web03",
+     "remove-item"
+    ]
+   },
+   {
+    "say": "Write the ticket note for the drill: the backup and restore, what was rebuilt, the certificate thumbprint, the comparison, and the PFX cleanup.",
+    "think": true
+   }
+  ],
+  "14": [
+   {
+    "say": "Read the data file.",
+    "cmd": "Get-Content -Path C:\\Lab\\IIS\\LabApp.psd1\n$config = Import-PowerShellDataFile -Path C:\\Lab\\IIS\\LabApp.psd1\n$config.AppPools[0]",
+    "require": [
+     "import-powershelldatafile"
+    ]
+   },
+   {
+    "say": "Read the current pool settings on both servers.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB01, LAB-WEB02 -ScriptBlock {\n    $p = Get-ItemProperty -Path IIS:\\AppPools\\LabAppPool\n    [pscustomobject]@{ StartMode = $p.startMode; IdleTimeout = [string]$p.processModel.idleTimeout; RecycleTime = [string]$p.recycling.periodicRestart.time }\n} | Format-Table -Property PSComputerName, StartMode, IdleTimeout, RecycleTime",
+    "require": [
+     "get-itemproperty",
+     "apppools"
+    ]
+   },
+   {
+    "say": "Report drift.",
+    "cmd": "C:\\Lab\\Scripts\\day-14-Set-IisConfig.ps1 -ReportOnly | Format-Table -Property Server, Item, Setting, Want, Have, Action -AutoSize",
+    "require": [
+     "day-14-set-iisconfig",
+     "-reportonly"
+    ]
+   },
+   {
+    "say": "See what it would do.",
+    "cmd": "C:\\Lab\\Scripts\\day-14-Set-IisConfig.ps1 -WhatIf | Where-Object -Property Action -ne OK",
+    "require": [
+     "day-14-set-iisconfig",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Apply it, then run it again.",
+    "cmd": "C:\\Lab\\Scripts\\day-14-Set-IisConfig.ps1 | Where-Object -Property Action -ne OK | Format-Table -AutoSize\n'--- second run:'\nC:\\Lab\\Scripts\\day-14-Set-IisConfig.ps1 | Where-Object -Property Action -ne OK",
+    "require": [
+     "day-14-set-iisconfig"
+    ],
+    "note": "The second run changes nothing."
+   },
+   {
+    "say": "Change LAB-WEB02 by hand, then report.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB02 -ScriptBlock { Set-ItemProperty -Path IIS:\\AppPools\\LabAppPool -Name processModel.idleTimeout -Value 00:05:00 }\nC:\\Lab\\Scripts\\day-14-Set-IisConfig.ps1 -ReportOnly | Where-Object -Property Action -ne OK",
+    "require": [
+     "lab-web02",
+     "idletimeout",
+     "-reportonly"
+    ]
+   },
+   {
+    "say": "Put LAB-WEB02 back with the script, and report again.",
+    "cmd": "C:\\Lab\\Scripts\\day-14-Set-IisConfig.ps1 | Where-Object -Property Action -ne OK\nC:\\Lab\\Scripts\\day-14-Set-IisConfig.ps1 -ReportOnly | Where-Object -Property Action -ne OK",
+    "require": [
+     "day-14-set-iisconfig"
+    ]
+   },
+   {
+    "say": "Compare the two servers' applicationHost.config files.",
+    "cmd": "Compare-Object -ReferenceObject (Get-Content -Path C:\\Windows\\System32\\inetsrv\\config\\applicationHost.config) -DifferenceObject (Get-Content -Path '\\\\LAB-WEB02\\C$\\Windows\\System32\\inetsrv\\config\\applicationHost.config')",
+    "require": [
+     "compare-object",
+     "applicationhost"
+    ]
+   },
+   {
+    "say": "Write the ticket note: the file, the drift, the apply output per server, the clean report, and the uncovered setting to add.",
+    "think": true
+   }
+  ],
+  "15": [
+   {
+    "say": "Start the ticket notes: copy the request, and add a checklist with LAB-WEB01 and LAB-WEB02 by name.",
+    "think": true
+   },
+   {
+    "say": "Read the data file and the package.",
+    "cmd": "Get-Content -Path C:\\Lab\\IIS\\LabShop.psd1\nGet-ChildItem -Path C:\\Lab\\Deploy\\LabShop-1.0 -Recurse -File | Select-Object -Property FullName, Length",
+    "require": [
+     "labshop"
+    ]
+   },
+   {
+    "say": "Check each server's certificate is there.",
+    "cmd": "$cfg = Import-PowerShellDataFile -Path C:\\Lab\\IIS\\LabShop.psd1\nforeach ($server in $cfg.Servers) {\n    $t = $cfg.Certificates[$server]\n    $c = Invoke-Command -ComputerName $server -ArgumentList $t -ScriptBlock { param($t) Get-ChildItem -Path Cert:\\LocalMachine\\My | Where-Object -Property Thumbprint -eq $t }\n    '{0}  {1}' -f $server, $(if ($c) { $c.Subject } else { 'NOT FOUND' })\n}",
+    "require": [
+     "certificates",
+     "thumbprint"
+    ]
+   },
+   {
+    "say": "Run the deployment with -WhatIf.",
+    "cmd": "C:\\Lab\\Scripts\\day-15-Deploy-LabShop.ps1 -WhatIf",
+    "require": [
+     "day-15-deploy-labshop",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Run it for real.",
+    "cmd": "C:\\Lab\\Scripts\\day-15-Deploy-LabShop.ps1 | Format-Table -AutoSize",
+    "require": [
+     "day-15-deploy-labshop"
+    ],
+    "note": "LAB-WEB02 fails with a 500."
+   },
+   {
+    "say": "Trace LabShop on LAB-WEB02 and request it again.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB02 -ScriptBlock {\n    Set-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Filter \"system.applicationHost/sites/site[@name='LabShop']/traceFailedRequestsLogging\" -Name enabled -Value True\n    Add-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Location LabShop -Filter system.webServer/tracing/traceFailedRequests -Name '.' -Value @{ path = '*' }\n    Set-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Location LabShop -Filter \"system.webServer/tracing/traceFailedRequests/add[@path='*']/failureDefinitions\" -Name statusCodes -Value '500'\n}\ntry { Invoke-WebRequest -Uri https://lab-web02.lab.local:8443/ -UseBasicParsing } catch { $_.Exception.Message }",
+    "require": [
+     "labshop",
+     "tracefailedrequests"
+    ]
+   },
+   {
+    "say": "Read the trace.",
+    "cmd": "$file = Get-ChildItem -Path '\\\\LAB-WEB02\\C$\\inetpub\\logs\\FailedReqLogFiles\\W3SVC3' -Filter 'fr*.xml' | Select-Object -Last 1\n[xml]$trace = Get-Content -Path $file.FullName\n($trace.failedRequest.Event | Where-Object { $_.RenderingInfo.Opcode -eq 'MODULE_SET_RESPONSE_ERROR_STATUS' }).EventData.Data | Format-List -Property Name, '#text'",
+    "require": [
+     "\\[xml\\]",
+     "module_set_response_error_status"
+    ],
+    "note": "500.19: a duplicate index.html default document."
+   },
+   {
+    "say": "Compare the two servers' default documents.",
+    "cmd": "Compare-Object -ReferenceObject (Get-Content -Path C:\\Windows\\System32\\inetsrv\\config\\applicationHost.config) -DifferenceObject (Get-Content -Path '\\\\LAB-WEB02\\C$\\Windows\\System32\\inetsrv\\config\\applicationHost.config') | Where-Object -Property InputObject -match 'defaultDocument|index.html'",
+    "require": [
+     "compare-object"
+    ]
+   },
+   {
+    "say": "Fix the package's web.config and deploy again.",
+    "cmd": "$wc = 'C:\\Lab\\Deploy\\LabShop-1.0\\web.config'\n(Get-Content -Path $wc -Raw) -replace '<add value=\"index.html\" />', \"<remove value=`\"index.html`\" />`r`n        <add value=`\"index.html`\" />\" | Set-Content -Path $wc\nGet-Content -Path $wc\nC:\\Lab\\Scripts\\day-15-Deploy-LabShop.ps1 | Format-Table -AutoSize",
+    "require": [
+     "remove value",
+     "day-15-deploy-labshop"
+    ],
+    "note": "PASS on both servers."
+   },
+   {
+    "say": "Turn LAB-WEB02's tracing switch for LabShop off.",
+    "cmd": "Invoke-Command -ComputerName LAB-WEB02 -ScriptBlock { Set-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Filter \"system.applicationHost/sites/site[@name='LabShop']/traceFailedRequestsLogging\" -Name enabled -Value False }",
+    "require": [
+     "tracefailedrequestslogging",
+     "false"
+    ]
+   },
+   {
+    "say": "Check the headers on LAB-WEB02.",
+    "cmd": "(Invoke-WebRequest -Uri https://lab-web02.lab.local:8443/ -UseBasicParsing).Headers",
+    "require": [
+     "lab-web02",
+     "headers"
+    ]
+   },
+   {
+    "say": "Finish the ticket: each server's results, the failure's cause and fix, the final PASS run, the script attached, and the follow-up for the LabApp data file.",
+    "think": true
+   }
+  ]
+ }
+}

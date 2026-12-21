@@ -1,0 +1,125 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "day": 1,
+   "q": "Does installing PowerShell 7 change what `powershell.exe` runs?",
+   "o": [
+    "Yes, it becomes 7",
+    "No: powershell.exe is still 5.1, and pwsh.exe is 7",
+    "It removes 5.1",
+    "Only after a restart"
+   ],
+   "a": 1,
+   "why": "They install side by side."
+  },
+  {
+   "day": 2,
+   "q": "What replaces `Get-Service -ComputerName` in PowerShell 7?",
+   "o": [
+    "Get-Service -Remote",
+    "Invoke-Command -ComputerName with Get-Service inside",
+    "Get-CimInstance only",
+    "Nothing: it can't be done"
+   ],
+   "a": 1,
+   "why": "Invoke-Command works in both versions."
+  },
+  {
+   "day": 3,
+   "q": "What does `$a ?? 'x'` return when `$a` is an empty string?",
+   "o": [
+    "'x'",
+    "The empty string",
+    "$null",
+    "An error"
+   ],
+   "a": 1,
+   "why": "Only `$null` triggers the fallback."
+  },
+  {
+   "day": 4,
+   "q": "Does the PowerShell ISE support PowerShell 7?",
+   "o": [
+    "Yes",
+    "No: it works for 5.1 only; VS Code is the successor",
+    "Only in ISE Mode",
+    "Only on Server 2022"
+   ],
+   "a": 1,
+   "why": "VS Code with the PowerShell extension can even look like the ISE."
+  },
+  {
+   "day": 5,
+   "q": "You run `Enter-PSSession -ComputerName` from PowerShell 7. Which PowerShell runs on the server?",
+   "o": [
+    "PowerShell 7",
+    "Windows PowerShell 5.1, unless you use a PowerShell 7 endpoint with -ConfigurationName",
+    "Whatever is newest",
+    "Neither"
+   ],
+   "a": 1,
+   "why": "The default endpoint is 5.1's."
+  },
+  {
+   "day": 6,
+   "q": "What does a script hold instead of a password when it uses SecretManagement?",
+   "o": [
+    "An encrypted copy",
+    "The secret's name",
+    "A hash",
+    "A file path"
+   ],
+   "a": 1,
+   "why": "The vault holds the secret, so rotating it doesn't mean editing the script."
+  },
+  {
+   "day": 7,
+   "q": "Which of Get, Test and Set changes anything?",
+   "o": [
+    "All three",
+    "Only Set, and only what's out of state",
+    "Only Test",
+    "Get and Set"
+   ],
+   "a": 1,
+   "why": "Get and Test only read. Set changes only the differences."
+  },
+  {
+   "day": 8,
+   "q": "In PSReadLine, which key switches predictive IntelliSense between inline and list views?",
+   "o": [
+    "F1",
+    "F2",
+    "F5",
+    "Tab"
+   ],
+   "a": 1,
+   "why": "F2 toggles the view; Right arrow accepts a suggestion."
+  },
+  {
+   "day": 9,
+   "q": "You fixed a script for PowerShell 7, but its scheduled task runs `powershell.exe`. Which PowerShell runs it tonight?",
+   "o": [
+    "PowerShell 7",
+    "Still Windows PowerShell 5.1",
+    "Both",
+    "Neither"
+   ],
+   "a": 1,
+   "why": "Moving it means changing the task to run pwsh.exe."
+  },
+  {
+   "day": 10,
+   "q": "Why is `'7.4.6' -lt '7.4.10'` false?",
+   "o": [
+    "7.4.6 is newer",
+    "As text, 6 comes after 1; cast to [version] to compare numbers",
+    "It's a bug",
+    "Versions can't be compared"
+   ],
+   "a": 1,
+   "why": "`[version]'7.4.6' -lt [version]'7.4.10'` is true."
+  }
+ ]
+}

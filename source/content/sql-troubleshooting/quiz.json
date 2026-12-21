@@ -1,0 +1,125 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "day": 1,
+   "q": "What's the service name of a named instance called REPORTS?",
+   "o": [
+    "MSSQLSERVER",
+    "MSSQL$REPORTS",
+    "SQLREPORTS",
+    "REPORTS$SQL"
+   ],
+   "a": 1,
+   "why": "The default instance is MSSQLSERVER; a named instance is MSSQL$ followed by its name."
+  },
+  {
+   "day": 2,
+   "q": "The SQL Server service won't start. Where do you read its error log?",
+   "o": [
+    "With sp_readerrorlog",
+    "The ERRORLOG file itself, on the server or through the admin share",
+    "In SSMS Activity Monitor",
+    "In the IIS log"
+   ],
+   "a": 1,
+   "why": "You can't query a stopped instance, so read the file directly."
+  },
+  {
+   "day": 4,
+   "q": "What's the difference between a login and a user?",
+   "o": [
+    "None",
+    "A login gets into the server; a user gets a login into one database",
+    "A user gets into the server; a login into a database",
+    "Logins are for Windows, users for SQL only"
+   ],
+   "a": 1,
+   "why": "Users point at logins by SID, which is why SQL logins' users get orphaned after a restore elsewhere."
+  },
+  {
+   "day": 5,
+   "q": "What happens to a FULL recovery database with no log backups?",
+   "o": [
+    "Nothing",
+    "Its log grows until it fills the drive, and it can't be restored to a point in time",
+    "SQL switches it to SIMPLE",
+    "Its data file shrinks"
+   ],
+   "a": 1,
+   "why": "FULL recovery needs log backups to free log space and allow point-in-time restores."
+  },
+  {
+   "day": 6,
+   "q": "Why restore a damaged database to a new name instead of over the live one?",
+   "o": [
+    "It's faster",
+    "The live database has good work since the mistake; a copy lets you take back only what was lost",
+    "SQL can't restore over a database",
+    "To save disk space"
+   ],
+   "a": 1,
+   "why": "Copy back just the lost rows, and keep everything else that happened since."
+  },
+  {
+   "day": 7,
+   "q": "What does error 9002 mean?",
+   "o": [
+    "Login failed",
+    "The transaction log is full and can't grow, so changes fail",
+    "A deadlock occurred",
+    "The backup is corrupt"
+   ],
+   "a": 1,
+   "why": "Check `log_reuse_wait_desc` to see what's holding the log."
+  },
+  {
+   "day": 9,
+   "q": "Why can a \"sleeping\" session block others?",
+   "o": [
+    "It can't",
+    "It has an open transaction holding locks",
+    "It's running a long query",
+    "Sleeping sessions use all the CPU"
+   ],
+   "a": 1,
+   "why": "Sleeping means not running right now, but its open transaction still holds locks."
+  },
+  {
+   "day": 11,
+   "q": "What's the difference between errors 824 and 825?",
+   "o": [
+    "They're the same",
+    "824: a page was read but is wrong; 825: a read failed then worked on retry, an early storage warning",
+    "824 is a login error; 825 a backup error",
+    "825 is more serious than 824"
+   ],
+   "a": 1,
+   "why": "Treat 825 as an early warning that the storage is failing."
+  },
+  {
+   "day": 12,
+   "q": "Why compare SQL Server versions as `[version]` and not as text?",
+   "o": [
+    "Text is slower",
+    "Text compares character by character, so 16.0.900 looks newer than 16.0.4165",
+    "[version] adds the CU name",
+    "SQL Server requires it"
+   ],
+   "a": 1,
+   "why": "A `[version]` compares each number on its own."
+  },
+  {
+   "day": 13,
+   "q": "You turned xp_cmdshell off with sp_configure, but `value_in_use` still says 1. What's missing?",
+   "o": [
+    "A restart of Windows",
+    "RECONFIGURE",
+    "A new login",
+    "DBCC CHECKDB"
+   ],
+   "a": 1,
+   "why": "sp_configure changes the configured value; RECONFIGURE puts it in use."
+  }
+ ]
+}

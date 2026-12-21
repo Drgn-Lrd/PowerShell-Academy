@@ -1,0 +1,125 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "day": 1,
+   "q": "What does idempotent mean for a change script?",
+   "o": [
+    "It runs only once",
+    "Running it again gives the same end result, so a rerun after a partial failure is safe",
+    "It needs no parameters",
+    "It can't fail"
+   ],
+   "a": 1,
+   "why": "After a failure half way, you can run it again without doubling or breaking what already worked."
+  },
+  {
+   "day": 2,
+   "q": "How does a function know which parameter set the caller used?",
+   "o": [
+    "`$PSBoundParameters.Count`",
+    "`$PSCmdlet.ParameterSetName`",
+    "`$args[0]`",
+    "`Get-Help -Parameter`"
+   ],
+   "a": 1,
+   "why": "`$PSCmdlet.ParameterSetName` names the set PowerShell resolved."
+  },
+  {
+   "day": 3,
+   "q": "In the debugger, what does F10 do that F11 doesn't?",
+   "o": [
+    "Stops the script",
+    "Steps over a function call, running it whole",
+    "Steps into the function",
+    "Removes the breakpoint"
+   ],
+   "a": 1,
+   "why": "F10 runs the whole line, including any function it calls. F11 steps into the function."
+  },
+  {
+   "day": 5,
+   "q": "What does a valid script signature prove?",
+   "o": [
+    "The script is safe to run",
+    "Who signed it, and that it hasn't changed since",
+    "That it was tested",
+    "That it runs in Constrained Language Mode"
+   ],
+   "a": 1,
+   "why": "A signature proves who and unchanged. The script can still be wrong or harmful, so it still needs reading."
+  },
+  {
+   "day": 6,
+   "q": "Which event holds the text of PowerShell script blocks?",
+   "o": [
+    "Event 4624 in Security",
+    "Event 4104 in Microsoft-Windows-PowerShell/Operational",
+    "Event 1309 in Application",
+    "Event 7036 in System"
+   ],
+   "a": 1,
+   "why": "Script block logging writes event 4104, with the decoded code even if it was run base64-encoded."
+  },
+  {
+   "day": 8,
+   "q": "In JEA, what does the role capability file (`.psrc`) decide?",
+   "o": [
+    "Who gets which role",
+    "What can be run",
+    "Which account commands run as",
+    "Where transcripts go"
+   ],
+   "a": 1,
+   "why": "The `.psrc` decides what can be run. The `.pssc` decides who gets which role and the run-as account."
+  },
+  {
+   "day": 10,
+   "q": "What's the difference between `.+` and `.+?` in a regular expression?",
+   "o": [
+    "None",
+    "`.+` is greedy and matches as much as it can; `.+?` matches as little as it can",
+    "`.+?` makes the match optional",
+    "`.+` matches only letters"
+   ],
+   "a": 1,
+   "why": "Lazy `.+?` stops at the first place the rest of the pattern can match."
+  },
+  {
+   "day": 13,
+   "q": "Why is `$results += $item` slow for large arrays?",
+   "o": [
+    "It writes to disk",
+    "Arrays can't grow, so each `+=` copies the whole array",
+    "It runs in a new scope",
+    "It converts to strings"
+   ],
+   "a": 1,
+   "why": "Each `+=` builds a new array. A generic List or collecting the loop's output is much faster."
+  },
+  {
+   "day": 17,
+   "q": "What three things should every retry loop have?",
+   "o": [
+    "A log file, a GUI and a timer",
+    "A limit on attempts, a wait between them, and a filter so only failures that can clear by themselves are retried",
+    "Write-Host, Start-Sleep and exit",
+    "A transcript, a job and a credential"
+   ],
+   "a": 1,
+   "why": "Without a limit it can run forever; without a filter it retries mistakes that will never fix themselves."
+  },
+  {
+   "day": 19,
+   "q": "What should you check first when reviewing someone's script?",
+   "o": [
+    "Its indentation",
+    "What it changes: `-WhatIf`, targets, backup, verification and rollback",
+    "Its comments' spelling",
+    "Which editor it was written in"
+   ],
+   "a": 1,
+   "why": "Mistakes in what a script changes do the most damage, so review those first."
+  }
+ ]
+}

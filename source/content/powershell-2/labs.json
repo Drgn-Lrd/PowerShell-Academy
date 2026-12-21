@@ -1,0 +1,1412 @@
+{
+ "user": "Test",
+ "start": "C:\\Users\\Test",
+ "files": {
+  "C:\\Lab\\Scripts\\day-14-Old-Report.ps1": "<#\n    Old weekly report. Works, but please fix before anyone else sees it.\n#>\n$user = 'LAB\\svc-report'\n$password = 'Hunter2-NOT-REAL'\n$secure = ConvertTo-SecureString $password -AsPlainText -Force\n$cred = New-Object System.Management.Automation.PSCredential($user, $secure)\n\nforeach ($s in Get-Content C:\\Lab\\servers.txt) {\n    try { Invoke-Command -ComputerName $s -Credential $cred -ScriptBlock { \"$env:COMPUTERNAME OK\" } -ErrorAction Stop }\n    catch { \"$s not reached\" }\n}\n",
+  "C:\\Lab\\Scripts\\day-19-Messy.ps1": "$s=gc C:\\Lab\\servers.txt\n$r=@()\nforeach($x in $s){\n$y=icm -cn $x {gci cert:\\localmachine\\my} -ea 0\nif($y){foreach($z in $y){\nif(($z.NotAfter-(get-date)).days -lt 60){$r+=$x+' '+$z.Subject+' '+($z.NotAfter-(get-date)).days}\n}}else{$r+=$x+' ???'}\n}\n$r\n"
+ },
+ "labs": {
+  "1": [
+   {
+    "say": "Make the Get-OldFile.ps1 script from Try it. Paste the whole block, from @' down to Set-Content.",
+    "cmd": "@'\nparam(\n    [ValidateRange(1, 90)]\n    [int]$Days = 7,\n\n    [ValidateSet('Logs', 'Reports')]\n    [string]$Folder = 'Logs'\n)\n\"Looking in C:\\Lab\\$Folder for files older than $Days days\"\nGet-ChildItem -Path \"C:\\Lab\\$Folder\" -File |\n    Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-$Days) }\n'@ | Set-Content -Path C:\\Lab\\Scripts\\Get-OldFile.ps1",
+    "require": [
+     "param\\(",
+     "validaterange",
+     "validateset",
+     "set-content"
+    ]
+   },
+   {
+    "say": "Run it with no parameters, so it uses the defaults.",
+    "cmd": "C:\\Lab\\Scripts\\Get-OldFile.ps1"
+   },
+   {
+    "say": "Run it again, looking back 30 days.",
+    "cmd": "C:\\Lab\\Scripts\\Get-OldFile.ps1 -Days 30",
+    "require": [
+     "get-oldfile\\.ps1",
+     "-days 30"
+    ]
+   },
+   {
+    "say": "Now look in the Reports folder.",
+    "cmd": "C:\\Lab\\Scripts\\Get-OldFile.ps1 -Folder Reports",
+    "require": [
+     "get-oldfile\\.ps1",
+     "-folder reports"
+    ]
+   },
+   {
+    "say": "Try a value the validation refuses: 0 days.",
+    "cmd": "C:\\Lab\\Scripts\\Get-OldFile.ps1 -Days 0",
+    "require": [
+     "get-oldfile\\.ps1",
+     "-days 0"
+    ],
+    "note": "The error names the parameter, the value and the rule it broke, before the script ran a line."
+   },
+   {
+    "say": "Now a value that isn't a number at all: abc.",
+    "cmd": "C:\\Lab\\Scripts\\Get-OldFile.ps1 -Days abc",
+    "require": [
+     "get-oldfile\\.ps1",
+     "-days abc"
+    ],
+    "note": "This one fails earlier, when the text abc is turned into an [int]."
+   },
+   {
+    "say": "Run the example script on C:\\Lab\\Logs.",
+    "cmd": "C:\\Lab\\Scripts\\day-01-Get-OldFile.ps1 -Path C:\\Lab\\Logs",
+    "require": [
+     "day-01-get-oldfile\\.ps1"
+    ]
+   },
+   {
+    "say": "Now on a folder that doesn't exist, C:\\Lab\\Nope.",
+    "cmd": "C:\\Lab\\Scripts\\day-01-Get-OldFile.ps1 -Path C:\\Lab\\Nope",
+    "require": [
+     "day-01-get-oldfile\\.ps1",
+     "nope"
+    ],
+    "note": "ValidateScript stopped it: Test-Path returned False."
+   },
+   {
+    "say": "On your lab VM: turn the settings block of your Month 1 capstone into a param() block, with ValidateRange on -WarnDays and ValidateScript on -ServerFile.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "2": [
+   {
+    "say": "Define the Get-DiskFree function from Try it.",
+    "cmd": "function Get-DiskFree {\n    param([string]$Drive = 'C:')\n    Get-CimInstance -ClassName Win32_LogicalDisk |\n        Where-Object DeviceID -eq $Drive |\n        Select-Object -Property DeviceID, @{ Name = 'FreeGB'; Expression = { [math]::Round($_.FreeSpace / 1GB, 1) } }\n}",
+    "require": [
+     "function get-diskfree",
+     "param\\(",
+     "win32_logicaldisk"
+    ]
+   },
+   {
+    "say": "Call it.",
+    "cmd": "Get-DiskFree"
+   },
+   {
+    "say": "Call it for drive D:. What comes back?",
+    "cmd": "Get-DiskFree -Drive D:",
+    "require": [
+     "get-diskfree",
+     "d:"
+    ],
+    "note": "Nothing: the lab server has no D: drive, so the filter keeps nothing."
+   },
+   {
+    "say": "Define Get-Total.",
+    "cmd": "function Get-Total {\n    $total = 0\n    'Adding up...'\n    foreach ($n in 1..4) { $total += $n }\n    $total\n}",
+    "require": [
+     "function get-total"
+    ]
+   },
+   {
+    "say": "Store its output and count it.",
+    "cmd": "$result = Get-Total; $result.Count",
+    "require": [
+     "get-total",
+     "\\.count"
+    ],
+    "note": "2: the text line went out of the function too."
+   },
+   {
+    "say": "Write a function Get-StoppedService that lists stopped services, with a -Name parameter that defaults to *.",
+    "cmd": "function Get-StoppedService {\n    param([string]$Name = '*')\n    Get-Service -Name $Name | Where-Object Status -eq 'Stopped'\n}",
+    "require": [
+     "function get-stoppedservice",
+     "param\\(",
+     "get-service",
+     "stopped"
+    ]
+   },
+   {
+    "say": "Use it for services whose names start with W.",
+    "cmd": "Get-StoppedService -Name W*",
+    "require": [
+     "get-stoppedservice",
+     "w\\*"
+    ]
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-02-Get-ServerStatus.ps1",
+    "note": "LAB-FAKE99 is the one offline."
+   },
+   {
+    "say": "On your lab VM: split your Month 1 capstone into at least three functions: read the list, collect from one server, write the report.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "3": [
+   {
+    "say": "Define Get-OldLog from Try it.",
+    "cmd": "function Get-OldLog {\n    [CmdletBinding()]\n    param(\n        [string]$Path = 'C:\\Lab\\Logs',\n        [int]$Days = 30\n    )\n    Write-Verbose \"Looking in $Path for logs older than $Days days\"\n    Get-ChildItem -Path $Path -Filter *.log |\n        Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-$Days) }\n}",
+    "require": [
+     "function get-oldlog",
+     "cmdletbinding",
+     "write-verbose"
+    ]
+   },
+   {
+    "say": "Run it with -Verbose.",
+    "cmd": "Get-OldLog -Verbose",
+    "require": [
+     "get-oldlog",
+     "-verbose"
+    ]
+   },
+   {
+    "say": "Run it with a misspelled parameter, -Day 7.",
+    "cmd": "Get-OldLog -Day 7",
+    "require": [
+     "get-oldlog",
+     "-day 7"
+    ],
+    "note": "Advanced functions refuse parameters they don't know, so a typo can't be ignored."
+   },
+   {
+    "say": "Define Remove-OldLog.",
+    "cmd": "function Remove-OldLog {\n    [CmdletBinding(SupportsShouldProcess)]\n    param(\n        [string]$Path = 'C:\\Lab\\Logs',\n        [ValidateRange(7, 365)]\n        [int]$Days = 30\n    )\n    $old = Get-ChildItem -Path $Path -Filter *.log |\n        Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-$Days) }\n    foreach ($file in $old) {\n        if ($PSCmdlet.ShouldProcess($file.FullName, 'Delete log file')) {\n            Remove-Item -Path $file.FullName\n        }\n    }\n}",
+    "require": [
+     "function remove-oldlog",
+     "supportsshouldprocess",
+     "shouldprocess\\("
+    ]
+   },
+   {
+    "say": "Preview it.",
+    "cmd": "Remove-OldLog -WhatIf"
+   },
+   {
+    "say": "Check the logs are all still there.",
+    "cmd": "Get-ChildItem -Path C:\\Lab\\Logs",
+    "accept": [
+     "Get-ChildItem C:\\Lab\\Logs"
+    ]
+   },
+   {
+    "say": "Try a risky value: 3 days.",
+    "cmd": "Remove-OldLog -Days 3 -WhatIf",
+    "require": [
+     "remove-oldlog",
+     "-days 3"
+    ]
+   },
+   {
+    "say": "Dot-source the example script: a dot and a space before its path. It previews with -Verbose -WhatIf, and Set-LogRetention stays defined afterwards.",
+    "cmd": ". C:\\Lab\\Scripts\\day-03-Set-LogRetention.ps1",
+    "note": "Run by its path alone, the script would forget Set-LogRetention as soon as it ended."
+   },
+   {
+    "say": "Now let Set-LogRetention really move the old logs, with -Verbose.",
+    "cmd": "Set-LogRetention -Verbose",
+    "require": [
+     "set-logretention"
+    ]
+   },
+   {
+    "say": "Check the archive.",
+    "cmd": "Get-ChildItem -Path C:\\Lab\\Archive",
+    "accept": [
+     "Get-ChildItem C:\\Lab\\Archive"
+    ]
+   }
+  ],
+  "4": [
+   {
+    "say": "Define Measure-Server.",
+    "cmd": "function Measure-Server {\n    param([Parameter(ValueFromPipeline)][string]$Name)\n    begin   { $count = 0 }\n    process { $count++; \"Checked $Name\" }\n    end     { \"Total: $count servers\" }\n}",
+    "require": [
+     "function measure-server",
+     "valuefrompipeline",
+     "process"
+    ]
+   },
+   {
+    "say": "Pipe three server names into it.",
+    "cmd": "'LAB-WEB01', 'LAB-WEB02', 'LAB-SQL01' | Measure-Server",
+    "require": [
+     "measure-server"
+    ]
+   },
+   {
+    "say": "Define Measure-Broken, the one with no process block.",
+    "cmd": "function Measure-Broken {\n    param([Parameter(ValueFromPipeline)][string]$Name)\n    \"Checked $Name\"\n}",
+    "require": [
+     "function measure-broken"
+    ]
+   },
+   {
+    "say": "Pipe the same three names into it.",
+    "cmd": "'LAB-WEB01', 'LAB-WEB02', 'LAB-SQL01' | Measure-Broken",
+    "require": [
+     "measure-broken"
+    ],
+    "note": "Only the last one shows."
+   },
+   {
+    "say": "Pipe the lab server list into Measure-Server.",
+    "cmd": "Get-Content -Path C:\\Lab\\servers.txt | Measure-Server",
+    "accept": [
+     "Get-Content C:\\Lab\\servers.txt | Measure-Server"
+    ],
+    "require": [
+     "servers\\.txt",
+     "measure-server"
+    ]
+   },
+   {
+    "say": "Dot-source the example script, so Test-ServerOnline stays defined.",
+    "cmd": ". C:\\Lab\\Scripts\\day-04-Test-ServerOnline.ps1",
+    "note": "LAB-FAKE99 is the one offline."
+   },
+   {
+    "say": "Call Test-ServerOnline by parameter with two names.",
+    "cmd": "Test-ServerOnline -ComputerName LAB-WEB01, LAB-SQL01",
+    "require": [
+     "test-serveronline",
+     "lab-web01",
+     "lab-sql01"
+    ]
+   },
+   {
+    "say": "And with an object that has a Server property.",
+    "cmd": "[pscustomobject]@{ Server = 'LAB-WEB01' } | Test-ServerOnline",
+    "require": [
+     "server",
+     "test-serveronline"
+    ]
+   }
+  ],
+  "5": [
+   {
+    "say": "Get three items, one of which doesn't exist.",
+    "cmd": "Get-Item -Path C:\\Lab, C:\\Nope, C:\\Windows",
+    "accept": [
+     "Get-Item C:\\Lab, C:\\Nope, C:\\Windows"
+    ],
+    "note": "Two results and one error: a non-terminating error."
+   },
+   {
+    "say": "Read every part of the last error.",
+    "cmd": "$Error[0] | Format-List * -Force",
+    "require": [
+     "\\$error\\[0\\]",
+     "format-list"
+    ]
+   },
+   {
+    "say": "Make the error again, silently.",
+    "cmd": "Get-Item -Path C:\\Nope -ErrorAction SilentlyContinue",
+    "require": [
+     "get-item",
+     "nope",
+     "silentlycontinue"
+    ]
+   },
+   {
+    "say": "Did the last command succeed?",
+    "cmd": "$?",
+    "note": "False, even though nothing showed on screen."
+   },
+   {
+    "say": "Now with Ignore, then check how many errors $Error holds.",
+    "cmd": "Get-Item -Path C:\\Nope -ErrorAction Ignore; $Error.Count",
+    "require": [
+     "ignore",
+     "\\$error\\.count"
+    ]
+   },
+   {
+    "say": "Now with Stop. The error is the same, but it stops the command instead of letting it carry on.",
+    "cmd": "Get-Item -Path C:\\Lab\\Nope -ErrorAction Stop",
+    "require": [
+     "get-item",
+     "nope",
+     "stop"
+    ]
+   },
+   {
+    "say": "Check $? after a command that works.",
+    "cmd": "Get-Date; $?",
+    "require": [
+     "get-date",
+     "\\$\\?"
+    ]
+   },
+   {
+    "say": "Collect errors from one command in a variable.",
+    "cmd": "Get-Item -Path C:\\Lab, C:\\Nope, C:\\Missing -ErrorAction SilentlyContinue -ErrorVariable problems",
+    "require": [
+     "errorvariable",
+     "problems"
+    ]
+   },
+   {
+    "say": "Count them.",
+    "cmd": "$problems.Count"
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-05-Test-PathList.ps1"
+   }
+  ],
+  "6": [
+   {
+    "say": "Catch a missing folder with try and catch. Remember -ErrorAction Stop.",
+    "cmd": "try {\n    Get-Item -Path C:\\Nope -ErrorAction Stop\n}\ncatch {\n    \"Caught it: $($_.Exception.Message)\"\n}",
+    "require": [
+     "try",
+     "catch",
+     "erroraction stop"
+    ]
+   },
+   {
+    "say": "Now the same without -ErrorAction Stop. Does catch run?",
+    "cmd": "try {\n    Get-Item -Path C:\\Nope\n}\ncatch {\n    'You will not see this line'\n}",
+    "require": [
+     "try",
+     "catch",
+     "get-item"
+    ],
+    "note": "No: the error is non-terminating, so catch never sees it."
+   },
+   {
+    "say": "Find the type of the last error.",
+    "cmd": "$Error[0].Exception.GetType().FullName",
+    "require": [
+     "\\$error\\[0\\]",
+     "gettype"
+    ]
+   },
+   {
+    "say": "Catch only that type, with a finally block.",
+    "cmd": "try {\n    Get-Item -Path C:\\Nope -ErrorAction Stop\n}\ncatch [System.Management.Automation.ItemNotFoundException] {\n    \"Not found: $($_.TargetObject)\"\n}\nfinally {\n    'finally ran'\n}",
+    "require": [
+     "catch \\[",
+     "finally"
+    ]
+   },
+   {
+    "say": "Define Test-Folder from Try it.",
+    "cmd": "function Test-Folder {\n    param([string]$Path)\n    if (-not (Test-Path -Path $Path)) {\n        throw \"$Path doesn't exist. Create it or pick another folder, then run Test-Folder again.\"\n    }\n    \"$Path is there\"\n}",
+    "require": [
+     "function test-folder",
+     "throw"
+    ]
+   },
+   {
+    "say": "Run it on a folder that is there.",
+    "cmd": "Test-Folder -Path C:\\Lab",
+    "require": [
+     "test-folder",
+     "c:\\\\lab$"
+    ]
+   },
+   {
+    "say": "And on one that is not. Read the message: does it say what to do next?",
+    "cmd": "Test-Folder -Path C:\\Lab\\Missing",
+    "require": [
+     "test-folder",
+     "missing"
+    ]
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-06-Get-RemoteInventory.ps1",
+    "note": "LAB-FAKE99 gets a row, with what to check next."
+   },
+   {
+    "say": "On your lab VM: wrap the remote part of your capstone in try/catch so one dead server does not stop the run.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "7": [
+   {
+    "say": "Start a transcript.",
+    "cmd": "Start-Transcript -Path C:\\Lab\\Logs\\try.txt",
+    "require": [
+     "start-transcript"
+    ]
+   },
+   {
+    "say": "Run any command, like Get-Service -Name W32Time.",
+    "cmd": "Get-Service -Name W32Time",
+    "require": [
+     "get-service"
+    ]
+   },
+   {
+    "say": "Stop the transcript.",
+    "cmd": "Stop-Transcript"
+   },
+   {
+    "say": "Read the transcript. Find the header, your command and the end time.",
+    "cmd": "Get-Content -Path C:\\Lab\\Logs\\try.txt",
+    "accept": [
+     "Get-Content C:\\Lab\\Logs\\try.txt"
+    ]
+   },
+   {
+    "say": "Define Write-Log from Try it.",
+    "cmd": "function Write-Log {\n    param(\n        [Parameter(Mandatory)][string]$Message,\n        [ValidateSet('INFO', 'CHANGE', 'WARN', 'FAILED')][string]$Level = 'INFO',\n        [string]$Path = 'C:\\Lab\\Logs\\changes.log'\n    )\n    $line = '{0}  {1,-6}  {2}  {3}  {4}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Level, $env:USERNAME, $env:COMPUTERNAME, $Message\n    Add-Content -Path $Path -Value $line\n}",
+    "require": [
+     "function write-log",
+     "add-content"
+    ]
+   },
+   {
+    "say": "Write an INFO, a CHANGE and a FAILED line.",
+    "cmd": "Write-Log -Message 'Practice run started'\nWrite-Log -Level CHANGE -Message 'web1.config LogLevel: Debug -> Info'\nWrite-Log -Level FAILED -Message 'web9.config: file not found, nothing changed'",
+    "require": [
+     "write-log",
+     "change",
+     "failed"
+    ]
+   },
+   {
+    "say": "Find only the FAILED line.",
+    "cmd": "Select-String -Path C:\\Lab\\Logs\\changes.log -Pattern 'FAILED'",
+    "require": [
+     "select-string",
+     "failed"
+    ]
+   },
+   {
+    "say": "Preview the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-07-Set-ConfigTimeout.ps1 -WhatIf",
+    "require": [
+     "day-07-set-configtimeout\\.ps1",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Run it for real.",
+    "cmd": "C:\\Lab\\Scripts\\day-07-Set-ConfigTimeout.ps1"
+   },
+   {
+    "say": "Run it again with the same Timeout. What does it log?",
+    "cmd": "C:\\Lab\\Scripts\\day-07-Set-ConfigTimeout.ps1",
+    "note": "Already 45, nothing to do: the log proves the second run changed nothing."
+   },
+   {
+    "say": "Now set it to 120.",
+    "cmd": "C:\\Lab\\Scripts\\day-07-Set-ConfigTimeout.ps1 -Timeout 120",
+    "require": [
+     "day-07-set-configtimeout\\.ps1",
+     "-timeout 120"
+    ]
+   },
+   {
+    "say": "Use the log to list every value Timeout has had.",
+    "cmd": "Select-String -Path C:\\Lab\\Logs\\changes.log -Pattern 'Timeout'",
+    "require": [
+     "select-string",
+     "timeout"
+    ]
+   }
+  ],
+  "8": [
+   {
+    "say": "Read web1.config and count its lines.",
+    "cmd": "(Get-Content -Path C:\\Lab\\Config\\web1.config).Count",
+    "require": [
+     "get-content",
+     "web1\\.config",
+     "count"
+    ]
+   },
+   {
+    "say": "Read just the first 3 lines.",
+    "cmd": "Get-Content -Path C:\\Lab\\Config\\web1.config -TotalCount 3",
+    "require": [
+     "get-content",
+     "web1",
+     "totalcount 3|first 3"
+    ]
+   },
+   {
+    "say": "Read it as one string and count again.",
+    "cmd": "(Get-Content -Path C:\\Lab\\Config\\web1.config -Raw).Count",
+    "require": [
+     "get-content",
+     "raw",
+     "count"
+    ],
+    "note": "1: -Raw gives one string, not an array of lines."
+   },
+   {
+    "say": "Write a file, then add a line to it.",
+    "cmd": "Set-Content -Path C:\\Lab\\Notes\\demo.txt -Value 'first line'\nAdd-Content -Path C:\\Lab\\Notes\\demo.txt -Value 'second line'\nGet-Content -Path C:\\Lab\\Notes\\demo.txt",
+    "require": [
+     "set-content",
+     "add-content"
+    ]
+   },
+   {
+    "say": "Save the Spooler service with Out-File and with Set-Content.",
+    "cmd": "Get-Service -Name Spooler | Out-File -FilePath C:\\Lab\\Notes\\screen.txt\nGet-Service -Name Spooler | Set-Content -Path C:\\Lab\\Notes\\data.txt\nGet-Content -Path C:\\Lab\\Notes\\data.txt",
+    "require": [
+     "out-file",
+     "set-content"
+    ]
+   },
+   {
+    "say": "Compare their first two bytes.",
+    "cmd": "Get-Content -Path C:\\Lab\\Notes\\screen.txt -Encoding Byte -TotalCount 2\nGet-Content -Path C:\\Lab\\Notes\\data.txt -Encoding Byte -TotalCount 2",
+    "require": [
+     "encoding byte"
+    ]
+   },
+   {
+    "say": "Which config file has a BOM? Check web1.config.",
+    "cmd": "Get-Content -Path C:\\Lab\\Config\\web1.config -Encoding Byte -TotalCount 3",
+    "require": [
+     "web1",
+     "encoding byte"
+    ]
+   },
+   {
+    "say": "Find the retired certificate's thumbprint with the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-08-Find-ConfigValue.ps1 -Text '9988776655443322110099887766554433221100'",
+    "require": [
+     "day-08-find-configvalue\\.ps1",
+     "9988"
+    ]
+   },
+   {
+    "say": "Search the web logs for ERROR and show the file and line number.",
+    "cmd": "Select-String -Path C:\\Lab\\WebLogs\\*.log -Pattern 'ERROR' | Select-Object -Property Filename, LineNumber",
+    "require": [
+     "select-string",
+     "weblogs",
+     "error"
+    ]
+   }
+  ],
+  "9": [
+   {
+    "say": "Store the sample line.",
+    "cmd": "$line = '2026-12-18 08:12:44 ERROR Request from 192.0.2.34 /api/orders 500 Error code E1043'",
+    "require": [
+     "\\$line"
+    ]
+   },
+   {
+    "say": "Try the string methods and -like.",
+    "cmd": "$line.Contains('ERROR')\n$line.Contains('error')\n$line -like '*error*'",
+    "require": [
+     "contains",
+     "-like"
+    ]
+   },
+   {
+    "say": "Pull the error code out with -match.",
+    "cmd": "$line -match 'E\\d{4}'\n$Matches[0]",
+    "require": [
+     "-match",
+     "\\$matches"
+    ]
+   },
+   {
+    "say": "Pull the time out with a named group.",
+    "cmd": "$line -match '(?<time>\\d\\d:\\d\\d:\\d\\d)'\n$Matches.time",
+    "require": [
+     "-match",
+     "\\?<"
+    ]
+   },
+   {
+    "say": "Turn LAB-WEB01 and LAB-SQL01 into ...02 with one pattern.",
+    "cmd": "'LAB-WEB01 LAB-SQL01' -replace 'LAB-(\\w+)01', 'LAB-${1}02'",
+    "require": [
+     "-replace"
+    ]
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-09-Get-LogFinding.ps1",
+    "note": "E1043 shows up most, from 192.0.2.34 and 192.0.2.57."
+   },
+   {
+    "say": "List every unique IP address in both logs.",
+    "cmd": "[regex]::Matches((Get-Content -Path C:\\Lab\\WebLogs\\*.log -Raw), '\\d{1,3}(\\.\\d{1,3}){3}') | ForEach-Object Value | Sort-Object -Unique",
+    "require": [
+     "regex",
+     "matches",
+     "unique"
+    ]
+   },
+   {
+    "say": "Write a pattern for a 40-character thumbprint and search web1.config with it.",
+    "cmd": "Select-String -Path C:\\Lab\\Config\\web1.config -Pattern '[0-9A-F]{40}'",
+    "require": [
+     "select-string",
+     "\\{40\\}"
+    ]
+   }
+  ],
+  "10": [
+   {
+    "say": "Read web1.config as XML and list its appSettings.",
+    "cmd": "$xml = [xml](Get-Content -Path C:\\Lab\\Config\\web1.config -Raw)\n$xml.configuration.appSettings.add",
+    "require": [
+     "\\[xml\\]",
+     "appsettings"
+    ]
+   },
+   {
+    "say": "Change LogLevel to Warning and save.",
+    "cmd": "$node = $xml.SelectSingleNode(\"//add[@key='LogLevel']\")\n$node.value = 'Warning'\n$xml.Save('C:\\Lab\\Config\\web1.config')",
+    "require": [
+     "selectsinglenode",
+     "save"
+    ]
+   },
+   {
+    "say": "Read it back.",
+    "cmd": "Select-String -Path C:\\Lab\\Config\\web1.config -Pattern 'LogLevel'",
+    "require": [
+     "select-string",
+     "loglevel"
+    ]
+   },
+   {
+    "say": "Read appsettings.json and print the certificate thumbprint.",
+    "cmd": "$json = Get-Content -Path C:\\Lab\\Config\\appsettings.json -Raw | ConvertFrom-Json\n$json.Certificate.Thumbprint",
+    "require": [
+     "convertfrom-json",
+     "thumbprint"
+    ]
+   },
+   {
+    "say": "Convert it back with no -Depth. Look at Console.LogLevel.",
+    "cmd": "$json | ConvertTo-Json",
+    "require": [
+     "convertto-json"
+    ],
+    "note": "Console.LogLevel turned into the text @{Default=Information}."
+   },
+   {
+    "say": "Now with -Depth 10.",
+    "cmd": "$json | ConvertTo-Json -Depth 10",
+    "require": [
+     "convertto-json",
+     "depth"
+    ]
+   },
+   {
+    "say": "Preview setting Timeout to 45 in web3.config with the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-10-Set-ConfigSetting.ps1 -Path C:\\Lab\\Config\\web3.config -Setting Timeout -Value 45 -WhatIf",
+    "require": [
+     "day-10-set-configsetting\\.ps1",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Now for real. How many differences does it show?",
+    "cmd": "C:\\Lab\\Scripts\\day-10-Set-ConfigSetting.ps1 -Path C:\\Lab\\Config\\web3.config -Setting Timeout -Value 45",
+    "require": [
+     "day-10-set-configsetting\\.ps1",
+     "web3",
+     "timeout"
+    ]
+   },
+   {
+    "say": "Change Logging.LogLevel.Default in appsettings.json to Information.",
+    "cmd": "C:\\Lab\\Scripts\\day-10-Set-ConfigSetting.ps1 -Path C:\\Lab\\Config\\appsettings.json -Setting Logging.LogLevel.Default -Value Information",
+    "require": [
+     "day-10-set-configsetting\\.ps1",
+     "appsettings"
+    ]
+   },
+   {
+    "say": "Check the file is still valid JSON.",
+    "cmd": "Get-Content -Path C:\\Lab\\Config\\appsettings.json -Raw | ConvertFrom-Json",
+    "require": [
+     "appsettings",
+     "convertfrom-json"
+    ]
+   }
+  ],
+  "11": [
+   {
+    "say": "List every certificate with its days left.",
+    "cmd": "Get-ChildItem -Path Cert:\\LocalMachine\\My |\n    Select-Object -Property Subject, NotAfter, @{ Name = 'DaysLeft'; Expression = { ($_.NotAfter - (Get-Date)).Days } }",
+    "require": [
+     "cert:",
+     "daysleft"
+    ]
+   },
+   {
+    "say": "Find the certificate with no private key.",
+    "cmd": "Get-ChildItem -Path Cert:\\LocalMachine\\My | Where-Object { -not $_.HasPrivateKey }",
+    "require": [
+     "cert:",
+     "hasprivatekey"
+    ]
+   },
+   {
+    "say": "Find the self-signed one.",
+    "cmd": "Get-ChildItem -Path Cert:\\LocalMachine\\My | Where-Object { $_.Subject -eq $_.Issuer }",
+    "require": [
+     "cert:",
+     "issuer"
+    ]
+   },
+   {
+    "say": "Make the copied thumbprint from Try it.",
+    "cmd": "$copied = [char]0x200E + '1a 2b 3c 4d 5e 6f 70 81 92 a3 b4 c5 d6 e7 f8 09 1a 2b 3c 4d'\n$copied.Length",
+    "require": [
+     "\\$copied"
+    ]
+   },
+   {
+    "say": "Clean it and check it.",
+    "cmd": "$clean = ($copied -replace '[^0-9A-Fa-f]', '').ToUpper()\n$clean.Length\nTest-Path -Path \"Cert:\\LocalMachine\\My\\$clean\"",
+    "require": [
+     "-replace",
+     "toupper",
+     "test-path"
+    ]
+   },
+   {
+    "say": "Dot-source the example script, so its functions stay defined.",
+    "cmd": ". C:\\Lab\\Scripts\\day-11-Get-CertReport.ps1"
+   },
+   {
+    "say": "Run Get-CertReport with a 90-day warning. Which state changed?",
+    "cmd": "Get-CertReport -WarnDays 90",
+    "require": [
+     "get-certreport",
+     "90"
+    ],
+    "note": "CN=lab-web01 (63 days) is now a Warning."
+   },
+   {
+    "say": "Give ConvertTo-CleanThumbprint a thumbprint with a character missing.",
+    "cmd": "ConvertTo-CleanThumbprint -Thumbprint '1A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4'",
+    "require": [
+     "convertto-cleanthumbprint"
+    ]
+   }
+  ],
+  "12": [
+   {
+    "say": "Read the time zone with the cmdlet.",
+    "cmd": "Get-TimeZone"
+   },
+   {
+    "say": "With the tool.",
+    "cmd": "tzutil /g"
+   },
+   {
+    "say": "And from the registry.",
+    "cmd": "Get-ItemPropertyValue -Path HKLM:\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation -Name TimeZoneKeyName",
+    "require": [
+     "get-itemproperty",
+     "timezoneinformation"
+    ]
+   },
+   {
+    "say": "Change it with Set-TimeZone, then read it with tzutil.",
+    "cmd": "Set-TimeZone -Id 'Central Standard Time'\ntzutil /g",
+    "require": [
+     "set-timezone",
+     "tzutil"
+    ]
+   },
+   {
+    "say": "Put it back with tzutil.",
+    "cmd": "tzutil /s \"Eastern Standard Time\"",
+    "require": [
+     "tzutil",
+     "/s"
+    ]
+   },
+   {
+    "say": "Set the logon banner text through the registry, and read it back.",
+    "cmd": "$key = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System'\nSet-ItemProperty -Path $key -Name LegalNoticeText -Value 'Authorized use only.'\nGet-ItemPropertyValue -Path $key -Name LegalNoticeText",
+    "require": [
+     "set-itemproperty",
+     "legalnoticetext"
+    ]
+   },
+   {
+    "say": "Export the security policy and find the banner lines.",
+    "cmd": "secedit /export /cfg C:\\Lab\\secpol.inf\nSelect-String -Path C:\\Lab\\secpol.inf -Pattern 'LegalNotice'",
+    "require": [
+     "secedit",
+     "select-string"
+    ]
+   },
+   {
+    "say": "Run the example script with -Method Secedit.",
+    "cmd": "C:\\Lab\\Scripts\\day-12-Set-LogonBanner.ps1 -Method Secedit -Text 'Lab use only.'",
+    "require": [
+     "day-12-set-logonbanner\\.ps1",
+     "secedit"
+    ]
+   },
+   {
+    "say": "Turn on success and failure auditing for File System.",
+    "cmd": "auditpol /set /subcategory:\"File System\" /success:enable /failure:enable",
+    "require": [
+     "auditpol",
+     "/set",
+     "file system"
+    ]
+   },
+   {
+    "say": "Read it back.",
+    "cmd": "auditpol /get /subcategory:\"File System\"",
+    "require": [
+     "auditpol",
+     "/get"
+    ]
+   },
+   {
+    "say": "On your lab VM: run gpresult /h C:\\Lab\\Reports\\gp.html and check whether a Group Policy sets the logon banner.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "13": [
+   {
+    "say": "Back up web1.config with a dated name.",
+    "cmd": "$file = 'C:\\Lab\\Config\\web1.config'\nCopy-Item -Path $file -Destination \"$file.$(Get-Date -Format 'yyyyMMdd-HHmmss').bak\"\nGet-ChildItem -Path C:\\Lab\\Config -Filter 'web1.config*'",
+    "require": [
+     "copy-item",
+     "bak"
+    ]
+   },
+   {
+    "say": "Run the rollback block from Try it.",
+    "cmd": "$changed = @()\ntry {\n    foreach ($f in 'C:\\Lab\\Config\\web1.config', 'C:\\Lab\\Config\\nope.config') {\n        Copy-Item -Path $f -Destination \"$f.bak\" -ErrorAction Stop\n        $changed += $f\n        \"backed up $f\"\n    }\n}\ncatch {\n    \"Failed: $($_.Exception.Message)\"\n    \"Rolling back $($changed.Count) file(s)\"\n    foreach ($f in $changed) { Copy-Item -Path \"$f.bak\" -Destination $f -Force }\n}",
+    "require": [
+     "try",
+     "catch",
+     "rolling back"
+    ]
+   },
+   {
+    "say": "Preview the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-Move-AppDatabase.ps1 -WhatIf",
+    "require": [
+     "day-13-move-appdatabase\\.ps1",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Run it for real, restarting W3SVC.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-Move-AppDatabase.ps1 -RestartService W3SVC",
+    "require": [
+     "day-13-move-appdatabase\\.ps1",
+     "w3svc"
+    ]
+   },
+   {
+    "say": "Check every file points at LAB-SQL02, and read the log.",
+    "cmd": "Select-String -Path C:\\Lab\\Config\\*.config -Pattern 'SqlServer'\nGet-Content -Path C:\\Lab\\Logs\\changes.log -Tail 4",
+    "require": [
+     "select-string",
+     "sqlserver"
+    ]
+   },
+   {
+    "say": "Run it a second time.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-Move-AppDatabase.ps1",
+    "note": "Nothing to do: every file already points at LAB-SQL02."
+   },
+   {
+    "say": "Break it on purpose with a missing file in the list.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-Move-AppDatabase.ps1 -OldServer LAB-SQL02 -NewServer LAB-SQL03 -Path C:\\Lab\\Config\\web1.config, C:\\Lab\\Config\\nope.config",
+    "require": [
+     "day-13-move-appdatabase\\.ps1",
+     "nope"
+    ]
+   },
+   {
+    "say": "Check web1.config. Did anything change?",
+    "cmd": "Select-String -Path C:\\Lab\\Config\\web1.config -Pattern 'SqlServer'",
+    "require": [
+     "select-string",
+     "web1"
+    ],
+    "note": "No: the pre-check stopped it before anything was touched."
+   }
+  ],
+  "14": [
+   {
+    "say": "Get a credential for LAB\\svc-report and look at it.",
+    "cmd": "$cred = Get-Credential -UserName 'LAB\\svc-report'\n$cred",
+    "require": [
+     "get-credential"
+    ]
+   },
+   {
+    "say": "List the vaults and the secrets.",
+    "cmd": "Get-SecretVault\nGet-SecretInfo",
+    "require": [
+     "get-secretvault",
+     "get-secretinfo"
+    ]
+   },
+   {
+    "say": "Read LabSvc and use it with Invoke-Command against LAB-SQL01.",
+    "cmd": "$svc = Get-Secret -Name LabSvc\nInvoke-Command -ComputerName LAB-SQL01 -Credential $svc -ScriptBlock { $env:COMPUTERNAME }",
+    "require": [
+     "get-secret",
+     "invoke-command",
+     "credential"
+    ]
+   },
+   {
+    "say": "Open the old report script and find the password line.",
+    "cmd": "Get-Content -Path C:\\Lab\\Scripts\\day-14-Old-Report.ps1",
+    "accept": [
+     "Get-Content C:\\Lab\\Scripts\\day-14-Old-Report.ps1"
+    ]
+   },
+   {
+    "say": "Write a fixed copy that reads LabSvc from the vault instead, and show it has no password.",
+    "cmd": "(Get-Content -Path C:\\Lab\\Scripts\\day-14-Old-Report.ps1) -replace '^\\$password.*$', '' -replace '^\\$cred = .*$', '$cred = Get-Secret -Name LabSvc' |\n    Where-Object { $_ -notmatch 'ConvertTo-SecureString' } |\n    Set-Content -Path C:\\Lab\\Scripts\\day-14-New-Report.ps1\nSelect-String -Path C:\\Lab\\Scripts\\day-14-New-Report.ps1 -Pattern 'password', 'Get-Secret'",
+    "require": [
+     "get-secret",
+     "set-content",
+     "new-report"
+    ]
+   },
+   {
+    "say": "Run the fixed copy.",
+    "cmd": "C:\\Lab\\Scripts\\day-14-New-Report.ps1"
+   },
+   {
+    "say": "Run the example script with -Verbose.",
+    "cmd": "C:\\Lab\\Scripts\\day-14-Get-ServiceReport.ps1 -Verbose",
+    "require": [
+     "day-14-get-servicereport\\.ps1",
+     "-verbose"
+    ]
+   },
+   {
+    "say": "Run it with a secret that is not in the vault.",
+    "cmd": "C:\\Lab\\Scripts\\day-14-Get-ServiceReport.ps1 -SecretName Missing",
+    "require": [
+     "day-14-get-servicereport\\.ps1",
+     "missing"
+    ]
+   },
+   {
+    "say": "On your lab VM: install SecretManagement and SecretStore, register a vault, and store a credential in it.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "15": [
+   {
+    "say": "Get Spooler and W32Time from every lab server, with PSComputerName.",
+    "cmd": "$servers = Get-Content -Path C:\\Lab\\servers.txt\nInvoke-Command -ComputerName $servers -ErrorAction SilentlyContinue -ScriptBlock {\n    Get-Service -Name Spooler, W32Time\n} | Select-Object -Property PSComputerName, Name, Status | Sort-Object -Property PSComputerName",
+    "require": [
+     "invoke-command",
+     "pscomputername"
+    ]
+   },
+   {
+    "say": "Collect the failures with -ErrorVariable and name them.",
+    "cmd": "Invoke-Command -ComputerName $servers -ThrottleLimit 2 -ScriptBlock { $env:COMPUTERNAME } -ErrorAction SilentlyContinue -ErrorVariable failed\n$failed | ForEach-Object { $_.TargetObject }",
+    "require": [
+     "invoke-command",
+     "errorvariable",
+     "targetobject"
+    ]
+   },
+   {
+    "say": "Compare the list you asked with the list that answered.",
+    "cmd": "$answered = Invoke-Command -ComputerName $servers -ScriptBlock { $env:COMPUTERNAME } -ErrorAction SilentlyContinue\n$servers | Where-Object { $_ -notin $answered }",
+    "require": [
+     "invoke-command",
+     "notin"
+    ]
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-15-Invoke-CertCheck.ps1",
+    "note": "LAB-WEB01 and LAB-WEB02 fail, LAB-SQL01 passes, LAB-FAKE99 not reached."
+   },
+   {
+    "say": "Run it with a 20-day warning. Which result changed?",
+    "cmd": "C:\\Lab\\Scripts\\day-15-Invoke-CertCheck.ps1 -WarnDays 20",
+    "require": [
+     "day-15-invoke-certcheck\\.ps1",
+     "-warndays 20"
+    ],
+    "note": "LAB-WEB02 now passes: its certificate has about 50 days left."
+   },
+   {
+    "say": "On your lab VM: time Invoke-Command against your lab list with Measure-Command, then a foreach loop doing the same thing.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "16": [
+   {
+    "say": "Build the action, trigger and account, and register the task.",
+    "cmd": "$action  = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-NoProfile -NonInteractive -File \"C:\\Lab\\Scripts\\day-16-Get-CertDaily.ps1\"'\n$trigger = New-ScheduledTaskTrigger -Daily -At 6:00AM\n$who     = New-ScheduledTaskPrincipal -UserId 'LAB\\gmsa-certrpt$' -LogonType Password\nRegister-ScheduledTask -TaskName 'Lab cert report' -TaskPath '\\Lab\\' -Action $action -Trigger $trigger -Principal $who -Description 'Daily certificate expiry report'",
+    "require": [
+     "new-scheduledtaskaction",
+     "register-scheduledtask"
+    ]
+   },
+   {
+    "say": "Check it has never run.",
+    "cmd": "Get-ScheduledTaskInfo -TaskPath '\\Lab\\' -TaskName 'Lab cert report'",
+    "require": [
+     "get-scheduledtaskinfo"
+    ],
+    "note": "LastTaskResult 267011 means it has never run."
+   },
+   {
+    "say": "Run it now.",
+    "cmd": "Start-ScheduledTask -TaskPath '\\Lab\\' -TaskName 'Lab cert report'",
+    "require": [
+     "start-scheduledtask"
+    ],
+    "note": "Nothing shows: it ran in the background."
+   },
+   {
+    "say": "Check the result and the log.",
+    "cmd": "Get-ScheduledTaskInfo -TaskPath '\\Lab\\' -TaskName 'Lab cert report' | Select-Object -Property LastRunTime, LastTaskResult\nGet-Content -Path C:\\Lab\\Logs\\certdaily.log -Tail 6",
+    "require": [
+     "get-scheduledtaskinfo",
+     "certdaily"
+    ],
+    "note": "1: two servers need attention and one was not reached."
+   },
+   {
+    "say": "Register the event source.",
+    "cmd": "New-EventLog -LogName Application -Source LabCertReport",
+    "require": [
+     "new-eventlog",
+     "labcertreport"
+    ]
+   },
+   {
+    "say": "Run the task again.",
+    "cmd": "Start-ScheduledTask -TaskPath '\\Lab\\' -TaskName 'Lab cert report'",
+    "require": [
+     "start-scheduledtask"
+    ]
+   },
+   {
+    "say": "Find the event it wrote.",
+    "cmd": "Get-EventLog -LogName Application -Source LabCertReport -Newest 5 | Select-Object -Property TimeGenerated, EntryType, Message",
+    "require": [
+     "get-eventlog",
+     "labcertreport"
+    ]
+   },
+   {
+    "say": "Read the example script and find every line that makes it safe to run unattended.",
+    "think": true
+   },
+   {
+    "say": "On your lab VM: register a real daily task for a script of yours, run it, and check LastTaskResult.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "17": [
+   {
+    "say": "Build the LabCert module from Try it and load it.",
+    "cmd": "$folder = \"$HOME\\Documents\\WindowsPowerShell\\Modules\\LabCert\"\nNew-Item -Path $folder -ItemType Directory -Force | Out-Null\nSet-Content -Path \"$folder\\LabCert.psm1\" -Value @'\nfunction Get-CertDaysLeft {\n    param([Parameter(Mandatory)]$Certificate)\n    ($Certificate.NotAfter - (Get-Date)).Days\n}\nfunction Get-CertReport {\n    param([int]$WarnDays = 60)\n    foreach ($c in Get-ChildItem -Path Cert:\\LocalMachine\\My) {\n        $days = Get-CertDaysLeft -Certificate $c\n        [pscustomobject]@{ Subject = $c.Subject; DaysLeft = $days; Warn = $days -le $WarnDays }\n    }\n}\nExport-ModuleMember -Function Get-CertReport\n'@\nImport-Module LabCert\nGet-Command -Module LabCert",
+    "require": [
+     "labcert\\.psm1",
+     "export-modulemember",
+     "import-module"
+    ]
+   },
+   {
+    "say": "Run Get-CertReport.",
+    "cmd": "Get-CertReport"
+   },
+   {
+    "say": "Try the private helper.",
+    "cmd": "Get-CertDaysLeft",
+    "note": "Not found: only Get-CertReport is exported."
+   },
+   {
+    "say": "Write the manifest.",
+    "cmd": "New-ModuleManifest -Path \"$HOME\\Documents\\WindowsPowerShell\\Modules\\LabCert\\LabCert.psd1\" -RootModule 'LabCert.psm1' -ModuleVersion '1.0.0' -Author 'Lab Team' -Description 'Certificate reports for lab servers' -FunctionsToExport 'Get-CertReport'",
+    "require": [
+     "new-modulemanifest",
+     "rootmodule"
+    ]
+   },
+   {
+    "say": "Check it.",
+    "cmd": "Test-ModuleManifest -Path \"$HOME\\Documents\\WindowsPowerShell\\Modules\\LabCert\\LabCert.psd1\"",
+    "require": [
+     "test-modulemanifest"
+    ]
+   },
+   {
+    "say": "Reload with -Force and check the version.",
+    "cmd": "Import-Module LabCert -Force\nGet-Module LabCert",
+    "require": [
+     "import-module",
+     "force",
+     "get-module"
+    ]
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-17-Install-LabCert.ps1"
+   },
+   {
+    "say": "Clean a thumbprint with the module.",
+    "cmd": "ConvertTo-CleanThumbprint -Thumbprint '1a 2b 3c 4d 5e 6f 70 81 92 a3 b4 c5 d6 e7 f8 09 1a 2b 3c 4d'",
+    "require": [
+     "convertto-cleanthumbprint"
+    ]
+   },
+   {
+    "say": "Find RootModule and FunctionsToExport in the manifest.",
+    "cmd": "Get-Content -Path \"$HOME\\Documents\\WindowsPowerShell\\Modules\\LabCert\\LabCert.psd1\" | Select-String -Pattern 'RootModule', 'FunctionsToExport'",
+    "require": [
+     "labcert\\.psd1",
+     "select-string"
+    ]
+   },
+   {
+    "say": "On your lab VM: move your own certificate functions into a module with a manifest, open a new window, and run one without Import-Module.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "18": [
+   {
+    "say": "Call the health check.",
+    "cmd": "Invoke-RestMethod -Uri http://lab-web01/api/health",
+    "require": [
+     "invoke-restmethod",
+     "health"
+    ]
+   },
+   {
+    "say": "Call the server list with no key. What code comes back?",
+    "cmd": "Invoke-RestMethod -Uri http://lab-web01/api/servers",
+    "require": [
+     "invoke-restmethod",
+     "servers$"
+    ],
+    "note": "401: the key is missing."
+   },
+   {
+    "say": "Build the headers with the key from the vault.",
+    "cmd": "$headers = @{ 'X-Api-Key' = Get-Secret -Name LabApiKey -AsPlainText }",
+    "require": [
+     "x-api-key",
+     "get-secret",
+     "asplaintext"
+    ]
+   },
+   {
+    "say": "Read the servers. Which are in patch group A?",
+    "cmd": "$servers = Invoke-RestMethod -Uri http://lab-web01/api/servers -Headers $headers\n$servers | Where-Object patchGroup -eq A",
+    "require": [
+     "invoke-restmethod",
+     "headers",
+     "patchgroup"
+    ]
+   },
+   {
+    "say": "Get just the web servers with ?role=Web.",
+    "cmd": "Invoke-RestMethod -Uri 'http://lab-web01/api/servers?role=Web' -Headers $headers",
+    "require": [
+     "invoke-restmethod",
+     "role=web"
+    ]
+   },
+   {
+    "say": "Change LAB-WEB02's patch group to C.",
+    "cmd": "$body = @{ patchGroup = 'C' } | ConvertTo-Json\nInvoke-RestMethod -Uri http://lab-web01/api/servers/LAB-WEB02 -Method Patch -Headers $headers -Body $body -ContentType 'application/json'",
+    "require": [
+     "invoke-restmethod",
+     "patch",
+     "body"
+    ]
+   },
+   {
+    "say": "Read LAB-WEB02 back with a GET.",
+    "cmd": "Invoke-RestMethod -Uri http://lab-web01/api/servers/LAB-WEB02 -Headers $headers",
+    "require": [
+     "invoke-restmethod",
+     "lab-web02"
+    ]
+   },
+   {
+    "say": "Preview the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-18-Update-ServerNote.ps1 -WhatIf",
+    "require": [
+     "day-18-update-servernote\\.ps1",
+     "-whatif"
+    ]
+   },
+   {
+    "say": "Run it for real.",
+    "cmd": "C:\\Lab\\Scripts\\day-18-Update-ServerNote.ps1"
+   },
+   {
+    "say": "Send a body that is not valid JSON.",
+    "cmd": "Invoke-RestMethod -Uri http://lab-web01/api/servers/LAB-WEB02 -Method Patch -Headers $headers -Body '{\"notes: broken}' -ContentType 'application/json'",
+    "require": [
+     "invoke-restmethod",
+     "patch",
+     "body"
+    ],
+    "note": "400 Bad Request."
+   }
+  ],
+  "19": [
+   {
+    "say": "Define Get-CertReport with its help (and a .NOTES section).",
+    "cmd": "function Get-CertReport {\n    <#\n    .SYNOPSIS\n        Lists the certificates in this computer's Personal store with their days left.\n    .DESCRIPTION\n        Labels each certificate Expired, Warning (inside -WarnDays) or OK. It only reads.\n    .PARAMETER WarnDays\n        How many days ahead counts as Warning. 1 to 365. The default is 60.\n    .EXAMPLE\n        Get-CertReport\n        Lists every certificate with the default 60-day warning.\n    .EXAMPLE\n        Get-CertReport -WarnDays 30 | Where-Object State -ne 'OK'\n        Shows only the certificates that need attention within 30 days.\n    .NOTES\n        Day 19 lab.\n    #>\n    [CmdletBinding()]\n    param([ValidateRange(1, 365)][int]$WarnDays = 60)\n    foreach ($c in Get-ChildItem -Path Cert:\\LocalMachine\\My) {\n        $days = ($c.NotAfter - (Get-Date)).Days\n        [pscustomobject]@{ Subject = $c.Subject; DaysLeft = $days; State = if ($days -lt 0) { 'Expired' } elseif ($days -le $WarnDays) { 'Warning' } else { 'OK' } }\n    }\n}",
+    "require": [
+     "function get-certreport",
+     "\\.synopsis",
+     "\\.notes"
+    ]
+   },
+   {
+    "say": "Show its examples.",
+    "cmd": "Get-Help Get-CertReport -Examples",
+    "require": [
+     "get-help",
+     "examples"
+    ]
+   },
+   {
+    "say": "Show the full help and find your notes.",
+    "cmd": "Get-Help Get-CertReport -Full",
+    "require": [
+     "get-help",
+     "full"
+    ]
+   },
+   {
+    "say": "Show the help for one parameter.",
+    "cmd": "Get-Help Get-CertReport -Parameter WarnDays",
+    "require": [
+     "get-help",
+     "parameter"
+    ]
+   },
+   {
+    "say": "Rewrite Get-ChildItem -Path C:\\Lab\\WebLogs -Filter *.log -File -Recurse as a splat, and run it.",
+    "cmd": "$params = @{\n    Path    = 'C:\\Lab\\WebLogs'\n    Filter  = '*.log'\n    File    = $true\n    Recurse = $true\n}\nGet-ChildItem @params",
+    "require": [
+     "\\$params",
+     "@params"
+    ]
+   },
+   {
+    "say": "Read the messy sample script.",
+    "cmd": "Get-Content -Path C:\\Lab\\Scripts\\day-19-Messy.ps1",
+    "accept": [
+     "Get-Content C:\\Lab\\Scripts\\day-19-Messy.ps1"
+    ]
+   },
+   {
+    "say": "Read the help of the tidy version.",
+    "cmd": "Get-Help C:\\Lab\\Scripts\\day-19-Get-CertAttention.ps1 -Full",
+    "require": [
+     "get-help",
+     "day-19-get-certattention"
+    ]
+   },
+   {
+    "say": "Run the tidy version.",
+    "cmd": "C:\\Lab\\Scripts\\day-19-Get-CertAttention.ps1"
+   },
+   {
+    "say": "List five things that make the messy script hard to read.",
+    "think": true
+   },
+   {
+    "say": "On your lab VM: add full help to every function in your LabCert module, and have a classmate read one cold.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "20": [
+   {
+    "say": "Write your own version of the capstone first, from the requirements. Use the reference only when stuck.",
+    "think": true,
+    "vm": true
+   },
+   {
+    "say": "Run the reference solution.",
+    "cmd": "C:\\Lab\\Scripts\\day-20-Invoke-CertExpiryReport.ps1",
+    "note": "LAB-FAKE99 is reported as not reached."
+   },
+   {
+    "say": "Check the exit code.",
+    "cmd": "$LASTEXITCODE",
+    "note": "1: something needs attention or was not reached."
+   },
+   {
+    "say": "Read the log.",
+    "cmd": "Get-Content -Path C:\\Lab\\Logs\\certreport.log",
+    "accept": [
+     "Get-Content C:\\Lab\\Logs\\certreport.log"
+    ]
+   },
+   {
+    "say": "Read the HTML report. Is every server in it?",
+    "cmd": "Get-Content -Path \"C:\\Lab\\Reports\\certreport-$(Get-Date -Format 'yyyy-MM-dd').html\"",
+    "require": [
+     "get-content",
+     "certreport-"
+    ]
+   },
+   {
+    "say": "Read its full help.",
+    "cmd": "Get-Help C:\\Lab\\Scripts\\day-20-Invoke-CertExpiryReport.ps1 -Full",
+    "require": [
+     "get-help",
+     "day-20"
+    ]
+   },
+   {
+    "say": "Schedule it daily at 6:00 AM as the gMSA, with splatting.",
+    "cmd": "$task = @{\n    TaskName    = 'Certificate expiry report'\n    TaskPath    = '\\Lab\\'\n    Action      = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-NoProfile -NonInteractive -File \"C:\\Lab\\Scripts\\day-20-Invoke-CertExpiryReport.ps1\"'\n    Trigger     = New-ScheduledTaskTrigger -Daily -At 6:00AM\n    Principal   = New-ScheduledTaskPrincipal -UserId 'LAB\\gmsa-certrpt$' -LogonType Password\n    Description = 'Daily certificate expiry report (Month 2 capstone)'\n}\nRegister-ScheduledTask @task",
+    "require": [
+     "register-scheduledtask",
+     "@task"
+    ]
+   },
+   {
+    "say": "Start it and check the result.",
+    "cmd": "Start-ScheduledTask -TaskPath '\\Lab\\' -TaskName 'Certificate expiry report'\nGet-ScheduledTaskInfo -TaskPath '\\Lab\\' -TaskName 'Certificate expiry report' | Select-Object -Property LastRunTime, LastTaskResult",
+    "require": [
+     "start-scheduledtask",
+     "get-scheduledtaskinfo"
+    ]
+   },
+   {
+    "say": "Stretch: add a -ExcludeSelfSigned switch that leaves self-signed certificates out of the attention list.",
+    "think": true
+   }
+  ]
+ }
+}

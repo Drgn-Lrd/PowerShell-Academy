@@ -1,0 +1,955 @@
+{
+ "user": "Test",
+ "start": "C:\\Users\\Test",
+ "files": {},
+ "labs": {
+  "1": [
+   {
+    "say": "Check the SQL services on LAB-SQL01.",
+    "cmd": "Get-Service -ComputerName LAB-SQL01 -Name MSSQLSERVER, SQLSERVERAGENT, SQLBrowser |\n    Select-Object -Property MachineName, Name, Status, StartType",
+    "require": [
+     "get-service",
+     "lab-sql01",
+     "mssqlserver"
+    ],
+    "note": "SQLBrowser is disabled. A default instance on port 1433 doesn't need it."
+   },
+   {
+    "say": "Resolve the name and test port 1433.",
+    "cmd": "Resolve-DnsName -Name LAB-SQL01 | Select-Object -Property Name, IPAddress\nTest-NetConnection -ComputerName LAB-SQL01 -Port 1433 | Select-Object -Property ComputerName, RemoteAddress, TcpTestSucceeded",
+    "require": [
+     "resolve-dnsname",
+     "test-netconnection",
+     "1433"
+    ]
+   },
+   {
+    "say": "Log in and run the simplest query.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT 1'\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT @@SERVERNAME'",
+    "require": [
+     "invoke-sqlcmd",
+     "select"
+    ]
+   },
+   {
+    "say": "Find the version, update level, edition and error log path.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"SELECT SERVERPROPERTY('ProductVersion') AS Version, SERVERPROPERTY('ProductUpdateLevel') AS UpdateLevel, SERVERPROPERTY('Edition') AS Edition, SERVERPROPERTY('ErrorLogFileName') AS ErrorLog\" |\n    Format-List",
+    "require": [
+     "serverproperty"
+    ]
+   },
+   {
+    "say": "List every database file and where it lives.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT DB_NAME(database_id) AS [Database], name AS LogicalName, type_desc AS Type, physical_name AS PhysicalName, size / 128 AS SizeMB FROM sys.master_files' |\n    Format-Table -AutoSize",
+    "require": [
+     "sys\\.master_files"
+    ]
+   },
+   {
+    "say": "Look at the files themselves through the admin share.",
+    "cmd": "Get-ChildItem -Path '\\\\LAB-SQL01\\D$\\SQLData', '\\\\LAB-SQL01\\D$\\SQLLogs' |\n    Select-Object -Property FullName, @{ Name = 'MB'; Expression = { [math]::Round($_.Length / 1MB) } }",
+    "require": [
+     "get-childitem",
+     "sqldata"
+    ]
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-01-Get-SqlFacts.ps1",
+    "require": [
+     "day-01-get-sqlfacts"
+    ]
+   },
+   {
+    "say": "Write the facts sheet for LAB-SQL01 a ticket would need: name, address, port, version, edition, services, file locations.",
+    "think": true
+   }
+  ],
+  "2": [
+   {
+    "say": "List the log folder on LAB-SQL01.",
+    "cmd": "$log = '\\\\LAB-SQL01\\C$\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL\\Log'\nGet-ChildItem -Path $log | Select-Object -Property Name, LastWriteTime, Length",
+    "require": [
+     "mssql\\\\log",
+     "get-childitem"
+    ]
+   },
+   {
+    "say": "Read the start of the current error log.",
+    "cmd": "$log = '\\\\LAB-SQL01\\C$\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL\\Log'\nGet-Content -Path \"$log\\ERRORLOG\" | Select-Object -First 8",
+    "require": [
+     "errorlog",
+     "first"
+    ]
+   },
+   {
+    "say": "Search it for failed logins with sp_readerrorlog.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC sp_readerrorlog 0, 1, N'Login failed'\" |\n    Select-Object -Property LogDate, Text",
+    "require": [
+     "sp_readerrorlog",
+     "login failed"
+    ]
+   },
+   {
+    "say": "Read the end of the previous log.",
+    "cmd": "$log = '\\\\LAB-SQL01\\C$\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL\\Log'\nGet-Content -Path \"$log\\ERRORLOG.1\" | Select-Object -Last 8",
+    "require": [
+     "errorlog\\.1",
+     "last"
+    ],
+    "note": "tempdb couldn't be created: access denied on D:\\SQLData."
+   },
+   {
+    "say": "The same log, by error lines only.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC sp_readerrorlog 1, 1, N'Error'\" | Select-Object -Property LogDate, Text",
+    "require": [
+     "sp_readerrorlog 1"
+    ]
+   },
+   {
+    "say": "Read the Agent log.",
+    "cmd": "$log = '\\\\LAB-SQL01\\C$\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL\\Log'\nGet-Content -Path \"$log\\SQLAGENT.OUT\"",
+    "require": [
+     "sqlagent\\.out"
+    ]
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-02-Search-SqlErrorLog.ps1",
+    "require": [
+     "day-02-search-sqlerrorlog"
+    ]
+   },
+   {
+    "say": "Write what someone must have fixed between the failed startup and the good one, and what you'd check on D:\\SQLData so it doesn't happen again.",
+    "think": true
+   }
+  ],
+  "3": [
+   {
+    "say": "Connect with a typo in the server name.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL1 -Query 'SELECT 1'",
+    "require": [
+     "lab-sql1\\b"
+    ],
+    "note": "Name step: the name doesn't resolve."
+   },
+   {
+    "say": "Connect to LAB-SQL01's old address.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance 10.10.20.23 -Query 'SELECT 1'",
+    "require": [
+     "10\\.10\\.20\\.23"
+    ],
+    "note": "Network step: nothing answers there now."
+   },
+   {
+    "say": "Connect by its current address.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance 10.10.20.31 -Query 'SELECT 1'",
+    "require": [
+     "10\\.10\\.20\\.31"
+    ],
+    "note": "Encryption step: the certificate is for the name, not the IP."
+   },
+   {
+    "say": "Connect by the name on its certificate.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance lab-sql01.lab.local -Query 'SELECT @@SERVERNAME'",
+    "require": [
+     "lab-sql01\\.lab\\.local"
+    ]
+   },
+   {
+    "say": "List every failed login with its state.",
+    "cmd": "$rows = Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'EXEC sp_readerrorlog 0, 1'\nfor ($i = 1; $i -lt $rows.Count; $i++) {\n    if ($rows[$i].Text -like 'Login failed*') {\n        [pscustomobject]@{ Time = $rows[$i].LogDate; State = ($rows[$i - 1].Text -replace '^.*State: (\\d+).*$', '$1'); Text = $rows[$i].Text }\n    }\n}",
+    "require": [
+     "sp_readerrorlog",
+     "login failed"
+    ]
+   },
+   {
+    "say": "Which databases exist, and what does LAB-WEB02's app ask for?",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT name, state_desc FROM sys.databases'\nGet-Content -Path '\\\\LAB-WEB02\\C$\\inetpub\\LabApp\\appsettings.json'",
+    "require": [
+     "sys\\.databases",
+     "appsettings"
+    ]
+   },
+   {
+    "say": "Run the example script for the name and the IP.",
+    "cmd": "C:\\Lab\\Scripts\\day-03-Test-SqlConnection.ps1 -ServerInstance lab-sql01.lab.local\nC:\\Lab\\Scripts\\day-03-Test-SqlConnection.ps1 -ServerInstance 10.10.20.31",
+    "require": [
+     "day-03-test-sqlconnection"
+    ]
+   },
+   {
+    "say": "Write the ticket note for the LAB-WEB02 failure: the client message, the server log line and state, the cause and the fix.",
+    "think": true
+   }
+  ],
+  "4": [
+   {
+    "say": "List the logins on the server.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT name, type_desc, is_disabled FROM sys.server_principals'",
+    "require": [
+     "sys\\.server_principals"
+    ]
+   },
+   {
+    "say": "Find the orphaned users in LabReports.",
+    "cmd": "$orphans = \"SELECT dp.name AS UserName, dp.type_desc\nFROM sys.database_principals AS dp\nLEFT JOIN sys.server_principals AS sp ON dp.sid = sp.sid\nWHERE sp.sid IS NULL AND dp.type IN ('S', 'U') AND dp.name NOT IN ('guest', 'dbo', 'INFORMATION_SCHEMA', 'sys')\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabReports -Query $orphans",
+    "require": [
+     "database_principals",
+     "labreports"
+    ]
+   },
+   {
+    "say": "Run the security review before any change.",
+    "cmd": "C:\\Lab\\Scripts\\day-04-Get-SqlSecurityReview.ps1",
+    "require": [
+     "day-04-get-sqlsecurityreview"
+    ]
+   },
+   {
+    "say": "Point the orphaned user at its login.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabReports -Query 'ALTER USER [labreport_ro] WITH LOGIN = [labreport_ro]'",
+    "require": [
+     "alter user",
+     "with login"
+    ]
+   },
+   {
+    "say": "List the members of sysadmin.",
+    "cmd": "$admins = \"SELECT r.name AS Role, m.name AS Member, m.type_desc\nFROM sys.server_role_members AS rm\nJOIN sys.server_principals AS r ON rm.role_principal_id = r.principal_id\nJOIN sys.server_principals AS m ON rm.member_principal_id = m.principal_id\nWHERE r.name = 'sysadmin'\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query $admins",
+    "require": [
+     "server_role_members",
+     "sysadmin"
+    ]
+   },
+   {
+    "say": "Write the change request for removing LAB\\svc-report from sysadmin: what it is, what it really needs, who approves.",
+    "think": true
+   },
+   {
+    "say": "Make the change.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'ALTER SERVER ROLE [sysadmin] DROP MEMBER [LAB\\svc-report]'",
+    "require": [
+     "alter server role",
+     "drop member"
+    ]
+   },
+   {
+    "say": "Run the review again.",
+    "cmd": "C:\\Lab\\Scripts\\day-04-Get-SqlSecurityReview.ps1",
+    "require": [
+     "day-04-get-sqlsecurityreview"
+    ],
+    "note": "Everything approved, and no orphans."
+   }
+  ],
+  "5": [
+   {
+    "say": "List each database's recovery model.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT name, recovery_model_desc FROM sys.databases'",
+    "require": [
+     "recovery_model_desc"
+    ]
+   },
+   {
+    "say": "Find the newest full and log backup of each database.",
+    "cmd": "$query = \"SELECT d.name AS DatabaseName,\n       MAX(CASE WHEN b.type = 'D' THEN b.backup_finish_date END) AS LastFull,\n       MAX(CASE WHEN b.type = 'L' THEN b.backup_finish_date END) AS LastLog\nFROM sys.databases AS d\nLEFT JOIN msdb.dbo.backupset AS b ON b.database_name = d.name\nGROUP BY d.name\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query $query | Format-Table -AutoSize",
+    "require": [
+     "backupset"
+    ]
+   },
+   {
+    "say": "How old is each, in hours and minutes?",
+    "cmd": "$query = \"SELECT d.name AS DatabaseName,\n       MAX(CASE WHEN b.type = 'D' THEN b.backup_finish_date END) AS LastFull,\n       MAX(CASE WHEN b.type = 'L' THEN b.backup_finish_date END) AS LastLog\nFROM sys.databases AS d\nLEFT JOIN msdb.dbo.backupset AS b ON b.database_name = d.name\nGROUP BY d.name\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query $query |\n    Select-Object -Property DatabaseName,\n        @{ Name = 'FullHoursAgo'; Expression = { if ($_.LastFull) { [math]::Round(((Get-Date) - $_.LastFull).TotalHours) } } },\n        @{ Name = 'LogMinutesAgo'; Expression = { if ($_.LastLog) { [math]::Round(((Get-Date) - $_.LastLog).TotalMinutes) } } }",
+    "require": [
+     "backupset",
+     "totalhours"
+    ]
+   },
+   {
+    "say": "Read the job history.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT TOP 5 j.name, h.run_date, h.run_status, h.message FROM msdb.dbo.sysjobhistory AS h JOIN msdb.dbo.sysjobs AS j ON j.job_id = h.job_id ORDER BY h.instance_id DESC' |\n    Format-List",
+    "require": [
+     "sysjobhistory"
+    ],
+    "note": "Step 1 fails, so the backup step never runs."
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-05-Get-SqlBackupStatus.ps1",
+    "require": [
+     "day-05-get-sqlbackupstatus"
+    ]
+   },
+   {
+    "say": "model is in FULL recovery with no log backups. Does that matter? What would you change, and why might you leave it?",
+    "think": true
+   },
+   {
+    "say": "Take a full, compressed backup of LabReports now.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"BACKUP DATABASE [LabReports] TO DISK = N'\\\\LAB-SQL01\\Backup\\LabReports_FULL_manual.bak' WITH COMPRESSION, CHECKSUM\" -Verbose",
+    "require": [
+     "backup database",
+     "labreports"
+    ]
+   },
+   {
+    "say": "Write the ticket: each database outside its rule, the cause, the stopgap backup, and the real fix.",
+    "think": true
+   }
+  ],
+  "6": [
+   {
+    "say": "Read the incident note.",
+    "cmd": "Get-Content -Path C:\\Lab\\Notes\\INC-open-orders.txt",
+    "require": [
+     "inc-open-orders"
+    ]
+   },
+   {
+    "say": "Count the open orders in the live LabApp.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabApp -Query \"SELECT COUNT(*) AS OpenOrders FROM dbo.Orders WHERE Status = 'Open'\"",
+    "require": [
+     "count\\(\\*\\)",
+     "orders"
+    ]
+   },
+   {
+    "say": "List the newest backups from msdb.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"SELECT TOP 4 b.type, b.backup_finish_date, m.physical_device_name\nFROM msdb.dbo.backupset AS b JOIN msdb.dbo.backupmediafamily AS m ON b.media_set_id = m.media_set_id\nWHERE b.database_name = 'LabApp' ORDER BY b.backup_finish_date DESC\" | Format-Table -AutoSize",
+    "require": [
+     "backupmediafamily"
+    ]
+   },
+   {
+    "say": "Read the full backup's file list.",
+    "cmd": "$full = Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"SELECT TOP 1 m.physical_device_name FROM msdb.dbo.backupset AS b\nJOIN msdb.dbo.backupmediafamily AS m ON b.media_set_id = m.media_set_id WHERE b.database_name = 'LabApp' AND b.type = 'D' ORDER BY b.backup_finish_date DESC\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"RESTORE FILELISTONLY FROM DISK = N'$($full.physical_device_name)'\"",
+    "require": [
+     "filelistonly"
+    ]
+   },
+   {
+    "say": "Try to restore over LabApp.",
+    "cmd": "$full = Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"SELECT TOP 1 m.physical_device_name FROM msdb.dbo.backupset AS b\nJOIN msdb.dbo.backupmediafamily AS m ON b.media_set_id = m.media_set_id WHERE b.database_name = 'LabApp' AND b.type = 'D' ORDER BY b.backup_finish_date DESC\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"RESTORE DATABASE [LabApp] FROM DISK = N'$($full.physical_device_name)' WITH NORECOVERY\"",
+    "require": [
+     "restore database \\[labapp\\]"
+    ],
+    "note": "Stopped: the tail of the log would be lost."
+   },
+   {
+    "say": "Restore a copy, stopping before the earliest time in the note.",
+    "cmd": "C:\\Lab\\Scripts\\day-06-Restore-ToPointInTime.ps1 -StopAt (Get-Date).AddHours(-3).AddMinutes(-20)",
+    "require": [
+     "day-06-restore-topointintime",
+     "-stopat"
+    ]
+   },
+   {
+    "say": "Count the open orders in the copy.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabApp_Restore -Query \"SELECT COUNT(*) AS OpenOrders FROM dbo.Orders WHERE Status = 'Open'\"",
+    "require": [
+     "labapp_restore",
+     "count"
+    ],
+    "note": "312: the rows are back, in the copy."
+   },
+   {
+    "say": "Write the ticket note: files used, the stop time, the copy's name, how long it took, the row counts, and what happens next.",
+    "think": true
+   }
+  ],
+  "7": [
+   {
+    "say": "Check log use on every database.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'DBCC SQLPERF(LOGSPACE)' | Format-Table -AutoSize",
+    "require": [
+     "sqlperf"
+    ]
+   },
+   {
+    "say": "Read why each log can't reuse its space.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT name, recovery_model_desc, log_reuse_wait_desc FROM sys.databases'",
+    "require": [
+     "log_reuse_wait_desc"
+    ]
+   },
+   {
+    "say": "Find the 9002 errors in the error log.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC sp_readerrorlog 0, 1, N'is full due to'\" | Select-Object -Property LogDate, Text",
+    "require": [
+     "sp_readerrorlog",
+     "full"
+    ]
+   },
+   {
+    "say": "Find the oldest open transaction and whose it is.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabApp -Query 'DBCC OPENTRAN WITH TABLERESULTS'\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT session_id, login_name, host_name, program_name, status, open_transaction_count, last_request_end_time FROM sys.dm_exec_sessions WHERE session_id = 64' | Format-List",
+    "require": [
+     "opentran",
+     "dm_exec_sessions"
+    ]
+   },
+   {
+    "say": "Run the example script.",
+    "cmd": "C:\\Lab\\Scripts\\day-07-Get-LogSpaceCause.ps1",
+    "require": [
+     "day-07-get-logspacecause"
+    ]
+   },
+   {
+    "say": "With the owner's OK, end session 64.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'KILL 64'",
+    "require": [
+     "kill 64"
+    ]
+   },
+   {
+    "say": "Check the reason again, back up the log, and check log use.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT name, log_reuse_wait_desc FROM sys.databases' | Where-Object name -eq 'LabApp'\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"BACKUP LOG [LabApp] TO DISK = N'D:\\Backup\\LabApp\\LabApp_LOG_manual.trn' WITH COMPRESSION, CHECKSUM\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'DBCC SQLPERF(LOGSPACE)' | Where-Object 'Database Name' -eq 'LabApp'",
+    "require": [
+     "backup log",
+     "sqlperf"
+    ],
+    "note": "LOG_BACKUP until the backup; then about 3% used."
+   },
+   {
+    "say": "LabApp's log is 2 GB with 10 percent growth and a 2 GB maximum. What would you change, and why leave the size alone?",
+    "think": true
+   },
+   {
+    "say": "Write the ticket note: database, symptom, cause and owner, who approved ending the session, and log use before and after.",
+    "think": true
+   }
+  ],
+  "8": [
+   {
+    "say": "List the jobs.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT name, enabled, owner, LastRunOutcome, LastRun FROM msdb.dbo.sysjobs' | Format-Table -AutoSize",
+    "require": [
+     "sysjobs"
+    ]
+   },
+   {
+    "say": "Read the failing job's history.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"SELECT TOP 10 j.name, h.run_date, h.run_status, h.message FROM msdb.dbo.sysjobhistory AS h\nJOIN msdb.dbo.sysjobs AS j ON j.job_id = h.job_id WHERE j.name = N'LabReports - Nightly load' ORDER BY h.instance_id DESC\" |\n    Format-Table -Property JobName, RunTime, Status -AutoSize",
+    "require": [
+     "sysjobhistory",
+     "nightly load"
+    ]
+   },
+   {
+    "say": "Read its steps.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"SELECT j.name, s.step_id, s.step_name, s.database_name, s.command FROM msdb.dbo.sysjobsteps AS s\nJOIN msdb.dbo.sysjobs AS j ON j.job_id = s.job_id WHERE j.name = N'LabReports - Nightly load'\" | Format-List",
+    "require": [
+     "sysjobsteps"
+    ]
+   },
+   {
+    "say": "Run the job risk check.",
+    "cmd": "C:\\Lab\\Scripts\\day-08-Get-JobRisk.ps1",
+    "require": [
+     "day-08-get-jobrisk"
+    ]
+   },
+   {
+    "say": "Point step 1 at LabReports.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC msdb.dbo.sp_update_jobstep @job_name = N'LabReports - Nightly load', @step_id = 1, @database_name = N'LabReports'\"",
+    "require": [
+     "sp_update_jobstep",
+     "labreports"
+    ]
+   },
+   {
+    "say": "Give it a stable owner.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC msdb.dbo.sp_update_job @job_name = N'LabReports - Nightly load', @owner_login_name = N'sa'\"",
+    "require": [
+     "sp_update_job",
+     "owner_login_name"
+    ]
+   },
+   {
+    "say": "Add an operator and tell it about failures.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC msdb.dbo.sp_add_operator @name = N'DBA Team', @email_address = N'dba-team@lab.local'\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC msdb.dbo.sp_update_job @job_name = N'LabReports - Nightly load', @notify_level_email = 2, @notify_email_operator_name = N'DBA Team'\"",
+    "require": [
+     "sp_add_operator",
+     "notify_email_operator_name"
+    ]
+   },
+   {
+    "say": "Run the job now and read its history.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC msdb.dbo.sp_start_job @job_name = N'LabReports - Nightly load'\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"SELECT TOP 2 j.name, h.run_status, h.message FROM msdb.dbo.sysjobhistory AS h JOIN msdb.dbo.sysjobs AS j ON j.job_id = h.job_id WHERE j.name = N'LabReports - Nightly load' ORDER BY h.instance_id DESC\" | Format-List",
+    "require": [
+     "sp_start_job",
+     "sysjobhistory"
+    ],
+    "note": "Succeeded: both steps ran, so LabReports is backed up again."
+   },
+   {
+    "say": "Run the risk check again.",
+    "cmd": "C:\\Lab\\Scripts\\day-08-Get-JobRisk.ps1",
+    "require": [
+     "day-08-get-jobrisk"
+    ]
+   },
+   {
+    "say": "Write the ticket note: how long it failed, the cause, each change, the test run, the notification, and the follow-up to give the backup its own job.",
+    "think": true
+   }
+  ],
+  "9": [
+   {
+    "say": "List the user sessions with sp_who2.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'EXEC sp_who2' | Where-Object { $_.SPID -gt 50 } |\n    Format-Table -Property SPID, Status, Login, HostName, BlkBy, DBName, Command, ProgramName -AutoSize",
+    "require": [
+     "sp_who2"
+    ]
+   },
+   {
+    "say": "Draw the chain: who waits for whom, and which session is the head?",
+    "think": true
+   },
+   {
+    "say": "Read the head blocker's last command and who it is.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'DBCC INPUTBUFFER(64)' | Format-List\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT session_id, login_name, host_name, program_name, status, open_transaction_count, last_request_end_time FROM sys.dm_exec_sessions WHERE session_id = 64' | Format-List",
+    "require": [
+     "inputbuffer",
+     "dm_exec_sessions"
+    ]
+   },
+   {
+    "say": "Try to end session 73.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'KILL 73'",
+    "require": [
+     "kill 73"
+    ],
+    "note": "73 is a victim."
+   },
+   {
+    "say": "Run the head blocker script.",
+    "cmd": "C:\\Lab\\Scripts\\day-09-Get-HeadBlocker.ps1",
+    "require": [
+     "day-09-get-headblocker"
+    ]
+   },
+   {
+    "say": "Is this the same session that filled LabApp's log on Day 7? What does one cause showing up two ways tell you?",
+    "think": true
+   },
+   {
+    "say": "With the owner's approval, end session 64 and check again.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'KILL 64'\nC:\\Lab\\Scripts\\day-09-Get-HeadBlocker.ps1",
+    "require": [
+     "kill 64",
+     "day-09-get-headblocker"
+    ],
+    "note": "No blocking right now."
+   },
+   {
+    "say": "Write the ticket note: the chain, the head blocker and owner, who approved the KILL, and the follow-up.",
+    "think": true
+   }
+  ],
+  "10": [
+   {
+    "say": "Check fragmentation in LabApp.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabApp -Query \"SELECT OBJECT_NAME(s.object_id) AS TableName, i.name AS IndexName, s.avg_fragmentation_in_percent, s.page_count\nFROM sys.dm_db_index_physical_stats(DB_ID(), NULL, NULL, NULL, 'LIMITED') AS s JOIN sys.indexes AS i ON i.object_id = s.object_id AND i.index_id = s.index_id\" |\n    Sort-Object -Property avg_fragmentation_in_percent -Descending | Format-Table -AutoSize",
+    "require": [
+     "dm_db_index_physical_stats"
+    ]
+   },
+   {
+    "say": "Check when statistics were last updated.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabApp -Query \"SELECT OBJECT_NAME(s.object_id) AS TableName, s.name AS StatsName, STATS_DATE(s.object_id, s.stats_id) AS LastUpdated, sp.modification_counter AS RowsModified\nFROM sys.stats AS s CROSS APPLY sys.dm_db_stats_properties(s.object_id, s.stats_id) AS sp\" | Format-Table -AutoSize",
+    "require": [
+     "stats_date"
+    ]
+   },
+   {
+    "say": "Find the maintenance job.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT name, enabled, LastRunOutcome, LastRun FROM msdb.dbo.sysjobs' | Where-Object name -like '*maintenance*'",
+    "require": [
+     "sysjobs",
+     "maintenance"
+    ]
+   },
+   {
+    "say": "Run the maintenance gap check.",
+    "cmd": "C:\\Lab\\Scripts\\day-10-Get-MaintenanceGap.ps1",
+    "require": [
+     "day-10-get-maintenancegap"
+    ]
+   },
+   {
+    "say": "Enable the job.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC msdb.dbo.sp_update_job @job_name = N'LabApp - Index maintenance', @enabled = 1\"",
+    "require": [
+     "sp_update_job",
+     "@enabled = 1"
+    ]
+   },
+   {
+    "say": "Run it now and read its history.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC msdb.dbo.sp_start_job @job_name = N'LabApp - Index maintenance'\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"SELECT TOP 1 j.name, h.run_status, h.message FROM msdb.dbo.sysjobhistory AS h JOIN msdb.dbo.sysjobs AS j ON j.job_id = h.job_id WHERE j.name = N'LabApp - Index maintenance' ORDER BY h.instance_id DESC\" | Format-List",
+    "require": [
+     "sp_start_job",
+     "index maintenance"
+    ]
+   },
+   {
+    "say": "Run the gap check again.",
+    "cmd": "C:\\Lab\\Scripts\\day-10-Get-MaintenanceGap.ps1",
+    "require": [
+     "day-10-get-maintenancegap"
+    ],
+    "note": "Everything OK."
+   },
+   {
+    "say": "Write the ticket note: the gap, the cause, the fix, the numbers before and after, and the failure notification to add.",
+    "think": true
+   }
+  ],
+  "11": [
+   {
+    "say": "Search the error log for severity 24 errors.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC xp_readerrorlog 0, 1, N'Severity: 24'\" | Format-Table -Property LogDate, Text -AutoSize\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC xp_readerrorlog 0, 1, N'consistency'\" | Select-Object -First 1 -ExpandProperty Text",
+    "require": [
+     "xp_readerrorlog"
+    ]
+   },
+   {
+    "say": "Read the suspect pages table.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT DB_NAME(database_id) AS DatabaseName, file_id, page_id, event_type, error_count, last_update_date FROM msdb.dbo.suspect_pages'",
+    "require": [
+     "suspect_pages"
+    ]
+   },
+   {
+    "say": "Restore a copy of LabApp from its newest full backup, and check it.",
+    "cmd": "$full = Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"SELECT TOP 1 m.physical_device_name FROM msdb.dbo.backupset AS b JOIN msdb.dbo.backupmediafamily AS m ON b.media_set_id = m.media_set_id WHERE b.database_name = 'LabApp' AND b.type = 'D' ORDER BY b.backup_finish_date DESC\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"RESTORE DATABASE [LabApp_RestoreTest] FROM DISK = N'$($full.physical_device_name)' WITH MOVE N'LabApp' TO N'D:\\SQLData\\LabApp_RestoreTest.mdf', MOVE N'LabApp_log' TO N'D:\\SQLLogs\\LabApp_RestoreTest_log.ldf', RECOVERY\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'DBCC CHECKDB (LabApp_RestoreTest)' -Verbose",
+    "require": [
+     "restore database",
+     "checkdb"
+    ]
+   },
+   {
+    "say": "Check every database on the instance.",
+    "cmd": "C:\\Lab\\Scripts\\day-11-Test-SqlIntegrity.ps1 | Format-Table -AutoSize",
+    "require": [
+     "day-11-test-sqlintegrity"
+    ],
+    "note": "LabArchive fails."
+   },
+   {
+    "say": "Read LabArchive's errors as rows.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'DBCC CHECKDB (LabArchive) WITH NO_INFOMSGS, TABLERESULTS' | Select-Object -Property Error, ObjectId, IndexId, Page, RepairLevel | Format-Table -AutoSize",
+    "require": [
+     "checkdb",
+     "labarchive",
+     "tableresults"
+    ]
+   },
+   {
+    "say": "Name the table and its indexes.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabArchive -Query 'SELECT OBJECT_NAME(1977058079) AS TableName'\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabArchive -Query \"SELECT index_id, name, type_desc FROM sys.indexes WHERE object_id = OBJECT_ID('dbo.InvoiceLines')\"",
+    "require": [
+     "object_name",
+     "sys.indexes"
+    ]
+   },
+   {
+    "say": "Try to rebuild the damaged index.",
+    "cmd": "try { Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabArchive -Query 'ALTER INDEX IX_InvoiceLines_InvoiceId ON dbo.InvoiceLines REBUILD' -ErrorAction Stop } catch { $_.Exception.Message }",
+    "require": [
+     "alter index",
+     "rebuild"
+    ],
+    "note": "824: the rebuild read the damaged index."
+   },
+   {
+    "say": "Disable it, rebuild it, and check again.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabArchive -Query 'ALTER INDEX IX_InvoiceLines_InvoiceId ON dbo.InvoiceLines DISABLE'\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabArchive -Query 'ALTER INDEX IX_InvoiceLines_InvoiceId ON dbo.InvoiceLines REBUILD'\nC:\\Lab\\Scripts\\day-11-Test-SqlIntegrity.ps1 -Database LabArchive",
+    "require": [
+     "disable",
+     "rebuild"
+    ],
+    "note": "PASS."
+   },
+   {
+    "say": "Clear the old suspect pages and drop the test copy.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'DELETE FROM msdb.dbo.suspect_pages WHERE database_id = 7'\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'DROP DATABASE [LabApp_RestoreTest]'",
+    "require": [
+     "suspect_pages",
+     "drop database"
+    ]
+   },
+   {
+    "say": "Write the ticket note: the first sign, the CHECKDB rows, why a rebuild was safe, the commands, the clean CHECKDB, and the storage follow-up.",
+    "think": true
+   }
+  ],
+  "12": [
+   {
+    "say": "Read the default instance's version.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"SELECT SERVERPROPERTY('ProductVersion') AS Version, SERVERPROPERTY('ProductUpdateLevel') AS UpdateLevel\"",
+    "require": [
+     "productversion"
+    ]
+   },
+   {
+    "say": "Try the TOOLS instance by name, and look at the services.",
+    "cmd": "try { Invoke-Sqlcmd -ServerInstance 'LAB-SQL01\\TOOLS' -Query 'SELECT 1' -ErrorAction Stop } catch { $_.Exception.Message }\nGet-Service -ComputerName LAB-SQL01 -Name SQLBrowser, 'MSSQL$TOOLS'",
+    "require": [
+     "lab-sql01\\\\tools"
+    ],
+    "note": "SQL Browser is off: connect by port."
+   },
+   {
+    "say": "Read the TOOLS instance's version by port.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance 'LAB-SQL01,50433' -Query \"SELECT SERVERPROPERTY('ServerName') AS ServerName, SERVERPROPERTY('ProductVersion') AS Version, SERVERPROPERTY('ProductUpdateLevel') AS UpdateLevel\"",
+    "require": [
+     "50433",
+     "productversion"
+    ]
+   },
+   {
+    "say": "Read the approved builds, and compare versions two ways.",
+    "cmd": "Import-Csv -Path C:\\Lab\\SQL\\approved-builds.csv | Format-Table -Property Product, Major, ApprovedBuild\n'16.0.900.1' -lt '16.0.4165.4'\n[version]'16.0.900.1' -lt [version]'16.0.4165.4'",
+    "require": [
+     "approved-builds",
+     "\\[version\\]"
+    ]
+   },
+   {
+    "say": "Run the patch status report.",
+    "cmd": "C:\\Lab\\Scripts\\day-12-Get-SqlPatchStatus.ps1 | Format-Table -AutoSize",
+    "require": [
+     "day-12-get-sqlpatchstatus"
+    ],
+    "note": "TOOLS is behind; LAB-SQL02 is unreachable."
+   },
+   {
+    "say": "Read the instance list's notes for LAB-SQL02.",
+    "cmd": "Import-Csv -Path C:\\Lab\\SQL\\instances.csv | Where-Object -Property Name -eq 'LAB-SQL02'",
+    "require": [
+     "instances\\.csv"
+    ]
+   },
+   {
+    "say": "Write the update plan for LAB-SQL01\\TOOLS: target build, window (and why the default instance is affected), checks before, steps, checks after, rollback.",
+    "think": true
+   },
+   {
+    "say": "On your lab VM, with a test instance and an approved CU: install it, then run the report against it.",
+    "think": true,
+    "vm": true
+   }
+  ],
+  "13": [
+   {
+    "say": "Run the STIG checks.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-Test-SqlStig.ps1 | Format-Table -AutoSize",
+    "require": [
+     "day-13-test-sqlstig"
+    ],
+    "note": "Three failures on LAB-SQL01, one on TOOLS."
+   },
+   {
+    "say": "Check no job step uses xp_cmdshell.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"SELECT j.name, s.step_id, s.command FROM msdb.dbo.sysjobsteps AS s JOIN msdb.dbo.sysjobs AS j ON j.job_id = s.job_id\" | Where-Object -Property command -match 'xp_cmdshell'\n'(no rows: nothing uses it)'",
+    "require": [
+     "sysjobsteps"
+    ]
+   },
+   {
+    "say": "Turn xp_cmdshell off, then show advanced options.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC sp_configure 'xp_cmdshell', 0; RECONFIGURE;\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC sp_configure 'show advanced options', 0; RECONFIGURE;\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"SELECT name, value_in_use FROM sys.configurations WHERE name IN ('xp_cmdshell', 'show advanced options')\"",
+    "require": [
+     "sp_configure",
+     "xp_cmdshell",
+     "reconfigure"
+    ]
+   },
+   {
+    "say": "Try to start an audit before its folder exists.",
+    "cmd": "try { Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"CREATE SERVER AUDIT [STIG_Audit] TO FILE (FILEPATH = 'D:\\SQLAudit\\', MAXSIZE = 200 MB, MAX_ROLLOVER_FILES = 50) WITH (QUEUE_DELAY = 1000, ON_FAILURE = SHUTDOWN)\" -ErrorAction Stop; Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'ALTER SERVER AUDIT [STIG_Audit] WITH (STATE = ON)' -ErrorAction Stop } catch { $_.Exception.Message }",
+    "require": [
+     "create server audit"
+    ]
+   },
+   {
+    "say": "Create the folder, start the audit, and add its specification.",
+    "cmd": "New-Item -Path '\\\\LAB-SQL01\\D$\\SQLAudit' -ItemType Directory | Out-Null\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'ALTER SERVER AUDIT [STIG_Audit] WITH (STATE = ON)'\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'CREATE SERVER AUDIT SPECIFICATION [STIG_Audit_Spec] FOR SERVER AUDIT [STIG_Audit] ADD (SUCCESSFUL_LOGIN_GROUP), ADD (FAILED_LOGIN_GROUP), ADD (LOGOUT_GROUP) WITH (STATE = ON)'\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT name, status_desc FROM sys.dm_server_audit_status'",
+    "require": [
+     "sqlaudit",
+     "server audit specification"
+    ]
+   },
+   {
+    "say": "Revoke guest's CONNECT in LabApp, then try master.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabApp -Query 'REVOKE CONNECT FROM guest'\ntry { Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Database master -Query 'REVOKE CONNECT FROM guest' -ErrorAction Stop } catch { $_.Exception.Message }\nforeach ($db in 'master', 'msdb', 'LabApp', 'LabReports', 'LabArchive') {\n    $g = Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Database $db -Query \"SELECT permission_name FROM sys.database_permissions WHERE grantee_principal_id = DATABASE_PRINCIPAL_ID('guest') AND permission_name = 'CONNECT' AND state = 'G'\"\n    '{0,-11} {1}' -f $db, $(if ($g) { 'guest has CONNECT' } else { '-' })\n}",
+    "require": [
+     "revoke connect"
+    ]
+   },
+   {
+    "say": "On TOOLS, check for sa logins, then disable sa.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance 'LAB-SQL01,50433' -Query \"EXEC xp_readerrorlog 0, 1, N'Login failed for user ''sa'''\"\nInvoke-Sqlcmd -ServerInstance 'LAB-SQL01,50433' -Query 'ALTER LOGIN sa DISABLE'\nInvoke-Sqlcmd -ServerInstance 'LAB-SQL01,50433' -Query \"SELECT name, is_disabled FROM sys.server_principals WHERE name = 'sa'\"",
+    "require": [
+     "50433",
+     "alter login sa disable"
+    ]
+   },
+   {
+    "say": "Run the STIG checks again.",
+    "cmd": "C:\\Lab\\Scripts\\day-13-Test-SqlStig.ps1 | Format-Table -AutoSize",
+    "require": [
+     "day-13-test-sqlstig"
+    ],
+    "note": "Every check PASS."
+   },
+   {
+    "say": "Write the ticket note: each finding per instance, what you checked before each fix, the statements, and the before and after output.",
+    "think": true
+   }
+  ],
+  "14": [
+   {
+    "say": "Read the instance list.",
+    "cmd": "Import-Csv -Path C:\\Lab\\SQL\\instances.csv | Format-Table -Property Name, Connect, Owner, Notes",
+    "require": [
+     "instances\\.csv"
+    ]
+   },
+   {
+    "say": "Run the health check and save it.",
+    "cmd": "C:\\Lab\\Scripts\\day-14-Invoke-SqlHealthCheck.ps1 | Out-File -FilePath \"C:\\Lab\\Notes\\sql-health-$(Get-Date -Format yyyyMMdd).txt\"\nGet-Content -Path \"C:\\Lab\\Notes\\sql-health-$(Get-Date -Format yyyyMMdd).txt\"",
+    "require": [
+     "day-14-invoke-sqlhealthcheck",
+     "out-file"
+    ]
+   },
+   {
+    "say": "For each FAIL, write one line: what it is, which earlier day found it (if any), and who owns it.",
+    "think": true
+   },
+   {
+    "say": "Read LAB-SQL01's serious errors from the last day.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC xp_readerrorlog 0, 1, N'Severity:'\" | Where-Object { $_.LogDate -ge (Get-Date).AddDays(-1) } | Format-Table -Property LogDate, Text -AutoSize",
+    "require": [
+     "severity"
+    ]
+   },
+   {
+    "say": "Read TOOLS's failed job.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance 'LAB-SQL01,50433' -Query \"SELECT j.name AS JobName, h.run_status, h.message FROM msdb.dbo.sysjobhistory AS h JOIN msdb.dbo.sysjobs AS j ON j.job_id = h.job_id WHERE h.run_status = 0\" | Format-List",
+    "require": [
+     "50433",
+     "sysjobhistory"
+    ]
+   },
+   {
+    "say": "Remove the retired LAB-SQL02 from the list.",
+    "cmd": "Import-Csv -Path C:\\Lab\\SQL\\instances.csv | Where-Object -Property Name -ne 'LAB-SQL02' | Export-Csv -Path C:\\Lab\\SQL\\instances.csv -NoTypeInformation\nImport-Csv -Path C:\\Lab\\SQL\\instances.csv | Select-Object -Property Name, Connect",
+    "require": [
+     "export-csv",
+     "lab-sql02"
+    ]
+   },
+   {
+    "say": "Run the health check again.",
+    "cmd": "C:\\Lab\\Scripts\\day-14-Invoke-SqlHealthCheck.ps1",
+    "require": [
+     "day-14-invoke-sqlhealthcheck"
+    ]
+   },
+   {
+    "say": "Try a looser backup threshold.",
+    "cmd": "C:\\Lab\\Scripts\\day-14-Invoke-SqlHealthCheck.ps1 -FullBackupHours 300",
+    "require": [
+     "fullbackuphours"
+    ],
+    "note": "The backup FAIL goes away, and the problem doesn't."
+   },
+   {
+    "say": "Write the ticket note: the output, one line per FAIL with its owner or ticket, and the instance list change.",
+    "think": true
+   }
+  ],
+  "15": [
+   {
+    "say": "Read the report and the app's log.",
+    "cmd": "Get-Content -Path C:\\Lab\\Notes\\INC-order-screens.txt\nGet-Content -Path \"C:\\ProgramData\\LabApp\\Logs\\LabApp-$(Get-Date -Format yyyyMMdd).log\"",
+    "require": [
+     "inc-order-screens",
+     "labapp-"
+    ]
+   },
+   {
+    "say": "Search the error log for LabApp's errors.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"EXEC xp_readerrorlog 0, 1, N'LabApp'\" | Format-Table -Property LogDate, Text -AutoSize",
+    "require": [
+     "xp_readerrorlog"
+    ]
+   },
+   {
+    "say": "Find what holds the log.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT name, log_reuse_wait_desc FROM sys.databases' | Where-Object -Property name -eq 'LabApp'\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'DBCC OPENTRAN (LabApp) WITH TABLERESULTS'",
+    "require": [
+     "log_reuse_wait|opentran"
+    ]
+   },
+   {
+    "say": "Find the head blocker and what it left open.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'EXEC sp_who2' | Where-Object { $_.BlkBy -match '\\d' -or $_.SPID -eq 64 } | Format-Table -Property SPID, Status, Login, HostName, BlkBy, DBName, ProgramName\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'SELECT event_info FROM sys.dm_exec_input_buffer(64, NULL)'",
+    "require": [
+     "sp_who2|dm_exec_requests",
+     "input_buffer|inputbuffer"
+    ]
+   },
+   {
+    "say": "With Dana's OK: end session 64, back up the log, and check.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'KILL 64' -Verbose\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query \"BACKUP LOG [LabApp] TO DISK = N'D:\\Backup\\LabApp\\LabApp_LOG_INC.trn' WITH COMPRESSION, CHECKSUM\"\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Query 'DBCC SQLPERF(LOGSPACE)' | Where-Object -Property 'Database Name' -eq 'LabApp'",
+    "require": [
+     "kill 64",
+     "backup log"
+    ]
+   },
+   {
+    "say": "Count open orders in LabApp now.",
+    "cmd": "Invoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabApp -Query \"SELECT COUNT(*) AS OpenOrders FROM dbo.Orders WHERE Status = 'Open'\"",
+    "require": [
+     "orders"
+    ]
+   },
+   {
+    "say": "Restore a copy to just before the drop.",
+    "cmd": "C:\\Lab\\Scripts\\day-06-Restore-ToPointInTime.ps1 -StopAt (Get-Date).AddMinutes(-195)\nInvoke-Sqlcmd -ServerInstance LAB-SQL01 -Database LabApp_Restore -Query \"SELECT COUNT(*) AS OpenOrders FROM dbo.Orders WHERE Status = 'Open'\"",
+    "require": [
+     "day-06-restore-topointintime",
+     "-stopat"
+    ],
+    "accept": [
+     "C:\\Lab\\Scripts\\day-06-Restore-ToPointInTime.ps1 -StopAt (Get-Date).AddMinutes(-190)"
+    ]
+   },
+   {
+    "say": "Copy the missing rows back: check first, then for real, then once more.",
+    "cmd": "C:\\Lab\\Scripts\\day-15-Restore-LostRows.ps1 -WhatIf\nC:\\Lab\\Scripts\\day-15-Restore-LostRows.ps1\nC:\\Lab\\Scripts\\day-15-Restore-LostRows.ps1",
+    "require": [
+     "day-15-restore-lostrows"
+    ],
+    "note": "312 copied; the third run copies nothing."
+   },
+   {
+    "say": "Write the message asking Priya to test: what changed, and what to check on both web servers.",
+    "think": true
+   },
+   {
+    "say": "Close the ticket: both causes, the evidence, each change with its approval, the recovery with counts, Priya's confirmation, and a prevention step for each cause.",
+    "think": true
+   }
+  ]
+ }
+}

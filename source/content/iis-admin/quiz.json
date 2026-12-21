@@ -1,0 +1,125 @@
+{
+ "pass": 80,
+ "questions": [
+  {
+   "day": 1,
+   "q": "An app pool is stopped. What answers requests to its site?",
+   "o": [
+    "The worker process, with 500",
+    "HTTP.sys, with 503 Service Unavailable",
+    "The browser, with a cached page",
+    "IIS Manager"
+   ],
+   "a": 1,
+   "why": "The request never reaches a worker process. HTTP.sys sends 503."
+  },
+  {
+   "day": 2,
+   "q": "IIS has settings in applicationHost.config, a location tag and a folder's web.config. Which wins?",
+   "o": [
+    "applicationHost.config",
+    "The layer closest to the folder",
+    "The first one read",
+    "Whichever was changed last"
+   ],
+   "a": 1,
+   "why": "Layers apply from server defaults down to the folder's web.config, and the closest wins."
+  },
+  {
+   "day": 3,
+   "q": "Why is a fixed recycle time usually better than the default interval?",
+   "o": [
+    "It saves memory",
+    "The 29-hour default drifts and can recycle at a busy time",
+    "Recycling is never needed",
+    "It's required for HTTPS"
+   ],
+   "a": 1,
+   "why": "A fixed time, like 03:00, recycles when nobody is using the app."
+  },
+  {
+   "day": 4,
+   "q": "Why does HTTPS need SNI to give each host name its own certificate?",
+   "o": [
+    "SNI encrypts the certificate",
+    "The certificate is chosen in the TLS handshake, before the Host header can be read",
+    "SNI makes the site faster",
+    "Browsers require one certificate per port"
+   ],
+   "a": 1,
+   "why": "SNI sends the host name during the handshake, so IIS can pick the right certificate."
+  },
+  {
+   "day": 6,
+   "q": "What's the difference between a 401 and a 403?",
+   "o": [
+    "They're the same",
+    "401: IIS doesn't know who you are; 403: it does, but you're not allowed",
+    "401: page missing; 403: server down",
+    "401 is for files, 403 for folders"
+   ],
+   "a": 1,
+   "why": "401 is failed authentication. 403 is authorization or file permissions saying no."
+  },
+  {
+   "day": 8,
+   "q": "Why start a new redirect as a 302 and switch to 301 later?",
+   "o": [
+    "301 is slower",
+    "Browsers cache a 301, so a wrong permanent redirect is hard to take back",
+    "302 is more secure",
+    "IIS only allows 302 at first"
+   ],
+   "a": 1,
+   "why": "Test with a temporary redirect, then make it permanent when you're sure."
+  },
+  {
+   "day": 10,
+   "q": "What time zone are IIS log times in by default?",
+   "o": [
+    "The server's time zone",
+    "UTC",
+    "The browser's time zone",
+    "Eastern time"
+   ],
+   "a": 1,
+   "why": "IIS logs use UTC whatever the server's own time zone."
+  },
+  {
+   "day": 11,
+   "q": "Which three things must be in place before IIS writes a failed request trace?",
+   "o": [
+    "A certificate, a binding and a pool",
+    "The Tracing feature, the site's tracing switch on, and a rule that matches the request",
+    "Debug mode, a log folder and admin rights",
+    "Nothing: IIS always traces"
+   ],
+   "a": 1,
+   "why": "Miss any of the three and no trace file appears."
+  },
+  {
+   "day": 12,
+   "q": "CPU is at 12%, requests take 9 seconds and ASP.NET requests are queued. What does that point to?",
+   "o": [
+    "A busy server that needs more CPU",
+    "A waiting app, often waiting on the database",
+    "A network card fault",
+    "Too few IIS sites"
+   ],
+   "a": 1,
+   "why": "Threads are busy waiting, not computing. More web servers won't help."
+  },
+  {
+   "day": 14,
+   "q": "Why read a .psd1 data file with `Import-PowerShellDataFile`?",
+   "o": [
+    "It's faster than Get-Content",
+    "It only reads data and runs no commands, so the file can't do harm",
+    "It encrypts the file",
+    "It works only in PowerShell 7"
+   ],
+   "a": 1,
+   "why": "Dot-sourcing a data file would run any code in it."
+  }
+ ]
+}
