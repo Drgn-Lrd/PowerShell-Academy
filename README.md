@@ -83,13 +83,12 @@ Mark a lesson done at the bottom of the page, and the course page, the menu and 
 
 ## Note editor for Redmine
 
-The **Note editor** helps you write a good ticket note without learning Redmine's markup. It has three tabs:
+The **Note editor** helps you write a good ticket note, whether or not you know Redmine's markup. It shows two views of one note side by side, and typing in either one updates the other as you go:
 
-- **Visual:** write the note with headings, lists, tables and code blocks, like a word processor. The **Table** button opens a grid where you pick the size. Paste from Word or a web page and the formatting comes across, without the fonts and colors.
-- **Text:** the same note as Textile (Redmine's default) or Markdown. You can edit it here too.
-- **Preview:** how the note will look once Redmine formats it.
+- **Code:** the note as Textile (Redmine's default) or Markdown. Type markup here and watch it take shape on the right.
+- **Visual:** the note formatted, like a word processor. Write here, or paste from Word, Outlook or a web page, and the code on the left writes itself, without the fonts and colors.
 
-**Copy for Redmine** puts the note on your clipboard, ready to paste. A **Change note template** button starts you off with a summary, the steps, a table of results per server and the command output.
+The toolbar works in whichever side you're typing in. It has headings, lists, checklists (click a box to tick it), code blocks, links, and a **Table** button that opens a grid where you pick the size. **Copy the code** puts the markup on your clipboard, ready to paste into Redmine or anywhere else. A **Change note template** button starts you off with a summary, the steps, a table of results per server and the command output.
 
 The page is static: it doesn't save, store or send anything, and the note is gone when you close the tab. Even so, best practice is not to put sensitive data into it.
 

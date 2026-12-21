@@ -738,11 +738,10 @@ def build_editor():
     tools = [('bold', '<b>B</b>', 'Bold'), ('italic', '<i>I</i>', 'Italic'), ('underline', '<u>U</u>', 'Underline (Textile only)'),
              ('strike', '<s>S</s>', 'Strikethrough'), ('code', '&lt;/&gt;', 'Inline code'), ('|', '', ''),
              ('h1', 'H1', 'Big heading'), ('h2', 'H2', 'Heading'), ('h3', 'H3', 'Small heading'), ('p', '&para;', 'Plain paragraph'), ('|', '', ''),
-             ('ul', '&bull; List', 'Bulleted list'), ('ol', '1. List', 'Numbered list'), ('quote', '&ldquo; Quote', 'Quote'),
-             ('pre', '{ } Code block', 'Code or command output block'), ('|', '', ''),
+             ('ul', '&bull; List', 'Bulleted list'), ('ol', '1. List', 'Numbered list'), ('check', '&#9745; Checklist', 'Checklist: click a box to tick it'),
+             ('quote', '&ldquo; Quote', 'Quote'), ('pre', '{ } Code block', 'Code or command output block'), ('|', '', ''),
              ('link', 'Link', 'Link'), ('table', '', ''), ('hr', '&mdash;', 'Horizontal line'), ('|', '', ''),
-             ('clear', 'Clear format', 'Remove formatting from the selection'), ('undo', '&#8630;', 'Undo'), ('redo', '&#8631;', 'Redo'),
-             ('template', 'Change note template', 'Start from a change note template')]
+             ('clear', 'Clear format', 'Remove formatting from the selection'), ('undo', '&#8630;', 'Undo'), ('redo', '&#8631;', 'Redo')]
     table_tool = ('<span class="ne-table-wrap"><button type="button" class="ne-btn ne-table-btn" title="Insert a table" aria-label="Insert a table" '
                   'aria-haspopup="true" aria-expanded="false">Table &#9662;</button>'
                   '<span class="ne-grid-pop" hidden><span class="ne-grid" tabindex="0" role="slider" aria-label="Table size: arrow keys pick, Enter inserts"></span>'
@@ -756,39 +755,40 @@ def build_editor():
             return table_tool
         return f'<button type="button" class="ne-btn" data-ne="{k}" title="{esc(t)}" aria-label="{esc(t)}">{label}</button>'
     bar = ''.join(tool(*x) for x in tools)
-    body = f'''<main class="wrap"><article class="lesson ne-page" data-note-editor>
+    body = f'''<main class="wrap wrap-wide"><article class="lesson ne-page" data-note-editor>
 <div class="crumbs"><a href="index.html">Courses</a> &rsaquo; Note editor</div>
 <h1>Note editor for Redmine</h1>
 <p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This tool hasn&rsquo;t been reviewed yet. Try it and report anything wrong or unclear.</span></p>
 <div class="admonition warning"><p class="admonition-title">Keep sensitive data out</p>
 <p>This page is static: it doesn&rsquo;t save, store or send anything, and the note is gone when you close the tab. Even so, best practice is not to put sensitive data into it: no passwords, keys, personal data, or controlled or classified information.</p></div>
-<p>Write the note in the <strong>Visual</strong> tab, with headings, lists, tables and code blocks. The <strong>Text</strong> tab shows the same note as Textile (Redmine&rsquo;s default) or Markdown, and you can edit it there too. The <strong>Preview</strong> tab shows how that text will look once Redmine formats it. Paste from Word or a web page and the formatting comes across, without the fonts and colors.</p>
-<div class="ne-tabs" role="tablist" aria-label="Views">
-<button type="button" role="tab" class="ne-tab is-on" data-ne-tab="visual" aria-selected="true">Visual</button>
-<button type="button" role="tab" class="ne-tab" data-ne-tab="text" aria-selected="false">Textile text</button>
-<button type="button" role="tab" class="ne-tab" data-ne-tab="preview" aria-selected="false">Preview</button>
-</div>
-<div class="ne-panel" data-ne-panel="visual">
-<div class="ne-toolbar" role="toolbar" aria-label="Formatting">{bar}</div>
-<div class="ne-area" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Note"><p><br></p></div>
-<p class="muted ne-hint">In a code block, Enter starts a new line. Press Enter on an empty last line to leave the block.</p>
-</div>
-<div class="ne-panel" data-ne-panel="text" hidden>
-<textarea class="ne-out" rows="16" aria-label="The note as Textile or Markdown" spellcheck="false"></textarea>
-<p class="muted ne-hint">Edit the text here if you like. The Visual and Preview tabs pick up your changes.</p>
-</div>
-<div class="ne-panel" data-ne-panel="preview" hidden><div class="ne-preview lesson-body" aria-live="polite"></div>
-<p class="muted ne-hint">This preview covers the formatting most notes use. Redmine&rsquo;s own preview is the final word.</p></div>
-<div class="ne-outbar">
+<p>Two views of one note, side by side. Type Textile or Markdown on the left and see it formatted on the right. Or write on the right like a word processor, or paste from Word, Outlook or a web page, and the code on the left writes itself. The toolbar works in whichever side you&rsquo;re typing in.</p>
+<div class="ne-topbar">
 <fieldset class="ne-format"><legend>Format</legend>
 <label><input type="radio" name="ne-format" value="textile" checked> Textile (Redmine default)</label>
 <label><input type="radio" name="ne-format" value="markdown"> Markdown</label></fieldset>
-<button type="button" class="btn btn-primary ne-copy">Copy for Redmine</button>
+<button type="button" class="btn btn-ghost ne-template">Change note template</button>
+</div>
+<div class="ne-toolbar" role="toolbar" aria-label="Formatting">{bar}</div>
+<div class="ne-split">
+<section class="ne-pane"><h2 class="ne-pane-title"><span class="ne-code-label">Textile code</span></h2>
+<textarea class="ne-out" aria-label="The note as Textile or Markdown code" spellcheck="false" placeholder="h3. Summary&#10;&#10;Type Textile here..."></textarea></section>
+<section class="ne-pane"><h2 class="ne-pane-title">Visual</h2>
+<div class="ne-area" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="The note, formatted"><p><br></p></div></section>
+</div>
+<div class="ne-outbar">
+<button type="button" class="btn btn-primary ne-copy">Copy the code</button>
 <button type="button" class="btn btn-ghost ne-clear">Clear</button>
 <span class="ne-status muted" aria-live="polite"></span></div>
-<p class="muted">Which one? Look at the toolbar of a Redmine note: Redmine uses the text formatting its administrator chose for the whole site, usually Textile. Markdown has no underline, so underlined words copy as plain text there.</p>
+<h2>Tips</h2>
+<ul>
+<li><strong>Which format?</strong> Redmine uses the text formatting its administrator chose for the whole site, usually Textile. Markdown has no underline, so underlined words come across as plain text there.</li>
+<li><strong>Checklists:</strong> click a box in the Visual side to tick it. Textile has no checkbox of its own, so in Textile the boxes are the characters &#9744; and &#9745; at the start of each item, and Redmine shows them just as they look here. In Markdown they&rsquo;re written <code>- [ ]</code> and <code>- [x]</code>. Redmine shows those as real checkboxes from Redmine 5.0 on, when the site uses the CommonMark Markdown formatter; older Markdown shows the brackets as plain text.</li>
+<li><strong>Code blocks:</strong> in the Visual side, Enter starts a new line inside the block. Press Enter on an empty last line to leave it.</li>
+<li><strong>Tables:</strong> the Table button opens a grid. Move over it to pick the size, then click. Arrow keys and Enter work too.</li>
+<li>The Visual side shows the formatting most notes use. Redmine&rsquo;s own Preview tab is the final word.</li>
+</ul>
 </article></main>'''
-    write(os.path.join(OUT, 'editor.html'), page('Note editor', body, '', 'editor', desc='Write a Redmine note visually, edit it as Textile or Markdown, preview it and copy it.')
+    write(os.path.join(OUT, 'editor.html'), page('Note editor', body, '', 'editor', desc='Write a Redmine note in Textile or Markdown and see it formatted side by side, or the other way round.')
           .replace('<script src="assets/learn.js"></script>', '<script src="assets/learn.js"></script>\n<script src="assets/noteeditor.js"></script>'))
 
 
