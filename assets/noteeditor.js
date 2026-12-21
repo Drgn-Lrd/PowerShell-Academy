@@ -1,15 +1,17 @@
 /*
-  noteeditor.js - a "what you see is what you get" editor for ticket notes.
-  You format the note visually; the box below shows the same note as Textile
-  (Redmine's default) or Markdown, ready to copy. Everything happens in this
-  page: nothing is saved, stored or sent anywhere.
+  noteeditor.js - a note editor for Redmine.
+  Three views of one note: a visual editor, the note as Textile or Markdown
+  text (which you can also edit), and a preview of how that text will look.
+  Everything happens in this page: nothing is saved, stored or sent anywhere.
 */
 (function () {
   'use strict';
 
-  // ---------------------------------------------------------------------
-  //  Converting the visual note into Textile or Markdown
-  // ---------------------------------------------------------------------
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // =====================================================================
+  //  Visual note (HTML) -> Textile or Markdown
+  // =====================================================================
   var BLOCK = /^(P|DIV|H1|H2|H3|H4|H5|H6|UL|OL|LI|BLOCKQUOTE|PRE|TABLE|THEAD|TBODY|TR|TD|TH|HR)$/;
 
   function inlineText(node, fmt) {
@@ -25,18 +27,23 @@
     return m[1] + left + m[2] + (right === undefined ? left : right) + m[3];
   }
 
+  function isMono(n) { return /monospace|consolas|courier|cascadia/i.test((n.style && n.style.fontFamily) || ''); }
+
   function inline(n, fmt) {
-    if (n.nodeType === 3) return n.nodeValue.replace(/\u00a0/g, ' ').replace(/\s*\n\s*/g, ' ');
+    if (n.nodeType === 3) return n.nodeValue.replace(/\u200b/g, '').replace(/\u00a0/g, ' ').replace(/\s*\n\s*/g, ' ');
     if (n.nodeType !== 1) return '';
     var tag = n.tagName, t;
     if (tag === 'BR') return '\n';
-    if (tag === 'CODE') return fmt === 'textile' ? wrap(n.textContent, '@') : wrap(n.textContent, '`');
+    if (tag === 'CODE' || tag === 'KBD' || tag === 'SAMP' || isMono(n)) {
+      t = n.textContent.replace(/\u00a0/g, ' ').replace(/\u200b/g, '');
+      return fmt === 'textile' ? wrap(t, '@') : wrap(t, '`');
+    }
     t = inlineText(n, fmt);
-    var st = n.style || {};
+    var st = n.style || {}, deco = (st.textDecoration || '') + ' ' + (st.textDecorationLine || '');
     var bold = tag === 'B' || tag === 'STRONG' || /^(bold|[6-9]00)$/.test(st.fontWeight || '');
     var ital = tag === 'I' || tag === 'EM' || st.fontStyle === 'italic';
-    var under = tag === 'U' || tag === 'INS' || /underline/.test(st.textDecoration || st.textDecorationLine || '');
-    var strike = tag === 'S' || tag === 'STRIKE' || tag === 'DEL' || /line-through/.test(st.textDecoration || st.textDecorationLine || '');
+    var under = tag === 'U' || tag === 'INS' || /underline/.test(deco);
+    var strike = tag === 'S' || tag === 'STRIKE' || tag === 'DEL' || /line-through/.test(deco);
     if (tag === 'A' && n.getAttribute('href')) {
       var href = n.getAttribute('href');
       return fmt === 'textile' ? '"' + t + '":' + href : '[' + t + '](' + href + ')';
@@ -53,6 +60,18 @@
       // Markdown has no underline, so underlined words stay plain.
     }
     return t;
+  }
+
+  // The text of a code block: line breaks may be newlines, <br> or one <div> per line.
+  function preText(node) {
+    var out = '';
+    Array.prototype.forEach.call(node.childNodes, function (c) {
+      if (c.nodeType === 3) out += c.nodeValue;
+      else if (c.nodeType === 1 && c.tagName === 'BR') out += '\n';
+      else if (c.nodeType === 1 && /^(DIV|P)$/.test(c.tagName)) { if (out && !/\n$/.test(out)) out += '\n'; out += preText(c); if (!/\n$/.test(out)) out += '\n'; }
+      else if (c.nodeType === 1) out += preText(c);
+    });
+    return out.replace(/\u00a0/g, ' ').replace(/\u200b/g, '');
   }
 
   function cellText(td, fmt) {
@@ -91,7 +110,7 @@
       var mark = fmt === 'textile' ? new Array(depth + 2).join(ordered ? '#' : '*') + ' '
         : new Array(depth + 1).join('   ') + (ordered ? n + '. ' : '- ');
       lines.push(mark + own);
-      subs.forEach(function (s) { lines.push(s); });
+      subs.forEach(function (s) { if (s) lines.push(s); });
     });
     return lines.join('\n');
   }
@@ -114,8 +133,8 @@
         t = blocksOf(n, fmt).join('\n\n');
         if (t) out.push(fmt === 'textile' ? 'bq. ' + t.replace(/\n+/g, ' ') : t.split('\n').map(function (l) { return '> ' + l; }).join('\n'));
       } else if (tag === 'PRE') {
-        t = n.textContent.replace(/\u00a0/g, ' ').replace(/\n$/, '');
-        out.push(fmt === 'textile' ? '<pre>\n' + t + '\n</pre>' : '```\n' + t + '\n```');
+        t = preText(n).replace(/\n+$/, '');
+        if (t.trim()) out.push(fmt === 'textile' ? '<pre>\n' + t + '\n</pre>' : '```\n' + t + '\n```');
       } else if (tag === 'TABLE') {
         t = table(n, fmt); if (t) out.push(t);
       } else if (tag === 'HR') {
@@ -129,31 +148,204 @@
   }
 
   function convert(root, fmt) {
-    return blocksOf(root, fmt).join('\n\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+    var t = blocksOf(root, fmt).join('\n\n').replace(/\n{3,}/g, '\n\n').trim();
+    return t ? t + '\n' : '';
   }
 
-  // ---------------------------------------------------------------------
-  //  The page
-  // ---------------------------------------------------------------------
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // =====================================================================
+  //  Textile or Markdown -> HTML, for the preview (the parts Redmine notes use)
+  // =====================================================================
+  function safeUrl(u) { return /^(https?:\/\/|mailto:|\/|#)/i.test(u) ? u : '#'; }
+  function link(t, u) { return '<a href="' + esc(safeUrl(u.replace(/&amp;/g, '&'))) + '" rel="noopener">' + t + '</a>'; }
 
+  function inlineTextile(s) {
+    var codes = [];
+    s = esc(s).replace(/@([^@\n]+)@/g, function (m, c) { codes.push(c); return '\u0000' + (codes.length - 1) + '\u0000'; });
+    s = s.replace(/&quot;([^\n]+?)&quot;:(\S+?)(?=[\s,;!?)]|\.(?:\s|$)|$)/g, function (m, t, u) { return link(t, u); });
+    var B = '(^|[\\s(>\\[{\'"])', E = '(?=$|[\\s.,;:!?)\\]}<\'"])';
+    s = s.replace(new RegExp(B + '\\*(\\S(?:[^*\\n]*\\S)?)\\*' + E, 'g'), '$1<strong>$2</strong>');
+    s = s.replace(new RegExp(B + '_(\\S(?:[^_\\n]*\\S)?)_' + E, 'g'), '$1<em>$2</em>');
+    s = s.replace(new RegExp(B + '\\+(\\S(?:[^+\\n]*\\S)?)\\+' + E, 'g'), '$1<ins>$2</ins>');
+    s = s.replace(new RegExp(B + '-(\\S(?:[^\\n]*?\\S)?)-' + E, 'g'), '$1<del>$2</del>');
+    s = s.replace(/&amp;#124;/g, '|');
+    return s.replace(/\u0000(\d+)\u0000/g, function (m, i) { return '<code>' + codes[+i] + '</code>'; }).replace(/\n/g, '<br>');
+  }
+
+  function inlineMarkdown(s) {
+    var codes = [];
+    s = esc(s).replace(/`([^`\n]+)`/g, function (m, c) { codes.push(c); return '\u0000' + (codes.length - 1) + '\u0000'; });
+    s = s.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, function (m, t, u) { return link(t, u); });
+    s = s.replace(/\*\*(\S(?:[^*\n]*\S)?)\*\*/g, '<strong>$1</strong>').replace(/__(\S(?:[^_\n]*\S)?)__/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[^\w*])\*(\S(?:[^*\n]*\S)?)\*(?!\w)/g, '$1<em>$2</em>').replace(/(^|[^\w])_(\S(?:[^_\n]*\S)?)_(?!\w)/g, '$1<em>$2</em>');
+    s = s.replace(/~~(\S(?:[^~\n]*\S)?)~~/g, '<del>$1</del>').replace(/\\\|/g, '|');
+    return s.replace(/\u0000(\d+)\u0000/g, function (m, i) { return '<code>' + codes[+i] + '</code>'; }).replace(/\n/g, '<br>');
+  }
+
+  // Lists: each line is {depth, ord, text}; build nested <ul>/<ol>.
+  function renderList(items, inl) {
+    var html = '', stack = [];
+    items.forEach(function (it) {
+      var want = it.ord ? 'ol' : 'ul';
+      while (stack.length > it.depth + 1) html += '</li></' + stack.pop() + '>';
+      if (stack.length === it.depth + 1 && stack[stack.length - 1] !== want) html += '</li></' + stack.pop() + '>';
+      if (stack.length < it.depth + 1) {
+        while (stack.length < it.depth + 1) { html += '<' + want + '>'; stack.push(want); }
+      } else html += '</li>';
+      html += '<li>' + inl(it.text);
+    });
+    while (stack.length) html += '</li></' + stack.pop() + '>';
+    return html;
+  }
+
+  function splitRow(l) {
+    var body = l.trim().replace(/^\|/, '').replace(/\|$/, ''), cells = [], cur = '';
+    for (var i = 0; i < body.length; i++) {
+      if (body[i] === '\\' && body[i + 1] === '|') { cur += '\\|'; i++; }
+      else if (body[i] === '|') { cells.push(cur); cur = ''; }
+      else cur += body[i];
+    }
+    cells.push(cur);
+    return cells;
+  }
+
+  function renderTable(lines, fmt, inl) {
+    var sep = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
+    var hasSep = fmt === 'markdown' && lines.length > 1 && sep.test(lines[1]);
+    var rows = lines.filter(function (l, i) { return !(fmt === 'markdown' && i === 1 && hasSep); });
+    return '<table>' + rows.map(function (l, i) {
+      return '<tr>' + splitRow(l).map(function (c) {
+        var th = fmt === 'textile' ? /^_\.\s/.test(c.trim()) : (hasSep && i === 0);
+        c = c.trim().replace(/^_\.\s*/, '');
+        return th ? '<th>' + inl(c) + '</th>' : '<td>' + inl(c) + '</td>';
+      }).join('') + '</tr>';
+    }).join('') + '</table>';
+  }
+
+  function render(text, fmt) {
+    var inl = fmt === 'textile' ? inlineTextile : inlineMarkdown;
+    var src = String(text || '').replace(/\r\n?/g, '\n'), out = [], codeBlocks = [];
+    function keep(m, c) { codeBlocks.push(c); return '\n\n\u0001' + (codeBlocks.length - 1) + '\u0001\n\n'; }
+    // Code blocks first, so blank lines inside them don't split them.
+    if (fmt === 'textile') src = src.replace(/<pre>(?:<code>)?\n?([\s\S]*?)\n?(?:<\/code>)?<\/pre>/g, keep);
+    else src = src.replace(/^```[^\n]*\n([\s\S]*?)\n?```[ \t]*$/gm, keep);
+    src.split(/\n[ \t]*\n+/).forEach(function (block) {
+      block = block.replace(/^\n+|\n+$/g, '');
+      if (!block.trim()) return;
+      var m, lines = block.split('\n');
+      if ((m = /^\u0001(\d+)\u0001$/.exec(block.trim()))) { out.push('<pre>' + esc(codeBlocks[+m[1]]) + '</pre>'); return; }
+      if (/^(-{3,}|\*{3,})$/.test(block.trim())) { out.push('<hr>'); return; }
+      if (fmt === 'textile') {
+        if ((m = /^h([1-6])\.\s+([\s\S]*)$/.exec(block))) { out.push('<h' + m[1] + '>' + inl(m[2]) + '</h' + m[1] + '>'); return; }
+        if ((m = /^bq\.\s+([\s\S]*)$/.exec(block))) { out.push('<blockquote><p>' + inl(m[1]) + '</p></blockquote>'); return; }
+        if ((m = /^p\.\s+([\s\S]*)$/.exec(block))) { out.push('<p>' + inl(m[1]) + '</p>'); return; }
+        if (lines.every(function (l) { return /^[*#]+\s/.test(l); })) {
+          out.push(renderList(lines.map(function (l) { var mm = /^([*#]+)\s+(.*)$/.exec(l); return { depth: mm[1].length - 1, ord: mm[1].slice(-1) === '#', text: mm[2] }; }), inl)); return;
+        }
+      } else {
+        if ((m = /^(#{1,6})\s+([\s\S]*)$/.exec(block))) { out.push('<h' + m[1].length + '>' + inl(m[2]) + '</h' + m[1].length + '>'); return; }
+        if (lines.every(function (l) { return /^>\s?/.test(l); })) { out.push('<blockquote>' + render(lines.map(function (l) { return l.replace(/^>\s?/, ''); }).join('\n'), fmt) + '</blockquote>'); return; }
+        if (lines.every(function (l) { return /^\s*([-*+]|\d+[.)])\s+/.test(l); })) {
+          var prev = -1;
+          out.push(renderList(lines.map(function (l) {
+            var mm = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/.exec(l), ind = mm[1].replace(/\t/g, '    ').length;
+            var d = Math.min(Math.floor(ind / 2), prev + 1); prev = d;
+            return { depth: d, ord: /\d/.test(mm[2]), text: mm[3] };
+          }), inl)); return;
+        }
+      }
+      if (lines.every(function (l) { return /^\s*\|.*\|\s*$/.test(l); })) { out.push(renderTable(lines, fmt, inl)); return; }
+      out.push('<p>' + inl(block) + '</p>');
+    });
+    return out.join('\n');
+  }
+
+  // =====================================================================
+  //  The page
+  // =====================================================================
   function setup() {
     var root = document.querySelector('[data-note-editor]');
     if (!root) return;
     var area = root.querySelector('.ne-area'), out = root.querySelector('.ne-out'), status = root.querySelector('.ne-status');
-    var fmt = 'textile';
+    var preview = root.querySelector('.ne-preview'), tabs = root.querySelectorAll('[data-ne-tab]'), panels = root.querySelectorAll('[data-ne-panel]');
+    var textTab = root.querySelector('[data-ne-tab="text"]');
+    var fmt = 'textile', textEdited = false, lastRange = null, view = 'visual';
 
-    function refresh() { out.value = convert(area, fmt); }
-    function cmd(name, val) { area.focus(); try { document.execCommand(name, false, val || null); } catch (e) { /* older browsers */ } refresh(); }
-    function insertHtml(html) { area.focus(); try { document.execCommand('insertHTML', false, html); } catch (e) { area.insertAdjacentHTML('beforeend', html); } refresh(); }
-    function selectedText() { var s = window.getSelection ? window.getSelection() : null; return s ? String(s) : ''; }
+    function fmtName() { return fmt === 'textile' ? 'Textile' : 'Markdown'; }
+    function refresh() { if (!textEdited) out.value = convert(area, fmt); }
+    // When the text was edited by hand, the visual editor is rebuilt from it.
+    function syncVisual() {
+      if (!textEdited) return;
+      area.innerHTML = render(out.value, fmt) || '<p><br></p>';
+      textEdited = false;
+    }
+
+    // ---- views ----
+    function show(v) {
+      if (v !== 'text') syncVisual();
+      if (v === 'text') refresh();
+      view = v;
+      Array.prototype.forEach.call(tabs, function (t) { var on = t.getAttribute('data-ne-tab') === v; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.classList.toggle('is-on', on); });
+      Array.prototype.forEach.call(panels, function (p) { p.hidden = p.getAttribute('data-ne-panel') !== v; });
+      if (v === 'preview') preview.innerHTML = render(out.value, fmt) || '<p class="muted">Nothing to preview yet.</p>';
+      if (v === 'visual') area.focus();
+      if (v === 'text') out.focus();
+    }
+    Array.prototype.forEach.call(tabs, function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-ne-tab')); }); });
+
+    // ---- keeping track of where the cursor is in the visual editor ----
+    function inArea(r) { return r && area.contains(r.commonAncestorContainer); }
+    document.addEventListener('selectionchange', function () {
+      var s = window.getSelection && window.getSelection();
+      if (s && s.rangeCount && inArea(s.getRangeAt(0))) lastRange = s.getRangeAt(0).cloneRange();
+    });
+    function range() {
+      var s = window.getSelection();
+      if (s && s.rangeCount && inArea(s.getRangeAt(0))) return s.getRangeAt(0);
+      var r;
+      if (lastRange && inArea(lastRange)) r = lastRange.cloneRange();
+      else { r = document.createRange(); r.selectNodeContents(area); r.collapse(false); }
+      s.removeAllRanges(); s.addRange(r);
+      return r;
+    }
+    function caretIn(node, atStart) {
+      var r = document.createRange(); r.selectNodeContents(node); r.collapse(!!atStart);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); lastRange = r.cloneRange();
+    }
+    function topBlock(node) {
+      while (node && node !== area && node.parentNode !== area) node = node.parentNode;
+      return node && node !== area ? node : null;
+    }
+    // Put a new block where the cursor is: replace an empty line, or go after the current block.
+    function placeBlock(el) {
+      var b = topBlock(range().startContainer);
+      if (b && b.nodeType === 1 && /^(P|DIV|H[1-6])$/.test(b.tagName) && !b.textContent.replace(/[\u00a0\u200b\s]/g, '')) area.replaceChild(el, b);
+      else if (b) area.insertBefore(el, b.nextSibling);
+      else area.appendChild(el);
+      var after = el.nextSibling;
+      if (!after || after.nodeType !== 1 || after.tagName !== 'P') { after = document.createElement('p'); after.innerHTML = '<br>'; area.insertBefore(after, el.nextSibling); }
+      return after;
+    }
+
+    function cmd(name, val) { area.focus(); range(); try { document.execCommand(name, false, val || null); } catch (e) { /* older browsers */ } refresh(); }
 
     var actions = {
       bold: function () { cmd('bold'); },
       italic: function () { cmd('italic'); },
       underline: function () { cmd('underline'); },
       strike: function () { cmd('strikeThrough'); },
-      code: function () { var t = selectedText() || 'code'; insertHtml('<code>' + esc(t) + '</code>&nbsp;'); },
+      code: function () {
+        area.focus();
+        var r = range(), t = r.collapsed ? 'code' : r.toString();
+        var c = document.createElement('code'); c.textContent = t;
+        r.deleteContents(); r.insertNode(c);
+        // Leave a space after the code so typing goes on in plain text.
+        var next = c.nextSibling, r2 = document.createRange();
+        if (next && next.nodeType === 3 && /^[\s\u00a0]/.test(next.nodeValue)) r2.setStart(next, 1);
+        else { var gap = document.createTextNode('\u00a0'); c.parentNode.insertBefore(gap, next); r2.setStartAfter(gap); }
+        r2.collapse(true);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r2);
+        refresh();
+      },
       h1: function () { cmd('formatBlock', '<h1>'); },
       h2: function () { cmd('formatBlock', '<h2>'); },
       h3: function () { cmd('formatBlock', '<h3>'); },
@@ -161,32 +353,37 @@
       ul: function () { cmd('insertUnorderedList'); },
       ol: function () { cmd('insertOrderedList'); },
       quote: function () { cmd('formatBlock', '<blockquote>'); },
-      pre: function () { var t = selectedText() || 'Paste command output here'; insertHtml('<pre>' + esc(t) + '</pre><p><br></p>'); },
+      pre: function () {
+        area.focus();
+        var r = range(), t = r.collapsed ? '' : r.toString();
+        var pre = document.createElement('pre');
+        pre.textContent = t || 'Paste command output here';
+        if (t) r.deleteContents();
+        placeBlock(pre);
+        if (t) caretIn(pre);
+        else { var r2 = document.createRange(); r2.selectNodeContents(pre); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r2); lastRange = r2.cloneRange(); }
+        refresh();
+      },
       link: function () {
+        var saved = range().cloneRange();
         var url = window.prompt('Link address (https://...)', 'https://');
         if (!url || url === 'https://') return;
-        if (selectedText()) cmd('createLink', url); else insertHtml('<a href="' + esc(url) + '">' + esc(url) + '</a>&nbsp;');
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(saved);
+        if (!saved.collapsed) cmd('createLink', url);
+        else { var a = document.createElement('a'); a.href = url; a.textContent = url; saved.insertNode(a); refresh(); }
       },
-      table: function () {
-        var r = parseInt(window.prompt('How many rows, not counting the header row?', '3'), 10);
-        var c = parseInt(window.prompt('How many columns?', '3'), 10);
-        if (!(r > 0 && c > 0 && r <= 50 && c <= 12)) return;
-        var h = '<table><tr>';
-        for (var j = 0; j < c; j++) h += '<th>Heading ' + (j + 1) + '</th>';
-        h += '</tr>';
-        for (var i = 0; i < r; i++) { h += '<tr>'; for (j = 0; j < c; j++) h += '<td>&nbsp;</td>'; h += '</tr>'; }
-        insertHtml(h + '</table><p><br></p>');
-      },
-      hr: function () { insertHtml('<hr><p><br></p>'); },
+      hr: function () { area.focus(); var after = placeBlock(document.createElement('hr')); caretIn(after); refresh(); },
       clear: function () { cmd('removeFormat'); cmd('formatBlock', '<p>'); },
       undo: function () { cmd('undo'); },
       redo: function () { cmd('redo'); },
       template: function () {
         if (area.textContent.trim() && !window.confirm('Replace what\u2019s in the editor with the change note template?')) return;
+        textEdited = false;
         area.innerHTML = '<h3>Summary</h3><p>One line: what was done and the result.</p>' +
           '<h3>What was done</h3><ul><li>Step, with the exact command or setting</li></ul>' +
           '<h3>Result per server</h3><table><tr><th>Server</th><th>Result</th><th>Evidence</th></tr>' +
           '<tr><td>LAB-WEB01</td><td>Done</td><td>Attached screenshot</td></tr><tr><td>LAB-WEB02</td><td>Done</td><td>Command output below</td></tr></table>' +
+          '<h3>Command output</h3><pre>PS&gt; Get-Service -Name W3SVC -ComputerName LAB-WEB02\nStatus   Name   DisplayName\n------   ----   -----------\nRunning  W3SVC  World Wide Web Publishing Service</pre>' +
           '<h3>Follow-up</h3><p>What is left, and who has it.</p>';
         refresh();
       }
@@ -196,9 +393,70 @@
       b.addEventListener('click', function () { var a = actions[b.getAttribute('data-ne')]; if (a) a(); });
     });
 
-    Array.prototype.forEach.call(root.querySelectorAll('input[name="ne-format"]'), function (r) {
-      r.addEventListener('change', function () { if (r.checked) { fmt = r.value; refresh(); status.textContent = ''; } });
+    // ---- the table size picker ----
+    var tbtn = root.querySelector('.ne-table-btn'), pop = root.querySelector('.ne-grid-pop'), grid = root.querySelector('.ne-grid'), glabel = root.querySelector('.ne-grid-label');
+    var hdr = root.querySelector('.ne-grid-header'), MAX_R = 10, MAX_C = 10, pick = { r: 1, c: 1 };
+    for (var r = 1; r <= MAX_R; r++) for (var c = 1; c <= MAX_C; c++) {
+      var cell = document.createElement('span'); cell.className = 'ne-cell'; cell.setAttribute('data-r', r); cell.setAttribute('data-c', c); grid.appendChild(cell);
+    }
+    function paintGrid() {
+      Array.prototype.forEach.call(grid.children, function (el) { el.classList.toggle('on', +el.getAttribute('data-r') <= pick.r && +el.getAttribute('data-c') <= pick.c); });
+      glabel.textContent = pick.c + ' \u00d7 ' + pick.r;
+      grid.setAttribute('aria-valuetext', pick.c + ' columns by ' + pick.r + ' rows');
+    }
+    function openPop() { pop.hidden = false; tbtn.setAttribute('aria-expanded', 'true'); pick = { r: 1, c: 1 }; paintGrid(); grid.focus(); }
+    function closePop(back) { pop.hidden = true; tbtn.setAttribute('aria-expanded', 'false'); if (back) area.focus(); }
+    function insertTable() {
+      var withHead = !hdr || hdr.checked, t = document.createElement('table');
+      for (var i = 0; i < pick.r; i++) {
+        var tr = document.createElement('tr');
+        for (var j = 0; j < pick.c; j++) {
+          var h = withHead && i === 0, cl = document.createElement(h ? 'th' : 'td');
+          if (h) cl.textContent = 'Heading ' + (j + 1); else cl.innerHTML = '<br>';
+          tr.appendChild(cl);
+        }
+        t.appendChild(tr);
+      }
+      closePop(false);
+      area.focus();
+      placeBlock(t);
+      caretIn(t.querySelector(withHead && pick.r > 1 ? 'tr:nth-child(2) td' : 'th, td'), true);
+      refresh();
+    }
+    tbtn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    tbtn.addEventListener('click', function () { if (pop.hidden) openPop(); else closePop(true); });
+    pop.addEventListener('mousedown', function (e) { if (e.target !== hdr && !(e.target.closest && e.target.closest('label'))) e.preventDefault(); });
+    grid.addEventListener('mouseover', function (e) {
+      var el = e.target.closest && e.target.closest('.ne-cell'); if (!el) return;
+      pick = { r: +el.getAttribute('data-r'), c: +el.getAttribute('data-c') }; paintGrid();
     });
+    grid.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.ne-cell')) insertTable(); });
+    grid.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'ArrowRight') pick.c = Math.min(MAX_C, pick.c + 1);
+      else if (k === 'ArrowLeft') pick.c = Math.max(1, pick.c - 1);
+      else if (k === 'ArrowDown') pick.r = Math.min(MAX_R, pick.r + 1);
+      else if (k === 'ArrowUp') pick.r = Math.max(1, pick.r - 1);
+      else if (k === 'Enter' || k === ' ') { e.preventDefault(); insertTable(); return; }
+      else if (k === 'Escape') { closePop(true); return; }
+      else return;
+      e.preventDefault(); paintGrid();
+    });
+    document.addEventListener('mousedown', function (e) { if (!pop.hidden && !pop.contains(e.target) && e.target !== tbtn) closePop(false); });
+
+    // ---- format, text and copying ----
+    Array.prototype.forEach.call(root.querySelectorAll('input[name="ne-format"]'), function (rd) {
+      rd.addEventListener('change', function () {
+        if (!rd.checked) return;
+        syncVisual();             // keep any hand edits, then write them in the new format
+        fmt = rd.value;
+        textTab.textContent = fmtName() + ' text';
+        refresh();
+        if (view === 'preview') show('preview');
+        status.textContent = '';
+      });
+    });
+    out.addEventListener('input', function () { textEdited = true; });
 
     // Paste as clean structure: keep headings, lists, tables, bold and the like, drop colors and fonts.
     area.addEventListener('paste', function (e) {
@@ -211,27 +469,52 @@
       tmp.innerHTML = html;
       Array.prototype.forEach.call(tmp.querySelectorAll('script,style,meta,link,title,xml'), function (x) { x.remove(); });
       Array.prototype.forEach.call(tmp.querySelectorAll('*'), function (x) {
+        var mono = isMono(x);
         Array.prototype.slice.call(x.attributes).forEach(function (a) { if (a.name !== 'href') x.removeAttribute(a.name); });
+        if (mono && x.tagName === 'SPAN') { var cd2 = document.createElement('code'); cd2.textContent = x.textContent; x.parentNode.replaceChild(cd2, x); }
       });
-      insertHtml(tmp.innerHTML);
+      try { document.execCommand('insertHTML', false, tmp.innerHTML); } catch (err) { area.insertAdjacentHTML('beforeend', tmp.innerHTML); }
+      refresh();
+    });
+    // In a code block, Enter makes a new line in the block; Enter on an empty last line leaves it.
+    area.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.shiftKey) return;
+      var r = range(), b = topBlock(r.startContainer);
+      if (!b || b.tagName !== 'PRE') return;
+      e.preventDefault();
+      b.normalize();
+      r = range();
+      var last = b.lastChild;
+      var atEnd = r.collapsed && last && last.nodeType === 3 && r.endContainer === last && r.endOffset >= last.nodeValue.replace(/\u200b$/, '').length;
+      if (atEnd && /\n\u200b?$/.test(last.nodeValue)) {
+        last.nodeValue = last.nodeValue.replace(/\n\u200b?$/, '');
+        var p = document.createElement('p'); p.innerHTML = '<br>'; area.insertBefore(p, b.nextSibling); caretIn(p, true);
+      } else {
+        var nl = document.createTextNode('\n'); r.deleteContents(); r.insertNode(nl);
+        // A newline at the very end only shows if something follows it.
+        if (!nl.nextSibling) { var z = document.createTextNode('\u200b'); b.appendChild(z); }
+        var r2 = document.createRange(); r2.setStartAfter(nl); r2.collapse(true);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r2);
+      }
+      refresh();
     });
 
     area.addEventListener('input', refresh);
     area.addEventListener('keyup', refresh);
 
     root.querySelector('.ne-copy').addEventListener('click', function () {
-      refresh();
-      var done = function () { status.textContent = 'Copied. Paste it into the note box in Redmine' + (fmt === 'markdown' ? ' (set to Markdown)' : '') + '.'; };
+      if (view === 'visual') refresh();
+      var done = function () { status.textContent = 'Copied as ' + fmtName() + '. Paste it into the note box in Redmine.'; };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value).then(done, function () { out.select(); document.execCommand('copy'); done(); });
       else { out.select(); document.execCommand('copy'); done(); }
     });
     root.querySelector('.ne-clear').addEventListener('click', function () {
-      if (!window.confirm('Clear the editor? Nothing is saved, so the note will be gone.')) return;
-      area.innerHTML = '<p><br></p>'; refresh(); area.focus();
+      if (!window.confirm('Clear the note? Nothing is saved, so it will be gone.')) return;
+      textEdited = false; area.innerHTML = '<p><br></p>'; refresh(); show('visual');
     });
     refresh();
   }
 
-  window.PSNoteEditor = { convert: convert };
+  window.PSNoteEditor = { convert: convert, render: render };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
 })();

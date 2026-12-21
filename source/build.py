@@ -238,7 +238,7 @@ def lesson_nums(course):
 
 def testing_nums(course):
     """Lessons the site owner hasn't reviewed yet. Add a lesson's number to the course's
-    reviewed list once he says it's ready, and it shows as Ready."""
+    reviewed list once it has been reviewed, and it shows as Ready."""
     if not course.get('review'):
         return []
     done = set(course.get('reviewed', []))
@@ -740,30 +740,55 @@ def build_editor():
              ('h1', 'H1', 'Big heading'), ('h2', 'H2', 'Heading'), ('h3', 'H3', 'Small heading'), ('p', '&para;', 'Plain paragraph'), ('|', '', ''),
              ('ul', '&bull; List', 'Bulleted list'), ('ol', '1. List', 'Numbered list'), ('quote', '&ldquo; Quote', 'Quote'),
              ('pre', '{ } Code block', 'Code or command output block'), ('|', '', ''),
-             ('link', 'Link', 'Link'), ('table', 'Table', 'Insert a table'), ('hr', '&mdash;', 'Horizontal line'), ('|', '', ''),
+             ('link', 'Link', 'Link'), ('table', '', ''), ('hr', '&mdash;', 'Horizontal line'), ('|', '', ''),
              ('clear', 'Clear format', 'Remove formatting from the selection'), ('undo', '&#8630;', 'Undo'), ('redo', '&#8631;', 'Redo'),
              ('template', 'Change note template', 'Start from a change note template')]
-    bar = ''.join('<span class="ne-sep"></span>' if k == '|' else
-                  f'<button type="button" class="ne-btn" data-ne="{k}" title="{esc(t)}" aria-label="{esc(t)}">{label}</button>' for k, label, t in tools)
+    table_tool = ('<span class="ne-table-wrap"><button type="button" class="ne-btn ne-table-btn" title="Insert a table" aria-label="Insert a table" '
+                  'aria-haspopup="true" aria-expanded="false">Table &#9662;</button>'
+                  '<span class="ne-grid-pop" hidden><span class="ne-grid" tabindex="0" role="slider" aria-label="Table size: arrow keys pick, Enter inserts"></span>'
+                  '<span class="ne-grid-label">1 &times; 1</span>'
+                  '<label class="ne-grid-opt"><input type="checkbox" class="ne-grid-header" checked> First row is a header</label></span></span>')
+
+    def tool(k, label, t):
+        if k == '|':
+            return '<span class="ne-sep"></span>'
+        if k == 'table':
+            return table_tool
+        return f'<button type="button" class="ne-btn" data-ne="{k}" title="{esc(t)}" aria-label="{esc(t)}">{label}</button>'
+    bar = ''.join(tool(*x) for x in tools)
     body = f'''<main class="wrap"><article class="lesson ne-page" data-note-editor>
 <div class="crumbs"><a href="index.html">Courses</a> &rsaquo; Note editor</div>
 <h1>Note editor for Redmine</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This tool hasn&rsquo;t been reviewed yet. Try it and report anything wrong or unclear.</span></p>
 <div class="admonition warning"><p class="admonition-title">Keep sensitive data out</p>
 <p>This page is static: it doesn&rsquo;t save, store or send anything, and the note is gone when you close the tab. Even so, best practice is not to put sensitive data into it: no passwords, keys, personal data, or controlled or classified information.</p></div>
-<p>Format the note the way you want it to look, with headings, lists, tables and code. The box underneath turns it into Textile (Redmine&rsquo;s default) or Markdown, ready to copy into a Redmine note. Paste from Word or a web page and the formatting comes across, without the fonts and colors.</p>
+<p>Write the note in the <strong>Visual</strong> tab, with headings, lists, tables and code blocks. The <strong>Text</strong> tab shows the same note as Textile (Redmine&rsquo;s default) or Markdown, and you can edit it there too. The <strong>Preview</strong> tab shows how that text will look once Redmine formats it. Paste from Word or a web page and the formatting comes across, without the fonts and colors.</p>
+<div class="ne-tabs" role="tablist" aria-label="Views">
+<button type="button" role="tab" class="ne-tab is-on" data-ne-tab="visual" aria-selected="true">Visual</button>
+<button type="button" role="tab" class="ne-tab" data-ne-tab="text" aria-selected="false">Textile text</button>
+<button type="button" role="tab" class="ne-tab" data-ne-tab="preview" aria-selected="false">Preview</button>
+</div>
+<div class="ne-panel" data-ne-panel="visual">
 <div class="ne-toolbar" role="toolbar" aria-label="Formatting">{bar}</div>
 <div class="ne-area" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Note"><p><br></p></div>
+<p class="muted ne-hint">In a code block, Enter starts a new line. Press Enter on an empty last line to leave the block.</p>
+</div>
+<div class="ne-panel" data-ne-panel="text" hidden>
+<textarea class="ne-out" rows="16" aria-label="The note as Textile or Markdown" spellcheck="false"></textarea>
+<p class="muted ne-hint">Edit the text here if you like. The Visual and Preview tabs pick up your changes.</p>
+</div>
+<div class="ne-panel" data-ne-panel="preview" hidden><div class="ne-preview lesson-body" aria-live="polite"></div>
+<p class="muted ne-hint">This preview covers the formatting most notes use. Redmine&rsquo;s own preview is the final word.</p></div>
 <div class="ne-outbar">
-<fieldset class="ne-format"><legend>Copy as</legend>
+<fieldset class="ne-format"><legend>Format</legend>
 <label><input type="radio" name="ne-format" value="textile" checked> Textile (Redmine default)</label>
 <label><input type="radio" name="ne-format" value="markdown"> Markdown</label></fieldset>
 <button type="button" class="btn btn-primary ne-copy">Copy for Redmine</button>
 <button type="button" class="btn btn-ghost ne-clear">Clear</button>
 <span class="ne-status muted" aria-live="polite"></span></div>
-<textarea class="ne-out" readonly rows="12" aria-label="The note as Textile or Markdown" spellcheck="false"></textarea>
 <p class="muted">Which one? Look at the toolbar of a Redmine note: Redmine uses the text formatting its administrator chose for the whole site, usually Textile. Markdown has no underline, so underlined words copy as plain text there.</p>
 </article></main>'''
-    write(os.path.join(OUT, 'editor.html'), page('Note editor', body, '', 'editor', desc='Format a Redmine note visually and copy it as Textile or Markdown.')
+    write(os.path.join(OUT, 'editor.html'), page('Note editor', body, '', 'editor', desc='Write a Redmine note visually, edit it as Textile or Markdown, preview it and copy it.')
           .replace('<script src="assets/learn.js"></script>', '<script src="assets/learn.js"></script>\n<script src="assets/noteeditor.js"></script>'))
 
 
