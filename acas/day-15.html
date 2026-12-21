@@ -43,7 +43,7 @@
 <li>A ticket that lists <strong>every server in the inventory by name</strong>, each with: affected or not, how you know (credentialed scan result ID), and what happened.</li>
 <li>Every server you said is not affected was scanned <strong>with credentials</strong>.</li>
 <li>Every server you fixed has a <strong>re-scan</strong> after the fix that no longer has plugin 900230.</li>
-<li>Any server you couldn't fix has a reason, an owner, a date, and a <strong>POA&amp;M entry</strong> (and, if the ISSM approves it, the accept risk rule the ISSM creates, with the same end date).</li>
+<li>Any server you couldn't fix has a reason, an owner, a date, and a <strong>POA&amp;M entry</strong> (and, if approved, an accept risk rule with the same end date).</li>
 <li>The ticket's last note says plainly what's done and what's still open.</li>
 </ul>
 <h2 id="the-run">The run</h2>
@@ -57,7 +57,7 @@
 <li><strong>Check with the owner.</strong> Read <code>C:\Lab\ACAS\Notes\labzip-owner.txt</code>. Which servers can be fixed now?</li>
 <li><strong>Fix</strong> the ones you can. LabZip's uninstaller is <code>C:\Program Files\LabZip\labzip-uninstall.exe</code>, and <code>/S</code> runs it without asking. Preview what's there first, and note each server.</li>
 <li><strong>Re-scan</strong> the servers you fixed, and compare by plugin ID (Days 7 and 12).</li>
-<li><strong>Record what can't be fixed yet:</strong> a POA&amp;M entry, and the risk acceptance request to the ISSM with its end date (Days 13 and 14).</li>
+<li><strong>Record what can't be fixed yet:</strong> a POA&amp;M entry, and the accept risk request with its end date (Days 13 and 14).</li>
 <li><strong>Write the closing note</strong> for the acknowledge date: every server, its status, the scan result IDs, and what's left with its date.</li>
 </ol>
 <div class="admonition abstract">
@@ -156,7 +156,7 @@
 <p>What does a server you can't fix yet need?</p>
 <details class="question">
 <summary>Answer</summary>
-<p>A reason, an owner, a date and a POA&amp;M entry, and if the ISSM approves it, the ISSM's accept risk rule with the same end date.</p>
+<p>A reason, an owner, a date and a POA&amp;M entry, and if approved, an accept risk rule with the same end date.</p>
 </details>
 </li>
 </ol><p class="download"><a href="../scripts/acas/day-15-Get-NoticeStatus.ps1" download>Download this lesson&rsquo;s example script (day-15-Get-NoticeStatus.ps1)</a></p>
