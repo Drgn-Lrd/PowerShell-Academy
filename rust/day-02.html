@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2: Cargo and your first program · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 2: Cargo and your first program">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Rust course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="rust/day-01"><span class="day">1</span>Why Rust, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="rust/day-02" class="current" aria-current="page"><span class="day">2</span>Cargo and your first program</a></li><li><a href="day-03.html" data-progress="rust/day-03"><span class="day">3</span>Variables and types</a></li><li><a href="day-04.html" data-progress="rust/day-04"><span class="day">4</span>Control flow</a></li><li><a href="day-05.html" data-progress="rust/day-05"><span class="day">5</span>Functions</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-6" data-tour-at="6"><span class="day">6</span>Ownership</a></li><li><a href="./#tour-7" data-tour-at="7"><span class="day">7</span>Borrowing</a></li><li><a href="./#tour-8" data-tour-at="8"><span class="day">8</span>Structs and methods</a></li><li><a href="./#tour-9" data-tour-at="9"><span class="day">9</span>Enums and match</a></li><li><a href="./#tour-10" data-tour-at="10"><span class="day">10</span>Error handling</a></li><li><a href="./#tour-11" data-tour-at="11"><span class="day">11</span>Collections</a></li><li><a href="./#tour-12" data-tour-at="12"><span class="day">12</span>Iterators and closures</a></li><li><a href="./#tour-13" data-tour-at="13"><span class="day">13</span>Files and paths</a></li><li><a href="./#tour-14" data-tour-at="14"><span class="day">14</span>Command-line arguments</a></li><li><a href="./#tour-15" data-tour-at="15"><span class="day">15</span>Crates and dependencies</a></li><li><a href="./#tour-16" data-tour-at="16"><span class="day">16</span>Modules and project structure</a></li><li><a href="./#tour-17" data-tour-at="17"><span class="day">17</span>Traits and generics</a></li><li><a href="./#tour-18" data-tour-at="18"><span class="day">18</span>Testing</a></li><li><a href="./#tour-19" data-tour-at="19"><span class="day">19</span>Processes and the network</a></li><li><a href="./#tour-20" data-tour-at="20"><span class="day">20</span>Capstone: a log summary tool</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Rust</a> &rsaquo; Day 2</div>
+<h1 id="day-2-cargo-and-your-first-program">Day 2: Cargo and your first program</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> create a Rust project with Cargo, understand its files, build and run it in debug and release mode, and read what the compiler tells you.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="creating-a-project">Creating a project</h3>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">cd</span> C:\Lab\Rust
+cargo new hostinfo
+<span class="k">cd</span> hostinfo
+</code></pre></div>
+<p>Cargo makes a folder with everything a project needs:</p>
+<div class="language-text highlight"><pre><span></span><code>hostinfo\
+  Cargo.toml        the project's settings and dependencies
+  src\
+    main.rs         the program's source code
+  .gitignore        Cargo also starts a Git repository for you
+</code></pre></div>
+<h3 id="cargotoml">Cargo.toml</h3>
+<div class="language-toml highlight"><pre><span></span><code><span class="k">[package]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hostinfo"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.1.0"</span>
+<span class="n">edition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2024"</span>
+
+<span class="k">[dependencies]</span>
+</code></pre></div>
+<ul>
+<li><code>name</code> and <code>version</code> describe your program; the name becomes <code>hostinfo.exe</code>.</li>
+<li><code>edition</code> is the Rust edition the code is written for. Editions let Rust change some rules without breaking old code; each crate picks its own.</li>
+<li><code>[dependencies]</code> lists the crates (libraries) the project uses. Empty for now; Day 15 fills it.</li>
+</ul>
+<p>This file is in <strong>TOML</strong>, a simple settings format: sections in square brackets, <code>key = value</code> lines.</p>
+<h3 id="running-it">Running it</h3>
+<div class="language-bat highlight"><pre><span></span><code>cargo run
+</code></pre></div>
+<p>Cargo compiles the project and runs it. The first time, you'll see <code>Compiling hostinfo v0.1.0</code>, then <code>Finished</code>, then <code>Running target\debug\hostinfo.exe</code>, then the program's output: <code>Hello, world!</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cargo run</code></td>
+<td>Build (if anything changed) and run</td>
+</tr>
+<tr>
+<td><code>cargo build</code></td>
+<td>Build only, into <code>target\debug\</code></td>
+</tr>
+<tr>
+<td><code>cargo build --release</code></td>
+<td>Build an optimized program into <code>target\release\</code></td>
+</tr>
+<tr>
+<td><code>cargo check</code></td>
+<td>Check the code compiles, without making an <code>.exe</code> (fastest)</td>
+</tr>
+<tr>
+<td><code>cargo clean</code></td>
+<td>Delete the <code>target</code> folder</td>
+</tr>
+</tbody>
+</table>
+<h3 id="debug-and-release-builds">Debug and release builds</h3>
+<p>A <strong>debug</strong> build compiles quickly and keeps extra checks, such as stopping with an error when a number overflows. A <strong>release</strong> build takes longer to compile but runs much faster. Use debug while you work, and release for anything you copy to a server. The <code>target</code> folder holds both and can get large; it's safe to delete, and Cargo rebuilds it.</p>
+<h3 id="println-and-other-macros">println! and other macros</h3>
+<div class="language-rust highlight"><pre><span></span><code><span class="fm">println!</span><span class="p">(</span><span class="s">"Hello from {}"</span><span class="p">,</span><span class="w"> </span><span class="s">"LAB-WEB01"</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">server</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"LAB-SQL01"</span><span class="p">;</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"Checking {server}"</span><span class="p">);</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{} of {} done"</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+<span class="fm">eprintln!</span><span class="p">(</span><span class="s">"This goes to the error stream"</span><span class="p">);</span>
+</code></pre></div>
+<p>Names ending in <code>!</code> are <strong>macros</strong>: code that writes code at compile time. <code>println!</code> checks at compile time that every <code>{}</code> has a value, so a missing one is a compile error, not a crash. <code>{name}</code> puts a variable's value in directly. <code>eprintln!</code> writes to the error stream (stderr), so <code>2&gt;</code> can separate it from normal output.</p>
+<h3 id="reading-the-compiler">Reading the compiler</h3>
+<p>Rust's compiler messages are among the most helpful of any language. A typical one:</p>
+<div class="language-text highlight"><pre><span></span><code>error[E0425]: cannot find value `servr` in this scope
+ --&gt; src\main.rs:3:20
+  |
+3 |     println!("{}", servr);
+  |                    ^^^^^
+  |
+help: a local variable with a similar name exists
+  |
+3 |     println!("{}", server);
+  |                       +
+</code></pre></div>
+<p>It gives an error code, the file, line and column, the exact spot, and often the fix. <code>rustc --explain E0425</code> prints a full explanation of that error code with examples.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p>A typo in a PowerShell variable name just gives you an empty value at run time. In Rust it's a compile error with a suggested fix, before anything runs. Learn to read the compiler as a colleague reviewing your code, not as an obstacle.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Day 1 compiled a single file with <code>rustc hello.rs</code>. That's fine for a quick test, but <code>cargo</code> handles projects with several files, dependencies, tests and release builds, so real Rust work always uses it.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p><code>cargo build</code> can run code from the crates a project depends on (build scripts). For your own project with no dependencies that's nothing to worry about; Day 15 covers checking crates before you add them.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">cd</span> C:\Lab\Rust
+cargo new hello_cargo
+<span class="k">cd</span> hello_cargo
+cargo run
+cargo check
+cargo build --release
+<span class="k">dir</span> target\release\*.exe
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>Replace <code>src\main.rs</code> in the <code>hostinfo</code> project with this, then <code>cargo run</code>:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="c1">// hostinfo - print a few facts about the machine it runs on.</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">env</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// env::var returns a Result: Ok(value) or Err(why). unwrap_or gives a</span>
+<span class="w">    </span><span class="c1">// fallback instead of stopping the program when the variable isn't set.</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">computer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">env</span><span class="p">::</span><span class="n">var</span><span class="p">(</span><span class="s">"COMPUTERNAME"</span><span class="p">).</span><span class="n">unwrap_or</span><span class="p">(</span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"unknown"</span><span class="p">));</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">env</span><span class="p">::</span><span class="n">var</span><span class="p">(</span><span class="s">"USERNAME"</span><span class="p">).</span><span class="n">unwrap_or</span><span class="p">(</span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"unknown"</span><span class="p">));</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">os</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">env</span><span class="p">::</span><span class="n">consts</span><span class="p">::</span><span class="n">OS</span><span class="p">;</span><span class="w">        </span><span class="c1">// "windows", "linux"...</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">arch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">env</span><span class="p">::</span><span class="n">consts</span><span class="p">::</span><span class="n">ARCH</span><span class="p">;</span><span class="w">    </span><span class="c1">// "x86_64", "aarch64"...</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Computer: {computer}"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"User:     {user}"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"System:   {os} on {arch}"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Program:  {}"</span><span class="p">,</span><span class="w"> </span><span class="n">env</span><span class="p">::</span><span class="n">current_exe</span><span class="p">().</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">p</span><span class="o">|</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">display</span><span class="p">().</span><span class="n">to_string</span><span class="p">()).</span><span class="n">unwrap_or_default</span><span class="p">());</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>use std::env;</code> lets you write <code>env::var</code> instead of <code>std::env::var</code>. <code>std</code> is Rust's standard library, which comes with every install. Don't worry yet about <code>Result</code>, <code>unwrap_or</code> or <code>map(|p| ...)</code>: Days 10 and 12 explain them properly.</p>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Create the <code>hostinfo</code> project and run it with the example code.</li>
+<li>Build a release version, then run <code>target\release\hostinfo.exe</code> directly from a terminal, outside Cargo.</li>
+<li>Copy that <code>.exe</code> to another lab machine without Rust and run it there.</li>
+<li>Misspell a variable on purpose and run <code>cargo check</code>. What does the compiler suggest? Look up the error code with <code>rustc --explain</code>.</li>
+<li>Remove one of the <code>{}</code> values from a <code>println!</code> and run <code>cargo check</code>. What does the compiler say?</li>
+<li>Compare the sizes of the debug and release <code>.exe</code> files.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Where does <code>cargo build --release</code> put the program?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>In <code>target\release\</code>, named after the <code>name</code> in <code>Cargo.toml</code>.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>cargo check</code> and <code>cargo build</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>cargo check</code> only checks that the code compiles, which is faster. <code>cargo build</code> also produces the <code>.exe</code>.</p>
+</details>
+</li>
+<li>
+<p>Why does <code>println!</code> end in <code>!</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It's a macro, code that runs at compile time. That's how it checks that every <code>{}</code> has a value before the program runs.</p>
+</details>
+</li>
+<li>
+<p>When would you use a release build instead of a debug build?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>For anything you run for real or copy to a server: it's optimized and much faster. Debug builds compile faster and are for development.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/rust/day-02-hostinfo.rs" download>Download this lesson&rsquo;s example script (day-02-hostinfo.rs)</a></p>
+<div class="lesson-done" data-progress="rust/day-02" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-01.html"><small>&larr; Previous</small>Day 1: Why Rust, and setting it up on Windows</a><a class="next" href="day-03.html"><small>Next &rarr;</small>Day 3: Variables and types</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3: Variables and types · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 3: Variables and types">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Rust course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="rust/day-01"><span class="day">1</span>Why Rust, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="rust/day-02"><span class="day">2</span>Cargo and your first program</a></li><li><a href="day-03.html" data-progress="rust/day-03" class="current" aria-current="page"><span class="day">3</span>Variables and types</a></li><li><a href="day-04.html" data-progress="rust/day-04"><span class="day">4</span>Control flow</a></li><li><a href="day-05.html" data-progress="rust/day-05"><span class="day">5</span>Functions</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-6" data-tour-at="6"><span class="day">6</span>Ownership</a></li><li><a href="./#tour-7" data-tour-at="7"><span class="day">7</span>Borrowing</a></li><li><a href="./#tour-8" data-tour-at="8"><span class="day">8</span>Structs and methods</a></li><li><a href="./#tour-9" data-tour-at="9"><span class="day">9</span>Enums and match</a></li><li><a href="./#tour-10" data-tour-at="10"><span class="day">10</span>Error handling</a></li><li><a href="./#tour-11" data-tour-at="11"><span class="day">11</span>Collections</a></li><li><a href="./#tour-12" data-tour-at="12"><span class="day">12</span>Iterators and closures</a></li><li><a href="./#tour-13" data-tour-at="13"><span class="day">13</span>Files and paths</a></li><li><a href="./#tour-14" data-tour-at="14"><span class="day">14</span>Command-line arguments</a></li><li><a href="./#tour-15" data-tour-at="15"><span class="day">15</span>Crates and dependencies</a></li><li><a href="./#tour-16" data-tour-at="16"><span class="day">16</span>Modules and project structure</a></li><li><a href="./#tour-17" data-tour-at="17"><span class="day">17</span>Traits and generics</a></li><li><a href="./#tour-18" data-tour-at="18"><span class="day">18</span>Testing</a></li><li><a href="./#tour-19" data-tour-at="19"><span class="day">19</span>Processes and the network</a></li><li><a href="./#tour-20" data-tour-at="20"><span class="day">20</span>Capstone: a log summary tool</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Rust</a> &rsaquo; Day 3</div>
+<h1 id="day-3-variables-and-types">Day 3: Variables and types</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> declare variables, know when they can change, pick the right number and text types, and let the compiler's type errors guide you to working code.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="let-and-why-variables-dont-change-by-default">let, and why variables don't change by default</h3>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">server</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"LAB-WEB01"</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">120</span><span class="p">;</span>
+<span class="c1">// size_gb = 130;          // error: cannot assign twice to immutable variable</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">free_gb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">18</span><span class="p">;</span>
+<span class="n">free_gb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span><span class="w">              </span><span class="c1">// fine: it's marked mut</span>
+</code></pre></div>
+<p>Variables are <strong>immutable</strong> unless you write <code>mut</code>. That isn't Rust being awkward: when you read code, any variable without <code>mut</code> is guaranteed never to change after it's set, which makes code much easier to follow. Add <code>mut</code> only when you need it; the compiler warns you if you marked something <code>mut</code> and never changed it.</p>
+<h3 id="shadowing">Shadowing</h3>
+<p>You can declare a new variable with the same name, which hides (shadows) the old one:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"120"</span><span class="p">;</span><span class="w">                  </span><span class="c1">// text, as read from a file</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">size</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">.</span><span class="n">parse</span><span class="p">().</span><span class="n">unwrap</span><span class="p">();</span><span class="w">  </span><span class="c1">// a number now, same name</span>
+</code></pre></div>
+<p>This is common when converting a value: the old version is no longer needed, so it doesn't need its own name.</p>
+<h3 id="numbers">Numbers</h3>
+<p>Rust has several integer and floating-point types, named for their size:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Holds</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i32</code></td>
+<td>-2,147,483,648 to 2,147,483,647</td>
+<td>The default whole number</td>
+</tr>
+<tr>
+<td><code>u32</code>, <code>u64</code></td>
+<td>0 up to about 4 billion, or a huge number</td>
+<td>Counts and sizes that can't be negative</td>
+</tr>
+<tr>
+<td><code>i64</code></td>
+<td>Very large positive or negative numbers</td>
+<td>Big values that can be negative</td>
+</tr>
+<tr>
+<td><code>usize</code></td>
+<td>Depends on the machine (64-bit on 64-bit Windows)</td>
+<td>Positions and lengths of collections</td>
+</tr>
+<tr>
+<td><code>f64</code></td>
+<td>Numbers with a decimal point</td>
+<td>Percentages, averages</td>
+</tr>
+</tbody>
+</table>
+<p>Write <code>1_000_000</code> for readability; the underscores are ignored. Rust <strong>never converts number types for you</strong>: an <code>i32</code> and an <code>f64</code> can't be added until you convert one with <code>as</code>:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">size_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">120</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">free_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">18.5</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">free_gb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span><span class="p">;</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>In a debug build, a whole number that goes past its type's limit (overflow) stops the program with an error. In a release build it silently wraps around: 255 + 1 becomes 0 in a <code>u8</code>. Pick a type that's big enough (<code>u64</code> for byte counts), and use <code>checked_add</code> and friends where overflow is possible and matters.</p>
+</div>
+<h3 id="bool-and-char">bool and char</h3>
+<p><code>bool</code> is <code>true</code> or <code>false</code> (lower case). <code>char</code> is one Unicode character in single quotes: <code>'A'</code>, <code>'✓'</code>.</p>
+<h3 id="text-string-and-str">Text: String and &amp;str</h3>
+<p>Rust has two main text types, and knowing which you've got clears up most early confusion:</p>
+<ul>
+<li><strong><code>&amp;str</code></strong> ("string slice"): a view of text that's stored somewhere else. Text in quotes in your code is a <code>&amp;str</code>. It can't grow.</li>
+<li><strong><code>String</code></strong>: text the program owns and can change and grow, such as text read from a file or built up in a loop.</li>
+</ul>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">fixed</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"LAB-WEB01"</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"lab-web"</span><span class="p">);</span>
+<span class="n">name</span><span class="p">.</span><span class="n">push_str</span><span class="p">(</span><span class="s">"01"</span><span class="p">);</span><span class="w">                 </span><span class="c1">// only a String can grow</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">upper</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span><span class="p">.</span><span class="n">to_uppercase</span><span class="p">();</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">view</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">upper</span><span class="p">;</span><span class="w">             </span><span class="c1">// borrow a String as a &amp;str</span>
+</code></pre></div>
+<p>Functions usually take <code>&amp;str</code> (they can then accept both) and return <code>String</code>. Days 6 and 7 explain why the difference exists.</p>
+<h3 id="type-inference-and-annotations">Type inference and annotations</h3>
+<p>Rust works out most types itself: <code>let size_gb = 120;</code> is an <code>i32</code>. Write the type after a colon when you want a different one, or when the compiler can't tell:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">size_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">120</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"42"</span><span class="p">.</span><span class="n">parse</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="p">().</span><span class="n">unwrap</span><span class="p">();</span><span class="w">   </span><span class="c1">// the ::&lt;u32&gt; says which type to parse into</span>
+</code></pre></div>
+<h3 id="building-text-format">Building text: format!</h3>
+<p><code>format!</code> works like <code>println!</code> but returns a <code>String</code> instead of printing:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"{server}: {percent:.1}% free"</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">padded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"{:&lt;12}{:&gt;8.1}"</span><span class="p">,</span><span class="w"> </span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">percent</span><span class="p">);</span>
+</code></pre></div>
+<p>The same format codes as Python's f-strings: <code>:.1</code> for one decimal place, <code>&lt;12</code> and <code>&gt;8</code> to align in a width.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p>PowerShell converts types for you, so <code>"5" + 3</code> and <code>5 + "3"</code> both do something. Rust never does: mixing types is a compile error until you convert. More typing, far fewer surprises at three in the morning.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Three ways to turn a number into text: <code>format!("{n}")</code>, <code>n.to_string()</code>, and <code>String::from</code> with a literal for fixed text. <code>to_string()</code> reads most clearly for a single value; <code>format!</code> wins as soon as you're combining several.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Make a new project (<code>cargo new types_lab</code>), paste each part into <code>main</code>, and run <code>cargo run</code>. Uncomment the line marked <code>// error</code> to see the compiler message, then put the comment back.</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">server</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"LAB-SQL01"</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">checks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">checks</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// server = "LAB-WEB01";   // error: cannot assign twice</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">size_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">free_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">42.0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">free_gb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{server}: {percent:.1}% free after {checks} check"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>The disk calculation from Day 2 of the Python course, in Rust, with the types chosen on purpose.</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="c1">// diskcalc - percent free for one disk, with the types made explicit.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">server</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"LAB-SQL01"</span><span class="p">;</span><span class="w">      </span><span class="c1">// fixed text in the program: &amp;str</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">drive</span><span class="p">:</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'D'</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">size_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span><span class="w">              </span><span class="c1">// sizes can't be negative: unsigned</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">free_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">used_gb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">free_gb</span><span class="p">;</span><span class="w">     </span><span class="c1">// u64 - u64 is a u64</span>
+<span class="w">    </span><span class="c1">// Division of two whole numbers drops the fraction, so convert to f64 first.</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">percent_free</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">free_gb</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">report</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"{:&lt;10} {}: {:&gt;6} GB used, {:&gt;4} GB free, {:&gt;5.1}% free"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">drive</span><span class="p">,</span><span class="w"> </span><span class="n">used_gb</span><span class="p">,</span><span class="w"> </span><span class="n">free_gb</span><span class="p">,</span><span class="w"> </span><span class="n">percent_free</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{report}"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Run the example. Then change <code>free_gb</code> to <code>600</code> and run it again. What happens, and why? (Hint: <code>u64</code> can't go below zero.)</li>
+<li>Fix it so it reports a clear message instead: check <code>free_gb &gt; size_gb</code> with <code>if</code> before subtracting (Day 4 covers <code>if</code>; <code>if free_gb &gt; size_gb { println!("..."); return; }</code> is enough).</li>
+<li>Remove the <code>as f64</code> conversions and read the compiler's error. What does it suggest?</li>
+<li>Make the server name a <code>String</code> built with <code>format!</code> from <code>"LAB-"</code> and <code>"SQL01"</code>.</li>
+<li>Shadow <code>size_gb</code> to turn the text <code>"500"</code> into a number with <code>.parse::&lt;u64&gt;().unwrap()</code>.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why does <code>let x = 5; x = 6;</code> fail?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Variables are immutable unless declared with <code>mut</code>. Use <code>let mut x = 5;</code>.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>String</code> and <code>&amp;str</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A <code>String</code> owns its text and can grow and change. A <code>&amp;str</code> is a borrowed view of text stored elsewhere, like a quoted literal or part of a <code>String</code>.</p>
+</details>
+</li>
+<li>
+<p>Why is <code>free_gb / size_gb * 100</code> wrong when both are <code>u64</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Whole-number division drops the fraction, so 42 / 500 is 0. Convert to <code>f64</code> first: <code>free_gb as f64 / size_gb as f64 * 100.0</code>.</p>
+</details>
+</li>
+<li>
+<p>What happens when a <code>u8</code> holding 255 has 1 added in a release build?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It wraps around to 0 silently. In a debug build the program stops with an overflow error. Use a bigger type or <code>checked_add</code>.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/rust/day-03-diskcalc.rs" download>Download this lesson&rsquo;s example script (day-03-diskcalc.rs)</a></p>
+<div class="lesson-done" data-progress="rust/day-03" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-02.html"><small>&larr; Previous</small>Day 2: Cargo and your first program</a><a class="next" href="day-04.html"><small>Next &rarr;</small>Day 4: Control flow</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

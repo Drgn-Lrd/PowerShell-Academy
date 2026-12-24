@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5: Functions · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 5: Functions">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Rust course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="rust/day-01"><span class="day">1</span>Why Rust, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="rust/day-02"><span class="day">2</span>Cargo and your first program</a></li><li><a href="day-03.html" data-progress="rust/day-03"><span class="day">3</span>Variables and types</a></li><li><a href="day-04.html" data-progress="rust/day-04"><span class="day">4</span>Control flow</a></li><li><a href="day-05.html" data-progress="rust/day-05" class="current" aria-current="page"><span class="day">5</span>Functions</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-6" data-tour-at="6"><span class="day">6</span>Ownership</a></li><li><a href="./#tour-7" data-tour-at="7"><span class="day">7</span>Borrowing</a></li><li><a href="./#tour-8" data-tour-at="8"><span class="day">8</span>Structs and methods</a></li><li><a href="./#tour-9" data-tour-at="9"><span class="day">9</span>Enums and match</a></li><li><a href="./#tour-10" data-tour-at="10"><span class="day">10</span>Error handling</a></li><li><a href="./#tour-11" data-tour-at="11"><span class="day">11</span>Collections</a></li><li><a href="./#tour-12" data-tour-at="12"><span class="day">12</span>Iterators and closures</a></li><li><a href="./#tour-13" data-tour-at="13"><span class="day">13</span>Files and paths</a></li><li><a href="./#tour-14" data-tour-at="14"><span class="day">14</span>Command-line arguments</a></li><li><a href="./#tour-15" data-tour-at="15"><span class="day">15</span>Crates and dependencies</a></li><li><a href="./#tour-16" data-tour-at="16"><span class="day">16</span>Modules and project structure</a></li><li><a href="./#tour-17" data-tour-at="17"><span class="day">17</span>Traits and generics</a></li><li><a href="./#tour-18" data-tour-at="18"><span class="day">18</span>Testing</a></li><li><a href="./#tour-19" data-tour-at="19"><span class="day">19</span>Processes and the network</a></li><li><a href="./#tour-20" data-tour-at="20"><span class="day">20</span>Capstone: a log summary tool</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Rust</a> &rsaquo; Day 5</div>
+<h1 id="day-5-functions">Day 5: Functions</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> write functions with typed parameters and return values, understand the difference between statements and expressions, and split a program into small functions that are easy to read and test.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="defining-a-function">Defining a function</h3>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">percent_free</span><span class="p">(</span><span class="n">size_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">free_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">free_gb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">percent_free</span><span class="p">(</span><span class="mf">500.0</span><span class="p">,</span><span class="w"> </span><span class="mf">42.0</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{p:.1}%"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>fn</code> starts a function. Names use <code>snake_case</code>, like <code>percent_free</code>.</li>
+<li>Every parameter has a type: <code>size_gb: f64</code>. Rust never guesses parameter types.</li>
+<li><code>-&gt; f64</code> is the return type. A function that returns nothing leaves it out.</li>
+<li>Functions can be defined before or after the code that calls them.</li>
+</ul>
+<h3 id="statements-and-expressions">Statements and expressions</h3>
+<p>This is the idea that makes Rust's syntax click:</p>
+<ul>
+<li>A <strong>statement</strong> does something and has no value. <code>let x = 5;</code> is a statement. A line ending in <code>;</code> is a statement.</li>
+<li>An <strong>expression</strong> produces a value. <code>5</code>, <code>a + b</code>, a function call, an <code>if</code>, a <code>match</code> and a <code>{ }</code> block are all expressions.</li>
+</ul>
+<p>The last expression in a function's body, <strong>without a semicolon</strong>, is what the function returns. That's why <code>percent_free</code> has no <code>return</code> and no <code>;</code> on its last line. Adding the semicolon turns it into a statement that produces nothing, and the compiler tells you:</p>
+<div class="language-text highlight"><pre><span></span><code>error[E0308]: mismatched types
+  |
+1 | fn percent_free(size_gb: f64, free_gb: f64) -&gt; f64 {
+  |    ------------                                ^^^ expected `f64`, found `()`
+  |    |
+  |    implicitly returns `()` as its body has no tail or `return` expression
+2 |     free_gb / size_gb * 100.0;
+  |                              - help: remove this semicolon to return this value
+</code></pre></div>
+<p><code>()</code> (pronounced "unit") is Rust's "nothing" type.</p>
+<h3 id="return-for-leaving-early">return for leaving early</h3>
+<p><code>return</code> is still there for leaving a function before the end, usually after a check:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">percent_free</span><span class="p">(</span><span class="n">size_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">free_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span><span class="w">        </span><span class="c1">// nothing sensible to report for an empty disk</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">free_gb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Use <code>return</code> for early exits, and the final expression for the normal result.</p>
+<h3 id="passing-text-to-functions">Passing text to functions</h3>
+<p>For now, a simple rule from Day 3: take text as <code>&amp;str</code>, and return new text as <code>String</code>:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">report_line</span><span class="p">(</span><span class="n">server</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">percent</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">format!</span><span class="p">(</span><span class="s">"{server:&lt;10} {percent:5.1}% free  {status}"</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A <code>&amp;str</code> parameter accepts both quoted text and a borrowed <code>String</code> (<code>&amp;name</code>). Days 6 and 7 explain what "borrowed" means and why this works.</p>
+<h3 id="returning-more-than-one-value">Returning more than one value</h3>
+<p>Return a tuple, and unpack it where you call the function:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">used_and_percent</span><span class="p">(</span><span class="n">size_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">free_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="n">size_gb</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">free_gb</span><span class="p">,</span><span class="w"> </span><span class="n">free_gb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">used</span><span class="p">,</span><span class="w"> </span><span class="n">percent</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">used_and_percent</span><span class="p">(</span><span class="mf">500.0</span><span class="p">,</span><span class="w"> </span><span class="mf">42.0</span><span class="p">);</span>
+</code></pre></div>
+<p>Once there are more than two or three values, a struct (Day 8) reads better.</p>
+<h3 id="documentation-comments">Documentation comments</h3>
+<p><code>///</code> comments directly above a function are documentation. <code>cargo doc --open</code> turns them into web pages, and VS Code shows them when you hover over the function's name:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="sd">/// Returns the status for a disk with the given percentage free:</span>
+<span class="sd">/// "Critical" below 10, "Warning" below 20, otherwise "OK".</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">status_for</span><span class="p">(</span><span class="n">percent</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// ...</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>&amp;'static str</code> means "text that lives for the whole program", which quoted literals do. Day 7 explains the <code>'static</code> part; for now, read it as "returns one of these fixed words".</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p>No <code>param()</code> block and no <code>-Name value</code> parameters: arguments go in brackets, in order, separated by commas. And no implicit output: a PowerShell function returns everything it writes to the pipeline, while a Rust function returns only its final expression or what it <code>return</code>s.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>A function can also be written as a <strong>closure</strong>, a small function without a name: <code>let percent = |size: f64, free: f64| free / size * 100.0;</code>. Closures are handy for short pieces of logic passed to other functions (Day 12). Use <code>fn</code> for anything you'd want to name, document or test.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Validate inputs at the top of a function and leave early when they're wrong, as the <code>size_gb &lt;= 0.0</code> check does. A function that quietly divides by zero or works on a nonsense value spreads the problem to everything that uses its result.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>In a new project:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">double</span><span class="p">(</span><span class="n">n</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">double</span><span class="p">(</span><span class="mi">21</span><span class="p">));</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">block_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">10</span><span class="w">          </span><span class="c1">// no semicolon: this is the block's value</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{block_value}"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Then add a <code>;</code> after <code>n * 2</code> and run <code>cargo check</code>. Read the error and its suggested fix.</p>
+<h2 id="example">Example</h2>
+<p>The Day 4 disk report, split into small functions, each doing one job.</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="c1">// diskreport - the disk check, split into small, documented functions.</span>
+
+<span class="sd">/// Percent free, or 0.0 for a disk with no size (which shouldn't happen).</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">percent_free</span><span class="p">(</span><span class="n">size_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">free_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">free_gb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span>
+<span class="p">}</span>
+
+<span class="sd">/// "Critical" below 10% free, "Warning" below 20%, otherwise "OK".</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">status_for</span><span class="p">(</span><span class="n">percent</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">10.0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s">"Critical"</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">20.0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s">"Warning"</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s">"OK"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="sd">/// One line of the report, aligned in columns.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">report_line</span><span class="p">(</span><span class="n">server</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">drive</span><span class="p">:</span><span class="w"> </span><span class="kt">char</span><span class="p">,</span><span class="w"> </span><span class="n">percent</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">format!</span><span class="p">(</span><span class="s">"{server:&lt;10} {drive}: {percent:5.1}% free  {}"</span><span class="p">,</span><span class="w"> </span><span class="n">status_for</span><span class="p">(</span><span class="n">percent</span><span class="p">))</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">disks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">(</span><span class="s">"LAB-WEB01"</span><span class="p">,</span><span class="w"> </span><span class="sc">'C'</span><span class="p">,</span><span class="w"> </span><span class="mf">120.0</span><span class="p">,</span><span class="w"> </span><span class="mf">41.0</span><span class="p">),</span>
+<span class="w">        </span><span class="p">(</span><span class="s">"LAB-WEB02"</span><span class="p">,</span><span class="w"> </span><span class="sc">'C'</span><span class="p">,</span><span class="w"> </span><span class="mf">120.0</span><span class="p">,</span><span class="w"> </span><span class="mf">19.5</span><span class="p">),</span>
+<span class="w">        </span><span class="p">(</span><span class="s">"LAB-SQL01"</span><span class="p">,</span><span class="w"> </span><span class="sc">'D'</span><span class="p">,</span><span class="w"> </span><span class="mf">500.0</span><span class="p">,</span><span class="w"> </span><span class="mf">140.0</span><span class="p">),</span>
+<span class="w">        </span><span class="p">(</span><span class="s">"LAB-SQL01"</span><span class="p">,</span><span class="w"> </span><span class="sc">'L'</span><span class="p">,</span><span class="w"> </span><span class="mf">200.0</span><span class="p">,</span><span class="w"> </span><span class="mf">15.0</span><span class="p">),</span>
+<span class="w">    </span><span class="p">];</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">critical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">drive</span><span class="p">,</span><span class="w"> </span><span class="n">size_gb</span><span class="p">,</span><span class="w"> </span><span class="n">free_gb</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">disks</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">percent_free</span><span class="p">(</span><span class="n">size_gb</span><span class="p">,</span><span class="w"> </span><span class="n">free_gb</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">status_for</span><span class="p">(</span><span class="n">percent</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"Critical"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">critical</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">report_line</span><span class="p">(</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">drive</span><span class="p">,</span><span class="w"> </span><span class="n">percent</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{critical} critical disk(s)"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Run the example. Which disk is critical, and does the count agree?</li>
+<li>Add a disk with a size of 0. What does the report say, and is that a good answer? Change <code>report_line</code> to print "unknown size" for that case instead.</li>
+<li>Add a semicolon after the last line of <code>status_for</code> and read the compiler's error and suggestion.</li>
+<li>Write <code>fn gb_to_mb(gb: f64) -&gt; f64</code> and use it to add a free MB column.</li>
+<li>Run <code>cargo doc --open</code> and find your three documented functions.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does a function return if its last line has no semicolon?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The value of that last expression. With a semicolon it becomes a statement, and the function returns <code>()</code>, nothing.</p>
+</details>
+</li>
+<li>
+<p>When should you use <code>return</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>To leave a function early, for example after checking an input. The normal result is the final expression.</p>
+</details>
+</li>
+<li>
+<p>Why is the parameter <code>server: &amp;str</code> rather than <code>server: String</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A <code>&amp;str</code> parameter accepts quoted literals and borrowed <code>String</code>s alike, and the function doesn't need to own the text to read it.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>//</code> and <code>///</code> comments?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>//</code> is an ordinary comment. <code>///</code> documents the item below it, and shows up in <code>cargo doc</code> and in editor hovers.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/rust/day-05-diskreport.rs" download>Download this lesson&rsquo;s example script (day-05-diskreport.rs)</a></p>
+<div class="lesson-done" data-progress="rust/day-05" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-04.html"><small>&larr; Previous</small>Day 4: Control flow</a><a class="next" href="./#tour-6"><small>Coming next &rarr;</small>Day 6 is planned: see what&rsquo;s coming</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

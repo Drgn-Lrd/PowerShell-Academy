@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2: Values, variables and printing · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 2: Values, variables and printing">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Python course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="python/day-01"><span class="day">1</span>Why Python, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="python/day-02" class="current" aria-current="page"><span class="day">2</span>Values, variables and printing</a></li><li><a href="day-03.html" data-progress="python/day-03"><span class="day">3</span>Working with text</a></li><li><a href="day-04.html" data-progress="python/day-04"><span class="day">4</span>Lists and loops</a></li><li><a href="day-05.html" data-progress="python/day-05"><span class="day">5</span>Decisions</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-6" data-tour-at="6"><span class="day">6</span>Dictionaries and sets</a></li><li><a href="./#tour-7" data-tour-at="7"><span class="day">7</span>Functions</a></li><li><a href="./#tour-8" data-tour-at="8"><span class="day">8</span>Reading and writing files</a></li><li><a href="./#tour-9" data-tour-at="9"><span class="day">9</span>Folders and file housekeeping</a></li><li><a href="./#tour-10" data-tour-at="10"><span class="day">10</span>Errors and exceptions</a></li><li><a href="./#tour-11" data-tour-at="11"><span class="day">11</span>CSV and JSON</a></li><li><a href="./#tour-12" data-tour-at="12"><span class="day">12</span>Scripts with arguments</a></li><li><a href="./#tour-13" data-tour-at="13"><span class="day">13</span>Running other programs</a></li><li><a href="./#tour-14" data-tour-at="14"><span class="day">14</span>Logs and regular expressions</a></li><li><a href="./#tour-15" data-tour-at="15"><span class="day">15</span>Packages, pip and virtual environments</a></li><li><a href="./#tour-16" data-tour-at="16"><span class="day">16</span>Talking to web services</a></li><li><a href="./#tour-17" data-tour-at="17"><span class="day">17</span>Python and Windows</a></li><li><a href="./#tour-18" data-tour-at="18"><span class="day">18</span>Dates, times and scheduling</a></li><li><a href="./#tour-19" data-tour-at="19"><span class="day">19</span>Readable, tested code</a></li><li><a href="./#tour-20" data-tour-at="20"><span class="day">20</span>Capstone: certificate expiry report</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Python</a> &rsaquo; Day 2</div>
+<h1 id="day-2-values-variables-and-printing">Day 2: Values, variables and printing</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> store numbers and text in variables, do arithmetic, print clear results with f-strings, read input, and read Python's error messages instead of fearing them.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 20 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="values-have-types">Values have types</h3>
+<p>Every value in Python has a <strong>type</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Examples</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td><code>42</code>, <code>-1</code>, <code>1_000_000</code></td>
+<td>Whole numbers (the <code>_</code> is just for reading)</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td><code>3.5</code>, <code>0.25</code>, <code>1e6</code></td>
+<td>Numbers with a decimal point</td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td><code>"LAB-WEB01"</code>, <code>'C:\\Lab'</code></td>
+<td>Text, in single or double quotes</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>True</code>, <code>False</code></td>
+<td>Yes or no</td>
+</tr>
+<tr>
+<td><code>NoneType</code></td>
+<td><code>None</code></td>
+<td>"Nothing here yet"</td>
+</tr>
+</tbody>
+</table>
+<p><code>type()</code> tells you what you've got: <code>type(42)</code> is <code>&lt;class 'int'&gt;</code>.</p>
+<h3 id="variables">Variables</h3>
+<p>A variable is a name for a value. Assign with <code>=</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">server</span> <span class="o">=</span> <span class="s2">"LAB-WEB01"</span>
+<span class="n">size_gb</span> <span class="o">=</span> <span class="mi">120</span>
+<span class="n">free_gb</span> <span class="o">=</span> <span class="mf">18.5</span>
+<span class="n">is_online</span> <span class="o">=</span> <span class="kc">True</span>
+</code></pre></div>
+<p>Names use lowercase letters, digits and underscores (<code>free_gb</code>, not <code>FreeGB</code> or <code>free-gb</code>), and can't start with a digit. They're case-sensitive: <code>server</code> and <code>Server</code> are different variables. There's no <code>$</code> and no declaring: the first assignment creates the variable.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p>No <code>$</code> in front of names, and <code>=</code> always means "assign". Comparisons use <code>==</code>, <code>!=</code>, <code>&lt;</code> and <code>&gt;</code> instead of <code>-eq</code>, <code>-ne</code>, <code>-lt</code> and <code>-gt</code> (Day 5). And Python is case-sensitive everywhere: <code>print</code> works, <code>Print</code> doesn't.</p>
+</div>
+<h3 id="arithmetic">Arithmetic</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="n">size_gb</span> <span class="o">=</span> <span class="mi">120</span>
+<span class="n">free_gb</span> <span class="o">=</span> <span class="mf">18.5</span>
+<span class="n">used_gb</span> <span class="o">=</span> <span class="n">size_gb</span> <span class="o">-</span> <span class="n">free_gb</span>      <span class="c1"># 101.5</span>
+<span class="n">percent_free</span> <span class="o">=</span> <span class="n">free_gb</span> <span class="o">/</span> <span class="n">size_gb</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="n">whole_days</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">//</span> <span class="mi">7</span>            <span class="c1"># 14: floor division drops the remainder</span>
+<span class="n">left_over</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">%</span> <span class="mi">7</span>              <span class="c1"># 2: the remainder</span>
+<span class="n">bytes_in_gb</span> <span class="o">=</span> <span class="mi">1024</span> <span class="o">**</span> <span class="mi">3</span>          <span class="c1"># ** is "to the power of"</span>
+</code></pre></div>
+<p><code>/</code> always gives a float (<code>10 / 2</code> is <code>5.0</code>); <code>//</code> gives a whole number. <code>round(percent_free, 1)</code> rounds to one decimal place.</p>
+<h3 id="printing-and-f-strings">Printing, and f-strings</h3>
+<p><code>print()</code> shows values, separated by spaces:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">"Free:"</span><span class="p">,</span> <span class="n">free_gb</span><span class="p">,</span> <span class="s2">"GB"</span><span class="p">)</span>
+</code></pre></div>
+<p>For anything more than that, use an <strong>f-string</strong>: put <code>f</code> before the quotes and write expressions in <code>{}</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">server</span><span class="si">}</span><span class="s2"> has </span><span class="si">{</span><span class="n">free_gb</span><span class="si">}</span><span class="s2"> GB free of </span><span class="si">{</span><span class="n">size_gb</span><span class="si">}</span><span class="s2"> GB"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">server</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">percent_free</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">% free"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Server'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'Free'</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">server</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">free_gb</span><span class="si">:</span><span class="s2">&gt;8.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p>After a <code>:</code> inside the braces comes a format: <code>.1f</code> means one decimal place, <code>&lt;10</code> means left-align in 10 characters, <code>&gt;8</code> right-align in 8, and <code>,</code> adds thousands separators (<code>{1234567:,}</code> is <code>1,234,567</code>).</p>
+<h3 id="turning-text-into-numbers-and-back">Turning text into numbers, and back</h3>
+<p><code>input()</code> asks a question and always returns <strong>text</strong>. Convert before doing arithmetic:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">size_text</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Disk size in GB: "</span><span class="p">)</span>
+<span class="n">size_gb</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">size_text</span><span class="p">)</span>
+</code></pre></div>
+<p><code>int()</code>, <code>float()</code> and <code>str()</code> convert between types. Python never converts for you behind your back: <code>"120" + 5</code> is an error, not <code>125</code> and not <code>"1205"</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Three ways to build the same line: <code>"Free: " + str(free_gb) + " GB"</code> (joining text), <code>"Free: {} GB".format(free_gb)</code> (the older <code>format</code> method you'll see in older scripts), and <code>f"Free: {free_gb} GB"</code>. Use f-strings in new code; recognize the others when reading.</p>
+</div>
+<h3 id="reading-an-error">Reading an error</h3>
+<p>When something goes wrong, Python prints a <strong>traceback</strong>. Read it from the bottom up:</p>
+<div class="language-text highlight"><pre><span></span><code>Traceback (most recent call last):
+  File "C:\Lab\Python\disk.py", line 3, in &lt;module&gt;
+    total = size + 5
+            ~~~~~^~~
+TypeError: can only concatenate str (not "int") to str
+</code></pre></div>
+<p>The last line says what happened (<code>TypeError</code>) and why. The line above it shows which line of which file, and recent Pythons underline the exact part. Here, <code>size</code> was still text from <code>input()</code>: it needed <code>float()</code> first.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Never use <code>eval()</code> to turn typed input into a number. It runs whatever is typed as Python code. Use <code>int()</code> or <code>float()</code>, which only accept numbers.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>In the REPL (<code>python</code>):</p>
+<div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">size_gb</span> <span class="o">=</span> <span class="mi">120</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">free_gb</span> <span class="o">=</span> <span class="mf">18.5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">free_gb</span> <span class="o">/</span> <span class="n">size_gb</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="go">15.416666666666668</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">free_gb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%"</span>
+<span class="go">'15.4%'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="mi">10</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">&lt;class 'float'&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"120"</span> <span class="o">+</span> <span class="mi">5</span>
+</code></pre></div>
+<p>The last line fails on purpose: read the <code>TypeError</code>, then try <code>int("120") + 5</code>.</p>
+<h2 id="example">Example</h2>
+<p>Save as <code>disk.py</code> and run with <code>py disk.py</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># disk.py - ask for a disk's size and free space, report the percent free.</span>
+
+<span class="n">server</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Server name: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>  <span class="c1"># strip() removes stray spaces</span>
+<span class="n">size_gb</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Disk size in GB: "</span><span class="p">))</span>      <span class="c1"># input() gives text; float() makes it a number</span>
+<span class="n">free_gb</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Free space in GB: "</span><span class="p">))</span>
+
+<span class="n">used_gb</span> <span class="o">=</span> <span class="n">size_gb</span> <span class="o">-</span> <span class="n">free_gb</span>
+<span class="n">percent_free</span> <span class="o">=</span> <span class="n">free_gb</span> <span class="o">/</span> <span class="n">size_gb</span> <span class="o">*</span> <span class="mi">100</span>
+
+<span class="nb">print</span><span class="p">()</span>  <span class="c1"># an empty line</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Server'</span><span class="si">:</span><span class="s2">&lt;12</span><span class="si">}{</span><span class="s1">'Size'</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}{</span><span class="s1">'Used'</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}{</span><span class="s1">'Free'</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}{</span><span class="s1">'</span><span class="si">% f</span><span class="s1">ree'</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">server</span><span class="si">:</span><span class="s2">&lt;12</span><span class="si">}{</span><span class="n">size_gb</span><span class="si">:</span><span class="s2">&gt;8.1f</span><span class="si">}{</span><span class="n">used_gb</span><span class="si">:</span><span class="s2">&gt;8.1f</span><span class="si">}{</span><span class="n">free_gb</span><span class="si">:</span><span class="s2">&gt;8.1f</span><span class="si">}{</span><span class="n">percent_free</span><span class="si">:</span><span class="s2">&gt;8.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Run <code>disk.py</code> with LAB-SQL01, 500 and 42. Check the percent free by hand.</li>
+<li>Run it again and type <code>lots</code> for the size. Read the traceback: what's the error's type, and which line caused it?</li>
+<li>Run it with a size of 0. What error do you get now, and why?</li>
+<li>Add a line that also prints the free space in MB, with a thousands separator.</li>
+<li>Rewrite one of the print lines using <code>.format()</code> instead of an f-string, so you'll recognize it in old scripts.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What type does <code>input()</code> return, and why does that matter?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Always <code>str</code> (text). You must convert it with <code>int()</code> or <code>float()</code> before doing arithmetic.</p>
+</details>
+</li>
+<li>
+<p>What does <code>{percent:.1f}</code> do inside an f-string?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Shows the value of <code>percent</code> as a number with one decimal place.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>10 / 4</code> and <code>10 // 4</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>10 / 4</code> is <code>2.5</code> (always a float); <code>10 // 4</code> is <code>2</code> (floor division, the whole-number part).</p>
+</details>
+</li>
+<li>
+<p>Where do you look first in a traceback?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The last line: the type of error and its message. The lines above it show where it happened.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/python/day-02-disk.py" download>Download this lesson&rsquo;s example script (day-02-disk.py)</a></p>
+<div class="lesson-done" data-progress="python/day-02" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-01.html"><small>&larr; Previous</small>Day 1: Why Python, and setting it up on Windows</a><a class="next" href="day-03.html"><small>Next &rarr;</small>Day 3: Working with text</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

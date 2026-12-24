@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2: Finding your way around · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 2: Finding your way around">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>CMD course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="cmd/day-01"><span class="day">1</span>Command Prompt, and why you&#x27;ll still meet it</a></li><li><a href="day-02.html" data-progress="cmd/day-02" class="current" aria-current="page"><span class="day">2</span>Finding your way around</a></li><li><a href="day-03.html" data-progress="cmd/day-03"><span class="day">3</span>Files and folders</a></li><li><a href="day-04.html" data-progress="cmd/day-04"><span class="day">4</span>Reading and searching text</a></li><li><a href="day-05.html" data-progress="cmd/day-05"><span class="day">5</span>Network troubleshooting</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-6" data-tour-at="6"><span class="day">6</span>System info, processes and services</a></li><li><a href="./#tour-7" data-tour-at="7"><span class="day">7</span>Users, shares and permissions</a></li><li><a href="./#tour-8" data-tour-at="8"><span class="day">8</span>Batch files, part 1</a></li><li><a href="./#tour-9" data-tour-at="9"><span class="day">9</span>Batch files, part 2</a></li><li><a href="./#tour-10" data-tour-at="10"><span class="day">10</span>From Command Prompt to PowerShell</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">CMD</a> &rsaquo; Day 2</div>
+<h1 id="day-2-finding-your-way-around">Day 2: Finding your way around</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> move between folders and drives, list exactly the files you want with <code>dir</code>, and find your way back without retyping long paths.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 20 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="where-you-are">Where you are</h3>
+<p>The prompt shows the <strong>current folder</strong>: <code>C:\Lab&gt;</code> means you're in <code>C:\Lab</code>. Commands that take a file name look there first unless you give a full path. <code>cd</code> on its own prints the current folder.</p>
+<h3 id="moving-around-with-cd">Moving around with cd</h3>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">cd</span> C:\Lab\Logs
+<span class="k">cd</span> ..
+<span class="k">cd</span> \
+<span class="k">cd</span> <span class="s2">"C:\Program Files"</span>
+</code></pre></div>
+<ul>
+<li><code>cd C:\Lab\Logs</code> goes to a full path.</li>
+<li><code>cd ..</code> goes up one folder; <code>cd ..\..</code> goes up two.</li>
+<li><code>cd \</code> goes to the top of the current drive.</li>
+<li>Quotes are needed when a path has spaces in it.</li>
+</ul>
+<h3 id="drives">Drives</h3>
+<p>Each drive has its own current folder. Typing a drive letter and a colon switches drive:</p>
+<div class="language-bat highlight"><pre><span></span><code>D<span class="p">:</span>
+C<span class="p">:</span>
+</code></pre></div>
+<p>Here's the catch: <code>cd D:\Data</code> while you're on <code>C:</code> changes D:'s current folder but leaves you on C:. Use <code>cd /d D:\Data</code> to switch drive and folder in one go.</p>
+<h3 id="listing-files-with-dir">Listing files with dir</h3>
+<p><code>dir</code> lists the current folder: names, sizes and dates, then a count and the free space. Its switches do most of the work:</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">dir</span> C:\Lab\Logs
+<span class="k">dir</span> *.log
+<span class="k">dir</span> /o:-d
+<span class="k">dir</span> /s /b *.config
+<span class="k">dir</span> /a:h
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/o:n</code>, <code>/o:-d</code>, <code>/o:s</code></td>
+<td>Order by name, newest date first, smallest size first (a <code>-</code> reverses)</td>
+</tr>
+<tr>
+<td><code>/s</code></td>
+<td>Include every subfolder</td>
+</tr>
+<tr>
+<td><code>/b</code></td>
+<td>Bare: just the names, one per line (full paths with <code>/s</code>)</td>
+</tr>
+<tr>
+<td><code>/a:h</code>, <code>/a:d</code>, <code>/a:-d</code></td>
+<td>Only hidden files, only folders, no folders</td>
+</tr>
+<tr>
+<td><code>/t:c</code>, <code>/t:w</code></td>
+<td>Show the creation date or the last-written date (the default)</td>
+</tr>
+<tr>
+<td><code>/q</code></td>
+<td>Show the owner of each file</td>
+</tr>
+</tbody>
+</table>
+<p>Switches combine: <code>dir /s /b /o:-d *.log</code> lists every log file under the current folder, newest first, as full paths.</p>
+<h3 id="wildcards">Wildcards</h3>
+<ul>
+<li><code>*</code> matches any number of characters: <code>*.log</code>, <code>web*.config</code>.</li>
+<li><code>?</code> matches exactly one character: <code>day-0?.md</code> matches <code>day-01.md</code> to <code>day-09.md</code>.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Wildcards also work with commands that delete (<code>del *.log</code>). Run the same pattern with <code>dir</code> first and read the list before you delete anything. Day 3 comes back to this.</p>
+</div>
+<h3 id="seeing-the-shape-of-a-folder-tree">Seeing the shape of a folder: tree</h3>
+<div class="language-bat highlight"><pre><span></span><code>tree C:\Lab
+tree C:\Lab /f
+</code></pre></div>
+<p><code>tree</code> draws the folders as a tree; <code>/f</code> adds the files. Pipe it to <code>more</code> for a big folder.</p>
+<h3 id="getting-back-pushd-and-popd">Getting back: pushd and popd</h3>
+<p><code>pushd</code> goes to a folder and remembers where you were. <code>popd</code> takes you back. They stack, so you can go several places and come back in order:</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">pushd</span> C:\Windows\System32\drivers\etc
+<span class="k">type</span> hosts
+<span class="k">popd</span>
+</code></pre></div>
+<p><code>pushd</code> also accepts a network path like <code>\\LAB-FS01\Share</code> and maps a temporary drive letter for it, which <code>cd</code> can't do. <code>popd</code> removes the drive again.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>cd</code> and <code>dir</code> are aliases in PowerShell too, but they run <code>Set-Location</code> and <code>Get-ChildItem</code>, with PowerShell's parameters. <code>dir /s</code> in PowerShell is an error; the PowerShell way is <code>Get-ChildItem -Recurse</code>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To find a file by name across a drive, <code>dir /s /b C:\*hosts*</code> works anywhere. <code>where /r C:\ hosts</code> does the same search with a different tool and only lists matching files.</p>
+</div>
+<h3 id="history-and-tab-completion">History and Tab completion</h3>
+<p>Type <code>cd C:\Pro</code> and press <strong>Tab</strong>: cmd fills in <code>"C:\Program Files"</code> with the quotes. Press Tab again for the next match (<code>Program Files (x86)</code>, <code>ProgramData</code>). <strong>F7</strong> shows the commands you've typed; pick one with the arrows and press Enter. <code>doskey /history</code> prints the same list as text.</p>
+<h2 id="try-it">Try it</h2>
+<p>Nothing here changes any files.</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">cd</span> /d C:\Windows
+<span class="k">dir</span> /a:d /b
+<span class="k">dir</span> *.exe /o:-s
+<span class="k">pushd</span> System32\drivers\etc
+<span class="k">dir</span>
+<span class="k">popd</span>
+<span class="k">cd</span>
+tree C:\Windows\Web /f <span class="p">|</span> more
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>Find the five newest log files under a folder tree, as full paths. <code>dir</code> can't stop after five on its own, so this sends its list to a file and shows the top of it with <code>more</code> (Day 4 shows a neater way with <code>findstr</code>).</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="c1">rem Newest log files first, full paths, under C:\Lab\Logs and every subfolder.</span>
+<span class="c1">rem /a:-d leaves out folders, /o:-d puts the newest first, /b gives bare paths.</span>
+<span class="k">dir</span> C:\Lab\Logs\*.log /s /b /a:-d /o:-d <span class="p">&gt;</span> <span class="nv">%TEMP%</span>\newest-logs.txt
+more <span class="nv">%TEMP%</span>\newest-logs.txt
+</code></pre></div>
+<p>Look closely at the result: with <code>/s</code>, <code>dir</code> sorts <strong>within each folder</strong>, not across all of them. That's a real limit of <code>dir</code>, and one of the reasons PowerShell exists. Day 10 shows the PowerShell one-liner that sorts across every folder.</p>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Go to <code>C:\Lab\Logs</code> (or any folder with logs on your lab machine) and list the files newest first.</li>
+<li>List every <code>.config</code> file under <code>C:\Windows\Microsoft.NET</code> as bare full paths. How many are there? (Hint: the last lines of a normal <code>dir /s</code> give the count.)</li>
+<li>Switch to another drive and back with <code>cd /d</code>. What happens if you use <code>cd</code> without <code>/d</code>?</li>
+<li>Use <code>pushd</code> to go to three folders in a row, then <code>popd</code> three times. Where do you end up?</li>
+<li>List only the hidden files in your profile folder (<code>%USERPROFILE%</code>).</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>You're on drive C:. Why does <code>cd D:\Data</code> seem to do nothing?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It changes D:'s current folder but doesn't switch drives. Use <code>cd /d D:\Data</code>, or type <code>D:</code> afterwards.</p>
+</details>
+</li>
+<li>
+<p>Which <code>dir</code> switches list every <code>.log</code> file under a folder, as full paths, one per line?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>dir /s /b *.log</code>.</p>
+</details>
+</li>
+<li>
+<p>What does <code>pushd \\LAB-FS01\Share</code> do that <code>cd \\LAB-FS01\Share</code> can't?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>cd</code> doesn't accept network paths in Command Prompt. <code>pushd</code> maps a temporary drive letter to the share and goes there; <code>popd</code> removes it again.</p>
+</details>
+</li>
+<li>
+<p>Why does <code>dir /s /o:-d</code> not give you the newest file across all subfolders at the top?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>With <code>/s</code>, <code>dir</code> sorts within each folder separately, not across the whole tree.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/cmd/day-02-newest-logs.bat" download>Download this lesson&rsquo;s example script (day-02-newest-logs.bat)</a></p>
+<div class="lesson-done" data-progress="cmd/day-02" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-01.html"><small>&larr; Previous</small>Day 1: Command Prompt, and why you&#x27;ll still meet it</a><a class="next" href="day-03.html"><small>Next &rarr;</small>Day 3: Files and folders</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

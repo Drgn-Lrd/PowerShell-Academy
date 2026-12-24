@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4: Control flow · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 4: Control flow">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Rust course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="rust/day-01"><span class="day">1</span>Why Rust, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="rust/day-02"><span class="day">2</span>Cargo and your first program</a></li><li><a href="day-03.html" data-progress="rust/day-03"><span class="day">3</span>Variables and types</a></li><li><a href="day-04.html" data-progress="rust/day-04" class="current" aria-current="page"><span class="day">4</span>Control flow</a></li><li><a href="day-05.html" data-progress="rust/day-05"><span class="day">5</span>Functions</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-6" data-tour-at="6"><span class="day">6</span>Ownership</a></li><li><a href="./#tour-7" data-tour-at="7"><span class="day">7</span>Borrowing</a></li><li><a href="./#tour-8" data-tour-at="8"><span class="day">8</span>Structs and methods</a></li><li><a href="./#tour-9" data-tour-at="9"><span class="day">9</span>Enums and match</a></li><li><a href="./#tour-10" data-tour-at="10"><span class="day">10</span>Error handling</a></li><li><a href="./#tour-11" data-tour-at="11"><span class="day">11</span>Collections</a></li><li><a href="./#tour-12" data-tour-at="12"><span class="day">12</span>Iterators and closures</a></li><li><a href="./#tour-13" data-tour-at="13"><span class="day">13</span>Files and paths</a></li><li><a href="./#tour-14" data-tour-at="14"><span class="day">14</span>Command-line arguments</a></li><li><a href="./#tour-15" data-tour-at="15"><span class="day">15</span>Crates and dependencies</a></li><li><a href="./#tour-16" data-tour-at="16"><span class="day">16</span>Modules and project structure</a></li><li><a href="./#tour-17" data-tour-at="17"><span class="day">17</span>Traits and generics</a></li><li><a href="./#tour-18" data-tour-at="18"><span class="day">18</span>Testing</a></li><li><a href="./#tour-19" data-tour-at="19"><span class="day">19</span>Processes and the network</a></li><li><a href="./#tour-20" data-tour-at="20"><span class="day">20</span>Capstone: a log summary tool</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Rust</a> &rsaquo; Day 4</div>
+<h1 id="day-4-control-flow">Day 4: Control flow</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> make decisions with <code>if</code> and <code>match</code>, repeat work with <code>loop</code>, <code>while</code> and <code>for</code>, and use the fact that in Rust most of these produce a value.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="if-else-if-else">if, else if, else</h3>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">8.5</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">10.0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Critical"</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">20.0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Warning"</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"OK"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Conditions need no brackets, but the braces <code>{ }</code> around each block are required, even for one line. The condition must be a real <code>bool</code>: <code>if count { }</code> with a number is a compile error. Write <code>if count &gt; 0 { }</code>.</p>
+<p>Comparisons and logic look like most languages: <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&amp;&amp;</code> (and), <code>||</code> (or), <code>!</code> (not).</p>
+<h3 id="if-is-an-expression">if is an expression</h3>
+<p>In Rust, <code>if</code> produces a value, so you can assign its result:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">10.0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s">"Critical"</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">20.0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s">"Warning"</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s">"OK"</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>Every branch must give the same type, and notice there's no <code>;</code> after <code>"Critical"</code>, <code>"Warning"</code> and <code>"OK"</code>: the last expression in a block, without a semicolon, is the block's value. Day 5 comes back to this.</p>
+<h3 id="loop-and-break-with-a-value">loop, and break with a value</h3>
+<p><code>loop</code> repeats forever until you <code>break</code>:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">attempt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">answered</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">attempt</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">attempt</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">          </span><span class="c1">// pretend the second try works</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">break</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w">                 </span><span class="c1">// leave the loop, and the loop's value is true</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">attempt</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">break</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"Answered: {answered} after {attempt} attempts"</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="while">while</h3>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">retries_left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="k">while</span><span class="w"> </span><span class="n">retries_left</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{retries_left} retries left"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">retries_left</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="for">for</h3>
+<p><code>for</code> loops over anything that can be iterated: ranges, arrays, vectors (lists, Day 11), lines of text.</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..=</span><span class="mi">3</span><span class="w"> </span><span class="p">{</span><span class="w">                     </span><span class="c1">// 1, 2, 3 (..= includes the end; .. doesn't)</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Pass {n}"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">servers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">"LAB-WEB01"</span><span class="p">,</span><span class="w"> </span><span class="s">"LAB-WEB02"</span><span class="p">,</span><span class="w"> </span><span class="s">"LAB-SQL01"</span><span class="p">];</span>
+<span class="k">for</span><span class="w"> </span><span class="n">server</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">servers</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Checking {server}"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">server</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">servers</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">enumerate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}. {server}"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>for</code> is the loop you'll use most. It can't run past the end of a collection, so there's no counting mistake to make.</p>
+<p><code>continue</code> skips to the next pass and <code>break</code> leaves the loop, as in other languages.</p>
+<h3 id="a-first-look-at-match">A first look at match</h3>
+<p><code>match</code> compares a value against patterns and runs the first one that fits:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">503</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">meaning</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mi">200</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"OK"</span><span class="p">,</span>
+<span class="w">    </span><span class="mi">301</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">302</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Redirect"</span><span class="p">,</span>
+<span class="w">    </span><span class="mi">404</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Not found"</span><span class="p">,</span>
+<span class="w">    </span><span class="mi">500</span><span class="o">..=</span><span class="mi">599</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Server error"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Something else"</span><span class="p">,</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><code>|</code> means "or", <code>500..=599</code> is a range, and <code>_</code> matches anything left. The compiler insists that every possible value is covered, which is why there's a <code>_</code> arm here. Day 9 shows where this really shines.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>match</code> is like <code>switch</code>, but it checks that you've handled every case, and it returns a value. <code>foreach ($s in $servers)</code> becomes <code>for s in servers</code>, and <code>1..3</code> becomes <code>1..=3</code>, because Rust's plain <code>1..3</code> stops before 3.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Sorting a percentage into a status works with an <code>if</code> chain or with <code>match</code> on ranges of a whole number. For floating-point numbers, use <code>if</code>: <code>match</code> on <code>f64</code> ranges is allowed but awkward, and an <code>if</code> chain says exactly where each boundary sits.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A <code>loop</code> with no reachable <code>break</code> runs forever and can pin a CPU core on a server. When you loop waiting for something (a service, a port), always count attempts or check a time limit.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>In a new project, put this in <code>main</code> and <code>cargo run</code>:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">codes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="mi">302</span><span class="p">,</span><span class="w"> </span><span class="mi">404</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="mi">503</span><span class="p">,</span><span class="w"> </span><span class="mi">418</span><span class="p">];</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">codes</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">meaning</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="mi">200</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"OK"</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">301</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">302</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Redirect"</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">404</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Not found"</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">500</span><span class="o">..=</span><span class="mi">599</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Server error"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Something else"</span><span class="p">,</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{code}: {meaning}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>Disks sorted into OK, Warning and Critical, with a retry loop that gives up after three attempts. The disks are <strong>tuples</strong>: fixed groups of values in round brackets.</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="c1">// diskstatus - classify disks, and retry a pretend check up to three times.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">disks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">(</span><span class="s">"LAB-WEB01"</span><span class="p">,</span><span class="w"> </span><span class="sc">'C'</span><span class="p">,</span><span class="w"> </span><span class="mf">120.0</span><span class="p">,</span><span class="w"> </span><span class="mf">41.0</span><span class="p">),</span>
+<span class="w">        </span><span class="p">(</span><span class="s">"LAB-WEB02"</span><span class="p">,</span><span class="w"> </span><span class="sc">'C'</span><span class="p">,</span><span class="w"> </span><span class="mf">120.0</span><span class="p">,</span><span class="w"> </span><span class="mf">19.5</span><span class="p">),</span>
+<span class="w">        </span><span class="p">(</span><span class="s">"LAB-SQL01"</span><span class="p">,</span><span class="w"> </span><span class="sc">'D'</span><span class="p">,</span><span class="w"> </span><span class="mf">500.0</span><span class="p">,</span><span class="w"> </span><span class="mf">140.0</span><span class="p">),</span>
+<span class="w">        </span><span class="p">(</span><span class="s">"LAB-SQL01"</span><span class="p">,</span><span class="w"> </span><span class="sc">'L'</span><span class="p">,</span><span class="w"> </span><span class="mf">200.0</span><span class="p">,</span><span class="w"> </span><span class="mf">15.0</span><span class="p">),</span>
+<span class="w">    </span><span class="p">];</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">drive</span><span class="p">,</span><span class="w"> </span><span class="n">size_gb</span><span class="p">,</span><span class="w"> </span><span class="n">free_gb</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">disks</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">percent</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">free_gb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span><span class="p">;</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">10.0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s">"Critical"</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">20.0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s">"Warning"</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s">"OK"</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{server:&lt;10} {drive}: {percent:5.1}% free  {status}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Pretend a remote check only answers on the second try.</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">attempt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">answered</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">attempt</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">attempt</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">break</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">attempt</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">break</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Remote check answered: {answered} (attempts: {attempt})"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Run the example and check each percentage by hand for one disk.</li>
+<li>Add a <code>"Full"</code> status for 0 GB free. Where does it have to go in the <code>if</code> chain?</li>
+<li>Change the retry loop so it never answers. What prints, and how many attempts did it make?</li>
+<li>Use <code>continue</code> to skip disks on <code>LAB-WEB02</code>.</li>
+<li>Write a <code>match</code> that turns a drive letter into a purpose: <code>'C'</code> is "System", <code>'D'</code> is "Data", <code>'L'</code> is "Logs", anything else "Other".</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why doesn't <code>if count { }</code> compile when <code>count</code> is a number?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Rust needs a real <code>bool</code> in a condition and never treats numbers as true or false. Write <code>if count &gt; 0 { }</code>.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>1..3</code> and <code>1..=3</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>1..3</code> is 1 and 2 (the end is excluded); <code>1..=3</code> is 1, 2 and 3.</p>
+</details>
+</li>
+<li>
+<p>Why must a <code>match</code> on a number usually end with a <code>_</code> arm?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>match</code> must cover every possible value, and a number has too many to list. <code>_</code> handles everything else.</p>
+</details>
+</li>
+<li>
+<p>How can a <code>loop</code> give back a value?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>With <code>break value;</code>. The loop expression then has that value, as in <code>let answered = loop { ... break true; };</code>.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/rust/day-04-diskstatus.rs" download>Download this lesson&rsquo;s example script (day-04-diskstatus.rs)</a></p>
+<div class="lesson-done" data-progress="rust/day-04" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-03.html"><small>&larr; Previous</small>Day 3: Variables and types</a><a class="next" href="day-05.html"><small>Next &rarr;</small>Day 5: Functions</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

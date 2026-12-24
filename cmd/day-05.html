@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5: Network troubleshooting · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 5: Network troubleshooting">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>CMD course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="cmd/day-01"><span class="day">1</span>Command Prompt, and why you&#x27;ll still meet it</a></li><li><a href="day-02.html" data-progress="cmd/day-02"><span class="day">2</span>Finding your way around</a></li><li><a href="day-03.html" data-progress="cmd/day-03"><span class="day">3</span>Files and folders</a></li><li><a href="day-04.html" data-progress="cmd/day-04"><span class="day">4</span>Reading and searching text</a></li><li><a href="day-05.html" data-progress="cmd/day-05" class="current" aria-current="page"><span class="day">5</span>Network troubleshooting</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-6" data-tour-at="6"><span class="day">6</span>System info, processes and services</a></li><li><a href="./#tour-7" data-tour-at="7"><span class="day">7</span>Users, shares and permissions</a></li><li><a href="./#tour-8" data-tour-at="8"><span class="day">8</span>Batch files, part 1</a></li><li><a href="./#tour-9" data-tour-at="9"><span class="day">9</span>Batch files, part 2</a></li><li><a href="./#tour-10" data-tour-at="10"><span class="day">10</span>From Command Prompt to PowerShell</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">CMD</a> &rsaquo; Day 5</div>
+<h1 id="day-5-network-troubleshooting">Day 5: Network troubleshooting</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> check a server's network settings, test whether names resolve and hosts answer, find which program is listening on a port, and check a website responds, all from the classic command-line tools.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<p>These tools are programs, not part of <code>cmd.exe</code>, so every command here works the same in PowerShell. The fake lab servers are LAB-WEB01 (10.10.20.21), LAB-WEB02 (10.10.20.22) and LAB-SQL01 (10.10.20.31).</p>
+<h3 id="work-from-the-bottom-up">Work from the bottom up</h3>
+<p>When "the site is down", check in order, and stop at the first thing that's wrong:</p>
+<ol>
+<li><strong>This machine's settings:</strong> address, gateway, DNS servers (<code>ipconfig /all</code>).</li>
+<li><strong>Name resolution:</strong> does the name turn into the right address (<code>nslookup</code>)?</li>
+<li><strong>Reachability:</strong> does the address answer (<code>ping</code>, <code>tracert</code>)?</li>
+<li><strong>The service:</strong> is something listening on the port, and does it answer (<code>netstat</code>, <code>curl.exe</code>)?</li>
+</ol>
+<p>Write down each command and what it showed. That's your ticket note.</p>
+<h3 id="ipconfig-this-machines-settings">ipconfig: this machine's settings</h3>
+<div class="language-bat highlight"><pre><span></span><code>ipconfig
+ipconfig /all
+ipconfig /displaydns
+ipconfig /flushdns
+</code></pre></div>
+<p><code>/all</code> adds the DNS servers, DHCP details and the MAC address. <code>/displaydns</code> shows names this machine has cached, and <code>/flushdns</code> clears that cache (it needs an administrator prompt) so the next lookup asks the DNS server again.</p>
+<h3 id="nslookup-name-resolution">nslookup: name resolution</h3>
+<div class="language-bat highlight"><pre><span></span><code>nslookup LAB-WEB01
+nslookup LAB-WEB01 10.10.20.5
+nslookup 10.10.20.21
+</code></pre></div>
+<p>The first asks the default DNS server. The second asks a specific server, useful when you suspect one DNS server has old data. The third does a reverse lookup, address to name.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>nslookup</code> has its own resolver and ignores the hosts file and the DNS cache, while Windows programs (and PowerShell's <code>Resolve-DnsName</code>) use them. If <code>nslookup</code> and a browser disagree, check <code>C:\Windows\System32\drivers\etc\hosts</code> and <code>ipconfig /displaydns</code>.</p>
+</div>
+<h3 id="ping-and-tracert-reachability">ping and tracert: reachability</h3>
+<div class="language-bat highlight"><pre><span></span><code>ping LAB-WEB01
+ping -n 2 -w 1000 10.10.20.21
+ping -4 LAB-SQL01
+tracert -d LAB-WEB02
+pathping -n LAB-WEB02
+</code></pre></div>
+<ul>
+<li><code>-n 2</code> sends two pings instead of four, <code>-w 1000</code> waits one second for each reply, <code>-4</code> forces IPv4.</li>
+<li><code>tracert</code> lists each router on the way; <code>-d</code> skips the slow name lookups.</li>
+<li><code>pathping</code> combines both and measures loss at each hop. It takes a few minutes.</li>
+</ul>
+<p>A failed ping doesn't prove a server is down: many servers and firewalls block ping. Treat "no reply" as a clue, not an answer, and test the actual service port too.</p>
+<h3 id="netstat-whats-listening-and-connected">netstat: what's listening and connected</h3>
+<div class="language-bat highlight"><pre><span></span><code>netstat -ano
+netstat -ano <span class="p">|</span> findstr <span class="s2">":443"</span>
+netstat -ano <span class="p">|</span> findstr <span class="s2">"LISTENING"</span>
+tasklist /fi <span class="s2">"PID eq 4321"</span>
+</code></pre></div>
+<p><code>-a</code> shows all connections and listening ports, <code>-n</code> shows numbers instead of names (much faster), <code>-o</code> adds the process ID (PID). Match the PID to a program with <code>tasklist</code>. On a web server, port 443 owned by PID 4 means the request goes through Windows' HTTP.sys, which IIS uses.</p>
+<h3 id="checking-a-website-curlexe">Checking a website: curl.exe</h3>
+<p>Windows 10, 11 and Server 2019 and later include <code>curl.exe</code>:</p>
+<div class="language-bat highlight"><pre><span></span><code>curl.exe -I https://lab-web01.lab.local/
+curl.exe -s -o nul -w <span class="s2">"%{http_code}\n"</span> https://lab-web01.lab.local/health
+curl.exe -v https://lab-web01.lab.local/ <span class="mi">2</span><span class="p">&gt;&amp;</span><span class="mi">1</span> <span class="p">|</span> findstr /i <span class="s2">"subject expire"</span>
+</code></pre></div>
+<p><code>-I</code> fetches only the headers. The second line prints just the HTTP status code. <code>-v</code> shows the TLS handshake, including the certificate's subject and expiry date.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Don't add <code>-k</code> (ignore certificate errors) to make a check pass: that hides exactly the problem you're looking for, an expired or wrong certificate. In a batch file, <code>%</code> must be doubled (<code>%%{http_code}</code>), because cmd reads <code>%</code> as the start of a variable.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To test whether a port answers at all, PowerShell's <code>Test-NetConnection LAB-SQL01 -Port 1433</code> is the easiest. From cmd alone, <code>curl.exe -v telnet://10.10.20.31:1433</code> connects and reports success or a refusal; press Ctrl+C to stop it.</p>
+</div>
+<h3 id="arp-and-route">arp and route</h3>
+<p><code>arp -a</code> shows which MAC address this machine has for each local IP address; two IPs with the same MAC can point to an address conflict. <code>route print</code> shows the routing table, including the default gateway (the <code>0.0.0.0</code> line).</p>
+<h2 id="try-it">Try it</h2>
+<p>All read-only. Use your lab machine's own names if the LAB names don't exist on your network.</p>
+<div class="language-bat highlight"><pre><span></span><code>ipconfig /all <span class="p">|</span> findstr /i <span class="s2">"IPv4 Gateway DNS"</span>
+nslookup localhost
+ping -n 2 127.0.0.1
+netstat -ano <span class="p">|</span> findstr LISTENING
+route print -4 <span class="p">|</span> more
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>A quick check of one server, saved to a file for the ticket. Each step prints a header so the file reads in order. Doubled <code>%%</code> keeps curl's format string intact inside a batch file; typed at the prompt, use single <code>%</code>.</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="p">@</span><span class="k">echo</span> off
+<span class="c1">rem check-server.bat LAB-WEB01  -  a bottom-up network check, saved to a file</span>
+<span class="k">set</span> <span class="nv">SERVER</span><span class="p">=</span><span class="nv">%1</span>
+<span class="k">set</span> <span class="nv">OUT</span><span class="p">=</span>C:\Lab\Reports\check-<span class="nv">%SERVER%</span>.txt
+<span class="k">echo</span> Network check of <span class="nv">%SERVER%</span> on <span class="nv">%DATE%</span> <span class="nv">%TIME%</span> <span class="p">&gt;</span> <span class="nv">%OUT%</span>
+<span class="k">echo</span> --- Name resolution <span class="p">&gt;&gt;</span> <span class="nv">%OUT%</span>
+nslookup <span class="nv">%SERVER%</span> <span class="p">&gt;&gt;</span> <span class="nv">%OUT%</span> <span class="mi">2</span><span class="p">&gt;&amp;</span><span class="mi">1</span>
+<span class="k">echo</span> --- Ping <span class="p">&gt;&gt;</span> <span class="nv">%OUT%</span>
+ping -n 2 -w 1000 <span class="nv">%SERVER%</span> <span class="p">&gt;&gt;</span> <span class="nv">%OUT%</span> <span class="mi">2</span><span class="p">&gt;&amp;</span><span class="mi">1</span>
+<span class="k">echo</span> --- HTTPS status <span class="p">&gt;&gt;</span> <span class="nv">%OUT%</span>
+curl.exe -s -o nul -w <span class="s2">"</span><span class="se">%%</span><span class="s2">{http_code}\n"</span> https://<span class="nv">%SERVER%</span>/ <span class="p">&gt;&gt;</span> <span class="nv">%OUT%</span> <span class="mi">2</span><span class="p">&gt;&amp;</span><span class="mi">1</span>
+<span class="k">type</span> <span class="nv">%OUT%</span>
+</code></pre></div>
+<p>Day 8 covers <code>%1</code>, <code>set</code> and batch files properly.</p>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Record your lab machine's IPv4 address, gateway and DNS servers with one <code>ipconfig</code> command and <code>findstr</code>.</li>
+<li>Look up a lab server name with <code>nslookup</code>, then ask a different DNS server. Do they agree?</li>
+<li>Add a wrong entry for a lab name to the hosts file (lab only, as administrator), and compare <code>ping</code> with <code>nslookup</code>. Which one used the hosts file? Remove the entry afterwards and run <code>ipconfig /flushdns</code>.</li>
+<li>Find what's listening on port 443 or 80 on a lab web server, and name the program from its PID.</li>
+<li>Check a lab site's HTTPS status code with <code>curl.exe</code>, and its certificate's expiry date with <code>-v</code>.</li>
+<li>Write the ticket note: each command, what it showed, and what you concluded.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>A server doesn't answer ping. Is it down?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Not necessarily. Ping (ICMP) is often blocked by firewalls. Test the service port too, for example with <code>curl.exe</code> or <code>Test-NetConnection</code>.</p>
+</details>
+</li>
+<li>
+<p>Which command shows the process ID behind a listening port?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>netstat -ano</code>, then <code>tasklist /fi "PID eq &lt;number&gt;"</code> to name the program.</p>
+</details>
+</li>
+<li>
+<p><code>nslookup</code> gives the right address but the browser goes to the wrong server. What do you check?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The hosts file and the DNS cache (<code>ipconfig /displaydns</code>), because <code>nslookup</code> ignores both while Windows programs use them. <code>ipconfig /flushdns</code> clears the cache.</p>
+</details>
+</li>
+<li>
+<p>Why should you avoid <code>curl.exe -k</code> in a health check?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It ignores certificate errors, so an expired or wrong certificate would pass the check unnoticed.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/cmd/day-05-check-server.bat" download>Download this lesson&rsquo;s example script (day-05-check-server.bat)</a></p>
+<div class="lesson-done" data-progress="cmd/day-05" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-04.html"><small>&larr; Previous</small>Day 4: Reading and searching text</a><a class="next" href="./#tour-6"><small>Coming next &rarr;</small>Day 6 is planned: see what&rsquo;s coming</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

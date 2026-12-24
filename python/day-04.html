@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4: Lists and loops · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 4: Lists and loops">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Python course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="python/day-01"><span class="day">1</span>Why Python, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="python/day-02"><span class="day">2</span>Values, variables and printing</a></li><li><a href="day-03.html" data-progress="python/day-03"><span class="day">3</span>Working with text</a></li><li><a href="day-04.html" data-progress="python/day-04" class="current" aria-current="page"><span class="day">4</span>Lists and loops</a></li><li><a href="day-05.html" data-progress="python/day-05"><span class="day">5</span>Decisions</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-6" data-tour-at="6"><span class="day">6</span>Dictionaries and sets</a></li><li><a href="./#tour-7" data-tour-at="7"><span class="day">7</span>Functions</a></li><li><a href="./#tour-8" data-tour-at="8"><span class="day">8</span>Reading and writing files</a></li><li><a href="./#tour-9" data-tour-at="9"><span class="day">9</span>Folders and file housekeeping</a></li><li><a href="./#tour-10" data-tour-at="10"><span class="day">10</span>Errors and exceptions</a></li><li><a href="./#tour-11" data-tour-at="11"><span class="day">11</span>CSV and JSON</a></li><li><a href="./#tour-12" data-tour-at="12"><span class="day">12</span>Scripts with arguments</a></li><li><a href="./#tour-13" data-tour-at="13"><span class="day">13</span>Running other programs</a></li><li><a href="./#tour-14" data-tour-at="14"><span class="day">14</span>Logs and regular expressions</a></li><li><a href="./#tour-15" data-tour-at="15"><span class="day">15</span>Packages, pip and virtual environments</a></li><li><a href="./#tour-16" data-tour-at="16"><span class="day">16</span>Talking to web services</a></li><li><a href="./#tour-17" data-tour-at="17"><span class="day">17</span>Python and Windows</a></li><li><a href="./#tour-18" data-tour-at="18"><span class="day">18</span>Dates, times and scheduling</a></li><li><a href="./#tour-19" data-tour-at="19"><span class="day">19</span>Readable, tested code</a></li><li><a href="./#tour-20" data-tour-at="20"><span class="day">20</span>Capstone: certificate expiry report</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Python</a> &rsaquo; Day 4</div>
+<h1 id="day-4-lists-and-loops">Day 4: Lists and loops</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> keep many values in a list, loop over them with <code>for</code>, sort and count them, and read a list of servers from a file.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="lists">Lists</h3>
+<p>A <strong>list</strong> holds values in order, in square brackets:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">servers</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"LAB-WEB01"</span><span class="p">,</span> <span class="s2">"LAB-WEB02"</span><span class="p">,</span> <span class="s2">"LAB-SQL01"</span><span class="p">]</span>
+<span class="n">servers</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>          <span class="c1"># "LAB-WEB01": counting starts at 0, as with strings</span>
+<span class="n">servers</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>         <span class="c1"># "LAB-SQL01"</span>
+<span class="n">servers</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>         <span class="c1"># ["LAB-WEB02", "LAB-SQL01"]</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">servers</span><span class="p">)</span>        <span class="c1"># 3</span>
+<span class="s2">"LAB-SQL01"</span> <span class="ow">in</span> <span class="n">servers</span>   <span class="c1"># True</span>
+</code></pre></div>
+<p>Unlike strings, lists <strong>can</strong> be changed in place:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">servers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"LAB-FS01"</span><span class="p">)</span>        <span class="c1"># add to the end</span>
+<span class="n">servers</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"LAB-DC01"</span><span class="p">)</span>     <span class="c1"># add at a position</span>
+<span class="n">servers</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">"LAB-WEB02"</span><span class="p">)</span>       <span class="c1"># remove the first match (error if missing)</span>
+<span class="n">last</span> <span class="o">=</span> <span class="n">servers</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>              <span class="c1"># remove and return the last item</span>
+<span class="n">servers</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"LAB-DC02"</span>           <span class="c1"># replace an item</span>
+</code></pre></div>
+<p>A list can hold any mix of types, including other lists, but in practice keep one kind of thing per list.</p>
+<h3 id="for-loops">for loops</h3>
+<p><code>for</code> runs the indented block once per item:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="n">servers</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Checking </span><span class="si">{</span><span class="n">server</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Done"</span><span class="p">)</span>   <span class="c1"># not indented: runs once, after the loop</span>
+</code></pre></div>
+<p>The line ends with <code>:</code> and the block is indented 4 spaces. The loop variable (<code>server</code>) takes each value in turn.</p>
+<h3 id="range-loops-over-numbers">range(): loops over numbers</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>          <span class="c1"># 0, 1, 2</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>       <span class="c1"># 1 to 5</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">):</span>  <span class="c1"># 10, 8, 6, 4, 2</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</code></pre></div>
+<p><code>range(stop)</code> counts from 0 up to but not including <code>stop</code>, like slices.</p>
+<h3 id="enumerate-position-and-value-together">enumerate(): position and value together</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">for</span> <span class="n">number</span><span class="p">,</span> <span class="n">server</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">servers</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">. </span><span class="si">{</span><span class="n">server</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="sorting">Sorting</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"lab-web02"</span><span class="p">,</span> <span class="s2">"LAB-SQL01"</span><span class="p">,</span> <span class="s2">"lab-web01"</span><span class="p">]</span>
+<span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>                     <span class="c1"># a new sorted list; uppercase sorts before lowercase</span>
+<span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="nb">str</span><span class="o">.</span><span class="n">lower</span><span class="p">)</span>      <span class="c1"># sort ignoring case</span>
+<span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">names</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>                      <span class="c1"># sort this list in place, returns None</span>
+</code></pre></div>
+<p><code>sorted()</code> gives you a new list and leaves the original alone; <code>.sort()</code> changes the list and returns nothing. A classic mistake is <code>names = names.sort()</code>, which leaves you with <code>None</code>.</p>
+<h3 id="building-a-list-in-a-loop-and-list-comprehensions">Building a list in a loop, and list comprehensions</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="n">upper_names</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+    <span class="n">upper_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+
+<span class="n">upper_names</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span>                       <span class="c1"># the same, in one line</span>
+<span class="n">web_only</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">upper_names</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"LAB-WEB"</span><span class="p">)]</span>
+</code></pre></div>
+<p>The one-line form is a <strong>list comprehension</strong>. Use it for short, simple transformations; use a normal loop when there's more going on.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>@("a","b")</code> becomes <code>["a", "b"]</code>, <code>foreach ($s in $servers) { }</code> becomes <code>for s in servers:</code> with an indented block, and <code>$servers.Count</code> becomes <code>len(servers)</code>. There's no pipeline: a comprehension is the closest thing to <code>ForEach-Object</code> and <code>Where-Object</code> in one step.</p>
+</div>
+<h3 id="reading-a-list-from-a-file">Reading a list from a file</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">r</span><span class="s2">"C:\Lab\servers.txt"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+</code></pre></div>
+<p><code>splitlines()</code> splits the text into lines and drops the newline characters. Day 8 covers files properly; for now, <code>with open(...)</code> opens the file and closes it again when the block ends.</p>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To skip blank lines and comments: a loop with <code>if</code> and <code>continue</code> (Day 5), or a comprehension: <code>[l.strip() for l in lines if l.strip() and not l.strip().startswith("#")]</code>. The loop is easier to read and extend; the comprehension is shorter. Both are fine.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A server list drives everything that follows: pings, scans, changes. Check it before you act on it (no blanks, no typos, no duplicates), and print the final list so a person can see exactly what the script will touch.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">servers</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"lab-web02"</span><span class="p">,</span> <span class="s2">"LAB-SQL01"</span><span class="p">,</span> <span class="s2">"lab-web01"</span><span class="p">,</span> <span class="s2">"lab-web01"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">clean</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">s</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">servers</span><span class="p">})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">clean</span>
+<span class="go">['LAB-SQL01', 'LAB-WEB01', 'LAB-WEB02']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">clean</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">1 LAB-SQL01</span>
+<span class="go">2 LAB-WEB01</span>
+<span class="go">3 LAB-WEB02</span>
+</code></pre></div>
+<p>The <code>{...}</code> with curly braces made a <strong>set</strong>, which keeps one of each (Day 6), so the duplicate disappeared. In the REPL, a <code>...</code> prompt means it's waiting for the rest of the block; press Enter on an empty line to finish.</p>
+<h2 id="example">Example</h2>
+<p>Save as <code>serverlist.py</code>, and make <code>C:\Lab\servers.txt</code> with a few names, a blank line, a comment and a duplicate.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># serverlist.py - read servers.txt, clean it up, and print a numbered list.</span>
+<span class="n">path</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\Lab\servers.txt"</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+
+<span class="n">servers</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">""</span> <span class="ow">or</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">):</span>   <span class="c1"># skip blank lines and comments</span>
+        <span class="k">continue</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">servers</span><span class="p">:</span>                  <span class="c1"># keep the first of any duplicates</span>
+        <span class="n">servers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+<span class="n">servers</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">servers</span><span class="p">)</span><span class="si">}</span><span class="s2"> servers from </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">number</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">servers</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">number</span><span class="si">:</span><span class="s2">&gt;3</span><span class="si">}</span><span class="s2">. </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Run <code>serverlist.py</code> against your <code>servers.txt</code>. Does it skip the blank line, the comment and the duplicate?</li>
+<li>Add a name with spaces around it and one in lower case. Does the script still handle them?</li>
+<li>Print only the web servers, using a list comprehension.</li>
+<li>Print the list in reverse order without changing <code>servers</code>.</li>
+<li>Make the script print a warning line for any name that doesn't start with <code>LAB-</code>.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between <code>sorted(servers)</code> and <code>servers.sort()</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>sorted()</code> returns a new sorted list and leaves <code>servers</code> alone. <code>.sort()</code> sorts <code>servers</code> in place and returns <code>None</code>.</p>
+</details>
+</li>
+<li>
+<p>What numbers does <code>range(1, 4)</code> give?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>1, 2 and 3. The stop value isn't included.</p>
+</details>
+</li>
+<li>
+<p>How does Python know which lines are inside a <code>for</code> loop?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>They're indented under the line that ends with <code>:</code>. The first line back at the original indentation is after the loop.</p>
+</details>
+</li>
+<li>
+<p>Write a comprehension that gives the lengths of every name in <code>servers</code>.</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>[len(name) for name in servers]</code>.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/python/day-04-serverlist.py" download>Download this lesson&rsquo;s example script (day-04-serverlist.py)</a></p>
+<div class="lesson-done" data-progress="python/day-04" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-03.html"><small>&larr; Previous</small>Day 3: Working with text</a><a class="next" href="day-05.html"><small>Next &rarr;</small>Day 5: Decisions</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

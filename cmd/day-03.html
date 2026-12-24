@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3: Files and folders · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 3: Files and folders">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>CMD course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="cmd/day-01"><span class="day">1</span>Command Prompt, and why you&#x27;ll still meet it</a></li><li><a href="day-02.html" data-progress="cmd/day-02"><span class="day">2</span>Finding your way around</a></li><li><a href="day-03.html" data-progress="cmd/day-03" class="current" aria-current="page"><span class="day">3</span>Files and folders</a></li><li><a href="day-04.html" data-progress="cmd/day-04"><span class="day">4</span>Reading and searching text</a></li><li><a href="day-05.html" data-progress="cmd/day-05"><span class="day">5</span>Network troubleshooting</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-6" data-tour-at="6"><span class="day">6</span>System info, processes and services</a></li><li><a href="./#tour-7" data-tour-at="7"><span class="day">7</span>Users, shares and permissions</a></li><li><a href="./#tour-8" data-tour-at="8"><span class="day">8</span>Batch files, part 1</a></li><li><a href="./#tour-9" data-tour-at="9"><span class="day">9</span>Batch files, part 2</a></li><li><a href="./#tour-10" data-tour-at="10"><span class="day">10</span>From Command Prompt to PowerShell</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">CMD</a> &rsaquo; Day 3</div>
+<h1 id="day-3-files-and-folders">Day 3: Files and folders</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> create, copy, move, rename and delete files and folders safely, and use <code>robocopy</code> for real copy jobs, previewing first and reading its log and exit code.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="the-everyday-commands">The everyday commands</h3>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">mkdir</span> C:\Lab\Backup\Configs
+<span class="k">copy</span> C:\Lab\Source\web.config C:\Lab\Backup\Configs\
+<span class="k">copy</span> C:\Lab\Source\*.config C:\Lab\Backup\Configs\
+<span class="k">move</span> C:\Lab\Reports\old-report.csv C:\Lab\Archive\
+<span class="k">ren</span> C:\Lab\Archive\old-report.csv report-2026-11.csv
+<span class="k">del</span> C:\Lab\Temp\*.tmp
+<span class="k">rd</span> /s C:\Lab\Temp\Old
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mkdir</code> (or <code>md</code>)</td>
+<td>Makes a folder, and any missing parent folders</td>
+<td>Nothing much</td>
+</tr>
+<tr>
+<td><code>copy</code></td>
+<td>Copies files (not folders)</td>
+<td>Asks before overwriting when you type it, but not inside a batch file; <code>/y</code> stops asking</td>
+</tr>
+<tr>
+<td><code>move</code></td>
+<td>Moves files or renames a folder</td>
+<td>Also asks before overwriting</td>
+</tr>
+<tr>
+<td><code>ren</code></td>
+<td>Renames in place; the new name has no path</td>
+<td><code>ren a.txt C:\b.txt</code> fails</td>
+</tr>
+<tr>
+<td><code>del</code></td>
+<td>Deletes files</td>
+<td>No Recycle Bin. Gone is gone</td>
+</tr>
+<tr>
+<td><code>rd</code> (or <code>rmdir</code>)</td>
+<td>Removes a folder; <code>/s</code> removes everything in it</td>
+<td><code>/s /q</code> deletes a whole tree without asking</td>
+</tr>
+<tr>
+<td><code>attrib</code></td>
+<td>Shows or changes read-only, hidden and system flags</td>
+<td><code>attrib -r file</code> clears read-only</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p><code>del</code> and <code>rd /s</code> don't use the Recycle Bin. Run the same path with <code>dir</code> first, read what it lists, and only then delete. Never combine <code>rd /s /q</code> with a variable or a path you haven't checked: one empty variable can turn <code>rd /s /q %FOLDER%\Old</code> into <code>rd /s /q \Old</code>.</p>
+</div>
+<h3 id="why-copy-isnt-enough-robocopy">Why copy isn't enough: robocopy</h3>
+<p><code>copy</code> and the older <code>xcopy</code> are fine for a few files. For real jobs, a folder tree, a backup, moving data between servers, use <strong>robocopy</strong> ("robust file copy"). It's been part of Windows for a long time, and it:</p>
+<ul>
+<li>copies whole trees, only the files that changed, and keeps going after errors;</li>
+<li>retries files that are in use, and can write a log of everything it did;</li>
+<li>can copy NTFS permissions, owners and timestamps;</li>
+<li>tells you with an <strong>exit code</strong> what happened.</li>
+</ul>
+<p>The shape is always source, destination, then which files (optional) and switches:</p>
+<div class="language-bat highlight"><pre><span></span><code>robocopy C:\Lab\Source C:\Lab\Backup\Source /E
+robocopy C:\Lab\Source \\LAB-FS01\Backup\Source *.config /E /R:2 /W:5 /LOG:C:\Lab\Logs\robocopy.log
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/E</code></td>
+<td>Include subfolders, even empty ones</td>
+</tr>
+<tr>
+<td><code>/MIR</code></td>
+<td>Mirror: like <code>/E</code>, <strong>and delete</strong> files in the destination that aren't in the source</td>
+</tr>
+<tr>
+<td><code>/L</code></td>
+<td>List only: show what would happen, change nothing</td>
+</tr>
+<tr>
+<td><code>/R:n /W:n</code></td>
+<td>Retry n times, waiting n seconds (the defaults are a million retries, 30 seconds apart)</td>
+</tr>
+<tr>
+<td><code>/LOG:file</code>, <code>/LOG+:file</code></td>
+<td>Write a log (replace or append)</td>
+</tr>
+<tr>
+<td><code>/TEE</code></td>
+<td>Show on screen as well as in the log</td>
+</tr>
+<tr>
+<td><code>/COPY:DAT</code>, <code>/COPYALL</code></td>
+<td>What to copy: data, attributes, timestamps; or everything including permissions and owner</td>
+</tr>
+<tr>
+<td><code>/XF</code>, <code>/XD</code></td>
+<td>Leave out files or folders by name or wildcard</td>
+</tr>
+<tr>
+<td><code>/NP</code></td>
+<td>No percentage progress (keeps logs readable)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p><code>/MIR</code> deletes. If you swap the source and destination by mistake, it mirrors an empty folder over your data. Always run a mirror with <code>/L</code> first, read the "Extras" it would delete, then run it for real.</p>
+</div>
+<h3 id="reading-robocopys-exit-code">Reading robocopy's exit code</h3>
+<p>Most programs use 0 for success. Robocopy uses a set of flags, so anything <strong>below 8</strong> means it worked:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Nothing to copy: everything was already the same</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Files were copied</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Extra files are in the destination (nothing failed)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Copied, and extras exist (1 + 2)</td>
+</tr>
+<tr>
+<td>8 or more</td>
+<td>Some files or folders couldn't be copied: read the log</td>
+</tr>
+</tbody>
+</table>
+<p>Right after robocopy runs, <code>echo %ERRORLEVEL%</code> shows the code. Batch files and scheduled tasks need to know this, or they report every successful copy as a failure (Day 8).</p>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p><code>xcopy C:\Lab\Source C:\Lab\Backup\Source /E /I</code> also copies a tree, and you'll see it in old batch files. It doesn't retry, log, mirror or copy permissions, so new jobs should use robocopy.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>Copy-Item -Recurse</code> is PowerShell's copy; robocopy is still the usual choice for large or remote copies, even in PowerShell scripts, because of its retries, logs and restartable mode (<code>/Z</code>).</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>These work in a scratch folder and only touch files they create. <code>/L</code> means the robocopy line changes nothing.</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">mkdir</span> <span class="nv">%TEMP%</span>\cmdlab\src\sub
+<span class="k">echo</span> one <span class="p">&gt;</span> <span class="nv">%TEMP%</span>\cmdlab\src\a.txt
+<span class="k">echo</span> two <span class="p">&gt;</span> <span class="nv">%TEMP%</span>\cmdlab\src\sub\b.txt
+robocopy <span class="nv">%TEMP%</span>\cmdlab\src <span class="nv">%TEMP%</span>\cmdlab\dst /E /L
+robocopy <span class="nv">%TEMP%</span>\cmdlab\src <span class="nv">%TEMP%</span>\cmdlab\dst /E
+<span class="k">echo</span> <span class="nv">%ERRORLEVEL%</span>
+robocopy <span class="nv">%TEMP%</span>\cmdlab\src <span class="nv">%TEMP%</span>\cmdlab\dst /E
+<span class="k">echo</span> <span class="nv">%ERRORLEVEL%</span>
+</code></pre></div>
+<p>The first real run copies two files and returns 1. The second finds nothing new and returns 0.</p>
+<h2 id="example">Example</h2>
+<p>A backup of a configuration folder to a file share, with a dated log and a clear result. The <code>%DATE%</code> format depends on the machine's regional settings, so this builds a sortable date from the parts (Day 8 explains <code>%VAR:~start,length%</code>; this version assumes the US format <code>Thu 12/24/2026</code>).</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="c1">rem Back up C:\Lab\Source to the lab file share, with a log per day.</span>
+<span class="c1">rem Builds yyyy-mm-dd from %DATE% (US format: Thu 12/24/2026).</span>
+<span class="k">set</span> <span class="nv">STAMP</span><span class="p">=</span><span class="nv">%DATE:~10,4%</span>-<span class="nv">%DATE:~4,2%</span>-<span class="nv">%DATE:~7,2%</span>
+robocopy C:\Lab\Source \\LAB-FS01\Backup\Source /E /R:2 /W:5 /NP /LOG:C:\Lab\Logs\backup-<span class="nv">%STAMP%</span>.log
+<span class="k">if</span> <span class="nv">%ERRORLEVEL%</span> <span class="ow">GEQ</span> 8 <span class="p">(</span><span class="k">echo</span> Backup FAILED, see C:\Lab\Logs\backup-<span class="nv">%STAMP%</span>.log<span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="k">echo</span> Backup OK<span class="p">)</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<p>Use a lab machine and lab folders only.</p>
+<ol>
+<li>Make <code>C:\Lab\Practice</code> with two subfolders and a few small text files (<code>echo text &gt; file.txt</code> makes one).</li>
+<li>Copy one file with <code>copy</code>, rename the copy with <code>ren</code>, and move it to the other subfolder.</li>
+<li>Back up <code>C:\Lab\Practice</code> to <code>C:\Lab\PracticeBackup</code> with robocopy, writing a log. Check the exit code.</li>
+<li>Delete one file from <code>C:\Lab\Practice</code>. Now preview a mirror with <code>/MIR /L</code>. What does the log say it would delete, and where?</li>
+<li>Run the mirror for real and confirm the backup matches the source. Then explain in one sentence why <code>/L</code> came first.</li>
+<li>Clean up with <code>rd /s C:\Lab\PracticeBackup</code>, after checking the path with <code>dir</code>.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between <code>/E</code> and <code>/MIR</code> in robocopy?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Both copy subfolders. <code>/MIR</code> also deletes files and folders in the destination that aren't in the source.</p>
+</details>
+</li>
+<li>
+<p>Robocopy returned 3. Did it work?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Yes. Anything below 8 is success; 3 means files were copied and extra files exist in the destination.</p>
+</details>
+</li>
+<li>
+<p>Why should <code>/R</code> and <code>/W</code> almost always be set?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The defaults retry a locked file a million times, 30 seconds apart, so one file in use can stall a job for days.</p>
+</details>
+</li>
+<li>
+<p>Where does a file go when you <code>del</code> it in Command Prompt?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Nowhere: it's deleted, not moved to the Recycle Bin. That's why you check with <code>dir</code> first.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/cmd/day-03-backup-config.bat" download>Download this lesson&rsquo;s example script (day-03-backup-config.bat)</a></p>
+<div class="lesson-done" data-progress="cmd/day-03" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-02.html"><small>&larr; Previous</small>Day 2: Finding your way around</a><a class="next" href="day-04.html"><small>Next &rarr;</small>Day 4: Reading and searching text</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

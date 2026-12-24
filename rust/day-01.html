@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1: Why Rust, and setting it up on Windows · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 1: Why Rust, and setting it up on Windows">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Rust course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="rust/day-01" class="current" aria-current="page"><span class="day">1</span>Why Rust, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="rust/day-02"><span class="day">2</span>Cargo and your first program</a></li><li><a href="day-03.html" data-progress="rust/day-03"><span class="day">3</span>Variables and types</a></li><li><a href="day-04.html" data-progress="rust/day-04"><span class="day">4</span>Control flow</a></li><li><a href="day-05.html" data-progress="rust/day-05"><span class="day">5</span>Functions</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-6" data-tour-at="6"><span class="day">6</span>Ownership</a></li><li><a href="./#tour-7" data-tour-at="7"><span class="day">7</span>Borrowing</a></li><li><a href="./#tour-8" data-tour-at="8"><span class="day">8</span>Structs and methods</a></li><li><a href="./#tour-9" data-tour-at="9"><span class="day">9</span>Enums and match</a></li><li><a href="./#tour-10" data-tour-at="10"><span class="day">10</span>Error handling</a></li><li><a href="./#tour-11" data-tour-at="11"><span class="day">11</span>Collections</a></li><li><a href="./#tour-12" data-tour-at="12"><span class="day">12</span>Iterators and closures</a></li><li><a href="./#tour-13" data-tour-at="13"><span class="day">13</span>Files and paths</a></li><li><a href="./#tour-14" data-tour-at="14"><span class="day">14</span>Command-line arguments</a></li><li><a href="./#tour-15" data-tour-at="15"><span class="day">15</span>Crates and dependencies</a></li><li><a href="./#tour-16" data-tour-at="16"><span class="day">16</span>Modules and project structure</a></li><li><a href="./#tour-17" data-tour-at="17"><span class="day">17</span>Traits and generics</a></li><li><a href="./#tour-18" data-tour-at="18"><span class="day">18</span>Testing</a></li><li><a href="./#tour-19" data-tour-at="19"><span class="day">19</span>Processes and the network</a></li><li><a href="./#tour-20" data-tour-at="20"><span class="day">20</span>Capstone: a log summary tool</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Rust</a> &rsaquo; Day 1</div>
+<h1 id="day-1-why-rust-and-setting-it-up-on-windows">Day 1: Why Rust, and setting it up on Windows</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> understand what Rust is good for and what it asks of you, install it on a lab machine with everything it needs, and compile and run a first program.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab (most of it waiting for installers).</p>
+<h2 id="read">Read</h2>
+<h3 id="what-rust-is">What Rust is</h3>
+<p><strong>Rust</strong> is a compiled programming language. You write source code, the <strong>compiler</strong> checks it and turns it into a program, an <code>.exe</code> on Windows, and that program runs on its own: no Rust, Python or .NET needed on the machine that runs it.</p>
+<p>What makes Rust different from the scripting languages on this site:</p>
+<ul>
+<li><strong>Fast:</strong> Rust programs run about as fast as C and C++, much faster than PowerShell or Python for heavy work like reading big log files.</li>
+<li><strong>Safe:</strong> the compiler refuses to build code with whole families of bugs, like using memory after it's been freed or two threads changing the same data at once. Microsoft, Google and others write new Windows and Android components in Rust for this reason.</li>
+<li><strong>One file to ship:</strong> a release build is usually a single <code>.exe</code> you can copy to a server.</li>
+</ul>
+<p>And the honest cost: Rust asks more of you up front. The compiler is strict, some ideas (ownership and borrowing, Days 6 and 7) are new even to experienced programmers, and a quick one-off job is still faster to write in PowerShell. Rust shines for tools you'll run often, on many machines, or on lots of data.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p>A PowerShell script is read and run line by line every time. A Rust program is checked and compiled once, then the <code>.exe</code> runs. Most mistakes that would only show up halfway through a script run are caught before a Rust program runs at all.</p>
+</div>
+<h3 id="what-gets-installed">What gets installed</h3>
+<ul>
+<li><strong>rustup:</strong> installs and updates Rust itself, and switches between versions.</li>
+<li><strong>rustc:</strong> the compiler. You'll rarely call it directly.</li>
+<li><strong>cargo:</strong> Rust's build tool and package manager. You'll use it for almost everything: creating projects, building, running, testing and adding libraries (called <strong>crates</strong>).</li>
+<li><strong>A linker:</strong> on Windows, Rust's usual setup uses Microsoft's linker and Windows libraries from the <strong>Visual Studio Build Tools</strong> (the "Desktop development with C++" workload).</li>
+</ul>
+<h3 id="installing-on-a-lab-machine">Installing on a lab machine</h3>
+<ol>
+<li>Get the installer from <strong>rustup.rs</strong> (the official site) or your organization's approved software source, never a mirror you found by search.</li>
+<li>Run <code>rustup-init.exe</code>. If the Visual Studio Build Tools aren't installed, it offers to install them for you; accept, or install them yourself first.</li>
+<li>Accept the default installation. It puts the tools in <code>%USERPROFILE%\.cargo\bin</code> and adds that folder to your PATH.</li>
+<li>Open a <strong>new</strong> terminal (so the PATH change takes effect) and check:</li>
+</ol>
+<div class="language-bat highlight"><pre><span></span><code>rustc --version
+cargo --version
+rustup --version
+rustup show
+</code></pre></div>
+<p><code>rustup show</code> lists the installed toolchain, such as <code>stable-x86_64-pc-windows-msvc</code>: stable Rust, 64-bit Windows, using Microsoft's tools.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Install on a lab machine first, and ask before installing compilers on servers: many organizations don't allow build tools on production machines. You don't need them there anyway: build on your workstation or a build server and copy only the finished <code>.exe</code>. The Visual Studio Build Tools also have their own license terms; check what your organization allows.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Rust can also use the GNU toolchain on Windows (<code>x86_64-pc-windows-gnu</code>) instead of Microsoft's, which avoids the Visual Studio Build Tools. The MSVC toolchain is the default and the one most Windows guides assume, so this course uses it.</p>
+</div>
+<h3 id="keeping-rust-up-to-date">Keeping Rust up to date</h3>
+<p>A new stable Rust comes out every six weeks. <code>rustup update</code> brings you up to date; old code keeps compiling, because Rust takes backward compatibility seriously.</p>
+<h3 id="an-editor">An editor</h3>
+<p><strong>Visual Studio Code</strong> with the <strong>rust-analyzer</strong> extension gives completion, inline type hints and the compiler's errors as you type. Install both from approved sources.</p>
+<h2 id="try-it">Try it</h2>
+<p>After installing, in a new terminal:</p>
+<div class="language-bat highlight"><pre><span></span><code>rustc --version
+cargo --version
+rustup show
+rustup doc --book
+</code></pre></div>
+<p>The last one opens <strong>The Rust Programming Language</strong> (often just "the book"), the official guide, from your own disk. It works offline, and it's the best companion to this course.</p>
+<h2 id="example">Example</h2>
+<p>The smallest real program: print a greeting and the computer's name. Save it as <code>C:\Lab\Rust\hello.rs</code>.</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="c1">// hello.rs - the first Rust program.</span>
+<span class="c1">// Every Rust program starts at a function called main.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// println! prints a line. The ! means it's a macro, which Day 2 explains.</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Hello from Rust"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// Read the COMPUTERNAME environment variable. On a machine without it,</span>
+<span class="w">    </span><span class="c1">// fall back to a placeholder instead of crashing.</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">env</span><span class="p">::</span><span class="n">var</span><span class="p">(</span><span class="s">"COMPUTERNAME"</span><span class="p">).</span><span class="n">unwrap_or</span><span class="p">(</span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"unknown"</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"This is {name}"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Compile and run it directly with the compiler:</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">cd</span> C:\Lab\Rust
+rustc hello.rs
+hello.exe
+</code></pre></div>
+<p><code>rustc</code> makes <code>hello.exe</code> (and a <code>hello.pdb</code> debugging file) in the same folder. Copy <code>hello.exe</code> to another 64-bit Windows machine and it runs there too, with no Rust installed. From Day 2 on you'll use <code>cargo</code> instead of calling <code>rustc</code> yourself.</p>
+<h2 id="lab">Lab</h2>
+<p>Use a lab machine, never production.</p>
+<ol>
+<li>Install Rust with rustup, including the Visual Studio Build Tools if it asks.</li>
+<li>Open a new terminal and check the versions of <code>rustc</code>, <code>cargo</code> and <code>rustup</code>. Which toolchain does <code>rustup show</code> report?</li>
+<li>Save <code>hello.rs</code>, compile it with <code>rustc</code>, and run it. How big is the <code>.exe</code>?</li>
+<li>Break the program on purpose: delete the <code>;</code> after the first <code>println!</code> line and compile again. Read the error: where does it point, and does it suggest a fix?</li>
+<li>Open the book with <code>rustup doc --book</code> and find the chapter on installation, to compare with what you just did.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does the machine that runs a compiled Rust <code>.exe</code> need installed?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Nothing Rust-specific. The <code>.exe</code> runs on its own on a compatible version of Windows.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>rustup</code>, <code>rustc</code> and <code>cargo</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>rustup</code> installs and updates Rust; <code>rustc</code> is the compiler; <code>cargo</code> builds, runs, tests and manages projects and their crates.</p>
+</details>
+</li>
+<li>
+<p>Why does Rust on Windows need the Visual Studio Build Tools?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The default MSVC toolchain uses Microsoft's linker and Windows libraries to produce the final <code>.exe</code>.</p>
+</details>
+</li>
+<li>
+<p>Name one good reason to write a tool in Rust instead of PowerShell, and one reason not to.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>For: speed on large amounts of data, a single <code>.exe</code> to ship, or many bugs caught by the compiler. Against: a quick one-off job, or anything that leans on Windows management commands, is faster to write in PowerShell.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/rust/day-01-hello.rs" download>Download this lesson&rsquo;s example script (day-01-hello.rs)</a></p>
+<div class="lesson-done" data-progress="rust/day-01" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="./"><small>&larr; Back</small>Course overview</a><a class="next" href="day-02.html"><small>Next &rarr;</small>Day 2: Cargo and your first program</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

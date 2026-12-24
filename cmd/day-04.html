@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4: Reading and searching text · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 4: Reading and searching text">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>CMD course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="cmd/day-01"><span class="day">1</span>Command Prompt, and why you&#x27;ll still meet it</a></li><li><a href="day-02.html" data-progress="cmd/day-02"><span class="day">2</span>Finding your way around</a></li><li><a href="day-03.html" data-progress="cmd/day-03"><span class="day">3</span>Files and folders</a></li><li><a href="day-04.html" data-progress="cmd/day-04" class="current" aria-current="page"><span class="day">4</span>Reading and searching text</a></li><li><a href="day-05.html" data-progress="cmd/day-05"><span class="day">5</span>Network troubleshooting</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-6" data-tour-at="6"><span class="day">6</span>System info, processes and services</a></li><li><a href="./#tour-7" data-tour-at="7"><span class="day">7</span>Users, shares and permissions</a></li><li><a href="./#tour-8" data-tour-at="8"><span class="day">8</span>Batch files, part 1</a></li><li><a href="./#tour-9" data-tour-at="9"><span class="day">9</span>Batch files, part 2</a></li><li><a href="./#tour-10" data-tour-at="10"><span class="day">10</span>From Command Prompt to PowerShell</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">CMD</a> &rsaquo; Day 4</div>
+<h1 id="day-4-reading-and-searching-text">Day 4: Reading and searching text</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> read text files, search one file or a whole folder of logs for the lines you need, and send output to files and other commands with redirection and pipes.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="reading-a-file">Reading a file</h3>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">type</span> C:\Lab\Logs\app.log
+<span class="k">type</span> C:\Lab\Logs\app.log <span class="p">|</span> more
+more +100 C:\Lab\Logs\app.log
+</code></pre></div>
+<p><code>type</code> prints a whole file. For anything longer than a screen, pipe it to <code>more</code>, or give <code>more</code> the file directly; <code>more +100</code> starts at line 100. Press Space for the next page, Enter for the next line, Q to quit.</p>
+<h3 id="searching-with-find">Searching with find</h3>
+<p><code>find</code> looks for an exact piece of text, in quotes:</p>
+<div class="language-bat highlight"><pre><span></span><code>find <span class="s2">"ERROR"</span> C:\Lab\Logs\app.log
+find /i <span class="s2">"error"</span> C:\Lab\Logs\app.log
+find /c <span class="s2">"ERROR"</span> C:\Lab\Logs\*.log
+find /v <span class="s2">"DEBUG"</span> C:\Lab\Logs\app.log
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/i</code></td>
+<td>Ignore upper and lower case</td>
+</tr>
+<tr>
+<td><code>/c</code></td>
+<td>Count the matching lines instead of showing them</td>
+</tr>
+<tr>
+<td><code>/v</code></td>
+<td>Show the lines that <strong>don't</strong> match</td>
+</tr>
+<tr>
+<td><code>/n</code></td>
+<td>Show line numbers</td>
+</tr>
+</tbody>
+</table>
+<h3 id="searching-with-findstr">Searching with findstr</h3>
+<p><code>findstr</code> is the more powerful one: several words at once, simple regular expressions, and whole folder trees.</p>
+<div class="language-bat highlight"><pre><span></span><code>findstr /i <span class="s2">"error warn"</span> C:\Lab\Logs\app.log
+findstr /i /c:<span class="s2">"access denied"</span> C:\Lab\Logs\*.log
+findstr /s /i /m <span class="s2">"LAB-SQL01"</span> C:\Lab\Source\*.config
+findstr /r <span class="s2">"^2026-12-2[0-4]"</span> C:\Lab\Logs\app.log
+findstr /n /i <span class="s2">"error"</span> C:\Lab\Logs\app.log
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"a b"</code></td>
+<td>Matches lines with <strong>either</strong> <code>a</code> or <code>b</code> (a space means "or")</td>
+</tr>
+<tr>
+<td><code>/c:"a b"</code></td>
+<td>Matches the exact phrase <code>a b</code></td>
+</tr>
+<tr>
+<td><code>/i</code></td>
+<td>Ignore case</td>
+</tr>
+<tr>
+<td><code>/s</code></td>
+<td>Search the current folder and every subfolder</td>
+</tr>
+<tr>
+<td><code>/m</code></td>
+<td>Show only the names of files that match</td>
+</tr>
+<tr>
+<td><code>/n</code></td>
+<td>Show line numbers</td>
+</tr>
+<tr>
+<td><code>/v</code></td>
+<td>Show lines that don't match</td>
+</tr>
+<tr>
+<td><code>/r</code></td>
+<td>Treat the text as a regular expression (<code>^</code> start of line, <code>$</code> end, <code>.</code> any character, <code>[0-9]</code>, <code>*</code>)</td>
+</tr>
+<tr>
+<td><code>/g:file</code></td>
+<td>Read the words to search for from a file</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>findstr</code> is roughly <code>Select-String</code>. Its regular expressions are a much smaller, older set: no <code>+</code>, no <code>?</code>, no <code>\d</code>, no <code>{2}</code>. When the pattern gets complicated, that's a sign to use <code>Select-String</code> instead.</p>
+</div>
+<h3 id="redirection-sending-output-somewhere-else">Redirection: sending output somewhere else</h3>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&gt;</code></td>
+<td>Send output to a file, replacing it</td>
+</tr>
+<tr>
+<td><code>&gt;&gt;</code></td>
+<td>Add output to the end of a file</td>
+</tr>
+<tr>
+<td><code>2&gt;</code></td>
+<td>Send error messages to a file</td>
+</tr>
+<tr>
+<td><code>2&gt;&amp;1</code></td>
+<td>Send errors to the same place as the normal output</td>
+</tr>
+<tr>
+<td><code>&gt; nul</code></td>
+<td>Throw the output away</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>Feed a file in as input</td>
+</tr>
+</tbody>
+</table>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">dir</span> C:\Lab\Logs <span class="p">&gt;</span> C:\Lab\Reports\logs-list.txt
+<span class="k">echo</span> Checked <span class="nv">%DATE%</span> <span class="nv">%TIME%</span> <span class="p">&gt;&gt;</span> C:\Lab\Reports\logs-list.txt
+<span class="k">dir</span> C:\NoSuchFolder <span class="mi">2</span><span class="p">&gt;</span> C:\Lab\Reports\errors.txt
+robocopy C:\Lab\Source C:\Lab\Copy /E <span class="p">&gt;</span> C:\Lab\Reports\copy.txt <span class="mi">2</span><span class="p">&gt;&amp;</span><span class="mi">1</span>
+ping LAB-WEB01 <span class="p">&gt;</span> nul
+</code></pre></div>
+<h3 id="pipes-one-commands-output-into-the-next">Pipes: one command's output into the next</h3>
+<p><code>|</code> sends one command's output into the next command as text:</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">type</span> C:\Lab\Logs\app.log <span class="p">|</span> findstr /i <span class="s2">"error"</span> <span class="p">|</span> find /c /v <span class="s2">""</span>
+ipconfig /all <span class="p">|</span> findstr /i <span class="s2">"IPv4 DNS"</span>
+tasklist <span class="p">|</span> findstr /i <span class="s2">"w3wp"</span>
+<span class="k">dir</span> /b C:\Lab\Logs <span class="p">|</span> sort /r
+</code></pre></div>
+<p><code>find /c /v ""</code> is an old trick: it counts lines that don't match "nothing", which is every line. <code>sort</code> sorts lines, <code>/r</code> reverses.</p>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To count error lines in one file: <code>find /c /i "error" app.log</code> counts them directly; <code>findstr /i "error" app.log | find /c /v ""</code> counts the output of a richer search. Use the first for a simple word and the second when you need <code>findstr</code>'s phrases or patterns.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Logs and config files can hold user names, connection strings and sometimes passwords. When you save search results to attach to a ticket, read them first and remove anything sensitive.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>These read files and write only to your temp folder.</p>
+<div class="language-bat highlight"><pre><span></span><code>ipconfig /all <span class="p">|</span> findstr /i <span class="s2">"host IPv4 DNS"</span>
+findstr /s /i /m <span class="s2">"localhost"</span> C:\Windows\System32\drivers\etc\*
+<span class="k">dir</span> /b C:\Windows\*.exe <span class="p">|</span> sort /r <span class="p">|</span> more
+<span class="k">dir</span> C:\NoSuchFolder <span class="p">&gt;</span> <span class="nv">%TEMP%</span>\out.txt <span class="mi">2</span><span class="p">&gt;&amp;</span><span class="mi">1</span>
+<span class="k">type</span> <span class="nv">%TEMP%</span>\out.txt
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>Count the error lines in every log file in a folder, one line per file, and save the result. <code>find /c</code> already prints <code>---------- FILE: count</code> for each file it searches; this tidies the output and keeps only files with errors.</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="c1">rem Count lines containing "error" (any case) in each log file.</span>
+<span class="c1">rem find prints "---------- C:\Lab\Logs\app.log: 12" for each file.</span>
+<span class="c1">rem findstr /v ": 0$" drops the files with no errors.</span>
+find /c /i <span class="s2">"error"</span> C:\Lab\Logs\*.log <span class="p">|</span> findstr /v /r <span class="s2">": 0$"</span> <span class="p">&gt;</span> C:\Lab\Reports\error-counts.txt
+<span class="k">type</span> C:\Lab\Reports\error-counts.txt
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Show the first page of a log file in <code>C:\Lab\Logs</code>, then jump to line 50.</li>
+<li>Find every line containing "error" or "warn" in that log, ignoring case, with line numbers.</li>
+<li>List the names of all files under <code>C:\Lab\Source</code> that mention <code>LAB-SQL01</code>.</li>
+<li>Count the error lines per log file and save them to <code>C:\Lab\Reports\error-counts.txt</code>, without the files that have none.</li>
+<li>Run a command that fails, and save both its output and its error message in one file.</li>
+<li>Look at your saved files. Is there anything in them you wouldn't paste into a ticket?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between <code>findstr "access denied"</code> and <code>findstr /c:"access denied"</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Without <code>/c:</code> the space means "or", so it matches lines with either word. <code>/c:</code> matches the exact phrase.</p>
+</details>
+</li>
+<li>
+<p>What does <code>2&gt;&amp;1</code> do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It sends error messages (stream 2) to the same place as normal output (stream 1), so both end up in the same file or pipe.</p>
+</details>
+</li>
+<li>
+<p>How do you list only the names of files that contain a word, across a whole folder tree?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>findstr /s /i /m "word" C:\Folder\*</code>.</p>
+</details>
+</li>
+<li>
+<p>Why might <code>findstr /r "[0-9]+"</code> not do what you expect?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>findstr</code> doesn't support <code>+</code>. Use <code>[0-9][0-9]*</code> for "one or more digits", or switch to PowerShell's <code>Select-String</code> for full regular expressions.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/cmd/day-04-error-counts.bat" download>Download this lesson&rsquo;s example script (day-04-error-counts.bat)</a></p>
+<div class="lesson-done" data-progress="cmd/day-04" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-03.html"><small>&larr; Previous</small>Day 3: Files and folders</a><a class="next" href="day-05.html"><small>Next &rarr;</small>Day 5: Network troubleshooting</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

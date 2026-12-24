@@ -70,6 +70,15 @@ COURSES = [
     dict(slug='powershell-future', title='PowerShell 7 and what\'s next', short='PowerShell 7', status='live', unit='Session', workspace=True,
          meta='Self-paced · 10 sessions', plan='powershell-future.md',
          desc='PowerShell 7 beside Windows PowerShell 5.1, what changes for your scripts, VS Code, and how to move at your own pace.'),
+    dict(slug='cmd', review=True, reviewed=[], title='Command Prompt: the Windows command line', short='CMD', status='wip', lang='cmd',
+         meta='Self-paced · 10 lessons', plan='cmd.md',
+         desc='Find your way around any Windows machine from cmd.exe: files, robocopy, findstr, network checks, services, permissions and batch files.'),
+    dict(slug='python', review=True, reviewed=[], title='Python for Windows admins', short='Python', status='wip', lang='python',
+         meta='Month of lunches · 20 lessons', plan='python.md',
+         desc='Write Python scripts for files, logs, CSV and JSON, other programs and web APIs, and know when Python beats PowerShell.'),
+    dict(slug='rust', review=True, reviewed=[], title='Rust: fast, safe command-line tools', short='Rust', status='wip', lang='rust',
+         meta='Month of lunches · 20 lessons', plan='rust.md',
+         desc='Learn ownership, borrowing and error handling, and ship a fast, single-file command-line tool for your servers.'),
     dict(slug='extras', review=True, reviewed=[], title='After the course: optional extras', short='Extras', status='live', unit='Session', workspace=True,
          meta='Self-paced · 7 sessions', plan='powershell-3-expert.md', extras=True,
          desc='Git and GitHub, Pester, PSScriptAnalyzer and DSC, for anyone who wants to go further.'),
@@ -503,7 +512,7 @@ def build_live(course):
         return f'''<aside class="sidebar"><details open><summary>Lessons</summary>
 <h2>{esc(course['short'])} course</h2>
 <ol><li><a href="index.html"{start}><span class="day">&#9776;</span>Overview</a></li>
-<li><a href="cheatsheet.html"{' class="current" aria-current="page"' if current == 'cheatsheet.html' else ''}><span class="day">&#9998;</span>Cheat sheet</a></li>
+{'' if course.get('lang') else '<li><a href="cheatsheet.html"' + (' class="current" aria-current="page"' if current == 'cheatsheet.html' else '') + '><span class="day">&#9998;</span>Cheat sheet</a></li>'}
 {has_quiz and f'<li><a href="quiz.html"><span class="day">&#10003;</span>Final quiz</a></li>' or ''}</ol>
 {f"<h2>{'Ready now' if preview else 'Lessons'}</h2><ol>{items}</ol>" if items else ''}
 {f'<h2 class="side-testing">Ready for testing</h2><ol class="side-testing">{test_items}</ol>' if test_items else ''}
@@ -511,7 +520,7 @@ def build_live(course):
 {labs_html}
 <h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
 <li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
-<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
+{'' if course.get('lang') else '<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li>'}</ol>
 </details></aside>'''
 
     # overview page
@@ -545,8 +554,8 @@ def build_live(course):
             body_html = body_html.replace('</h1>', '</h1>\n<p class="testing-note"><span class="badge test">' + testing_label(course) +
                                           '</span> <span class="muted">These haven&rsquo;t been reviewed yet. Try them and report anything wrong or unclear.</span></p>', 1)
         body_html = body_html.replace('</h1>', '</h1>\n<p><a class="btn btn-primary" href="day-01.html">Start ' + unit + ' 1 &rarr;</a> '
-                                      '<a class="btn btn-ghost" href="../labs/setup.html">Set up your lab first</a> '
-                                      '<a class="btn btn-ghost" href="cheatsheet.html">Cheat sheet</a>'
+                                      + ('' if course.get('lang') else '<a class="btn btn-ghost" href="../labs/setup.html">Set up your lab first</a> '
+                                             '<a class="btn btn-ghost" href="cheatsheet.html">Cheat sheet</a>')
                                       + (' <a class="btn btn-ghost" href="quiz.html">Final quiz</a>' if has_quiz else '') + '</p>'
                                       f'<div class="course-progress" data-course="{course["slug"]}" data-total="{len(titles)}" data-unit="{unit}"></div>', 1)
     body = f'''<main class="wrap with-sidebar">{sidebar('index.html')}
@@ -854,7 +863,8 @@ def build_search(ref):
                           'g': L['goal'], 'h': ' · '.join(L['heads']), 'k': ' '.join(sorted(set(L['cmds'])))})
         if os.path.exists(os.path.join(CONTENT, c['slug'], 'quiz.json')):
             items.append({'c': c['short'], 't': f"{c['short']} final quiz", 'u': f"{c['slug']}/quiz.html", 'g': 'Ten questions on the whole course, with a certificate when you pass.', 'h': '', 'k': ''})
-        items.append({'c': c['short'], 't': f"{c['short']} cheat sheet", 'u': f"{c['slug']}/cheatsheet.html", 'g': 'The commands and ideas of the course on one printable page.', 'h': '', 'k': ''})
+        if not c.get('lang'):
+            items.append({'c': c['short'], 't': f"{c['short']} cheat sheet", 'u': f"{c['slug']}/cheatsheet.html", 'g': 'The commands and ideas of the course on one printable page.', 'h': '', 'k': ''})
     for cmd in ref['commands']:
         items.append({'c': 'Command', 't': cmd['name'], 'u': 'appendix.html', 'g': cmd['desc'], 'h': ' '.join(cmd['aliases']), 'k': cmd['name']})
     for t, d in ref['terms']:
@@ -1042,7 +1052,8 @@ def main():
         if c['status'] == 'live' or course_lessons(c):
             build_live(c)
             build_quiz(c)
-            build_cheatsheet(c, ref)
+            if not c.get('lang'):
+                build_cheatsheet(c, ref)
         else:
             build_wip(c)
     build_search(ref)

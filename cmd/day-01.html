@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1: Command Prompt, and why you&#x27;ll still meet it · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 1: Command Prompt, and why you&#x27;ll still meet it">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;5 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>CMD course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="cmd/day-01" class="current" aria-current="page"><span class="day">1</span>Command Prompt, and why you&#x27;ll still meet it</a></li><li><a href="day-02.html" data-progress="cmd/day-02"><span class="day">2</span>Finding your way around</a></li><li><a href="day-03.html" data-progress="cmd/day-03"><span class="day">3</span>Files and folders</a></li><li><a href="day-04.html" data-progress="cmd/day-04"><span class="day">4</span>Reading and searching text</a></li><li><a href="day-05.html" data-progress="cmd/day-05"><span class="day">5</span>Network troubleshooting</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-6" data-tour-at="6"><span class="day">6</span>System info, processes and services</a></li><li><a href="./#tour-7" data-tour-at="7"><span class="day">7</span>Users, shares and permissions</a></li><li><a href="./#tour-8" data-tour-at="8"><span class="day">8</span>Batch files, part 1</a></li><li><a href="./#tour-9" data-tour-at="9"><span class="day">9</span>Batch files, part 2</a></li><li><a href="./#tour-10" data-tour-at="10"><span class="day">10</span>From Command Prompt to PowerShell</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">CMD</a> &rsaquo; Day 1</div>
+<h1 id="day-1-command-prompt-and-why-youll-still-meet-it">Day 1: Command Prompt, and why you'll still meet it</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> open Command Prompt the right way, read what the prompt tells you, get help for any command before you run it, and know where cmd still turns up on Windows servers.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 20 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="what-command-prompt-is">What Command Prompt is</h3>
+<p><strong>Command Prompt</strong> is <code>cmd.exe</code>, the command-line shell that has shipped with every version of Windows since Windows NT. It reads what you type, runs it, and prints the result as text. It's older and simpler than PowerShell: there are no objects, just lines of text in and lines of text out.</p>
+<p>Three words get mixed up, so here's what each one means:</p>
+<ul>
+<li>The <strong>terminal</strong> is the window. The classic console window and <strong>Windows Terminal</strong> (tabs, profiles) are both terminals.</li>
+<li>The <strong>shell</strong> is the program inside the window that reads your commands: <code>cmd.exe</code> or PowerShell.</li>
+<li><strong>Command Prompt</strong> is the shell <code>cmd.exe</code>, usually in the classic black console window.</li>
+</ul>
+<p>The prompt tells you which shell you're in:</p>
+<div class="language-text highlight"><pre><span></span><code>C:\Users\Test&gt;          Command Prompt
+PS C:\Users\Test&gt;       PowerShell
+</code></pre></div>
+<h3 id="why-learn-it-when-powershell-exists">Why learn it when PowerShell exists?</h3>
+<p>PowerShell is the better tool for almost every new job, and the other courses on this site use it. But you will still meet Command Prompt:</p>
+<ul>
+<li><strong>Recovery and setup screens.</strong> Windows Setup, the Windows Recovery Environment and WinPE give you a command prompt, not PowerShell, when a server won't boot.</li>
+<li><strong>Old batch files.</strong> Logon scripts, vendor installers and scheduled tasks written years ago are <code>.bat</code> and <code>.cmd</code> files. You'll need to read them before you change or replace them.</li>
+<li><strong>Vendor instructions.</strong> Install guides often say "open an administrator command prompt and run...".</li>
+<li><strong>Classic tools.</strong> <code>ipconfig</code>, <code>ping</code>, <code>robocopy</code>, <code>netstat</code>, <code>icacls</code> and <code>schtasks</code> are programs, not cmd features. They work the same in Command Prompt and PowerShell, so learning them here pays off everywhere.</li>
+</ul>
+<h3 id="opening-it">Opening it</h3>
+<ul>
+<li><strong>Start menu:</strong> type <code>cmd</code> and press Enter.</li>
+<li><strong>Run box:</strong> press Windows+R, type <code>cmd</code>, press Enter.</li>
+<li><strong>From PowerShell or Windows Terminal:</strong> type <code>cmd</code> and press Enter. Type <code>exit</code> to go back.</li>
+<li><strong>As administrator:</strong> right-click <strong>Command Prompt</strong> in the Start menu and pick <strong>Run as administrator</strong>, or press Ctrl+Shift+Enter after typing <code>cmd</code> in the Start menu. The title bar then starts with <strong>Administrator:</strong> and the prompt usually opens in <code>C:\Windows\System32</code>.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Only use an administrator prompt when a command needs it, and close it when you're done. Most of what you'll do in this course, reading files, checking the network, listing services, works fine without admin rights. A typo in an admin prompt can delete or change far more.</p>
+</div>
+<h3 id="getting-help-before-you-run-anything">Getting help before you run anything</h3>
+<p>Almost every command answers <code>/?</code> with its own help:</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">dir</span> /?
+ipconfig /?
+robocopy /?
+</code></pre></div>
+<p><code>help</code> on its own lists the commands built into cmd, and <code>help dir</code> is the same as <code>dir /?</code>. The help for long commands scrolls past; add <code>| more</code> to read it a page at a time (Space for the next page, Q to quit):</p>
+<div class="language-bat highlight"><pre><span></span><code>robocopy /? <span class="p">|</span> more
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>/?</code> is Command Prompt's <code>Get-Help</code>. There's no <code>-Examples</code>, so the examples, when there are any, are at the end of the help text.</p>
+</div>
+<h3 id="built-in-commands-and-programs">Built-in commands and programs</h3>
+<p>Some commands are part of <code>cmd.exe</code> itself: <code>dir</code>, <code>cd</code>, <code>copy</code>, <code>del</code>, <code>echo</code>, <code>set</code>, <code>type</code>. Others are separate programs in <code>C:\Windows\System32</code>, like <code>ipconfig.exe</code>, <code>robocopy.exe</code> and <code>findstr.exe</code>. You type both the same way. The difference shows up later: the programs also run in PowerShell, while the built-in commands only exist inside cmd.</p>
+<p>To see where a program lives, use <code>where</code>:</p>
+<div class="language-bat highlight"><pre><span></span><code>where robocopy
+where notepad
+</code></pre></div>
+<h3 id="a-few-keys-that-save-time">A few keys that save time</h3>
+<ul>
+<li><strong>Tab</strong> completes file and folder names. Press it again to cycle through matches.</li>
+<li><strong>Up and Down arrows</strong> bring back earlier commands. <strong>F7</strong> shows the history as a list.</li>
+<li><strong>Ctrl+C</strong> stops a command that's running.</li>
+<li><strong>cls</strong> clears the screen.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>You can run a single cmd command from PowerShell without switching shells: <code>cmd /c dir /o:-d</code>. And <code>start cmd</code> opens a new Command Prompt window from either shell.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Open Command Prompt (not as administrator) and run these one at a time. They change nothing.</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">ver</span>
+hostname
+whoami
+<span class="k">echo</span> <span class="nv">%USERNAME%</span> is logged on to <span class="nv">%COMPUTERNAME%</span>
+help
+<span class="k">dir</span> /?
+</code></pre></div>
+<p><code>ver</code> shows the Windows version, <code>hostname</code> the computer name, and <code>whoami</code> the account you're running as. <code>%USERNAME%</code> and <code>%COMPUTERNAME%</code> are environment variables: cmd swaps them for their values before it runs the line. Day 8 covers variables properly.</p>
+<h2 id="example">Example</h2>
+<p>A short note you might keep at the top of a troubleshooting session: who you are, where you are, and what Windows this is, saved to a file you can attach to a ticket.</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="c1">rem Collect who, where and which Windows, and save it to a text file.</span>
+<span class="c1">rem &gt; creates the file (or replaces it); &gt;&gt; adds to the end of it.</span>
+<span class="k">echo</span> Collected <span class="nv">%DATE%</span> <span class="nv">%TIME%</span> <span class="p">&gt;</span> <span class="nv">%USERPROFILE%</span>\Desktop\session-info.txt
+whoami <span class="p">&gt;&gt;</span> <span class="nv">%USERPROFILE%</span>\Desktop\session-info.txt
+hostname <span class="p">&gt;&gt;</span> <span class="nv">%USERPROFILE%</span>\Desktop\session-info.txt
+<span class="k">ver</span> <span class="p">&gt;&gt;</span> <span class="nv">%USERPROFILE%</span>\Desktop\session-info.txt
+<span class="k">type</span> <span class="nv">%USERPROFILE%</span>\Desktop\session-info.txt
+</code></pre></div>
+<p>Day 4 explains <code>&gt;</code> and <code>&gt;&gt;</code> in full. For now, notice that each command's output went into the file instead of the screen, and <code>type</code> showed the file.</p>
+<h2 id="lab">Lab</h2>
+<p>Use a lab machine, never production.</p>
+<ol>
+<li>Open Command Prompt three ways: from the Start menu, the Run box and from PowerShell. In PowerShell, how can you tell you've switched to cmd? How do you get back?</li>
+<li>Open an administrator Command Prompt. What changed in the title bar and the starting folder?</li>
+<li>Use <code>/?</code> to find out what <code>dir /o:-d</code> does <strong>before</strong> you run it. Then run it in <code>C:\Windows</code> and check you were right.</li>
+<li>Use <code>where</code> to find where <code>ipconfig.exe</code> and <code>findstr.exe</code> live.</li>
+<li>Run the example and attach (or open) the file it made. Close the administrator prompt when you're done.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>How can you tell from the prompt whether you're in Command Prompt or PowerShell?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>PowerShell's prompt starts with <code>PS</code>, like <code>PS C:\Users\Test&gt;</code>. Command Prompt's doesn't: <code>C:\Users\Test&gt;</code>.</p>
+</details>
+</li>
+<li>
+<p>How do you get help for <code>robocopy</code> without leaving the prompt, a page at a time?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>robocopy /? | more</code>. Space shows the next page, Q quits.</p>
+</details>
+</li>
+<li>
+<p>Name two places where you'll still meet Command Prompt instead of PowerShell.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any two: Windows Setup and the Recovery Environment, WinPE, old batch files and logon scripts, scheduled tasks that run <code>.bat</code> files, vendor install instructions.</p>
+</details>
+</li>
+<li>
+<p>Why does <code>ipconfig</code> work in PowerShell but <code>dir /s</code> doesn't work the same way?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>ipconfig</code> is a separate program (<code>ipconfig.exe</code>), so any shell can run it. <code>dir</code> is built into <code>cmd.exe</code>; in PowerShell, <code>dir</code> is an alias for <code>Get-ChildItem</code>, which has different switches.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/cmd/day-01-session-info.bat" download>Download this lesson&rsquo;s example script (day-01-session-info.bat)</a></p>
+<div class="lesson-done" data-progress="cmd/day-01" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="./"><small>&larr; Back</small>Course overview</a><a class="next" href="day-02.html"><small>Next &rarr;</small>Day 2: Finding your way around</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

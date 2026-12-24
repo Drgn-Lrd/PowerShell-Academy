@@ -40,9 +40,12 @@ The **Courses** menu at the top of every page lists them all. Start with Month 1
 | **SQL Server troubleshooting** | 15 sessions | Finding out why SQL Server is failing or slow, as an admin rather than a developer: logs, connections, logins and permissions; backups and practiced restores; disk space, Agent jobs, blocking, index maintenance and corruption checks; patching, hardening and health checks at scale. |
 | **AI in your workflow** | 7 sessions | Using an AI assistant well and safely for scripts, troubleshooting and writing, including what never to paste into one. |
 | **PowerShell 7 and what's next** | 10 days | What changes when you move from Windows PowerShell 5.1 to PowerShell 7: new language features, Windows Terminal and VS Code, remoting over SSH, secrets and the PowerShell Gallery, automation beyond scripts, AI and the shell, and planning the move. |
+| **Command Prompt: the Windows command line** | 10 days (being written) | Finding your way around any Windows machine from cmd.exe: files and robocopy, searching logs with findstr, network checks, services and permissions, and reading and writing batch files. |
+| **Python for Windows admins** | 20 days (being written) | Python from the start for admins: text, lists and decisions, files and folders, CSV and JSON, running other programs, web APIs, and when Python beats PowerShell. |
+| **Rust: fast, safe command-line tools** | 20 days (being written) | Compiled tools that ship as one .exe: Cargo, types, ownership and borrowing, error handling, crates and tests, ending with a fast log summary tool. |
 | **After the course: optional extras** | 7 sessions | Extra skills for when you've finished: Git and GitHub for your scripts, tests with Pester, automatic script review with PSScriptAnalyzer, Desired State Configuration, and putting them together into a checked change. |
 
-Each course has its own home page with the full list of lessons.
+Each course has its own home page with the full list of lessons. Courses still being written show the lessons that are ready and a tour of the ones to come.
 
 ## How a lesson works
 
