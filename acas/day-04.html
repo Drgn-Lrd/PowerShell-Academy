@@ -25,22 +25,22 @@
 <h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="acas/day-01"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html" data-progress="acas/day-02"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html" data-progress="acas/day-03"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html" data-progress="acas/day-04" class="current" aria-current="page"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html" data-progress="acas/day-05"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html" data-progress="acas/day-06"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html" data-progress="acas/day-07"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html" data-progress="acas/day-08"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html" data-progress="acas/day-09"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html" data-progress="acas/day-10"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html" data-progress="acas/day-11"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html" data-progress="acas/day-12"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html" data-progress="acas/day-13"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html" data-progress="acas/day-14"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html" data-progress="acas/day-15"><span class="day">15</span>Capstone</a></li></ol>
 
 <details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
-<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<h2>Also</h2><ol><li><a href="console.html"><span class="day">&#9672;</span>Practice scan console</a></li><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
 <li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
 <li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
 </details></aside>
 <article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">ACAS</a> &rsaquo; Day 4</div>
 <h1 id="day-4-scan-policies-and-plugins">Day 4: Scan policies and plugins</h1>
-<div class="lesson-start"><a class="btn btn-primary" href="lab-04.html">Start the Day 4 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-04.html">Start the Day 4 lab &rsaquo;</a><p>Guided, one step at a time in the practice scan console: each step ticks itself when you do it.</p></div>
 <p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
 <p><strong>Goal:</strong> know what a plugin, a plugin family and a scan policy are, pick the right policy for the job, and read what a scan will do before it runs.</p>
-<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 20 minutes lab.</p>
 <h2 id="read">Read</h2>
 <h3 id="plugins">Plugins</h3>
 <p>A <strong>plugin</strong> is one check. Each has an ID, a name, a family, a severity, and text that says what it found and how to fix it. Plugin 19506 reports how the scan itself ran; plugin 42873 reports weak 3DES ciphers; a plugin for a missing Windows update reports the update. Tenable publishes a page for every plugin, and the plugin feed is updated almost every day, which is why a server can pick up new findings without anything on it changing.</p>
-<p>Plugins are grouped into <strong>families</strong>: Windows, Windows : Microsoft Bulletins, Web Servers, Databases, Service detection, Settings, Policy Compliance and so on.</p>
+<p>Plugins are grouped into <strong>families</strong>: Windows, Windows : Microsoft Bulletins, Web Servers, Databases, Service detection, Settings, Policy Compliance and so on. In the console, a finding's detail shows its plugin's family, synopsis and solution.</p>
 <h3 id="templates-and-policies">Templates and policies</h3>
-<p>A <strong>policy</strong> says how to scan: which plugin families to run, which ports, how hard to try, whether to use credentials, and (for compliance scans) which audit file. Policies start from a <strong>template</strong>. Three you'll meet:</p>
+<p>A <strong>policy</strong> says how to scan: which plugin families to run, which ports, how hard to try, whether to use credentials, and (for compliance scans) which audit file. Policies start from a <strong>template</strong>, and they're listed under <strong>Scans &gt; Policies</strong>. Three you'll meet:</p>
 <table>
 <thead>
 <tr>
@@ -63,20 +63,11 @@
 </tr>
 </tbody>
 </table>
-<p>A <strong>scan</strong> puts it together: a policy, the targets (asset lists or IPs), the credentials, and a schedule.</p>
+<p>A <strong>scan</strong> (under <strong>Scans &gt; Active Scans</strong>) puts it together: a policy, the targets (asset lists or addresses), the credential, and a schedule.</p>
 <h3 id="dont-edit-the-shared-policies">Don't edit the shared policies</h3>
 <p>Policies are usually set up by the ACAS administrators to match your organization's requirements, and many scans share them. Changing one changes every scan that uses it, and a policy that quietly stops running a family of plugins is how findings vanish without being fixed. If a policy doesn't fit, ask for a new one.</p>
 <h3 id="read-a-scan-before-it-runs">Read a scan before it runs</h3>
-<p>Before you launch or schedule a scan, check three things: the <strong>policy</strong> (is it the right kind of scan?), the <strong>targets</strong> (exact servers, Day 3), and the <strong>credentials</strong> (Day 5). Most "the scan missed it" problems are one of these three.</p>
-<div class="admonition example">
-<p class="admonition-title">Three ways</p>
-<p>Finding out what a scan does:</p>
-<ul>
-<li><strong>Click:</strong> open the scan under <strong>Scans &gt; Active Scans</strong> and read its Policy, Targets and Credentials tabs; open the policy under <strong>Scans &gt; Policies</strong>.</li>
-<li><strong>Command:</strong> <code>/rest/scan</code> with <code>fields=name,policy,assets,credentials,schedule</code>, then <code>/rest/policy/&lt;id&gt;</code>.</li>
-<li><strong>At scale:</strong> a script that lists every scan with its policy, asset lists and schedule in one table you can attach to a scope review.</li>
-</ul>
-</div>
+<p>Before you launch or schedule a scan, check three things: the <strong>policy</strong> (is it the right kind of scan?), the <strong>targets</strong> (exact servers, Day 3), and the <strong>credential</strong> (Day 5). Most "the scan missed it" problems are one of these three.</p>
 <div class="admonition abstract">
 <p class="admonition-title">Ticket it</p>
 <p>When you ask for a scan or a change to one, name the policy by name and ID, the asset list, and why. "Please scan LAB-SQL01 with Lab - DISA STIG audit (23), asset list Lab servers (11), after the rebuild" can be done without a phone call.</p>
@@ -85,73 +76,55 @@
 <p class="admonition-title">Name it</p>
 <p>A scan's targets are only as good as its asset lists. When you read a scan, read its asset lists down to the server names.</p>
 </div>
-<div class="admonition info">
-<p class="admonition-title">Automate it</p>
-<p>A table of every scan with its policy and targets turns "are we scanning everything with the right policy?" from an afternoon in the console into a minute.</p>
-</div>
 <div class="admonition warning">
 <p class="admonition-title">Security</p>
 <p>Some plugins can disrupt fragile systems; that's why policies use <strong>safe checks</strong>. Don't ask for unsafe checks or extra plugin families on production servers without the ACAS team and the system owner agreeing first.</p>
 </div>
-<h2 id="try-it">Try it</h2>
-<p>The policies you can see:</p>
+<details class="example">
+<summary>Advanced: from the command line (RHEL first)</summary>
+<p><strong>On RHEL</strong>, one table of every scan with its policy, targets, credential and schedule, to attach to a scope review:</p>
+<div class="language-bash highlight"><pre><span></span><code>acas<span class="w"> </span><span class="s1">'scan?fields=name,policy,assets,credentials,schedule'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'</span>
+<span class="s1">  .response.usable[] |</span>
+<span class="s1">  [.id, .name, .policy.name, ([.assets[].name] | join("; ")),</span>
+<span class="s1">   (if (.credentials | length) &gt; 0 then "credentialed" else "NO CREDENTIAL" end),</span>
+<span class="s1">   (.schedule.repeatRule // "on demand")] | @tsv'</span>
+
+acas<span class="w"> </span><span class="s1">'policy/23?fields=name,families,auditFiles'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'.response | {name, families, audit: [.auditFiles[].name]}'</span>
+acas<span class="w"> </span>plugin/42873<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'.response | {id, name, riskFactor, synopsis, solution}'</span>
+</code></pre></div>
+<p><strong>On Windows</strong>, with the Day 2 helpers:</p>
 <div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
-<span class="p">(</span><span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s1">'policy?fields=name,description,policyTemplate'</span><span class="p">).</span><span class="n">usable</span> <span class="p">|</span>
-    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Template'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">policyTemplate</span><span class="p">.</span><span class="n">name</span> <span class="p">}</span> <span class="p">}</span>
-</code></pre></div>
-<p>What each one runs:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="k">foreach</span> <span class="p">(</span><span class="nv">$id</span> <span class="k">in</span> <span class="s1">'21'</span><span class="p">,</span> <span class="s1">'22'</span><span class="p">,</span> <span class="s1">'23'</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s2">"policy/</span><span class="p">$(</span><span class="nv">$id</span><span class="p">)</span><span class="s2">?fields=name,families,auditFiles"</span> <span class="p">|</span>
-        <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">families</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'AuditFile'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">auditFiles</span><span class="p">.</span><span class="n">name</span> <span class="p">}</span> <span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div>
-<p>A plugin, the way its page reads:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s1">'plugin/42873'</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">riskFactor</span><span class="p">,</span> <span class="n">synopsis</span><span class="p">,</span> <span class="n">solution</span>
-<span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s1">'plugin/19506'</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Family'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">family</span><span class="p">.</span><span class="n">name</span> <span class="p">}</span> <span class="p">},</span> <span class="n">synopsis</span>
-</code></pre></div>
-<p>The scans, with their policy, targets and schedule:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="p">(</span><span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s1">'scan?fields=name,policy,assets,credentials,schedule'</span><span class="p">).</span><span class="n">usable</span> <span class="p">|</span>
+<span class="p">(</span><span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s1">'scan?fields=name,policy,assets,credentials,schedule'</span><span class="p">).</span><span class="n">usable</span> <span class="p">|</span>
     <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">name</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Policy'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">policy</span><span class="p">.</span><span class="n">name</span> <span class="p">}</span> <span class="p">},</span>
         <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Targets'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">assets</span><span class="p">.</span><span class="n">name</span> <span class="n">-join</span> <span class="s1">', '</span> <span class="p">}</span> <span class="p">},</span>
         <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Repeat'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">schedule</span><span class="p">.</span><span class="n">repeatRule</span> <span class="p">}</span> <span class="p">}</span>
 </code></pre></div>
-<h2 id="example-script">Example script</h2>
-<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
-<span class="cm">    ACAS Day 4 example: one table of every scan and what it does.</span>
-
-<span class="cm">    For each scan: its policy, the asset lists it targets (and the hosts in</span>
-<span class="cm">    them), whether it has credentials, and its schedule. Attach the output to</span>
-<span class="cm">    a scope review or a request for a new scan.</span>
-<span class="cm">#&gt;</span>
-<span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
-
-<span class="nv">$scans</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s1">'scan?fields=name,policy,assets,ipList,credentials,schedule'</span><span class="p">).</span><span class="n">usable</span>
-
-<span class="k">foreach</span> <span class="p">(</span><span class="nv">$scan</span> <span class="k">in</span> <span class="nv">$scans</span><span class="p">)</span> <span class="p">{</span>
-    <span class="c"># The hosts in each asset list the scan targets</span>
-    <span class="nv">$hosts</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$asset</span> <span class="k">in</span> <span class="nv">$scan</span><span class="p">.</span><span class="n">assets</span><span class="p">)</span> <span class="p">{</span>
-        <span class="nv">$list</span> <span class="p">=</span> <span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s2">"asset/</span><span class="p">$(</span><span class="nv">$asset</span><span class="p">.</span><span class="n">id</span><span class="p">)</span><span class="s2">?fields=definedIPs,definedDNSNames"</span>
-        <span class="nv">$list</span><span class="p">.</span><span class="n">definedIPs</span><span class="p">,</span> <span class="nv">$list</span><span class="p">.</span><span class="n">definedDNSNames</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="p">}</span>
-    <span class="p">}</span>
-    <span class="no">[pscustomobject]</span><span class="p">@{</span>
-        <span class="n">Scan</span>        <span class="p">=</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$scan</span><span class="p">.</span><span class="n">id</span><span class="p">)</span><span class="s2"> </span><span class="p">$(</span><span class="nv">$scan</span><span class="p">.</span><span class="n">name</span><span class="p">)</span><span class="s2">"</span>
-        <span class="n">Policy</span>      <span class="p">=</span> <span class="nv">$scan</span><span class="p">.</span><span class="n">policy</span><span class="p">.</span><span class="n">name</span>
-        <span class="n">Hosts</span>       <span class="p">=</span> <span class="p">(@(</span><span class="nv">$hosts</span><span class="p">)</span> <span class="p">+</span> <span class="p">@(</span><span class="nv">$scan</span><span class="p">.</span><span class="n">ipList</span><span class="p">)</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="p">})</span> <span class="n">-join</span> <span class="s1">','</span>
-        <span class="n">Credentials</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$scan</span><span class="p">.</span><span class="n">credentials</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$scan</span><span class="p">.</span><span class="n">credentials</span><span class="p">.</span><span class="n">name</span> <span class="n">-join</span> <span class="s1">', '</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'NONE'</span> <span class="p">}</span>
-        <span class="n">Schedule</span>    <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$scan</span><span class="p">.</span><span class="n">schedule</span><span class="p">.</span><span class="n">repeatRule</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$scan</span><span class="p">.</span><span class="n">schedule</span><span class="p">.</span><span class="n">repeatRule</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'on demand'</span> <span class="p">}</span>
-    <span class="p">}</span>
-<span class="p">}</span>
+<p>The lesson's example script (download below) adds the hosts in each asset list.</p>
+</details>
+<h2 id="try-it">Try it</h2>
+<p>In the <a href="console.html">practice scan console</a>:</p>
+<ol>
+<li>Open <strong>Scans &gt; Policies</strong>. Click each policy and read its template, families and audit file.</li>
+<li>Open <strong>Scans &gt; Active Scans</strong>. For each scan, read its policy, targets, credential and schedule.</li>
+<li>Open <strong>Analysis &gt; Vulnerabilities</strong>, filter <strong>Plugin ID</strong> <code>42873</code>, and open one finding. Read its family, synopsis and solution.</li>
+</ol>
+<h2 id="example">Example</h2>
+<p>A scan read the way you'd check it before it runs:</p>
+<div class="language-text highlight"><pre><span></span><code>Scan 31, Lab servers - weekly credentialed
+  Policy:      Lab - Basic Network Scan (credentialed), ID 21   right kind: full vulnerability scan
+  Targets:     asset list Lab servers (11)                      check the list down to names (Day 3)
+  Credential:  Lab SMB - svc-acas-scan                          yes (Day 5 checks it can log in)
+  Schedule:    every Saturday at 02:00
 </code></pre></div>
 <h2 id="lab">Lab</h2>
-<div class="lab-open"><a class="btn btn-primary" href="lab-04.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<div class="lab-open"><a class="btn btn-primary" href="lab-04.html">Open the lab workspace &rsaquo;</a><p>The steps beside the practice scan console, with a box for your ticket notes.</p></div>
 <ol>
-<li>List the policies. Which one is for compliance, and which audit file does it use?</li>
-<li>Compare the families of policies 21 and 22. Which one would never report a missing patch, and why?</li>
-<li>Read plugin 42873. What does it look for, and what's the fix?</li>
-<li>List the scans with their policy, targets and schedule. Which scan runs weekly, and on what day?</li>
-<li>Run the example script (<code>C:\Lab\Scripts\day-04-Get-ScanPlan.ps1</code>). Which scan has no credentials, and does that matter for what it's for?</li>
-<li>On your organization's Tenable.sc (if you have an account), find the policy your weekly scan uses and read its families. Who would you ask to change it?</li>
-<li>Write a scan request for LAB-SQL01 using the format in the Ticket it box.</li>
+<li>Open <strong>Scans &gt; Policies</strong>. Which policy is for compliance, and which audit file does it use?</li>
+<li>Compare policies 21 and 22. Which one would never report a missing patch, and why?</li>
+<li>Find plugin 42873 in Analysis and open one finding. What does it look for, and what's the fix?</li>
+<li>Open <strong>Scans &gt; Active Scans</strong>. Which scan runs weekly, and on what day?</li>
+<li>Which scan has no credential, and does that matter for what it's for?</li>
+<li>In your notes, write a scan request for LAB-SQL01 using the format in the Ticket it box.</li>
 </ol>
 <h2 id="check-yourself">Check yourself</h2>
 <ol>
@@ -159,7 +132,7 @@
 <p>What's the difference between a plugin, a policy and a scan?</p>
 <details class="question">
 <summary>Answer</summary>
-<p>A plugin is one check. A policy says how to scan (which plugins, credentials, audit files). A scan combines a policy with targets, credentials and a schedule.</p>
+<p>A plugin is one check. A policy says how to scan (which plugins, credentials, audit files). A scan combines a policy with targets, a credential and a schedule.</p>
 </details>
 </li>
 <li>
@@ -180,10 +153,10 @@
 <p>Which three things do you check before launching a scan?</p>
 <details class="question">
 <summary>Answer</summary>
-<p>The policy, the targets and the credentials.</p>
+<p>The policy, the targets and the credential.</p>
 </details>
 </li>
-</ol><p class="download"><a href="../scripts/acas/day-04-Get-ScanPlan.ps1" download>Download this lesson&rsquo;s example script (day-04-Get-ScanPlan.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-04-Get-ScanPlan.ps1": "<#\n    ACAS Day 4 example: one table of every scan and what it does.\n\n    For each scan: its policy, the asset lists it targets (and the hosts in\n    them), whether it has credentials, and its schedule. Attach the output to\n    a scope review or a request for a new scan.\n#>\n. C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1\n\n$scans = (Invoke-AcasApi -Path 'scan?fields=name,policy,assets,ipList,credentials,schedule').usable\n\nforeach ($scan in $scans) {\n    # The hosts in each asset list the scan targets\n    $hosts = foreach ($asset in $scan.assets) {\n        $list = Invoke-AcasApi -Path \"asset/$($asset.id)?fields=definedIPs,definedDNSNames\"\n        $list.definedIPs, $list.definedDNSNames | Where-Object { $_ }\n    }\n    [pscustomobject]@{\n        Scan        = \"$($scan.id) $($scan.name)\"\n        Policy      = $scan.policy.name\n        Hosts       = (@($hosts) + @($scan.ipList) | Where-Object { $_ }) -join ','\n        Credentials = if ($scan.credentials) { $scan.credentials.name -join ', ' } else { 'NONE' }\n        Schedule    = if ($scan.schedule.repeatRule) { $scan.schedule.repeatRule } else { 'on demand' }\n    }\n}\n"}</script>
+</ol><p class="download"><a href="../scripts/acas/day-04-Get-ScanPlan.ps1" download>Download this lesson&rsquo;s example script (day-04-Get-ScanPlan.ps1)</a></p>
 <div class="lesson-done" data-progress="acas/day-04" data-unit="Day"></div>
 <nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-03.html"><small>&larr; Previous</small>Day 3: Asset lists by exact name</a><a class="next" href="day-05.html"><small>Next &rarr;</small>Day 5: Credentialed scans</a></nav>
 </article></main>

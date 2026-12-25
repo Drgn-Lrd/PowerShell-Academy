@@ -25,16 +25,16 @@
 <h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="acas/day-01"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html" data-progress="acas/day-02"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html" data-progress="acas/day-03"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html" data-progress="acas/day-04"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html" data-progress="acas/day-05"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html" data-progress="acas/day-06"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html" data-progress="acas/day-07"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html" data-progress="acas/day-08"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html" data-progress="acas/day-09" class="current" aria-current="page"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html" data-progress="acas/day-10"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html" data-progress="acas/day-11"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html" data-progress="acas/day-12"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html" data-progress="acas/day-13"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html" data-progress="acas/day-14"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html" data-progress="acas/day-15"><span class="day">15</span>Capstone</a></li></ol>
 
 <details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
-<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<h2>Also</h2><ol><li><a href="console.html"><span class="day">&#9672;</span>Practice scan console</a></li><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
 <li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
 <li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
 </details></aside>
 <article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">ACAS</a> &rsaquo; Day 9</div>
 <h1 id="day-9-filters-and-the-analysis-tools">Day 9: Filters and the analysis tools</h1>
-<div class="lesson-start"><a class="btn btn-primary" href="lab-09.html">Start the Day 9 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-09.html">Start the Day 9 lab &rsaquo;</a><p>Guided, one step at a time in the practice scan console: each step ticks itself when you do it.</p></div>
 <p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
-<p><strong>Goal:</strong> narrow thousands of findings to the ones a question is about, with filters and the right analysis tool, and export them for a ticket.</p>
-<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<p><strong>Goal:</strong> narrow a long list of findings to the ones a question is about, with filters and the right analysis tool, and export them for a ticket.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
 <h2 id="read">Read</h2>
 <h3 id="start-with-the-question">Start with the question</h3>
 <p>Every analysis starts with a question, and the question picks the filters:</p>
@@ -42,176 +42,132 @@
 <thead>
 <tr>
 <th>Question</th>
-<th>Filters</th>
+<th>Filter in Analysis &gt; Vulnerabilities</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>What's critical or high?</td>
-<td>Severity = Critical, High</td>
+<td><strong>Severity</strong>: Critical, High</td>
 </tr>
 <tr>
 <td>What's been open more than 30 days?</td>
-<td>First seen: older than 30 days</td>
+<td><strong>Vulnerability discovered</strong>: more than 30 days ago</td>
 </tr>
 <tr>
-<td>What's current?</td>
-<td>Last seen: within the last 7 days</td>
+<td>What's stale?</td>
+<td><strong>Vulnerability last observed</strong>: more than 14 days ago</td>
 </tr>
 <tr>
 <td>What can be exploited?</td>
-<td>Exploit available = Yes</td>
+<td><strong>Exploit available</strong>: Yes</td>
 </tr>
 <tr>
 <td>Where is this one plugin?</td>
-<td>Plugin ID</td>
+<td><strong>Plugin ID</strong></td>
 </tr>
 <tr>
 <td>What's on this server?</td>
-<td>DNS name or IP address</td>
+<td><strong>DNS name</strong> or <strong>IP address</strong></td>
 </tr>
 <tr>
 <td>What does this notice cover?</td>
-<td>Cross reference (IAVA) or CVE</td>
+<td><strong>Cross reference</strong> (IAVA) or CVE</td>
 </tr>
 </tbody>
 </table>
-<p>Combine them: "critical and high, open more than 30 days, on the web servers" is three filters.</p>
+<p>Combine them: "critical and high, open more than 30 days, on the web servers" is three filters. Then click <strong>Apply</strong>, and read the filter line to check you got what you meant.</p>
 <h3 id="then-pick-the-tool">Then pick the tool</h3>
 <ul>
-<li><strong>IP Summary</strong> (<code>sumip</code>) for "which servers are worst?"</li>
-<li><strong>Vulnerability Summary</strong> (<code>sumid</code>) for "which problems are most widespread?" Fix one widespread plugin and many hosts get better at once.</li>
-<li><strong>Vulnerability List / Detail</strong> (<code>listvuln</code>, <code>vulndetails</code>) for "show me each one," with evidence.</li>
+<li><strong>IP Summary</strong> for "which servers are worst?"</li>
+<li><strong>Vulnerability Summary</strong> for "which problems are most widespread?" Fix one widespread plugin and many hosts get better at once.</li>
+<li><strong>Vulnerability List</strong> or <strong>Vulnerability Detail List</strong> for "show me each one," with evidence.</li>
 </ul>
-<h3 id="date-filters">Date filters</h3>
-<p>In the API, date filters take a range of days: <code>0:7</code> means last seen within the past 7 days, <code>30:all</code> means first seen 30 or more days ago. In the console it's the same idea in a picker.</p>
-<p>A common mistake is to filter on last seen when you mean first seen. "Older than 30 days" for a finding that's still open is about <strong>first seen</strong>. "Old" last seen means <strong>stale</strong>.</p>
+<h3 id="first-seen-or-last-seen">First seen or last seen?</h3>
+<p>A common mistake is to filter on last observed when you mean discovered. "Open more than 30 days" for a finding that's still open is about <strong>discovered</strong> (first seen). An old <strong>last observed</strong> means <strong>stale</strong>: no recent scan looked.</p>
 <h3 id="export">Export</h3>
-<p>The console exports any analysis to CSV or PDF. With the API you build the CSV yourself with <code>Export-Csv</code>, choosing the columns, which makes it the same every time. Name exports with the date and what they hold, keep them with the ticket, and remember they're sensitive (Day 1).</p>
-<div class="admonition example">
-<p class="admonition-title">Three ways</p>
-<p>Critical and high findings open more than 30 days:</p>
-<ul>
-<li><strong>Click:</strong> Analysis &gt; Vulnerabilities, filters <strong>Severity</strong> = Critical, High and <strong>Vulnerability Discovered</strong> = more than 30 days ago, then Export.</li>
-<li><strong>Command:</strong> <code>Get-AcasVuln -Filter @{ severity = '3,4'; firstSeen = '30:all' }</code> and <code>Export-Csv</code>.</li>
-<li><strong>At scale:</strong> today's example script, run on a schedule, writes the same dated CSV every week for the review meeting.</li>
-</ul>
-</div>
+<p>The console exports any analysis view (CSV, and PDF in the real console). <strong>Export CSV</strong> exports exactly what the current tool and filters show. Name exports with the date and what they hold, keep them with the ticket, and remember they're sensitive (Day 1).</p>
 <div class="admonition abstract">
 <p class="admonition-title">Ticket it</p>
-<p>Attach the export, and write the filters you used in the note: "Cumulative, severity Critical and High, first seen 30 or more days ago, run Dec 19 at 9:15." Someone else should be able to run the same query and get the same answer.</p>
+<p>Attach the export, and write the filters you used in the note: "Cumulative, severity Critical and High, discovered more than 30 days ago, run Dec 19 at 9:15." Someone else should be able to run the same query and get the same answer.</p>
 </div>
 <div class="admonition success">
 <p class="admonition-title">Name it</p>
 <p>An export is a list of host names and findings. Use it as the ticket's checklist: one line per host and plugin, ticked off as each is fixed and verified.</p>
 </div>
-<div class="admonition info">
-<p class="admonition-title">Automate it</p>
-<p>The weekly "what's overdue" list is the same filters every week. As a script it takes seconds and never forgets a filter.</p>
-</div>
 <div class="admonition warning">
 <p class="admonition-title">Security</p>
 <p>Exports leave Tenable.sc's access controls behind. Store them only where the same people can see them (the ticket, an approved share), and delete working copies when the ticket closes.</p>
 </div>
-<h2 id="try-it">Try it</h2>
+<details class="example">
+<summary>Advanced: from the command line (RHEL first)</summary>
+<p>In the API, date filters take a range of days: <code>30:all</code> on <code>firstSeen</code> means discovered 30 or more days ago; <code>0:7</code> on <code>lastSeen</code> means seen in the past week. Severity is a list of IDs: 4 Critical, 3 High, 2 Medium, 1 Low, 0 Info.</p>
+<p><strong>On RHEL</strong>, the overdue list as a dated CSV, the same every week (a <code>cron</code> job or a systemd timer can run it):</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="nv">out</span><span class="o">=</span><span class="s2">"acas-overdue-</span><span class="k">$(</span>date<span class="w"> </span>+%Y%m%d-%H%M<span class="k">)</span><span class="s2">.csv"</span>
+acas<span class="w"> </span>analysis<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">  "type": "vuln", "sourceType": "cumulative", "startOffset": 0, "endOffset": 5000,</span>
+<span class="s1">  "query": { "type": "vuln", "tool": "vulndetails", "filters": [</span>
+<span class="s1">    { "filterName": "severity",  "operator": "=", "value": "3,4" },</span>
+<span class="s1">    { "filterName": "firstSeen", "operator": "=", "value": "30:all" } ] }</span>
+<span class="s1">}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'["DNS Name","IP","Plugin ID","Plugin Name","Severity","First Seen"],</span>
+<span class="s1">    (.response.results[] | [.dnsName, .ip, .pluginID, .pluginName, .severity.name, (.firstSeen | tonumber | todate)]) | @csv'</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">"</span>
+chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"wrote </span><span class="nv">$out</span><span class="s2">"</span>
+</code></pre></div>
+<p><strong>On Windows</strong>, with the Day 2 helpers and <code>Export-Csv</code>:</p>
 <div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
-</code></pre></div>
-<p>Critical and high, everywhere:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">severity</span> <span class="p">=</span> <span class="s1">'3,4'</span> <span class="p">}</span> <span class="p">|</span>
-    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">pluginID</span><span class="p">,</span> <span class="n">pluginName</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Severity'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">severity</span><span class="p">.</span><span class="n">name</span> <span class="p">}</span> <span class="p">}</span>
-</code></pre></div>
-<p>Now only the ones open 30 days or more:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">severity</span> <span class="p">=</span> <span class="s1">'3,4'</span><span class="p">;</span> <span class="n">firstSeen</span> <span class="p">=</span> <span class="s1">'30:all'</span> <span class="p">}</span> <span class="p">|</span>
-    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">pluginID</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Days'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="p">((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="p">(</span><span class="nb">ConvertFrom-AcasTime</span> <span class="nv">$_</span><span class="p">.</span><span class="n">firstSeen</span><span class="p">)).</span><span class="n">Days</span> <span class="p">}</span> <span class="p">}</span>
-</code></pre></div>
-<p>And which hosts haven't been seen in two weeks (stale):</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-AcasVuln</span> <span class="n">-Tool</span> <span class="n">sumip</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">lastSeen</span> <span class="p">=</span> <span class="s1">'14:all'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">ip</span>
-</code></pre></div>
-<p>The most widespread problems:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-AcasVuln</span> <span class="n">-Tool</span> <span class="n">sumid</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">severity</span> <span class="p">=</span> <span class="s1">'2,3,4'</span> <span class="p">}</span> <span class="p">|</span>
-    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">pluginID</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Severity'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">severity</span><span class="p">.</span><span class="n">name</span> <span class="p">}</span> <span class="p">},</span> <span class="n">hostTotal</span>
-</code></pre></div>
-<p>Export the overdue list:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$file</span> <span class="p">=</span> <span class="s2">"C:\Lab\ACAS\Exports\overdue-high-</span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd'</span><span class="p">)</span><span class="s2">.csv"</span>
 <span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">severity</span> <span class="p">=</span> <span class="s1">'3,4'</span><span class="p">;</span> <span class="n">firstSeen</span> <span class="p">=</span> <span class="s1">'30:all'</span> <span class="p">}</span> <span class="p">|</span>
-    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">ip</span><span class="p">,</span> <span class="n">pluginID</span><span class="p">,</span> <span class="n">pluginName</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Severity'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">severity</span><span class="p">.</span><span class="n">name</span> <span class="p">}</span> <span class="p">},</span> <span class="n">port</span><span class="p">,</span> <span class="n">solution</span> <span class="p">|</span>
-    <span class="nb">Export-Csv</span> <span class="n">-Path</span> <span class="nv">$file</span> <span class="n">-NoTypeInformation</span>
-<span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="nv">$file</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">pluginID</span><span class="p">,</span> <span class="n">Severity</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">ip</span><span class="p">,</span> <span class="n">pluginID</span><span class="p">,</span> <span class="n">pluginName</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Severity'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">severity</span><span class="p">.</span><span class="n">name</span> <span class="p">}</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Export-Csv</span> <span class="n">-Path</span> <span class="s2">"C:\Lab\ACAS\Exports\overdue-</span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="n">yyyyMMdd-HHmm</span><span class="p">)</span><span class="s2">.csv"</span> <span class="n">-NoTypeInformation</span>
 </code></pre></div>
-<h2 id="example-script">Example script</h2>
-<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
-<span class="cm">    ACAS Day 9 example: export findings open longer than a limit.</span>
-
-<span class="cm">    Writes a dated CSV of findings at or above a severity that were first</span>
-<span class="cm">    seen more than -Days ago, with the age in days and whether the host's</span>
-<span class="cm">    last scan is current. Prints a short summary by host.</span>
-<span class="cm">#&gt;</span>
-<span class="k">param</span><span class="p">(</span>
-    <span class="no">[int]</span><span class="nv">$Days</span> <span class="p">=</span> <span class="n">30</span><span class="p">,</span>
-
-    <span class="c"># 3 = High and Critical</span>
-    <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">4</span><span class="p">)]</span>
-    <span class="no">[int]</span><span class="nv">$MinSeverity</span> <span class="p">=</span> <span class="n">3</span><span class="p">,</span>
-
-    <span class="no">[string]</span><span class="nv">$Folder</span> <span class="p">=</span> <span class="s1">'C:\Lab\ACAS\Exports'</span>
-<span class="p">)</span>
-
-<span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
-
-<span class="nv">$rows</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">severity</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$MinSeverity</span><span class="p">..</span><span class="n">4</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">','</span><span class="p">;</span> <span class="n">firstSeen</span> <span class="p">=</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$Days</span><span class="p">)</span><span class="s2">:all"</span> <span class="p">}</span>
-
-<span class="nv">$report</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$f</span> <span class="k">in</span> <span class="nv">$rows</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nv">$lastSeen</span> <span class="p">=</span> <span class="nb">ConvertFrom-AcasTime</span> <span class="nv">$f</span><span class="p">.</span><span class="n">lastSeen</span>
-    <span class="no">[pscustomobject]</span><span class="p">@{</span>
-        <span class="n">Host</span>      <span class="p">=</span> <span class="nv">$f</span><span class="p">.</span><span class="n">dnsName</span>
-        <span class="n">IP</span>        <span class="p">=</span> <span class="nv">$f</span><span class="p">.</span><span class="n">ip</span>
-        <span class="n">Plugin</span>    <span class="p">=</span> <span class="nv">$f</span><span class="p">.</span><span class="n">pluginID</span>
-        <span class="n">Name</span>      <span class="p">=</span> <span class="nv">$f</span><span class="p">.</span><span class="n">pluginName</span>
-        <span class="n">Severity</span>  <span class="p">=</span> <span class="nv">$f</span><span class="p">.</span><span class="n">severity</span><span class="p">.</span><span class="n">name</span>
-        <span class="n">DaysOpen</span>  <span class="p">=</span> <span class="p">((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="p">(</span><span class="nb">ConvertFrom-AcasTime</span> <span class="nv">$f</span><span class="p">.</span><span class="n">firstSeen</span><span class="p">)).</span><span class="n">Days</span>
-        <span class="n">LastSeen</span>  <span class="p">=</span> <span class="nv">$lastSeen</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'yyyy-MM-dd'</span><span class="p">)</span>
-        <span class="n">Current</span>   <span class="p">=</span> <span class="p">((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="nv">$lastSeen</span><span class="p">).</span><span class="n">Days</span> <span class="o">-le</span> <span class="n">8</span>
-        <span class="n">Solution</span>  <span class="p">=</span> <span class="nv">$f</span><span class="p">.</span><span class="n">solution</span>
-    <span class="p">}</span>
-<span class="p">}</span>
-
-<span class="nv">$file</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$Folder</span> <span class="n">-ChildPath</span> <span class="s2">"open-over-$Days-days-</span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd'</span><span class="p">)</span><span class="s2">.csv"</span>
-<span class="nv">$report</span> <span class="p">|</span> <span class="nb">Export-Csv</span> <span class="n">-Path</span> <span class="nv">$file</span> <span class="n">-NoTypeInformation</span>
-<span class="s2">"Saved </span><span class="p">$(@(</span><span class="nv">$report</span><span class="p">).</span><span class="n">Count</span><span class="p">)</span><span class="s2"> findings to $file"</span>
-<span class="nv">$report</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">Host</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Count</span>
+<p>The lesson's example script (download below) adds the age and marks findings that aren't current.</p>
+</details>
+<h2 id="try-it">Try it</h2>
+<p>In the <a href="console.html">practice scan console</a>, <strong>Analysis &gt; Vulnerabilities</strong>:</p>
+<ol>
+<li>Tick <strong>Critical</strong> and <strong>High</strong> under Severity and click <strong>Apply</strong>. Read the filter line.</li>
+<li>Set <strong>Vulnerability discovered</strong> to <strong>More than</strong> <code>30</code> days ago and <strong>Apply</strong>. What's left?</li>
+<li>Switch between the tools with the same filters on. What does each one answer?</li>
+<li>Click <strong>Export CSV</strong>. The file downloads, and the message tells you its name and row count.</li>
+</ol>
+<h2 id="example">Example</h2>
+<p>The ticket note that goes with the export:</p>
+<div class="language-text highlight"><pre><span></span><code>Overdue findings export: acas-vulndetails-20261225-0915.csv (7 rows)
+Source: cumulative. Filters: Severity Critical, High; discovered more than 30 days ago;
+not accepted. Tool: Vulnerability Detail List. Run Dec 25, 2026 09:15 by lab.test.
+Note: LAB-SQL01's 4 rows (2 of them failed compliance checks) are at its old address and
+last seen 37 days ago: not current (Day 3).
 </code></pre></div>
 <h2 id="lab">Lab</h2>
-<div class="lab-open"><a class="btn btn-primary" href="lab-09.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<div class="lab-open"><a class="btn btn-primary" href="lab-09.html">Open the lab workspace &rsaquo;</a><p>The steps beside the practice scan console, with a box for your ticket notes.</p></div>
 <ol>
 <li>List every critical and high finding. How many are there, and on which hosts?</li>
-<li>Narrow it to the ones first seen 30 or more days ago. Which is the oldest?</li>
-<li>Find the hosts whose last scan is more than 14 days old. Why is that host stale? (Day 3.)</li>
+<li>Narrow it to the ones discovered more than 30 days ago. Which is the oldest?</li>
+<li>Clear the filters and find the findings last observed more than 14 days ago. Why are they stale? (Day 3.)</li>
 <li>Run the Vulnerability Summary for medium and up. Which plugin would fix the most hosts at once?</li>
-<li>Export the overdue list to a dated CSV and read it back.</li>
-<li>Run the example script (<code>C:\Lab\Scripts\day-09-Export-AgedFindings.ps1</code>). Which findings does it mark as not current?</li>
-<li>Write the ticket note for the export: the filters, the time you ran it, and the file name.</li>
+<li>Export the overdue list (critical and high, discovered more than 30 days ago) as a CSV.</li>
+<li>Write the ticket note for the export in your notes: the filters, the time you ran it, and the file name.</li>
 </ol>
 <h2 id="check-yourself">Check yourself</h2>
 <ol>
 <li>
-<p>You want findings that have been open more than 30 days. First seen or last seen?</p>
+<p>You want findings that have been open more than 30 days. Discovered or last observed?</p>
 <details class="question">
 <summary>Answer</summary>
-<p>First seen, 30 or more days ago. An old last seen means stale, not overdue.</p>
+<p>Discovered (first seen) more than 30 days ago. An old last observed means stale, not overdue.</p>
 </details>
 </li>
 <li>
 <p>Which tool answers "which problem is on the most hosts?"</p>
 <details class="question">
 <summary>Answer</summary>
-<p>Vulnerability Summary, <code>sumid</code> in the API.</p>
+<p>The Vulnerability Summary.</p>
 </details>
 </li>
 <li>
-<p>What does the date filter <code>0:7</code> on last seen mean?</p>
+<p>What does an export hold?</p>
 <details class="question">
 <summary>Answer</summary>
-<p>Last seen within the past 7 days: current results.</p>
+<p>Exactly what the current tool and filters show, so write the filters down with it.</p>
 </details>
 </li>
 <li>
@@ -221,7 +177,7 @@
 <p>So someone else can run the same query and get the same answer.</p>
 </details>
 </li>
-</ol><p class="download"><a href="../scripts/acas/day-09-Export-AgedFindings.ps1" download>Download this lesson&rsquo;s example script (day-09-Export-AgedFindings.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-09-Export-AgedFindings.ps1": "<#\n    ACAS Day 9 example: export findings open longer than a limit.\n\n    Writes a dated CSV of findings at or above a severity that were first\n    seen more than -Days ago, with the age in days and whether the host's\n    last scan is current. Prints a short summary by host.\n#>\nparam(\n    [int]$Days = 30,\n\n    # 3 = High and Critical\n    [ValidateRange(1, 4)]\n    [int]$MinSeverity = 3,\n\n    [string]$Folder = 'C:\\Lab\\ACAS\\Exports'\n)\n\n. C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1\n\n$rows = Get-AcasVuln -Filter @{ severity = ($MinSeverity..4) -join ','; firstSeen = \"$($Days):all\" }\n\n$report = foreach ($f in $rows) {\n    $lastSeen = ConvertFrom-AcasTime $f.lastSeen\n    [pscustomobject]@{\n        Host      = $f.dnsName\n        IP        = $f.ip\n        Plugin    = $f.pluginID\n        Name      = $f.pluginName\n        Severity  = $f.severity.name\n        DaysOpen  = ((Get-Date) - (ConvertFrom-AcasTime $f.firstSeen)).Days\n        LastSeen  = $lastSeen.ToString('yyyy-MM-dd')\n        Current   = ((Get-Date) - $lastSeen).Days -le 8\n        Solution  = $f.solution\n    }\n}\n\n$file = Join-Path -Path $Folder -ChildPath \"open-over-$Days-days-$(Get-Date -Format 'yyyy-MM-dd').csv\"\n$report | Export-Csv -Path $file -NoTypeInformation\n\"Saved $(@($report).Count) findings to $file\"\n$report | Group-Object -Property Host | Select-Object -Property Name, Count\n"}</script>
+</ol><p class="download"><a href="../scripts/acas/day-09-Export-AgedFindings.ps1" download>Download this lesson&rsquo;s example script (day-09-Export-AgedFindings.ps1)</a></p>
 <div class="lesson-done" data-progress="acas/day-09" data-unit="Day"></div>
 <nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-08.html"><small>&larr; Previous</small>Day 8: Reading results like an assessor</a><a class="next" href="day-10.html"><small>Next &rarr;</small>Day 10: Patches, IAVMs and what to fix first</a></nav>
 </article></main>

@@ -2,18 +2,20 @@
 
 **Goal:** work the whole loop for two findings on one server: ticket, fix, re-scan, compare the results by plugin ID, and close with the scan as proof.
 
-**Time:** about 15 minutes reading, 35 minutes lab.
+**Time:** about 15 minutes reading, 30 minutes lab.
 
 ## Read
 
 ### The loop
 
 1. **Ticket:** the findings by plugin ID, the server, the scan result they came from, and the plan.
-2. **Before:** save the current findings for that server (a scan result ID and an export).
+2. **Before:** note the scan result ID that shows the findings now.
 3. **Fix:** the change, with notes as you go (Sysadmin Day 2), on a test server first if the change could break something.
 4. **Re-scan** just that server with the same policy (Day 7), credentialed (Day 6).
 5. **Compare** the new scan result with the old one by plugin ID: each finding is **fixed**, **still open**, or **new**.
 6. **Close** with the new scan result ID and the comparison. If anything is still open, the ticket stays open.
+
+In the practice console, a scan result's page has a **Compare with** box: pick the earlier result and it lists each finding as FIXED, STILL OPEN or NEW. In the real console you get the same answer by opening each result in Analysis, filtered to the host, side by side (or with the mitigated view).
 
 ### Gone means gone from a credentialed scan
 
@@ -25,147 +27,81 @@ A finding missing from a scan isn't fixed unless the scan could have seen it. Ch
 
 ### Today's two findings
 
-LAB-WEB01's HTTPS service offers TLS 1.0 (plugin 104743) and 3DES ciphers (plugin 42873). On Windows, both are controlled by **SCHANNEL** registry settings:
-
-- `HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.0\Server`, value `Enabled` = 0 (and `DisabledByDefault` = 1).
-- `HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Ciphers\Triple DES 168`, value `Enabled` = 0.
-
-On a real server, SCHANNEL changes take effect after a **restart**, and turning off an old protocol can break old clients that connect to the server. Test first, and plan the restart into a window. (The lab's scan sees the change straight away.)
-
-!!! example "Three ways"
-    Turning off TLS 1.0 and 3DES on a web server:
-
-    - **Click:** `regedit` on the server, or a tool your organization approves for SCHANNEL settings, then restart.
-    - **Command:** `New-Item` and `New-ItemProperty` under the SCHANNEL keys through `Invoke-Command`, then a planned restart.
-    - **At scale:** the group policy (or configuration baseline) that sets SCHANNEL on every web server, so the next server built doesn't come back with the same findings.
+LAB-WEB01's HTTPS service offers TLS 1.0 (plugin 104743) and 3DES ciphers (plugin 42873). On Windows, both are controlled by **SCHANNEL** registry settings, and on a real server the change takes effect after a **restart**. Turning off an old protocol can break old clients that connect to the server, so it's tested first and the restart planned into a window. (The lab's scan sees the change straight away.)
 
 !!! abstract "Ticket it"
-    The before scan result ID and the findings by plugin; each registry change with the server name; the restart time; the after scan result ID; and the comparison table: plugin, before, after, status.
+    The before scan result ID and the findings by plugin; each change with the server name; the restart time; the after scan result ID; and the comparison table: plugin, before, after, status.
 
 !!! success "Name it"
     LAB-WEB02 has the same two findings. Fixing LAB-WEB01 doesn't close them there. Name each server in the ticket, and close each one with its own re-scan.
 
-!!! info "Automate it"
-    Comparing two scan results by plugin ID by hand is slow and easy to get wrong. Today's example script does it the same way every time, and its table is the proof for the ticket.
-
 !!! warning "Security"
     Some old applications and monitoring tools still only speak TLS 1.0. Check what connects to the server (IIS logs, the app owner) before turning it off on production, and have a way back. Don't fix this by stopping HTTPS or blocking the scanner: the finding goes away and the weakness stays.
 
+??? example "Advanced: from the command line (RHEL first)"
+    **On RHEL**, compare two scan results for one host by plugin ID (the individual source takes the scan result's ID):
+
+    ```bash
+    plugins() {  # plugins <scan result id>: the medium-and-up plugin IDs for LAB-WEB01
+        acas analysis -X POST -H 'Content-Type: application/json' -d "{
+          \"type\": \"vuln\", \"sourceType\": \"individual\", \"scanID\": \"$1\", \"view\": \"all\",
+          \"query\": { \"type\": \"vuln\", \"tool\": \"listvuln\", \"filters\": [
+            { \"filterName\": \"dnsName\", \"operator\": \"=\", \"value\": \"lab-web01.lab.local\" },
+            { \"filterName\": \"severity\", \"operator\": \"=\", \"value\": \"2,3,4\" } ] } }" |
+        jq -r '.response.results[].pluginID' | sort -u
+    }
+    comm <(plugins 1205) <(plugins 1207) --output-delimiter=' | ' |
+        awk -F' \\| ' '{ if ($1) print $1, "FIXED"; else if ($2) print $2, "NEW"; else print $3, "STILL OPEN" }'
+    ```
+
+    You can also check the fix itself from RHEL before the re-scan: `openssl s_client -connect lab-web01.lab.local:443 -tls1` should fail once TLS 1.0 is off.
+
+    **On Windows**, the SCHANNEL settings on the server (then a planned restart):
+
+    ```powershell
+    Invoke-Command -ComputerName LAB-WEB01 -ScriptBlock {
+        $base = 'HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL'
+        New-Item -Path "$base\Protocols\TLS 1.0\Server" -Force | Out-Null
+        New-ItemProperty -Path "$base\Protocols\TLS 1.0\Server" -Name Enabled -Value 0 -PropertyType DWord -Force
+        New-ItemProperty -Path "$base\Protocols\TLS 1.0\Server" -Name DisabledByDefault -Value 1 -PropertyType DWord -Force
+        New-Item -Path "$base\Ciphers\Triple DES 168" -Force | Out-Null
+        New-ItemProperty -Path "$base\Ciphers\Triple DES 168" -Name Enabled -Value 0 -PropertyType DWord -Force
+    }
+    ```
+
+    The at-scale fix is the group policy or configuration baseline that sets SCHANNEL on every web server. The lesson's example script (download below) compares two scan results the same way every time.
+
 ## Try it
 
-Before: the findings on LAB-WEB01 and the scan result they came from:
+In the [practice scan console](console.html):
 
-```powershell
-. C:\Lab\Scripts\day-02-AcasHelpers.ps1
-$before = (Invoke-AcasApi -Path 'scanResult?fields=name,status,startTime').usable | Where-Object name -like '*weekly*' | Select-Object -First 1
-"Before: scan result $($before.id)"
-Get-AcasVuln -ScanResultId $before.id -Filter @{ dnsName = 'lab-web01.lab.local'; severity = '2,3,4' } |
-    Select-Object -Property pluginID, pluginName, port
-```
+1. Open **Scans > Scan Results** and the newest weekly result. Click LAB-WEB01's row to see its findings in that result.
+2. Open plugin 104743 and plugin 42873 for LAB-WEB01: port and evidence.
+3. On **Lab servers**, read LAB-WEB01's TLS 1.0 and Triple DES lines.
 
-What are the SCHANNEL settings now? (A key that isn't there means Windows uses its default.)
+## Example
 
-```powershell
-Invoke-Command -ComputerName LAB-WEB01 -ScriptBlock {
-    $base = 'HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL'
-    Test-Path -Path "$base\Protocols\TLS 1.0\Server"
-    Test-Path -Path "$base\Ciphers\Triple DES 168"
-}
-```
+The closing note:
 
-The fix:
-
-```powershell
-Invoke-Command -ComputerName LAB-WEB01 -ScriptBlock {
-    $base = 'HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL'
-
-    # TLS 1.0 off for the server side
-    New-Item -Path "$base\Protocols\TLS 1.0\Server" -Force | Out-Null
-    New-ItemProperty -Path "$base\Protocols\TLS 1.0\Server" -Name Enabled -Value 0 -PropertyType DWord -Force | Out-Null
-    New-ItemProperty -Path "$base\Protocols\TLS 1.0\Server" -Name DisabledByDefault -Value 1 -PropertyType DWord -Force | Out-Null
-
-    # 3DES off
-    New-Item -Path "$base\Ciphers\Triple DES 168" -Force | Out-Null
-    New-ItemProperty -Path "$base\Ciphers\Triple DES 168" -Name Enabled -Value 0 -PropertyType DWord -Force | Out-Null
-
-    Get-ItemProperty -Path "$base\Protocols\TLS 1.0\Server", "$base\Ciphers\Triple DES 168" | Select-Object -Property PSChildName, Enabled
-}
-```
-
-On a real server, the restart comes next (in the window):
-
-```powershell
-Restart-Computer -ComputerName LAB-WEB01 -WhatIf
-```
-
-Re-scan LAB-WEB01 only, and wait for it (Day 7's script):
-
-```powershell
-$after = C:\Lab\Scripts\day-07-Start-HostRescan.ps1 -ComputerName LAB-WEB01
-$after
-```
-
-Compare the two scan results for LAB-WEB01:
-
-```powershell
-C:\Lab\Scripts\day-12-Compare-ScanResult.ps1 -BeforeId $before.id -AfterId $after.ScanResult -ComputerName LAB-WEB01
-```
-
-## Example script
-
-```powershell
-<#
-    ACAS Day 12 example: compare two scan results for one host, by plugin.
-
-    For every plugin at or above a severity in either result: was it there
-    before, is it there after, and so FIXED, STILL OPEN or NEW. Checks first
-    that the after scan scanned the host with credentials, because a finding
-    missing from a scan that couldn't see it isn't fixed.
-#>
-param(
-    [Parameter(Mandatory)][string]$BeforeId,
-    [Parameter(Mandatory)][string]$AfterId,
-    [Parameter(Mandatory)][string]$ComputerName,
-
-    [ValidateRange(0, 4)]
-    [int]$MinSeverity = 2
-)
-
-. C:\Lab\Scripts\day-02-AcasHelpers.ps1
-
-$dns = "$ComputerName.lab.local".ToLower()
-$levels = ($MinSeverity..4) -join ','
-
-# Is the after scan good enough to prove anything?
-$info = Get-AcasVuln -ScanResultId $AfterId -Filter @{ pluginID = '19506'; dnsName = $dns }
-if (-not $info) { throw "Scan result $AfterId didn't scan $ComputerName. Nothing can be called fixed." }
-if ($info.pluginText -notmatch 'Credentialed checks : yes') { Write-Warning "Scan result $AfterId wasn't credentialed for $ComputerName. Findings that need credentials can't be called fixed." }
-
-$was = @(Get-AcasVuln -ScanResultId $BeforeId -Filter @{ dnsName = $dns; severity = $levels })
-$now = @(Get-AcasVuln -ScanResultId $AfterId -Filter @{ dnsName = $dns; severity = $levels })
-
-$plugins = @($was.pluginID) + @($now.pluginID) | Where-Object { $_ } | Sort-Object -Unique
-foreach ($id in $plugins) {
-    $before = $was | Where-Object pluginID -eq $id | Select-Object -First 1
-    $after = $now | Where-Object pluginID -eq $id | Select-Object -First 1
-    [pscustomobject]@{
-        Plugin = $id
-        Name   = if ($before) { $before.pluginName } else { $after.pluginName }
-        Status = if ($before -and -not $after) { 'FIXED' } elseif ($before) { 'STILL OPEN' } else { 'NEW' }
-    }
-}
+```text
+LAB-WEB01 (10.10.20.21): TLS 1.0 and 3DES turned off in SCHANNEL, restarted Sunday 01:10.
+Before: scan result 1205   After: scan result 1207 (credentialed, same policy)
+Plugin  Name                         Before  After  Status
+42873   SWEET32 (3DES)               yes     no     FIXED
+104743  TLS 1.0                      yes     no     FIXED
+900230  LabZip < 24.07               yes     yes    STILL OPEN (separate fix, Day 10 line 2)
+LAB-WEB02 still has 42873 and 104743: next step in this ticket, its own re-scan.
 ```
 
 ## Lab
 
-1. Find the newest weekly scan result, and LAB-WEB01's medium-and-up findings in it. Open a ticket with them (through the Redmine API, Sysadmin Day 17, or on paper).
+1. Find the newest weekly scan result, and LAB-WEB01's medium-and-up findings in it. Note the result ID: that's your "before".
 2. Read plugins 104743 and 42873 on LAB-WEB01: port and evidence.
-3. Check the SCHANNEL keys on LAB-WEB01, then make the fix.
-4. Preview the restart, and write when it would happen on a real server.
-5. Re-scan LAB-WEB01 with Day 7's script, and note the new scan result ID.
-6. Run the example script (`C:\Lab\Scripts\day-12-Compare-ScanResult.ps1`) with the before and after IDs. Which plugins are FIXED, and what's STILL OPEN?
-7. Is LAB-WEB01's LabZip finding still open? Why didn't today's change touch it?
-8. Write the closing note: the before and after scan result IDs, the comparison table, and that LAB-WEB02 still needs the same fix (a ticket of its own, or the next step in this one).
+3. Get the fix made: on **Lab servers**, turn off TLS 1.0 and 3DES on LAB-WEB01 (on a real server, in a window, with a restart).
+4. Re-scan LAB-WEB01 only, with the credentialed policy (Day 7), and note the new scan result ID.
+5. Open the new result and use **Compare with** to compare it with your "before" result. Which plugins are FIXED, and what's STILL OPEN?
+6. Why didn't today's change touch the LabZip finding?
+7. Write the closing note in your notes: the before and after scan result IDs, the comparison, and that LAB-WEB02 still needs the same fix.
 
 ## Check yourself
 

@@ -2,7 +2,7 @@
 
 **Goal:** turn a list of findings into a fix list by server and by fix, and put it in order using IAVM due dates, severity and exploitability.
 
-**Time:** about 15 minutes reading, 30 minutes lab.
+**Time:** about 15 minutes reading, 25 minutes lab.
 
 ## Read
 
@@ -26,6 +26,8 @@ Findings and fixes aren't one to one. One cumulative update can close a dozen pl
 2. Order the lines.
 3. Each line becomes a change (or a step in one), with its servers as the checklist.
 
+The **Vulnerability Summary** helps: one row per plugin, with how many hosts have it. Click a row to see the hosts.
+
 ### What first
 
 A common order, unless your organization says otherwise:
@@ -36,104 +38,75 @@ A common order, unless your organization says otherwise:
 
 And within any of these: things you can do now (a setting) before things that need a window and a reboot (a patch).
 
-!!! example "Three ways"
-    Finding what a notice covers:
-
-    - **Click:** Analysis > Vulnerabilities, filter **Cross References** = `IAVA|2026-A-0907` (or the plugin ID from the notice), tool **IP Summary**.
-    - **Command:** `Get-AcasVuln -Filter @{ xref = 'IAVA 2026-A-0907' }`.
-    - **At scale:** today's example script groups every finding by fix and puts the notices with due dates first.
-
 !!! abstract "Ticket it"
     One ticket per fix line, or one per notice: the IAVA number and dates, the plugin IDs, every affected server by name, the change you'll make, and the window. If the comply date can't be met, the ticket says so before the date, with the POA&M.
 
 !!! success "Name it"
     "Patch the servers for 2026-A-0901" names nothing. "Install KB5035857 on LAB-SQL01" can be done, checked and proved.
 
-!!! info "Automate it"
-    Grouping a few findings by hand is easy; grouping a whole network's isn't. A script that builds the fix list the same way every week gives everyone the same plan.
-
 !!! warning "Security"
     A missing credentialed scan can hide affected servers: a notice only "covers two servers" if every server in scope was scanned with credentials (Day 6). Check before you report a count.
 
+??? example "Advanced: from the command line (RHEL first)"
+    **On RHEL**, every finding a notice covers, by its cross reference, one line per host:
+
+    ```bash
+    acas analysis -X POST -H 'Content-Type: application/json' -d '{
+      "type": "vuln", "sourceType": "cumulative",
+      "query": { "type": "vuln", "tool": "listvuln",
+                 "filters": [ { "filterName": "xref", "operator": "=", "value": "IAVA|2026-A-0907" } ] }
+    }' | jq -r '.response.results[] | [.dnsName, .ip, .pluginID, .pluginName] | @tsv'
+    ```
+
+    And a rough fix list: medium and up, grouped by solution, with the hosts each fix covers:
+
+    ```bash
+    acas analysis -X POST -H 'Content-Type: application/json' -d '{
+      "type": "vuln", "sourceType": "cumulative", "endOffset": 5000,
+      "query": { "type": "vuln", "tool": "vulndetails",
+                 "filters": [ { "filterName": "severity", "operator": "=", "value": "2,3,4" } ] }
+    }' | jq -r '.response.results | group_by(.solution)[] |
+        "\(.[0].solution)\n    plugins: \([.[].pluginID] | unique | join(", "))   hosts: \([.[].dnsName] | unique | join(", "))"'
+    ```
+
+    **On Windows**, with the Day 2 helpers:
+
+    ```powershell
+    . C:\Lab\Scripts\day-02-AcasHelpers.ps1
+    Get-AcasVuln -Filter @{ xref = 'IAVA 2026-A-0907' } | Select-Object -Property dnsName, ip, pluginID, pluginName
+    Get-AcasVuln -Filter @{ severity = '2,3,4' } | Group-Object -Property solution |
+        Select-Object -Property Count, @{ Name = 'Hosts'; Expression = { ($_.Group.dnsName | Sort-Object -Unique) -join ', ' } }, Name
+    ```
+
+    The lesson's example script (download below) builds the whole ordered fix list.
+
 ## Try it
 
-The notices in the lab folder:
+In the [practice scan console](console.html):
 
-```powershell
-Get-ChildItem -Path C:\Lab\ACAS\Notices
-Get-Content -Path C:\Lab\ACAS\Notices\IAVA-2026-A-0901.txt
-```
+1. Open **Lab servers › Notices** and read both notices: what they affect, and their dates.
+2. In **Analysis > Vulnerabilities**, filter **Cross reference contains** `IAVA` and use the **Vulnerability List**. Which plugins carry a notice?
+3. Change the filter to `2026-A-0901`. Which server does it cover?
+4. Clear the filters, tick Critical, High and Medium, and use the **Vulnerability Summary**. Open each plugin's detail and read its **Solution**.
 
-Which findings carry an IAVA reference?
+## Example
 
-```powershell
-. C:\Lab\Scripts\day-02-AcasHelpers.ps1
-Get-AcasVuln -Filter @{ xref = 'IAVA' } | Select-Object -Property dnsName, pluginID, xref, @{ Name = 'Severity'; Expression = { $_.severity.name } }
-```
+The first three lines of the fix list, in order:
 
-Everything this one notice covers:
-
-```powershell
-Get-AcasVuln -Filter @{ xref = 'IAVA 2026-A-0901' } | Select-Object -Property dnsName, ip, pluginID, pluginName
-```
-
-Group the medium-and-up findings by their fix:
-
-```powershell
-Get-AcasVuln -Filter @{ severity = '2,3,4' } |
-    Group-Object -Property solution |
-    Select-Object -Property Count, @{ Name = 'Hosts'; Expression = { ($_.Group.dnsName | Sort-Object -Unique) -join ', ' } }, Name |
-    Format-List
-```
-
-## Example script
-
-```powershell
-<#
-    ACAS Day 10 example: a fix list, grouped by fix and put in order.
-
-    Groups findings by their solution: one line per fix, with the plugins it
-    closes, the servers it's on, any IAVA, the worst severity and whether an
-    exploit is public. IAVA items come first, then by severity, exploit and
-    the number of servers.
-#>
-param(
-    # 2 = Medium and up
-    [ValidateRange(1, 4)]
-    [int]$MinSeverity = 2
-)
-
-. C:\Lab\Scripts\day-02-AcasHelpers.ps1
-
-$rows = Get-AcasVuln -Filter @{ severity = ($MinSeverity..4) -join ',' }
-
-$fixes = foreach ($group in $rows | Group-Object -Property solution) {
-    $worst = ($group.Group | ForEach-Object { [int]$_.severity.id } | Measure-Object -Maximum).Maximum
-    $iava = ($group.Group.xref | Where-Object { $_ -match 'IAVA' } | Sort-Object -Unique) -join ', '
-    [pscustomobject]@{
-        Fix      = $group.Name
-        Plugins  = ($group.Group.pluginID | Sort-Object -Unique) -join ', '
-        Servers  = ($group.Group.dnsName | ForEach-Object { $_.Split('.')[0].ToUpper() } | Sort-Object -Unique) -join ', '
-        IAVA     = $iava
-        Severity = $worst
-        Exploit  = [bool]($group.Group | Where-Object exploitAvailable -eq 'Yes')
-    }
-}
-
-$fixes |
-    Sort-Object -Property @{ Expression = { [bool]$_.IAVA }; Descending = $true }, @{ Expression = 'Severity'; Descending = $true },
-        @{ Expression = 'Exploit'; Descending = $true }, @{ Expression = { $_.Servers.Split(',').Count }; Descending = $true } |
-    Format-List -Property Fix, Plugins, Servers, IAVA, Severity, Exploit
+```text
+1. Install KB5035857 (restart)            900101 Critical   LAB-SQL01               IAVA 2026-A-0901, comply date passed
+2. Update or remove LabZip (no restart)   900230 High       LAB-WEB01, LAB-WEB02    IAVA 2026-A-0907, comply in 20 days
+3. Turn off 3DES and TLS 1.0 (restart)    42873, 104743     LAB-WEB01, LAB-WEB02    no notice; high, 210 days open
 ```
 
 ## Lab
 
 1. Read the two notices. What does each affect, and when must each be fixed by?
-2. Find every finding with an IAVA reference. Which servers does IAVA 2026-A-0901 cover?
-3. Group the medium-and-up findings by fix. Which fix closes the most findings?
-4. Run the example script (`C:\Lab\Scripts\day-10-Get-FixList.ps1`). Do you agree with its order? What would you move, and why?
-5. Check the order isn't missing anything: was every server in it scanned with credentials? (Day 6.) What does that mean for the LabZip line?
-6. Write the first three fix lines as tickets: the fix, the plugins, the servers by name, the IAVA and its date, and whether it needs a window and a reboot.
+2. Find every finding with an IAVA reference.
+3. Which servers does IAVA 2026-A-0901 cover?
+4. Group the medium-and-up findings by fix with the Vulnerability Summary. Which fix covers the most hosts?
+5. Check the fix list isn't missing anything: was every server scanned with credentials? (Day 6.) What does that mean for the LabZip line?
+6. In your notes, write the first three fix lines as tickets: the fix, the plugins, the servers by name, the IAVA and its date, and whether it needs a window and a restart.
 
 ## Check yourself
 

@@ -14,6 +14,18 @@
    "why": "Tenable.sc is the console. Nessus scanners do the scanning."
   },
   {
+   "day": 2,
+   "q": "You need to prove a finding is gone after a fix. Which source do you analyze?",
+   "o": [
+    "The cumulative view",
+    "The dashboard",
+    "The scan result from the re-scan, on its own",
+    "Any export from last month"
+   ],
+   "a": 2,
+   "why": "One scan result shows exactly what that scan found. Cumulative data changes with every scan."
+  },
+  {
    "day": 3,
    "q": "Why is a static IP asset list risky over time?",
    "o": [
@@ -74,11 +86,23 @@
    "why": "You check that evidence on the server and put it in the ticket."
   },
   {
+   "day": 7,
+   "q": "You just launched a re-scan. When can you read its findings?",
+   "o": [
+    "Straight away",
+    "When the scan result's status is Completed",
+    "After the next weekly scan",
+    "Only from the dashboard"
+   ],
+   "a": 1,
+   "why": "A scan that's queued or running hasn't looked at every host yet."
+  },
+  {
    "day": 9,
    "q": "You want findings open more than 30 days. Which date do you filter on?",
    "o": [
     "Last seen, 30 or more days ago",
-    "First seen, 30 or more days ago",
+    "Vulnerability discovered (first seen), more than 30 days ago",
     "Plugin publication date",
     "Patch publication date"
    ],
@@ -96,6 +120,18 @@
    ],
    "a": 1,
    "why": "A finding can vanish just because the host wasn't scanned or the login failed."
+  },
+  {
+   "day": 11,
+   "q": "A compliance check shows FAILED. What does its output give you?",
+   "o": [
+    "The remote value and the policy value",
+    "Only the plugin name",
+    "The scan account's password",
+    "The CVSS score"
+   ],
+   "a": 0,
+   "why": "The remote value is what the server has; the policy value is what the STIG wants."
   },
   {
    "day": 13,

@@ -55,7 +55,7 @@ COURSES = [
     dict(slug='sysadmin', review=True, reviewed=[], title='SysAdmin for Full Stack', short='SysAdmin', status='live', workspace=True,
          meta='Month of lunches · 20 lessons', plan='sysadmin.md',
          desc='Windows Server 2022, IIS 10, SQL Server 2022 and SolarWinds monitoring, plus trouble ticketing done well.'),
-    dict(slug='acas', review=True, reviewed=[], title='ACAS: scanning and compliance', short='ACAS', status='live', workspace=True,
+    dict(slug='acas', review=True, reviewed=[], title='ACAS: scanning and compliance', short='ACAS', status='live', workspace=True, console=True,
          meta='15 lessons', plan='acas.md',
          desc='Run credentialed scans of exact server lists, read results like an assessor, fix, re-scan and prove it.'),
     dict(slug='iis-admin', review=True, reviewed=[], title='IIS administration', short='IIS', status='live', workspace=True,
@@ -125,7 +125,7 @@ THEME_BOOT = ("<script>try{var t=localStorage.getItem('ps-course-theme');"
               "if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>")
 
 
-def page(title, body, rel, active='', scripts=False, desc='', body_class='', body_attrs=''):
+def page(title, body, rel, active='', scripts=False, desc='', body_class='', body_attrs='', extra_js=()):
     def link(label, href, key):
         return '<a href="%s%s"%s>%s</a>' % (rel, href, ' class="active" aria-current="page"' if key == active else '', label)
     items = []
@@ -145,6 +145,7 @@ def page(title, body, rel, active='', scripts=False, desc='', body_class='', bod
     js = ''
     if scripts:
         js = ''.join('<script src="%sassets/%s"></script>\n' % (rel, f) for f in ('psref.js', 'pssim.js', 'explain.js', 'tryit.js'))
+    js += ''.join('<script src="%sassets/%s"></script>\n' % (rel, f) for f in extra_js)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -331,7 +332,50 @@ def lab_section(text):
     return m.group(1).strip() if m else ''
 
 
+def build_console_lab_page(course, num, title, lab_md, titles):
+    nums = [n for _, _, n in titles]
+    i = nums.index(num)
+    prev_lab = f'<a class="btn btn-ghost" href="lab-{nums[i - 1]:02d}.html">&larr; Day {nums[i - 1]} lab</a>' if i > 0 else ''
+    next_lab = f'<a class="btn btn-ghost" href="lab-{nums[i + 1]:02d}.html">Day {nums[i + 1]} lab &rarr;</a>' if i < len(nums) - 1 else ''
+    guide = fix_links(md_to_html(lab_md))
+    labs = LAB_PLANS.get(course['slug']) or {}
+    steps = labs.get('labs', {}).get(str(num))
+    plan_json = ''
+    if steps:
+        nxt = [f'day-{nums[i + 1]:02d}.html', f'Day {nums[i + 1]} lesson &rarr;'] if i < len(nums) - 1 else ['../index.html', 'Back to all courses']
+        plan = {'steps': steps, 'next': [nxt[0], nxt[1].replace('&rarr;', '\u2192')]}
+        plan_json = '<script type="application/json" class="scc-plan">' + json.dumps(plan, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+    body = f'''<div class="lab-bar">
+<div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">{esc(course['short'])}</a> &rsaquo; <a href="day-{num:02d}.html">Day {num}</a> &rsaquo; Lab</div>
+<span class="spacer"></span>
+<a class="btn btn-ghost" href="day-{num:02d}.html#lab">Back to the lesson</a>{prev_lab}{next_lab}
+</div>
+<main class="lab-main">
+<div class="scc-host" data-scconsole data-store="psa-{course['slug']}-lab-{num:02d}">
+{plan_json}
+<div class="scc-guide-src">
+<h2>Day {num} lab: {esc(title)}</h2>
+{guide}
+</div>
+</div>
+</main>'''
+    write(os.path.join(OUT, course['slug'], f'lab-{num:02d}.html'),
+          page(f'Day {num} lab: {title}', body, '../', 'courses', body_class='lab-page', extra_js=('scconsole.js',)))
+
+
+def build_console_page(course):
+    body = f'''<main class="wrap"><article class="lesson"><div class="crumbs"><a href="../index.html">Courses</a> &rsaquo; <a href="index.html">{esc(course['short'])}</a> &rsaquo; Practice scan console</div>
+<h1>Practice scan console</h1>
+<p>A pretend scan console laid out like the Tenable.sc web console: dashboard, vulnerability analysis, scan results, scans, asset lists, reports and risk acceptance requests. <strong>Lab servers</strong> stands in for changes made on the servers themselves, so a re-scan has something to find. Every server and finding is made up, and nothing leaves your browser. <strong>lab.test &#9662; &rsaquo; Reset lab</strong> starts it over.</p>
+<div class="scc-freepage"><div class="scc-host" data-scconsole data-store="psa-{course['slug']}-console"></div></div>
+</article></main>'''
+    write(os.path.join(OUT, course['slug'], 'console.html'),
+          page('Practice scan console', body, '../', 'courses', desc='Practice the Tenable.sc web console with made-up servers and findings.', extra_js=('scconsole.js',)))
+
+
 def build_lab_page(course, num, title, lab_md, titles):
+    if course.get('console'):
+        return build_console_lab_page(course, num, title, lab_md, titles)
     unit = course.get('unit', 'Day')
     nums = [n for _, _, n in titles]
     i = nums.index(num)
@@ -518,7 +562,7 @@ def build_live(course):
 {f'<h2 class="side-testing">Ready for testing</h2><ol class="side-testing">{test_items}</ol>' if test_items else ''}
 {planned_html}
 {labs_html}
-<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<h2>Also</h2><ol>{'<li><a href="console.html"><span class="day">&#9672;</span>Practice scan console</a></li>' if course.get('console') else ''}<li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
 <li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
 {'' if course.get('lang') else '<li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li>'}</ol>
 </details></aside>'''
@@ -556,6 +600,7 @@ def build_live(course):
         body_html = body_html.replace('</h1>', '</h1>\n<p><a class="btn btn-primary" href="day-01.html">Start ' + unit + ' 1 &rarr;</a> '
                                       + ('' if course.get('lang') else '<a class="btn btn-ghost" href="../labs/setup.html">Set up your lab first</a> '
                                              '<a class="btn btn-ghost" href="cheatsheet.html">Cheat sheet</a>')
+                                      + (' <a class="btn btn-ghost" href="console.html">Practice scan console</a>' if course.get('console') else '')
                                       + (' <a class="btn btn-ghost" href="quiz.html">Final quiz</a>' if has_quiz else '') + '</p>'
                                       f'<div class="course-progress" data-course="{course["slug"]}" data-total="{len(titles)}" data-unit="{unit}"></div>', 1)
     body = f'''<main class="wrap with-sidebar">{sidebar('index.html')}
@@ -578,12 +623,14 @@ def build_live(course):
             body_html = body_html.replace(
                 '</h1>',
                 f'</h1>\n<div class="lesson-start"><a class="btn btn-primary" href="lab-{num:02d}.html">Start the {unit} {num} lab &rsaquo;</a>'
-                + ('<p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>' if guided else
+                + ('<p>Guided, one step at a time in the practice scan console: each step ticks itself when you do it.</p></div>' if guided and course.get('console') else
+                   '<p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>' if guided else
                    '<p>The lab steps beside a practice console, so you can try each one as you go.</p></div>'), 1)
             body_html = body_html.replace(
                 '<h2 id="lab">Lab</h2>',
                 f'<h2 id="lab">Lab</h2>\n<div class="lab-open"><a class="btn btn-primary" href="lab-{num:02d}.html">Open the lab workspace &rsaquo;</a>'
-                '<p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>', 1)
+                + ('<p>The steps beside the practice scan console, with a box for your ticket notes.</p></div>' if course.get('console') else
+                   '<p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>'), 1)
             build_lab_page(course, num, title, lab_md, titles)
         script = next((s for s in script_files if s.startswith('day-%02d' % num)), None)
         if script:
@@ -723,7 +770,7 @@ def build_labs():
 def build_assets():
     dst = os.path.join(OUT, 'assets')
     os.makedirs(dst, exist_ok=True)
-    for f in ('site.css', 'site.js', 'learn.js', 'noteeditor.js', 'notetemplates.js', 'pssim.js', 'explain.js', 'tryit.js'):
+    for f in ('site.css', 'site.js', 'learn.js', 'noteeditor.js', 'notetemplates.js', 'pssim.js', 'explain.js', 'tryit.js', 'scconsole.js'):
         shutil.copy2(os.path.join(ASSETS, f), os.path.join(dst, f))
     light = HtmlFormatter(style='gruvbox-light').get_style_defs('.highlight')
     dark = HtmlFormatter(style='gruvbox-dark').get_style_defs('.highlight')
@@ -1051,6 +1098,8 @@ def main():
     for c in COURSES:
         if c['status'] == 'live' or course_lessons(c):
             build_live(c)
+            if c.get('console'):
+                build_console_page(c)
             build_quiz(c)
             if not c.get('lang'):
                 build_cheatsheet(c, ref)

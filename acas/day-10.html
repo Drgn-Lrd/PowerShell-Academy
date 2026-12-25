@@ -25,16 +25,16 @@
 <h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="acas/day-01"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html" data-progress="acas/day-02"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html" data-progress="acas/day-03"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html" data-progress="acas/day-04"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html" data-progress="acas/day-05"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html" data-progress="acas/day-06"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html" data-progress="acas/day-07"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html" data-progress="acas/day-08"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html" data-progress="acas/day-09"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html" data-progress="acas/day-10" class="current" aria-current="page"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html" data-progress="acas/day-11"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html" data-progress="acas/day-12"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html" data-progress="acas/day-13"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html" data-progress="acas/day-14"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html" data-progress="acas/day-15"><span class="day">15</span>Capstone</a></li></ol>
 
 <details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
-<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<h2>Also</h2><ol><li><a href="console.html"><span class="day">&#9672;</span>Practice scan console</a></li><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
 <li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
 <li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
 </details></aside>
 <article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">ACAS</a> &rsaquo; Day 10</div>
 <h1 id="day-10-patches-iavms-and-what-to-fix-first">Day 10: Patches, IAVMs and what to fix first</h1>
-<div class="lesson-start"><a class="btn btn-primary" href="lab-10.html">Start the Day 10 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-10.html">Start the Day 10 lab &rsaquo;</a><p>Guided, one step at a time in the practice scan console: each step ticks itself when you do it.</p></div>
 <p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
 <p><strong>Goal:</strong> turn a list of findings into a fix list by server and by fix, and put it in order using IAVM due dates, severity and exploitability.</p>
-<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
 <h2 id="read">Read</h2>
 <h3 id="iavm-notices">IAVM notices</h3>
 <p>The DoD's <strong>Information Assurance Vulnerability Management</strong> (IAVM) program sends notices about vulnerabilities that DoD systems must deal with. There are three kinds:</p>
@@ -52,6 +52,7 @@
 <li>Order the lines.</li>
 <li>Each line becomes a change (or a step in one), with its servers as the checklist.</li>
 </ol>
+<p>The <strong>Vulnerability Summary</strong> helps: one row per plugin, with how many hosts have it. Click a row to see the hosts.</p>
 <h3 id="what-first">What first</h3>
 <p>A common order, unless your organization says otherwise:</p>
 <ol>
@@ -60,15 +61,6 @@
 <li>Then by <strong>how many hosts</strong> one fix covers: widespread fixes give the most for the effort.</li>
 </ol>
 <p>And within any of these: things you can do now (a setting) before things that need a window and a reboot (a patch).</p>
-<div class="admonition example">
-<p class="admonition-title">Three ways</p>
-<p>Finding what a notice covers:</p>
-<ul>
-<li><strong>Click:</strong> Analysis &gt; Vulnerabilities, filter <strong>Cross References</strong> = <code>IAVA|2026-A-0907</code> (or the plugin ID from the notice), tool <strong>IP Summary</strong>.</li>
-<li><strong>Command:</strong> <code>Get-AcasVuln -Filter @{ xref = 'IAVA 2026-A-0907' }</code>.</li>
-<li><strong>At scale:</strong> today's example script groups every finding by fix and puts the notices with due dates first.</li>
-</ul>
-</div>
 <div class="admonition abstract">
 <p class="admonition-title">Ticket it</p>
 <p>One ticket per fix line, or one per notice: the IAVA number and dates, the plugin IDs, every affected server by name, the change you'll make, and the window. If the comply date can't be met, the ticket says so before the date, with the POA&amp;M.</p>
@@ -77,78 +69,58 @@
 <p class="admonition-title">Name it</p>
 <p>"Patch the servers for 2026-A-0901" names nothing. "Install KB5035857 on LAB-SQL01" can be done, checked and proved.</p>
 </div>
-<div class="admonition info">
-<p class="admonition-title">Automate it</p>
-<p>Grouping a few findings by hand is easy; grouping a whole network's isn't. A script that builds the fix list the same way every week gives everyone the same plan.</p>
-</div>
 <div class="admonition warning">
 <p class="admonition-title">Security</p>
 <p>A missing credentialed scan can hide affected servers: a notice only "covers two servers" if every server in scope was scanned with credentials (Day 6). Check before you report a count.</p>
 </div>
-<h2 id="try-it">Try it</h2>
-<p>The notices in the lab folder:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">ACAS</span><span class="p">\</span><span class="n">Notices</span>
-<span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">ACAS</span><span class="p">\</span><span class="n">Notices</span><span class="p">\</span><span class="n">IAVA</span><span class="p">-</span><span class="n">2026-A</span><span class="p">-</span><span class="n">0901</span><span class="p">.</span><span class="n">txt</span>
+<details class="example">
+<summary>Advanced: from the command line (RHEL first)</summary>
+<p><strong>On RHEL</strong>, every finding a notice covers, by its cross reference, one line per host:</p>
+<div class="language-bash highlight"><pre><span></span><code>acas<span class="w"> </span>analysis<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">  "type": "vuln", "sourceType": "cumulative",</span>
+<span class="s1">  "query": { "type": "vuln", "tool": "listvuln",</span>
+<span class="s1">             "filters": [ { "filterName": "xref", "operator": "=", "value": "IAVA|2026-A-0907" } ] }</span>
+<span class="s1">}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.response.results[] | [.dnsName, .ip, .pluginID, .pluginName] | @tsv'</span>
 </code></pre></div>
-<p>Which findings carry an IAVA reference?</p>
+<p>And a rough fix list: medium and up, grouped by solution, with the hosts each fix covers:</p>
+<div class="language-bash highlight"><pre><span></span><code>acas<span class="w"> </span>analysis<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">  "type": "vuln", "sourceType": "cumulative", "endOffset": 5000,</span>
+<span class="s1">  "query": { "type": "vuln", "tool": "vulndetails",</span>
+<span class="s1">             "filters": [ { "filterName": "severity", "operator": "=", "value": "2,3,4" } ] }</span>
+<span class="s1">}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.response.results | group_by(.solution)[] |</span>
+<span class="s1">    "\(.[0].solution)\n    plugins: \([.[].pluginID] | unique | join(", "))   hosts: \([.[].dnsName] | unique | join(", "))"'</span>
+</code></pre></div>
+<p><strong>On Windows</strong>, with the Day 2 helpers:</p>
 <div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
-<span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">xref</span> <span class="p">=</span> <span class="s1">'IAVA'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">pluginID</span><span class="p">,</span> <span class="n">xref</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Severity'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">severity</span><span class="p">.</span><span class="n">name</span> <span class="p">}</span> <span class="p">}</span>
+<span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">xref</span> <span class="p">=</span> <span class="s1">'IAVA 2026-A-0907'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">ip</span><span class="p">,</span> <span class="n">pluginID</span><span class="p">,</span> <span class="n">pluginName</span>
+<span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">severity</span> <span class="p">=</span> <span class="s1">'2,3,4'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">solution</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Count</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Hosts'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Group</span><span class="p">.</span><span class="n">dnsName</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">', '</span> <span class="p">}</span> <span class="p">},</span> <span class="n">Name</span>
 </code></pre></div>
-<p>Everything this one notice covers:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">xref</span> <span class="p">=</span> <span class="s1">'IAVA 2026-A-0901'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">ip</span><span class="p">,</span> <span class="n">pluginID</span><span class="p">,</span> <span class="n">pluginName</span>
-</code></pre></div>
-<p>Group the medium-and-up findings by their fix:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">severity</span> <span class="p">=</span> <span class="s1">'2,3,4'</span> <span class="p">}</span> <span class="p">|</span>
-    <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">solution</span> <span class="p">|</span>
-    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Count</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Hosts'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Group</span><span class="p">.</span><span class="n">dnsName</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">', '</span> <span class="p">}</span> <span class="p">},</span> <span class="n">Name</span> <span class="p">|</span>
-    <span class="nb">Format-List</span>
-</code></pre></div>
-<h2 id="example-script">Example script</h2>
-<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
-<span class="cm">    ACAS Day 10 example: a fix list, grouped by fix and put in order.</span>
-
-<span class="cm">    Groups findings by their solution: one line per fix, with the plugins it</span>
-<span class="cm">    closes, the servers it's on, any IAVA, the worst severity and whether an</span>
-<span class="cm">    exploit is public. IAVA items come first, then by severity, exploit and</span>
-<span class="cm">    the number of servers.</span>
-<span class="cm">#&gt;</span>
-<span class="k">param</span><span class="p">(</span>
-    <span class="c"># 2 = Medium and up</span>
-    <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">4</span><span class="p">)]</span>
-    <span class="no">[int]</span><span class="nv">$MinSeverity</span> <span class="p">=</span> <span class="n">2</span>
-<span class="p">)</span>
-
-<span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
-
-<span class="nv">$rows</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">severity</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$MinSeverity</span><span class="p">..</span><span class="n">4</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">','</span> <span class="p">}</span>
-
-<span class="nv">$fixes</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$group</span> <span class="k">in</span> <span class="nv">$rows</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">solution</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nv">$worst</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$group</span><span class="p">.</span><span class="nb">Group </span><span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="no">[int]</span><span class="nv">$_</span><span class="p">.</span><span class="n">severity</span><span class="p">.</span><span class="n">id</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Measure-Object</span> <span class="n">-Maximum</span><span class="p">).</span><span class="n">Maximum</span>
-    <span class="nv">$iava</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$group</span><span class="p">.</span><span class="n">Group</span><span class="p">.</span><span class="n">xref</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-match</span> <span class="s1">'IAVA'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">', '</span>
-    <span class="no">[pscustomobject]</span><span class="p">@{</span>
-        <span class="n">Fix</span>      <span class="p">=</span> <span class="nv">$group</span><span class="p">.</span><span class="n">Name</span>
-        <span class="n">Plugins</span>  <span class="p">=</span> <span class="p">(</span><span class="nv">$group</span><span class="p">.</span><span class="n">Group</span><span class="p">.</span><span class="n">pluginID</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">', '</span>
-        <span class="n">Servers</span>  <span class="p">=</span> <span class="p">(</span><span class="nv">$group</span><span class="p">.</span><span class="n">Group</span><span class="p">.</span><span class="n">dnsName</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)[</span><span class="n">0</span><span class="p">].</span><span class="n">ToUpper</span><span class="p">()</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Unique</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">', '</span>
-        <span class="n">IAVA</span>     <span class="p">=</span> <span class="nv">$iava</span>
-        <span class="n">Severity</span> <span class="p">=</span> <span class="nv">$worst</span>
-        <span class="n">Exploit</span>  <span class="p">=</span> <span class="no">[bool]</span><span class="p">(</span><span class="nv">$group</span><span class="p">.</span><span class="nb">Group </span><span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">exploitAvailable</span> <span class="o">-eq</span> <span class="s1">'Yes'</span><span class="p">)</span>
-    <span class="p">}</span>
-<span class="p">}</span>
-
-<span class="nv">$fixes</span> <span class="p">|</span>
-    <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="p">@{</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="no">[bool]</span><span class="nv">$_</span><span class="p">.</span><span class="n">IAVA</span> <span class="p">};</span> <span class="n">Descending</span> <span class="p">=</span> <span class="nv">$true</span> <span class="p">},</span> <span class="p">@{</span> <span class="n">Expression</span> <span class="p">=</span> <span class="s1">'Severity'</span><span class="p">;</span> <span class="n">Descending</span> <span class="p">=</span> <span class="nv">$true</span> <span class="p">},</span>
-        <span class="p">@{</span> <span class="n">Expression</span> <span class="p">=</span> <span class="s1">'Exploit'</span><span class="p">;</span> <span class="n">Descending</span> <span class="p">=</span> <span class="nv">$true</span> <span class="p">},</span> <span class="p">@{</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Servers</span><span class="p">.</span><span class="n">Split</span><span class="p">(</span><span class="s1">','</span><span class="p">).</span><span class="n">Count</span> <span class="p">};</span> <span class="n">Descending</span> <span class="p">=</span> <span class="nv">$true</span> <span class="p">}</span> <span class="p">|</span>
-    <span class="nb">Format-List</span> <span class="n">-Property</span> <span class="n">Fix</span><span class="p">,</span> <span class="n">Plugins</span><span class="p">,</span> <span class="n">Servers</span><span class="p">,</span> <span class="n">IAVA</span><span class="p">,</span> <span class="n">Severity</span><span class="p">,</span> <span class="n">Exploit</span>
+<p>The lesson's example script (download below) builds the whole ordered fix list.</p>
+</details>
+<h2 id="try-it">Try it</h2>
+<p>In the <a href="console.html">practice scan console</a>:</p>
+<ol>
+<li>Open <strong>Lab servers › Notices</strong> and read both notices: what they affect, and their dates.</li>
+<li>In <strong>Analysis &gt; Vulnerabilities</strong>, filter <strong>Cross reference contains</strong> <code>IAVA</code> and use the <strong>Vulnerability List</strong>. Which plugins carry a notice?</li>
+<li>Change the filter to <code>2026-A-0901</code>. Which server does it cover?</li>
+<li>Clear the filters, tick Critical, High and Medium, and use the <strong>Vulnerability Summary</strong>. Open each plugin's detail and read its <strong>Solution</strong>.</li>
+</ol>
+<h2 id="example">Example</h2>
+<p>The first three lines of the fix list, in order:</p>
+<div class="language-text highlight"><pre><span></span><code>1. Install KB5035857 (restart)            900101 Critical   LAB-SQL01               IAVA 2026-A-0901, comply date passed
+2. Update or remove LabZip (no restart)   900230 High       LAB-WEB01, LAB-WEB02    IAVA 2026-A-0907, comply in 20 days
+3. Turn off 3DES and TLS 1.0 (restart)    42873, 104743     LAB-WEB01, LAB-WEB02    no notice; high, 210 days open
 </code></pre></div>
 <h2 id="lab">Lab</h2>
-<div class="lab-open"><a class="btn btn-primary" href="lab-10.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<div class="lab-open"><a class="btn btn-primary" href="lab-10.html">Open the lab workspace &rsaquo;</a><p>The steps beside the practice scan console, with a box for your ticket notes.</p></div>
 <ol>
 <li>Read the two notices. What does each affect, and when must each be fixed by?</li>
-<li>Find every finding with an IAVA reference. Which servers does IAVA 2026-A-0901 cover?</li>
-<li>Group the medium-and-up findings by fix. Which fix closes the most findings?</li>
-<li>Run the example script (<code>C:\Lab\Scripts\day-10-Get-FixList.ps1</code>). Do you agree with its order? What would you move, and why?</li>
-<li>Check the order isn't missing anything: was every server in it scanned with credentials? (Day 6.) What does that mean for the LabZip line?</li>
-<li>Write the first three fix lines as tickets: the fix, the plugins, the servers by name, the IAVA and its date, and whether it needs a window and a reboot.</li>
+<li>Find every finding with an IAVA reference.</li>
+<li>Which servers does IAVA 2026-A-0901 cover?</li>
+<li>Group the medium-and-up findings by fix with the Vulnerability Summary. Which fix covers the most hosts?</li>
+<li>Check the fix list isn't missing anything: was every server scanned with credentials? (Day 6.) What does that mean for the LabZip line?</li>
+<li>In your notes, write the first three fix lines as tickets: the fix, the plugins, the servers by name, the IAVA and its date, and whether it needs a window and a restart.</li>
 </ol>
 <h2 id="check-yourself">Check yourself</h2>
 <ol>
@@ -180,7 +152,7 @@
 <p>Servers whose scans weren't credentialed, or that aren't in scan scope at all.</p>
 </details>
 </li>
-</ol><p class="download"><a href="../scripts/acas/day-10-Get-FixList.ps1" download>Download this lesson&rsquo;s example script (day-10-Get-FixList.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-10-Get-FixList.ps1": "<#\n    ACAS Day 10 example: a fix list, grouped by fix and put in order.\n\n    Groups findings by their solution: one line per fix, with the plugins it\n    closes, the servers it's on, any IAVA, the worst severity and whether an\n    exploit is public. IAVA items come first, then by severity, exploit and\n    the number of servers.\n#>\nparam(\n    # 2 = Medium and up\n    [ValidateRange(1, 4)]\n    [int]$MinSeverity = 2\n)\n\n. C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1\n\n$rows = Get-AcasVuln -Filter @{ severity = ($MinSeverity..4) -join ',' }\n\n$fixes = foreach ($group in $rows | Group-Object -Property solution) {\n    $worst = ($group.Group | ForEach-Object { [int]$_.severity.id } | Measure-Object -Maximum).Maximum\n    $iava = ($group.Group.xref | Where-Object { $_ -match 'IAVA' } | Sort-Object -Unique) -join ', '\n    [pscustomobject]@{\n        Fix      = $group.Name\n        Plugins  = ($group.Group.pluginID | Sort-Object -Unique) -join ', '\n        Servers  = ($group.Group.dnsName | ForEach-Object { $_.Split('.')[0].ToUpper() } | Sort-Object -Unique) -join ', '\n        IAVA     = $iava\n        Severity = $worst\n        Exploit  = [bool]($group.Group | Where-Object exploitAvailable -eq 'Yes')\n    }\n}\n\n$fixes |\n    Sort-Object -Property @{ Expression = { [bool]$_.IAVA }; Descending = $true }, @{ Expression = 'Severity'; Descending = $true },\n        @{ Expression = 'Exploit'; Descending = $true }, @{ Expression = { $_.Servers.Split(',').Count }; Descending = $true } |\n    Format-List -Property Fix, Plugins, Servers, IAVA, Severity, Exploit\n"}</script>
+</ol><p class="download"><a href="../scripts/acas/day-10-Get-FixList.ps1" download>Download this lesson&rsquo;s example script (day-10-Get-FixList.ps1)</a></p>
 <div class="lesson-done" data-progress="acas/day-10" data-unit="Day"></div>
 <nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-09.html"><small>&larr; Previous</small>Day 9: Filters and the analysis tools</a><a class="next" href="day-11.html"><small>Next &rarr;</small>Day 11: STIG compliance scans</a></nav>
 </article></main>

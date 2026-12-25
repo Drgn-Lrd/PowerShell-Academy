@@ -1,34 +1,36 @@
 # Day 2: Finding your way around Tenable.sc
 
-**Goal:** find scan results and findings in Tenable.sc, know the difference between cumulative and individual results, and ask the analysis API the same questions the console answers.
+**Goal:** find scan results and findings in the console, use the four analysis tools, and know the difference between the cumulative view and one scan result.
 
-**Time:** about 15 minutes reading, 30 minutes lab.
+**Time:** about 15 minutes reading, 25 minutes lab.
 
 ## Read
 
-### The parts of the console you'll use
+### Where you'll spend your time
 
 - **Dashboards** are the front page: charts and tables built from the data you can see. Handy for a quick look, but a dashboard is a summary, not evidence.
 - **Scans > Scan Results** lists every scan that ran, with its status, when it ran and how many hosts it scanned. Open one to see what that one scan found.
-- **Analysis > Vulnerabilities** is where you'll spend your time. Pick a **tool** (a way of grouping the findings) and add **filters** to narrow them down.
+- **Analysis > Vulnerabilities** is where you'll spend most of your time. Pick a **tool** (a way of grouping the findings) and add **filters** to narrow them down.
 
-### Analysis tools
+### The analysis tools
 
-The same findings can be grouped different ways:
+The same findings can be grouped different ways. The tool list is above the results:
 
-| Console tool | API tool | One row per |
+| Tool | One row per | Use it to |
 | --- | --- | --- |
-| Vulnerability Summary | `sumid` | plugin, with how many hosts have it |
-| IP Summary | `sumip` | host, with counts by severity |
-| Vulnerability List | `listvuln` | plugin and host |
-| Vulnerability Detail List | `vulndetails` | plugin and host, with the plugin output and solution |
+| **IP Summary** | host, with counts by severity | see which servers are worst |
+| **Vulnerability Summary** | plugin, with how many hosts have it | see which problem is most widespread |
+| **Vulnerability List** | plugin and host | list exactly what's on a server |
+| **Vulnerability Detail List** | plugin and host, with the plugin output and solution | read the evidence |
 
-Start wide (IP Summary or Vulnerability Summary) and narrow down to the detail.
+Start wide (IP Summary or Vulnerability Summary) and narrow down. Clicking a row in a summary drills in: click a host in the IP Summary and you get the Vulnerability List for that host; click a finding and you get its detail.
 
 ### Cumulative or individual
 
-- **Cumulative** is the current picture: for each host, what its most recent scans found. This is what you look at day to day.
-- **Individual** is one scan result on its own: exactly what that scan found, no more. This is what you use to prove a fix (Day 12): "scan result 1207, run after the fix, doesn't have plugin 42873 on LAB-WEB01."
+The **source** picker above the tools says which data you're looking at:
+
+- **Cumulative** is the current picture: for each address, what its most recent scans found. This is what you look at day to day.
+- **One scan result** (an "individual" view) is exactly what that one scan found, no more. This is what you use to prove a fix (Day 12): "scan result 1207, run after the fix, doesn't have plugin 42873 on LAB-WEB01."
 
 Tenable.sc also has a **mitigated** view: findings that were there and aren't anymore.
 
@@ -36,35 +38,9 @@ Tenable.sc also has a **mitigated** view: findings that were there and aren't an
 
 Active scan results come from a Nessus scanner logging in to or probing the server. Passive results come from Nessus Network Monitor listening to traffic. They show up in the same console, marked by where they came from. This course works with active scans.
 
-### The analysis API
+### Read the filter line
 
-The console's **Analysis** page is one API call: a `POST` to `/rest/analysis` with a JSON body that says the type (`vuln`), the source (`cumulative` or `individual`), the tool and the filters:
-
-```{.powershell .no-try}
-$body = @{
-    type       = 'vuln'
-    sourceType = 'cumulative'
-    query      = @{
-        type    = 'vuln'
-        tool    = 'sumip'
-        filters = @()
-    }
-} | ConvertTo-Json -Depth 6
-```
-
-Two details catch everyone:
-
-- **`ConvertTo-Json -Depth`**: the default depth is 2, and the filters sit deeper than that. Without `-Depth 6` the filters are flattened into text and the API rejects them.
-- **Fields:** list requests like `/rest/scanResult` return only `id`, `name` and `description` unless you ask for more with `?fields=`.
-
-Typing the header, the body and the wrapper every time gets old fast, so today's example script turns them into two functions you'll use for the rest of the course.
-
-!!! example "Three ways"
-    The five worst findings on one server:
-
-    - **Click:** Analysis > Vulnerabilities, tool **Vulnerability List**, filter **DNS Name** = `lab-web01.lab.local`, sort by severity.
-    - **Command:** the same filter in a `POST /rest/analysis` body, then `Select-Object -First 5`.
-    - **At scale:** the same query in a loop over every server on your list, saved as a CSV for the ticket.
+Every analysis view has filters, and the same tool with different filters answers a different question. Before you quote a number, read the line that says which filters are on. One that's easy to miss: by default the view leaves out **accepted risks** (Day 13).
 
 !!! abstract "Ticket it"
     When you quote a finding, say whether it came from the cumulative view or from one scan result, and give that result's ID. Cumulative data changes every time a scan runs; a scan result doesn't.
@@ -72,156 +48,93 @@ Typing the header, the body and the wrapper every time gets old fast, so today's
 !!! success "Name it"
     Filter by the server's DNS name or IP, never by "the web servers". A filter you can't read back as a list of names can't be checked.
 
-!!! info "Automate it"
-    Once the query is a function, "what does ACAS say about LAB-WEB02?" is one line that gives the same answer every time, instead of five clicks that depend on who's clicking.
-
 !!! warning "Security"
-    Dot-sourcing a helper script runs it in your session. Only dot-source scripts you've read, from a folder only admins can write to.
+    A dashboard someone else built may filter things out. For anything that goes in a ticket or a report, build the view yourself and write down its filters.
+
+??? example "Advanced: from the command line (RHEL first)"
+    The whole Analysis page is one API call: a `POST` to `/rest/analysis` with a JSON body that says the type (`vuln`), the source (`cumulative` or `individual`), the tool and the filters. The tools have short names in the API: `sumip` (IP Summary), `sumid` (Vulnerability Summary), `listvuln` (Vulnerability List) and `vulndetails` (Vulnerability Detail List).
+
+    **On RHEL**, with Day 1's `acas` function:
+
+    ```bash
+    # IP Summary: one row per host
+    acas analysis -X POST -H 'Content-Type: application/json' -d '{
+      "type": "vuln", "sourceType": "cumulative",
+      "query": { "type": "vuln", "tool": "sumip", "filters": [] }
+    }' | jq -r '.response.results[] | [.dnsName, .ip, .severityCritical, .severityHigh, .severityMedium] | @tsv'
+
+    # The five worst findings on LAB-WEB01
+    acas analysis -X POST -H 'Content-Type: application/json' -d '{
+      "type": "vuln", "sourceType": "cumulative", "startOffset": 0, "endOffset": 5,
+      "query": { "type": "vuln", "tool": "vulndetails",
+                 "filters": [ { "filterName": "dnsName", "operator": "=", "value": "lab-web01.lab.local" } ] }
+    }' | jq -r '.response.results[] | [.pluginID, .severity.name, .port, .pluginName] | @tsv'
+    ```
+
+    List requests like `/rest/scanResult` return only `id`, `name` and `description` unless you ask for more with `?fields=`.
+
+    **On Windows**, the same with PowerShell. The filters sit deeper than `ConvertTo-Json`'s default depth of 2, so always add `-Depth 6`:
+
+    ```powershell
+    $headers = @{ 'x-apikey' = (Get-Secret -Name LabAcasApiKey -AsPlainText) }
+    $body = @{
+        type = 'vuln'; sourceType = 'cumulative'
+        query = @{ type = 'vuln'; tool = 'sumip'; filters = @() }
+    } | ConvertTo-Json -Depth 6
+    (Invoke-RestMethod -Uri 'https://lab-acas/rest/analysis' -Method Post -Headers $headers -Body $body -ContentType 'application/json').response.results |
+        Format-Table -Property dnsName, ip, severityCritical, severityHigh, severityMedium -AutoSize
+    ```
+
+    The lesson's example script (download below) wraps the header, the body and the wrapper in two PowerShell functions, `Invoke-AcasApi` and `Get-AcasVuln`, that the later Advanced boxes use.
 
 ## Try it
 
-The scan results, newest first, with the fields you need:
+In the [practice scan console](console.html):
 
-```powershell
-$headers = @{ 'x-apikey' = (Get-Secret -Name LabAcasApiKey -AsPlainText) }
-$results = (Invoke-RestMethod -Uri 'https://lab-acas/rest/scanResult?fields=name,status,startTime,scannedIPs' -Headers $headers).response.usable
-$results | Select-Object -First 3 -Property id, name, status, scannedIPs
-```
+1. Open **Analysis > Vulnerabilities**. It starts on the **IP Summary** with the **Cumulative** source.
+2. Click the row for **10.10.20.21**. You're now in the **Vulnerability List**, filtered to that address. Read the filter line above the table.
+3. Click the top finding to open its detail. Read the **Plugin output**, then **Back to the list**.
+4. Click **Clear filters**, then the **Vulnerability Summary** tool. Which plugin is on the most hosts?
+5. Change the **Source** to the newest scan result. How many hosts are in it?
 
-The IP Summary: one row per host, with counts by severity:
+## Example
 
-```powershell
-$body = @{
-    type       = 'vuln'
-    sourceType = 'cumulative'
-    query      = @{ type = 'vuln'; tool = 'sumip'; filters = @() }
-} | ConvertTo-Json -Depth 6
-$answer = Invoke-RestMethod -Uri 'https://lab-acas/rest/analysis' -Method Post -Headers $headers -Body $body -ContentType 'application/json'
-$answer.response.results | Format-Table -Property dnsName, ip, severityCritical, severityHigh, severityMedium, severityInfo -AutoSize
-```
+Starting wide and narrowing down, the way you'd answer "what's wrong with LAB-WEB01?":
 
-Now the detail for one server, worst first. A filter has a name, an operator and a value:
-
-```powershell
-$body = @{
-    type       = 'vuln'
-    sourceType = 'cumulative'
-    query      = @{
-        type    = 'vuln'
-        tool    = 'vulndetails'
-        filters = @( @{ filterName = 'dnsName'; operator = '='; value = 'lab-web01.lab.local' } )
-    }
-} | ConvertTo-Json -Depth 6
-$rows = (Invoke-RestMethod -Uri 'https://lab-acas/rest/analysis' -Method Post -Headers $headers -Body $body -ContentType 'application/json').response.results
-$rows | Select-Object -First 5 -Property pluginID, pluginName, @{ Name = 'Severity'; Expression = { $_.severity.name } }, port
-```
-
-Load the example script's functions, and ask the same thing in one line:
-
-```powershell
-. C:\Lab\Scripts\day-02-AcasHelpers.ps1
-Get-AcasVuln -Filter @{ dnsName = 'lab-web01.lab.local' } |
-    Select-Object -First 5 -Property pluginID, pluginName, @{ Name = 'Severity'; Expression = { $_.severity.name } }, port
-```
-
-## Example script
-
-```powershell
-<#
-    ACAS Day 2 example: helper functions for the Tenable.sc REST API.
-
-    Dot-source this file to load them:   . C:\Lab\Scripts\day-02-AcasHelpers.ps1
-
-    Invoke-AcasApi      one request, with the key header and the JSON body done for you
-    Get-AcasVuln        an analysis query (cumulative, or one scan result)
-    ConvertFrom-AcasTime  Unix seconds to a readable date
-#>
-
-function Invoke-AcasApi {
-    param(
-        # The part after /rest/, like 'scanResult?fields=name,status'
-        [Parameter(Mandatory)]
-        [string]$Path,
-
-        [ValidateSet('GET', 'POST', 'PATCH', 'DELETE')]
-        [string]$Method = 'GET',
-
-        # A hashtable; it's turned into JSON here
-        [object]$Body
-    )
-    $headers = @{ 'x-apikey' = (Get-Secret -Name LabAcasApiKey -AsPlainText) }
-    $params = @{ Uri = "https://lab-acas/rest/$Path"; Method = $Method; Headers = $headers }
-    if ($Body) {
-        $params.Body = $Body | ConvertTo-Json -Depth 6
-        $params.ContentType = 'application/json'
-    }
-    # Every answer is wrapped; hand back just the response part
-    (Invoke-RestMethod @params).response
-}
-
-function Get-AcasVuln {
-    param(
-        # Filters as name = value, like @{ severity = '3,4'; dnsName = 'lab-web01.lab.local' }
-        [hashtable]$Filter = @{},
-
-        [ValidateSet('vulndetails', 'listvuln', 'sumid', 'sumip')]
-        [string]$Tool = 'vulndetails',
-
-        # Give a scan result ID to see only that scan; leave it out for cumulative
-        [string]$ScanResultId
-    )
-    $filters = foreach ($name in $Filter.Keys) {
-        @{ filterName = $name; operator = '='; value = [string]$Filter[$name] }
-    }
-    $body = @{
-        type        = 'vuln'
-        sourceType  = 'cumulative'
-        startOffset = 0
-        endOffset   = 1000
-        query       = @{ type = 'vuln'; tool = $Tool; filters = @($filters) }
-    }
-    if ($ScanResultId) {
-        $body.sourceType = 'individual'
-        $body.scanID = $ScanResultId
-        $body.view = 'all'
-    }
-    (Invoke-AcasApi -Path analysis -Method POST -Body $body).results
-}
-
-function ConvertFrom-AcasTime {
-    param([Parameter(Mandatory)][string]$UnixTime)
-    [DateTimeOffset]::FromUnixTimeSeconds([int64]$UnixTime).LocalDateTime
-}
+```text
+IP Summary (cumulative)   -> 10.10.20.21: 0 critical, 2 high, 1 medium
+Click the row             -> Vulnerability List, IP 10.10.20.21: 900230, 42873, 104743 ...
+Click 42873               -> detail: DES-CBC3-SHA offered on 443/tcp, first seen 210 days ago
+Quote it as               -> cumulative view, last seen in scan result 1205
 ```
 
 ## Lab
 
-1. List the scan results. What's the ID of the newest one, and how many hosts did it scan?
-2. Run the IP Summary. Which host has the most high and critical findings?
-3. Show the five most severe findings on LAB-WEB01, with the raw `Invoke-RestMethod` call.
-4. Load the helpers from `C:\Lab\Scripts\day-02-AcasHelpers.ps1`, and repeat step 3 with `Get-AcasVuln`.
-5. Use `Get-AcasVuln -Tool sumid` to see the Vulnerability Summary. Which plugin is on the most hosts?
-6. Look at the newest scan result on its own: `Get-AcasVuln -ScanResultId <id>`. Is LAB-SQL01 in it?
-7. Look at LAB-SQL01 in the cumulative view, and turn its `lastSeen` into a date with `ConvertFrom-AcasTime`. When was it last scanned? Keep the answer: Day 3 explains it.
+1. Open **Scans > Scan Results**. What's the ID of the newest result, and how many hosts did it scan?
+2. Run the **IP Summary** on the cumulative data. Which host has the most high and critical findings?
+3. Drill into LAB-WEB01 (10.10.20.21) and open its most severe finding.
+4. Use the **Vulnerability Summary**. Which plugin is on the most hosts?
+5. Switch the source to the newest scan result on its own. Is LAB-SQL01 in it?
+6. Back on the cumulative data, find LAB-SQL01's last seen date in the IP Summary. Keep the answer: Day 3 explains it.
 
 ## Check yourself
 
 1. When do you use the cumulative view, and when one scan result?
 
     ??? question "Answer"
-        Cumulative for the current picture of each host. One scan result (individual) to show exactly what a particular scan found, such as proof after a fix.
+        Cumulative for the current picture of each host. One scan result to show exactly what a particular scan found, such as proof after a fix.
 
-2. Why does the analysis body need `ConvertTo-Json -Depth 6`?
-
-    ??? question "Answer"
-        The filters sit deeper than the default depth of 2, so without it they're flattened to text and the API rejects the request.
-
-3. What does a list request like `/rest/scanResult` return if you don't ask for fields?
+2. Which analysis tool gives one row per host with counts by severity?
 
     ??? question "Answer"
-        Only the ID, name and description of each item.
+        The IP Summary.
 
-4. Which analysis tool gives one row per host with counts by severity?
+3. Which tool shows the plugin output?
 
     ??? question "Answer"
-        IP Summary, `sumip` in the API.
+        The Vulnerability Detail List, or the detail of one finding opened from the Vulnerability List.
+
+4. What does the analysis view leave out by default that you should know about before quoting a count?
+
+    ??? question "Answer"
+        Accepted risks. Read the filter line before you quote a number.

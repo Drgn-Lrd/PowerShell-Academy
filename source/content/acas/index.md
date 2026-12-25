@@ -1,27 +1,26 @@
 # ACAS: scanning and compliance
 
-Fifteen lessons, one per workday, each about 15 minutes of reading and 25 to 35 minutes of lab.
+Fifteen lessons, one per workday, each about 15 minutes of reading and 20 to 30 minutes of lab.
 
 **By the end** you can run the right scan against an exact list of servers, prove it was credentialed, read the results the way an assessor does, fix and re-scan to verify, handle false positives and accepted risk through the proper process, and attach scan evidence to every ticket.
 
-**Before Day 1:** finish the Sysadmin course, or be comfortable with remoting, the registry, services and Redmine tickets from it.
+**Before Day 1:** the Sysadmin course helps (services, the registry and tickets), but isn't required: the main path is the web console.
 
 ## What this course is about
 
 ACAS (Assured Compliance Assessment Solution) is the Department of Defense's scanning suite, built on Tenable products: **Tenable.sc** to plan scans and read results, **Nessus** scanners to do the scanning, and **Nessus Network Monitor** for passive monitoring. This course is about **using** it: scanning your servers, reading what it finds and fixing it. Running the ACAS servers themselves is a different job, for the people who administer them.
 
-Each lesson shows the same job three ways where it can: in the Tenable.sc web console (the click way), with PowerShell and the Tenable.sc REST API (the command way), and across every server in a list (the at-scale way). The API isn't a replacement for the console. It's how you turn "check the scan for these servers" into something you can repeat, and attach to a ticket.
+Each lesson works in the **Tenable.sc web console**, the way most people use ACAS: looking at vulnerabilities, running and reading scans, and making reports. Where the command line helps, an **Advanced** box at the end of the lesson shows the same job with the Tenable.sc REST API: on **RHEL** first (where the ACAS servers run), with `curl` and `jq`, then on **Windows** with PowerShell. You can skip every Advanced box and still finish the course.
 
 ## The lab
 
-The labs use a pretend Tenable.sc at `https://lab-acas` that answers the same kinds of REST requests the real one does, scanning the lab servers LAB-WEB01, LAB-WEB02 and LAB-SQL01. Your account is `lab.test`, a Security Analyst, and your API keys are in the vault as `LabAcasApiKey`.
+The labs use a **practice scan console** laid out like the Tenable.sc web console, with three made-up servers: LAB-WEB01, LAB-WEB02 and LAB-SQL01. Your account is `lab.test`, a Security Analyst. One page, **Lab servers**, stands in for changes made on the servers themselves (by you or the server team), so a re-scan has something to find. Open it any time from [Practice scan console](console.html), or from each lesson's guided lab, where every step ticks itself when you do it. Nothing leaves your browser.
 
-Everything in the labs is made up: the servers, the findings, every plugin ID above 900000, every CVE that starts `CVE-LAB`, every IAVA number and every score. The plugin IDs below 900000 (like 19506, Nessus Scan Information) and the way the API works come from Tenable's public documentation. Your organization's ACAS will differ in its policies, roles and procedures: follow its rules where they differ from these lessons.
+The PowerShell in the Advanced boxes runs against a pretend Tenable.sc API at `https://lab-acas`, with the same made-up servers; your API keys are in the vault as `LabAcasApiKey`.
+
+Everything in the labs is made up: the servers, the findings, every plugin ID above 900000, every CVE that starts `CVE-LAB`, every IAVA number and every score. The plugin IDs below 900000 (like 19506, Nessus Scan Information) and the way the console and the API work come from Tenable's public documentation. Your organization's ACAS will differ in its policies, roles and procedures: follow its rules where they differ from these lessons.
 
 ## Boxes you'll see on the pages
-
-!!! example "Three ways"
-    The same job in the web console, with the API, and at scale.
 
 !!! abstract "Ticket it"
     What goes in the ticket at this step: scan IDs, plugin IDs, server names and the evidence.
@@ -29,11 +28,11 @@ Everything in the labs is made up: the servers, the findings, every plugin ID ab
 !!! success "Name it"
     Where exact server names matter, and how to prove every one was scanned.
 
-!!! info "Automate it"
-    Where a check you'd do by hand can be scripted, and why that's worth it.
-
 !!! warning "Security"
     What to watch for so the scanning, and the data it collects, stay safe.
+
+??? example "Advanced: from the command line (RHEL first)"
+    The same job with the Tenable.sc REST API: `curl` and `jq` on RHEL, then PowerShell on Windows. Optional.
 
 ## Lessons
 

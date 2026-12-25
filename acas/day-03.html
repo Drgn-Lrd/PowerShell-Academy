@@ -25,22 +25,22 @@
 <h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="acas/day-01"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html" data-progress="acas/day-02"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html" data-progress="acas/day-03" class="current" aria-current="page"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html" data-progress="acas/day-04"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html" data-progress="acas/day-05"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html" data-progress="acas/day-06"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html" data-progress="acas/day-07"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html" data-progress="acas/day-08"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html" data-progress="acas/day-09"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html" data-progress="acas/day-10"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html" data-progress="acas/day-11"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html" data-progress="acas/day-12"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html" data-progress="acas/day-13"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html" data-progress="acas/day-14"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html" data-progress="acas/day-15"><span class="day">15</span>Capstone</a></li></ol>
 
 <details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
-<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<h2>Also</h2><ol><li><a href="console.html"><span class="day">&#9672;</span>Practice scan console</a></li><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
 <li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
 <li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
 </details></aside>
 <article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">ACAS</a> &rsaquo; Day 3</div>
 <h1 id="day-3-asset-lists-by-exact-name">Day 3: Asset lists by exact name</h1>
-<div class="lesson-start"><a class="btn btn-primary" href="lab-03.html">Start the Day 3 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-03.html">Start the Day 3 lab &rsaquo;</a><p>Guided, one step at a time in the practice scan console: each step ticks itself when you do it.</p></div>
 <p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
 <p><strong>Goal:</strong> check that the asset lists your scans use match the server inventory exactly, find the server that's missing, and fix the list so it stays right.</p>
-<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
 <h2 id="read">Read</h2>
 <h3 id="what-an-asset-list-is">What an asset list is</h3>
-<p>A scan doesn't scan "the network". It scans its <strong>targets</strong>: one or more <strong>asset lists</strong>, or a list of IPs typed into the scan. An asset list is a named set of hosts. The common kinds:</p>
+<p>A scan doesn't scan "the network". It scans its <strong>targets</strong>: one or more <strong>asset lists</strong>, or addresses and names typed into the scan. An asset list is a named set of hosts, under <strong>Assets</strong>. The common kinds:</p>
 <ul>
-<li><strong>Static:</strong> a list of IP addresses (or ranges) someone typed in.</li>
-<li><strong>DNS name:</strong> a list of host names. Tenable.sc looks each one up when the scan runs.</li>
+<li><strong>Static IP list:</strong> addresses (or ranges) someone typed in.</li>
+<li><strong>DNS name list:</strong> host names. Tenable.sc looks each one up when the scan runs.</li>
 <li><strong>Dynamic:</strong> a rule, like "every host with Windows Server 2022 in its OS" or "every host where plugin X was found". Useful for reports; risky as a scan target, because a host that's never been scanned matches no rule.</li>
 </ul>
 <h3 id="why-the-web-subnet-isnt-a-scope">Why "the web subnet" isn't a scope</h3>
@@ -49,20 +49,11 @@
 <p>Static IP lists go stale. A server is rebuilt and gets a new address; a new server is built and nobody adds it; an old one is retired and its address is reused. The scan keeps running, it keeps saying "Completed", and it quietly stops covering a server.</p>
 <p>Two habits catch this:</p>
 <ol>
-<li><strong>Compare the list with the inventory</strong> by name, on a schedule and after every build or rebuild: resolve each inventory name to its address now, and check that address is in the list.</li>
+<li><strong>Compare the list with the inventory</strong> by name, on a schedule and after every build or rebuild: look up each inventory name's address now, and check that address is in the list.</li>
 <li><strong>Prefer DNS name lists</strong> for servers with stable names, so a new address is picked up at the next scan. (A DNS list depends on DNS being right, so still compare.)</li>
 </ol>
 <h3 id="old-data-stays-behind">Old data stays behind</h3>
-<p>When a server moves to a new IP, its old findings don't disappear from Tenable.sc: they stay in the repository under the old address until they age out. After you fix a list, filter by <strong>last seen</strong> to see what's current, and don't count the old address as a server.</p>
-<div class="admonition example">
-<p class="admonition-title">Three ways</p>
-<p>Checking scan scope against the inventory:</p>
-<ul>
-<li><strong>Click:</strong> open the asset list under <strong>Assets</strong>, read its addresses, and compare by hand with the inventory.</li>
-<li><strong>Command:</strong> <code>Resolve-DnsName</code> for each name, then compare with the list's <code>definedIPs</code> from <code>/rest/asset/&lt;id&gt;</code>.</li>
-<li><strong>At scale:</strong> a script that does that for every name in the inventory and reports MISSING or OK, run after every build and before every scan window.</li>
-</ul>
-</div>
+<p>When a server moves to a new address, its old findings don't disappear from Tenable.sc: they stay in the repository under the old address until they age out. After you fix a list, filter by <strong>last observed</strong> to see what's current, and don't count the old address as a server.</p>
 <div class="admonition abstract">
 <p class="admonition-title">Ticket it</p>
 <p>A scope fix is a change: open a ticket, list the server names and addresses before and after, the asset list's name and ID, and the scan you ran to confirm it now covers every server.</p>
@@ -75,97 +66,54 @@
 <p class="admonition-title">Security</p>
 <p>Changing an asset list changes what gets scanned, which may need approval where you work. Scanning addresses that aren't yours, or that belong to someone else's network, can be a serious problem: never add an address you can't tie to a server you own.</p>
 </div>
-<h2 id="try-it">Try it</h2>
-<p>The server inventory, and where each name points now:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$inventory</span> <span class="p">=</span> <span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">ACAS</span><span class="p">\</span><span class="n">inventory</span><span class="p">.</span><span class="n">csv</span>
-<span class="nv">$inventory</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Role</span><span class="p">,</span> <span class="n">Notes</span> <span class="n">-AutoSize</span>
-<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$inventory</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nb">Resolve-DnsName</span> <span class="n">-Name</span> <span class="nv">$server</span><span class="p">.</span><span class="n">Name</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">IPAddress</span>
-<span class="p">}</span>
+<details class="example">
+<summary>Advanced: from the command line (RHEL first)</summary>
+<p><strong>On RHEL</strong>, compare the list with the inventory: look up each name with <code>getent</code> (it uses the same name lookup as everything else on the box), then check it against the list's addresses.</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="nv">listed</span><span class="o">=</span><span class="k">$(</span>acas<span class="w"> </span><span class="s1">'asset/11?fields=name,definedIPs'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.response.definedIPs'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">','</span><span class="w"> </span><span class="s1">'\n'</span><span class="k">)</span>
+<span class="k">for</span><span class="w"> </span>name<span class="w"> </span><span class="k">in</span><span class="w"> </span>LAB-WEB01<span class="w"> </span>LAB-WEB02<span class="w"> </span>LAB-SQL01<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nv">ip</span><span class="o">=</span><span class="k">$(</span>getent<span class="w"> </span>hosts<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">name</span><span class="p">,,</span><span class="si">}</span><span class="s2">.lab.local"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $1}'</span><span class="k">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span>grep<span class="w"> </span>-qx<span class="w"> </span><span class="s2">"</span><span class="nv">$ip</span><span class="s2">"</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$listed</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"OK       </span><span class="nv">$name</span><span class="s2"> </span><span class="nv">$ip</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"MISSING  </span><span class="nv">$name</span><span class="s2"> </span><span class="nv">$ip</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
+<span class="k">done</span>
 </code></pre></div>
-<p>The asset lists your account can see, and what's in the one the weekly scan uses:</p>
+<p>And the fix, once it's approved: a <code>PATCH</code> to the list.</p>
+<div class="language-bash highlight"><pre><span></span><code>acas<span class="w"> </span>asset/11<span class="w"> </span>-X<span class="w"> </span>PATCH<span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-d<span class="w"> </span><span class="s1">'{"definedIPs": "10.10.20.21,10.10.20.22,10.10.20.31"}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'.response | {name, definedIPs}'</span>
+</code></pre></div>
+<p><strong>On Windows</strong>, <code>Resolve-DnsName</code> and the Day 2 helpers do the same:</p>
 <div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
-<span class="p">(</span><span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s1">'asset?fields=name,type'</span><span class="p">).</span><span class="n">usable</span>
-<span class="nv">$list</span> <span class="p">=</span> <span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s1">'asset/11?fields=name,type,definedIPs'</span>
-<span class="nv">$list</span><span class="p">.</span><span class="n">definedIPs</span> <span class="n">-split</span> <span class="s1">','</span>
-</code></pre></div>
-<p>Compare them: which inventory server's address isn't in the list?</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$listed</span> <span class="p">=</span> <span class="nv">$list</span><span class="p">.</span><span class="n">definedIPs</span> <span class="n">-split</span> <span class="s1">','</span>
-<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$inventory</span><span class="p">)</span> <span class="p">{</span>
+<span class="nv">$listed</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s1">'asset/11?fields=name,definedIPs'</span><span class="p">).</span><span class="n">definedIPs</span> <span class="n">-split</span> <span class="s1">','</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">ACAS</span><span class="p">\</span><span class="n">inventory</span><span class="p">.</span><span class="n">csv</span><span class="p">)</span> <span class="p">{</span>
     <span class="nv">$ip</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Resolve-DnsName</span> <span class="n">-Name</span> <span class="nv">$server</span><span class="p">.</span><span class="n">Name</span><span class="p">).</span><span class="n">IPAddress</span>
     <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">.</span><span class="n">Name</span><span class="p">;</span> <span class="n">IPNow</span> <span class="p">=</span> <span class="nv">$ip</span><span class="p">;</span> <span class="n">InList</span> <span class="p">=</span> <span class="nv">$listed</span> <span class="o">-contains</span> <span class="nv">$ip</span> <span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>And the address in the list that belongs to nobody now:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$current</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$inventory</span><span class="p">)</span> <span class="p">{</span> <span class="p">(</span><span class="nb">Resolve-DnsName</span> <span class="n">-Name</span> <span class="nv">$server</span><span class="p">.</span><span class="n">Name</span><span class="p">).</span><span class="n">IPAddress</span> <span class="p">}</span>
-<span class="nv">$listed</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$current</span> <span class="o">-notcontains</span> <span class="nv">$_</span> <span class="p">}</span>
-</code></pre></div>
-<p>That's LAB-SQL01's old address. It was rebuilt last month with a new IP, so the weekly scan has been scanning an empty address ever since. The cumulative data still shows its old findings, last seen before the rebuild:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-AcasVuln</span> <span class="n">-Tool</span> <span class="n">sumip</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">ip</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'LastSeen'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nb">ConvertFrom-AcasTime</span> <span class="nv">$_</span><span class="p">.</span><span class="n">lastSeen</span> <span class="p">}</span> <span class="p">}</span>
-</code></pre></div>
-<h2 id="example-script">Example script</h2>
-<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
-<span class="cm">    ACAS Day 3 example: compare an asset list with the server inventory.</span>
-
-<span class="cm">    For every server in the inventory: its address now (from DNS), and whether</span>
-<span class="cm">    the asset list has it. Then every address in the list that matches no</span>
-<span class="cm">    inventory server. Run it after every build or rebuild, and before scans.</span>
-<span class="cm">#&gt;</span>
-<span class="k">param</span><span class="p">(</span>
-    <span class="no">[string]</span><span class="nv">$InventoryPath</span> <span class="p">=</span> <span class="s1">'C:\Lab\ACAS\inventory.csv'</span><span class="p">,</span>
-
-    <span class="c"># The asset list the scan uses</span>
-    <span class="no">[string]</span><span class="nv">$AssetId</span> <span class="p">=</span> <span class="s1">'11'</span>
-<span class="p">)</span>
-
-<span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
-
-<span class="nv">$list</span> <span class="p">=</span> <span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s2">"asset/</span><span class="p">$(</span><span class="nv">$AssetId</span><span class="p">)</span><span class="s2">?fields=name,type,definedIPs,definedDNSNames"</span>
-<span class="nv">$listed</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$list</span><span class="p">.</span><span class="n">definedIPs</span> <span class="n">-split</span> <span class="s1">','</span><span class="p">)</span> <span class="p">+</span> <span class="p">@(</span><span class="nv">$list</span><span class="p">.</span><span class="n">definedDNSNames</span> <span class="n">-split</span> <span class="s1">','</span><span class="p">)</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="p">}</span>
-
-<span class="nv">$current</span> <span class="p">=</span> <span class="p">@()</span>
-<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="nv">$InventoryPath</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nv">$ip</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Resolve-DnsName</span> <span class="n">-Name</span> <span class="nv">$server</span><span class="p">.</span><span class="n">Name</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span><span class="p">).</span><span class="n">IPAddress</span>
-    <span class="nv">$current</span> <span class="p">+=</span> <span class="nv">$ip</span>
-    <span class="nv">$dns</span> <span class="p">=</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$server</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">.lab.local"</span><span class="p">.</span><span class="n">ToLower</span><span class="p">()</span>
-    <span class="no">[pscustomobject]</span><span class="p">@{</span>
-        <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">.</span><span class="n">Name</span>
-        <span class="n">IPNow</span>  <span class="p">=</span> <span class="nv">$ip</span>
-        <span class="n">Status</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$listed</span> <span class="o">-contains</span> <span class="nv">$ip</span> <span class="o">-or</span> <span class="nv">$listed</span> <span class="o">-contains</span> <span class="nv">$dns</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'OK'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'MISSING'</span> <span class="p">}</span>
-    <span class="p">}</span>
-<span class="p">}</span>
-
-<span class="c"># Addresses in the list that no inventory server has now</span>
-<span class="k">foreach</span> <span class="p">(</span><span class="nv">$entry</span> <span class="k">in</span> <span class="nv">$listed</span><span class="p">)</span> <span class="p">{</span>
-    <span class="k">if</span> <span class="p">(</span><span class="nv">$entry</span> <span class="o">-match</span> <span class="s1">'^\d+\.\d+\.\d+\.\d+$'</span> <span class="o">-and</span> <span class="nv">$current</span> <span class="o">-notcontains</span> <span class="nv">$entry</span><span class="p">)</span> <span class="p">{</span>
-        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="s1">'(none)'</span><span class="p">;</span> <span class="n">IPNow</span> <span class="p">=</span> <span class="nv">$entry</span><span class="p">;</span> <span class="n">Status</span> <span class="p">=</span> <span class="s1">'STALE'</span> <span class="p">}</span>
-    <span class="p">}</span>
-<span class="p">}</span>
+<p>The lesson's example script (download below) reports OK, MISSING or STALE for every name and address, ready to run after every build.</p>
+</details>
+<h2 id="try-it">Try it</h2>
+<p>In the <a href="console.html">practice scan console</a>:</p>
+<ol>
+<li>Open <strong>Lab servers › Inventory</strong>. Which server has a note, and what's its address now?</li>
+<li>Open <strong>Assets</strong> and click <strong>Lab servers</strong> (ID 11), the list the weekly scan uses. Which address doesn't belong to any server?</li>
+<li>Read <strong>Inventory servers not in this list</strong> at the bottom of the page.</li>
+<li>Open <strong>Analysis &gt; Vulnerabilities</strong>, IP Summary. Find the old address and read its <strong>Last seen</strong>.</li>
+</ol>
+<h2 id="example">Example</h2>
+<p>The ticket note for today's fix:</p>
+<div class="language-text highlight"><pre><span></span><code>Asset list "Lab servers" (ID 11) had LAB-SQL01's old address 10.10.20.23.
+LAB-SQL01 was rebuilt 30 days ago and is now 10.10.20.31, so the weekly scan
+hasn't scanned it since: last seen 37 days ago (scan result 1102).
+Changed: 10.10.20.23 -&gt; 10.10.20.31. Added DNS name list "Lab servers (DNS)".
+Confirm with the next weekly scan (ID 31): 3 of 3 targets scanned.
 </code></pre></div>
 <h2 id="lab">Lab</h2>
-<div class="lab-open"><a class="btn btn-primary" href="lab-03.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<div class="lab-open"><a class="btn btn-primary" href="lab-03.html">Open the lab workspace &rsaquo;</a><p>The steps beside the practice scan console, with a box for your ticket notes.</p></div>
 <ol>
-<li>Read the inventory. Which server has a note, and what does it say?</li>
-<li>Resolve every inventory name to its address now.</li>
-<li>Read asset list 11, "Lab servers". Which inventory server is missing, and which address is stale?</li>
-<li>Run the example script (<code>C:\Lab\Scripts\day-03-Compare-AssetList.ps1</code>) and check it says the same.</li>
-<li>
-<p>Fix the list. Replace the stale address with the right one:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="s1">'asset/11'</span> <span class="n">-Method</span> <span class="n">PATCH</span> <span class="n">-Body</span> <span class="p">@{</span> <span class="n">definedIPs</span> <span class="p">=</span> <span class="s1">'10.10.20.21,10.10.20.22,10.10.20.31'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">name</span><span class="p">,</span> <span class="n">definedIPs</span>
-</code></pre></div>
-</li>
-<li>
-<p>Run the example script again. Every server should be OK.</p>
-</li>
-<li>
-<p>Make a DNS name list too, so the next rebuild doesn't break it:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$new</span> <span class="p">=</span> <span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="n">asset</span> <span class="n">-Method</span> <span class="n">POST</span> <span class="n">-Body</span> <span class="p">@{</span> <span class="n">name</span> <span class="p">=</span> <span class="s1">'Lab servers (DNS)'</span><span class="p">;</span> <span class="nb">type </span><span class="p">=</span> <span class="s1">'dnsname'</span><span class="p">;</span> <span class="n">definedDNSNames</span> <span class="p">=</span> <span class="s1">'lab-web01.lab.local,lab-web02.lab.local,lab-sql01.lab.local'</span> <span class="p">}</span>
-<span class="nv">$new</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">type</span><span class="p">,</span> <span class="n">definedDNSNames</span>
-</code></pre></div>
-</li>
-<li>
-<p>Write the ticket note: the list's name and ID, the stale address and what replaced it, how long LAB-SQL01 went unscanned (from its last seen date), and the scan you'd run to confirm.</p>
-</li>
+<li>Read the inventory under <strong>Lab servers › Inventory</strong>. Which server has a note, and what does it say?</li>
+<li>Open asset list 11, <strong>Lab servers</strong>. Which inventory server is missing, and which address is stale?</li>
+<li>On the IP Summary, find the stale address's last seen date. How long has LAB-SQL01 gone unscanned?</li>
+<li>Fix the list: <strong>Edit</strong> it and replace the stale address with LAB-SQL01's address now.</li>
+<li>Make a <strong>DNS name list</strong> of all three servers, so the next rebuild doesn't break the scan: <strong>Assets › + Add asset list</strong>, type <strong>DNS name list</strong>, one full name per line (like <code>lab-sql01.lab.local</code>).</li>
+<li>Write the ticket note in your notes: the list's name and ID, the stale address and what replaced it, how long LAB-SQL01 went unscanned, and the scan you'd run to confirm.</li>
 </ol>
 <h2 id="check-yourself">Check yourself</h2>
 <ol>
@@ -184,10 +132,10 @@
 </details>
 </li>
 <li>
-<p>After a server moves to a new IP, why might you still see findings at its old address?</p>
+<p>After a server moves to a new address, why might you still see findings at its old address?</p>
 <details class="question">
 <summary>Answer</summary>
-<p>Old results stay in the repository until they age out. Filter by last seen to see what's current.</p>
+<p>Old results stay in the repository until they age out. Filter by last observed to see what's current.</p>
 </details>
 </li>
 <li>
@@ -197,7 +145,7 @@
 <p>It matches hosts by what earlier scans found, so a host that was never scanned matches no rule and is never scanned.</p>
 </details>
 </li>
-</ol><p class="download"><a href="../scripts/acas/day-03-Compare-AssetList.ps1" download>Download this lesson&rsquo;s example script (day-03-Compare-AssetList.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-03-Compare-AssetList.ps1": "<#\n    ACAS Day 3 example: compare an asset list with the server inventory.\n\n    For every server in the inventory: its address now (from DNS), and whether\n    the asset list has it. Then every address in the list that matches no\n    inventory server. Run it after every build or rebuild, and before scans.\n#>\nparam(\n    [string]$InventoryPath = 'C:\\Lab\\ACAS\\inventory.csv',\n\n    # The asset list the scan uses\n    [string]$AssetId = '11'\n)\n\n. C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1\n\n$list = Invoke-AcasApi -Path \"asset/$($AssetId)?fields=name,type,definedIPs,definedDNSNames\"\n$listed = @($list.definedIPs -split ',') + @($list.definedDNSNames -split ',') | Where-Object { $_ }\n\n$current = @()\nforeach ($server in Import-Csv -Path $InventoryPath) {\n    $ip = (Resolve-DnsName -Name $server.Name -ErrorAction SilentlyContinue).IPAddress\n    $current += $ip\n    $dns = \"$($server.Name).lab.local\".ToLower()\n    [pscustomobject]@{\n        Server = $server.Name\n        IPNow  = $ip\n        Status = if ($listed -contains $ip -or $listed -contains $dns) { 'OK' } else { 'MISSING' }\n    }\n}\n\n# Addresses in the list that no inventory server has now\nforeach ($entry in $listed) {\n    if ($entry -match '^\\d+\\.\\d+\\.\\d+\\.\\d+$' -and $current -notcontains $entry) {\n        [pscustomobject]@{ Server = '(none)'; IPNow = $entry; Status = 'STALE' }\n    }\n}\n"}</script>
+</ol><p class="download"><a href="../scripts/acas/day-03-Compare-AssetList.ps1" download>Download this lesson&rsquo;s example script (day-03-Compare-AssetList.ps1)</a></p>
 <div class="lesson-done" data-progress="acas/day-03" data-unit="Day"></div>
 <nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-02.html"><small>&larr; Previous</small>Day 2: Finding your way around Tenable.sc</a><a class="next" href="day-04.html"><small>Next &rarr;</small>Day 4: Scan policies and plugins</a></nav>
 </article></main>

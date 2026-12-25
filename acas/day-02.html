@@ -25,92 +25,68 @@
 <h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="acas/day-01"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html" data-progress="acas/day-02" class="current" aria-current="page"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html" data-progress="acas/day-03"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html" data-progress="acas/day-04"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html" data-progress="acas/day-05"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html" data-progress="acas/day-06"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html" data-progress="acas/day-07"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html" data-progress="acas/day-08"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html" data-progress="acas/day-09"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html" data-progress="acas/day-10"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html" data-progress="acas/day-11"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html" data-progress="acas/day-12"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html" data-progress="acas/day-13"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html" data-progress="acas/day-14"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html" data-progress="acas/day-15"><span class="day">15</span>Capstone</a></li></ol>
 
 <details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
-<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<h2>Also</h2><ol><li><a href="console.html"><span class="day">&#9672;</span>Practice scan console</a></li><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
 <li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
 <li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
 </details></aside>
 <article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">ACAS</a> &rsaquo; Day 2</div>
 <h1 id="day-2-finding-your-way-around-tenablesc">Day 2: Finding your way around Tenable.sc</h1>
-<div class="lesson-start"><a class="btn btn-primary" href="lab-02.html">Start the Day 2 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-02.html">Start the Day 2 lab &rsaquo;</a><p>Guided, one step at a time in the practice scan console: each step ticks itself when you do it.</p></div>
 <p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
-<p><strong>Goal:</strong> find scan results and findings in Tenable.sc, know the difference between cumulative and individual results, and ask the analysis API the same questions the console answers.</p>
-<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
+<p><strong>Goal:</strong> find scan results and findings in the console, use the four analysis tools, and know the difference between the cumulative view and one scan result.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 25 minutes lab.</p>
 <h2 id="read">Read</h2>
-<h3 id="the-parts-of-the-console-youll-use">The parts of the console you'll use</h3>
+<h3 id="where-youll-spend-your-time">Where you'll spend your time</h3>
 <ul>
 <li><strong>Dashboards</strong> are the front page: charts and tables built from the data you can see. Handy for a quick look, but a dashboard is a summary, not evidence.</li>
 <li><strong>Scans &gt; Scan Results</strong> lists every scan that ran, with its status, when it ran and how many hosts it scanned. Open one to see what that one scan found.</li>
-<li><strong>Analysis &gt; Vulnerabilities</strong> is where you'll spend your time. Pick a <strong>tool</strong> (a way of grouping the findings) and add <strong>filters</strong> to narrow them down.</li>
+<li><strong>Analysis &gt; Vulnerabilities</strong> is where you'll spend most of your time. Pick a <strong>tool</strong> (a way of grouping the findings) and add <strong>filters</strong> to narrow them down.</li>
 </ul>
-<h3 id="analysis-tools">Analysis tools</h3>
-<p>The same findings can be grouped different ways:</p>
+<h3 id="the-analysis-tools">The analysis tools</h3>
+<p>The same findings can be grouped different ways. The tool list is above the results:</p>
 <table>
 <thead>
 <tr>
-<th>Console tool</th>
-<th>API tool</th>
+<th>Tool</th>
 <th>One row per</th>
+<th>Use it to</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Vulnerability Summary</td>
-<td><code>sumid</code></td>
-<td>plugin, with how many hosts have it</td>
-</tr>
-<tr>
-<td>IP Summary</td>
-<td><code>sumip</code></td>
+<td><strong>IP Summary</strong></td>
 <td>host, with counts by severity</td>
+<td>see which servers are worst</td>
 </tr>
 <tr>
-<td>Vulnerability List</td>
-<td><code>listvuln</code></td>
+<td><strong>Vulnerability Summary</strong></td>
+<td>plugin, with how many hosts have it</td>
+<td>see which problem is most widespread</td>
+</tr>
+<tr>
+<td><strong>Vulnerability List</strong></td>
 <td>plugin and host</td>
+<td>list exactly what's on a server</td>
 </tr>
 <tr>
-<td>Vulnerability Detail List</td>
-<td><code>vulndetails</code></td>
+<td><strong>Vulnerability Detail List</strong></td>
 <td>plugin and host, with the plugin output and solution</td>
+<td>read the evidence</td>
 </tr>
 </tbody>
 </table>
-<p>Start wide (IP Summary or Vulnerability Summary) and narrow down to the detail.</p>
+<p>Start wide (IP Summary or Vulnerability Summary) and narrow down. Clicking a row in a summary drills in: click a host in the IP Summary and you get the Vulnerability List for that host; click a finding and you get its detail.</p>
 <h3 id="cumulative-or-individual">Cumulative or individual</h3>
+<p>The <strong>source</strong> picker above the tools says which data you're looking at:</p>
 <ul>
-<li><strong>Cumulative</strong> is the current picture: for each host, what its most recent scans found. This is what you look at day to day.</li>
-<li><strong>Individual</strong> is one scan result on its own: exactly what that scan found, no more. This is what you use to prove a fix (Day 12): "scan result 1207, run after the fix, doesn't have plugin 42873 on LAB-WEB01."</li>
+<li><strong>Cumulative</strong> is the current picture: for each address, what its most recent scans found. This is what you look at day to day.</li>
+<li><strong>One scan result</strong> (an "individual" view) is exactly what that one scan found, no more. This is what you use to prove a fix (Day 12): "scan result 1207, run after the fix, doesn't have plugin 42873 on LAB-WEB01."</li>
 </ul>
 <p>Tenable.sc also has a <strong>mitigated</strong> view: findings that were there and aren't anymore.</p>
 <h3 id="active-and-passive">Active and passive</h3>
 <p>Active scan results come from a Nessus scanner logging in to or probing the server. Passive results come from Nessus Network Monitor listening to traffic. They show up in the same console, marked by where they came from. This course works with active scans.</p>
-<h3 id="the-analysis-api">The analysis API</h3>
-<p>The console's <strong>Analysis</strong> page is one API call: a <code>POST</code> to <code>/rest/analysis</code> with a JSON body that says the type (<code>vuln</code>), the source (<code>cumulative</code> or <code>individual</code>), the tool and the filters:</p>
-<div class="language-powershell no-try highlight"><pre><span></span><code><span class="nv">$body</span> <span class="p">=</span> <span class="p">@{</span>
-    <span class="nb">type </span>      <span class="p">=</span> <span class="s1">'vuln'</span>
-    <span class="n">sourceType</span> <span class="p">=</span> <span class="s1">'cumulative'</span>
-    <span class="n">query</span>      <span class="p">=</span> <span class="p">@{</span>
-        <span class="nb">type </span>   <span class="p">=</span> <span class="s1">'vuln'</span>
-        <span class="n">tool</span>    <span class="p">=</span> <span class="s1">'sumip'</span>
-        <span class="n">filters</span> <span class="p">=</span> <span class="p">@()</span>
-    <span class="p">}</span>
-<span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">6</span>
-</code></pre></div>
-<p>Two details catch everyone:</p>
-<ul>
-<li><strong><code>ConvertTo-Json -Depth</code></strong>: the default depth is 2, and the filters sit deeper than that. Without <code>-Depth 6</code> the filters are flattened into text and the API rejects them.</li>
-<li><strong>Fields:</strong> list requests like <code>/rest/scanResult</code> return only <code>id</code>, <code>name</code> and <code>description</code> unless you ask for more with <code>?fields=</code>.</li>
-</ul>
-<p>Typing the header, the body and the wrapper every time gets old fast, so today's example script turns them into two functions you'll use for the rest of the course.</p>
-<div class="admonition example">
-<p class="admonition-title">Three ways</p>
-<p>The five worst findings on one server:</p>
-<ul>
-<li><strong>Click:</strong> Analysis &gt; Vulnerabilities, tool <strong>Vulnerability List</strong>, filter <strong>DNS Name</strong> = <code>lab-web01.lab.local</code>, sort by severity.</li>
-<li><strong>Command:</strong> the same filter in a <code>POST /rest/analysis</code> body, then <code>Select-Object -First 5</code>.</li>
-<li><strong>At scale:</strong> the same query in a loop over every server on your list, saved as a CSV for the ticket.</li>
-</ul>
-</div>
+<h3 id="read-the-filter-line">Read the filter line</h3>
+<p>Every analysis view has filters, and the same tool with different filters answers a different question. Before you quote a number, read the line that says which filters are on. One that's easy to miss: by default the view leaves out <strong>accepted risks</strong> (Day 13).</p>
 <div class="admonition abstract">
 <p class="admonition-title">Ticket it</p>
 <p>When you quote a finding, say whether it came from the cumulative view or from one scan result, and give that result's ID. Cumulative data changes every time a scan runs; a scan result doesn't.</p>
@@ -119,124 +95,64 @@
 <p class="admonition-title">Name it</p>
 <p>Filter by the server's DNS name or IP, never by "the web servers". A filter you can't read back as a list of names can't be checked.</p>
 </div>
-<div class="admonition info">
-<p class="admonition-title">Automate it</p>
-<p>Once the query is a function, "what does ACAS say about LAB-WEB02?" is one line that gives the same answer every time, instead of five clicks that depend on who's clicking.</p>
-</div>
 <div class="admonition warning">
 <p class="admonition-title">Security</p>
-<p>Dot-sourcing a helper script runs it in your session. Only dot-source scripts you've read, from a folder only admins can write to.</p>
+<p>A dashboard someone else built may filter things out. For anything that goes in a ticket or a report, build the view yourself and write down its filters.</p>
 </div>
-<h2 id="try-it">Try it</h2>
-<p>The scan results, newest first, with the fields you need:</p>
+<details class="example">
+<summary>Advanced: from the command line (RHEL first)</summary>
+<p>The whole Analysis page is one API call: a <code>POST</code> to <code>/rest/analysis</code> with a JSON body that says the type (<code>vuln</code>), the source (<code>cumulative</code> or <code>individual</code>), the tool and the filters. The tools have short names in the API: <code>sumip</code> (IP Summary), <code>sumid</code> (Vulnerability Summary), <code>listvuln</code> (Vulnerability List) and <code>vulndetails</code> (Vulnerability Detail List).</p>
+<p><strong>On RHEL</strong>, with Day 1's <code>acas</code> function:</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="c1"># IP Summary: one row per host</span>
+acas<span class="w"> </span>analysis<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">  "type": "vuln", "sourceType": "cumulative",</span>
+<span class="s1">  "query": { "type": "vuln", "tool": "sumip", "filters": [] }</span>
+<span class="s1">}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.response.results[] | [.dnsName, .ip, .severityCritical, .severityHigh, .severityMedium] | @tsv'</span>
+
+<span class="c1"># The five worst findings on LAB-WEB01</span>
+acas<span class="w"> </span>analysis<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">  "type": "vuln", "sourceType": "cumulative", "startOffset": 0, "endOffset": 5,</span>
+<span class="s1">  "query": { "type": "vuln", "tool": "vulndetails",</span>
+<span class="s1">             "filters": [ { "filterName": "dnsName", "operator": "=", "value": "lab-web01.lab.local" } ] }</span>
+<span class="s1">}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.response.results[] | [.pluginID, .severity.name, .port, .pluginName] | @tsv'</span>
+</code></pre></div>
+<p>List requests like <code>/rest/scanResult</code> return only <code>id</code>, <code>name</code> and <code>description</code> unless you ask for more with <code>?fields=</code>.</p>
+<p><strong>On Windows</strong>, the same with PowerShell. The filters sit deeper than <code>ConvertTo-Json</code>'s default depth of 2, so always add <code>-Depth 6</code>:</p>
 <div class="language-powershell highlight"><pre><span></span><code><span class="nv">$headers</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'x-apikey'</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabAcasApiKey</span> <span class="n">-AsPlainText</span><span class="p">)</span> <span class="p">}</span>
-<span class="nv">$results</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'https://lab-acas/rest/scanResult?fields=name,status,startTime,scannedIPs'</span> <span class="n">-Headers</span> <span class="nv">$headers</span><span class="p">).</span><span class="n">response</span><span class="p">.</span><span class="n">usable</span>
-<span class="nv">$results</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">3</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="n">scannedIPs</span>
-</code></pre></div>
-<p>The IP Summary: one row per host, with counts by severity:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$body</span> <span class="p">=</span> <span class="p">@{</span>
-    <span class="nb">type </span>      <span class="p">=</span> <span class="s1">'vuln'</span>
-    <span class="n">sourceType</span> <span class="p">=</span> <span class="s1">'cumulative'</span>
-    <span class="n">query</span>      <span class="p">=</span> <span class="p">@{</span> <span class="nb">type </span><span class="p">=</span> <span class="s1">'vuln'</span><span class="p">;</span> <span class="n">tool</span> <span class="p">=</span> <span class="s1">'sumip'</span><span class="p">;</span> <span class="n">filters</span> <span class="p">=</span> <span class="p">@()</span> <span class="p">}</span>
+<span class="nv">$body</span> <span class="p">=</span> <span class="p">@{</span>
+    <span class="nb">type </span><span class="p">=</span> <span class="s1">'vuln'</span><span class="p">;</span> <span class="n">sourceType</span> <span class="p">=</span> <span class="s1">'cumulative'</span>
+    <span class="n">query</span> <span class="p">=</span> <span class="p">@{</span> <span class="nb">type </span><span class="p">=</span> <span class="s1">'vuln'</span><span class="p">;</span> <span class="n">tool</span> <span class="p">=</span> <span class="s1">'sumip'</span><span class="p">;</span> <span class="n">filters</span> <span class="p">=</span> <span class="p">@()</span> <span class="p">}</span>
 <span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">6</span>
-<span class="nv">$answer</span> <span class="p">=</span> <span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'https://lab-acas/rest/analysis'</span> <span class="n">-Method</span> <span class="n">Post</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="n">-Body</span> <span class="nv">$body</span> <span class="n">-ContentType</span> <span class="s1">'application/json'</span>
-<span class="nv">$answer</span><span class="p">.</span><span class="n">response</span><span class="p">.</span><span class="n">results</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">ip</span><span class="p">,</span> <span class="n">severityCritical</span><span class="p">,</span> <span class="n">severityHigh</span><span class="p">,</span> <span class="n">severityMedium</span><span class="p">,</span> <span class="n">severityInfo</span> <span class="n">-AutoSize</span>
+<span class="p">(</span><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'https://lab-acas/rest/analysis'</span> <span class="n">-Method</span> <span class="n">Post</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="n">-Body</span> <span class="nv">$body</span> <span class="n">-ContentType</span> <span class="s1">'application/json'</span><span class="p">).</span><span class="n">response</span><span class="p">.</span><span class="n">results</span> <span class="p">|</span>
+    <span class="nb">Format-Table</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">ip</span><span class="p">,</span> <span class="n">severityCritical</span><span class="p">,</span> <span class="n">severityHigh</span><span class="p">,</span> <span class="n">severityMedium</span> <span class="n">-AutoSize</span>
 </code></pre></div>
-<p>Now the detail for one server, worst first. A filter has a name, an operator and a value:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$body</span> <span class="p">=</span> <span class="p">@{</span>
-    <span class="nb">type </span>      <span class="p">=</span> <span class="s1">'vuln'</span>
-    <span class="n">sourceType</span> <span class="p">=</span> <span class="s1">'cumulative'</span>
-    <span class="n">query</span>      <span class="p">=</span> <span class="p">@{</span>
-        <span class="nb">type </span>   <span class="p">=</span> <span class="s1">'vuln'</span>
-        <span class="n">tool</span>    <span class="p">=</span> <span class="s1">'vulndetails'</span>
-        <span class="n">filters</span> <span class="p">=</span> <span class="p">@(</span> <span class="p">@{</span> <span class="n">filterName</span> <span class="p">=</span> <span class="s1">'dnsName'</span><span class="p">;</span> <span class="n">operator</span> <span class="p">=</span> <span class="s1">'='</span><span class="p">;</span> <span class="n">value</span> <span class="p">=</span> <span class="s1">'lab-web01.lab.local'</span> <span class="p">}</span> <span class="p">)</span>
-    <span class="p">}</span>
-<span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">6</span>
-<span class="nv">$rows</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-RestMethod</span> <span class="n">-Uri</span> <span class="s1">'https://lab-acas/rest/analysis'</span> <span class="n">-Method</span> <span class="n">Post</span> <span class="n">-Headers</span> <span class="nv">$headers</span> <span class="n">-Body</span> <span class="nv">$body</span> <span class="n">-ContentType</span> <span class="s1">'application/json'</span><span class="p">).</span><span class="n">response</span><span class="p">.</span><span class="n">results</span>
-<span class="nv">$rows</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">5</span> <span class="n">-Property</span> <span class="n">pluginID</span><span class="p">,</span> <span class="n">pluginName</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Severity'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">severity</span><span class="p">.</span><span class="n">name</span> <span class="p">}</span> <span class="p">},</span> <span class="n">port</span>
-</code></pre></div>
-<p>Load the example script's functions, and ask the same thing in one line:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
-<span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">dnsName</span> <span class="p">=</span> <span class="s1">'lab-web01.lab.local'</span> <span class="p">}</span> <span class="p">|</span>
-    <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">5</span> <span class="n">-Property</span> <span class="n">pluginID</span><span class="p">,</span> <span class="n">pluginName</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'Severity'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">severity</span><span class="p">.</span><span class="n">name</span> <span class="p">}</span> <span class="p">},</span> <span class="n">port</span>
-</code></pre></div>
-<h2 id="example-script">Example script</h2>
-<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
-<span class="cm">    ACAS Day 2 example: helper functions for the Tenable.sc REST API.</span>
-
-<span class="cm">    Dot-source this file to load them:   . C:\Lab\Scripts\day-02-AcasHelpers.ps1</span>
-
-<span class="cm">    Invoke-AcasApi      one request, with the key header and the JSON body done for you</span>
-<span class="cm">    Get-AcasVuln        an analysis query (cumulative, or one scan result)</span>
-<span class="cm">    ConvertFrom-AcasTime  Unix seconds to a readable date</span>
-<span class="cm">#&gt;</span>
-
-<span class="k">function</span> <span class="nb">Invoke-AcasApi</span> <span class="p">{</span>
-    <span class="k">param</span><span class="p">(</span>
-        <span class="c"># The part after /rest/, like 'scanResult?fields=name,status'</span>
-        <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span>
-        <span class="no">[string]</span><span class="nv">$Path</span><span class="p">,</span>
-
-        <span class="p">[</span><span class="k">ValidateSet</span><span class="p">(</span><span class="s1">'GET'</span><span class="p">,</span> <span class="s1">'POST'</span><span class="p">,</span> <span class="s1">'PATCH'</span><span class="p">,</span> <span class="s1">'DELETE'</span><span class="p">)]</span>
-        <span class="no">[string]</span><span class="nv">$Method</span> <span class="p">=</span> <span class="s1">'GET'</span><span class="p">,</span>
-
-        <span class="c"># A hashtable; it's turned into JSON here</span>
-        <span class="no">[object]</span><span class="nv">$Body</span>
-    <span class="p">)</span>
-    <span class="nv">$headers</span> <span class="p">=</span> <span class="p">@{</span> <span class="s1">'x-apikey'</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Secret</span> <span class="n">-Name</span> <span class="n">LabAcasApiKey</span> <span class="n">-AsPlainText</span><span class="p">)</span> <span class="p">}</span>
-    <span class="nv">$params</span> <span class="p">=</span> <span class="p">@{</span> <span class="n">Uri</span> <span class="p">=</span> <span class="s2">"https://lab-acas/rest/$Path"</span><span class="p">;</span> <span class="n">Method</span> <span class="p">=</span> <span class="nv">$Method</span><span class="p">;</span> <span class="n">Headers</span> <span class="p">=</span> <span class="nv">$headers</span> <span class="p">}</span>
-    <span class="k">if</span> <span class="p">(</span><span class="nv">$Body</span><span class="p">)</span> <span class="p">{</span>
-        <span class="nv">$params</span><span class="p">.</span><span class="n">Body</span> <span class="p">=</span> <span class="nv">$Body</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">6</span>
-        <span class="nv">$params</span><span class="p">.</span><span class="n">ContentType</span> <span class="p">=</span> <span class="s1">'application/json'</span>
-    <span class="p">}</span>
-    <span class="c"># Every answer is wrapped; hand back just the response part</span>
-    <span class="p">(</span><span class="nb">Invoke-RestMethod</span> <span class="nv">@params</span><span class="p">).</span><span class="n">response</span>
-<span class="p">}</span>
-
-<span class="k">function</span> <span class="nb">Get-AcasVuln</span> <span class="p">{</span>
-    <span class="k">param</span><span class="p">(</span>
-        <span class="c"># Filters as name = value, like @{ severity = '3,4'; dnsName = 'lab-web01.lab.local' }</span>
-        <span class="no">[hashtable]</span><span class="nv">$Filter</span> <span class="p">=</span> <span class="p">@{},</span>
-
-        <span class="p">[</span><span class="k">ValidateSet</span><span class="p">(</span><span class="s1">'vulndetails'</span><span class="p">,</span> <span class="s1">'listvuln'</span><span class="p">,</span> <span class="s1">'sumid'</span><span class="p">,</span> <span class="s1">'sumip'</span><span class="p">)]</span>
-        <span class="no">[string]</span><span class="nv">$Tool</span> <span class="p">=</span> <span class="s1">'vulndetails'</span><span class="p">,</span>
-
-        <span class="c"># Give a scan result ID to see only that scan; leave it out for cumulative</span>
-        <span class="no">[string]</span><span class="nv">$ScanResultId</span>
-    <span class="p">)</span>
-    <span class="nv">$filters</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$name</span> <span class="k">in</span> <span class="nv">$Filter</span><span class="p">.</span><span class="n">Keys</span><span class="p">)</span> <span class="p">{</span>
-        <span class="p">@{</span> <span class="n">filterName</span> <span class="p">=</span> <span class="nv">$name</span><span class="p">;</span> <span class="n">operator</span> <span class="p">=</span> <span class="s1">'='</span><span class="p">;</span> <span class="n">value</span> <span class="p">=</span> <span class="no">[string]</span><span class="nv">$Filter</span><span class="p">[</span><span class="nv">$name</span><span class="p">]</span> <span class="p">}</span>
-    <span class="p">}</span>
-    <span class="nv">$body</span> <span class="p">=</span> <span class="p">@{</span>
-        <span class="nb">type </span>       <span class="p">=</span> <span class="s1">'vuln'</span>
-        <span class="n">sourceType</span>  <span class="p">=</span> <span class="s1">'cumulative'</span>
-        <span class="n">startOffset</span> <span class="p">=</span> <span class="n">0</span>
-        <span class="n">endOffset</span>   <span class="p">=</span> <span class="n">1000</span>
-        <span class="n">query</span>       <span class="p">=</span> <span class="p">@{</span> <span class="nb">type </span><span class="p">=</span> <span class="s1">'vuln'</span><span class="p">;</span> <span class="n">tool</span> <span class="p">=</span> <span class="nv">$Tool</span><span class="p">;</span> <span class="n">filters</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$filters</span><span class="p">)</span> <span class="p">}</span>
-    <span class="p">}</span>
-    <span class="k">if</span> <span class="p">(</span><span class="nv">$ScanResultId</span><span class="p">)</span> <span class="p">{</span>
-        <span class="nv">$body</span><span class="p">.</span><span class="n">sourceType</span> <span class="p">=</span> <span class="s1">'individual'</span>
-        <span class="nv">$body</span><span class="p">.</span><span class="n">scanID</span> <span class="p">=</span> <span class="nv">$ScanResultId</span>
-        <span class="nv">$body</span><span class="p">.</span><span class="n">view</span> <span class="p">=</span> <span class="s1">'all'</span>
-    <span class="p">}</span>
-    <span class="p">(</span><span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="n">analysis</span> <span class="n">-Method</span> <span class="n">POST</span> <span class="n">-Body</span> <span class="nv">$body</span><span class="p">).</span><span class="n">results</span>
-<span class="p">}</span>
-
-<span class="k">function</span> <span class="nb">ConvertFrom-AcasTime</span> <span class="p">{</span>
-    <span class="k">param</span><span class="p">([</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$UnixTime</span><span class="p">)</span>
-    <span class="no">[DateTimeOffset]</span><span class="p">::</span><span class="n">FromUnixTimeSeconds</span><span class="p">(</span><span class="no">[int64]</span><span class="nv">$UnixTime</span><span class="p">).</span><span class="n">LocalDateTime</span>
-<span class="p">}</span>
+<p>The lesson's example script (download below) wraps the header, the body and the wrapper in two PowerShell functions, <code>Invoke-AcasApi</code> and <code>Get-AcasVuln</code>, that the later Advanced boxes use.</p>
+</details>
+<h2 id="try-it">Try it</h2>
+<p>In the <a href="console.html">practice scan console</a>:</p>
+<ol>
+<li>Open <strong>Analysis &gt; Vulnerabilities</strong>. It starts on the <strong>IP Summary</strong> with the <strong>Cumulative</strong> source.</li>
+<li>Click the row for <strong>10.10.20.21</strong>. You're now in the <strong>Vulnerability List</strong>, filtered to that address. Read the filter line above the table.</li>
+<li>Click the top finding to open its detail. Read the <strong>Plugin output</strong>, then <strong>Back to the list</strong>.</li>
+<li>Click <strong>Clear filters</strong>, then the <strong>Vulnerability Summary</strong> tool. Which plugin is on the most hosts?</li>
+<li>Change the <strong>Source</strong> to the newest scan result. How many hosts are in it?</li>
+</ol>
+<h2 id="example">Example</h2>
+<p>Starting wide and narrowing down, the way you'd answer "what's wrong with LAB-WEB01?":</p>
+<div class="language-text highlight"><pre><span></span><code>IP Summary (cumulative)   -&gt; 10.10.20.21: 0 critical, 2 high, 1 medium
+Click the row             -&gt; Vulnerability List, IP 10.10.20.21: 900230, 42873, 104743 ...
+Click 42873               -&gt; detail: DES-CBC3-SHA offered on 443/tcp, first seen 210 days ago
+Quote it as               -&gt; cumulative view, last seen in scan result 1205
 </code></pre></div>
 <h2 id="lab">Lab</h2>
-<div class="lab-open"><a class="btn btn-primary" href="lab-02.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<div class="lab-open"><a class="btn btn-primary" href="lab-02.html">Open the lab workspace &rsaquo;</a><p>The steps beside the practice scan console, with a box for your ticket notes.</p></div>
 <ol>
-<li>List the scan results. What's the ID of the newest one, and how many hosts did it scan?</li>
-<li>Run the IP Summary. Which host has the most high and critical findings?</li>
-<li>Show the five most severe findings on LAB-WEB01, with the raw <code>Invoke-RestMethod</code> call.</li>
-<li>Load the helpers from <code>C:\Lab\Scripts\day-02-AcasHelpers.ps1</code>, and repeat step 3 with <code>Get-AcasVuln</code>.</li>
-<li>Use <code>Get-AcasVuln -Tool sumid</code> to see the Vulnerability Summary. Which plugin is on the most hosts?</li>
-<li>Look at the newest scan result on its own: <code>Get-AcasVuln -ScanResultId &lt;id&gt;</code>. Is LAB-SQL01 in it?</li>
-<li>Look at LAB-SQL01 in the cumulative view, and turn its <code>lastSeen</code> into a date with <code>ConvertFrom-AcasTime</code>. When was it last scanned? Keep the answer: Day 3 explains it.</li>
+<li>Open <strong>Scans &gt; Scan Results</strong>. What's the ID of the newest result, and how many hosts did it scan?</li>
+<li>Run the <strong>IP Summary</strong> on the cumulative data. Which host has the most high and critical findings?</li>
+<li>Drill into LAB-WEB01 (10.10.20.21) and open its most severe finding.</li>
+<li>Use the <strong>Vulnerability Summary</strong>. Which plugin is on the most hosts?</li>
+<li>Switch the source to the newest scan result on its own. Is LAB-SQL01 in it?</li>
+<li>Back on the cumulative data, find LAB-SQL01's last seen date in the IP Summary. Keep the answer: Day 3 explains it.</li>
 </ol>
 <h2 id="check-yourself">Check yourself</h2>
 <ol>
@@ -244,31 +160,31 @@
 <p>When do you use the cumulative view, and when one scan result?</p>
 <details class="question">
 <summary>Answer</summary>
-<p>Cumulative for the current picture of each host. One scan result (individual) to show exactly what a particular scan found, such as proof after a fix.</p>
-</details>
-</li>
-<li>
-<p>Why does the analysis body need <code>ConvertTo-Json -Depth 6</code>?</p>
-<details class="question">
-<summary>Answer</summary>
-<p>The filters sit deeper than the default depth of 2, so without it they're flattened to text and the API rejects the request.</p>
-</details>
-</li>
-<li>
-<p>What does a list request like <code>/rest/scanResult</code> return if you don't ask for fields?</p>
-<details class="question">
-<summary>Answer</summary>
-<p>Only the ID, name and description of each item.</p>
+<p>Cumulative for the current picture of each host. One scan result to show exactly what a particular scan found, such as proof after a fix.</p>
 </details>
 </li>
 <li>
 <p>Which analysis tool gives one row per host with counts by severity?</p>
 <details class="question">
 <summary>Answer</summary>
-<p>IP Summary, <code>sumip</code> in the API.</p>
+<p>The IP Summary.</p>
 </details>
 </li>
-</ol><p class="download"><a href="../scripts/acas/day-02-AcasHelpers.ps1" download>Download this lesson&rsquo;s example script (day-02-AcasHelpers.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1": "<#\n    ACAS Day 2 example: helper functions for the Tenable.sc REST API.\n\n    Dot-source this file to load them:   . C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1\n\n    Invoke-AcasApi      one request, with the key header and the JSON body done for you\n    Get-AcasVuln        an analysis query (cumulative, or one scan result)\n    ConvertFrom-AcasTime  Unix seconds to a readable date\n#>\n\nfunction Invoke-AcasApi {\n    param(\n        # The part after /rest/, like 'scanResult?fields=name,status'\n        [Parameter(Mandatory)]\n        [string]$Path,\n\n        [ValidateSet('GET', 'POST', 'PATCH', 'DELETE')]\n        [string]$Method = 'GET',\n\n        # A hashtable; it's turned into JSON here\n        [object]$Body\n    )\n    $headers = @{ 'x-apikey' = (Get-Secret -Name LabAcasApiKey -AsPlainText) }\n    $params = @{ Uri = \"https://lab-acas/rest/$Path\"; Method = $Method; Headers = $headers }\n    if ($Body) {\n        $params.Body = $Body | ConvertTo-Json -Depth 6\n        $params.ContentType = 'application/json'\n    }\n    # Every answer is wrapped; hand back just the response part\n    (Invoke-RestMethod @params).response\n}\n\nfunction Get-AcasVuln {\n    param(\n        # Filters as name = value, like @{ severity = '3,4'; dnsName = 'lab-web01.lab.local' }\n        [hashtable]$Filter = @{},\n\n        [ValidateSet('vulndetails', 'listvuln', 'sumid', 'sumip')]\n        [string]$Tool = 'vulndetails',\n\n        # Give a scan result ID to see only that scan; leave it out for cumulative\n        [string]$ScanResultId\n    )\n    $filters = foreach ($name in $Filter.Keys) {\n        @{ filterName = $name; operator = '='; value = [string]$Filter[$name] }\n    }\n    $body = @{\n        type        = 'vuln'\n        sourceType  = 'cumulative'\n        startOffset = 0\n        endOffset   = 1000\n        query       = @{ type = 'vuln'; tool = $Tool; filters = @($filters) }\n    }\n    if ($ScanResultId) {\n        $body.sourceType = 'individual'\n        $body.scanID = $ScanResultId\n        $body.view = 'all'\n    }\n    (Invoke-AcasApi -Path analysis -Method POST -Body $body).results\n}\n\nfunction ConvertFrom-AcasTime {\n    param([Parameter(Mandatory)][string]$UnixTime)\n    [DateTimeOffset]::FromUnixTimeSeconds([int64]$UnixTime).LocalDateTime\n}\n"}</script>
+<li>
+<p>Which tool shows the plugin output?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The Vulnerability Detail List, or the detail of one finding opened from the Vulnerability List.</p>
+</details>
+</li>
+<li>
+<p>What does the analysis view leave out by default that you should know about before quoting a count?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Accepted risks. Read the filter line before you quote a number.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/acas/day-02-AcasHelpers.ps1" download>Download this lesson&rsquo;s example script (day-02-AcasHelpers.ps1)</a></p>
 <div class="lesson-done" data-progress="acas/day-02" data-unit="Day"></div>
 <nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-01.html"><small>&larr; Previous</small>Day 1: What ACAS is and what it isn&#x27;t</a><a class="next" href="day-03.html"><small>Next &rarr;</small>Day 3: Asset lists by exact name</a></nav>
 </article></main>

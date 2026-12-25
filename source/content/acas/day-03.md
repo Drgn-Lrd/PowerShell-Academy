@@ -2,16 +2,16 @@
 
 **Goal:** check that the asset lists your scans use match the server inventory exactly, find the server that's missing, and fix the list so it stays right.
 
-**Time:** about 15 minutes reading, 30 minutes lab.
+**Time:** about 15 minutes reading, 25 minutes lab.
 
 ## Read
 
 ### What an asset list is
 
-A scan doesn't scan "the network". It scans its **targets**: one or more **asset lists**, or a list of IPs typed into the scan. An asset list is a named set of hosts. The common kinds:
+A scan doesn't scan "the network". It scans its **targets**: one or more **asset lists**, or addresses and names typed into the scan. An asset list is a named set of hosts, under **Assets**. The common kinds:
 
-- **Static:** a list of IP addresses (or ranges) someone typed in.
-- **DNS name:** a list of host names. Tenable.sc looks each one up when the scan runs.
+- **Static IP list:** addresses (or ranges) someone typed in.
+- **DNS name list:** host names. Tenable.sc looks each one up when the scan runs.
 - **Dynamic:** a rule, like "every host with Windows Server 2022 in its OS" or "every host where plugin X was found". Useful for reports; risky as a scan target, because a host that's never been scanned matches no rule.
 
 ### Why "the web subnet" isn't a scope
@@ -24,19 +24,12 @@ Static IP lists go stale. A server is rebuilt and gets a new address; a new serv
 
 Two habits catch this:
 
-1. **Compare the list with the inventory** by name, on a schedule and after every build or rebuild: resolve each inventory name to its address now, and check that address is in the list.
+1. **Compare the list with the inventory** by name, on a schedule and after every build or rebuild: look up each inventory name's address now, and check that address is in the list.
 2. **Prefer DNS name lists** for servers with stable names, so a new address is picked up at the next scan. (A DNS list depends on DNS being right, so still compare.)
 
 ### Old data stays behind
 
-When a server moves to a new IP, its old findings don't disappear from Tenable.sc: they stay in the repository under the old address until they age out. After you fix a list, filter by **last seen** to see what's current, and don't count the old address as a server.
-
-!!! example "Three ways"
-    Checking scan scope against the inventory:
-
-    - **Click:** open the asset list under **Assets**, read its addresses, and compare by hand with the inventory.
-    - **Command:** `Resolve-DnsName` for each name, then compare with the list's `definedIPs` from `/rest/asset/<id>`.
-    - **At scale:** a script that does that for every name in the inventory and reports MISSING or OK, run after every build and before every scan window.
+When a server moves to a new address, its old findings don't disappear from Tenable.sc: they stay in the repository under the old address until they age out. After you fix a list, filter by **last observed** to see what's current, and don't count the old address as a server.
 
 !!! abstract "Ticket it"
     A scope fix is a change: open a ticket, list the server names and addresses before and after, the asset list's name and ID, and the scan you ran to confirm it now covers every server.
@@ -47,113 +40,66 @@ When a server moves to a new IP, its old findings don't disappear from Tenable.s
 !!! warning "Security"
     Changing an asset list changes what gets scanned, which may need approval where you work. Scanning addresses that aren't yours, or that belong to someone else's network, can be a serious problem: never add an address you can't tie to a server you own.
 
+??? example "Advanced: from the command line (RHEL first)"
+    **On RHEL**, compare the list with the inventory: look up each name with `getent` (it uses the same name lookup as everything else on the box), then check it against the list's addresses.
+
+    ```bash
+    listed=$(acas 'asset/11?fields=name,definedIPs' | jq -r '.response.definedIPs' | tr ',' '\n')
+    for name in LAB-WEB01 LAB-WEB02 LAB-SQL01; do
+        ip=$(getent hosts "${name,,}.lab.local" | awk '{print $1}')
+        if grep -qx "$ip" <<<"$listed"; then echo "OK       $name $ip"; else echo "MISSING  $name $ip"; fi
+    done
+    ```
+
+    And the fix, once it's approved: a `PATCH` to the list.
+
+    ```bash
+    acas asset/11 -X PATCH -H 'Content-Type: application/json' \
+        -d '{"definedIPs": "10.10.20.21,10.10.20.22,10.10.20.31"}' | jq '.response | {name, definedIPs}'
+    ```
+
+    **On Windows**, `Resolve-DnsName` and the Day 2 helpers do the same:
+
+    ```powershell
+    . C:\Lab\Scripts\day-02-AcasHelpers.ps1
+    $listed = (Invoke-AcasApi -Path 'asset/11?fields=name,definedIPs').definedIPs -split ','
+    foreach ($server in Import-Csv -Path C:\Lab\ACAS\inventory.csv) {
+        $ip = (Resolve-DnsName -Name $server.Name).IPAddress
+        [pscustomobject]@{ Name = $server.Name; IPNow = $ip; InList = $listed -contains $ip }
+    }
+    ```
+
+    The lesson's example script (download below) reports OK, MISSING or STALE for every name and address, ready to run after every build.
+
 ## Try it
 
-The server inventory, and where each name points now:
+In the [practice scan console](console.html):
 
-```powershell
-$inventory = Import-Csv -Path C:\Lab\ACAS\inventory.csv
-$inventory | Format-Table -Property Name, Role, Notes -AutoSize
-foreach ($server in $inventory) {
-    Resolve-DnsName -Name $server.Name | Select-Object -Property Name, IPAddress
-}
-```
+1. Open **Lab servers › Inventory**. Which server has a note, and what's its address now?
+2. Open **Assets** and click **Lab servers** (ID 11), the list the weekly scan uses. Which address doesn't belong to any server?
+3. Read **Inventory servers not in this list** at the bottom of the page.
+4. Open **Analysis > Vulnerabilities**, IP Summary. Find the old address and read its **Last seen**.
 
-The asset lists your account can see, and what's in the one the weekly scan uses:
+## Example
 
-```powershell
-. C:\Lab\Scripts\day-02-AcasHelpers.ps1
-(Invoke-AcasApi -Path 'asset?fields=name,type').usable
-$list = Invoke-AcasApi -Path 'asset/11?fields=name,type,definedIPs'
-$list.definedIPs -split ','
-```
+The ticket note for today's fix:
 
-Compare them: which inventory server's address isn't in the list?
-
-```powershell
-$listed = $list.definedIPs -split ','
-foreach ($server in $inventory) {
-    $ip = (Resolve-DnsName -Name $server.Name).IPAddress
-    [pscustomobject]@{ Name = $server.Name; IPNow = $ip; InList = $listed -contains $ip }
-}
-```
-
-And the address in the list that belongs to nobody now:
-
-```powershell
-$current = foreach ($server in $inventory) { (Resolve-DnsName -Name $server.Name).IPAddress }
-$listed | Where-Object { $current -notcontains $_ }
-```
-
-That's LAB-SQL01's old address. It was rebuilt last month with a new IP, so the weekly scan has been scanning an empty address ever since. The cumulative data still shows its old findings, last seen before the rebuild:
-
-```powershell
-Get-AcasVuln -Tool sumip | Select-Object -Property dnsName, ip, @{ Name = 'LastSeen'; Expression = { ConvertFrom-AcasTime $_.lastSeen } }
-```
-
-## Example script
-
-```powershell
-<#
-    ACAS Day 3 example: compare an asset list with the server inventory.
-
-    For every server in the inventory: its address now (from DNS), and whether
-    the asset list has it. Then every address in the list that matches no
-    inventory server. Run it after every build or rebuild, and before scans.
-#>
-param(
-    [string]$InventoryPath = 'C:\Lab\ACAS\inventory.csv',
-
-    # The asset list the scan uses
-    [string]$AssetId = '11'
-)
-
-. C:\Lab\Scripts\day-02-AcasHelpers.ps1
-
-$list = Invoke-AcasApi -Path "asset/$($AssetId)?fields=name,type,definedIPs,definedDNSNames"
-$listed = @($list.definedIPs -split ',') + @($list.definedDNSNames -split ',') | Where-Object { $_ }
-
-$current = @()
-foreach ($server in Import-Csv -Path $InventoryPath) {
-    $ip = (Resolve-DnsName -Name $server.Name -ErrorAction SilentlyContinue).IPAddress
-    $current += $ip
-    $dns = "$($server.Name).lab.local".ToLower()
-    [pscustomobject]@{
-        Server = $server.Name
-        IPNow  = $ip
-        Status = if ($listed -contains $ip -or $listed -contains $dns) { 'OK' } else { 'MISSING' }
-    }
-}
-
-# Addresses in the list that no inventory server has now
-foreach ($entry in $listed) {
-    if ($entry -match '^\d+\.\d+\.\d+\.\d+$' -and $current -notcontains $entry) {
-        [pscustomobject]@{ Server = '(none)'; IPNow = $entry; Status = 'STALE' }
-    }
-}
+```text
+Asset list "Lab servers" (ID 11) had LAB-SQL01's old address 10.10.20.23.
+LAB-SQL01 was rebuilt 30 days ago and is now 10.10.20.31, so the weekly scan
+hasn't scanned it since: last seen 37 days ago (scan result 1102).
+Changed: 10.10.20.23 -> 10.10.20.31. Added DNS name list "Lab servers (DNS)".
+Confirm with the next weekly scan (ID 31): 3 of 3 targets scanned.
 ```
 
 ## Lab
 
-1. Read the inventory. Which server has a note, and what does it say?
-2. Resolve every inventory name to its address now.
-3. Read asset list 11, "Lab servers". Which inventory server is missing, and which address is stale?
-4. Run the example script (`C:\Lab\Scripts\day-03-Compare-AssetList.ps1`) and check it says the same.
-5. Fix the list. Replace the stale address with the right one:
-
-    ```powershell
-    Invoke-AcasApi -Path 'asset/11' -Method PATCH -Body @{ definedIPs = '10.10.20.21,10.10.20.22,10.10.20.31' } | Select-Object -Property name, definedIPs
-    ```
-
-6. Run the example script again. Every server should be OK.
-7. Make a DNS name list too, so the next rebuild doesn't break it:
-
-    ```powershell
-    $new = Invoke-AcasApi -Path asset -Method POST -Body @{ name = 'Lab servers (DNS)'; type = 'dnsname'; definedDNSNames = 'lab-web01.lab.local,lab-web02.lab.local,lab-sql01.lab.local' }
-    $new | Select-Object -Property id, name, type, definedDNSNames
-    ```
-
-8. Write the ticket note: the list's name and ID, the stale address and what replaced it, how long LAB-SQL01 went unscanned (from its last seen date), and the scan you'd run to confirm.
+1. Read the inventory under **Lab servers › Inventory**. Which server has a note, and what does it say?
+2. Open asset list 11, **Lab servers**. Which inventory server is missing, and which address is stale?
+3. On the IP Summary, find the stale address's last seen date. How long has LAB-SQL01 gone unscanned?
+4. Fix the list: **Edit** it and replace the stale address with LAB-SQL01's address now.
+5. Make a **DNS name list** of all three servers, so the next rebuild doesn't break the scan: **Assets › + Add asset list**, type **DNS name list**, one full name per line (like `lab-sql01.lab.local`).
+6. Write the ticket note in your notes: the list's name and ID, the stale address and what replaced it, how long LAB-SQL01 went unscanned, and the scan you'd run to confirm.
 
 ## Check yourself
 
@@ -167,10 +113,10 @@ foreach ($entry in $listed) {
     ??? question "Answer"
         Every inventory name resolves to an address in the list, and every address in the list belongs to an inventory name.
 
-3. After a server moves to a new IP, why might you still see findings at its old address?
+3. After a server moves to a new address, why might you still see findings at its old address?
 
     ??? question "Answer"
-        Old results stay in the repository until they age out. Filter by last seen to see what's current.
+        Old results stay in the repository until they age out. Filter by last observed to see what's current.
 
 4. Why is a dynamic asset list a poor scan target?
 

@@ -1,8 +1,8 @@
 # Day 5: Credentialed scans
 
-**Goal:** know why an uncredentialed scan misses most of what matters, check that each server is ready for a credentialed scan, and fix the setting that would make it fail.
+**Goal:** know why an uncredentialed scan misses most of what matters, check that each server is ready for a credentialed scan, and get the setting that would make it fail fixed.
 
-**Time:** about 15 minutes reading, 30 minutes lab.
+**Time:** about 15 minutes reading, 25 minutes lab.
 
 ## Read
 
@@ -12,30 +12,27 @@ An **uncredentialed** scan sees a server the way an attacker on the network woul
 
 A **credentialed** scan logs in with an account and reads all of that. On Windows it connects over SMB, reads the registry and the file versions, and asks WMI. Most findings that matter (missing patches, old software, STIG settings) only show up in a credentialed scan. A server that was scanned without credentials isn't "clean"; it's unknown.
 
-### What Windows needs
+### Credentials live in the console
+
+The account and its password are stored in Tenable.sc as a **credential** (under **Scans > Credentials**), set up by the ACAS team. A scan picks the credential by name. You never see the password, and it never goes in a script, a ticket or a file.
+
+### What a Windows server needs
 
 For a credentialed scan of a Windows server, in general:
 
-- **An account with administrator rights** on the server, usually a domain account made for scanning and in the local Administrators group (often through a group policy). The account and its password are stored in Tenable.sc as a **credential**, by the ACAS team. You never put them in a script.
-- **SMB (TCP 445) reachable** from the scanner, through any firewalls.
-- **The administrative shares** (`C$`, `ADMIN$`) available.
-- **The Remote Registry service** able to run. Many baselines set it to Manual or Disabled. A scan policy can be set to start it during the scan and stop it afterward, but it can't start a service that's **Disabled**.
-- **WMI** reachable, for some checks.
+- **The scan account has administrator rights** on the server, usually a domain account made for scanning and in the local Administrators group (often through a group policy).
+- **SMB (TCP 445) is reachable** from the scanner, through any firewalls.
+- **The administrative shares** (`C$`, `ADMIN$`) are available.
+- **The Remote Registry service can run.** Many baselines set it to Manual or Disabled. A scan policy can be set to start it during the scan and stop it afterward, but it can't start a service that's **Disabled**.
+- **WMI** is reachable, for some checks.
 
-Local accounts add another catch (User Account Control filters their admin rights over the network), which is one reason domain scan accounts are the norm.
-
-Tenable's documentation has the full list for each Windows version. Your ACAS team will have its own version for your network.
+Local accounts add another catch (User Account Control filters their admin rights over the network), which is one reason domain scan accounts are the norm. Tenable's documentation has the full list for each Windows version; your ACAS team will have its own version for your network.
 
 ### Check before you scan
 
-The cheapest scan problem to fix is one you find before the scan. A readiness check for each server answers: does port 445 answer, can the admin share be reached, and is Remote Registry in a state the scan can use? Run it after a build, after a hardening change, and when a scan comes back uncredentialed (Day 6).
+The cheapest scan problem to fix is one you find before the scan. For each server: does port 445 answer, can the admin share be reached, and is Remote Registry in a state the scan can use? Check after a build, after a hardening change, and whenever a scan comes back uncredentialed (Day 6). In the console, the scan itself tells you when it couldn't read the registry: plugins **26917** and **21745** appear for that host.
 
-!!! example "Three ways"
-    Checking Remote Registry on a server:
-
-    - **Click:** Services (`services.msc`) on the server, or connected to it from your workstation: find **Remote Registry**, read its Status and Startup type.
-    - **Command:** `Get-Service -Name RemoteRegistry -ComputerName LAB-WEB02 | Select-Object MachineName, Status, StartType`.
-    - **At scale:** a readiness check like today's example script over every server in the inventory, before every scan window.
+In the lab, the **Lab servers** page shows each server's Remote Registry state, the way the server team would see it in Services on the server.
 
 !!! abstract "Ticket it"
     A readiness fix is a change on a server: the server name, the setting before and after (Remote Registry Disabled, now Automatic and Running), who asked for it (the scan finding or the ACAS team), and the scan that confirmed it worked.
@@ -46,96 +43,69 @@ The cheapest scan problem to fix is one you find before the scan. A readiness ch
 !!! warning "Security"
     The scan account is powerful: an admin on every server. It belongs to the ACAS team, its password is stored only in Tenable.sc, and nobody uses it to log in interactively. If your baseline disables Remote Registry on purpose, don't just turn it back on: agree the right setting with whoever owns the baseline (Manual, with the policy starting it during scans, is common).
 
+??? example "Advanced: from the command line (RHEL first)"
+    **On RHEL** (a scanner or another Linux box on the scanner's side of the firewall), check that SMB answers on each server, the way the scanner will reach it:
+
+    ```bash
+    for host in lab-web01 lab-web02 lab-sql01; do
+        if timeout 3 bash -c "</dev/tcp/$host.lab.local/445" 2>/dev/null; then
+            echo "$host: 445 open"
+        else
+            echo "$host: 445 CLOSED or filtered"
+        fi
+    done
+    ```
+
+    And ask the console which hosts have the "couldn't read the registry" plugins (Day 2's call, filtered):
+
+    ```bash
+    acas analysis -X POST -H 'Content-Type: application/json' -d '{
+      "type": "vuln", "sourceType": "cumulative",
+      "query": { "type": "vuln", "tool": "listvuln",
+                 "filters": [ { "filterName": "pluginID", "operator": "=", "value": "26917,21745" } ] }
+    }' | jq -r '.response.results[] | [.dnsName, .pluginID, .pluginName] | @tsv'
+    ```
+
+    **On Windows**, the server side is PowerShell: the service, the share and the fix (preview with `-WhatIf` first):
+
+    ```powershell
+    Get-Service -Name RemoteRegistry -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01 |
+        Select-Object -Property MachineName, Status, StartType
+    Test-Path -Path '\\LAB-WEB02\C$'
+    Set-Service -Name RemoteRegistry -StartupType Automatic -ComputerName LAB-WEB02 -WhatIf
+    Set-Service -Name RemoteRegistry -StartupType Automatic -Status Running -ComputerName LAB-WEB02
+    ```
+
+    From Command Prompt, `sc \\LAB-WEB02 qc RemoteRegistry` shows the startup type. The lesson's example script (download below) checks 445, the share and Remote Registry on every server and says READY or not.
+
 ## Try it
 
-Does SMB answer on each lab server, and can you reach the admin share?
+In the [practice scan console](console.html):
 
-```powershell
-$servers = 'LAB-WEB01', 'LAB-WEB02', 'LAB-SQL01'
-foreach ($server in $servers) {
-    [pscustomobject]@{
-        Server     = $server
-        Port445    = (Test-NetConnection -ComputerName $server -Port 445).TcpTestSucceeded
-        AdminShare = Test-Path -Path "\\$server\C$"
-    }
-}
-```
+1. Open **Scans > Credentials**. What's the credential called, which account does it use, and can you see its password?
+2. Open **Analysis > Vulnerabilities**, Vulnerability List, and filter **Plugin ID** `26917,21745`. Which host has them? Open one and read its output.
+3. Open **Lab servers**. What state is Remote Registry in on each server?
 
-What state is Remote Registry in, on each one?
+## Example
 
-```powershell
-Get-Service -Name RemoteRegistry -ComputerName LAB-WEB01, LAB-WEB02, LAB-SQL01 |
-    Select-Object -Property MachineName, Status, StartType
-```
+The readiness check, written up for the ticket:
 
-LAB-WEB02's is disabled, so no scan can start it. Try starting it as it is:
-
-```powershell
-Invoke-Command -ComputerName LAB-WEB02 -ScriptBlock { Start-Service -Name RemoteRegistry }
-```
-
-What does the scan say about LAB-WEB02? These two plugins only appear when the scan couldn't read the registry:
-
-```powershell
-. C:\Lab\Scripts\day-02-AcasHelpers.ps1
-Get-AcasVuln -Filter @{ pluginID = '26917,21745' } |
-    Select-Object -Property dnsName, pluginID, pluginName
-```
-
-Set it to start automatically, and start it. Preview first:
-
-```powershell
-Set-Service -Name RemoteRegistry -StartupType Automatic -ComputerName LAB-WEB02 -WhatIf
-Set-Service -Name RemoteRegistry -StartupType Automatic -Status Running -ComputerName LAB-WEB02
-Get-Service -Name RemoteRegistry -ComputerName LAB-WEB02 | Select-Object -Property MachineName, Status, StartType
-```
-
-## Example script
-
-```powershell
-<#
-    ACAS Day 5 example: is each server ready for a credentialed scan?
-
-    For every server: does TCP 445 answer, can the C$ share be reached, and
-    what state is Remote Registry in. READY means a credentialed scan should
-    be able to log in and read the registry. Attach the output to the ticket.
-#>
-param(
-    [string[]]$ComputerName = (Import-Csv -Path C:\Lab\ACAS\inventory.csv).Name
-)
-
-foreach ($server in $ComputerName) {
-    $smb = (Test-NetConnection -ComputerName $server -Port 445).TcpTestSucceeded
-    $share = Test-Path -Path "\\$server\C$"
-    $rr = Get-Service -Name RemoteRegistry -ComputerName $server -ErrorAction SilentlyContinue
-
-    # The scan can use Remote Registry if it's running, or if it's allowed to start it
-    $rrOk = $rr -and ($rr.Status -eq 'Running')
-
-    $problems = @()
-    if (-not $smb) { $problems += 'port 445 closed' }
-    if (-not $share) { $problems += 'C$ not reachable' }
-    if (-not $rr) { $problems += 'Remote Registry not found' }
-    elseif (-not $rrOk) { $problems += "Remote Registry $($rr.Status), $($rr.StartType)" }
-
-    [pscustomobject]@{
-        Server = $server
-        Ready  = if ($problems) { 'NO' } else { 'READY' }
-        Why    = $problems -join '; '
-    }
-}
+```text
+Server     445   C$    Remote Registry        Ready
+LAB-WEB01  open  yes   Automatic, Running     yes
+LAB-WEB02  open  yes   Disabled, Stopped      NO   (scan shows 26917 and 21745)
+LAB-SQL01  open  yes   Automatic, Running     yes
+Change: LAB-WEB02 Remote Registry Disabled -> Automatic, started. Confirm with a scan (Day 6).
 ```
 
 ## Lab
 
-1. Check port 445 and the C$ share on each lab server.
-2. Check Remote Registry on each lab server. Which one can't a scan use, and why?
-3. Find the scan's evidence for the same problem: plugins 26917 and 21745. Which host has them?
-4. Run the example script (`C:\Lab\Scripts\day-05-Test-ScanReadiness.ps1`) and save the output.
-5. Try to start Remote Registry on LAB-WEB02 as it is. Read the error.
-6. Fix it: preview, then set Remote Registry on LAB-WEB02 to Automatic and start it.
-7. Run the example script again. Every server should be READY.
-8. Write the ticket note: the server, the setting before and after, the readiness check before and after, and that tomorrow's lesson confirms it with a scan.
+1. Open **Scans > Credentials** and read the credential the weekly scan uses.
+2. Find the scan's evidence of a registry problem: plugins 26917 and 21745. Which host has them, and what does 21745's output say?
+3. Open **Lab servers** and read Remote Registry on each server. Which one can't a scan use, and why?
+4. Fix it, the way the server team would: on **Lab servers**, set LAB-WEB02's Remote Registry to Automatic and start it.
+5. Read the **Change log** tab. That's the change record for the ticket.
+6. Write the ticket note in your notes: the server, the setting before and after, the plugins that showed the problem, and that tomorrow's lesson confirms it with a scan.
 
 ## Check yourself
 
@@ -154,7 +124,7 @@ foreach ($server in $ComputerName) {
     ??? question "Answer"
         Only in Tenable.sc, as a credential managed by the ACAS team. Never in a script, a ticket or a file.
 
-4. What does READY in the example script check?
+4. Which plugins tell you a scan couldn't read a Windows server's registry?
 
     ??? question "Answer"
-        That TCP 445 answers, the C$ share can be reached, and Remote Registry is running.
+        26917 (Nessus Cannot Access the Windows Registry) and 21745 (OS Security Patch Assessment Failed).

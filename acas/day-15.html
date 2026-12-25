@@ -25,38 +25,38 @@
 <h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="acas/day-01"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html" data-progress="acas/day-02"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html" data-progress="acas/day-03"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html" data-progress="acas/day-04"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html" data-progress="acas/day-05"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html" data-progress="acas/day-06"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html" data-progress="acas/day-07"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html" data-progress="acas/day-08"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html" data-progress="acas/day-09"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html" data-progress="acas/day-10"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html" data-progress="acas/day-11"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html" data-progress="acas/day-12"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html" data-progress="acas/day-13"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html" data-progress="acas/day-14"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html" data-progress="acas/day-15" class="current" aria-current="page"><span class="day">15</span>Capstone</a></li></ol>
 
 <details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
-<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<h2>Also</h2><ol><li><a href="console.html"><span class="day">&#9672;</span>Practice scan console</a></li><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
 <li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
 <li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
 </details></aside>
 <article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">ACAS</a> &rsaquo; Day 15</div>
 <h1 id="day-15-capstone">Day 15: Capstone</h1>
-<div class="lesson-start"><a class="btn btn-primary" href="lab-15.html">Start the Day 15 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-15.html">Start the Day 15 lab &rsaquo;</a><p>Guided, one step at a time in the practice scan console: each step ticks itself when you do it.</p></div>
 <p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
-<p><strong>Goal:</strong> take a new IAVA from the notice to proof: find every affected server by exact name, make sure the scan could see them all, fix what can be fixed, re-scan to verify, record what can't be fixed yet, and close the loop in the ticket.</p>
-<p><strong>Time:</strong> about 10 minutes reading, 60 minutes or more for the run.</p>
+<p><strong>Goal:</strong> take a new IAVA from the notice to proof: find every affected server by exact name, make sure the scan could see them all, get what can be fixed fixed, re-scan to verify, record what can't be fixed yet, and close the loop in the ticket.</p>
+<p><strong>Time:</strong> about 10 minutes reading, 45 minutes or more for the run.</p>
 <h2 id="the-situation">The situation</h2>
-<p>A notice arrived yesterday: <code>C:\Lab\ACAS\Notices\IAVA-2026-A-0907.txt</code>. It's about LabZip, an archive program. Your team owns LAB-WEB01, LAB-WEB02 and LAB-SQL01 (the inventory is <code>C:\Lab\ACAS\inventory.csv</code>). You've been asked to find out which servers are affected, fix them, and report by the acknowledge date.</p>
+<p>A notice arrived yesterday: IAVA 2026-A-0907, about LabZip, an archive program (in the practice console, <strong>Lab servers › Notices</strong>). Your team owns LAB-WEB01, LAB-WEB02 and LAB-SQL01 (<strong>Lab servers › Inventory</strong>). You've been asked to find out which servers are affected, get them fixed, and report by the acknowledge date.</p>
 <p>The notice, the plugin and the servers are made up for the course, but the steps are the real ones.</p>
 <h2 id="what-done-looks-like">What done looks like</h2>
 <ul>
 <li>A ticket that lists <strong>every server in the inventory by name</strong>, each with: affected or not, how you know (credentialed scan result ID), and what happened.</li>
 <li>Every server you said is not affected was scanned <strong>with credentials</strong>.</li>
-<li>Every server you fixed has a <strong>re-scan</strong> after the fix that no longer has plugin 900230.</li>
-<li>Any server you couldn't fix has a reason, an owner, a date, and a <strong>POA&amp;M entry</strong> (and, if the ISSM approves it, the accept risk rule the ISSM creates, with the same end date).</li>
+<li>Every server that was fixed has a <strong>re-scan</strong> after the fix that no longer has plugin 900230.</li>
+<li>Any server that can't be fixed yet has a reason, an owner, a date, and a <strong>POA&amp;M entry</strong>, and, if the ISSM approves it, the accept risk rule the ISSM creates, with the same end date.</li>
 <li>The ticket's last note says plainly what's done and what's still open.</li>
 </ul>
 <h2 id="the-run">The run</h2>
-<p>Work through these in order. Use the scripts from the course (they're all in <code>C:\Lab\Scripts</code>), and write a ticket note at each step.</p>
+<p>Work through these in order in the practice console, and write a ticket note at each step.</p>
 <ol>
 <li><strong>Read the notice.</strong> What's affected, what's the fix, which plugin detects it, and what are the dates?</li>
 <li><strong>Find what ACAS already knows.</strong> Which servers show plugin 900230 in the cumulative data?</li>
-<li><strong>Don't trust a short list.</strong> Check every inventory server was scanned recently, at its current address, with credentials (Days 3, 5 and 6). Fix what stops a server being scanned properly.</li>
-<li><strong>Scan.</strong> Run the scan that will show the truth for every server, and check its 19506 results host by host.</li>
-<li><strong>Open the ticket</strong> with the full, true list of affected servers by name. (Redmine through its API, Sysadmin Day 17, or on paper.)</li>
-<li><strong>Check with the owner.</strong> Read <code>C:\Lab\ACAS\Notes\labzip-owner.txt</code>. Which servers can be fixed now?</li>
-<li><strong>Fix</strong> the ones you can. LabZip's uninstaller is <code>C:\Program Files\LabZip\labzip-uninstall.exe</code>, and <code>/S</code> runs it without asking. Preview what's there first, and note each server.</li>
-<li><strong>Re-scan</strong> the servers you fixed, and compare by plugin ID (Days 7 and 12).</li>
+<li><strong>Don't trust a short list.</strong> Check every inventory server was scanned recently, at its current address, with credentials (Days 3, 5 and 6). The <strong>Scan coverage</strong> report is a quick way. Get fixed whatever stops a server being scanned properly.</li>
+<li><strong>Scan.</strong> Run the scan that will show the truth for every server, and check its results host by host: was each one credentialed?</li>
+<li><strong>Open the ticket</strong> with the full, true list of affected servers by name.</li>
+<li><strong>Check with the owner.</strong> Read the LabReports app owner's message (<strong>Lab servers › Messages</strong>). Which servers can be fixed now?</li>
+<li><strong>Fix</strong> the ones you can (on <strong>Lab servers</strong>), and note each server.</li>
+<li><strong>Re-scan</strong> the servers that were fixed, and compare by plugin ID (Days 7 and 12).</li>
 <li><strong>Record what can't be fixed yet:</strong> a POA&amp;M entry, and the risk acceptance request to the ISSM with its end date (Days 13 and 14).</li>
 <li><strong>Write the closing note</strong> for the acknowledge date: every server, its status, the scan result IDs, and what's left with its date.</li>
 </ol>
@@ -68,63 +68,48 @@
 <p class="admonition-title">Name it</p>
 <p>The trap in this capstone is a server that looks unaffected because its scan couldn't see. "Not affected" needs a credentialed scan, by name, for every server.</p>
 </div>
-<h2 id="reference-solution">Reference solution</h2>
-<p>Write your own run first. This script is one way to do the checking part: it reports every inventory server's status against the notice, ready to paste into the ticket at step 5 and again at step 10.</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
-<span class="cm">    ACAS Day 15 reference: status of every server against one plugin (one notice).</span>
-
-<span class="cm">    For each server in the inventory: its address now, the newest scan that</span>
-<span class="cm">    covered it, whether that scan was credentialed, and whether the plugin</span>
-<span class="cm">    is open. Only a recent, credentialed scan can say NOT AFFECTED; anything</span>
-<span class="cm">    else is UNKNOWN. Run it before the fix and after the re-scans.</span>
-<span class="cm">#&gt;</span>
-<span class="k">param</span><span class="p">(</span>
-    <span class="no">[string]</span><span class="nv">$PluginId</span> <span class="p">=</span> <span class="s1">'900230'</span><span class="p">,</span>
-    <span class="no">[string]</span><span class="nv">$InventoryPath</span> <span class="p">=</span> <span class="s1">'C:\Lab\ACAS\inventory.csv'</span><span class="p">,</span>
-
-    <span class="c"># A scan older than this doesn't count as current</span>
-    <span class="no">[int]</span><span class="nv">$MaxAgeDays</span> <span class="p">=</span> <span class="n">7</span>
-<span class="p">)</span>
-
-<span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
-
+<details class="example">
+<summary>Advanced: from the command line (RHEL first)</summary>
+<p>The status of every server against one plugin, from the command line. Only a recent, credentialed scan can say NOT AFFECTED; anything else is UNKNOWN.</p>
+<p><strong>On RHEL</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code>q<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w">  </span><span class="c1"># q &lt;pluginID&gt;: one vulndetails row per host for that plugin, as JSON</span>
+<span class="w">    </span>acas<span class="w"> </span>analysis<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s2">"{</span>
+<span class="s2">      \"type\": \"vuln\", \"sourceType\": \"cumulative\",</span>
+<span class="s2">      \"query\": { \"type\": \"vuln\", \"tool\": \"vulndetails\",</span>
+<span class="s2">                 \"filters\": [ { \"filterName\": \"pluginID\", \"operator\": \"=\", \"value\": \"</span><span class="nv">$1</span><span class="s2">\" } ] } }"</span><span class="w"> </span><span class="p">|</span>
+<span class="w">    </span>jq<span class="w"> </span><span class="s1">'.response.results'</span>
+<span class="o">}</span>
+<span class="nv">info</span><span class="o">=</span><span class="k">$(</span>q<span class="w"> </span><span class="m">19506</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="nv">open</span><span class="o">=</span><span class="k">$(</span>q<span class="w"> </span><span class="m">900230</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="nv">now</span><span class="o">=</span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span>
+<span class="k">for</span><span class="w"> </span>name<span class="w"> </span><span class="k">in</span><span class="w"> </span>LAB-WEB01<span class="w"> </span>LAB-WEB02<span class="w"> </span>LAB-SQL01<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nv">ip</span><span class="o">=</span><span class="k">$(</span>getent<span class="w"> </span>hosts<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">name</span><span class="p">,,</span><span class="si">}</span><span class="s2">.lab.local"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $1}'</span><span class="k">)</span>
+<span class="w">    </span>jq<span class="w"> </span>-rn<span class="w"> </span>--arg<span class="w"> </span>n<span class="w"> </span><span class="s2">"</span><span class="nv">$name</span><span class="s2">"</span><span class="w"> </span>--arg<span class="w"> </span>ip<span class="w"> </span><span class="s2">"</span><span class="nv">$ip</span><span class="s2">"</span><span class="w"> </span>--argjson<span class="w"> </span>now<span class="w"> </span><span class="s2">"</span><span class="nv">$now</span><span class="s2">"</span><span class="w"> </span>--argjson<span class="w"> </span>info<span class="w"> </span><span class="s2">"</span><span class="nv">$info</span><span class="s2">"</span><span class="w"> </span>--argjson<span class="w"> </span>open<span class="w"> </span><span class="s2">"</span><span class="nv">$open</span><span class="s2">"</span><span class="w"> </span><span class="s1">'</span>
+<span class="s1">      ($info | map(select(.ip == $ip)) | first) as $s |</span>
+<span class="s1">      if ($open | any(.ip == $ip)) then "\($n) \($ip) AFFECTED"</span>
+<span class="s1">      elif $s == null then "\($n) \($ip) UNKNOWN (no scan at this address)"</span>
+<span class="s1">      elif (($now - ($s.lastSeen | tonumber)) / 86400) &gt; 7 then "\($n) \($ip) UNKNOWN (no current scan)"</span>
+<span class="s1">      elif ($s.pluginText | test("Credentialed checks : yes")) then "\($n) \($ip) NOT AFFECTED"</span>
+<span class="s1">      else "\($n) \($ip) UNKNOWN (not credentialed)" end'</span>
+<span class="k">done</span>
+</code></pre></div>
+<p><strong>On Windows</strong>, the same idea with the Day 2 helpers; the lesson's example script (download below) is the full version, including servers whose risk the ISSM accepted:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
 <span class="nv">$info</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'19506'</span> <span class="p">}</span>
-<span class="nv">$open</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="nv">$PluginId</span> <span class="p">}</span>
-<span class="nv">$accepted</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="nv">$PluginId</span><span class="p">;</span> <span class="n">acceptRiskStatus</span> <span class="p">=</span> <span class="s1">'accepted'</span> <span class="p">}</span>
-
-<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="p">(</span><span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="nv">$InventoryPath</span><span class="p">).</span><span class="n">Name</span><span class="p">)</span> <span class="p">{</span>
+<span class="nv">$open</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'900230'</span> <span class="p">}</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="p">(</span><span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">ACAS</span><span class="p">\</span><span class="n">inventory</span><span class="p">.</span><span class="n">csv</span><span class="p">).</span><span class="n">Name</span><span class="p">)</span> <span class="p">{</span>
     <span class="nv">$ip</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Resolve-DnsName</span> <span class="n">-Name</span> <span class="nv">$server</span><span class="p">).</span><span class="n">IPAddress</span>
     <span class="nv">$scan</span> <span class="p">=</span> <span class="nv">$info</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">ip</span> <span class="o">-eq</span> <span class="nv">$ip</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span>
-    <span class="nv">$current</span> <span class="p">=</span> <span class="nv">$scan</span> <span class="o">-and</span> <span class="p">((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="p">(</span><span class="nb">ConvertFrom-AcasTime</span> <span class="nv">$scan</span><span class="p">.</span><span class="n">lastSeen</span><span class="p">)).</span><span class="n">Days</span> <span class="o">-le</span> <span class="nv">$MaxAgeDays</span>
-    <span class="nv">$cred</span> <span class="p">=</span> <span class="nv">$scan</span> <span class="o">-and</span> <span class="nv">$scan</span><span class="p">.</span><span class="n">pluginText</span> <span class="o">-match</span> <span class="s1">'Credentialed checks : yes'</span>
-
     <span class="nv">$status</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$open</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">ip</span> <span class="o">-eq</span> <span class="nv">$ip</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'AFFECTED'</span> <span class="p">}</span>
-              <span class="k">elseif</span> <span class="p">(</span><span class="nv">$accepted</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">ip</span> <span class="o">-eq</span> <span class="nv">$ip</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'AFFECTED (risk accepted)'</span> <span class="p">}</span>
-              <span class="k">elseif</span> <span class="p">(</span><span class="nv">$current</span> <span class="o">-and</span> <span class="nv">$cred</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'NOT AFFECTED'</span> <span class="p">}</span>
+              <span class="k">elseif</span> <span class="p">(</span><span class="nv">$scan</span> <span class="o">-and</span> <span class="nv">$scan</span><span class="p">.</span><span class="n">pluginText</span> <span class="o">-match</span> <span class="s1">'Credentialed checks : yes'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'NOT AFFECTED'</span> <span class="p">}</span>
               <span class="k">else</span> <span class="p">{</span> <span class="s1">'UNKNOWN'</span> <span class="p">}</span>
-
-    <span class="no">[pscustomobject]</span><span class="p">@{</span>
-        <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span>
-        <span class="n">IP</span>     <span class="p">=</span> <span class="nv">$ip</span>
-        <span class="n">Scan</span>   <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$scan</span><span class="p">)</span> <span class="p">{</span> <span class="p">(</span><span class="nb">ConvertFrom-AcasTime</span> <span class="nv">$scan</span><span class="p">.</span><span class="n">lastSeen</span><span class="p">).</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'yyyy-MM-dd'</span><span class="p">)</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'never'</span> <span class="p">}</span>
-        <span class="n">Status</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$status</span> <span class="o">-eq</span> <span class="s1">'UNKNOWN'</span><span class="p">)</span> <span class="p">{</span> <span class="s2">"UNKNOWN (</span><span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$scan</span> <span class="o">-or</span> <span class="o">-not</span> <span class="nv">$current</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'no current scan'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'not credentialed'</span> <span class="p">})</span><span class="s2">)"</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="nv">$status</span> <span class="p">}</span>
-    <span class="p">}</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Server</span> <span class="p">=</span> <span class="nv">$server</span><span class="p">;</span> <span class="n">IP</span> <span class="p">=</span> <span class="nv">$ip</span><span class="p">;</span> <span class="n">Status</span> <span class="p">=</span> <span class="nv">$status</span> <span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h2 id="try-it">Try it</h2>
-<p>The notice, and what ACAS shows before you check anything:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">ACAS</span><span class="p">\</span><span class="n">Notices</span><span class="p">\</span><span class="n">IAVA</span><span class="p">-</span><span class="n">2026-A</span><span class="p">-</span><span class="n">0907</span><span class="p">.</span><span class="n">txt</span>
-<span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
-<span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'900230'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">ip</span><span class="p">,</span> <span class="n">pluginText</span>
-</code></pre></div>
-<p>The status of every server, before:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">15-Get-NoticeStatus</span><span class="p">.</span><span class="n">ps1</span>
-</code></pre></div>
+</details>
 <h2 id="lab">Lab</h2>
-<div class="lab-open"><a class="btn btn-primary" href="lab-15.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<div class="lab-open"><a class="btn btn-primary" href="lab-15.html">Open the lab workspace &rsaquo;</a><p>The steps beside the practice scan console, with a box for your ticket notes.</p></div>
 <ol>
-<li>Do the run, steps 1 to 10. Keep each ticket note.</li>
-<li>Run the reference script before step 3, after step 4, and after step 8. How did the list change each time, and why?</li>
+<li>Do the run, steps 1 to 10, keeping each ticket note in your notes.</li>
+<li>At step 2, which servers did the cumulative data show, and why wasn't that the answer?</li>
 <li>At step 4, which scan did you run, and what did it show on LAB-WEB02 that the cumulative data didn't?</li>
 <li>At step 9, which server needs a POA&amp;M, and until when?</li>
 <li>Swap notes with a classmate: could they check every claim in your ticket from the scan result IDs alone?</li>

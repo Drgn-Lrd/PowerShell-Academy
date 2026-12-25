@@ -12,16 +12,20 @@
 - **System owners** want their servers: what's open on each, what to fix first, and what's waiting on them.
 - **Assessors** want evidence: which servers were scanned, with credentials, when, and what was found, fixed and accepted, with the reasons.
 
-One report rarely serves all three. Keep each short, and say on it where the numbers came from (the query and the time).
+One report rarely serves all three. Keep each short, and say on it where the numbers came from (the source, the filters and the time).
+
+### Reports and dashboards in the console
+
+**Reporting > Reports** builds a report from a template; when it runs, the result is listed under **Report Results**, to view, download or print. A **dashboard** shows the same kinds of numbers live, on the front page. Use dashboards to watch, and reports (with their run time on them) as evidence.
 
 ### The numbers people ask for
 
 - **Open findings by severity**, per server and in total.
-- **Age:** how long criticals and highs have been open (first seen), in buckets like 0 to 30, 31 to 90, over 90 days.
-- **Coverage:** how many servers in the inventory were scanned in the last week, and how many of those were credentialed. This is the number that makes the rest believable.
+- **Age:** how long criticals and highs have been open (discovered), in buckets like 0 to 30, 31 to 60, 61 to 90 and over 90 days.
+- **Coverage:** how many servers in the inventory were scanned in the last week, and how many of those were credentialed. This is the number that makes the rest believable. **Run the coverage report first.**
 - **Trend:** the same numbers last week and last month. Tenable.sc's dashboards and trend charts do this from its stored data.
 
-Every number should be something you can get again from Tenable.sc with the same query.
+Every number should be something you can get again from Tenable.sc with the same report or query.
 
 ### POA&M
 
@@ -34,19 +38,12 @@ A **Plan of Action and Milestones** is the record of a weakness that won't be fi
 | Severity | Medium |
 | Point of contact | Database team |
 | Resources needed | A certificate from the CA; a maintenance window |
-| Mitigation meanwhile | Port 1433 reachable only from the web servers |
+| Mitigation meanwhile | Port 1433 reachable only from the application servers |
 | Milestones | Request cert by Jan 5; install in Jan 9 window; re-scan Jan 10 |
 | Scheduled completion | Jan 10 |
 | Status | Ongoing |
 
 The accept risk rule the ISSM creates in Tenable.sc (Day 13) and the POA&M should point at each other: same finding, same end date.
-
-!!! example "Three ways"
-    A one-page summary of open findings by server:
-
-    - **Click:** Tenable.sc **Reporting**, from a report template, or a dashboard's IP Summary and age components, exported as PDF.
-    - **Command:** `Get-AcasVuln -Tool sumip` and the age of each high and critical finding, into `ConvertTo-Html`.
-    - **At scale:** today's example script on a schedule, saved with the date in the name, so every week's report is built the same way.
 
 !!! abstract "Ticket it"
     Attach the report to the review ticket with the time it was run. A POA&M entry names the ticket, and the ticket names the POA&M.
@@ -54,103 +51,63 @@ The accept risk rule the ISSM creates in Tenable.sc (Day 13) and the POA&M shoul
 !!! success "Name it"
     A total is only as good as its list. Put the server names in the report, including the ones that weren't scanned or weren't credentialed, so a missing server can't hide in a total.
 
-!!! info "Automate it"
-    A weekly report built by hand differs a little every week. Built by a script, it's comparable week to week, and the trend means something.
-
 !!! warning "Security"
     Reports gather a whole network's weaknesses in one file. Mark them as your organization requires, share them only with people who need them, and don't post them anywhere wider.
 
+??? example "Advanced: from the command line (RHEL first)"
+    **On RHEL**, the open highs and criticals per server, bucketed by age, from one analysis call (cron it weekly and the trend means something, because it's built the same way every time):
+
+    ```bash
+    acas analysis -X POST -H 'Content-Type: application/json' -d '{
+      "type": "vuln", "sourceType": "cumulative", "endOffset": 5000,
+      "query": { "type": "vuln", "tool": "listvuln",
+                 "filters": [ { "filterName": "severity", "operator": "=", "value": "3,4" } ] }
+    }' | jq -r --argjson now "$(date +%s)" '
+      .response.results | map(. + {age: (($now - (.firstSeen | tonumber)) / 86400 | floor)}) |
+      group_by(.dnsName)[] |
+      [.[0].dnsName, (map(select(.age <= 30)) | length), (map(select(.age > 30 and .age <= 90)) | length),
+       (map(select(.age > 90)) | length), length] | @tsv'
+    ```
+
+    **On Windows**, the same counts into an HTML page:
+
+    ```powershell
+    . C:\Lab\Scripts\day-02-AcasHelpers.ps1
+    Get-AcasVuln -Tool sumip |
+        Select-Object -Property dnsName, ip, severityCritical, severityHigh, severityMedium |
+        ConvertTo-Html -Title 'Open findings by server' | Set-Content -Path "C:\Lab\ACAS\Exports\report-$(Get-Date -Format yyyyMMdd).html"
+    ```
+
+    The lesson's example script (download below) builds the whole one-page report.
+
 ## Try it
 
-```powershell
-. C:\Lab\Scripts\day-02-AcasHelpers.ps1
-```
+In the [practice scan console](console.html):
 
-Open findings by server:
+1. Open **Reporting > Reports** and run **Scan coverage**. Which server wasn't scanned in the last week, and which list is it missing from?
+2. Run **Open findings by server**. Read the **Logged in** column.
+3. Run **Critical and high by age**.
+4. Open **Report Results** and reopen one. Try **Download CSV**.
 
-```powershell
-Get-AcasVuln -Tool sumip |
-    Select-Object -Property dnsName, severityCritical, severityHigh, severityMedium
-```
+## Example
 
-The age of every high and critical, in buckets:
+What you'd tell a manager, in two sentences:
 
-```powershell
-Get-AcasVuln -Filter @{ severity = '3,4' } |
-    ForEach-Object {
-        $days = ((Get-Date) - (ConvertFrom-AcasTime $_.firstSeen)).Days
-        [pscustomobject]@{ Host = $_.dnsName; Plugin = $_.pluginID; Days = $days; Bucket = if ($days -le 30) { '0-30' } elseif ($days -le 90) { '31-90' } else { 'over 90' } }
-    } | Group-Object -Property Bucket | Select-Object -Property Name, Count
-```
-
-Coverage: every server in the inventory, scanned in the last week, with credentials?
-
-```powershell
-$info = Get-AcasVuln -Filter @{ pluginID = '19506' }
-foreach ($server in (Import-Csv -Path C:\Lab\ACAS\inventory.csv).Name) {
-    $ip = (Resolve-DnsName -Name $server).IPAddress
-    $row = $info | Where-Object ip -eq $ip
-    [pscustomobject]@{
-        Server       = $server
-        ScannedWeek  = [bool]($row -and ((Get-Date) - (ConvertFrom-AcasTime $row.lastSeen)).Days -le 7)
-        Credentialed = [bool]($row -and $row.pluginText -match 'Credentialed checks : yes')
-    }
-}
-```
-
-## Example script
-
-```powershell
-<#
-    ACAS Day 14 example: a one-page HTML report of open findings.
-
-    For every server in the inventory: scanned in the last week or not,
-    credentialed or not, open findings by severity, and the oldest open high
-    or critical. Saves a dated HTML file and says where the numbers came from.
-#>
-param(
-    [string]$InventoryPath = 'C:\Lab\ACAS\inventory.csv',
-    [string]$Folder = 'C:\Lab\ACAS\Exports'
-)
-
-. C:\Lab\Scripts\day-02-AcasHelpers.ps1
-
-$info = Get-AcasVuln -Filter @{ pluginID = '19506' }
-$high = Get-AcasVuln -Filter @{ severity = '3,4' }
-$summary = Get-AcasVuln -Tool sumip
-
-$rows = foreach ($server in (Import-Csv -Path $InventoryPath).Name) {
-    $ip = (Resolve-DnsName -Name $server).IPAddress
-    $scan = $info | Where-Object ip -eq $ip
-    $counts = $summary | Where-Object ip -eq $ip
-    $oldest = $high | Where-Object ip -eq $ip | ForEach-Object { ((Get-Date) - (ConvertFrom-AcasTime $_.firstSeen)).Days } | Measure-Object -Maximum
-    [pscustomobject]@{
-        Server        = $server
-        'Scanned (7d)' = if ($scan -and ((Get-Date) - (ConvertFrom-AcasTime $scan.lastSeen)).Days -le 7) { 'Yes' } else { 'NO' }
-        Credentialed  = if ($scan -and $scan.pluginText -match 'Credentialed checks : yes') { 'Yes' } else { 'NO' }
-        Critical      = [int]$counts.severityCritical
-        High          = [int]$counts.severityHigh
-        Medium        = [int]$counts.severityMedium
-        'Oldest high (days)' = [int]$oldest.Maximum
-    }
-}
-
-$file = Join-Path -Path $Folder -ChildPath "acas-summary-$(Get-Date -Format 'yyyy-MM-dd').html"
-$rows | ConvertTo-Html -Title 'ACAS summary' -PreContent "<h1>Open findings by server</h1><p>Cumulative data from the lab Tenable.sc, run $(Get-Date -Format 'yyyy-MM-dd HH:mm') by $env:USERNAME.</p>" |
-    Set-Content -Path $file
-"Saved $file"
-$rows | Format-Table -AutoSize
+```text
+LAB-WEB01 and LAB-WEB02 have 3 open high findings between them, 2 of them over 90 days old (the
+3DES cipher), and LAB-SQL01 hadn't been scanned for 37 days because of a stale address, now fixed.
+The LabZip finding on LAB-WEB01 waits for the app vendor's release in about 4 weeks, with a POA&M.
 ```
 
 ## Lab
 
-1. Show open findings by server. Which server has the most highs and criticals?
-2. Bucket the highs and criticals by age. How many are over 90 days old?
-3. Check coverage for every inventory server. Which one wasn't scanned in the last week, and why? (Day 3.) What does that do to the totals?
-4. Run the example script (`C:\Lab\Scripts\day-14-New-FindingReport.ps1`) and read the HTML file it saved.
-5. Fix the coverage gap (Day 3's asset list fix, then the weekly scan), and run the report again. What changed?
-6. Write a POA&M entry for LAB-WEB01's LabZip finding, using the table in Read: the app owner's note is in `C:\Lab\ACAS\Notes\labzip-owner.txt`.
-7. Say in two sentences, as you would to a manager, what the report shows.
+1. Run **Scan coverage**. Which server wasn't scanned in the last week, and why? (Day 3.) What does that do to the other reports' totals?
+2. Run **Open findings by server**. Which server has the most highs and criticals?
+3. Run **Critical and high by age**. How many are over 90 days old?
+4. Fix the coverage gap: the asset list (Day 3), then launch the weekly scan and wait for it to finish.
+5. Run **Scan coverage** and **Open findings by server** again. What changed?
+6. Read the LabReports app owner's note (**Lab servers › Messages**) and write a POA&M entry for LAB-WEB01's LabZip finding in your notes, with every field from the table in Read.
+7. In your notes, say in two sentences, as you would to a manager, what the reports show.
 
 ## Check yourself
 
@@ -167,7 +124,7 @@ $rows | Format-Table -AutoSize
 3. Why say on a report how the numbers were made?
 
     ??? question "Answer"
-        So anyone can run the same query and get the same numbers, and so last week's and this week's can be compared.
+        So anyone can run the same report and get the same numbers, and so last week's and this week's can be compared.
 
 4. How should a Tenable.sc accept risk rule and a POA&M relate?
 

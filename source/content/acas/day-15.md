@@ -1,12 +1,12 @@
 # Day 15: Capstone
 
-**Goal:** take a new IAVA from the notice to proof: find every affected server by exact name, make sure the scan could see them all, fix what can be fixed, re-scan to verify, record what can't be fixed yet, and close the loop in the ticket.
+**Goal:** take a new IAVA from the notice to proof: find every affected server by exact name, make sure the scan could see them all, get what can be fixed fixed, re-scan to verify, record what can't be fixed yet, and close the loop in the ticket.
 
-**Time:** about 10 minutes reading, 60 minutes or more for the run.
+**Time:** about 10 minutes reading, 45 minutes or more for the run.
 
 ## The situation
 
-A notice arrived yesterday: `C:\Lab\ACAS\Notices\IAVA-2026-A-0907.txt`. It's about LabZip, an archive program. Your team owns LAB-WEB01, LAB-WEB02 and LAB-SQL01 (the inventory is `C:\Lab\ACAS\inventory.csv`). You've been asked to find out which servers are affected, fix them, and report by the acknowledge date.
+A notice arrived yesterday: IAVA 2026-A-0907, about LabZip, an archive program (in the practice console, **Lab servers › Notices**). Your team owns LAB-WEB01, LAB-WEB02 and LAB-SQL01 (**Lab servers › Inventory**). You've been asked to find out which servers are affected, get them fixed, and report by the acknowledge date.
 
 The notice, the plugin and the servers are made up for the course, but the steps are the real ones.
 
@@ -14,22 +14,22 @@ The notice, the plugin and the servers are made up for the course, but the steps
 
 - A ticket that lists **every server in the inventory by name**, each with: affected or not, how you know (credentialed scan result ID), and what happened.
 - Every server you said is not affected was scanned **with credentials**.
-- Every server you fixed has a **re-scan** after the fix that no longer has plugin 900230.
-- Any server you couldn't fix has a reason, an owner, a date, and a **POA&M entry** (and, if the ISSM approves it, the accept risk rule the ISSM creates, with the same end date).
+- Every server that was fixed has a **re-scan** after the fix that no longer has plugin 900230.
+- Any server that can't be fixed yet has a reason, an owner, a date, and a **POA&M entry**, and, if the ISSM approves it, the accept risk rule the ISSM creates, with the same end date.
 - The ticket's last note says plainly what's done and what's still open.
 
 ## The run
 
-Work through these in order. Use the scripts from the course (they're all in `C:\Lab\Scripts`), and write a ticket note at each step.
+Work through these in order in the practice console, and write a ticket note at each step.
 
 1. **Read the notice.** What's affected, what's the fix, which plugin detects it, and what are the dates?
 2. **Find what ACAS already knows.** Which servers show plugin 900230 in the cumulative data?
-3. **Don't trust a short list.** Check every inventory server was scanned recently, at its current address, with credentials (Days 3, 5 and 6). Fix what stops a server being scanned properly.
-4. **Scan.** Run the scan that will show the truth for every server, and check its 19506 results host by host.
-5. **Open the ticket** with the full, true list of affected servers by name. (Redmine through its API, Sysadmin Day 17, or on paper.)
-6. **Check with the owner.** Read `C:\Lab\ACAS\Notes\labzip-owner.txt`. Which servers can be fixed now?
-7. **Fix** the ones you can. LabZip's uninstaller is `C:\Program Files\LabZip\labzip-uninstall.exe`, and `/S` runs it without asking. Preview what's there first, and note each server.
-8. **Re-scan** the servers you fixed, and compare by plugin ID (Days 7 and 12).
+3. **Don't trust a short list.** Check every inventory server was scanned recently, at its current address, with credentials (Days 3, 5 and 6). The **Scan coverage** report is a quick way. Get fixed whatever stops a server being scanned properly.
+4. **Scan.** Run the scan that will show the truth for every server, and check its results host by host: was each one credentialed?
+5. **Open the ticket** with the full, true list of affected servers by name.
+6. **Check with the owner.** Read the LabReports app owner's message (**Lab servers › Messages**). Which servers can be fixed now?
+7. **Fix** the ones you can (on **Lab servers**), and note each server.
+8. **Re-scan** the servers that were fixed, and compare by plugin ID (Days 7 and 12).
 9. **Record what can't be fixed yet:** a POA&M entry, and the risk acceptance request to the ISSM with its end date (Days 13 and 14).
 10. **Write the closing note** for the acknowledge date: every server, its status, the scan result IDs, and what's left with its date.
 
@@ -39,73 +39,52 @@ Work through these in order. Use the scripts from the course (they're all in `C:
 !!! success "Name it"
     The trap in this capstone is a server that looks unaffected because its scan couldn't see. "Not affected" needs a credentialed scan, by name, for every server.
 
-## Reference solution
+??? example "Advanced: from the command line (RHEL first)"
+    The status of every server against one plugin, from the command line. Only a recent, credentialed scan can say NOT AFFECTED; anything else is UNKNOWN.
 
-Write your own run first. This script is one way to do the checking part: it reports every inventory server's status against the notice, ready to paste into the ticket at step 5 and again at step 10.
+    **On RHEL**:
 
-```powershell
-<#
-    ACAS Day 15 reference: status of every server against one plugin (one notice).
-
-    For each server in the inventory: its address now, the newest scan that
-    covered it, whether that scan was credentialed, and whether the plugin
-    is open. Only a recent, credentialed scan can say NOT AFFECTED; anything
-    else is UNKNOWN. Run it before the fix and after the re-scans.
-#>
-param(
-    [string]$PluginId = '900230',
-    [string]$InventoryPath = 'C:\Lab\ACAS\inventory.csv',
-
-    # A scan older than this doesn't count as current
-    [int]$MaxAgeDays = 7
-)
-
-. C:\Lab\Scripts\day-02-AcasHelpers.ps1
-
-$info = Get-AcasVuln -Filter @{ pluginID = '19506' }
-$open = Get-AcasVuln -Filter @{ pluginID = $PluginId }
-$accepted = Get-AcasVuln -Filter @{ pluginID = $PluginId; acceptRiskStatus = 'accepted' }
-
-foreach ($server in (Import-Csv -Path $InventoryPath).Name) {
-    $ip = (Resolve-DnsName -Name $server).IPAddress
-    $scan = $info | Where-Object ip -eq $ip | Select-Object -First 1
-    $current = $scan -and ((Get-Date) - (ConvertFrom-AcasTime $scan.lastSeen)).Days -le $MaxAgeDays
-    $cred = $scan -and $scan.pluginText -match 'Credentialed checks : yes'
-
-    $status = if ($open | Where-Object ip -eq $ip) { 'AFFECTED' }
-              elseif ($accepted | Where-Object ip -eq $ip) { 'AFFECTED (risk accepted)' }
-              elseif ($current -and $cred) { 'NOT AFFECTED' }
-              else { 'UNKNOWN' }
-
-    [pscustomobject]@{
-        Server = $server
-        IP     = $ip
-        Scan   = if ($scan) { (ConvertFrom-AcasTime $scan.lastSeen).ToString('yyyy-MM-dd') } else { 'never' }
-        Status = if ($status -eq 'UNKNOWN') { "UNKNOWN ($(if (-not $scan -or -not $current) { 'no current scan' } else { 'not credentialed' }))" } else { $status }
+    ```bash
+    q() {  # q <pluginID>: one vulndetails row per host for that plugin, as JSON
+        acas analysis -X POST -H 'Content-Type: application/json' -d "{
+          \"type\": \"vuln\", \"sourceType\": \"cumulative\",
+          \"query\": { \"type\": \"vuln\", \"tool\": \"vulndetails\",
+                     \"filters\": [ { \"filterName\": \"pluginID\", \"operator\": \"=\", \"value\": \"$1\" } ] } }" |
+        jq '.response.results'
     }
-}
-```
+    info=$(q 19506); open=$(q 900230); now=$(date +%s)
+    for name in LAB-WEB01 LAB-WEB02 LAB-SQL01; do
+        ip=$(getent hosts "${name,,}.lab.local" | awk '{print $1}')
+        jq -rn --arg n "$name" --arg ip "$ip" --argjson now "$now" --argjson info "$info" --argjson open "$open" '
+          ($info | map(select(.ip == $ip)) | first) as $s |
+          if ($open | any(.ip == $ip)) then "\($n) \($ip) AFFECTED"
+          elif $s == null then "\($n) \($ip) UNKNOWN (no scan at this address)"
+          elif (($now - ($s.lastSeen | tonumber)) / 86400) > 7 then "\($n) \($ip) UNKNOWN (no current scan)"
+          elif ($s.pluginText | test("Credentialed checks : yes")) then "\($n) \($ip) NOT AFFECTED"
+          else "\($n) \($ip) UNKNOWN (not credentialed)" end'
+    done
+    ```
 
-## Try it
+    **On Windows**, the same idea with the Day 2 helpers; the lesson's example script (download below) is the full version, including servers whose risk the ISSM accepted:
 
-The notice, and what ACAS shows before you check anything:
-
-```powershell
-Get-Content -Path C:\Lab\ACAS\Notices\IAVA-2026-A-0907.txt
-. C:\Lab\Scripts\day-02-AcasHelpers.ps1
-Get-AcasVuln -Filter @{ pluginID = '900230' } | Select-Object -Property dnsName, ip, pluginText
-```
-
-The status of every server, before:
-
-```powershell
-C:\Lab\Scripts\day-15-Get-NoticeStatus.ps1
-```
+    ```powershell
+    . C:\Lab\Scripts\day-02-AcasHelpers.ps1
+    $info = Get-AcasVuln -Filter @{ pluginID = '19506' }
+    $open = Get-AcasVuln -Filter @{ pluginID = '900230' }
+    foreach ($server in (Import-Csv -Path C:\Lab\ACAS\inventory.csv).Name) {
+        $ip = (Resolve-DnsName -Name $server).IPAddress
+        $scan = $info | Where-Object ip -eq $ip | Select-Object -First 1
+        $status = if ($open | Where-Object ip -eq $ip) { 'AFFECTED' }
+                  elseif ($scan -and $scan.pluginText -match 'Credentialed checks : yes') { 'NOT AFFECTED' }
+                  else { 'UNKNOWN' }
+        [pscustomobject]@{ Server = $server; IP = $ip; Status = $status }
+    }
+    ```
 
 ## Lab
 
-1. Do the run, steps 1 to 10. Keep each ticket note.
-2. Run the reference script before step 3, after step 4, and after step 8. How did the list change each time, and why?
+1. Do the run, steps 1 to 10, keeping each ticket note in your notes.
+2. At step 2, which servers did the cumulative data show, and why wasn't that the answer?
 3. At step 4, which scan did you run, and what did it show on LAB-WEB02 that the cumulative data didn't?
 4. At step 9, which server needs a POA&M, and until when?
 5. Swap notes with a classmate: could they check every claim in your ticket from the scan result IDs alone?

@@ -25,13 +25,13 @@
 <h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="acas/day-01"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html" data-progress="acas/day-02"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html" data-progress="acas/day-03"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html" data-progress="acas/day-04"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html" data-progress="acas/day-05"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html" data-progress="acas/day-06"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html" data-progress="acas/day-07"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html" data-progress="acas/day-08"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html" data-progress="acas/day-09"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html" data-progress="acas/day-10"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html" data-progress="acas/day-11"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html" data-progress="acas/day-12"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html" data-progress="acas/day-13"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html" data-progress="acas/day-14" class="current" aria-current="page"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html" data-progress="acas/day-15"><span class="day">15</span>Capstone</a></li></ol>
 
 <details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
-<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<h2>Also</h2><ol><li><a href="console.html"><span class="day">&#9672;</span>Practice scan console</a></li><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
 <li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
 <li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
 </details></aside>
 <article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">ACAS</a> &rsaquo; Day 14</div>
 <h1 id="day-14-reports-dashboards-and-poams">Day 14: Reports, dashboards and POA&amp;Ms</h1>
-<div class="lesson-start"><a class="btn btn-primary" href="lab-14.html">Start the Day 14 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-14.html">Start the Day 14 lab &rsaquo;</a><p>Guided, one step at a time in the practice scan console: each step ticks itself when you do it.</p></div>
 <p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
 <p><strong>Goal:</strong> give managers and system owners the numbers they ask for, built from scan data you can trace, and write a POA&amp;M entry for a finding that can't be fixed yet.</p>
 <p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
@@ -42,15 +42,17 @@
 <li><strong>System owners</strong> want their servers: what's open on each, what to fix first, and what's waiting on them.</li>
 <li><strong>Assessors</strong> want evidence: which servers were scanned, with credentials, when, and what was found, fixed and accepted, with the reasons.</li>
 </ul>
-<p>One report rarely serves all three. Keep each short, and say on it where the numbers came from (the query and the time).</p>
+<p>One report rarely serves all three. Keep each short, and say on it where the numbers came from (the source, the filters and the time).</p>
+<h3 id="reports-and-dashboards-in-the-console">Reports and dashboards in the console</h3>
+<p><strong>Reporting &gt; Reports</strong> builds a report from a template; when it runs, the result is listed under <strong>Report Results</strong>, to view, download or print. A <strong>dashboard</strong> shows the same kinds of numbers live, on the front page. Use dashboards to watch, and reports (with their run time on them) as evidence.</p>
 <h3 id="the-numbers-people-ask-for">The numbers people ask for</h3>
 <ul>
 <li><strong>Open findings by severity</strong>, per server and in total.</li>
-<li><strong>Age:</strong> how long criticals and highs have been open (first seen), in buckets like 0 to 30, 31 to 90, over 90 days.</li>
-<li><strong>Coverage:</strong> how many servers in the inventory were scanned in the last week, and how many of those were credentialed. This is the number that makes the rest believable.</li>
+<li><strong>Age:</strong> how long criticals and highs have been open (discovered), in buckets like 0 to 30, 31 to 60, 61 to 90 and over 90 days.</li>
+<li><strong>Coverage:</strong> how many servers in the inventory were scanned in the last week, and how many of those were credentialed. This is the number that makes the rest believable. <strong>Run the coverage report first.</strong></li>
 <li><strong>Trend:</strong> the same numbers last week and last month. Tenable.sc's dashboards and trend charts do this from its stored data.</li>
 </ul>
-<p>Every number should be something you can get again from Tenable.sc with the same query.</p>
+<p>Every number should be something you can get again from Tenable.sc with the same report or query.</p>
 <h3 id="poam">POA&amp;M</h3>
 <p>A <strong>Plan of Action and Milestones</strong> is the record of a weakness that won't be fixed right away: what it is, why it can't be fixed now, what's being done about it meanwhile, who owns it, the steps (milestones) with dates, and when it's expected to be done. Your organization keeps POA&amp;Ms in its own system (often eMASS for DoD systems) with its own fields. The usual ones:</p>
 <table>
@@ -83,7 +85,7 @@
 </tr>
 <tr>
 <td>Mitigation meanwhile</td>
-<td>Port 1433 reachable only from the web servers</td>
+<td>Port 1433 reachable only from the application servers</td>
 </tr>
 <tr>
 <td>Milestones</td>
@@ -100,15 +102,6 @@
 </tbody>
 </table>
 <p>The accept risk rule the ISSM creates in Tenable.sc (Day 13) and the POA&amp;M should point at each other: same finding, same end date.</p>
-<div class="admonition example">
-<p class="admonition-title">Three ways</p>
-<p>A one-page summary of open findings by server:</p>
-<ul>
-<li><strong>Click:</strong> Tenable.sc <strong>Reporting</strong>, from a report template, or a dashboard's IP Summary and age components, exported as PDF.</li>
-<li><strong>Command:</strong> <code>Get-AcasVuln -Tool sumip</code> and the age of each high and critical finding, into <code>ConvertTo-Html</code>.</li>
-<li><strong>At scale:</strong> today's example script on a schedule, saved with the date in the name, so every week's report is built the same way.</li>
-</ul>
-</div>
 <div class="admonition abstract">
 <p class="admonition-title">Ticket it</p>
 <p>Attach the report to the review ticket with the time it was run. A POA&amp;M entry names the ticket, and the ticket names the POA&amp;M.</p>
@@ -117,91 +110,55 @@
 <p class="admonition-title">Name it</p>
 <p>A total is only as good as its list. Put the server names in the report, including the ones that weren't scanned or weren't credentialed, so a missing server can't hide in a total.</p>
 </div>
-<div class="admonition info">
-<p class="admonition-title">Automate it</p>
-<p>A weekly report built by hand differs a little every week. Built by a script, it's comparable week to week, and the trend means something.</p>
-</div>
 <div class="admonition warning">
 <p class="admonition-title">Security</p>
 <p>Reports gather a whole network's weaknesses in one file. Mark them as your organization requires, share them only with people who need them, and don't post them anywhere wider.</p>
 </div>
-<h2 id="try-it">Try it</h2>
+<details class="example">
+<summary>Advanced: from the command line (RHEL first)</summary>
+<p><strong>On RHEL</strong>, the open highs and criticals per server, bucketed by age, from one analysis call (cron it weekly and the trend means something, because it's built the same way every time):</p>
+<div class="language-bash highlight"><pre><span></span><code>acas<span class="w"> </span>analysis<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">  "type": "vuln", "sourceType": "cumulative", "endOffset": 5000,</span>
+<span class="s1">  "query": { "type": "vuln", "tool": "listvuln",</span>
+<span class="s1">             "filters": [ { "filterName": "severity", "operator": "=", "value": "3,4" } ] }</span>
+<span class="s1">}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span>--argjson<span class="w"> </span>now<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="s1">'</span>
+<span class="s1">  .response.results | map(. + {age: (($now - (.firstSeen | tonumber)) / 86400 | floor)}) |</span>
+<span class="s1">  group_by(.dnsName)[] |</span>
+<span class="s1">  [.[0].dnsName, (map(select(.age &lt;= 30)) | length), (map(select(.age &gt; 30 and .age &lt;= 90)) | length),</span>
+<span class="s1">   (map(select(.age &gt; 90)) | length), length] | @tsv'</span>
+</code></pre></div>
+<p><strong>On Windows</strong>, the same counts into an HTML page:</p>
 <div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
+<span class="nb">Get-AcasVuln</span> <span class="n">-Tool</span> <span class="n">sumip</span> <span class="p">|</span>
+    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">ip</span><span class="p">,</span> <span class="n">severityCritical</span><span class="p">,</span> <span class="n">severityHigh</span><span class="p">,</span> <span class="n">severityMedium</span> <span class="p">|</span>
+    <span class="nb">ConvertTo-Html</span> <span class="n">-Title</span> <span class="s1">'Open findings by server'</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="s2">"C:\Lab\ACAS\Exports\report-</span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="n">yyyyMMdd</span><span class="p">)</span><span class="s2">.html"</span>
 </code></pre></div>
-<p>Open findings by server:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-AcasVuln</span> <span class="n">-Tool</span> <span class="n">sumip</span> <span class="p">|</span>
-    <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">severityCritical</span><span class="p">,</span> <span class="n">severityHigh</span><span class="p">,</span> <span class="n">severityMedium</span>
-</code></pre></div>
-<p>The age of every high and critical, in buckets:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">severity</span> <span class="p">=</span> <span class="s1">'3,4'</span> <span class="p">}</span> <span class="p">|</span>
-    <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
-        <span class="nv">$days</span> <span class="p">=</span> <span class="p">((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="p">(</span><span class="nb">ConvertFrom-AcasTime</span> <span class="nv">$_</span><span class="p">.</span><span class="n">firstSeen</span><span class="p">)).</span><span class="n">Days</span>
-        <span class="no">[pscustomobject]</span><span class="p">@{</span> <span class="n">Host</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">dnsName</span><span class="p">;</span> <span class="n">Plugin</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">pluginID</span><span class="p">;</span> <span class="n">Days</span> <span class="p">=</span> <span class="nv">$days</span><span class="p">;</span> <span class="n">Bucket</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$days</span> <span class="o">-le</span> <span class="n">30</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'0-30'</span> <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$days</span> <span class="o">-le</span> <span class="n">90</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'31-90'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'over 90'</span> <span class="p">}</span> <span class="p">}</span>
-    <span class="p">}</span> <span class="p">|</span> <span class="nb">Group-Object</span> <span class="n">-Property</span> <span class="n">Bucket</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Count</span>
-</code></pre></div>
-<p>Coverage: every server in the inventory, scanned in the last week, with credentials?</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nv">$info</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'19506'</span> <span class="p">}</span>
-<span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="p">(</span><span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">ACAS</span><span class="p">\</span><span class="n">inventory</span><span class="p">.</span><span class="n">csv</span><span class="p">).</span><span class="n">Name</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nv">$ip</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Resolve-DnsName</span> <span class="n">-Name</span> <span class="nv">$server</span><span class="p">).</span><span class="n">IPAddress</span>
-    <span class="nv">$row</span> <span class="p">=</span> <span class="nv">$info</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">ip</span> <span class="o">-eq</span> <span class="nv">$ip</span>
-    <span class="no">[pscustomobject]</span><span class="p">@{</span>
-        <span class="n">Server</span>       <span class="p">=</span> <span class="nv">$server</span>
-        <span class="n">ScannedWeek</span>  <span class="p">=</span> <span class="no">[bool]</span><span class="p">(</span><span class="nv">$row</span> <span class="o">-and</span> <span class="p">((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="p">(</span><span class="nb">ConvertFrom-AcasTime</span> <span class="nv">$row</span><span class="p">.</span><span class="n">lastSeen</span><span class="p">)).</span><span class="n">Days</span> <span class="o">-le</span> <span class="n">7</span><span class="p">)</span>
-        <span class="n">Credentialed</span> <span class="p">=</span> <span class="no">[bool]</span><span class="p">(</span><span class="nv">$row</span> <span class="o">-and</span> <span class="nv">$row</span><span class="p">.</span><span class="n">pluginText</span> <span class="o">-match</span> <span class="s1">'Credentialed checks : yes'</span><span class="p">)</span>
-    <span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div>
-<h2 id="example-script">Example script</h2>
-<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
-<span class="cm">    ACAS Day 14 example: a one-page HTML report of open findings.</span>
-
-<span class="cm">    For every server in the inventory: scanned in the last week or not,</span>
-<span class="cm">    credentialed or not, open findings by severity, and the oldest open high</span>
-<span class="cm">    or critical. Saves a dated HTML file and says where the numbers came from.</span>
-<span class="cm">#&gt;</span>
-<span class="k">param</span><span class="p">(</span>
-    <span class="no">[string]</span><span class="nv">$InventoryPath</span> <span class="p">=</span> <span class="s1">'C:\Lab\ACAS\inventory.csv'</span><span class="p">,</span>
-    <span class="no">[string]</span><span class="nv">$Folder</span> <span class="p">=</span> <span class="s1">'C:\Lab\ACAS\Exports'</span>
-<span class="p">)</span>
-
-<span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
-
-<span class="nv">$info</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'19506'</span> <span class="p">}</span>
-<span class="nv">$high</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">severity</span> <span class="p">=</span> <span class="s1">'3,4'</span> <span class="p">}</span>
-<span class="nv">$summary</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="n">-Tool</span> <span class="n">sumip</span>
-
-<span class="nv">$rows</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="p">(</span><span class="nb">Import-Csv</span> <span class="n">-Path</span> <span class="nv">$InventoryPath</span><span class="p">).</span><span class="n">Name</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nv">$ip</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Resolve-DnsName</span> <span class="n">-Name</span> <span class="nv">$server</span><span class="p">).</span><span class="n">IPAddress</span>
-    <span class="nv">$scan</span> <span class="p">=</span> <span class="nv">$info</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">ip</span> <span class="o">-eq</span> <span class="nv">$ip</span>
-    <span class="nv">$counts</span> <span class="p">=</span> <span class="nv">$summary</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">ip</span> <span class="o">-eq</span> <span class="nv">$ip</span>
-    <span class="nv">$oldest</span> <span class="p">=</span> <span class="nv">$high</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">ip</span> <span class="o">-eq</span> <span class="nv">$ip</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="p">((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="p">(</span><span class="nb">ConvertFrom-AcasTime</span> <span class="nv">$_</span><span class="p">.</span><span class="n">firstSeen</span><span class="p">)).</span><span class="n">Days</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Measure-Object</span> <span class="n">-Maximum</span>
-    <span class="no">[pscustomobject]</span><span class="p">@{</span>
-        <span class="n">Server</span>        <span class="p">=</span> <span class="nv">$server</span>
-        <span class="s1">'Scanned (7d)'</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$scan</span> <span class="o">-and</span> <span class="p">((</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="p">-</span> <span class="p">(</span><span class="nb">ConvertFrom-AcasTime</span> <span class="nv">$scan</span><span class="p">.</span><span class="n">lastSeen</span><span class="p">)).</span><span class="n">Days</span> <span class="o">-le</span> <span class="n">7</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Yes'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'NO'</span> <span class="p">}</span>
-        <span class="n">Credentialed</span>  <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$scan</span> <span class="o">-and</span> <span class="nv">$scan</span><span class="p">.</span><span class="n">pluginText</span> <span class="o">-match</span> <span class="s1">'Credentialed checks : yes'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'Yes'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'NO'</span> <span class="p">}</span>
-        <span class="n">Critical</span>      <span class="p">=</span> <span class="no">[int]</span><span class="nv">$counts</span><span class="p">.</span><span class="n">severityCritical</span>
-        <span class="n">High</span>          <span class="p">=</span> <span class="no">[int]</span><span class="nv">$counts</span><span class="p">.</span><span class="n">severityHigh</span>
-        <span class="n">Medium</span>        <span class="p">=</span> <span class="no">[int]</span><span class="nv">$counts</span><span class="p">.</span><span class="n">severityMedium</span>
-        <span class="s1">'Oldest high (days)'</span> <span class="p">=</span> <span class="no">[int]</span><span class="nv">$oldest</span><span class="p">.</span><span class="n">Maximum</span>
-    <span class="p">}</span>
-<span class="p">}</span>
-
-<span class="nv">$file</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$Folder</span> <span class="n">-ChildPath</span> <span class="s2">"acas-summary-</span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd'</span><span class="p">)</span><span class="s2">.html"</span>
-<span class="nv">$rows</span> <span class="p">|</span> <span class="nb">ConvertTo-Html</span> <span class="n">-Title</span> <span class="s1">'ACAS summary'</span> <span class="n">-PreContent</span> <span class="s2">"&lt;h1&gt;Open findings by server&lt;/h1&gt;&lt;p&gt;Cumulative data from the lab Tenable.sc, run </span><span class="p">$(</span><span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd HH:mm'</span><span class="p">)</span><span class="s2"> by $env:USERNAME.&lt;/p&gt;"</span> <span class="p">|</span>
-    <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="nv">$file</span>
-<span class="s2">"Saved $file"</span>
-<span class="nv">$rows</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+<p>The lesson's example script (download below) builds the whole one-page report.</p>
+</details>
+<h2 id="try-it">Try it</h2>
+<p>In the <a href="console.html">practice scan console</a>:</p>
+<ol>
+<li>Open <strong>Reporting &gt; Reports</strong> and run <strong>Scan coverage</strong>. Which server wasn't scanned in the last week, and which list is it missing from?</li>
+<li>Run <strong>Open findings by server</strong>. Read the <strong>Logged in</strong> column.</li>
+<li>Run <strong>Critical and high by age</strong>.</li>
+<li>Open <strong>Report Results</strong> and reopen one. Try <strong>Download CSV</strong>.</li>
+</ol>
+<h2 id="example">Example</h2>
+<p>What you'd tell a manager, in two sentences:</p>
+<div class="language-text highlight"><pre><span></span><code>LAB-WEB01 and LAB-WEB02 have 3 open high findings between them, 2 of them over 90 days old (the
+3DES cipher), and LAB-SQL01 hadn't been scanned for 37 days because of a stale address, now fixed.
+The LabZip finding on LAB-WEB01 waits for the app vendor's release in about 4 weeks, with a POA&amp;M.
 </code></pre></div>
 <h2 id="lab">Lab</h2>
-<div class="lab-open"><a class="btn btn-primary" href="lab-14.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<div class="lab-open"><a class="btn btn-primary" href="lab-14.html">Open the lab workspace &rsaquo;</a><p>The steps beside the practice scan console, with a box for your ticket notes.</p></div>
 <ol>
-<li>Show open findings by server. Which server has the most highs and criticals?</li>
-<li>Bucket the highs and criticals by age. How many are over 90 days old?</li>
-<li>Check coverage for every inventory server. Which one wasn't scanned in the last week, and why? (Day 3.) What does that do to the totals?</li>
-<li>Run the example script (<code>C:\Lab\Scripts\day-14-New-FindingReport.ps1</code>) and read the HTML file it saved.</li>
-<li>Fix the coverage gap (Day 3's asset list fix, then the weekly scan), and run the report again. What changed?</li>
-<li>Write a POA&amp;M entry for LAB-WEB01's LabZip finding, using the table in Read: the app owner's note is in <code>C:\Lab\ACAS\Notes\labzip-owner.txt</code>.</li>
-<li>Say in two sentences, as you would to a manager, what the report shows.</li>
+<li>Run <strong>Scan coverage</strong>. Which server wasn't scanned in the last week, and why? (Day 3.) What does that do to the other reports' totals?</li>
+<li>Run <strong>Open findings by server</strong>. Which server has the most highs and criticals?</li>
+<li>Run <strong>Critical and high by age</strong>. How many are over 90 days old?</li>
+<li>Fix the coverage gap: the asset list (Day 3), then launch the weekly scan and wait for it to finish.</li>
+<li>Run <strong>Scan coverage</strong> and <strong>Open findings by server</strong> again. What changed?</li>
+<li>Read the LabReports app owner's note (<strong>Lab servers › Messages</strong>) and write a POA&amp;M entry for LAB-WEB01's LabZip finding in your notes, with every field from the table in Read.</li>
+<li>In your notes, say in two sentences, as you would to a manager, what the reports show.</li>
 </ol>
 <h2 id="check-yourself">Check yourself</h2>
 <ol>
@@ -223,7 +180,7 @@
 <p>Why say on a report how the numbers were made?</p>
 <details class="question">
 <summary>Answer</summary>
-<p>So anyone can run the same query and get the same numbers, and so last week's and this week's can be compared.</p>
+<p>So anyone can run the same report and get the same numbers, and so last week's and this week's can be compared.</p>
 </details>
 </li>
 <li>
@@ -233,7 +190,7 @@
 <p>They describe the same finding with the same end date, and each points to the other (and to the ticket).</p>
 </details>
 </li>
-</ol><p class="download"><a href="../scripts/acas/day-14-New-FindingReport.ps1" download>Download this lesson&rsquo;s example script (day-14-New-FindingReport.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-14-New-FindingReport.ps1": "<#\n    ACAS Day 14 example: a one-page HTML report of open findings.\n\n    For every server in the inventory: scanned in the last week or not,\n    credentialed or not, open findings by severity, and the oldest open high\n    or critical. Saves a dated HTML file and says where the numbers came from.\n#>\nparam(\n    [string]$InventoryPath = 'C:\\Lab\\ACAS\\inventory.csv',\n    [string]$Folder = 'C:\\Lab\\ACAS\\Exports'\n)\n\n. C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1\n\n$info = Get-AcasVuln -Filter @{ pluginID = '19506' }\n$high = Get-AcasVuln -Filter @{ severity = '3,4' }\n$summary = Get-AcasVuln -Tool sumip\n\n$rows = foreach ($server in (Import-Csv -Path $InventoryPath).Name) {\n    $ip = (Resolve-DnsName -Name $server).IPAddress\n    $scan = $info | Where-Object ip -eq $ip\n    $counts = $summary | Where-Object ip -eq $ip\n    $oldest = $high | Where-Object ip -eq $ip | ForEach-Object { ((Get-Date) - (ConvertFrom-AcasTime $_.firstSeen)).Days } | Measure-Object -Maximum\n    [pscustomobject]@{\n        Server        = $server\n        'Scanned (7d)' = if ($scan -and ((Get-Date) - (ConvertFrom-AcasTime $scan.lastSeen)).Days -le 7) { 'Yes' } else { 'NO' }\n        Credentialed  = if ($scan -and $scan.pluginText -match 'Credentialed checks : yes') { 'Yes' } else { 'NO' }\n        Critical      = [int]$counts.severityCritical\n        High          = [int]$counts.severityHigh\n        Medium        = [int]$counts.severityMedium\n        'Oldest high (days)' = [int]$oldest.Maximum\n    }\n}\n\n$file = Join-Path -Path $Folder -ChildPath \"acas-summary-$(Get-Date -Format 'yyyy-MM-dd').html\"\n$rows | ConvertTo-Html -Title 'ACAS summary' -PreContent \"<h1>Open findings by server<\/h1><p>Cumulative data from the lab Tenable.sc, run $(Get-Date -Format 'yyyy-MM-dd HH:mm') by $env:USERNAME.<\/p>\" |\n    Set-Content -Path $file\n\"Saved $file\"\n$rows | Format-Table -AutoSize\n"}</script>
+</ol><p class="download"><a href="../scripts/acas/day-14-New-FindingReport.ps1" download>Download this lesson&rsquo;s example script (day-14-New-FindingReport.ps1)</a></p>
 <div class="lesson-done" data-progress="acas/day-14" data-unit="Day"></div>
 <nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-13.html"><small>&larr; Previous</small>Day 13: False positives and accepted risk</a><a class="next" href="day-15.html"><small>Next &rarr;</small>Day 15: Capstone</a></nav>
 </article></main>

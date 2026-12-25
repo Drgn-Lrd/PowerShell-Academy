@@ -2,7 +2,7 @@
 
 **Goal:** read plugin 19506 and the authentication plugins to prove whether each host's scan logged in, and catch the host whose scan looks clean because it couldn't.
 
-**Time:** about 15 minutes reading, 30 minutes lab.
+**Time:** about 15 minutes reading, 25 minutes lab.
 
 ## Read
 
@@ -26,7 +26,7 @@ or
 Credentialed checks : no
 ```
 
-That one line, per host, is your proof.
+That one line, per host, is your proof. In the console: **Analysis > Vulnerabilities**, **Vulnerability Detail List**, filter **Plugin ID** `19506`, and read it for each host.
 
 ### The plugins that explain why
 
@@ -39,124 +39,82 @@ Tenable has plugins that say how authentication went. A few you'll see on Window
 | 26917 | Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry | It logged in over SMB but couldn't read the registry (often Remote Registry). |
 | 10394 | Microsoft Windows SMB Log In Possible | SMB login worked with the account given. |
 
-Tenable.sc also has filters and dashboard components for authentication success and failure; use whichever your organization's dashboards show. The plugins are the evidence underneath them.
+Tenable.sc also has filters and dashboard components for authentication success and failure; use whichever your organization's dashboards show. The plugins are the evidence underneath them. A scan result's page also lists each host it scanned, which in the practice console includes a **Credentialed** column read from 19506.
 
 ### Make it a habit
 
 1. After a scan, check 19506 for every host in it.
-2. Any host with `Credentialed checks : no`, or with 21745: find out why (Day 5), fix it, and re-scan.
+2. Any host with `Credentialed checks : no`, or with 21745: find out why (Day 5), get it fixed, and re-scan.
 3. Only then read its findings.
 
 And when someone asks "is LAB-WEB02 clean?", the honest answer for an uncredentialed host is "we don't know yet".
 
-!!! example "Three ways"
-    Checking that every host's scan logged in:
-
-    - **Click:** Analysis > Vulnerabilities, Vulnerability Detail List, filter **Plugin ID** = 19506, and read the Credentialed checks line for each host.
-    - **Command:** `Get-AcasVuln -Filter @{ pluginID = '19506' }` and pick that line out of `pluginText` with `-match`.
-    - **At scale:** a check that runs after every scan, lists every host that wasn't credentialed, and opens a ticket for each.
-
 !!! abstract "Ticket it"
-    For each host: the scan result ID, the Credentialed checks line from 19506 (copied as text), and if it was "no", the reason from 21745 or 26917 and what you changed.
+    For each host: the scan result ID, the Credentialed checks line from 19506 (copied as text), and if it was "no", the reason from 21745 or 26917 and what was changed.
 
 !!! success "Name it"
     "The scan was credentialed" is a claim about every host in it. Prove it host by host, by name.
 
-!!! info "Automate it"
-    Reading 19506 by hand for every host in every scan doesn't happen. A script that does it after every scan makes it impossible to miss a host that didn't log in.
-
 !!! warning "Security"
     The 19506 output names the scan account. That's fine in a ticket; it doesn't hold the password. Never paste anything from the credential settings themselves.
 
+??? example "Advanced: from the command line (RHEL first)"
+    **On RHEL**, the Credentialed checks line for every host, picked out of 19506's output with `jq`:
+
+    ```bash
+    acas analysis -X POST -H 'Content-Type: application/json' -d '{
+      "type": "vuln", "sourceType": "cumulative",
+      "query": { "type": "vuln", "tool": "vulndetails",
+                 "filters": [ { "filterName": "pluginID", "operator": "=", "value": "19506" } ] }
+    }' | jq -r '.response.results[] |
+        [.dnsName, (.pluginText | split("\n")[] | select(startswith("Credentialed checks")))] | @tsv'
+    ```
+
+    Run that after every scan and you can't miss a host that didn't log in.
+
+    **On Windows**, with the Day 2 helpers:
+
+    ```powershell
+    . C:\Lab\Scripts\day-02-AcasHelpers.ps1
+    foreach ($row in Get-AcasVuln -Filter @{ pluginID = '19506' }) {
+        "$($row.dnsName): $(($row.pluginText -split "`n") -match '^Credentialed checks')"
+    }
+    ```
+
+    The lesson's example script (download below) does it for one scan result and marks each host YES or NO.
+
 ## Try it
 
-Plugin 19506 for every host, in the newest results:
+In the [practice scan console](console.html):
 
-```powershell
-. C:\Lab\Scripts\day-02-AcasHelpers.ps1
-$info = Get-AcasVuln -Filter @{ pluginID = '19506' }
-$info | Select-Object -Property dnsName, ip, @{ Name = 'LastSeen'; Expression = { ConvertFrom-AcasTime $_.lastSeen } }
-```
+1. Open **Analysis > Vulnerabilities**, choose **Vulnerability Detail List**, and filter **Plugin ID** `19506`. Read the Credentialed checks line for each host.
+2. Switch to the **IP Summary** with no filters. Which host looks cleanest? Is it?
+3. Open **Scans > Scan Results**, open the newest result, and read the **Credentialed** column.
 
-Pick out the line that matters:
+## Example
 
-```powershell
-foreach ($row in $info) {
-    $line = ($row.pluginText -split "`n") -match '^Credentialed checks'
-    "$($row.dnsName): $line"
-}
-```
+The before and after, the way it goes in the ticket:
 
-Why did LAB-WEB02's scan not log in? Read the explanation plugins:
-
-```powershell
-Get-AcasVuln -Filter @{ pluginID = '21745,26917'; dnsName = 'lab-web02.lab.local' } |
-    ForEach-Object { "--- $($_.pluginID) $($_.pluginName)"; $_.pluginText }
-```
-
-Compare what each host's scan reported. LAB-WEB02 looks cleaner:
-
-```powershell
-Get-AcasVuln -Tool sumip | Select-Object -Property dnsName, severityCritical, severityHigh, severityMedium, severityInfo
-```
-
-Fix Remote Registry on LAB-WEB02 (Day 5), and run the weekly scan now:
-
-```powershell
-Set-Service -Name RemoteRegistry -StartupType Automatic -Status Running -ComputerName LAB-WEB02
-$launch = Invoke-AcasApi -Path 'scan/31/launch' -Method POST
-$launch.scanResult | Select-Object -Property id, name, status
-```
-
-## Example script
-
-```powershell
-<#
-    ACAS Day 6 example: did each host's scan log in?
-
-    For every host in the cumulative results (or in one scan result), reads
-    plugin 19506 and reports the Credentialed checks line, plus the reason
-    plugins if it didn't log in. Anything other than YES needs fixing before
-    its findings can be trusted.
-#>
-param(
-    # Leave out for the cumulative view; give an ID for one scan result
-    [string]$ScanResultId
-)
-
-. C:\Lab\Scripts\day-02-AcasHelpers.ps1
-
-$query = @{ Filter = @{ pluginID = '19506' } }
-if ($ScanResultId) { $query.ScanResultId = $ScanResultId }
-$info = Get-AcasVuln @query
-
-foreach ($row in $info) {
-    $line = (($row.pluginText -split "`n") -match '^Credentialed checks') -replace '^Credentialed checks\s*:\s*', ''
-
-    # The plugins that explain a failed login, for the same host
-    $reasonQuery = @{ Filter = @{ pluginID = '21745,26917'; ip = $row.ip } }
-    if ($ScanResultId) { $reasonQuery.ScanResultId = $ScanResultId }
-    $reasons = Get-AcasVuln @reasonQuery
-
-    [pscustomobject]@{
-        Host         = $row.dnsName
-        Credentialed = if ($line -like 'yes*') { 'YES' } else { 'NO' }
-        LastSeen     = ConvertFrom-AcasTime $row.lastSeen
-        Reason       = ($reasons.pluginID | Sort-Object -Unique) -join ', '
-    }
-}
+```text
+Before: scan result 1205 (2 days ago)
+  LAB-WEB01  Credentialed checks : yes, as 'LAB\svc-acas-scan' via SMB
+  LAB-WEB02  Credentialed checks : no   (26917: Could not connect to \winreg)
+Fix: LAB-WEB02 Remote Registry Disabled -> Automatic, Running (Day 5)
+After: scan result 1206, weekly scan 31 run on demand
+  LAB-WEB01, LAB-WEB02, LAB-SQL01  Credentialed checks : yes
+  New on LAB-WEB02 now that it logs in: 900230 LabZip < 24.07 (High)
 ```
 
 ## Lab
 
 1. Read plugin 19506 for every host. Which host's scan didn't log in?
 2. Read plugins 21745 and 26917 for that host. What's the reason, in one line?
-3. Compare the IP Summary for the three hosts. Why is "LAB-WEB02 has the fewest findings" the wrong conclusion?
-4. Run the example script (`C:\Lab\Scripts\day-06-Get-CredentialStatus.ps1`) and save the output for the ticket.
-5. Fix the cause on LAB-WEB02 (Day 5), and launch the weekly scan (ID 31).
-6. Run the example script for just the new scan result: `C:\Lab\Scripts\day-06-Get-CredentialStatus.ps1 -ScanResultId <id>`. Is every host YES now?
-7. Look at LAB-WEB02's findings in the new scan result. What showed up that wasn't visible before?
-8. Write the ticket note: the scan result before and after, the Credentialed checks line for each host, the cause and fix, and the findings that only appeared once the scan could log in.
+3. Compare the IP Summary for the hosts. Why is "LAB-WEB02 has the fewest findings" the wrong conclusion?
+4. Get the cause fixed: on **Lab servers**, set LAB-WEB02's Remote Registry to Automatic and start it (Day 5).
+5. Launch the weekly scan (ID 31) from **Scans > Active Scans**, and wait for it to finish.
+6. Open the new scan result. Is every host credentialed now?
+7. Look at LAB-WEB02's findings in the new result. What showed up that wasn't visible before?
+8. Write the ticket note in your notes: the scan result before and after, the Credentialed checks line for each host, the cause and fix, and the findings that only appeared once the scan could log in.
 
 ## Check yourself
 

@@ -1,14 +1,14 @@
 # ACAS: scanning and compliance
 
-**Tools:** ACAS (Assured Compliance Assessment Solution), the DoD's suite built on Tenable products: Tenable.sc (formerly SecurityCenter) to plan scans and read results, Nessus scanners to do the scanning, and Nessus Network Monitor for passive monitoring. This course is about **using** it to scan and act on results, not administering the ACAS servers.
+**Tools:** ACAS (Assured Compliance Assessment Solution), the DoD's suite built on Tenable products: Tenable.sc (formerly SecurityCenter) to plan scans and read results, Nessus scanners to do the scanning, and Nessus Network Monitor for passive monitoring. This course is about **using** it through the Tenable.sc web console to look at vulnerabilities, run and read scans, and make reports, not administering the ACAS servers (which usually run on RHEL). Optional Advanced boxes show the same jobs from the command line: RHEL first, then Windows.
 
 **By the end:** you can run the right scan against an exact list of servers, prove it was credentialed, read the results the way an assessor does, fix and re-scan to verify, handle false positives through the proper process, and attach scan evidence to every ticket.
 
-Built from public Tenable documentation and DISA guidance. Every host, finding and result in the labs is made up. Best taken after the Sysadmin course.
+Built from public Tenable documentation and DISA guidance. The labs use a practice scan console laid out like Tenable.sc. Every host, finding and result in the labs is made up. Best taken after the Sysadmin course.
 
 ## Day 1: What ACAS is and what it isn't
 - **Covers:** the parts (Tenable.sc, Nessus scanners, Nessus Network Monitor) and who runs each; what scanning finds and what it can't; vulnerability scans versus compliance (STIG) scans; why the scan, not the patch console, is what an assessor trusts.
-- **Lab:** draw how a scan flows from Tenable.sc to a scanner to a server and back, and list who you'd ask for access to each part.
+- **Lab:** in the practice scan console, find your role and group and the newest scan result, and list who you'd ask for access to each part.
 
 ## Day 2: Finding your way around Tenable.sc
 - **Covers:** dashboards, the Scan Results list, Analysis (vulnerabilities, hosts), repositories and what your role can see; the difference between active scan results and passive data.
@@ -24,7 +24,7 @@ Built from public Tenable documentation and DISA guidance. Every host, finding a
 
 ## Day 5: Credentialed scans
 - **Covers:** why an uncredentialed scan misses most of what matters; the Windows account and settings a credentialed scan needs (admin rights, SMB, the remote registry, WMI); how credentials are stored in Tenable.sc, never in a script.
-- **Lab:** check a lab server's settings for a credentialed scan with PowerShell, and fix the one that would make the scan fail.
+- **Lab:** find the scan's evidence of a registry problem, check each lab server's Remote Registry, and get the one that would make the scan fail fixed.
 
 ## Day 6: Proving the scan was credentialed
 - **Covers:** the scan information plugin (19506) and what it says about credentials; the plugins that report authentication success and failure; why a scan with failed credentials can look clean when it isn't.
@@ -48,7 +48,7 @@ Built from public Tenable documentation and DISA guidance. Every host, finding a
 
 ## Day 11: STIG compliance scans
 - **Covers:** SCAP and audit files, DISA STIG benchmarks for Windows Server, IIS and SQL Server, passed, failed and manual checks, and how compliance results relate to the baseline lesson in the Sysadmin course.
-- **Lab:** read a compliance result for one lab server and fix one failed check three ways.
+- **Lab:** read a compliance result for one lab server, get its failed checks fixed, and prove it with a compliance re-scan.
 
 ## Day 12: Fix, re-scan, verify
 - **Covers:** the loop: ticket, fix (patch or setting), re-scan the host, confirm the finding is gone (not just that the scan ran), and close with the scan as proof.

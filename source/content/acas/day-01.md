@@ -1,8 +1,8 @@
 # Day 1: What ACAS is and what it isn't
 
-**Goal:** know the parts of ACAS and who runs each, what a scan can and can't tell you, and connect to the lab Tenable.sc from PowerShell.
+**Goal:** know the parts of ACAS and who runs each, what a scan can and can't tell you, and find your way into the Tenable.sc web console: your account, your role and the newest scan results.
 
-**Time:** about 15 minutes reading, 25 minutes lab.
+**Time:** about 15 minutes reading, 20 minutes lab.
 
 ## Read
 
@@ -14,7 +14,7 @@ ACAS is a set of Tenable products put together for DoD networks:
 - **Nessus scanners** do the work. Tenable.sc tells a scanner what to scan and how; the scanner connects to each server, runs its checks (called **plugins**) and sends the results back.
 - **Nessus Network Monitor** (it used to be called the Passive Vulnerability Scanner) listens to network traffic and reports what it sees without touching the servers.
 
-In most organizations a small team administers ACAS: the servers, the scanners, the plugin updates, the users and roles. Everyone else **uses** it. This course is about using it.
+The ACAS servers themselves usually run **Red Hat Enterprise Linux (RHEL)**. A small team administers them: the servers, the scanners, the plugin updates, the users and roles. Everyone else **uses** ACAS through the web console, in a browser. This course is about using it: looking at vulnerabilities, running and reading scans, and making reports.
 
 ### What a scan finds, and what it doesn't
 
@@ -39,12 +39,22 @@ Your patching tool may say a server is up to date. An assessor will still ask fo
 
 That's also why scope matters so much: a server that isn't in the scan isn't counted, and "we patched everything" means nothing for a server nobody scanned.
 
-!!! example "Three ways"
-    Seeing what ACAS knows about your servers:
+### Your way in: the web console
 
-    - **Click:** sign in to Tenable.sc, open **Scans > Scan Results** and **Analysis > Vulnerabilities**.
-    - **Command:** ask the Tenable.sc REST API with `Invoke-RestMethod`, using your API keys.
-    - **At scale:** a script that asks the API about every server on your list, the same way every time, and saves the answer for the ticket.
+You sign in to Tenable.sc in a browser with your own account (often with your smart card). The parts you'll use most:
+
+| Menu | What's there |
+| --- | --- |
+| **Dashboard** | Charts and tables of what you can see. A quick look, not evidence. |
+| **Analysis > Vulnerabilities** | Every finding, grouped and filtered the way you choose (Day 2). |
+| **Scans > Scan Results** | Every scan that ran: when, with what, and how many hosts. |
+| **Scans > Active Scans**, **Policies**, **Credentials** | What gets scanned, how and when (Days 4 to 7). |
+| **Assets** | The lists of servers that scans and reports cover (Day 3). |
+| **Reporting** | Reports for managers and system owners (Day 14). |
+
+Your user name at the top right opens a menu with your account, which shows your **role** (what you can do) and **group** (which servers you can see).
+
+The labs use a **practice scan console** laid out the same way, with three made-up servers: LAB-WEB01, LAB-WEB02 and LAB-SQL01. It adds one page the real console doesn't have, **Lab servers**, which stands in for changes made on the servers themselves.
 
 !!! abstract "Ticket it"
     From today on, a ticket about a finding names the **scan result ID**, the **plugin ID** and the **server name**. "ACAS says WEB02 has a problem" can't be checked. "Scan result 1205, plugin 42873, LAB-WEB02 port 443" can.
@@ -53,95 +63,85 @@ That's also why scope matters so much: a server that isn't in the scan isn't cou
     ACAS reports by IP address and DNS name. Your tickets should still name each server exactly. Write both when you can: `LAB-WEB02 (10.10.20.22)`.
 
 !!! warning "Security"
-    Scan results are a map of every weakness on your network. Treat exports and screenshots as sensitive: keep them in the ticket system and approved shares, never in email to people who don't need them, and never in an AI tool. Your API keys are as powerful as your password: they stay in the vault.
+    Scan results are a map of every weakness on your network. Treat exports and screenshots as sensitive: keep them in the ticket system and approved shares, never in email to people who don't need them, and never in an AI tool. If you're given API keys (Advanced, below), they're as powerful as your password: they stay in a vault.
+
+??? example "Advanced: from the command line (RHEL first)"
+    Everything in the console is also in the Tenable.sc **REST API**, at `https://<your-tenable-sc>/rest/`. You don't need it for this course, but it's how you'd ask the same question the same way every time. You'd need **API keys** for your account (an access key and a secret key), and your ACAS team has to allow them.
+
+    **On RHEL** (where the ACAS servers run), with `curl` and `jq` (`sudo dnf install jq` if it's missing). Ask for the keys without showing them or saving them in your shell history, then make a small function for the calls:
+
+    ```bash
+    read -rsp 'Access key: ' AK; echo
+    read -rsp 'Secret key: ' SK; echo
+
+    # acas <path> [extra curl options]: one call to the lab Tenable.sc.
+    # The header comes from a pipe, so the keys never show up in the process list.
+    acas() {
+        local path=$1; shift
+        curl -sS -H @<(printf 'x-apikey: accesskey=%s; secretkey=%s\n' "$AK" "$SK") \
+            "https://lab-acas/rest/$path" "$@"
+    }
+
+    acas currentUser | jq '.response | {username, role: .role.name, group: .group.name}'
+    acas repository  | jq -r '.response[] | .name'
+    acas 'scanResult?fields=name,status,startTime,scannedIPs' |
+        jq -r '.response.usable[:4][] | [.id, .name, .status, (.startTime | tonumber | todate)] | @tsv'
+    ```
+
+    Every answer has the same wrapper (`type`, `response`, `error_code`, `error_msg`, `warnings`, `timestamp`); what you want is inside `response`. Times are **Unix time**, seconds since 1970, which `jq`'s `todate` turns into a date. Never add `-k` to skip the certificate check: if `curl` doesn't trust the server, ask your ACAS team for the CA certificate, put it in `/etc/pki/ca-trust/source/anchors/` and run `sudo update-ca-trust`.
+
+    If you're on the ACAS admin team, the same RHEL servers answer `sudo systemctl status SecurityCenter` (Tenable.sc) and `sudo systemctl status nessusd` (a scanner). Users don't need those.
+
+    **On Windows**, the same calls with PowerShell, the keys straight from the vault (Try it runs these against the lab):
+
+    ```powershell
+    $headers = @{ 'x-apikey' = (Get-Secret -Name LabAcasApiKey -AsPlainText) }
+    (Invoke-RestMethod -Uri 'https://lab-acas/rest/currentUser' -Headers $headers).response |
+        Select-Object -Property username, @{ Name = 'Role'; Expression = { $_.role.name } }
+    $results = (Invoke-RestMethod -Uri 'https://lab-acas/rest/scanResult?fields=name,status,startTime,scannedIPs' -Headers $headers).response.usable
+    $results | Select-Object -First 4 -Property id, name, status,
+        @{ Name = 'Started'; Expression = { [DateTimeOffset]::FromUnixTimeSeconds([int64]$_.startTime).LocalDateTime } }
+    ```
+
+    The lesson's example script (download below) does the same in PowerShell.
 
 ## Try it
 
-The lab's notes on how to reach the lab Tenable.sc:
+[Open the practice scan console](console.html) and look around:
 
-```powershell
-Get-Content -Path C:\Lab\ACAS\README.txt
-```
+1. On the **Dashboard**, read the four severity tiles and the **Servers in the inventory** table. Which server has no credentialed scan on record?
+2. Click **lab.test ▾** at the top right. What's your role and group?
+3. Open **Scans > Scan Results**. Which scan ran most recently, and how many of its targets did it scan?
+4. Open **Analysis > Vulnerabilities**. It opens on the **IP Summary**: one row per address.
 
-The API wants your keys in an `x-apikey` header. Read them from the vault into a header just before the call:
+Nothing you do here can break anything. **lab.test ▾ › Reset lab** starts it over.
 
-```powershell
-$headers = @{ 'x-apikey' = (Get-Secret -Name LabAcasApiKey -AsPlainText) }
-$me = Invoke-RestMethod -Uri 'https://lab-acas/rest/currentUser' -Headers $headers
-$me
-```
+## Example
 
-Every Tenable.sc answer has the same wrapper: `type`, `response`, `error_code`, `error_msg`, `warnings` and `timestamp`. What you want is inside `response`:
+What you'd write down on your first day, from the console alone:
 
-```powershell
-$me.response | Select-Object -Property username, role, group
-$me.response.role.name
-```
-
-Which repositories can you see?
-
-```powershell
-(Invoke-RestMethod -Uri 'https://lab-acas/rest/repository' -Headers $headers).response
-```
-
-And the newest scan results, with the fields you ask for:
-
-```powershell
-$results = (Invoke-RestMethod -Uri 'https://lab-acas/rest/scanResult?fields=name,status,startTime,scannedIPs' -Headers $headers).response.usable
-$results | Select-Object -First 4
-```
-
-Times come back as **Unix time**: seconds since January 1, 1970. Turn one into a date you can read:
-
-```powershell
-[DateTimeOffset]::FromUnixTimeSeconds([int64]$results[0].startTime).LocalDateTime
-```
-
-## Example script
-
-```powershell
-<#
-    ACAS Day 1 example: who am I in Tenable.sc, and what was scanned lately?
-
-    Shows your account and role, then the newest scan results with readable
-    times, so you can see at a glance whether the weekly scan ran.
-#>
-param(
-    # How many recent scan results to show
-    [int]$Last = 5
-)
-
-# The keys come out of the vault just before they're used, and only into a header
-$headers = @{ 'x-apikey' = (Get-Secret -Name LabAcasApiKey -AsPlainText) }
-$base = 'https://lab-acas/rest'
-
-$me = (Invoke-RestMethod -Uri "$base/currentUser" -Headers $headers).response
-"Signed in as $($me.username), role $($me.role.name), group $($me.group.name)"
-
-$results = (Invoke-RestMethod -Uri "$base/scanResult?fields=name,status,startTime,scannedIPs" -Headers $headers).response.usable
-
-$results |
-    Select-Object -First $Last -Property id, name, status,
-        @{ Name = 'Started'; Expression = { [DateTimeOffset]::FromUnixTimeSeconds([int64]$_.startTime).LocalDateTime } },
-        scannedIPs
+```text
+Tenable.sc account:  lab.test, role Security Analyst, group Lab Servers
+Repository:          Lab-Repo (IPv4)
+Newest scan result:  1205, Lab servers - weekly credentialed, 2 days ago, 2 of 3 targets scanned
+Ask about:           why 1 of 3 targets wasn't scanned (Day 3)
 ```
 
 ## Lab
 
-1. Read `C:\Lab\ACAS\README.txt`. Where is the API, and where are your keys?
-2. Connect to the API and show your user name, role and group.
-3. List the repositories you can see.
-4. List the newest scan results. Which scan ran most recently, and when?
-5. Run the example script (`C:\Lab\Scripts\day-01-Get-AcasInfo.ps1`).
-6. Without the API: on your own organization's Tenable.sc (if you have an account), find the same things in the web console: your role on the user menu, and **Scans > Scan Results**.
-7. Write down who administers ACAS where you work, and who to ask for an account, a role change or a new scan.
+1. Open the user menu (**lab.test ▾**) and write down your role, group and repository.
+2. Open **My account**. What can your role do, and what can't it?
+3. Open **Scans > Scan Results**. Which scan ran most recently, when, and how many of its targets did it scan?
+4. Open that scan result and read its hosts. Which inventory server isn't in it?
+5. Open the **Dashboard**. When was each server last scanned, and last scanned with credentials?
+6. In your notes, write down who administers ACAS where you work, and who to ask for an account, a role change or a new scan.
 
 ## Check yourself
 
 1. What's the difference between Tenable.sc and a Nessus scanner?
 
     ??? question "Answer"
-        Tenable.sc is the console that plans scans and keeps the results. A Nessus scanner does the scanning and reports back to Tenable.sc.
+        Tenable.sc is the web console that plans scans and keeps the results. A Nessus scanner does the scanning and reports back to Tenable.sc.
 
 2. Why does an assessor trust the scan more than your patching tool?
 

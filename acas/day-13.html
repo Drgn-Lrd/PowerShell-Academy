@@ -25,16 +25,16 @@
 <h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="acas/day-01"><span class="day">1</span>What ACAS is and what it isn&#x27;t</a></li><li><a href="day-02.html" data-progress="acas/day-02"><span class="day">2</span>Finding your way around Tenable.sc</a></li><li><a href="day-03.html" data-progress="acas/day-03"><span class="day">3</span>Asset lists by exact name</a></li><li><a href="day-04.html" data-progress="acas/day-04"><span class="day">4</span>Scan policies and plugins</a></li><li><a href="day-05.html" data-progress="acas/day-05"><span class="day">5</span>Credentialed scans</a></li><li><a href="day-06.html" data-progress="acas/day-06"><span class="day">6</span>Proving the scan was credentialed</a></li><li><a href="day-07.html" data-progress="acas/day-07"><span class="day">7</span>Running and scheduling scans</a></li><li><a href="day-08.html" data-progress="acas/day-08"><span class="day">8</span>Reading results like an assessor</a></li><li><a href="day-09.html" data-progress="acas/day-09"><span class="day">9</span>Filters and the analysis tools</a></li><li><a href="day-10.html" data-progress="acas/day-10"><span class="day">10</span>Patches, IAVMs and what to fix first</a></li><li><a href="day-11.html" data-progress="acas/day-11"><span class="day">11</span>STIG compliance scans</a></li><li><a href="day-12.html" data-progress="acas/day-12"><span class="day">12</span>Fix, re-scan, verify</a></li><li><a href="day-13.html" data-progress="acas/day-13" class="current" aria-current="page"><span class="day">13</span>False positives and accepted risk</a></li><li><a href="day-14.html" data-progress="acas/day-14"><span class="day">14</span>Reports, dashboards and POA&amp;Ms</a></li><li><a href="day-15.html" data-progress="acas/day-15"><span class="day">15</span>Capstone</a></li></ol>
 
 <details class="side-labs"><summary>Guided labs</summary><ol><li><a href="lab-01.html"><span class="day">1</span>Day 1 lab</a></li><li><a href="lab-02.html"><span class="day">2</span>Day 2 lab</a></li><li><a href="lab-03.html"><span class="day">3</span>Day 3 lab</a></li><li><a href="lab-04.html"><span class="day">4</span>Day 4 lab</a></li><li><a href="lab-05.html"><span class="day">5</span>Day 5 lab</a></li><li><a href="lab-06.html"><span class="day">6</span>Day 6 lab</a></li><li><a href="lab-07.html"><span class="day">7</span>Day 7 lab</a></li><li><a href="lab-08.html"><span class="day">8</span>Day 8 lab</a></li><li><a href="lab-09.html"><span class="day">9</span>Day 9 lab</a></li><li><a href="lab-10.html"><span class="day">10</span>Day 10 lab</a></li><li><a href="lab-11.html"><span class="day">11</span>Day 11 lab</a></li><li><a href="lab-12.html"><span class="day">12</span>Day 12 lab</a></li><li><a href="lab-13.html"><span class="day">13</span>Day 13 lab</a></li><li><a href="lab-14.html"><span class="day">14</span>Day 14 lab</a></li><li><a href="lab-15.html"><span class="day">15</span>Day 15 lab</a></li></ol></details>
-<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<h2>Also</h2><ol><li><a href="console.html"><span class="day">&#9672;</span>Practice scan console</a></li><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
 <li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
 <li><a href="../labs/setup.html"><span class="day">&#9881;</span>Lab setup</a></li></ol>
 </details></aside>
 <article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">ACAS</a> &rsaquo; Day 13</div>
 <h1 id="day-13-false-positives-and-accepted-risk">Day 13: False positives and accepted risk</h1>
-<div class="lesson-start"><a class="btn btn-primary" href="lab-13.html">Start the Day 13 lab &rsaquo;</a><p>Guided, one step at a time: you type each command at a PowerShell prompt and it checks it for you.</p></div>
+<div class="lesson-start"><a class="btn btn-primary" href="lab-13.html">Start the Day 13 lab &rsaquo;</a><p>Guided, one step at a time in the practice scan console: each step ticks itself when you do it.</p></div>
 <p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
-<p><strong>Goal:</strong> tell a false positive from a leftover and from a real finding you can't fix yet, gather the evidence for each, and use the right process: fix, recast, or accept risk.</p>
-<p><strong>Time:</strong> about 15 minutes reading, 35 minutes lab.</p>
+<p><strong>Goal:</strong> tell a false positive from a leftover and from a real finding you can't fix yet, gather the evidence for each, and use the right process: fix, recast, or a risk acceptance request to the ISSM.</p>
+<p><strong>Time:</strong> about 15 minutes reading, 30 minutes lab.</p>
 <h2 id="read">Read</h2>
 <h3 id="its-a-false-positive">"It's a false positive"</h3>
 <p>People say it about findings they don't want to fix. Sometimes they're right. More often the finding is one of these:</p>
@@ -73,34 +73,25 @@
 <h3 id="evidence">Evidence</h3>
 <p>"It's not installed" isn't evidence. These are:</p>
 <ul>
-<li>The <strong>path in the plugin output</strong> doesn't exist on the server (<code>Test-Path</code>).</li>
+<li>The <strong>path in the plugin output</strong> doesn't exist on the server.</li>
 <li>The <strong>version</strong> the plugin reports differs from the real file's version, and you show both.</li>
 <li>The <strong>service on that port</strong> is something else, and you show what answers.</li>
 <li>The vendor's statement that this build has the fix, with a link to it.</li>
 </ul>
-<p>Paste it as text in the ticket, with the commands you ran.</p>
+<p>Paste it as text in the ticket, with how you got it.</p>
 <h3 id="recast-and-accept-risk">Recast and accept risk</h3>
-<p>Tenable.sc has two kinds of rule:</p>
+<p>Tenable.sc has two kinds of rule, both reached from a finding's detail and listed under the analysis rules:</p>
 <ul>
 <li>A <strong>recast risk rule</strong> changes a finding's severity for a host (or many), for example to Info for a false positive.</li>
 <li>An <strong>accept risk rule</strong> hides a finding from the usual views, for a host and port, until a date.</li>
 </ul>
 <p>Both need a reason in the comments, and both should expire.</p>
-<p><strong>Only the ISSM approves a risk acceptance and creates the accept risk rule in Tenable.sc (Security Center).</strong> That holds even when your role, or anyone else's, has the permission to do it: having the button isn't the same as having the authority. Your part is the request: the finding, your evidence, why it can't be fixed yet, what reduces the risk meanwhile, the end date you're asking for, and the plan. The ISSM decides, sets the final date, creates the rule, and gives you the rule ID for the ticket.</p>
+<p><strong>Only the ISSM approves a risk acceptance and creates the accept risk rule in Tenable.sc (Security Center).</strong> That holds even when your role, or anyone else's, has the permission to do it: having the button isn't the same as having the authority. Your part is the request: the finding, your evidence, why it can't be fixed yet, what reduces the risk meanwhile, the end date you're asking for, and the plan. The ISSM decides, sets the final date, creates the rule, and gives you the rule ID for the ticket. Many sites route recasts through the ISSM too: follow yours.</p>
+<p>In the practice console, <strong>Accept risk…</strong> on a finding refuses for your account and offers <strong>Write the request</strong> instead. The lab ISSM answers in a few seconds (at work, in their own time): approved, or changes asked.</p>
 <p>A rule never fixes anything. It records a decision. An accepted risk with no end date and no plan is just a hidden finding.</p>
-<div class="admonition example">
-<p class="admonition-title">Three ways</p>
-<p>Getting a risk acceptance request to the ISSM:</p>
-<ul>
-<li><strong>Click:</strong> open the finding in the Vulnerability Detail List, copy the plugin output and details into the ticket, and write the request by hand.</li>
-<li><strong>Command:</strong> read the finding with <code>Get-AcasVuln</code> (a read-only query) and let a script write the request text with the evidence, as in the example below.</li>
-<li><strong>At scale:</strong> the same script run for a list of hosts, so every request has the same reason, mitigation and end date for the ISSM to review together.</li>
-</ul>
-<p>In each case the ISSM, and only the ISSM, approves it and creates the rule.</p>
-</div>
 <div class="admonition abstract">
 <p class="admonition-title">Ticket it</p>
-<p>For a false positive or leftover: the plugin output, your evidence (commands and results), and the fix or rule. For a risk acceptance: the request you sent the ISSM (why it can't be fixed now, what reduces the risk meanwhile, the end date asked for, the plan or POA&amp;M), then the ISSM's decision. When the ISSM approves, record the rule ID and the final end date they give you; the ticket number goes in the rule's comments.</p>
+<p>For a false positive or leftover: the plugin output, your evidence, and the fix or rule. For a risk acceptance: the request you sent the ISSM (why it can't be fixed now, what reduces the risk meanwhile, the end date asked for, the plan or POA&amp;M), then the ISSM's decision. When the ISSM approves, record the rule ID and the final end date they give you; the ticket number goes in the rule's comments.</p>
 </div>
 <div class="admonition success">
 <p class="admonition-title">Name it</p>
@@ -110,110 +101,59 @@
 <p class="admonition-title">Security</p>
 <p>Never create an accept risk rule yourself, even if your role allows it: only the ISSM does. And never ask for one, or recast a finding, just to make a report or a dashboard look better. Assessors read the rules, their reasons and their dates. When a rule expires, the finding comes back: that's the point.</p>
 </div>
-<h2 id="try-it">Try it</h2>
-<p>LAB-SQL01's LabReader finding. What did the scanner see?</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
-<span class="p">(</span><span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'900301'</span> <span class="p">}).</span><span class="n">pluginText</span>
+<details class="example">
+<summary>Advanced: from the command line (RHEL first)</summary>
+<p>The command line is for reading here, never for creating an accept risk rule: that's the ISSM's.</p>
+<p><strong>On RHEL</strong>, the evidence for the request, and a check that the ISSM's rule is in place afterward:</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="c1"># The finding and its plugin output, for the request</span>
+acas<span class="w"> </span>analysis<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">  "type": "vuln", "sourceType": "cumulative",</span>
+<span class="s1">  "query": { "type": "vuln", "tool": "vulndetails", "filters": [</span>
+<span class="s1">    { "filterName": "pluginID", "operator": "=", "value": "57582" },</span>
+<span class="s1">    { "filterName": "dnsName",  "operator": "=", "value": "lab-sql01.lab.local" } ] }</span>
+<span class="s1">}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.response.results[] | "\(.dnsName) \(.ip) port \(.port)\n\(.pluginText)"'</span>
+
+<span class="c1"># After the ISSM approves: the accept risk rules, who made them and when they end</span>
+acas<span class="w"> </span>acceptRiskRule<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.response[] |</span>
+<span class="s1">    [.plugin.id, .hostValue, .port, .user.username, (.expires | tonumber | todate), .comments] | @tsv'</span>
 </code></pre></div>
-<p>Check the evidence on the server: is the program there?</p>
+<p><strong>On Windows</strong>, the evidence on the server for a suspected leftover:</p>
 <div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
     <span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="s1">'C:\Program Files\LabReader'</span>
-    <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'</span> <span class="p">|</span>
-        <span class="nb">Where-Object</span> <span class="n">DisplayName</span> <span class="o">-like</span> <span class="s1">'LabReader*'</span> <span class="p">|</span>
+    <span class="nb">Get-ItemProperty</span> <span class="n">-Path</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\LabReader'</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">|</span>
         <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">DisplayName</span><span class="p">,</span> <span class="n">DisplayVersion</span><span class="p">,</span> <span class="n">InstallLocation</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>The folder is gone but the uninstall entry is still there: a leftover. Remove the entry (preview first), and re-scan:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
-    <span class="nb">Remove-Item</span> <span class="n">-Path</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\LabReader'</span> <span class="n">-WhatIf</span>
-<span class="p">}</span>
-<span class="nb">Invoke-Command</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-ScriptBlock</span> <span class="p">{</span>
-    <span class="nb">Remove-Item</span> <span class="n">-Path</span> <span class="s1">'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\LabReader'</span>
-<span class="p">}</span>
-<span class="nv">$rescan</span> <span class="p">=</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">07-Start-HostRescan</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span>
-<span class="nb">Get-AcasVuln</span> <span class="n">-ScanResultId</span> <span class="nv">$rescan</span><span class="p">.</span><span class="n">ScanResult</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">severity</span> <span class="p">=</span> <span class="s1">'2,3,4'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">pluginID</span><span class="p">,</span> <span class="n">pluginName</span>
-</code></pre></div>
-<p>The self-signed certificate on SQL Server's port 1433 is real: SQL Server makes its own certificate when it hasn't been given one. Say the fix (a certificate from your CA) waits for the database team's next window. That's a risk acceptance request for the ISSM. Build it, with the evidence:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">13-New-RiskRequest</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-PluginId</span> <span class="n">57582</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-Port</span> <span class="n">1433</span> <span class="n">-Reason</span> <span class="s1">'CA certificate planned for the Jan 9 window'</span> <span class="n">-Mitigation</span> <span class="s1">'Port 1433 open to the web servers only'</span> <span class="n">-Ticket</span> <span class="n">120</span>
-</code></pre></div>
-<p>Send it: the script saves it for the ticket. In this lab, saving it to <code>C:\Lab\ACAS\Requests</code> is how it reaches the ISSM.</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">13-New-RiskRequest</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-PluginId</span> <span class="n">57582</span> <span class="n">-ComputerName</span> <span class="n">LAB-SQL01</span> <span class="n">-Port</span> <span class="n">1433</span> <span class="n">-Reason</span> <span class="s1">'CA certificate planned for the Jan 9 window'</span> <span class="n">-Mitigation</span> <span class="s1">'Port 1433 open to the web servers only'</span> <span class="n">-Ticket</span> <span class="n">120</span> <span class="n">-Send</span>
-</code></pre></div>
-<p>The lab's ISSM reviews requests straight away (at work, wait for the ISSM's answer in the ticket). Once it's approved, the finding is gone from the usual view for that address and listed with the accepted ones, and the rule shows who created it. (The copy at LAB-SQL01's old address, 10.10.20.23, is old data from before the rebuild, Day 3.)</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="p">@(</span><span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'57582'</span><span class="p">;</span> <span class="n">ip</span> <span class="p">=</span> <span class="s1">'10.10.20.31'</span> <span class="p">}).</span><span class="n">Count</span>
-<span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="s1">'57582'</span><span class="p">;</span> <span class="n">acceptRiskStatus</span> <span class="p">=</span> <span class="s1">'accepted'</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">dnsName</span><span class="p">,</span> <span class="n">ip</span><span class="p">,</span> <span class="n">port</span>
-<span class="nb">Invoke-AcasApi</span> <span class="n">-Path</span> <span class="n">acceptRiskRule</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Property</span> <span class="n">id</span><span class="p">,</span> <span class="n">hostValue</span><span class="p">,</span> <span class="n">port</span><span class="p">,</span> <span class="p">@{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s1">'CreatedBy'</span><span class="p">;</span> <span class="n">Expression</span> <span class="p">=</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">user</span><span class="p">.</span><span class="n">username</span> <span class="p">}</span> <span class="p">},</span> <span class="n">comments</span>
-</code></pre></div>
-<h2 id="example-script">Example script</h2>
-<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
-<span class="cm">    ACAS Day 13 example: build a risk acceptance request for the ISSM.</span>
-
-<span class="cm">    Only the ISSM approves a risk acceptance and creates the accept risk rule in</span>
-<span class="cm">    Tenable.sc (Security Center), even when your own role has the permission.</span>
-<span class="cm">    This script never creates the rule. It finds the finding, writes the request</span>
-<span class="cm">    with its evidence, and with -Send saves it to the requests folder, ready to</span>
-<span class="cm">    attach to the ticket and send to the ISSM. Preview with -WhatIf first.</span>
-<span class="cm">#&gt;</span>
-<span class="p">[</span><span class="k">CmdletBinding</span><span class="p">(</span><span class="n">SupportsShouldProcess</span><span class="p">)]</span>
-<span class="k">param</span><span class="p">(</span>
-    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$PluginId</span><span class="p">,</span>
-    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$ComputerName</span><span class="p">,</span>
-    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Port</span><span class="p">,</span>
-    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Reason</span><span class="p">,</span>
-    <span class="p">[</span><span class="k">Parameter</span><span class="p">(</span><span class="k">Mandatory</span><span class="p">)]</span><span class="no">[string]</span><span class="nv">$Ticket</span><span class="p">,</span>
-
-    <span class="c"># What reduces the risk until the fix (firewall rule, limited access, and so on)</span>
-    <span class="no">[string]</span><span class="nv">$Mitigation</span> <span class="p">=</span> <span class="s1">'None yet'</span><span class="p">,</span>
-
-    <span class="c"># Risk is accepted for a limited time only; the ISSM sets the final date</span>
-    <span class="p">[</span><span class="k">ValidateRange</span><span class="p">(</span><span class="n">1</span><span class="p">,</span> <span class="n">180</span><span class="p">)]</span>
-    <span class="no">[int]</span><span class="nv">$Days</span> <span class="p">=</span> <span class="n">30</span><span class="p">,</span>
-
-    <span class="c"># Where requests are kept for the ticket and the ISSM</span>
-    <span class="no">[string]</span><span class="nv">$RequestFolder</span> <span class="p">=</span> <span class="s1">'C:\Lab\ACAS\Requests'</span><span class="p">,</span>
-
-    <span class="no">[switch]</span><span class="nv">$Send</span>
-<span class="p">)</span>
-
-<span class="p">.</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">day</span><span class="p">-</span><span class="n">02-AcasHelpers</span><span class="p">.</span><span class="n">ps1</span>
-
-<span class="nv">$ip</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Resolve-DnsName</span> <span class="n">-Name</span> <span class="nv">$ComputerName</span><span class="p">).</span><span class="n">IPAddress</span>
-<span class="nv">$finding</span> <span class="p">=</span> <span class="nb">Get-AcasVuln</span> <span class="n">-Filter</span> <span class="p">@{</span> <span class="n">pluginID</span> <span class="p">=</span> <span class="nv">$PluginId</span><span class="p">;</span> <span class="n">ip</span> <span class="p">=</span> <span class="nv">$ip</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">port</span> <span class="o">-eq</span> <span class="nv">$Port</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span>
-<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$finding</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">"Plugin $PluginId isn't open on $ComputerName ($ip) port $Port."</span> <span class="p">}</span>
-
-<span class="nv">$until</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(</span><span class="nv">$Days</span><span class="p">)</span>
-<span class="nv">$request</span> <span class="p">=</span> <span class="sh">@"</span>
-<span class="sh">Risk acceptance request (ticket $Ticket)</span>
-<span class="sh">Server:     $ComputerName ($ip), port $Port</span>
-<span class="sh">Finding:    $PluginId </span><span class="p">$(</span><span class="nv">$finding</span><span class="p">.</span><span class="n">pluginName</span><span class="p">)</span><span class="sh">, </span><span class="p">$(</span><span class="nv">$finding</span><span class="p">.</span><span class="n">severity</span><span class="p">.</span><span class="n">name</span><span class="p">)</span>
-<span class="sh">Reason:     $Reason</span>
-<span class="sh">Mitigation: $Mitigation</span>
-<span class="sh">Until:      </span><span class="p">$(</span><span class="nv">$until</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'yyyy-MM-dd'</span><span class="p">))</span>
-<span class="sh">For:        ISSM approval. Only the ISSM creates the accept risk rule.</span>
-<span class="sh">Evidence (plugin output):</span>
-<span class="p">$(</span><span class="nv">$finding</span><span class="p">.</span><span class="n">pluginText</span><span class="p">)</span>
-<span class="sh">"@</span>
-<span class="nv">$request</span>
-
-<span class="k">if</span> <span class="p">(</span><span class="nv">$Send</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nv">$path</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$RequestFolder</span> <span class="n">-ChildPath</span> <span class="s2">"RA-$Ticket-$ComputerName-$PluginId.txt"</span>
-    <span class="k">if</span> <span class="p">(</span><span class="nv">$PSCmdlet</span><span class="p">.</span><span class="n">ShouldProcess</span><span class="p">(</span><span class="nv">$path</span><span class="p">,</span> <span class="s1">'Save the risk acceptance request for the ISSM'</span><span class="p">))</span> <span class="p">{</span>
-        <span class="nv">$request</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="nv">$path</span>
-        <span class="s2">"Saved to $path. Attach it to ticket $Ticket and send it to the ISSM."</span>
-    <span class="p">}</span>
-<span class="p">}</span>
+<p>The lesson's example script (download below) builds the request text from the finding and saves it for the ISSM; it never creates the rule.</p>
+</details>
+<h2 id="try-it">Try it</h2>
+<p>In the <a href="console.html">practice scan console</a>:</p>
+<ol>
+<li>Open plugin 900301 (LabReader) for LAB-SQL01. Where did the scanner get the version? (Read the last line of the output.)</li>
+<li>Check <strong>Lab servers</strong> for LAB-SQL01's LabReader line. Is the program there? Is its uninstall entry?</li>
+<li>Open plugin 57582 (self-signed certificate) on LAB-SQL01 and click <strong>Accept risk…</strong>. Read what it says.</li>
+<li>Open <strong>Analysis &gt; Accept and recast rules</strong>. Who created each rule there?</li>
+</ol>
+<h2 id="example">Example</h2>
+<p>The risk acceptance request for the ISSM:</p>
+<div class="language-text highlight"><pre><span></span><code>Finding:   57582 SSL Self-Signed Certificate, LAB-SQL01 (10.10.20.31), port 1433
+Ticket:    4821
+Why not now:     SQL Server uses the certificate it made itself. A certificate from the lab CA
+                 needs a change window and an app restart: the quarterly window, in about 8 weeks.
+Meanwhile:       only the application servers connect to 1433, from inside the lab network.
+Evidence:        plugin output (CN=SSL_Self_Signed_Fallback); database team's note of the plan.
+Until:           the day after the quarterly window. POA&amp;M entry to match (Day 14).
 </code></pre></div>
 <h2 id="lab">Lab</h2>
-<div class="lab-open"><a class="btn btn-primary" href="lab-13.html">Open the lab workspace &rsaquo;</a><p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>
+<div class="lab-open"><a class="btn btn-primary" href="lab-13.html">Open the lab workspace &rsaquo;</a><p>The steps beside the practice scan console, with a box for your ticket notes.</p></div>
 <ol>
 <li>Read plugin 900301's output on LAB-SQL01. Where did the scanner get the version?</li>
-<li>Check the server: is the program there? Is its uninstall entry?</li>
-<li>Decide: false positive, leftover, real-fixable or can't-fix-yet? Write your evidence as you would in the ticket.</li>
-<li>Clean up the leftover (preview first), re-scan LAB-SQL01, and check the finding is gone.</li>
-<li>Read plugin 57582 on LAB-SQL01. Why is it real, and what's the real fix?</li>
-<li>Run the example script to build the request: <code>C:\Lab\Scripts\day-13-New-RiskRequest.ps1 -PluginId 57582 -ComputerName LAB-SQL01 -Port 1433 -Reason 'CA certificate planned for the next window' -Ticket 120</code>. Then with <code>-Send -WhatIf</code>, then <code>-Send</code> to send it to the ISSM.</li>
-<li>Once the ISSM has approved it, check the finding is listed with the accepted ones, and who created the rule. When will it come back?</li>
-<li>List what's still open on LAB-SQL01 after today, and what each one needs.</li>
+<li>Check the server on <strong>Lab servers</strong>: is the program there? Is its uninstall entry?</li>
+<li>Decide: false positive, leftover, real-fixable or can't-fix-yet? Write your evidence in your notes as you would in the ticket.</li>
+<li>Get the leftover cleaned up (on <strong>Lab servers</strong>, remove the leftover entry), make sure LAB-SQL01 is scanned at its address now (Day 3), re-scan it, and check 900301 is gone.</li>
+<li>Read plugin 57582 on LAB-SQL01 and the database team's message (<strong>Lab servers › Messages</strong>). Why is it real, and what's the real fix?</li>
+<li>Click <strong>Accept risk…</strong> on it, then <strong>Write the request</strong>: the ticket number, why it can't be fixed yet, what reduces the risk, the evidence and an end date. Send it to the ISSM.</li>
+<li>Once the ISSM has approved it, find the rule under <strong>Accept and recast rules</strong>. Who created it, and when will the finding come back?</li>
 </ol>
 <h2 id="check-yourself">Check yourself</h2>
 <ol>
@@ -252,7 +192,7 @@
 <p>No. Only the ISSM approves a risk acceptance and creates the rule, even when others have the permission. You send the ISSM the request with the evidence, the mitigation, the end date asked for and the plan, then record the ISSM's decision and rule ID in the ticket.</p>
 </details>
 </li>
-</ol><p class="download"><a href="../scripts/acas/day-13-New-RiskRequest.ps1" download>Download this lesson&rsquo;s example script (day-13-New-RiskRequest.ps1)</a></p><script type="application/json" id="page-files">{"C:\\Lab\\Scripts\\day-13-New-RiskRequest.ps1": "<#\n    ACAS Day 13 example: build a risk acceptance request for the ISSM.\n\n    Only the ISSM approves a risk acceptance and creates the accept risk rule in\n    Tenable.sc (Security Center), even when your own role has the permission.\n    This script never creates the rule. It finds the finding, writes the request\n    with its evidence, and with -Send saves it to the requests folder, ready to\n    attach to the ticket and send to the ISSM. Preview with -WhatIf first.\n#>\n[CmdletBinding(SupportsShouldProcess)]\nparam(\n    [Parameter(Mandatory)][string]$PluginId,\n    [Parameter(Mandatory)][string]$ComputerName,\n    [Parameter(Mandatory)][string]$Port,\n    [Parameter(Mandatory)][string]$Reason,\n    [Parameter(Mandatory)][string]$Ticket,\n\n    # What reduces the risk until the fix (firewall rule, limited access, and so on)\n    [string]$Mitigation = 'None yet',\n\n    # Risk is accepted for a limited time only; the ISSM sets the final date\n    [ValidateRange(1, 180)]\n    [int]$Days = 30,\n\n    # Where requests are kept for the ticket and the ISSM\n    [string]$RequestFolder = 'C:\\Lab\\ACAS\\Requests',\n\n    [switch]$Send\n)\n\n. C:\\Lab\\Scripts\\day-02-AcasHelpers.ps1\n\n$ip = (Resolve-DnsName -Name $ComputerName).IPAddress\n$finding = Get-AcasVuln -Filter @{ pluginID = $PluginId; ip = $ip } | Where-Object port -eq $Port | Select-Object -First 1\nif (-not $finding) { throw \"Plugin $PluginId isn't open on $ComputerName ($ip) port $Port.\" }\n\n$until = (Get-Date).AddDays($Days)\n$request = @\"\nRisk acceptance request (ticket $Ticket)\nServer:     $ComputerName ($ip), port $Port\nFinding:    $PluginId $($finding.pluginName), $($finding.severity.name)\nReason:     $Reason\nMitigation: $Mitigation\nUntil:      $($until.ToString('yyyy-MM-dd'))\nFor:        ISSM approval. Only the ISSM creates the accept risk rule.\nEvidence (plugin output):\n$($finding.pluginText)\n\"@\n$request\n\nif ($Send) {\n    $path = Join-Path -Path $RequestFolder -ChildPath \"RA-$Ticket-$ComputerName-$PluginId.txt\"\n    if ($PSCmdlet.ShouldProcess($path, 'Save the risk acceptance request for the ISSM')) {\n        $request | Set-Content -Path $path\n        \"Saved to $path. Attach it to ticket $Ticket and send it to the ISSM.\"\n    }\n}\n"}</script>
+</ol><p class="download"><a href="../scripts/acas/day-13-New-RiskRequest.ps1" download>Download this lesson&rsquo;s example script (day-13-New-RiskRequest.ps1)</a></p>
 <div class="lesson-done" data-progress="acas/day-13" data-unit="Day"></div>
 <nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-12.html"><small>&larr; Previous</small>Day 12: Fix, re-scan, verify</a><a class="next" href="day-14.html"><small>Next &rarr;</small>Day 14: Reports, dashboards and POA&amp;Ms</a></nav>
 </article></main>
