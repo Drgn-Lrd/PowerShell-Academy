@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 20: Capstone: certificate expiry report · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 20: Capstone: certificate expiry report">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Python course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="python/day-01"><span class="day">1</span>Why Python, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="python/day-02"><span class="day">2</span>Values, variables and printing</a></li><li><a href="day-03.html" data-progress="python/day-03"><span class="day">3</span>Working with text</a></li><li><a href="day-04.html" data-progress="python/day-04"><span class="day">4</span>Lists and loops</a></li><li><a href="day-05.html" data-progress="python/day-05"><span class="day">5</span>Decisions</a></li><li><a href="day-06.html" data-progress="python/day-06"><span class="day">6</span>Dictionaries and sets</a></li><li><a href="day-07.html" data-progress="python/day-07"><span class="day">7</span>Functions</a></li><li><a href="day-08.html" data-progress="python/day-08"><span class="day">8</span>Reading and writing files</a></li><li><a href="day-09.html" data-progress="python/day-09"><span class="day">9</span>Folders and file housekeeping</a></li><li><a href="day-10.html" data-progress="python/day-10"><span class="day">10</span>Errors and exceptions</a></li><li><a href="day-11.html" data-progress="python/day-11"><span class="day">11</span>CSV and JSON</a></li><li><a href="day-12.html" data-progress="python/day-12"><span class="day">12</span>Scripts with arguments</a></li><li><a href="day-13.html" data-progress="python/day-13"><span class="day">13</span>Running other programs</a></li><li><a href="day-14.html" data-progress="python/day-14"><span class="day">14</span>Logs and regular expressions</a></li><li><a href="day-15.html" data-progress="python/day-15"><span class="day">15</span>Packages, pip and virtual environments</a></li><li><a href="day-16.html" data-progress="python/day-16"><span class="day">16</span>Talking to web services</a></li><li><a href="day-17.html" data-progress="python/day-17"><span class="day">17</span>Python and Windows</a></li><li><a href="day-18.html" data-progress="python/day-18"><span class="day">18</span>Dates, times and scheduling</a></li><li><a href="day-19.html" data-progress="python/day-19"><span class="day">19</span>Readable, tested code</a></li><li><a href="day-20.html" data-progress="python/day-20" class="current" aria-current="page"><span class="day">20</span>Capstone: certificate expiry report</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Python</a> &rsaquo; Day 20</div>
+<h1 id="day-20-capstone-certificate-expiry-report">Day 20: Capstone: certificate expiry report</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> put the course together in one tool: read a server list, connect to each HTTPS port with the <code>ssl</code> module, read each certificate's expiry date, and write a CSV report with a status column.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 45 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="what-youre-building">What you're building</h3>
+<p><code>certreport.py</code> checks the certificate that each server is <strong>really serving</strong>, by connecting to it the way a browser would. That catches what a look in the certificate store can miss: a site still bound to an old certificate, a load balancer serving its own, or a chain the clients don't trust. It uses most of the course:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading <code>servers.txt</code> beside the script</td>
+<td>Days 8 and 11</td>
+</tr>
+<tr>
+<td>Arguments, checks and exit codes</td>
+<td>Day 12</td>
+</tr>
+<tr>
+<td>Checking names before using them</td>
+<td>Day 13</td>
+</tr>
+<tr>
+<td>Dates, days left and UTC</td>
+<td>Day 18</td>
+</tr>
+<tr>
+<td>Writing the CSV safely</td>
+<td>Day 11</td>
+</tr>
+<tr>
+<td>Handling every failure</td>
+<td>Day 10</td>
+</tr>
+<tr>
+<td>Functions with hints that can be tested</td>
+<td>Days 7 and 19</td>
+</tr>
+</tbody>
+</table>
+<h3 id="connecting-with-ssl">Connecting with ssl</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span><span class="o">,</span><span class="w"> </span><span class="nn">ssl</span>
+
+<span class="n">context</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">create_default_context</span><span class="p">()</span>           <span class="c1"># checks the chain and the name, like a browser</span>
+<span class="k">with</span> <span class="n">socket</span><span class="o">.</span><span class="n">create_connection</span><span class="p">((</span><span class="s2">"lab-web01.lab.local"</span><span class="p">,</span> <span class="mi">443</span><span class="p">),</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span> <span class="k">as</span> <span class="n">sock</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">context</span><span class="o">.</span><span class="n">wrap_socket</span><span class="p">(</span><span class="n">sock</span><span class="p">,</span> <span class="n">server_hostname</span><span class="o">=</span><span class="s2">"lab-web01.lab.local"</span><span class="p">)</span> <span class="k">as</span> <span class="n">tls</span><span class="p">:</span>
+        <span class="n">cert</span> <span class="o">=</span> <span class="n">tls</span><span class="o">.</span><span class="n">getpeercert</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cert</span><span class="p">[</span><span class="s2">"notAfter"</span><span class="p">])</span>                           <span class="c1"># 'Jun 30 12:00:00 2027 GMT'</span>
+</code></pre></div>
+<ul>
+<li><code>create_default_context()</code> checks that the certificate chains to a CA Python trusts (on Windows, the Windows certificate store) and that it's for the name you asked for.</li>
+<li><code>server_hostname</code> sends the name the server should present a certificate for, which matters when one IIS server hosts several sites.</li>
+<li><code>getpeercert()</code> returns a dictionary with <code>subject</code>, <code>issuer</code>, <code>notBefore</code>, <code>notAfter</code> and <code>subjectAltName</code>.</li>
+<li><code>ssl.cert_time_to_seconds(cert["notAfter"])</code> turns the date text into a timestamp.</li>
+</ul>
+<h3 id="when-the-check-fails">When the check fails</h3>
+<p>If the chain isn't trusted or the name doesn't match, <code>wrap_socket</code> raises <code>ssl.SSLCertVerificationError</code> with a reason such as <code>certificate has expired</code>, <code>self-signed certificate</code> or <code>Hostname mismatch</code>. That's a finding, not a crash: the report records it as <strong>Untrusted</strong> with the reason.</p>
+<p>If your servers use an internal CA that the machine running the report doesn't trust, give the script that CA's certificate with <code>--cafile</code> (a <code>.pem</code> or <code>.crt</code> in Base-64 format) rather than turning checks off.</p>
+<h3 id="status-levels">Status levels</h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expired</td>
+<td><code>notAfter</code> is in the past</td>
+</tr>
+<tr>
+<td>Critical</td>
+<td>expires within <code>--critical-days</code> (default 14)</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>expires within <code>--warn-days</code> (default 30)</td>
+</tr>
+<tr>
+<td>OK</td>
+<td>more time than that</td>
+</tr>
+<tr>
+<td>Untrusted</td>
+<td>the chain or name check failed (the reason is in the report)</td>
+</tr>
+<tr>
+<td>No answer</td>
+<td>couldn't connect: down, firewalled, wrong port or a name that doesn't resolve</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p>Month 2's certificate lessons read certificates from each server's store (<code>Get-ChildItem Cert:\LocalMachine\My</code>) over remoting. This tool asks the network instead, from one machine, with no remoting. Run both: the store tells you what's installed, the network tells you what clients really get.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>For a quick look at one site, <code>Test-NetConnection</code> and a browser's padlock are enough. For a scheduled report you can use this script (no packages), PowerShell with <code>System.Net.Security.SslStream</code>, or <code>openssl s_client -connect host:443</code> on RHEL. Scanners like ACAS also report expiring certificates; a script of your own is for checking on your schedule and your list.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>The report should never connect with checking turned off just to read a date: a certificate that fails the check is exactly what you want to see in the report. Keep the server list and the report somewhere ordinary users can't change, because a changed list could quietly drop a server from the check.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Check a public site you trust from your lab machine (if it can reach the internet):</p>
+<div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span><span class="o">,</span><span class="w"> </span><span class="nn">ssl</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ctx</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">create_default_context</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">socket</span><span class="o">.</span><span class="n">create_connection</span><span class="p">((</span><span class="s2">"www.python.org"</span><span class="p">,</span> <span class="mi">443</span><span class="p">),</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span> <span class="k">as</span> <span class="n">s</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="k">with</span> <span class="n">ctx</span><span class="o">.</span><span class="n">wrap_socket</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">server_hostname</span><span class="o">=</span><span class="s2">"www.python.org"</span><span class="p">)</span> <span class="k">as</span> <span class="n">t</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">c</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">getpeercert</span><span class="p">()</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">c</span><span class="p">[</span><span class="s2">"notAfter"</span><span class="p">],</span> <span class="nb">dict</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">c</span><span class="p">[</span><span class="s2">"issuer"</span><span class="p">])[</span><span class="s2">"organizationName"</span><span class="p">]</span>
+</code></pre></div>
+<p>Your date and issuer will be whatever the site serves today.</p>
+<h2 id="example">Example</h2>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># certreport.py - check the HTTPS certificate each server serves, and write a CSV report.</span>
+<span class="c1">#   py certreport.py                       servers.txt beside the script, report to cert-report.csv</span>
+<span class="c1">#   py certreport.py --cafile lab-root-ca.pem --warn-days 45</span>
+<span class="c1"># servers.txt: one server per line, as name or name:port (443 if no port). # starts a comment.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ssl</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
+<span class="n">SAFE_NAME</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^[A-Za-z0-9.-]+$"</span><span class="p">)</span>
+<span class="n">COLUMNS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"server"</span><span class="p">,</span> <span class="s2">"port"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">,</span> <span class="s2">"days_left"</span><span class="p">,</span> <span class="s2">"expires_utc"</span><span class="p">,</span> <span class="s2">"subject"</span><span class="p">,</span> <span class="s2">"issuer"</span><span class="p">,</span> <span class="s2">"detail"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_target</span><span class="p">(</span><span class="n">line</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Turn 'name' or 'name:port' into (name, port). Raises ValueError for anything else."""</span>
+    <span class="n">name</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">port</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">SAFE_NAME</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"not a valid server name: </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">port</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">port</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">port</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">65535</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"not a valid port: </span><span class="si">{</span><span class="n">port</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">name</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">port</span> <span class="ow">or</span> <span class="mi">443</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">status_for</span><span class="p">(</span><span class="n">days_left</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">warn_days</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">critical_days</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">days_left</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Expired"</span>
+    <span class="k">if</span> <span class="n">days_left</span> <span class="o">&lt;</span> <span class="n">critical_days</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Critical"</span>
+    <span class="k">if</span> <span class="n">days_left</span> <span class="o">&lt;</span> <span class="n">warn_days</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Warning"</span>
+    <span class="k">return</span> <span class="s2">"OK"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">name_from</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Pick the common name (or the organization) out of a certificate's subject or issuer."""</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">fields</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"commonName"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">fields</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"organizationName"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch_cert</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">port</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">ssl</span><span class="o">.</span><span class="n">SSLContext</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">with</span> <span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">create_connection</span><span class="p">((</span><span class="n">name</span><span class="p">,</span> <span class="n">port</span><span class="p">),</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span> <span class="k">as</span> <span class="n">sock</span><span class="p">,</span>
+          <span class="n">context</span><span class="o">.</span><span class="n">wrap_socket</span><span class="p">(</span><span class="n">sock</span><span class="p">,</span> <span class="n">server_hostname</span><span class="o">=</span><span class="n">name</span><span class="p">)</span> <span class="k">as</span> <span class="n">tls</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">tls</span><span class="o">.</span><span class="n">getpeercert</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">port</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">ssl</span><span class="o">.</span><span class="n">SSLContext</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">warn</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">critical</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">COLUMNS</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">server</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">port</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">cert</span> <span class="o">=</span> <span class="n">fetch_cert</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">port</span><span class="p">,</span> <span class="n">context</span><span class="p">,</span> <span class="n">timeout</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ssl</span><span class="o">.</span><span class="n">SSLCertVerificationError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"Untrusted"</span><span class="p">,</span> <span class="n">detail</span><span class="o">=</span><span class="n">e</span><span class="o">.</span><span class="n">verify_message</span> <span class="ow">or</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">row</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="n">ssl</span><span class="o">.</span><span class="n">SSLError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>        <span class="c1"># refused, timed out, name not found, not TLS</span>
+        <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"No answer"</span><span class="p">,</span> <span class="n">detail</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">row</span>
+
+    <span class="n">expires</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="n">ssl</span><span class="o">.</span><span class="n">cert_time_to_seconds</span><span class="p">(</span><span class="n">cert</span><span class="p">[</span><span class="s2">"notAfter"</span><span class="p">]),</span> <span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
+    <span class="n">days_left</span> <span class="o">=</span> <span class="p">(</span><span class="n">expires</span> <span class="o">-</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">))</span><span class="o">.</span><span class="n">days</span>
+    <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="n">status_for</span><span class="p">(</span><span class="n">days_left</span><span class="p">,</span> <span class="n">warn</span><span class="p">,</span> <span class="n">critical</span><span class="p">),</span> <span class="n">days_left</span><span class="o">=</span><span class="n">days_left</span><span class="p">,</span>
+               <span class="n">expires_utc</span><span class="o">=</span><span class="n">expires</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M"</span><span class="p">),</span>
+               <span class="n">subject</span><span class="o">=</span><span class="n">name_from</span><span class="p">(</span><span class="n">cert</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"subject"</span><span class="p">,</span> <span class="p">())),</span> <span class="n">issuer</span><span class="o">=</span><span class="n">name_from</span><span class="p">(</span><span class="n">cert</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"issuer"</span><span class="p">,</span> <span class="p">())))</span>
+    <span class="k">return</span> <span class="n">row</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">safe</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Stop a value from running as a formula when the CSV is opened in Excel (Day 11)."""</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">"'"</span> <span class="o">+</span> <span class="n">text</span> <span class="k">if</span> <span class="n">text</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"="</span><span class="p">,</span> <span class="s2">"+"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="s2">"@"</span><span class="p">)</span> <span class="k">else</span> <span class="n">text</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Report the expiry of the HTTPS certificate each server serves."</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--servers"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">HERE</span> <span class="o">/</span> <span class="s2">"servers.txt"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"server list (default: servers.txt)"</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--out"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">HERE</span> <span class="o">/</span> <span class="s2">"cert-report.csv"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"report file (default: cert-report.csv)"</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--warn-days"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Warning below this many days (default: 30)"</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--critical-days"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Critical below this many days (default: 14)"</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--timeout"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"seconds to wait for each server (default: 5)"</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--cafile"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"also trust this CA certificate file (.pem or Base-64 .crt)"</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">args</span><span class="o">.</span><span class="n">critical_days</span> <span class="o">&lt;=</span> <span class="n">args</span><span class="o">.</span><span class="n">warn_days</span><span class="p">:</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"--critical-days must be above 0 and not above --warn-days"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">servers</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"server list not found: </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">servers</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">context</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">create_default_context</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">cafile</span><span class="p">:</span>
+        <span class="n">context</span><span class="o">.</span><span class="n">load_verify_locations</span><span class="p">(</span><span class="n">cafile</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">cafile</span><span class="p">)</span>
+
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">number</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">servers</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">(),</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"#"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">name</span><span class="p">,</span> <span class="n">port</span> <span class="o">=</span> <span class="n">parse_target</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"servers.txt line </span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="n">check</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">port</span><span class="p">,</span> <span class="n">context</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">timeout</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">warn_days</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">critical_days</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s1">':'</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">str</span><span class="p">(</span><span class="n">port</span><span class="p">)</span><span class="si">:</span><span class="s2">&lt;28</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'status'</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'days_left'</span><span class="p">]</span><span class="si">!s:</span><span class="s2">&gt;5</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'detail'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">out</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="n">COLUMNS</span><span class="p">)</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">safe</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span>
+
+    <span class="n">bad</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"OK"</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="si">}</span><span class="s2"> checked, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bad</span><span class="p">)</span><span class="si">}</span><span class="s2"> need attention. Report: </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">out</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">bad</span> <span class="k">else</span> <span class="mi">0</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<p>Example <code>servers.txt</code>:</p>
+<div class="language-text highlight"><pre><span></span><code># HTTPS endpoints to check
+lab-web01.lab.local
+lab-web02.lab.local
+lab-web01.lab.local:8443
+lab-fake99.lab.local
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Make <code>servers.txt</code> with your lab web servers' full names (a certificate is for a name, so use the name it was issued for). Run the report and open <code>cert-report.csv</code> in Excel.</li>
+<li>Add a server by its short name (<code>LAB-WEB01</code>) and by its address (<code>10.10.20.21</code>). What does the report say, and why?</li>
+<li>If your lab uses an internal CA that this machine doesn't trust, run once without <code>--cafile</code> and once with it. What changed?</li>
+<li>Run with <code>--warn-days 400</code>. Which certificates now show as Warning, and when would you start renewing them?</li>
+<li>Compare with the PowerShell certificate check from Month 2: run both against the same servers. Do they agree? Explain any difference, such as a certificate that's in the store but not bound to the site.</li>
+<li>Write two pytest tests (Day 19): one for <code>parse_target("LAB-WEB01:8443")</code> and one checking <code>parse_target("bad name")</code> raises <code>ValueError</code>.</li>
+<li>Schedule it weekly (Day 18), and decide who should see the report.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why connect to the port instead of reading the certificate store?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The port shows the certificate clients really get, which catches old bindings, load balancers and untrusted chains that the store doesn't show.</p>
+</details>
+</li>
+<li>
+<p>What does <code>server_hostname</code> do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Sends the name the server should present a certificate for (needed when one server hosts several sites) and is the name the certificate is checked against.</p>
+</details>
+</li>
+<li>
+<p>A server's report row says Untrusted, "Hostname mismatch". What's the likely cause?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It was checked by a name (often a short name or address) that isn't on the certificate.</p>
+</details>
+</li>
+<li>
+<p>Why give the script <code>--cafile</code> instead of turning checks off for internal servers?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It keeps the chain and name checks, so the report still catches untrusted or wrong certificates; turning checks off would hide exactly what the report is for.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/python/day-20-certreport.py" download="certreport.py">Download this lesson&rsquo;s example script (certreport.py)</a></p>
+<div class="lesson-done" data-progress="python/day-20" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-19.html"><small>&larr; Previous</small>Day 19: Readable, tested code</a><a class="next" href="../"><small>Finished &rarr;</small>Back to all courses</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

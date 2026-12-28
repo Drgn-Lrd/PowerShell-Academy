@@ -1,0 +1,16 @@
+# Cargo.toml - the log tool's manifest.
+[package]
+name = "logscan"
+version = "0.2.0"
+edition = "2024"
+description = "Copy matching lines from .log files into one report"
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+
+[profile.release]
+opt-level = 3          # optimize for speed (the default for release)
+lto = true             # optimize across crates: slower to build, smaller and faster to run
+codegen-units = 1      # one unit, for the best optimization
+strip = true           # leave debug symbols out of the .exe
+panic = "abort"        # stop at once on a panic, instead of unwinding: smaller .exe

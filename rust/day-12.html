@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 12: Iterators and closures · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 12: Iterators and closures">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Rust course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="rust/day-01"><span class="day">1</span>Why Rust, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="rust/day-02"><span class="day">2</span>Cargo and your first program</a></li><li><a href="day-03.html" data-progress="rust/day-03"><span class="day">3</span>Variables and types</a></li><li><a href="day-04.html" data-progress="rust/day-04"><span class="day">4</span>Control flow</a></li><li><a href="day-05.html" data-progress="rust/day-05"><span class="day">5</span>Functions</a></li><li><a href="day-06.html" data-progress="rust/day-06"><span class="day">6</span>Ownership</a></li><li><a href="day-07.html" data-progress="rust/day-07"><span class="day">7</span>Borrowing</a></li><li><a href="day-08.html" data-progress="rust/day-08"><span class="day">8</span>Structs and methods</a></li><li><a href="day-09.html" data-progress="rust/day-09"><span class="day">9</span>Enums and match</a></li><li><a href="day-10.html" data-progress="rust/day-10"><span class="day">10</span>Error handling</a></li><li><a href="day-11.html" data-progress="rust/day-11"><span class="day">11</span>Collections</a></li><li><a href="day-12.html" data-progress="rust/day-12" class="current" aria-current="page"><span class="day">12</span>Iterators and closures</a></li><li><a href="day-13.html" data-progress="rust/day-13"><span class="day">13</span>Files and paths</a></li><li><a href="day-14.html" data-progress="rust/day-14"><span class="day">14</span>Command-line arguments</a></li><li><a href="day-15.html" data-progress="rust/day-15"><span class="day">15</span>Crates and dependencies</a></li><li><a href="day-16.html" data-progress="rust/day-16"><span class="day">16</span>Modules and project structure</a></li><li><a href="day-17.html" data-progress="rust/day-17"><span class="day">17</span>Traits and generics</a></li><li><a href="day-18.html" data-progress="rust/day-18"><span class="day">18</span>Testing</a></li><li><a href="day-19.html" data-progress="rust/day-19"><span class="day">19</span>Processes and the network</a></li><li><a href="day-20.html" data-progress="rust/day-20"><span class="day">20</span>Capstone: a log summary tool</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Rust</a> &rsaquo; Day 12</div>
+<h1 id="day-12-iterators-and-closures">Day 12: Iterators and closures</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> process collections with iterator chains (<code>iter</code>, <code>map</code>, <code>filter</code>, <code>collect</code>, <code>sum</code>, <code>count</code> and friends), write closures, and know why a chain is as fast as the loop it replaces.</p>
+<p><strong>Time:</strong> about 25 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="closures">Closures</h3>
+<p>A <strong>closure</strong> is a function without a name, written inline:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">n</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="o">|</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">double</span><span class="p">(</span><span class="mi">21</span><span class="p">));</span><span class="w">           </span><span class="c1">// 42</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">20.0</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">is_low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">percent</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="o">|</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">limit</span><span class="p">;</span><span class="w">     </span><span class="c1">// uses `limit` from around it</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">is_low</span><span class="p">(</span><span class="mf">8.4</span><span class="p">));</span><span class="w">          </span><span class="c1">// true</span>
+</code></pre></div>
+<ul>
+<li>The parameters go between <code>| |</code>; the body follows. For more than one line, use braces: <code>|n| { let m = n * 2; m + 1 }</code>.</li>
+<li>Types can usually be left out; Rust works them out from how the closure is used.</li>
+<li>A closure can <strong>capture</strong> variables from where it's written, like <code>limit</code> above. A normal <code>fn</code> can't.</li>
+</ul>
+<p>You met one yesterday in <code>sort_by(|a, b| ...)</code>.</p>
+<h3 id="iterators">Iterators</h3>
+<p>An <strong>iterator</strong> hands out items one at a time. Every collection can give you one:</p>
+<ul>
+<li><code>v.iter()</code> hands out <strong>borrowed</strong> items (<code>&amp;T</code>): the collection is untouched.</li>
+<li><code>v.iter_mut()</code> hands out <code>&amp;mut T</code>, to change items in place.</li>
+<li><code>v.into_iter()</code> hands out the items themselves and uses up the collection.</li>
+</ul>
+<p>A <code>for</code> loop uses one behind the scenes: <code>for s in &amp;servers</code> is <code>for s in servers.iter()</code>.</p>
+<h3 id="adapters-and-consumers">Adapters and consumers</h3>
+<p><strong>Adapters</strong> turn one iterator into another. Nothing runs until a <strong>consumer</strong> asks for the results:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">disks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[(</span><span class="s">"C:"</span><span class="p">,</span><span class="w"> </span><span class="mf">120.0</span><span class="p">,</span><span class="w"> </span><span class="mf">41.0</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s">"D:"</span><span class="p">,</span><span class="w"> </span><span class="mf">500.0</span><span class="p">,</span><span class="w"> </span><span class="mf">42.0</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s">"L:"</span><span class="p">,</span><span class="w"> </span><span class="mf">200.0</span><span class="p">,</span><span class="w"> </span><span class="mf">15.0</span><span class="p">)];</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">low</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">disks</span>
+<span class="w">    </span><span class="p">.</span><span class="n">iter</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">filter</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">free</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="n">free</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">10.0</span><span class="p">)</span><span class="w">   </span><span class="c1">// keep only low disks</span>
+<span class="w">    </span><span class="p">.</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">drive</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="o">*</span><span class="n">drive</span><span class="p">)</span><span class="w">                             </span><span class="c1">// keep just the drive letter</span>
+<span class="w">    </span><span class="p">.</span><span class="n">collect</span><span class="p">();</span><span class="w">                                              </span><span class="c1">// consumer: build a Vec</span>
+<span class="c1">// low == ["D:", "L:"]</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Adapters (make a new iterator)</th>
+<th>Consumers (produce a result)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>map(f)</code> change each item</td>
+<td><code>collect()</code> into a <code>Vec</code>, <code>HashMap</code>, <code>String</code>...</td>
+</tr>
+<tr>
+<td><code>filter(f)</code> keep items where <code>f</code> is true</td>
+<td><code>sum()</code>, <code>count()</code>, <code>min()</code>, <code>max()</code></td>
+</tr>
+<tr>
+<td><code>filter_map(f)</code> change and drop <code>None</code>s</td>
+<td><code>any(f)</code>, <code>all(f)</code></td>
+</tr>
+<tr>
+<td><code>enumerate()</code> add a position number</td>
+<td><code>find(f)</code> the first match, as an <code>Option</code></td>
+</tr>
+<tr>
+<td><code>take(n)</code>, <code>skip(n)</code></td>
+<td><code>fold(start, f)</code> combine everything into one value</td>
+</tr>
+<tr>
+<td><code>rev()</code>, <code>zip(other)</code>, <code>chain(other)</code></td>
+<td><code>for_each(f)</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>collect</code> needs to know what to build. Give the variable a type (<code>Vec&lt;&amp;str&gt;</code>, <code>HashMap&lt;_, _&gt;</code>), or use the "turbofish": <code>.collect::&lt;Vec&lt;_&gt;&gt;()</code>.</p>
+<h3 id="some-useful-chains">Some useful chains</h3>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">sizes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">];</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">total</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sizes</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">sum</span><span class="p">();</span><span class="w">                                   </span><span class="c1">// 820</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">biggest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sizes</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">max</span><span class="p">();</span><span class="w">                                      </span><span class="c1">// Some(&amp;500)</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">any_huge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sizes</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">any</span><span class="p">(</span><span class="o">|&amp;</span><span class="n">s</span><span class="o">|</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">400</span><span class="p">);</span><span class="w">                         </span><span class="c1">// true</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">names</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">..=</span><span class="mi">3</span><span class="p">).</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">n</span><span class="o">|</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"LAB-WEB{n:02}"</span><span class="p">)).</span><span class="n">collect</span><span class="p">();</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">numbered</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">names</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">enumerate</span><span class="p">().</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"{}. {n}"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)).</span><span class="n">collect</span><span class="p">();</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">ports</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u16</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"80,443,x,1433"</span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="sc">','</span><span class="p">).</span><span class="n">filter_map</span><span class="p">(</span><span class="o">|</span><span class="n">p</span><span class="o">|</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">parse</span><span class="p">().</span><span class="n">ok</span><span class="p">()).</span><span class="n">collect</span><span class="p">();</span><span class="w">  </span><span class="c1">// [80, 443, 1433]</span>
+</code></pre></div>
+<p><code>filter_map</code> with <code>.ok()</code> is the standard way to keep the values that parse and drop the rest.</p>
+<h3 id="as-fast-as-a-loop">As fast as a loop</h3>
+<p>An iterator chain isn't a series of passes over the data, and it builds no lists in between. The compiler fuses the whole chain into one loop, and often a faster one, because it can skip bounds checks it knows are safe. These are called <strong>zero-cost abstractions</strong>: you pay nothing for the clearer code.</p>
+<p>Chains are also <strong>lazy</strong>: <code>take(5)</code> on a million lines stops after five, and <code>find</code> stops at the first match.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p>An iterator chain is a pipeline: <code>map</code> is <code>ForEach-Object</code>, <code>filter</code> is <code>Where-Object</code>, <code>count</code> and <code>sum</code> are <code>Measure-Object</code>, <code>take(5)</code> is <code>Select-Object -First 5</code>, and a closure is a script block, with <code>|x|</code> instead of <code>$_</code>. Unlike a pipeline, nothing runs until a consumer like <code>collect</code> or <code>sum</code> asks for it.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>A <code>for</code> loop and an iterator chain compile to much the same code, so choose for reading. A chain reads well for "take these, keep those, change them, add them up". A loop is clearer when each item needs several steps, early exits with explanations, or changes to more than one variable. Mixing both in one program is normal.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p><code>filter_map(|x| x.parse().ok())</code> silently drops everything that doesn't parse. That's right for picking numbers out of noise, but wrong for a config file, where a typo should be an error. When dropping bad input would hide a mistake, count what you skipped and report it, or collect into a <code>Result</code> (Day 13 shows how).</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">sizes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">total</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sizes</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">sum</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">big</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sizes</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">copied</span><span class="p">().</span><span class="n">filter</span><span class="p">(</span><span class="o">|&amp;</span><span class="n">s</span><span class="o">|</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">200</span><span class="p">).</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">names</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">..=</span><span class="mi">3</span><span class="p">).</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">n</span><span class="o">|</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"LAB-WEB{n:02}"</span><span class="p">)).</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">ports</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u16</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"80,443,x,1433"</span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="sc">','</span><span class="p">).</span><span class="n">filter_map</span><span class="p">(</span><span class="o">|</span><span class="n">p</span><span class="o">|</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">parse</span><span class="p">().</span><span class="n">ok</span><span class="p">()).</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{total} {big:?} {names:?} {ports:?}"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Then remove <code>: Vec&lt;u16&gt;</code> from <code>ports</code> and read the error: without the type, Rust can't tell what to parse the text into, or what to collect it into.</p>
+<h2 id="example">Example</h2>
+<p>Day 11's counting, rewritten as iterator chains, plus a few questions answered in one line each:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="c1">// logchain - Day 11's log counting as iterator chains.</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">collections</span><span class="p">::{</span><span class="n">BTreeMap</span><span class="p">,</span><span class="w"> </span><span class="n">HashSet</span><span class="p">};</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"\</span>
+<span class="s">LAB-WEB01 200</span>
+<span class="s">LAB-WEB01 200</span>
+<span class="s">LAB-WEB01 500</span>
+<span class="s">LAB-WEB02 200</span>
+<span class="s">LAB-WEB02 404</span>
+<span class="s">LAB-WEB02 500</span>
+<span class="s">LAB-WEB02 500</span>
+<span class="s">LAB-SQL01 200</span>
+<span class="s">this line is broken</span>
+<span class="s">LAB-SQL01 abc"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// parse each line into (server, code), dropping lines that don't fit</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">entries</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="p">(</span><span class="o">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="kt">u16</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">log</span>
+<span class="w">        </span><span class="p">.</span><span class="n">lines</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="n">filter_map</span><span class="p">(</span><span class="o">|</span><span class="n">line</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="n">split_once</span><span class="p">(</span><span class="sc">' '</span><span class="p">)</span><span class="o">?</span><span class="p">;</span><span class="w">     </span><span class="c1">// ? on an Option: give up on this line</span>
+<span class="w">            </span><span class="nb">Some</span><span class="p">((</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">.</span><span class="n">parse</span><span class="p">().</span><span class="n">ok</span><span class="p">()</span><span class="o">?</span><span class="p">))</span>
+<span class="w">        </span><span class="p">})</span>
+<span class="w">        </span><span class="p">.</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">skipped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="n">lines</span><span class="p">().</span><span class="n">count</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">entries</span><span class="p">.</span><span class="n">len</span><span class="p">();</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">per_code</span><span class="p">:</span><span class="w"> </span><span class="nc">BTreeMap</span><span class="o">&lt;</span><span class="kt">u16</span><span class="p">,</span><span class="w"> </span><span class="kt">usize</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entries</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">fold</span><span class="p">(</span><span class="n">BTreeMap</span><span class="p">::</span><span class="n">new</span><span class="p">(),</span><span class="w"> </span><span class="o">|</span><span class="k">mut</span><span class="w"> </span><span class="n">map</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="o">*</span><span class="n">map</span><span class="p">.</span><span class="n">entry</span><span class="p">(</span><span class="o">*</span><span class="n">code</span><span class="p">).</span><span class="n">or_insert</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="n">map</span>
+<span class="w">    </span><span class="p">});</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">error_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entries</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">filter</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="o">*</span><span class="n">code</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">500</span><span class="p">).</span><span class="n">count</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">servers_with_errors</span><span class="p">:</span><span class="w"> </span><span class="nc">HashSet</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">entries</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">filter</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="o">*</span><span class="n">code</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">500</span><span class="p">).</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="o">*</span><span class="n">server</span><span class="p">).</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">all_ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entries</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">all</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="o">*</span><span class="n">code</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">500</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">first_404</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entries</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">find</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="o">*</span><span class="n">code</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">404</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{} entries, {skipped} line(s) skipped"</span><span class="p">,</span><span class="w"> </span><span class="n">entries</span><span class="p">.</span><span class="n">len</span><span class="p">());</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Per status code: {per_code:?}"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{error_count} server errors, on {} server(s)"</span><span class="p">,</span><span class="w"> </span><span class="n">servers_with_errors</span><span class="p">.</span><span class="n">len</span><span class="p">());</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"All OK: {all_ok}"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">((</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">first_404</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"First 404 came from {server}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>"\</code> at the end of the first line lets a string continue on the next line without a leading newline.</li>
+<li>Inside the <code>filter_map</code> closure, <code>?</code> works on <code>Option</code>s: if <code>split_once</code> finds no space or the code doesn't parse, that line returns <code>None</code> and is dropped.</li>
+<li><code>skipped</code> is counted, so dropped lines are reported rather than hidden.</li>
+</ul>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Run the example. How many lines were skipped, and why each?</li>
+<li>Add a line that prints the servers in alphabetical order with no repeats, in one chain (hint: collect into a <code>BTreeSet</code>).</li>
+<li>Replace the <code>fold</code> with a plain <code>for</code> loop. Which version is easier to read?</li>
+<li>Use <code>max_by_key</code> to find the server with the most entries.</li>
+<li>Change <code>log.lines()</code> to <code>log.lines().take(4)</code> and run it. Which numbers change?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What can a closure do that a normal <code>fn</code> can't?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Capture variables from the code around it.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between an adapter and a consumer?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>An adapter (<code>map</code>, <code>filter</code>) makes a new iterator and runs nothing yet; a consumer (<code>collect</code>, <code>sum</code>, <code>count</code>) pulls the items through and produces a result.</p>
+</details>
+</li>
+<li>
+<p>Is an iterator chain slower than a <code>for</code> loop?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No. The compiler fuses it into one loop with no lists in between: a zero-cost abstraction.</p>
+</details>
+</li>
+<li>
+<p>What does <code>filter_map(|p| p.parse().ok())</code> do, and what's the risk?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Keeps the values that parse and drops the rest; the risk is silently hiding bad input that should have been an error.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/rust/day-12-logchain.rs" download="logchain.rs">Download this lesson&rsquo;s example script (logchain.rs)</a></p>
+<div class="lesson-done" data-progress="rust/day-12" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-11.html"><small>&larr; Previous</small>Day 11: Collections</a><a class="next" href="day-13.html"><small>Next &rarr;</small>Day 13: Files and paths</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

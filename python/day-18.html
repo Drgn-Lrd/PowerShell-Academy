@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 18: Dates, times and scheduling · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 18: Dates, times and scheduling">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Python course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="python/day-01"><span class="day">1</span>Why Python, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="python/day-02"><span class="day">2</span>Values, variables and printing</a></li><li><a href="day-03.html" data-progress="python/day-03"><span class="day">3</span>Working with text</a></li><li><a href="day-04.html" data-progress="python/day-04"><span class="day">4</span>Lists and loops</a></li><li><a href="day-05.html" data-progress="python/day-05"><span class="day">5</span>Decisions</a></li><li><a href="day-06.html" data-progress="python/day-06"><span class="day">6</span>Dictionaries and sets</a></li><li><a href="day-07.html" data-progress="python/day-07"><span class="day">7</span>Functions</a></li><li><a href="day-08.html" data-progress="python/day-08"><span class="day">8</span>Reading and writing files</a></li><li><a href="day-09.html" data-progress="python/day-09"><span class="day">9</span>Folders and file housekeeping</a></li><li><a href="day-10.html" data-progress="python/day-10"><span class="day">10</span>Errors and exceptions</a></li><li><a href="day-11.html" data-progress="python/day-11"><span class="day">11</span>CSV and JSON</a></li><li><a href="day-12.html" data-progress="python/day-12"><span class="day">12</span>Scripts with arguments</a></li><li><a href="day-13.html" data-progress="python/day-13"><span class="day">13</span>Running other programs</a></li><li><a href="day-14.html" data-progress="python/day-14"><span class="day">14</span>Logs and regular expressions</a></li><li><a href="day-15.html" data-progress="python/day-15"><span class="day">15</span>Packages, pip and virtual environments</a></li><li><a href="day-16.html" data-progress="python/day-16"><span class="day">16</span>Talking to web services</a></li><li><a href="day-17.html" data-progress="python/day-17"><span class="day">17</span>Python and Windows</a></li><li><a href="day-18.html" data-progress="python/day-18" class="current" aria-current="page"><span class="day">18</span>Dates, times and scheduling</a></li><li><a href="day-19.html" data-progress="python/day-19"><span class="day">19</span>Readable, tested code</a></li><li><a href="day-20.html" data-progress="python/day-20"><span class="day">20</span>Capstone: certificate expiry report</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Python</a> &rsaquo; Day 18</div>
+<h1 id="day-18-dates-times-and-scheduling">Day 18: Dates, times and scheduling</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> work with dates and times using <code>datetime</code> and <code>timedelta</code>, format and parse them, keep time zones straight with UTC, log with the <code>logging</code> module, and run a script from Task Scheduler with the right working folder.</p>
+<p><strong>Time:</strong> about 25 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="datetime">datetime</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">date</span><span class="p">,</span> <span class="n">timedelta</span><span class="p">,</span> <span class="n">timezone</span>
+
+<span class="n">now</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>                     <span class="c1"># local time, with no time zone attached</span>
+<span class="n">today</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">now</span><span class="p">,</span> <span class="n">today</span><span class="p">)</span>                        <span class="c1"># 2026-12-28 09:14:02.513220 2026-12-28</span>
+</code></pre></div>
+<p>A <code>datetime</code> has <code>.year</code>, <code>.month</code>, <code>.day</code>, <code>.hour</code>, <code>.minute</code>, <code>.second</code> and <code>.weekday()</code> (Monday is 0).</p>
+<h3 id="doing-arithmetic-with-timedelta">Doing arithmetic with timedelta</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="n">expires</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">59</span><span class="p">)</span>
+<span class="n">left</span> <span class="o">=</span> <span class="n">expires</span> <span class="o">-</span> <span class="n">now</span>                     <span class="c1"># a timedelta</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">left</span><span class="o">.</span><span class="n">days</span><span class="p">)</span>                         <span class="c1"># whole days left</span>
+<span class="n">week_ago</span> <span class="o">=</span> <span class="n">now</span> <span class="o">-</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">expires</span> <span class="o">&lt;</span> <span class="n">now</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"expires within 30 days"</span><span class="p">)</span>
+</code></pre></div>
+<p>Subtracting two <code>datetime</code>s gives a <code>timedelta</code>; adding a <code>timedelta</code> to a <code>datetime</code> gives a <code>datetime</code>. <code>left.total_seconds()</code> gives the whole gap in seconds.</p>
+<h3 id="formatting-and-parsing">Formatting and parsing</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="n">now</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S"</span><span class="p">)</span>       <span class="c1"># '2026-12-28 09:14:02'</span>
+<span class="n">now</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%A </span><span class="si">%d</span><span class="s2"> %B %Y"</span><span class="p">)</span>             <span class="c1"># 'Monday 28 December 2026'</span>
+<span class="n">now</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(</span><span class="n">timespec</span><span class="o">=</span><span class="s2">"seconds"</span><span class="p">)</span>       <span class="c1"># '2026-12-28T09:14:02'</span>
+
+<span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="s2">"28/12/2026 09:14"</span><span class="p">,</span> <span class="s2">"</span><span class="si">%d</span><span class="s2">/%m/%Y %H:%M"</span><span class="p">)</span>   <span class="c1"># text in a known layout to a datetime</span>
+<span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="s2">"2026-12-28T14:14:02+00:00"</span><span class="p">)</span>       <span class="c1"># ISO 8601, with or without a zone</span>
+</code></pre></div>
+<p><code>strftime</code> formats (<strong>f</strong>ormat); <code>strptime</code> parses (<strong>p</strong>arse). The codes: <code>%Y</code> year, <code>%m</code> month, <code>%d</code> day, <code>%H</code> hour (24-hour), <code>%I</code> hour (12-hour) with <code>%p</code> for AM/PM, <code>%M</code> minute, <code>%S</code> second. For file names, use <code>%Y-%m-%d</code>: it sorts in date order.</p>
+<h3 id="time-zones-and-utc">Time zones and UTC</h3>
+<p><code>datetime.now()</code> has no time zone attached (it's <strong>naive</strong>), so a time written by a server in another zone, or across a daylight saving change, is ambiguous. Two rules keep you out of trouble:</p>
+<ul>
+<li><strong>Store and compare in UTC:</strong> <code>datetime.now(timezone.utc)</code>.</li>
+<li><strong>Show local time to people:</strong> <code>.astimezone()</code> converts to the machine's local zone.</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span class="n">utc</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">utc</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(</span><span class="n">timespec</span><span class="o">=</span><span class="s2">"seconds"</span><span class="p">))</span>                 <span class="c1"># 2026-12-28T14:14:02+00:00</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">utc</span><span class="o">.</span><span class="n">astimezone</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M %Z"</span><span class="p">))</span>   <span class="c1"># 2026-12-28 09:14 Eastern Standard Time</span>
+</code></pre></div>
+<p>For a named zone, use <code>zoneinfo</code>: <code>datetime.now(ZoneInfo("America/New_York"))</code>. Windows doesn't ship the zone database Python uses, so on Windows install the <code>tzdata</code> package first (Day 15), or <code>ZoneInfo</code> raises <code>ZoneInfoNotFoundError</code>.</p>
+<h3 id="logging">logging</h3>
+<p><code>print</code> is for people watching. A scheduled script has nobody watching, so it should write a log with a time on every line. The <code>logging</code> module does that:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+
+<span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">"pingreport.log"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span>
+                    <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%(asctime)s</span><span class="s2"> </span><span class="si">%(levelname)-7s</span><span class="s2"> </span><span class="si">%(message)s</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Started"</span><span class="p">)</span>
+<span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"LAB-SQL01 didn't answer"</span><span class="p">)</span>
+<span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Couldn't write the report: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"disk full"</span><span class="p">)</span>
+</code></pre></div>
+<p><code>level=logging.INFO</code> writes INFO, WARNING, ERROR and CRITICAL lines and skips DEBUG. Pass values as extra arguments (<code>"%s"</code>) rather than f-strings, so a message is only built when its line is really written.</p>
+<h3 id="running-from-task-scheduler">Running from Task Scheduler</h3>
+<p>Three things trip up scheduled Python scripts:</p>
+<ol>
+<li><strong>The program.</strong> Use the full path to the Python that has the script's packages: <code>C:\Lab\pingcheck\.venv\Scripts\python.exe</code> (Day 15), or <code>C:\Windows\py.exe</code> if there are none.</li>
+<li><strong>The working folder.</strong> Task Scheduler starts in <code>C:\Windows\System32</code> unless you fill in <strong>Start in</strong>. A script that opens <code>servers.txt</code> by name looks there. Set <strong>Start in</strong> and, better, build paths from <code>Path(__file__).parent</code>, as these lessons do.</li>
+<li><strong>The account.</strong> "Run whether user is logged on or not" runs without your mapped drives and with that account's permissions. Use full UNC paths (<code>\\LAB-FS01\Share</code>), and test with the same account.</li>
+</ol>
+<p>Use <code>pythonw.exe</code> instead of <code>python.exe</code> if a window flashing up on the desktop matters; output then only goes to your log.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>datetime.now()</code> is <code>Get-Date</code>, <code>timedelta(days=7)</code> is <code>New-TimeSpan -Days 7</code> (or <code>(Get-Date).AddDays(-7)</code>), <code>strftime("%Y-%m-%d")</code> is <code>Get-Date -Format yyyy-MM-dd</code>, and <code>datetime.now(timezone.utc)</code> is <code>(Get-Date).ToUniversalTime()</code>. Note the codes differ: PowerShell's <code>MM</code> is month and <code>mm</code> is minutes; Python's are <code>%m</code> and <code>%M</code>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To run a script on a schedule you can use Task Scheduler (built in, and what Windows admins expect to find), a loop with <code>time.sleep()</code> inside the script (simple, but if it crashes nothing restarts it), or a service manager such as NSSM for something that must run all the time. For a report once a day, Task Scheduler is the right answer.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Run a scheduled task with the least privilege it needs: a dedicated account, not your own or a domain admin. Keep the script, its virtual environment and its log in a folder that ordinary users can't change, or anyone who can edit the script can run code as that account.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span><span class="p">,</span> <span class="n">timezone</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">start</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span>
+<span class="go">'2026-12-29T01:30:00+00:00'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span><span class="o">.</span><span class="n">days</span>
+<span class="go">17</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="s2">"2026-12-28 09:14:02"</span><span class="p">,</span> <span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S"</span><span class="p">)</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%I:%M %p"</span><span class="p">)</span>
+<span class="go">'09:14 AM'</span>
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>Day 13's ping check, as a scheduled report: a dated CSV with local and UTC times, a log of every run, and paths that work from Task Scheduler. Save it beside <code>pingcheck.py</code>, because it reuses that script's functions:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># pingreport.py - ping each server and append timestamped results to a daily CSV, with a log.</span>
+<span class="c1">#   Task Scheduler: Program  C:\Lab\pingcheck\.venv\Scripts\python.exe  (or C:\Windows\py.exe)</span>
+<span class="c1">#                   Arguments  C:\Lab\pingcheck\pingreport.py      Start in  C:\Lab\pingcheck</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span><span class="p">,</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span><span class="p">,</span> <span class="n">timezone</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="c1"># Day 13's functions. Importing pingcheck doesn't run its main block.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pingcheck</span><span class="w"> </span><span class="kn">import</span> <span class="n">SAFE_NAME</span><span class="p">,</span> <span class="n">answers</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
+<span class="n">REPORTS</span> <span class="o">=</span> <span class="n">HERE</span> <span class="o">/</span> <span class="s2">"reports"</span>
+<span class="n">KEEP_DAYS</span> <span class="o">=</span> <span class="mi">14</span>
+
+<span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="n">HERE</span> <span class="o">/</span> <span class="s2">"pingreport.log"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span>
+                    <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%(asctime)s</span><span class="s2"> </span><span class="si">%(levelname)-7s</span><span class="s2"> </span><span class="si">%(message)s</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"pingreport"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_old_reports</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">keep_days</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Delete report files whose date in the name is older than keep_days."""</span>
+    <span class="n">cutoff</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span><span class="o">.</span><span class="n">astimezone</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">()</span> <span class="o">-</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">keep_days</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">folder</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"ping-*.csv"</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">day</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">stem</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"ping-"</span><span class="p">))</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">continue</span>                          <span class="c1"># not one of ours: leave it alone</span>
+        <span class="k">if</span> <span class="n">day</span> <span class="o">&lt;</span> <span class="n">cutoff</span><span class="p">:</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Removed old report </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Started"</span><span class="p">)</span>
+    <span class="n">servers</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="n">HERE</span> <span class="o">/</span> <span class="s2">"servers.txt"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+               <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">s</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">)]</span>
+    <span class="n">REPORTS</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">now_utc</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
+    <span class="n">now_local</span> <span class="o">=</span> <span class="n">now_utc</span><span class="o">.</span><span class="n">astimezone</span><span class="p">()</span>
+    <span class="n">report</span> <span class="o">=</span> <span class="n">REPORTS</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"ping-</span><span class="si">{</span><span class="n">now_local</span><span class="si">:</span><span class="s2">%Y-%m-%d</span><span class="si">}</span><span class="s2">.csv"</span>
+    <span class="n">new_file</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">report</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+
+    <span class="n">down</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">report</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">new_file</span><span class="p">:</span>
+            <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="s2">"local_time"</span><span class="p">,</span> <span class="s2">"utc_time"</span><span class="p">,</span> <span class="s2">"server"</span><span class="p">,</span> <span class="s2">"result"</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="n">servers</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">SAFE_NAME</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">server</span><span class="p">):</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="s2">"skipped"</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="s2">"answered"</span> <span class="k">if</span> <span class="n">answers</span><span class="p">(</span><span class="n">server</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"no answer"</span>
+            <span class="k">if</span> <span class="n">result</span> <span class="o">!=</span> <span class="s2">"answered"</span><span class="p">:</span>
+                <span class="n">down</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">server</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+            <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="n">now_local</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(</span><span class="n">timespec</span><span class="o">=</span><span class="s2">"seconds"</span><span class="p">),</span>
+                             <span class="n">now_utc</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(</span><span class="n">timespec</span><span class="o">=</span><span class="s2">"seconds"</span><span class="p">),</span> <span class="n">server</span><span class="p">,</span> <span class="n">result</span><span class="p">])</span>
+
+    <span class="n">remove_old_reports</span><span class="p">(</span><span class="n">REPORTS</span><span class="p">,</span> <span class="n">KEEP_DAYS</span><span class="p">)</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Finished: </span><span class="si">%d</span><span class="s2"> of </span><span class="si">%d</span><span class="s2"> answered, report </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">servers</span><span class="p">)</span> <span class="o">-</span> <span class="n">down</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">servers</span><span class="p">),</span> <span class="n">report</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">down</span> <span class="k">else</span> <span class="mi">0</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">"Failed"</span><span class="p">)</span>               <span class="c1"># writes the whole traceback to the log</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><code>f"{now_local:%Y-%m-%d}"</code> puts a date format straight into an f-string, and <code>date.fromisoformat</code> reads it back.</li>
+<li><code>logging.getLogger("pingreport")</code> gives the script its own named logger, so its lines are easy to tell apart if it's ever imported by something that logs too.</li>
+<li><code>logging.exception</code> inside <code>except</code> writes the error and its traceback, so a failure at 3 AM leaves a record.</li>
+<li>The report is appended to, so several runs a day go in one file, and files older than 14 days are removed by the date in their name.</li>
+</ul>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Put <code>pingreport.py</code> beside your Day 13 <code>pingcheck.py</code> and <code>servers.txt</code>, run it twice, and open the CSV and the log.</li>
+<li>Run it from another folder (<code>cd C:\</code> then <code>py C:\Lab\pingcheck\pingreport.py</code>). Does it still find its files? Why?</li>
+<li>Make a fake old report (<code>ping-2026-11-01.csv</code>) in <code>reports</code> and run the script. Check the log.</li>
+<li>Create a Task Scheduler task that runs it daily at 07:00, with the Program, Arguments and Start in from the comment at the top. Right-click the task and choose <strong>Run</strong>, then check the log and the task's <strong>Last Run Result</strong> (0x0 or 0x1).</li>
+<li>Add a column with how many days are left until the end of the year, using <code>date(year, 12, 31) - date.today()</code>.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What do you get when you subtract one <code>datetime</code> from another?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A <code>timedelta</code>, with <code>.days</code> and <code>.total_seconds()</code>.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>strftime</code> and <code>strptime</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>strftime</code> turns a datetime into text in a layout; <code>strptime</code> reads text in a known layout into a datetime.</p>
+</details>
+</li>
+<li>
+<p>Why store times in UTC?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A local time without a zone is ambiguous across servers in different zones and across daylight saving changes; UTC isn't.</p>
+</details>
+</li>
+<li>
+<p>A scheduled script can't find <code>servers.txt</code>, but it works when you run it yourself. What's the likely cause?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Task Scheduler started it in <code>C:\Windows\System32</code>. Set <strong>Start in</strong>, or build paths from <code>Path(__file__).parent</code>.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/python/day-18-pingreport.py" download="pingreport.py">Download this lesson&rsquo;s example script (pingreport.py)</a></p>
+<div class="lesson-done" data-progress="python/day-18" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-17.html"><small>&larr; Previous</small>Day 17: Python and Windows</a><a class="next" href="day-19.html"><small>Next &rarr;</small>Day 19: Readable, tested code</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

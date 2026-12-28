@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 14: Logs and regular expressions · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 14: Logs and regular expressions">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Python course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="python/day-01"><span class="day">1</span>Why Python, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="python/day-02"><span class="day">2</span>Values, variables and printing</a></li><li><a href="day-03.html" data-progress="python/day-03"><span class="day">3</span>Working with text</a></li><li><a href="day-04.html" data-progress="python/day-04"><span class="day">4</span>Lists and loops</a></li><li><a href="day-05.html" data-progress="python/day-05"><span class="day">5</span>Decisions</a></li><li><a href="day-06.html" data-progress="python/day-06"><span class="day">6</span>Dictionaries and sets</a></li><li><a href="day-07.html" data-progress="python/day-07"><span class="day">7</span>Functions</a></li><li><a href="day-08.html" data-progress="python/day-08"><span class="day">8</span>Reading and writing files</a></li><li><a href="day-09.html" data-progress="python/day-09"><span class="day">9</span>Folders and file housekeeping</a></li><li><a href="day-10.html" data-progress="python/day-10"><span class="day">10</span>Errors and exceptions</a></li><li><a href="day-11.html" data-progress="python/day-11"><span class="day">11</span>CSV and JSON</a></li><li><a href="day-12.html" data-progress="python/day-12"><span class="day">12</span>Scripts with arguments</a></li><li><a href="day-13.html" data-progress="python/day-13"><span class="day">13</span>Running other programs</a></li><li><a href="day-14.html" data-progress="python/day-14" class="current" aria-current="page"><span class="day">14</span>Logs and regular expressions</a></li><li><a href="day-15.html" data-progress="python/day-15"><span class="day">15</span>Packages, pip and virtual environments</a></li><li><a href="day-16.html" data-progress="python/day-16"><span class="day">16</span>Talking to web services</a></li><li><a href="day-17.html" data-progress="python/day-17"><span class="day">17</span>Python and Windows</a></li><li><a href="day-18.html" data-progress="python/day-18"><span class="day">18</span>Dates, times and scheduling</a></li><li><a href="day-19.html" data-progress="python/day-19"><span class="day">19</span>Readable, tested code</a></li><li><a href="day-20.html" data-progress="python/day-20"><span class="day">20</span>Capstone: certificate expiry report</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Python</a> &rsaquo; Day 14</div>
+<h1 id="day-14-logs-and-regular-expressions">Day 14: Logs and regular expressions</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> find and pull apart text with the <code>re</code> module: patterns for dates, IP addresses and status codes, named groups, and parsing IIS log lines into counts.</p>
+<p><strong>Time:</strong> about 25 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="what-a-regular-expression-is">What a regular expression is</h3>
+<p>A <strong>regular expression</strong> (regex) is a pattern that describes text. <code>\d{3}</code> means "three digits"; <code>\d+\.\d+\.\d+\.\d+</code> means "four groups of digits with dots between". The <code>re</code> module searches text for a pattern and tells you what matched.</p>
+<h3 id="the-pieces-youll-use-most">The pieces you'll use most</h3>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\d</code></td>
+<td>one digit</td>
+</tr>
+<tr>
+<td><code>\w</code></td>
+<td>one letter, digit or underscore</td>
+</tr>
+<tr>
+<td><code>\s</code></td>
+<td>one space or tab</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>any one character</td>
+</tr>
+<tr>
+<td><code>[A-Z]</code></td>
+<td>one character from the set</td>
+</tr>
+<tr>
+<td><code>+</code>, <code>*</code>, <code>?</code></td>
+<td>one or more, zero or more, zero or one of the thing before</td>
+</tr>
+<tr>
+<td><code>{4}</code>, <code>{1,3}</code></td>
+<td>exactly 4, or 1 to 3, of the thing before</td>
+</tr>
+<tr>
+<td><code>^</code>, <code>$</code></td>
+<td>the start and end of the text</td>
+</tr>
+<tr>
+<td><code>\.</code></td>
+<td>a real dot (a <code>\</code> takes away a character's special meaning)</td>
+</tr>
+<tr>
+<td><code>( )</code></td>
+<td>a group: capture this part</td>
+</tr>
+</tbody>
+</table>
+<p>Always write patterns as <strong>raw strings</strong>, <code>r"\d+"</code>, so Python doesn't treat the backslashes itself.</p>
+<h3 id="search-match-fullmatch-findall">search, match, fullmatch, findall</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">line</span> <span class="o">=</span> <span class="s2">"2026-12-28 09:14:02 10.10.20.21 GET /orders 500"</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d</span><span class="si">{4}</span><span class="s2">-\d</span><span class="si">{2}</span><span class="s2">-\d</span><span class="si">{2}</span><span class="s2">"</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>   <span class="c1"># first match anywhere</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">())</span>                             <span class="c1"># 2026-12-28</span>
+
+<span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d</span><span class="si">{4}</span><span class="s2">"</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>                     <span class="c1"># only at the start of the text</span>
+<span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d</span><span class="si">{3}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"500"</span><span class="p">)</span>                <span class="c1"># the whole text must match</span>
+<span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+\.\d+\.\d+\.\d+"</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>      <span class="c1"># every match, as a list: ['10.10.20.21']</span>
+</code></pre></div>
+<p>A search that finds nothing returns <code>None</code>, so check before you call <code>.group()</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">" (\d</span><span class="si">{3}</span><span class="s2">)$"</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">m</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>       <span class="c1"># 500: group 1 is the part in brackets</span>
+</code></pre></div>
+<h3 id="named-groups">Named groups</h3>
+<p>Numbered groups get confusing fast. Name them with <code>(?P&lt;name&gt;...)</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^(?P&lt;date&gt;\S+) (?P&lt;time&gt;\S+) (?P&lt;ip&gt;\S+) (?P&lt;method&gt;[A-Z]+) (?P&lt;page&gt;\S+) (?P&lt;status&gt;\d</span><span class="si">{3}</span><span class="s2">)$"</span><span class="p">)</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">pattern</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"page"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"status"</span><span class="p">])</span>      <span class="c1"># /orders 500</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">groupdict</span><span class="p">())</span>               <span class="c1"># every named group as a dictionary</span>
+</code></pre></div>
+<p><code>re.compile</code> builds the pattern once, which is faster when you use it on every line of a large file, and gives it a name. <code>\S+</code> means "one or more characters that aren't spaces", which is how you take one space-separated field.</p>
+<h3 id="iis-logs">IIS logs</h3>
+<p>IIS writes W3C log files, one line per request, with spaces between fields. Lines starting with <code>#</code> describe the file; the <code>#Fields:</code> line names the columns:</p>
+<div class="language-text highlight"><pre><span></span><code>#Software: Microsoft Internet Information Services 10.0
+#Fields: date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs(User-Agent) cs(Referer) sc-status sc-substatus sc-win32-status time-taken
+2026-12-28 09:14:02 10.10.20.21 GET /orders - 443 - 198.51.100.7 Mozilla/5.0 - 500 0 0 412
+</code></pre></div>
+<p>A missing value is written as <code>-</code>, and spaces inside a value (like a browser's name) become <code>+</code>, so splitting on spaces is safe. Sites can be set to log different fields, so a robust script reads the <code>#Fields:</code> line instead of assuming column positions.</p>
+<h3 id="when-not-to-use-a-regex">When not to use a regex</h3>
+<p><code>line.split()</code> and <code>str.startswith()</code> are clearer and faster when the text is already split into fields. Use a regex when you need to recognize the shape of something: a date, an address, an error code inside a sentence.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>re.search</code> is <code>-match</code>, the match object is <code>$Matches</code>, <code>re.findall</code> is <code>Select-String -AllMatches</code>, and <code>re.sub</code> is <code>-replace</code>. PowerShell's <code>-match</code> ignores case by default; Python's patterns don't, unless you pass <code>re.IGNORECASE</code>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>For IIS logs you can split each line on spaces and use the <code>#Fields:</code> header (simple and fast, as in the example), match each line with one regex (good when the format is fixed and you want to check every field's shape), or use Microsoft's Log Parser or PowerShell's <code>Import-Csv -Delimiter ' '</code> with the header. Pick the simplest that copes with the logs you really have.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Logs contain client addresses, user names and sometimes values from the query string, which can include tokens someone pasted into a link. Keep report files somewhere with the same permissions as the logs, and don't paste raw log lines into a ticket or a chat without reading them first.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\b\d{1,3}(?:\.\d{1,3})</span><span class="si">{3}</span><span class="s2">\b"</span><span class="p">,</span> <span class="s2">"from 10.10.20.21 to 192.0.2.10, port 443"</span><span class="p">)</span>
+<span class="go">['10.10.20.21', '192.0.2.10']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?P&lt;code&gt;[45]\d\d)"</span><span class="p">,</span> <span class="s2">"GET /orders returned 503 after 2 s"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]</span>
+<span class="go">'503'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">,</span> <span class="s2">"LAB-WEB01"</span><span class="p">)</span>
+<span class="go">'LAB-WEB##'</span>
+</code></pre></div>
+<p><code>(?:...)</code> groups without capturing, so <code>findall</code> returns the whole address.</p>
+<h2 id="example">Example</h2>
+<p>Count server errors (status 500 and up) per page and per hour from an IIS log, reading the column names from the <code>#Fields:</code> line:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># iiserrors.py - count IIS server errors per page and per hour.</span>
+<span class="c1">#   py iiserrors.py u_ex261228.log</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">HOUR</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^(\d</span><span class="si">{2}</span><span class="s2">):"</span><span class="p">)</span>      <span class="c1"># the hour at the start of a time like 09:14:02</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Yield one dictionary per request line, using the #Fields: header for the column names."""</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#Fields:"</span><span class="p">):</span>
+            <span class="n">fields</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">1</span><span class="p">:]</span>
+        <span class="k">elif</span> <span class="n">line</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">fields</span><span class="p">:</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">fields</span><span class="p">):</span>
+                <span class="k">yield</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">values</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="s2">"usage: py iiserrors.py &lt;log file&gt;"</span><span class="p">)</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">requests</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">parse</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+
+    <span class="n">errors</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">requests</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sc-status"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"sc-status"</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mi">500</span><span class="p">]</span>
+    <span class="n">by_page</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"cs-uri-stem"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">errors</span><span class="p">)</span>
+    <span class="n">by_hour</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">HOUR</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">errors</span> <span class="k">if</span> <span class="n">HOUR</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]))</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">requests</span><span class="p">)</span><span class="si">}</span><span class="s2"> requests, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span><span class="si">}</span><span class="s2"> server errors"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Errors per page:"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">page</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">by_page</span><span class="o">.</span><span class="n">most_common</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">page</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Errors per hour:"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">hour</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">by_hour</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">hour</span><span class="si">}</span><span class="s2">:00  </span><span class="si">{</span><span class="n">by_hour</span><span class="p">[</span><span class="n">hour</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="s1">'#'</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">by_hour</span><span class="p">[</span><span class="n">hour</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
+<ul>
+<li><code>Counter</code> (from <code>collections</code>) counts things: give it a list and it returns <code>{item: count}</code>, with <code>most_common()</code> to sort by count.</li>
+<li><code>yield</code> makes <code>parse</code> a <strong>generator</strong>: it hands back one request at a time instead of building a whole list, so it copes with large files.</li>
+<li><code>errors="replace"</code> stops a stray byte in a log from crashing the script.</li>
+</ul>
+<p>Save this sample as <code>u_ex261228.log</code> to try it:</p>
+<div class="language-text highlight"><pre><span></span><code>#Software: Microsoft Internet Information Services 10.0
+#Fields: date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs(User-Agent) cs(Referer) sc-status sc-substatus sc-win32-status time-taken
+2026-12-28 08:58:11 10.10.20.21 GET / - 443 - 198.51.100.7 Mozilla/5.0 - 200 0 0 31
+2026-12-28 09:02:40 10.10.20.21 GET /orders - 443 - 198.51.100.7 Mozilla/5.0 - 500 0 0 412
+2026-12-28 09:14:02 10.10.20.21 POST /orders/new - 443 - 198.51.100.9 Mozilla/5.0 - 500 0 0 380
+2026-12-28 09:15:30 10.10.20.21 GET /reports - 443 - 198.51.100.9 Mozilla/5.0 - 200 0 0 95
+2026-12-28 09:31:12 10.10.20.21 GET /orders - 443 - 198.51.100.12 Mozilla/5.0 - 503 0 0 15
+2026-12-28 10:05:44 10.10.20.21 GET /favicon.ico - 443 - 198.51.100.12 Mozilla/5.0 - 404 0 2 4
+2026-12-28 10:22:09 10.10.20.21 GET /orders - 443 - 198.51.100.7 Mozilla/5.0 - 500 0 0 401
+2026-12-28 10:40:17 10.10.20.21 GET /reports/daily - 443 - 198.51.100.9 Mozilla/5.0 - 500 19 13 22
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Save the sample log and run the example against it. Which page has the most errors, and which hour?</li>
+<li>Add a count of 404s per page, printed after the server errors.</li>
+<li>Write a regex that checks a whole value is an IPv4 address with <code>fullmatch</code>, and use it to skip lines whose <code>c-ip</code> isn't one. Try it on <code>10.10.20.21</code>, <code>999.1.1.1</code> and <code>LAB-WEB01</code>. Does your pattern accept <code>999.1.1.1</code>? What would it take to refuse it?</li>
+<li>Add the average <code>time-taken</code> for each page that had errors.</li>
+<li>If you have a lab IIS server, run the script against a real log from <code>C:\inetpub\logs\LogFiles\W3SVC1</code>. Did the <code>#Fields:</code> line match the sample's?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why write patterns as raw strings, <code>r"..."</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>So Python leaves the backslashes alone and passes them to the regex engine as written.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>re.search</code> and <code>re.match</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>search</code> finds the pattern anywhere in the text; <code>match</code> only at the start.</p>
+</details>
+</li>
+<li>
+<p>What does <code>(?P&lt;status&gt;\d{3})</code> do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Captures three digits in a group named <code>status</code>, read with <code>m["status"]</code>.</p>
+</details>
+</li>
+<li>
+<p>Why read the <code>#Fields:</code> line instead of fixed column positions?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Sites can be set to log different fields, so the positions can differ from one server to another; the header says which column is which.</p>
+</details>
+</li>
+</ol><p class="download">Download this lesson&rsquo;s example files: <a href="../scripts/python/day-14-iiserrors.py" download="iiserrors.py">iiserrors.py</a>, <a href="../scripts/python/day-14-u_ex261228.log" download="u_ex261228.log">u_ex261228.log</a></p>
+<div class="lesson-done" data-progress="python/day-14" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-13.html"><small>&larr; Previous</small>Day 13: Running other programs</a><a class="next" href="day-15.html"><small>Next &rarr;</small>Day 15: Packages, pip and virtual environments</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

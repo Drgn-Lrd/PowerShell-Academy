@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 15: Packages, pip and virtual environments · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 15: Packages, pip and virtual environments">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Python course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="python/day-01"><span class="day">1</span>Why Python, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="python/day-02"><span class="day">2</span>Values, variables and printing</a></li><li><a href="day-03.html" data-progress="python/day-03"><span class="day">3</span>Working with text</a></li><li><a href="day-04.html" data-progress="python/day-04"><span class="day">4</span>Lists and loops</a></li><li><a href="day-05.html" data-progress="python/day-05"><span class="day">5</span>Decisions</a></li><li><a href="day-06.html" data-progress="python/day-06"><span class="day">6</span>Dictionaries and sets</a></li><li><a href="day-07.html" data-progress="python/day-07"><span class="day">7</span>Functions</a></li><li><a href="day-08.html" data-progress="python/day-08"><span class="day">8</span>Reading and writing files</a></li><li><a href="day-09.html" data-progress="python/day-09"><span class="day">9</span>Folders and file housekeeping</a></li><li><a href="day-10.html" data-progress="python/day-10"><span class="day">10</span>Errors and exceptions</a></li><li><a href="day-11.html" data-progress="python/day-11"><span class="day">11</span>CSV and JSON</a></li><li><a href="day-12.html" data-progress="python/day-12"><span class="day">12</span>Scripts with arguments</a></li><li><a href="day-13.html" data-progress="python/day-13"><span class="day">13</span>Running other programs</a></li><li><a href="day-14.html" data-progress="python/day-14"><span class="day">14</span>Logs and regular expressions</a></li><li><a href="day-15.html" data-progress="python/day-15" class="current" aria-current="page"><span class="day">15</span>Packages, pip and virtual environments</a></li><li><a href="day-16.html" data-progress="python/day-16"><span class="day">16</span>Talking to web services</a></li><li><a href="day-17.html" data-progress="python/day-17"><span class="day">17</span>Python and Windows</a></li><li><a href="day-18.html" data-progress="python/day-18"><span class="day">18</span>Dates, times and scheduling</a></li><li><a href="day-19.html" data-progress="python/day-19"><span class="day">19</span>Readable, tested code</a></li><li><a href="day-20.html" data-progress="python/day-20"><span class="day">20</span>Capstone: certificate expiry report</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Python</a> &rsaquo; Day 15</div>
+<h1 id="day-15-packages-pip-and-virtual-environments">Day 15: Packages, pip and virtual environments</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> know what the standard library already does, install packages with <code>pip</code> into a virtual environment, record them in <code>requirements.txt</code>, and check a package before you trust it.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="batteries-included">Batteries included</h3>
+<p>Everything you've used so far (<code>csv</code>, <code>json</code>, <code>re</code>, <code>pathlib</code>, <code>subprocess</code>, <code>argparse</code>) comes with Python: the <strong>standard library</strong>. Before you install anything, check whether it's already there; the documentation's <a href="https://docs.python.org/3/library/">library index</a> lists every module.</p>
+<h3 id="packages-and-pypi">Packages and PyPI</h3>
+<p>A <strong>package</strong> is code someone else wrote and shared. The <strong>Python Package Index</strong>, PyPI, at <a href="https://pypi.org">pypi.org</a>, holds hundreds of thousands of them. <code>pip</code>, which comes with Python, downloads and installs them:</p>
+<div class="language-text highlight"><pre><span></span><code>py -m pip install requests
+py -m pip list
+py -m pip show requests
+py -m pip uninstall requests
+</code></pre></div>
+<p>Run pip as <code>py -m pip</code> rather than plain <code>pip</code>, so you're sure which Python it installs into.</p>
+<h3 id="virtual-environments">Virtual environments</h3>
+<p>Installing everything into the one Python on a machine causes trouble: two scripts need different versions of the same package, or an upgrade for one breaks another. A <strong>virtual environment</strong> is a folder with its own copy of Python's package area, made for one project:</p>
+<div class="language-text highlight"><pre><span></span><code>cd C:\Lab\pingcheck
+py -m venv .venv
+.venv\Scripts\Activate.ps1          (PowerShell; in Command Prompt: .venv\Scripts\activate.bat)
+python -m pip install requests
+deactivate
+</code></pre></div>
+<ul>
+<li>While it's <strong>activated</strong>, the prompt starts with <code>(.venv)</code>, and <code>python</code> and <code>pip</code> mean the ones in <code>.venv</code>.</li>
+<li>You don't have to activate it to use it: <code>.venv\Scripts\python.exe script.py</code> runs the script with that environment's packages. That's the form to use in Task Scheduler.</li>
+<li>If PowerShell refuses <code>Activate.ps1</code> because of its execution policy, use the full path to <code>python.exe</code> instead of changing the policy.</li>
+<li>A virtual environment can't be copied to another machine or folder. Rebuild it from <code>requirements.txt</code>.</li>
+</ul>
+<h3 id="requirementstxt">requirements.txt</h3>
+<div class="language-text highlight"><pre><span></span><code>python -m pip freeze &gt; requirements.txt
+</code></pre></div>
+<p><code>freeze</code> writes every installed package with its exact version:</p>
+<div class="language-text highlight"><pre><span></span><code>certifi==2026.11.4
+charset-normalizer==3.4.4
+idna==3.11
+requests==2.34.2
+urllib3==2.6.3
+</code></pre></div>
+<p>On another machine, <code>python -m pip install -r requirements.txt</code> installs exactly those versions. Keep <code>requirements.txt</code> beside the script and in source control; leave <code>.venv</code> out.</p>
+<h3 id="approved-sources-and-offline-machines">Approved sources and offline machines</h3>
+<p>Servers on a closed network often can't reach pypi.org, and many organizations only allow packages from an approved list or an internal mirror. pip can use one:</p>
+<div class="language-text highlight"><pre><span></span><code>python -m pip install --index-url https://pypi.mirror.lab.local/simple requests
+</code></pre></div>
+<p>For a machine with no network at all, download the files on a connected machine, carry them over, and install from the folder:</p>
+<div class="language-text highlight"><pre><span></span><code>python -m pip download -r requirements.txt -d wheels
+python -m pip install --no-index --find-links wheels -r requirements.txt
+</code></pre></div>
+<p>The connected machine should run the same Python version and Windows, because some packages ship different files for each.</p>
+<h3 id="checking-a-package-before-you-install-it">Checking a package before you install it</h3>
+<p>A package's code runs with your permissions, and installing it can run code too. Before installing something new:</p>
+<ul>
+<li><strong>Spelling:</strong> attackers publish look-alike names (<code>reqeusts</code>, <code>python-requests</code>) hoping for a typo.</li>
+<li><strong>The project page on PyPI:</strong> who maintains it, when it was last released, and where its source code is.</li>
+<li><strong>Popularity and age:</strong> a package used by many projects for years is a safer bet than one published last week.</li>
+<li><strong>Dependencies:</strong> <code>pip show</code> lists what else it pulls in. Each one is another package to trust.</li>
+<li><strong>Your organization's list:</strong> if there's an approved list, use it, and ask before adding to it.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p>PyPI is the PowerShell Gallery, <code>pip install</code> is <code>Install-Module</code> (or <code>Install-PSResource</code>), and <code>pip freeze</code> is like listing <code>Get-InstalledModule</code>. PowerShell has no virtual environments; modules are installed per user or for everyone. <code>-m venv</code> is closer to keeping a script's modules in a folder beside it.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p><code>venv</code> and <code>pip</code> come with Python and are enough for scripts. <code>pipx</code> installs command-line tools (like <code>ruff</code> on Day 19) each in their own environment. <code>uv</code> is a much faster replacement for <code>pip</code> and <code>venv</code> together, worth a look once these make sense. Whichever you use, the idea is the same: one environment per project, with its versions written down.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Never run <code>pip install</code> as an administrator into the system's Python on a server, and never install a package because a web page, a chat message or an email told you to. Install into a virtual environment, from your approved source, after the checks above. When a package is no longer needed, remove it.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-text highlight"><pre><span></span><code>cd C:\Lab
+mkdir venvtry
+cd venvtry
+py -m venv .venv
+.venv\Scripts\python.exe -c "import sys; print(sys.prefix)"
+.venv\Scripts\python.exe -m pip list
+</code></pre></div>
+<p><code>sys.prefix</code> shows the environment's own folder, and <code>pip list</code> shows only <code>pip</code> itself: a clean start.</p>
+<h2 id="example">Example</h2>
+<p>A script that lists the packages in the environment that runs it and compares them with <code>requirements.txt</code>, so you can see what's installed but not recorded, and what's recorded but missing or at another version:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># whatsinstalled.py - compare the installed packages with requirements.txt.</span>
+<span class="c1">#   .venv\Scripts\python.exe whatsinstalled.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">metadata</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">normalize</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Package names ignore case, and treat -, _ and . the same."""</span>
+    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[-_.]+"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">installed</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Return {name: version} for every package in this environment."""</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">normalize</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"Name"</span><span class="p">]):</span> <span class="n">d</span><span class="o">.</span><span class="n">version</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">metadata</span><span class="o">.</span><span class="n">distributions</span><span class="p">()}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">required</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return {name: version} from a requirements file's name==version lines."""</span>
+    <span class="n">wanted</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"#"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="s2">"=="</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+            <span class="n">name</span><span class="p">,</span> <span class="n">version</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"=="</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">wanted</span><span class="p">[</span><span class="n">normalize</span><span class="p">(</span><span class="n">name</span><span class="p">)]</span> <span class="o">=</span> <span class="n">version</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">wanted</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Python </span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">prefix</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">have</span> <span class="o">=</span> <span class="n">installed</span><span class="p">()</span>
+    <span class="n">req_file</span> <span class="o">=</span> <span class="n">HERE</span> <span class="o">/</span> <span class="s2">"requirements.txt"</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">req_file</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">have</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">==</span><span class="si">{</span><span class="n">have</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"No requirements.txt beside this script, so that's everything installed."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">0</span>
+
+    <span class="n">want</span> <span class="o">=</span> <span class="n">required</span><span class="p">(</span><span class="n">req_file</span><span class="p">)</span>
+    <span class="n">problems</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">want</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">have</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  MISSING      </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">==</span><span class="si">{</span><span class="n">want</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">problems</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">elif</span> <span class="n">have</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">!=</span> <span class="n">want</span><span class="p">[</span><span class="n">name</span><span class="p">]:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  DIFFERENT    </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: installed </span><span class="si">{</span><span class="n">have</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">}</span><span class="s2">, requirements.txt says </span><span class="si">{</span><span class="n">want</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">problems</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">have</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">want</span><span class="p">)</span> <span class="o">-</span> <span class="p">{</span><span class="s2">"pip"</span><span class="p">,</span> <span class="s2">"setuptools"</span><span class="p">}):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  NOT RECORDED </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">==</span><span class="si">{</span><span class="n">have</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Matches requirements.txt"</span> <span class="k">if</span> <span class="n">problems</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">problems</span><span class="si">}</span><span class="s2"> difference(s)"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">problems</span> <span class="k">else</span> <span class="mi">0</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<p><code>importlib.metadata</code> reads what pip installed, without running pip.</p>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Make a virtual environment in a new folder and run the example with its <code>python.exe</code>. What does it list?</li>
+<li>Install one package your organization approves (if you're not sure, <code>requests</code>, which Day 16 uses, is very widely used) and run the example again. How many packages did that one install bring in?</li>
+<li>Run <code>python -m pip freeze &gt; requirements.txt</code>, then the example. Then edit one version number in <code>requirements.txt</code> and run it again.</li>
+<li>Run the example with the system's <code>py</code> instead. How does the list differ from the environment's?</li>
+<li>On a connected machine, <code>pip download</code> your <code>requirements.txt</code> into a <code>wheels</code> folder, then make a fresh environment and install from that folder with <code>--no-index</code>. This is how you'd get the script onto a closed network.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What problem does a virtual environment solve?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It gives each project its own packages and versions, so installing or upgrading for one project can't break another.</p>
+</details>
+</li>
+<li>
+<p>How do you run a script with a virtual environment's packages without activating it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Run it with that environment's Python: <code>.venv\Scripts\python.exe script.py</code>.</p>
+</details>
+</li>
+<li>
+<p>What does <code>pip freeze &gt; requirements.txt</code> record, and how do you use it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Every installed package with its exact version; <code>pip install -r requirements.txt</code> installs the same versions elsewhere.</p>
+</details>
+</li>
+<li>
+<p>Name two checks before installing a new package.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any two of: the exact spelling, the PyPI page and its maintainers and source, how widely used and how old it is, what it depends on, and whether your organization approves it.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/python/day-15-whatsinstalled.py" download="whatsinstalled.py">Download this lesson&rsquo;s example script (whatsinstalled.py)</a></p>
+<div class="lesson-done" data-progress="python/day-15" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-14.html"><small>&larr; Previous</small>Day 14: Logs and regular expressions</a><a class="next" href="day-16.html"><small>Next &rarr;</small>Day 16: Talking to web services</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

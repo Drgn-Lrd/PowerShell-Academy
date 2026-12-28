@@ -73,10 +73,10 @@ COURSES = [
     dict(slug='cmd', review=True, reviewed=[], title='Command Prompt: the Windows command line', short='CMD', status='live', lang='cmd',
          meta='Self-paced · 10 lessons', plan='cmd.md',
          desc='Find your way around any Windows machine from cmd.exe: files, robocopy, findstr, network checks, services, permissions and batch files.'),
-    dict(slug='python', review=True, reviewed=[], title='Python for Windows admins', short='Python', status='wip', lang='python',
+    dict(slug='python', review=True, reviewed=[], title='Python for Windows admins', short='Python', status='live', lang='python',
          meta='Month of lunches · 20 lessons', plan='python.md',
          desc='Write Python scripts for files, logs, CSV and JSON, other programs and web APIs, and know when Python beats PowerShell.'),
-    dict(slug='rust', review=True, reviewed=[], title='Rust: fast, safe command-line tools', short='Rust', status='wip', lang='rust',
+    dict(slug='rust', review=True, reviewed=[], title='Rust: fast, safe command-line tools', short='Rust', status='live', lang='rust',
          meta='Month of lunches · 20 lessons', plan='rust.md',
          desc='Learn ownership, borrowing and error handling, and ship a fast, single-file command-line tool for your servers.'),
     dict(slug='extras', review=True, reviewed=[], title='After the course: optional extras', short='Extras', status='live', unit='Session', workspace=True,
@@ -632,10 +632,15 @@ def build_live(course):
                 + ('<p>The steps beside the practice scan console, with a box for your ticket notes.</p></div>' if course.get('console') else
                    '<p>The steps, a box to type each command, the practice console and an explanation of what each command does, side by side.</p></div>'), 1)
             build_lab_page(course, num, title, lab_md, titles)
-        script = next((s for s in script_files if s.startswith('day-%02d' % num)), None)
-        if script:
-            body_html += (f'<p class="download"><a href="../scripts/{course["slug"]}/{script}" download>'
-                          f'Download this lesson&rsquo;s example script ({esc(script)})</a></p>')
+        day_scripts = [s for s in script_files if s.startswith('day-%02d-' % num)]
+        if len(day_scripts) == 1:
+            plain = day_scripts[0][7:]    # saved without the day-NN- prefix, under the name the lesson uses
+            body_html += (f'<p class="download"><a href="../scripts/{course["slug"]}/{day_scripts[0]}" download="{esc(plain)}">'
+                          f'Download this lesson&rsquo;s example script ({esc(plain)})</a></p>')
+        elif day_scripts:
+            body_html += ('<p class="download">Download this lesson&rsquo;s example files: '
+                          + ', '.join(f'<a href="../scripts/{course["slug"]}/{s}" download="{esc(s[7:])}">{esc(s[7:])}</a>' for s in day_scripts)
+                          + '</p>')
         prev_link = next_link = ''
         if i > 0:
             ph, pt, pn = titles[i - 1]

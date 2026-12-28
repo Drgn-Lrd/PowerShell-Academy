@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 11: CSV and JSON · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 11: CSV and JSON">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Python course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="python/day-01"><span class="day">1</span>Why Python, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="python/day-02"><span class="day">2</span>Values, variables and printing</a></li><li><a href="day-03.html" data-progress="python/day-03"><span class="day">3</span>Working with text</a></li><li><a href="day-04.html" data-progress="python/day-04"><span class="day">4</span>Lists and loops</a></li><li><a href="day-05.html" data-progress="python/day-05"><span class="day">5</span>Decisions</a></li><li><a href="day-06.html" data-progress="python/day-06"><span class="day">6</span>Dictionaries and sets</a></li><li><a href="day-07.html" data-progress="python/day-07"><span class="day">7</span>Functions</a></li><li><a href="day-08.html" data-progress="python/day-08"><span class="day">8</span>Reading and writing files</a></li><li><a href="day-09.html" data-progress="python/day-09"><span class="day">9</span>Folders and file housekeeping</a></li><li><a href="day-10.html" data-progress="python/day-10"><span class="day">10</span>Errors and exceptions</a></li><li><a href="day-11.html" data-progress="python/day-11" class="current" aria-current="page"><span class="day">11</span>CSV and JSON</a></li><li><a href="day-12.html" data-progress="python/day-12"><span class="day">12</span>Scripts with arguments</a></li><li><a href="day-13.html" data-progress="python/day-13"><span class="day">13</span>Running other programs</a></li><li><a href="day-14.html" data-progress="python/day-14"><span class="day">14</span>Logs and regular expressions</a></li><li><a href="day-15.html" data-progress="python/day-15"><span class="day">15</span>Packages, pip and virtual environments</a></li><li><a href="day-16.html" data-progress="python/day-16"><span class="day">16</span>Talking to web services</a></li><li><a href="day-17.html" data-progress="python/day-17"><span class="day">17</span>Python and Windows</a></li><li><a href="day-18.html" data-progress="python/day-18"><span class="day">18</span>Dates, times and scheduling</a></li><li><a href="day-19.html" data-progress="python/day-19"><span class="day">19</span>Readable, tested code</a></li><li><a href="day-20.html" data-progress="python/day-20"><span class="day">20</span>Capstone: certificate expiry report</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Python</a> &rsaquo; Day 11</div>
+<h1 id="day-11-csv-and-json">Day 11: CSV and JSON</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> read and write CSV files with the <code>csv</code> module, read and write JSON with the <code>json</code> module, and convert between the two.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="two-formats-youll-meet-everywhere">Two formats you'll meet everywhere</h3>
+<ul>
+<li><strong>CSV</strong> (comma-separated values) is a table in a text file: a header row of column names, then one row per item. Excel opens it, and most tools export it, including PowerShell's <code>Export-Csv</code>.</li>
+<li><strong>JSON</strong> (JavaScript Object Notation) holds nested data: lists inside objects inside lists. Web services return it (Day 16), and many config files use it.</li>
+</ul>
+<p>Python reads both with modules in its standard library, so there's nothing to install.</p>
+<h3 id="reading-csv-with-dictreader">Reading CSV with DictReader</h3>
+<p>Here's <code>servers.csv</code>:</p>
+<div class="language-text highlight"><pre><span></span><code>name,role,ip,os
+LAB-WEB01,web,10.10.20.21,Windows Server 2022
+LAB-WEB02,web,10.10.20.22,Windows Server 2022
+LAB-SQL01,sql,10.10.20.31,Windows Server 2022
+</code></pre></div>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"servers.csv"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"ip"</span><span class="p">])</span>
+</code></pre></div>
+<ul>
+<li><code>DictReader</code> uses the header row for names, so each <code>row</code> is a dictionary (Day 6): <code>{"name": "LAB-WEB01", "role": "web", ...}</code>.</li>
+<li>Open CSV files with <code>newline=""</code>. The <code>csv</code> module handles line endings itself, and without it you can get blank rows on Windows.</li>
+<li>Every value comes back as a <strong>string</strong>, even numbers. Convert with <code>int()</code> or <code>float()</code> when you need to do arithmetic.</li>
+<li>A file saved from Excel may start with a hidden byte-order mark, which turns the first column's name into <code>"\ufeffname"</code>. Open it with <code>encoding="utf-8-sig"</code> to strip it.</li>
+</ul>
+<h3 id="writing-csv-with-dictwriter">Writing CSV with DictWriter</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"LAB-WEB01"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"OK"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"LAB-SQL01"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"Critical"</span><span class="p">},</span>
+<span class="p">]</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"status.csv"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">])</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+</code></pre></div>
+<p><code>fieldnames</code> sets the columns and their order. A value with a comma or quote in it is quoted for you, which is the main reason to use the module rather than joining strings with commas.</p>
+<h3 id="json">JSON</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"server"</span><span class="p">:</span> <span class="s2">"LAB-WEB01"</span><span class="p">,</span> <span class="s2">"disks"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"drive"</span><span class="p">:</span> <span class="s2">"C:"</span><span class="p">,</span> <span class="s2">"free_gb"</span><span class="p">:</span> <span class="mf">41.0</span><span class="p">}],</span> <span class="s2">"patched"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>      <span class="c1"># a dictionary to JSON text</span>
+<span class="n">back</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>                <span class="c1"># JSON text to a dictionary</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">back</span><span class="p">[</span><span class="s2">"disks"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"free_gb"</span><span class="p">])</span>     <span class="c1"># 41.0</span>
+</code></pre></div>
+<p>To and from files, use <code>json.dump(data, f)</code> and <code>json.load(f)</code> (no <code>s</code>). JSON's types map straight onto Python's:</p>
+<table>
+<thead>
+<tr>
+<th>JSON</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>object <code>{}</code></td>
+<td><code>dict</code></td>
+</tr>
+<tr>
+<td>array <code>[]</code></td>
+<td><code>list</code></td>
+</tr>
+<tr>
+<td>string</td>
+<td><code>str</code></td>
+</tr>
+<tr>
+<td>number</td>
+<td><code>int</code> or <code>float</code></td>
+</tr>
+<tr>
+<td><code>true</code> / <code>false</code></td>
+<td><code>True</code> / <code>False</code></td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>indent=2</code> makes the output readable; leave it out for compact output. <code>sort_keys=True</code> sorts keys, which makes two files easy to compare.</p>
+<h3 id="converting-between-them">Converting between them</h3>
+<p>CSV is flat; JSON can nest. A list of <code>DictReader</code> rows is already a list of dictionaries, so <code>json.dump(list(reader), f)</code> writes it as JSON. Going the other way, each item must be flat (no lists inside) to become one CSV row.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>csv.DictReader</code> is <code>Import-Csv</code>, <code>DictWriter</code> is <code>Export-Csv -NoTypeInformation</code>, and <code>json.load</code> / <code>json.dumps(indent=2)</code> are <code>Get-Content | ConvertFrom-Json</code> and <code>ConvertTo-Json</code>. One difference: <code>ConvertTo-Json</code> stops at a depth of 2 by default and quietly flattens deeper data, while Python writes the whole structure.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>For a table you only read and write, the <code>csv</code> module is enough. For sorting, grouping and totals across thousands of rows, the <code>pandas</code> package (Day 15 covers installing packages) is much quicker to write, at the cost of a large dependency. For settings files, Python also reads TOML with the built-in <code>tomllib</code>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A CSV value that starts with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> can run as a formula when someone opens the file in Excel. If a report you write includes text from outside (log lines, user names, page titles), put a <code>'</code> in front of any value that starts with one of those characters.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"server"</span><span class="p">:</span> <span class="s2">"LAB-WEB01"</span><span class="p">,</span> <span class="s2">"ports"</span><span class="p">:</span> <span class="p">[</span><span class="mi">80</span><span class="p">,</span> <span class="mi">443</span><span class="p">],</span> <span class="s2">"patched"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"owner"</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">{</span>
+<span class="go">  "server": "LAB-WEB01",</span>
+<span class="go">  "ports": [</span>
+<span class="go">    80,</span>
+<span class="go">    443</span>
+<span class="go">  ],</span>
+<span class="go">  "patched": true,</span>
+<span class="go">  "owner": null</span>
+<span class="go">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="s1">'{"free_gb": 41.5}'</span><span class="p">)[</span><span class="s2">"free_gb"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="go">83.0</span>
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>Read <code>servers.csv</code> (from the Read section) from the script's own folder, add a full domain name column, and write the result as both CSV and JSON:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># inventory.py - add an fqdn column to servers.csv and save it as CSV and JSON.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>          <span class="c1"># the folder this script is in</span>
+<span class="n">DOMAIN</span> <span class="o">=</span> <span class="s2">"lab.local"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load_servers</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the rows of a CSV file as a list of dictionaries."""</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8-sig"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">servers</span> <span class="o">=</span> <span class="n">load_servers</span><span class="p">(</span><span class="n">HERE</span> <span class="o">/</span> <span class="s2">"servers.csv"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">servers</span><span class="p">:</span>
+        <span class="n">s</span><span class="p">[</span><span class="s2">"fqdn"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">DOMAIN</span><span class="si">}</span><span class="s2">"</span>
+
+    <span class="n">columns</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">servers</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>          <span class="c1"># the original columns, then fqdn</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">HERE</span> <span class="o">/</span> <span class="s2">"servers-out.csv"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">servers</span><span class="p">)</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">HERE</span> <span class="o">/</span> <span class="s2">"servers.json"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">servers</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">roles</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">s</span><span class="p">[</span><span class="s2">"role"</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">servers</span><span class="p">})</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">servers</span><span class="p">)</span><span class="si">}</span><span class="s2"> servers (</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">roles</span><span class="p">)</span><span class="si">}</span><span class="s2">): wrote servers-out.csv and servers.json"</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
+<p><code>Path(__file__).parent</code> finds files next to the script, so it works from any folder and from Task Scheduler (Day 18).</p>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Save <code>servers.csv</code> from the Read section next to <code>inventory.py</code>, run it, and open both output files.</li>
+<li>Add a <code>patched</code> column with <code>"yes"</code> for the web servers and <code>"no"</code> for the others.</li>
+<li>Write a second script that reads <code>servers.json</code> and prints only the servers whose role is <code>sql</code>.</li>
+<li>Add a row to <code>servers.csv</code> whose <code>os</code> value has a comma in it (<code>"Windows Server 2022, Core"</code>, in quotes). Run the script and open <code>servers-out.csv</code> in Notepad: how did <code>DictWriter</code> handle the comma?</li>
+<li>Open <code>servers.csv</code> in Excel, save it as <strong>CSV UTF-8</strong>, and run the script again. What would happen with <code>encoding="utf-8"</code> instead of <code>"utf-8-sig"</code>?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does <code>csv.DictReader</code> give you for each row?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A dictionary keyed by the header row's column names, with every value as a string.</p>
+</details>
+</li>
+<li>
+<p>Why open CSV files with <code>newline=""</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The <code>csv</code> module handles line endings itself; without it you can get blank rows between lines on Windows.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>json.dump</code> and <code>json.dumps</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>dump</code> writes JSON to a file; <code>dumps</code> returns it as a string. <code>load</code> and <code>loads</code> are the same pair for reading.</p>
+</details>
+</li>
+<li>
+<p>What does JSON's <code>null</code> become in Python?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>None</code>.</p>
+</details>
+</li>
+</ol><p class="download">Download this lesson&rsquo;s example files: <a href="../scripts/python/day-11-inventory.py" download="inventory.py">inventory.py</a>, <a href="../scripts/python/day-11-servers.csv" download="servers.csv">servers.csv</a></p>
+<div class="lesson-done" data-progress="python/day-11" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-10.html"><small>&larr; Previous</small>Day 10: Errors and exceptions</a><a class="next" href="day-12.html"><small>Next &rarr;</small>Day 12: Scripts with arguments</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

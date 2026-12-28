@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 18: Testing · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 18: Testing">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Rust course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="rust/day-01"><span class="day">1</span>Why Rust, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="rust/day-02"><span class="day">2</span>Cargo and your first program</a></li><li><a href="day-03.html" data-progress="rust/day-03"><span class="day">3</span>Variables and types</a></li><li><a href="day-04.html" data-progress="rust/day-04"><span class="day">4</span>Control flow</a></li><li><a href="day-05.html" data-progress="rust/day-05"><span class="day">5</span>Functions</a></li><li><a href="day-06.html" data-progress="rust/day-06"><span class="day">6</span>Ownership</a></li><li><a href="day-07.html" data-progress="rust/day-07"><span class="day">7</span>Borrowing</a></li><li><a href="day-08.html" data-progress="rust/day-08"><span class="day">8</span>Structs and methods</a></li><li><a href="day-09.html" data-progress="rust/day-09"><span class="day">9</span>Enums and match</a></li><li><a href="day-10.html" data-progress="rust/day-10"><span class="day">10</span>Error handling</a></li><li><a href="day-11.html" data-progress="rust/day-11"><span class="day">11</span>Collections</a></li><li><a href="day-12.html" data-progress="rust/day-12"><span class="day">12</span>Iterators and closures</a></li><li><a href="day-13.html" data-progress="rust/day-13"><span class="day">13</span>Files and paths</a></li><li><a href="day-14.html" data-progress="rust/day-14"><span class="day">14</span>Command-line arguments</a></li><li><a href="day-15.html" data-progress="rust/day-15"><span class="day">15</span>Crates and dependencies</a></li><li><a href="day-16.html" data-progress="rust/day-16"><span class="day">16</span>Modules and project structure</a></li><li><a href="day-17.html" data-progress="rust/day-17"><span class="day">17</span>Traits and generics</a></li><li><a href="day-18.html" data-progress="rust/day-18" class="current" aria-current="page"><span class="day">18</span>Testing</a></li><li><a href="day-19.html" data-progress="rust/day-19"><span class="day">19</span>Processes and the network</a></li><li><a href="day-20.html" data-progress="rust/day-20"><span class="day">20</span>Capstone: a log summary tool</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Rust</a> &rsaquo; Day 18</div>
+<h1 id="day-18-testing">Day 18: Testing</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> write unit tests with <code>#[test]</code>, run them with <code>cargo test</code>, use <code>assert!</code>, <code>assert_eq!</code> and <code>#[should_panic]</code>, test functions that return errors, and keep examples in documentation honest with doc tests.</p>
+<p><strong>Time:</strong> about 25 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="tests-live-next-to-the-code">Tests live next to the code</h3>
+<p>Rust's tests are built in. Put them in a module at the bottom of the file they test:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">percent_free</span><span class="p">(</span><span class="n">size_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">free_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">free_gb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cp">#[cfg(test)]</span>
+<span class="k">mod</span><span class="w"> </span><span class="nn">tests</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::</span><span class="o">*</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cp">#[test]</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">half_free</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">percent_free</span><span class="p">(</span><span class="mf">200.0</span><span class="p">,</span><span class="w"> </span><span class="mf">100.0</span><span class="p">),</span><span class="w"> </span><span class="mf">50.0</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cp">#[test]</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">zero_size_is_zero</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">percent_free</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>#[test]</code> marks a function as a test. It passes if it returns without panicking.</li>
+<li><code>#[cfg(test)]</code> compiles the module only for <code>cargo test</code>, so tests add nothing to the real program.</li>
+<li><code>use super::*;</code> brings in everything from the file above, private functions included: unit tests can test private code.</li>
+</ul>
+<h3 id="cargo-test">cargo test</h3>
+<div class="language-text highlight"><pre><span></span><code>&gt; cargo test
+running 2 tests
+test tests::half_free ... ok
+test tests::zero_size_is_zero ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+</code></pre></div>
+<p><code>cargo test half</code> runs only tests whose names contain <code>half</code>. Output from <code>println!</code> is hidden for passing tests; <code>cargo test -- --nocapture</code> shows it.</p>
+<h3 id="the-assertions">The assertions</h3>
+<div class="language-rust highlight"><pre><span></span><code><span class="fm">assert!</span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="nb">Ok</span><span class="p">);</span><span class="w">                          </span><span class="c1">// true or panic</span>
+<span class="fm">assert_eq!</span><span class="p">(</span><span class="n">status_for</span><span class="p">(</span><span class="mf">15.0</span><span class="p">),</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="n">Warning</span><span class="p">);</span><span class="w">          </span><span class="c1">// equal, or panic showing both</span>
+<span class="fm">assert_ne!</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">);</span><span class="w">                                       </span><span class="c1">// not equal</span>
+<span class="fm">assert!</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">8.3</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">8.5</span><span class="p">,</span><span class="w"> </span><span class="s">"percent was {p}"</span><span class="p">);</span><span class="w">         </span><span class="c1">// a message of your own</span>
+<span class="fm">assert!</span><span class="p">(</span><span class="fm">matches!</span><span class="p">(</span><span class="n">parse_line</span><span class="p">(</span><span class="s">"x"</span><span class="p">),</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">_</span><span class="p">)));</span><span class="w">             </span><span class="c1">// matches a pattern</span>
+</code></pre></div>
+<p>When <code>assert_eq!</code> fails it prints both values (the number in brackets is the test thread's id):</p>
+<div class="language-text highlight"><pre><span></span><code>thread 'tests::levels_at_the_edges' (4512) panicked at src/lib.rs:67:9:
+assertion `left == right` failed
+  left: Critical
+ right: Warning
+</code></pre></div>
+<p>Comparing floating-point numbers exactly is fragile (<code>0.1 + 0.2 != 0.3</code>); check they're close instead, as the <code>p &gt; 8.3 &amp;&amp; p &lt; 8.5</code> line does.</p>
+<h3 id="testing-errors">Testing errors</h3>
+<p>A function that returns a <code>Result</code> should have tests for its errors too:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="cp">#[test]</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">rejects_a_short_line</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parse_line</span><span class="p">(</span><span class="s">"LAB-WEB01 C:"</span><span class="p">).</span><span class="n">unwrap_err</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">assert!</span><span class="p">(</span><span class="n">err</span><span class="p">.</span><span class="n">contains</span><span class="p">(</span><span class="s">"4 fields"</span><span class="p">),</span><span class="w"> </span><span class="s">"unexpected error: {err}"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A test can also return a <code>Result</code>, and use <code>?</code>:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="cp">#[test]</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">reads_a_good_line</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(),</span><span class="w"> </span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parse_line</span><span class="p">(</span><span class="s">"LAB-WEB01 C: 120 41"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">disk</span><span class="p">.</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="s">"LAB-WEB01"</span><span class="p">);</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(())</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>For code that's <strong>meant</strong> to panic, add <code>#[should_panic(expected = "part of the message")]</code>.</p>
+<h3 id="doc-tests">Doc tests</h3>
+<p>Code in a <code>///</code> comment is compiled and run by <code>cargo test</code> (for a library crate), so the examples in your documentation can't go out of date:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="sd">/// Return the status for a percent free.</span>
+<span class="sd">///</span>
+<span class="sd">/// ```</span>
+<span class="sd">/// use diskstatus::{status_for, Status};</span>
+<span class="sd">/// assert_eq!(status_for(8.4), Status::Critical);</span>
+<span class="sd">/// ```</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">status_for</span><span class="p">(</span><span class="n">percent</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Status</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<h3 id="integration-tests">Integration tests</h3>
+<p>Files in a <code>tests</code> folder beside <code>src</code> are <strong>integration tests</strong>: each is compiled as a separate crate that uses your library from outside, through its public items only, the way a user would. Unit tests check the pieces; integration tests check that the public surface fits together.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>#[test]</code> functions are Pester <code>It</code> blocks, <code>mod tests</code> is a <code>Describe</code>, <code>assert_eq!(a, b)</code> is <code>$a | Should -Be $b</code>, and <code>#[should_panic]</code> is <code>{ ... } | Should -Throw</code>. The big difference: Rust's tests sit in the same file as the code and need nothing installed.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Unit tests in <code>mod tests</code> check functions, private ones included. Integration tests in <code>tests\</code> check the library from outside. Doc tests check the examples in the documentation. For a command-line tool, the <code>assert_cmd</code> crate can run the finished <code>.exe</code> with arguments and check its output and exit code. Most tools need the first two; add the others as they help.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Tests must never touch real servers or production data. Use made-up names like LAB-WEB01, write files to a temporary folder (<code>std::env::temp_dir()</code> with a unique name), and keep passwords and keys out of test code entirely; a test file in source control is read by everyone.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p><code>cargo new --lib trytest</code>, then replace <code>src/lib.rs</code> with:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">double</span><span class="p">(</span><span class="n">n</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span>
+<span class="p">}</span>
+
+<span class="cp">#[cfg(test)]</span>
+<span class="k">mod</span><span class="w"> </span><span class="nn">tests</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::</span><span class="o">*</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cp">#[test]</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">doubles</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">double</span><span class="p">(</span><span class="mi">21</span><span class="p">),</span><span class="w"> </span><span class="mi">42</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cp">#[test]</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">wrong_on_purpose</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">double</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Run <code>cargo test</code>, read how the failure is reported, then fix the second test.</p>
+<h2 id="example">Example</h2>
+<p>A small library with a status function, a line parser, and tests for the edges and the errors. Make it with <code>cargo new --lib diskstatus</code> and replace <code>src/lib.rs</code>:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="sd">//! diskstatus: disk status levels and a parser for "SERVER DRIVE SIZE FREE" lines.</span>
+
+<span class="sd">/// How healthy a disk is. Variants compare in order: Ok &lt; Warning &lt; Critical.</span>
+<span class="cp">#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="nc">Status</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Warning</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Critical</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="sd">/// Return the status for a percent free: Critical below 10, Warning below 20, otherwise Ok.</span>
+<span class="sd">///</span>
+<span class="sd">/// ```</span>
+<span class="sd">/// use diskstatus::{status_for, Status};</span>
+<span class="sd">/// assert_eq!(status_for(8.4), Status::Critical);</span>
+<span class="sd">/// assert_eq!(status_for(20.0), Status::Ok);</span>
+<span class="sd">/// ```</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">status_for</span><span class="p">(</span><span class="n">percent</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Status</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">10.0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Status</span><span class="p">::</span><span class="n">Critical</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">20.0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Status</span><span class="p">::</span><span class="n">Warning</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Status</span><span class="p">::</span><span class="nb">Ok</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="sd">/// One disk read from a line.</span>
+<span class="cp">#[derive(Debug, PartialEq)]</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Disk</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">server</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">drive</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">size_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">free_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Disk</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">percent_free</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">size_gb</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">free_gb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">size_gb</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="sd">/// Parse a line like `LAB-WEB01 C: 120 41` (server, drive, size GB, free GB).</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">parse_line</span><span class="p">(</span><span class="n">line</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">Disk</span><span class="p">,</span><span class="w"> </span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">fields</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="n">split_whitespace</span><span class="p">().</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">[</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">drive</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">free</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fields</span><span class="p">[</span><span class="o">..</span><span class="p">]</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="fm">format!</span><span class="p">(</span><span class="s">"expected 4 fields (server drive size free), found {}: {line:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">fields</span><span class="p">.</span><span class="n">len</span><span class="p">()));</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">what</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="o">|</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">n</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">parse</span><span class="p">().</span><span class="n">map_err</span><span class="p">(</span><span class="o">|</span><span class="n">_</span><span class="o">|</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"{what} {text:?} isn't a number"</span><span class="p">))</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="fm">format!</span><span class="p">(</span><span class="s">"{what} can't be negative"</span><span class="p">))</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">Ok</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">size_gb</span><span class="p">,</span><span class="w"> </span><span class="n">free_gb</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">number</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="s">"size"</span><span class="p">)</span><span class="o">?</span><span class="p">,</span><span class="w"> </span><span class="n">number</span><span class="p">(</span><span class="n">free</span><span class="p">,</span><span class="w"> </span><span class="s">"free space"</span><span class="p">)</span><span class="o">?</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">free_gb</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">size_gb</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="fm">format!</span><span class="p">(</span><span class="s">"free space {free_gb} is larger than the disk ({size_gb})"</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">Disk</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">server</span><span class="p">:</span><span class="w"> </span><span class="nc">server</span><span class="p">.</span><span class="n">to_string</span><span class="p">(),</span><span class="w"> </span><span class="n">drive</span><span class="p">:</span><span class="w"> </span><span class="nc">drive</span><span class="p">.</span><span class="n">to_string</span><span class="p">(),</span><span class="w"> </span><span class="n">size_gb</span><span class="p">,</span><span class="w"> </span><span class="n">free_gb</span><span class="w"> </span><span class="p">})</span>
+<span class="p">}</span>
+
+<span class="cp">#[cfg(test)]</span>
+<span class="k">mod</span><span class="w"> </span><span class="nn">tests</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::</span><span class="o">*</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cp">#[test]</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">levels_at_the_edges</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">status_for</span><span class="p">(</span><span class="mf">9.99</span><span class="p">),</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="n">Critical</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">status_for</span><span class="p">(</span><span class="mf">10.0</span><span class="p">),</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="n">Warning</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">status_for</span><span class="p">(</span><span class="mf">19.99</span><span class="p">),</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="n">Warning</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">status_for</span><span class="p">(</span><span class="mf">20.0</span><span class="p">),</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="nb">Ok</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cp">#[test]</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">statuses_compare_in_order</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">assert!</span><span class="p">(</span><span class="n">Status</span><span class="p">::</span><span class="n">Critical</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="n">Warning</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="n">Warning</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="nb">Ok</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cp">#[test]</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">reads_a_good_line</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(),</span><span class="w"> </span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parse_line</span><span class="p">(</span><span class="s">"LAB-SQL01  L:  200  15"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">disk</span><span class="p">.</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="s">"LAB-SQL01"</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">disk</span><span class="p">.</span><span class="n">drive</span><span class="p">,</span><span class="w"> </span><span class="s">"L:"</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">assert!</span><span class="p">((</span><span class="n">disk</span><span class="p">.</span><span class="n">percent_free</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">7.5</span><span class="p">).</span><span class="n">abs</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">status_for</span><span class="p">(</span><span class="n">disk</span><span class="p">.</span><span class="n">percent_free</span><span class="p">()),</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="n">Critical</span><span class="p">);</span>
+<span class="w">        </span><span class="nb">Ok</span><span class="p">(())</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cp">#[test]</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">rejects_the_wrong_number_of_fields</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parse_line</span><span class="p">(</span><span class="s">"LAB-WEB01 C: 120"</span><span class="p">).</span><span class="n">unwrap_err</span><span class="p">();</span>
+<span class="w">        </span><span class="fm">assert!</span><span class="p">(</span><span class="n">err</span><span class="p">.</span><span class="n">contains</span><span class="p">(</span><span class="s">"expected 4 fields"</span><span class="p">),</span><span class="w"> </span><span class="s">"unexpected error: {err}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cp">#[test]</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">rejects_bad_numbers</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">assert!</span><span class="p">(</span><span class="n">parse_line</span><span class="p">(</span><span class="s">"LAB-WEB01 C: lots 41"</span><span class="p">).</span><span class="n">unwrap_err</span><span class="p">().</span><span class="n">contains</span><span class="p">(</span><span class="s">"isn't a number"</span><span class="p">));</span>
+<span class="w">        </span><span class="fm">assert!</span><span class="p">(</span><span class="n">parse_line</span><span class="p">(</span><span class="s">"LAB-WEB01 C: 120 -1"</span><span class="p">).</span><span class="n">unwrap_err</span><span class="p">().</span><span class="n">contains</span><span class="p">(</span><span class="s">"negative"</span><span class="p">));</span>
+<span class="w">        </span><span class="fm">assert!</span><span class="p">(</span><span class="n">parse_line</span><span class="p">(</span><span class="s">"LAB-WEB01 C: 120 150"</span><span class="p">).</span><span class="n">unwrap_err</span><span class="p">().</span><span class="n">contains</span><span class="p">(</span><span class="s">"larger than the disk"</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cp">#[test]</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">zero_size_disk_is_zero_percent</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parse_line</span><span class="p">(</span><span class="s">"LAB-FS01 E: 0 0"</span><span class="p">).</span><span class="n">unwrap</span><span class="p">();</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">disk</span><span class="p">.</span><span class="n">percent_free</span><span class="p">(),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>let [server, drive, size, free] = fields[..] else { ... }</code> (Day 9's <code>let ... else</code>) takes exactly four fields or returns the error.</li>
+<li>The <code>number</code> closure does the same check for both numbers, with a message naming which one was wrong.</li>
+<li>The edge tests sit at 9.99, 10, 19.99 and 20: exactly where a <code>&lt;</code> written as <code>&lt;=</code> would show.</li>
+</ul>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Create the library and run <code>cargo test</code>. How many unit tests and doc tests ran?</li>
+<li>Change <code>percent &lt; 10.0</code> to <code>percent &lt;= 10.0</code>. Which test fails, and what does it print? Put it back.</li>
+<li>Add a test for a line with extra spaces and tabs between fields. Does it pass? Why?</li>
+<li>Add a doc test to <code>parse_line</code> showing one good line, and run <code>cargo test --doc</code>.</li>
+<li>Make a <code>tests\from_outside.rs</code> file with one test that uses <code>diskstatus::parse_line</code> and <code>diskstatus::status_for</code> together, and run <code>cargo test</code>. Then try calling a private helper from it.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does <code>#[cfg(test)]</code> do on the test module?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Compiles the module only when running tests, so it adds nothing to the real program.</p>
+</details>
+</li>
+<li>
+<p>Why might <code>assert_eq!(x, 8.4)</code> fail on a value that prints as 8.4?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Floating-point arithmetic isn't exact; compare with a tolerance instead.</p>
+</details>
+</li>
+<li>
+<p>How do you test that a function returns an error?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Call it and check the <code>Err</code>, for example with <code>.unwrap_err()</code> and an <code>assert!</code> on the message, or <code>assert!(matches!(result, Err(_)))</code>.</p>
+</details>
+</li>
+<li>
+<p>What's a doc test?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A code example in a <code>///</code> comment that <code>cargo test</code> compiles and runs, so documentation examples stay correct.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/rust/day-18-lib.rs" download="lib.rs">Download this lesson&rsquo;s example script (lib.rs)</a></p>
+<div class="lesson-done" data-progress="rust/day-18" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-17.html"><small>&larr; Previous</small>Day 17: Traits and generics</a><a class="next" href="day-19.html"><small>Next &rarr;</small>Day 19: Processes and the network</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

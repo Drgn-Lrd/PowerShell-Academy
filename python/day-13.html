@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 13: Running other programs · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 13: Running other programs">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Python course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="python/day-01"><span class="day">1</span>Why Python, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="python/day-02"><span class="day">2</span>Values, variables and printing</a></li><li><a href="day-03.html" data-progress="python/day-03"><span class="day">3</span>Working with text</a></li><li><a href="day-04.html" data-progress="python/day-04"><span class="day">4</span>Lists and loops</a></li><li><a href="day-05.html" data-progress="python/day-05"><span class="day">5</span>Decisions</a></li><li><a href="day-06.html" data-progress="python/day-06"><span class="day">6</span>Dictionaries and sets</a></li><li><a href="day-07.html" data-progress="python/day-07"><span class="day">7</span>Functions</a></li><li><a href="day-08.html" data-progress="python/day-08"><span class="day">8</span>Reading and writing files</a></li><li><a href="day-09.html" data-progress="python/day-09"><span class="day">9</span>Folders and file housekeeping</a></li><li><a href="day-10.html" data-progress="python/day-10"><span class="day">10</span>Errors and exceptions</a></li><li><a href="day-11.html" data-progress="python/day-11"><span class="day">11</span>CSV and JSON</a></li><li><a href="day-12.html" data-progress="python/day-12"><span class="day">12</span>Scripts with arguments</a></li><li><a href="day-13.html" data-progress="python/day-13" class="current" aria-current="page"><span class="day">13</span>Running other programs</a></li><li><a href="day-14.html" data-progress="python/day-14"><span class="day">14</span>Logs and regular expressions</a></li><li><a href="day-15.html" data-progress="python/day-15"><span class="day">15</span>Packages, pip and virtual environments</a></li><li><a href="day-16.html" data-progress="python/day-16"><span class="day">16</span>Talking to web services</a></li><li><a href="day-17.html" data-progress="python/day-17"><span class="day">17</span>Python and Windows</a></li><li><a href="day-18.html" data-progress="python/day-18"><span class="day">18</span>Dates, times and scheduling</a></li><li><a href="day-19.html" data-progress="python/day-19"><span class="day">19</span>Readable, tested code</a></li><li><a href="day-20.html" data-progress="python/day-20"><span class="day">20</span>Capstone: certificate expiry report</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Python</a> &rsaquo; Day 13</div>
+<h1 id="day-13-running-other-programs">Day 13: Running other programs</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> run other programs from Python with <code>subprocess.run()</code>, capture what they print, check their exit codes, stop them with a timeout, and avoid the command injection trap.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="why-run-other-programs">Why run other programs</h3>
+<p>Python doesn't have to do everything itself. Windows already has tools that answer most questions: <code>ping</code>, <code>sc</code>, <code>ipconfig</code>, <code>nslookup</code>, and PowerShell itself. <code>subprocess</code> lets a Python script run them and read what they say.</p>
+<h3 id="subprocessrun">subprocess.run</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"ping"</span><span class="p">,</span> <span class="s2">"-n"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"LAB-WEB01"</span><span class="p">],</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returncode</span><span class="p">)</span>     <span class="c1"># 0 if the program reported success</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>         <span class="c1"># what it printed</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>         <span class="c1"># what it printed as errors</span>
+</code></pre></div>
+<ul>
+<li>The command is a <strong>list</strong>: the program, then each argument as its own item. Python passes them exactly as written, with no quoting to get right.</li>
+<li><code>capture_output=True</code> keeps the output in <code>result.stdout</code> and <code>result.stderr</code> instead of printing it.</li>
+<li><code>text=True</code> gives you strings rather than bytes.</li>
+<li><code>timeout=10</code> stops the program after 10 seconds and raises <code>subprocess.TimeoutExpired</code>.</li>
+</ul>
+<h3 id="checking-the-exit-code">Checking the exit code</h3>
+<p>Most programs exit with 0 for success and something else for failure. Check <code>result.returncode</code> yourself, or pass <code>check=True</code> to have Python raise <code>subprocess.CalledProcessError</code> on any non-zero code:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"sc"</span><span class="p">,</span> <span class="s2">"query"</span><span class="p">,</span> <span class="s2">"W3SVC"</span><span class="p">],</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CalledProcessError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sc failed with code </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">returncode</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"sc.exe isn't on this machine"</span><span class="p">)</span>
+</code></pre></div>
+<p><code>FileNotFoundError</code> means the program itself wasn't found.</p>
+<h3 id="reading-what-came-back">Reading what came back</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="n">r</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"sc"</span><span class="p">,</span> <span class="s2">"query"</span><span class="p">,</span> <span class="s2">"W3SVC"</span><span class="p">],</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">running</span> <span class="o">=</span> <span class="s2">"RUNNING"</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">stdout</span>
+</code></pre></div>
+<p>Searching the text works, but it depends on the program's wording, which can change between versions and languages. Prefer an exit code, or a program that can give structured output.</p>
+<h3 id="calling-powershell">Calling PowerShell</h3>
+<p>PowerShell can hand back JSON, which Python reads without any text matching:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="n">cmd</span> <span class="o">=</span> <span class="s2">"Get-Service W3SVC, MSSQLSERVER -ErrorAction SilentlyContinue | Select-Object Name, Status | ConvertTo-Json"</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"powershell.exe"</span><span class="p">,</span> <span class="s2">"-NoProfile"</span><span class="p">,</span> <span class="s2">"-NonInteractive"</span><span class="p">,</span> <span class="s2">"-Command"</span><span class="p">,</span> <span class="n">cmd</span><span class="p">],</span>
+                   <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">services</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>
+</code></pre></div>
+<p><code>-NoProfile</code> skips the user's profile so the result is the same for everyone; <code>-NonInteractive</code> stops it waiting for input that will never come. With one service, <code>ConvertTo-Json</code> returns an object instead of a list, so check <code>isinstance(services, dict)</code>. A <code>Status</code> comes back as a number unless you add <code>@{n='Status';e={"$($_.Status)"}}</code> to the <code>Select-Object</code>.</p>
+<h3 id="shelltrue-and-command-injection">shell=True and command injection</h3>
+<p><code>subprocess.run("ping -n 1 " + server, shell=True)</code> passes one string to the command shell to interpret. If <code>server</code> came from a file or a person, a value like <code>LAB-WEB01 &amp; del /q C:\Lab\*</code> runs a second command. With a list and no <code>shell=True</code>, the same value is just one strange server name that <code>ping</code> can't find.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>subprocess.run([...])</code> is <code>&amp; ping -n 1 LAB-WEB01</code> with <code>$LASTEXITCODE</code> afterwards. PowerShell turns a program's output into lines of text you can pipe; Python gives you one string in <code>result.stdout</code>, and <code>.splitlines()</code> turns it into lines.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To check whether a server answers, you can run <code>ping</code> (simple, but ICMP may be blocked by a firewall), connect to the port you care about with Python's <code>socket</code> module (tests the real service: Day 20 does this), or ask PowerShell's <code>Test-NetConnection</code> and read the JSON. When Python can do the job itself, that's usually more reliable than reading another program's text.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Don't use <code>shell=True</code> with anything that came from outside your script: a file, an argument, a web service. Pass a list. If you really need a shell feature, build the list from checked values, and check server names against a pattern such as <code>^[A-Za-z0-9.-]+$</code> before using them.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-c"</span><span class="p">,</span> <span class="s2">"print('hello'); import sys; sys.exit(3)"</span><span class="p">],</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">stdout</span>
+<span class="go">(3, 'hello\n')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-c"</span><span class="p">,</span> <span class="s2">"import time; time.sleep(5)"</span><span class="p">],</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="w">  </span><span class="c">...</span>
+<span class="gr">subprocess.TimeoutExpired</span>: <span class="n">Command '[...]' timed out after 1 seconds</span>
+</code></pre></div>
+<p><code>sys.executable</code> is the Python running your script, so this works on any machine.</p>
+<h2 id="example">Example</h2>
+<p>Ping every server in <code>servers.txt</code> and report which answered, with a timeout for each, a check on every name, and an exit code for "something didn't answer":</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># pingcheck.py - ping each server in servers.txt once and report which answered.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">platform</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
+<span class="n">SAFE_NAME</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^[A-Za-z0-9.-]+$"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ping_command</span><span class="p">(</span><span class="n">server</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build a one-ping command for this operating system."""</span>
+    <span class="k">if</span> <span class="n">platform</span><span class="o">.</span><span class="n">system</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"Windows"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s2">"ping"</span><span class="p">,</span> <span class="s2">"-n"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"-w"</span><span class="p">,</span> <span class="s2">"1000"</span><span class="p">,</span> <span class="n">server</span><span class="p">]</span>   <span class="c1"># 1 ping, wait 1000 ms</span>
+    <span class="k">return</span> <span class="p">[</span><span class="s2">"ping"</span><span class="p">,</span> <span class="s2">"-c"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"-W"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="n">server</span><span class="p">]</span>          <span class="c1"># Linux: 1 ping, wait 1 s</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">answers</span><span class="p">(</span><span class="n">server</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return True if the server answered one ping."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">ping_command</span><span class="p">(</span><span class="n">server</span><span class="p">),</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">TimeoutExpired</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="n">r</span><span class="o">.</span><span class="n">returncode</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="s2">"TTL="</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">servers</span> <span class="o">=</span> <span class="p">[</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="p">(</span><span class="n">HERE</span> <span class="o">/</span> <span class="s2">"servers.txt"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+               <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">)]</span>
+    <span class="n">down</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="n">servers</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">SAFE_NAME</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">server</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">server</span><span class="si">!r:</span><span class="s2">&lt;12</span><span class="si">}</span><span class="s2"> SKIPPED: not a valid server name"</span><span class="p">)</span>
+            <span class="n">down</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">continue</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="n">answers</span><span class="p">(</span><span class="n">server</span><span class="p">)</span>
+        <span class="n">down</span> <span class="o">+=</span> <span class="ow">not</span> <span class="n">ok</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">server</span><span class="si">:</span><span class="s2">&lt;12</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'answered'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'NO ANSWER'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">servers</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">down</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">servers</span><span class="p">)</span><span class="si">}</span><span class="s2"> answered"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">down</span> <span class="k">else</span> <span class="mi">0</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<ul>
+<li>On Windows, <code>ping</code> can exit with 0 even when the reply is "Destination host unreachable" from a router, so the script also checks for <code>TTL=</code> in the reply, as Command Prompt's Day 9 did.</li>
+<li><code>down += not ok</code> adds 1 when <code>ok</code> is <code>False</code>, because <code>True</code> counts as 1 in arithmetic.</li>
+</ul>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Make <code>servers.txt</code> next to the script with your lab machine's name, <code>127.0.0.1</code>, <code>192.0.2.1</code> (a test address that never answers) and <code>LAB-FAKE99</code>. Run the example and check the exit code.</li>
+<li>Add a line <code>LAB-WEB01 &amp; echo hacked</code> to <code>servers.txt</code>. What does the script do with it? Explain why it would be dangerous with <code>shell=True</code> and a string.</li>
+<li>Add a column with the time each ping took, measured with <code>time.perf_counter()</code> around <code>subprocess.run</code>.</li>
+<li>Write a function <code>service_state(name)</code> that runs <code>sc query &lt;name&gt;</code> and returns <code>"RUNNING"</code>, <code>"STOPPED"</code> or <code>"NOT FOUND"</code> (sc exits with 1060 for a service that doesn't exist). Try it with <code>Spooler</code> and <code>NoSuchService</code>.</li>
+<li>Rewrite <code>service_state</code> to call PowerShell's <code>Get-Service</code> with <code>ConvertTo-Json</code>, as in Read. Which version would you trust on a server set to another language?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why pass the command as a list rather than one string?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Each argument goes to the program exactly as written, with no shell interpreting it, so odd values can't run extra commands and there's no quoting to get right.</p>
+</details>
+</li>
+<li>
+<p>What does <code>timeout=5</code> do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Stops the program after 5 seconds and raises <code>subprocess.TimeoutExpired</code>.</p>
+</details>
+</li>
+<li>
+<p>What does <code>check=True</code> change?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A non-zero exit code raises <code>subprocess.CalledProcessError</code> instead of just being stored in <code>returncode</code>.</p>
+</details>
+</li>
+<li>
+<p>Why ask PowerShell for JSON instead of reading its normal output?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>JSON is structured, so <code>json.loads</code> reads it reliably; formatted text can change with versions, window width and language.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/python/day-13-pingcheck.py" download="pingcheck.py">Download this lesson&rsquo;s example script (pingcheck.py)</a></p>
+<div class="lesson-done" data-progress="python/day-13" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-12.html"><small>&larr; Previous</small>Day 12: Scripts with arguments</a><a class="next" href="day-14.html"><small>Next &rarr;</small>Day 14: Logs and regular expressions</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

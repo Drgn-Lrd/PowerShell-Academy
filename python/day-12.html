@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 12: Scripts with arguments · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 12: Scripts with arguments">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Python course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="python/day-01"><span class="day">1</span>Why Python, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="python/day-02"><span class="day">2</span>Values, variables and printing</a></li><li><a href="day-03.html" data-progress="python/day-03"><span class="day">3</span>Working with text</a></li><li><a href="day-04.html" data-progress="python/day-04"><span class="day">4</span>Lists and loops</a></li><li><a href="day-05.html" data-progress="python/day-05"><span class="day">5</span>Decisions</a></li><li><a href="day-06.html" data-progress="python/day-06"><span class="day">6</span>Dictionaries and sets</a></li><li><a href="day-07.html" data-progress="python/day-07"><span class="day">7</span>Functions</a></li><li><a href="day-08.html" data-progress="python/day-08"><span class="day">8</span>Reading and writing files</a></li><li><a href="day-09.html" data-progress="python/day-09"><span class="day">9</span>Folders and file housekeeping</a></li><li><a href="day-10.html" data-progress="python/day-10"><span class="day">10</span>Errors and exceptions</a></li><li><a href="day-11.html" data-progress="python/day-11"><span class="day">11</span>CSV and JSON</a></li><li><a href="day-12.html" data-progress="python/day-12" class="current" aria-current="page"><span class="day">12</span>Scripts with arguments</a></li><li><a href="day-13.html" data-progress="python/day-13"><span class="day">13</span>Running other programs</a></li><li><a href="day-14.html" data-progress="python/day-14"><span class="day">14</span>Logs and regular expressions</a></li><li><a href="day-15.html" data-progress="python/day-15"><span class="day">15</span>Packages, pip and virtual environments</a></li><li><a href="day-16.html" data-progress="python/day-16"><span class="day">16</span>Talking to web services</a></li><li><a href="day-17.html" data-progress="python/day-17"><span class="day">17</span>Python and Windows</a></li><li><a href="day-18.html" data-progress="python/day-18"><span class="day">18</span>Dates, times and scheduling</a></li><li><a href="day-19.html" data-progress="python/day-19"><span class="day">19</span>Readable, tested code</a></li><li><a href="day-20.html" data-progress="python/day-20"><span class="day">20</span>Capstone: certificate expiry report</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Python</a> &rsaquo; Day 12</div>
+<h1 id="day-12-scripts-with-arguments">Day 12: Scripts with arguments</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> give a script proper command-line arguments with <code>argparse</code>: switches, required and optional values, defaults, checks and help text, and exit codes another program can read.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="why-arguments">Why arguments</h3>
+<p>Day 10's <code>archive_old.py</code> has its folder and its 30 days written into the script. To use it on another folder you'd have to edit it, which means a different copy on every server. Arguments let one script do the job everywhere:</p>
+<div class="language-text highlight"><pre><span></span><code>py archive_old.py --path D:\Logs\IIS --days 14 --apply
+</code></pre></div>
+<h3 id="sysargv-the-raw-list">sys.argv: the raw list</h3>
+<p>Everything typed after the script's name arrives in <code>sys.argv</code>, a list of strings:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span>     <span class="c1"># ['archive_old.py', '--path', 'D:\\Logs\\IIS', '--days', '14', '--apply']</span>
+</code></pre></div>
+<p>Day 10 checked <code>"--apply" in sys.argv</code>, which is fine for one switch. For anything more, you'd be writing your own parser, checking types and writing help. <code>argparse</code> does all of that.</p>
+<h3 id="argparse">argparse</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+
+<span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Move old log files into an Archive folder."</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--path"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"the folder to clean up"</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--days"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"move files older than this (default: 30)"</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--apply"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"really move the files (without it, only preview)"</span><span class="p">)</span>
+<span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">days</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">apply</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><code>--path</code> is <strong>required</strong>: leave it out and the script stops with a usage message.</li>
+<li><code>type=int</code> converts the text to a number, and refuses <code>--days ten</code> with a clear error.</li>
+<li><code>default=30</code> is used when the argument isn't given.</li>
+<li><code>action="store_true"</code> makes a <strong>switch</strong>: <code>args.apply</code> is <code>True</code> if it was typed, <code>False</code> if not.</li>
+<li>A dash in a name becomes an underscore: <code>--dry-run</code> is <code>args.dry_run</code>.</li>
+</ul>
+<h3 id="help-for-free">Help for free</h3>
+<div class="language-text highlight"><pre><span></span><code>&gt; py archive_old.py --help
+usage: archive_old.py [-h] --path PATH [--days DAYS] [--apply]
+
+Move old log files into an Archive folder.
+
+options:
+  -h, --help   show this help message and exit
+  --path PATH  the folder to clean up
+  --days DAYS  move files older than this (default: 30)
+  --apply      really move the files (without it, only preview)
+</code></pre></div>
+<p>The <code>help=</code> text you write is what the next person reads, so say what each argument does and what its default is.</p>
+<h3 id="positional-arguments-short-names-and-choices">Positional arguments, short names and choices</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"servers_file"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"a text file with one server per line"</span><span class="p">)</span>   <span class="c1"># no dashes: positional</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"-v"</span><span class="p">,</span> <span class="s2">"--verbose"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">)</span>                          <span class="c1"># -v or --verbose</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--level"</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s2">"OK"</span><span class="p">,</span> <span class="s2">"Warning"</span><span class="p">,</span> <span class="s2">"Critical"</span><span class="p">],</span> <span class="n">default</span><span class="o">=</span><span class="s2">"Warning"</span><span class="p">)</span>
+</code></pre></div>
+<p>Positional arguments are given in order without a name; use them for the one or two things every run needs. <code>choices</code> refuses anything not in the list.</p>
+<h3 id="checking-values">Checking values</h3>
+<p><code>argparse</code> checks types, but not whether a value makes sense. Check the rest yourself and stop with <code>parser.error()</code>, which prints the usage and exits with code 2:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">days</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"--days must be 1 or more"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="exit-codes">Exit codes</h3>
+<p>Task Scheduler, batch files and PowerShell's <code>$LASTEXITCODE</code> all read a script's <strong>exit code</strong>: 0 means success, anything else means something went wrong.</p>
+<ul>
+<li><code>sys.exit()</code> or reaching the end of the script: 0.</li>
+<li><code>sys.exit(1)</code>: 1. <code>sys.exit("message")</code>: prints the message to the error stream and gives 1.</li>
+<li><code>argparse</code> errors: 2.</li>
+<li>An unhandled exception: 1, with a traceback.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>argparse</code> is a script's <code>param()</code> block: <code>required=True</code> is <code>[Parameter(Mandatory)]</code>, <code>type=int</code> is <code>[int]</code>, <code>action="store_true"</code> is a <code>[switch]</code>, <code>choices=</code> is <code>[ValidateSet()]</code>, and <code>--help</code> is <code>Get-Help</code>. PowerShell lets you shorten parameter names (<code>-Pa</code> for <code>-Path</code>); <code>argparse</code> does too, as long as the short form isn't ambiguous.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>A tool that changes things can be safe by default (preview unless <code>--apply</code>, as here) or act by default (change things unless <code>--dry-run</code>). Safe by default costs one extra switch on the real run and means a typo never deletes anything, so it's the better choice for anything that moves or removes files. For bigger tools, the <code>click</code> and <code>typer</code> packages build arguments from decorators and type hints.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Arguments show up in Task Scheduler's history and in the process list that any user on the machine can see. Never take a password or key as an argument: read it from an environment variable (Day 16) or a protected file instead.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Save this as <code>args_demo.py</code> and run it with no arguments, with <code>--help</code>, with <code>--days ten</code>, and with <code>--path C:\Lab --days 7 --apply</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+
+<span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Show how argparse reads arguments."</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--path"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"a folder"</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--days"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"a number of days (default: 30)"</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--apply"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"a switch"</span><span class="p">)</span>
+<span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>Day 10's script with real arguments, checks, and exit codes for each outcome:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># archive_old.py (Day 12) - move old files to Archive, with arguments.</span>
+<span class="c1">#   py archive_old.py --path C:\Lab\Logs              preview</span>
+<span class="c1">#   py archive_old.py --path C:\Lab\Logs --days 14 --apply</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Move files older than a number of days into an Archive folder inside the same folder."</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--path"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"the folder to clean up"</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--days"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"move files older than this many days (default: 30)"</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--archive-name"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"Archive"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"the archive folder's name (default: Archive)"</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--apply"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"really move the files; without it, only list them"</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">days</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"--days must be 1 or more"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"--path </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2"> is not a folder"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">args</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">old_files</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">days</span><span class="p">,</span> <span class="n">archive</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the files under folder older than days, leaving out the archive itself."""</span>
+    <span class="n">cutoff</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">days</span> <span class="o">*</span> <span class="mi">86400</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">folder</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">"*"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">and</span> <span class="n">archive</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">p</span><span class="o">.</span><span class="n">parents</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_mtime</span> <span class="o">&lt;</span> <span class="n">cutoff</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+    <span class="n">archive</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">path</span> <span class="o">/</span> <span class="n">args</span><span class="o">.</span><span class="n">archive_name</span>
+    <span class="n">failed</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="n">files</span> <span class="o">=</span> <span class="n">old_files</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">days</span><span class="p">,</span> <span class="n">archive</span><span class="p">)</span>
+    <span class="n">mode</span> <span class="o">=</span> <span class="s2">"Moving"</span> <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">apply</span> <span class="k">else</span> <span class="s2">"Preview:"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">)</span><span class="si">}</span><span class="s2"> file(s) older than </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">days</span><span class="si">}</span><span class="s2"> days under </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">archive</span> <span class="o">/</span> <span class="n">p</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">apply</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  would move </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">target</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  moved      </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="n">failed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  FAILED     </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">failed</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">failed</span><span class="p">)</span><span class="si">}</span><span class="s2"> file(s) couldn't be moved"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="mi">0</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<ul>
+<li><code>type=Path</code> turns the text straight into a <code>Path</code>.</li>
+<li><code>main()</code> returns the exit code and <code>sys.exit(main())</code> hands it to Windows. Passing <code>argv</code> lets a test (Day 19) call <code>main(["--path", ...])</code> without a command line.</li>
+<li>Errors go to <code>sys.stderr</code>, so a scheduled task's log can keep them apart from normal output.</li>
+</ul>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Run the example with <code>--help</code>, with no arguments, with <code>--days 0</code>, and with a <code>--path</code> that doesn't exist. Read each message and check <code>$LASTEXITCODE</code> (PowerShell) or <code>%ERRORLEVEL%</code> (Command Prompt) after each.</li>
+<li>Make a test folder with a few old files (Day 9's lab showed how to age them) and run a preview, then <code>--apply</code>.</li>
+<li>Add a <code>--pattern</code> argument (default <code>*</code>) so the script only moves matching files, like <code>*.log</code>. Change <code>rglob("*")</code> to use it.</li>
+<li>Add <code>-q</code> / <code>--quiet</code> so the script prints only the summary line.</li>
+<li>Think like Task Scheduler: it runs <code>py.exe</code> with your arguments, from <code>C:\Windows\System32</code>, with no one watching. Which of this script's paths and outputs would still work? Write down the exact Action you'd set.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does <code>action="store_true"</code> do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Makes a switch: the value is <code>True</code> if it was typed, <code>False</code> if not.</p>
+</details>
+</li>
+<li>
+<p>How do you refuse a value that has the right type but makes no sense?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Check it after <code>parse_args()</code> and call <code>parser.error("message")</code>, which prints the usage and exits with code 2.</p>
+</details>
+</li>
+<li>
+<p>What exit code does <code>sys.exit("Folder not found")</code> give?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>1, after printing the message to the error stream.</p>
+</details>
+</li>
+<li>
+<p>Why shouldn't a password be passed as an argument?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Arguments appear in the process list and Task Scheduler history, where other people can read them.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/python/day-12-archive_old.py" download="archive_old.py">Download this lesson&rsquo;s example script (archive_old.py)</a></p>
+<div class="lesson-done" data-progress="python/day-12" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-11.html"><small>&larr; Previous</small>Day 11: CSV and JSON</a><a class="next" href="day-13.html"><small>Next &rarr;</small>Day 13: Running other programs</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

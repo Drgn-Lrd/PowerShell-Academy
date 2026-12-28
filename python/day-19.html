@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 19: Readable, tested code · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 19: Readable, tested code">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Python course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="python/day-01"><span class="day">1</span>Why Python, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="python/day-02"><span class="day">2</span>Values, variables and printing</a></li><li><a href="day-03.html" data-progress="python/day-03"><span class="day">3</span>Working with text</a></li><li><a href="day-04.html" data-progress="python/day-04"><span class="day">4</span>Lists and loops</a></li><li><a href="day-05.html" data-progress="python/day-05"><span class="day">5</span>Decisions</a></li><li><a href="day-06.html" data-progress="python/day-06"><span class="day">6</span>Dictionaries and sets</a></li><li><a href="day-07.html" data-progress="python/day-07"><span class="day">7</span>Functions</a></li><li><a href="day-08.html" data-progress="python/day-08"><span class="day">8</span>Reading and writing files</a></li><li><a href="day-09.html" data-progress="python/day-09"><span class="day">9</span>Folders and file housekeeping</a></li><li><a href="day-10.html" data-progress="python/day-10"><span class="day">10</span>Errors and exceptions</a></li><li><a href="day-11.html" data-progress="python/day-11"><span class="day">11</span>CSV and JSON</a></li><li><a href="day-12.html" data-progress="python/day-12"><span class="day">12</span>Scripts with arguments</a></li><li><a href="day-13.html" data-progress="python/day-13"><span class="day">13</span>Running other programs</a></li><li><a href="day-14.html" data-progress="python/day-14"><span class="day">14</span>Logs and regular expressions</a></li><li><a href="day-15.html" data-progress="python/day-15"><span class="day">15</span>Packages, pip and virtual environments</a></li><li><a href="day-16.html" data-progress="python/day-16"><span class="day">16</span>Talking to web services</a></li><li><a href="day-17.html" data-progress="python/day-17"><span class="day">17</span>Python and Windows</a></li><li><a href="day-18.html" data-progress="python/day-18"><span class="day">18</span>Dates, times and scheduling</a></li><li><a href="day-19.html" data-progress="python/day-19" class="current" aria-current="page"><span class="day">19</span>Readable, tested code</a></li><li><a href="day-20.html" data-progress="python/day-20"><span class="day">20</span>Capstone: certificate expiry report</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Python</a> &rsaquo; Day 19</div>
+<h1 id="day-19-readable-tested-code">Day 19: Readable, tested code</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> add type hints, write and run tests with <code>pytest</code>, keep code tidy with <code>black</code> and <code>ruff</code>, and give a script a README someone else can follow.</p>
+<p><strong>Time:</strong> about 25 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="why-bother">Why bother</h3>
+<p>A script you wrote last month is a script someone else wrote. Hints say what each function takes and gives back; tests prove it still works after a change; a formatter ends arguments about spacing; a README tells the next person how to run it. Together they turn "it works on my machine" into something a team can maintain.</p>
+<h3 id="type-hints">Type hints</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">status_for</span><span class="p">(</span><span class="n">percent</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">warn_at</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">20</span><span class="p">,</span> <span class="n">critical_at</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="o">...</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load_servers</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="o">...</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">servers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="o">...</span>
+</code></pre></div>
+<ul>
+<li><code>percent: float</code> says what a parameter should be; <code>-&gt; str</code> says what the function returns.</li>
+<li><code>list[str]</code>, <code>dict[str, str]</code>, <code>tuple[str, float]</code> describe what's inside.</li>
+<li><code>str | None</code> means "a string, or <code>None</code>": the function might not find anything.</li>
+</ul>
+<p>Python <strong>doesn't check</strong> hints when the code runs; <code>status_for("15")</code> still runs, and fails inside. They're for people, for your editor (which uses them to warn you and to suggest names), and for checkers such as <code>mypy</code>. An <code>int</code> is accepted where a hint says <code>float</code>.</p>
+<h3 id="pytest">pytest</h3>
+<p><code>pytest</code> (install it into your virtual environment, Day 15) finds files named <code>test_*.py</code>, runs every function in them named <code>test_*</code>, and reports which failed:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># test_diskstatus.py</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">diskstatus</span><span class="w"> </span><span class="kn">import</span> <span class="n">status_for</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_low_space_is_critical</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">status_for</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Critical"</span>
+</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code>&gt; python -m pytest
+================= test session starts =================
+collected 1 item
+
+test_diskstatus.py .                             [100%]
+
+================== 1 passed in 0.01s ==================
+</code></pre></div>
+<ul>
+<li>A test is a function with <code>assert</code> statements. If every <code>assert</code> holds, it passes.</li>
+<li>When one fails, pytest shows both sides of the comparison, so you can see what came back.</li>
+<li><code>pytest.raises(ValueError)</code> checks that something raises an error.</li>
+<li><code>@pytest.mark.parametrize</code> runs one test with many inputs.</li>
+</ul>
+<p>Test the <strong>edges</strong>: exactly 10 and exactly 20, zero, negative numbers, an empty file. That's where the bugs are.</p>
+<h3 id="what-makes-code-testable">What makes code testable</h3>
+<p>The functions from Day 7 on (take arguments, return a value, don't print or read files themselves) are easy to test. A function that reads a hard-coded path, prints the result and calls <code>sys.exit()</code> isn't. Keep the file reading and printing in <code>main()</code>, and the decisions in small functions.</p>
+<h3 id="black-and-ruff">black and ruff</h3>
+<div class="language-text highlight"><pre><span></span><code>python -m pip install black ruff
+black .                 rewrite every .py file in one consistent layout
+ruff check .            find unused imports, undefined names, likely bugs
+ruff check --fix .      fix what it safely can
+</code></pre></div>
+<p><code>black</code> has almost no settings on purpose: the layout stops being something to discuss. <code>ruff</code> is a <strong>linter</strong>: it reads your code and points at mistakes before you run it, such as a misspelled variable or an import you no longer use. (<code>ruff format</code> can also do <code>black</code>'s job.)</p>
+<h3 id="a-readme-for-a-script">A README for a script</h3>
+<p>A short <code>README.md</code> beside the script answers the questions the next person will have:</p>
+<div class="language-text highlight"><pre><span></span><code># pingcheck
+
+Pings every server in servers.txt once and reports which answered.
+
+## Run it
+    .venv\Scripts\python.exe pingcheck.py
+
+## Needs
+Python 3.12 or later. No packages (see requirements.txt for the tests).
+
+## Exit codes
+0 all answered, 1 at least one didn't.
+
+## Scheduled
+Task "Lab ping check", daily at 07:00, as svc-labping. Log: pingreport.log.
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p>Type hints are like <code>[int]$Days</code> in a <code>param()</code> block, except PowerShell converts and checks them when the script runs and Python doesn't. <code>pytest</code> is Pester: <code>assert x == y</code> is <code>$x | Should -Be $y</code>, and <code>parametrize</code> is <code>-ForEach</code>. <code>ruff</code> is PSScriptAnalyzer.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Python also ships a test framework, <code>unittest</code>, with test classes and methods like <code>self.assertEqual</code>. It needs nothing installed, which helps on locked-down machines, and pytest can run <code>unittest</code> tests too. For new tests, pytest's plain <code>assert</code> is shorter and its failure messages are clearer.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Tests should never touch real servers, real accounts or production data. Use made-up values like the LAB- names, and pytest's <code>tmp_path</code> folder for files, so running the tests can't change anything that matters.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>In a virtual environment with pytest installed, save this as <code>test_try.py</code> and run <code>python -m pytest -v</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">double</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="mi">2</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_double</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">double</span><span class="p">(</span><span class="mi">21</span><span class="p">)</span> <span class="o">==</span> <span class="mi">42</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_double_wrong_on_purpose</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">double</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="mi">5</span>
+</code></pre></div>
+<p>Read how pytest reports the failure, then fix the second test.</p>
+<h2 id="example">Example</h2>
+<p>Day 7's disk status functions with type hints and input checks, in their own module:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># diskstatus.py - disk status functions, with type hints, ready to test.</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">percent_free</span><span class="p">(</span><span class="n">size_gb</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">free_gb</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the percent of a disk that's free.</span>
+
+<span class="sd">    Raises ValueError for a negative size or free space, or free space larger than the disk.</span>
+<span class="sd">    A disk with no size returns 0.0.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">size_gb</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">free_gb</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"size and free space can't be negative"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">free_gb</span> <span class="o">&gt;</span> <span class="n">size_gb</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"free space </span><span class="si">{</span><span class="n">free_gb</span><span class="si">}</span><span class="s2"> GB is larger than the disk (</span><span class="si">{</span><span class="n">size_gb</span><span class="si">}</span><span class="s2"> GB)"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">size_gb</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">return</span> <span class="n">free_gb</span> <span class="o">/</span> <span class="n">size_gb</span> <span class="o">*</span> <span class="mi">100</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">status_for</span><span class="p">(</span><span class="n">percent</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">warn_at</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">20</span><span class="p">,</span> <span class="n">critical_at</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return 'Critical' below critical_at, 'Warning' below warn_at, otherwise 'OK'."""</span>
+    <span class="k">if</span> <span class="n">critical_at</span> <span class="o">&gt;</span> <span class="n">warn_at</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"critical_at must not be above warn_at"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">percent</span> <span class="o">&lt;</span> <span class="n">critical_at</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Critical"</span>
+    <span class="k">if</span> <span class="n">percent</span> <span class="o">&lt;</span> <span class="n">warn_at</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Warning"</span>
+    <span class="k">return</span> <span class="s2">"OK"</span>
+</code></pre></div>
+<p>And its tests, in <code>test_diskstatus.py</code> beside it:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># test_diskstatus.py - run with:  python -m pytest -v</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">diskstatus</span><span class="w"> </span><span class="kn">import</span> <span class="n">percent_free</span><span class="p">,</span> <span class="n">status_for</span>
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span>
+    <span class="p">(</span><span class="s2">"percent"</span><span class="p">,</span> <span class="s2">"expected"</span><span class="p">),</span>
+    <span class="p">[</span>
+        <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s2">"Critical"</span><span class="p">),</span>
+        <span class="p">(</span><span class="mf">9.99</span><span class="p">,</span> <span class="s2">"Critical"</span><span class="p">),</span>
+        <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="s2">"Warning"</span><span class="p">),</span>
+        <span class="p">(</span><span class="mf">19.9</span><span class="p">,</span> <span class="s2">"Warning"</span><span class="p">),</span>
+        <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="s2">"OK"</span><span class="p">),</span>
+        <span class="p">(</span><span class="mi">75</span><span class="p">,</span> <span class="s2">"OK"</span><span class="p">),</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_status_levels</span><span class="p">(</span><span class="n">percent</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">status_for</span><span class="p">(</span><span class="n">percent</span><span class="p">)</span> <span class="o">==</span> <span class="n">expected</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_custom_levels</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">status_for</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="n">warn_at</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">critical_at</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Warning"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_levels_the_wrong_way_round</span><span class="p">():</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+        <span class="n">status_for</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="n">warn_at</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">critical_at</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_percent_free</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">percent_free</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">42</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">8.4</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_empty_disk_size</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">percent_free</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mf">0.0</span>
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">((</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"free"</span><span class="p">),</span> <span class="p">[(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">150</span><span class="p">)])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_impossible_values</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">free</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+        <span class="n">percent_free</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">free</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><code>pytest.approx</code> compares decimals safely: <code>500 * 0.084</code> isn't exactly <code>42.0</code> in floating point.</li>
+<li>The parametrized edges, 10 and 20, are exactly where a <code>&lt;</code> written as <code>&lt;=</code> would show up.</li>
+</ul>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Save both files in one folder, install pytest in a virtual environment, and run <code>python -m pytest -v</code>. How many tests ran?</li>
+<li>Break <code>status_for</code> on purpose: change <code>percent &lt; critical_at</code> to <code>percent &lt;= critical_at</code>. Run the tests. Which one catches it, and what does pytest show?</li>
+<li>Write three tests of your own for the Day 13 <code>ping_command</code> function: one for Windows and one for Linux, using pytest's <code>monkeypatch.setattr(platform, "system", lambda: "Windows")</code>, and one checking the server name is the last item.</li>
+<li>Run <code>ruff check .</code> and <code>black --check .</code> on your Days 11 to 18 scripts. What did they find?</li>
+<li>Write a README for one of your scripts, then ask someone else to run the script using only the README.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Does Python stop <code>status_for("15")</code> from running because of the hint <code>percent: float</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No. Hints aren't checked at run time; they help people, editors and checkers like <code>mypy</code>.</p>
+</details>
+</li>
+<li>
+<p>How does pytest find tests?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It runs functions named <code>test_*</code> in files named <code>test_*.py</code> (or <code>*_test.py</code>).</p>
+</details>
+</li>
+<li>
+<p>Why test values like exactly 10 and exactly 20?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>They're the edges between levels, where a <code>&lt;</code> versus <code>&lt;=</code> mistake shows up.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>black</code> and <code>ruff check</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>black</code> rewrites the layout of the code; <code>ruff check</code> looks for mistakes such as unused imports and undefined names.</p>
+</details>
+</li>
+</ol><p class="download">Download this lesson&rsquo;s example files: <a href="../scripts/python/day-19-diskstatus.py" download="diskstatus.py">diskstatus.py</a>, <a href="../scripts/python/day-19-test_diskstatus.py" download="test_diskstatus.py">test_diskstatus.py</a></p>
+<div class="lesson-done" data-progress="python/day-19" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-18.html"><small>&larr; Previous</small>Day 18: Dates, times and scheduling</a><a class="next" href="day-20.html"><small>Next &rarr;</small>Day 20: Capstone: certificate expiry report</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

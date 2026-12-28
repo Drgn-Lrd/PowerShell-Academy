@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 11: Collections · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 11: Collections">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Rust course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="rust/day-01"><span class="day">1</span>Why Rust, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="rust/day-02"><span class="day">2</span>Cargo and your first program</a></li><li><a href="day-03.html" data-progress="rust/day-03"><span class="day">3</span>Variables and types</a></li><li><a href="day-04.html" data-progress="rust/day-04"><span class="day">4</span>Control flow</a></li><li><a href="day-05.html" data-progress="rust/day-05"><span class="day">5</span>Functions</a></li><li><a href="day-06.html" data-progress="rust/day-06"><span class="day">6</span>Ownership</a></li><li><a href="day-07.html" data-progress="rust/day-07"><span class="day">7</span>Borrowing</a></li><li><a href="day-08.html" data-progress="rust/day-08"><span class="day">8</span>Structs and methods</a></li><li><a href="day-09.html" data-progress="rust/day-09"><span class="day">9</span>Enums and match</a></li><li><a href="day-10.html" data-progress="rust/day-10"><span class="day">10</span>Error handling</a></li><li><a href="day-11.html" data-progress="rust/day-11" class="current" aria-current="page"><span class="day">11</span>Collections</a></li><li><a href="day-12.html" data-progress="rust/day-12"><span class="day">12</span>Iterators and closures</a></li><li><a href="day-13.html" data-progress="rust/day-13"><span class="day">13</span>Files and paths</a></li><li><a href="day-14.html" data-progress="rust/day-14"><span class="day">14</span>Command-line arguments</a></li><li><a href="day-15.html" data-progress="rust/day-15"><span class="day">15</span>Crates and dependencies</a></li><li><a href="day-16.html" data-progress="rust/day-16"><span class="day">16</span>Modules and project structure</a></li><li><a href="day-17.html" data-progress="rust/day-17"><span class="day">17</span>Traits and generics</a></li><li><a href="day-18.html" data-progress="rust/day-18"><span class="day">18</span>Testing</a></li><li><a href="day-19.html" data-progress="rust/day-19"><span class="day">19</span>Processes and the network</a></li><li><a href="day-20.html" data-progress="rust/day-20"><span class="day">20</span>Capstone: a log summary tool</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Rust</a> &rsaquo; Day 11</div>
+<h1 id="day-11-collections">Day 11: Collections</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> keep many values in the standard library's three workhorse collections, <code>Vec</code>, <code>HashMap</code> and <code>HashSet</code>: add, find, change and remove items, and choose the right one for the job.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="vec-a-list-that-grows">Vec: a list that grows</h3>
+<p>A <code>Vec&lt;T&gt;</code> holds any number of values of one type, in order:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">servers</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="n">servers</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"LAB-WEB01"</span><span class="p">));</span>
+<span class="n">servers</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"LAB-SQL01"</span><span class="p">));</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">ports</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="mi">80</span><span class="p">,</span><span class="w"> </span><span class="mi">443</span><span class="p">,</span><span class="w"> </span><span class="mi">1433</span><span class="p">];</span><span class="w">        </span><span class="c1">// vec! makes one with values in it</span>
+
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">servers</span><span class="p">.</span><span class="n">len</span><span class="p">());</span><span class="w">           </span><span class="c1">// 2</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">ports</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span><span class="w">                </span><span class="c1">// 443: counting starts at 0</span>
+</code></pre></div>
+<ul>
+<li><code>ports[5]</code> <strong>panics</strong> if there's no item 5. <code>ports.get(5)</code> returns an <code>Option</code> (Day 9) instead: <code>Some(&amp;value)</code> or <code>None</code>.</li>
+<li><code>push</code> adds to the end, <code>pop</code> removes from the end (returning an <code>Option</code>), <code>insert(i, v)</code> and <code>remove(i)</code> work at a position.</li>
+<li><code>contains(&amp;value)</code> checks whether a value is in it; <code>sort()</code> sorts it in place, <code>dedup()</code> removes repeats that sit next to each other.</li>
+<li>Looping: <code>for s in &amp;servers</code> borrows each item (Day 7), <code>for s in &amp;mut servers</code> lets you change them, and <code>for s in servers</code> takes the items and uses up the <code>Vec</code>.</li>
+</ul>
+<h3 id="hashmap-look-things-up-by-key">HashMap: look things up by key</h3>
+<p>A <code>HashMap&lt;K, V&gt;</code> stores values under keys, like a PowerShell hashtable or a Python dictionary:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">collections</span><span class="p">::</span><span class="n">HashMap</span><span class="p">;</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">owner</span><span class="p">:</span><span class="w"> </span><span class="nc">HashMap</span><span class="o">&lt;</span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HashMap</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="n">owner</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"LAB-WEB01"</span><span class="p">),</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"Web team"</span><span class="p">));</span>
+<span class="n">owner</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"LAB-SQL01"</span><span class="p">),</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"Data team"</span><span class="p">));</span>
+
+<span class="k">match</span><span class="w"> </span><span class="n">owner</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="s">"LAB-SQL01"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">Some</span><span class="p">(</span><span class="n">team</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"LAB-SQL01 belongs to {team}"</span><span class="p">),</span>
+<span class="w">    </span><span class="nb">None</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"No owner recorded"</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="n">owner</span><span class="p">.</span><span class="n">remove</span><span class="p">(</span><span class="s">"LAB-WEB01"</span><span class="p">);</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">owner</span><span class="p">.</span><span class="n">contains_key</span><span class="p">(</span><span class="s">"LAB-WEB01"</span><span class="p">));</span><span class="w">    </span><span class="c1">// false</span>
+</code></pre></div>
+<p><code>get</code> returns an <code>Option</code>, because the key might not be there. <code>insert</code> replaces any value already under that key.</p>
+<h3 id="the-entry-api-counting">The entry API: counting</h3>
+<p>The most common job for a map is counting. <code>entry</code> finds a key's slot, and <code>or_insert</code> fills it if it's empty:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">codes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="mi">404</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">];</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">counts</span><span class="p">:</span><span class="w"> </span><span class="nc">HashMap</span><span class="o">&lt;</span><span class="kt">u16</span><span class="p">,</span><span class="w"> </span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HashMap</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="k">for</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">codes</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="o">*</span><span class="n">counts</span><span class="p">.</span><span class="n">entry</span><span class="p">(</span><span class="n">code</span><span class="p">).</span><span class="n">or_insert</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="c1">// counts: {200: 3, 404: 1, 500: 2}, in no particular order</span>
+</code></pre></div>
+<p><code>or_insert(0)</code> returns a <code>&amp;mut u32</code> to the count, and <code>*</code> reaches through it to add 1.</p>
+<p>A <code>HashMap</code> has <strong>no order</strong>: printing it twice can list the keys differently. To print in order, copy the pairs into a <code>Vec</code> and sort it, or use a <code>BTreeMap</code>, which keeps its keys sorted.</p>
+<h3 id="hashset-unique-values">HashSet: unique values</h3>
+<p>A <code>HashSet&lt;T&gt;</code> holds each value at most once, and answers "is this in it?" quickly:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">collections</span><span class="p">::</span><span class="n">HashSet</span><span class="p">;</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">expected</span><span class="p">:</span><span class="w"> </span><span class="nc">HashSet</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">"LAB-WEB01"</span><span class="p">,</span><span class="w"> </span><span class="s">"LAB-WEB02"</span><span class="p">,</span><span class="w"> </span><span class="s">"LAB-SQL01"</span><span class="p">].</span><span class="n">into_iter</span><span class="p">().</span><span class="n">collect</span><span class="p">();</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">scanned</span><span class="p">:</span><span class="w"> </span><span class="nc">HashSet</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">"LAB-WEB01"</span><span class="p">,</span><span class="w"> </span><span class="s">"LAB-SQL01"</span><span class="p">,</span><span class="w"> </span><span class="s">"LAB-FAKE99"</span><span class="p">].</span><span class="n">into_iter</span><span class="p">().</span><span class="n">collect</span><span class="p">();</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">missing</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">_</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">expected</span><span class="p">.</span><span class="n">difference</span><span class="p">(</span><span class="o">&amp;</span><span class="n">scanned</span><span class="p">).</span><span class="n">collect</span><span class="p">();</span><span class="w">     </span><span class="c1">// in expected, not scanned</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">extra</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">_</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scanned</span><span class="p">.</span><span class="n">difference</span><span class="p">(</span><span class="o">&amp;</span><span class="n">expected</span><span class="p">).</span><span class="n">collect</span><span class="p">();</span><span class="w">       </span><span class="c1">// scanned, not expected</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">both</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">_</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">expected</span><span class="p">.</span><span class="n">intersection</span><span class="p">(</span><span class="o">&amp;</span><span class="n">scanned</span><span class="p">).</span><span class="n">collect</span><span class="p">();</span>
+</code></pre></div>
+<p><code>insert</code> returns <code>false</code> when the value was already there, which is a quick way to spot duplicates.</p>
+<h3 id="choosing">Choosing</h3>
+<table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Items in order, by position</td>
+<td><code>Vec</code></td>
+</tr>
+<tr>
+<td>To find a value by a key, or count things</td>
+<td><code>HashMap</code> (or <code>BTreeMap</code> for sorted keys)</td>
+</tr>
+<tr>
+<td>Each value once, or to compare two groups</td>
+<td><code>HashSet</code> (or <code>BTreeSet</code> for sorted)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>Vec</code> is a <code>[System.Collections.Generic.List[T]]</code> (not <code>@()</code>, which makes a new array on every <code>+=</code>), <code>HashMap</code> is <code>@{}</code>, and <code>HashSet</code> is <code>[System.Collections.Generic.HashSet[T]]</code>. <code>Compare-Object</code> does what <code>difference</code> does here. One difference: a PowerShell hashtable's keys ignore case by default; a Rust map's don't, so <code>"lab-web01"</code> and <code>"LAB-WEB01"</code> are two keys.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To find servers missing from a scan you could loop over one <code>Vec</code> calling <code>contains</code> on the other (fine for a handful, slow for thousands, because it checks every item each time), sort both and walk them together, or put them in <code>HashSet</code>s and use <code>difference</code> (the clearest and fastest for most sizes). Reach for the set.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Indexing with <code>[i]</code> panics on a bad position, and a panic in a tool someone runs from a scheduled task leaves only a stack message in a log. When a position or key comes from outside (a file, an argument), use <code>get</code> and handle <code>None</code>.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">collections</span><span class="p">::</span><span class="n">HashMap</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">codes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="mi">404</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="mi">302</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">counts</span><span class="p">:</span><span class="w"> </span><span class="nc">HashMap</span><span class="o">&lt;</span><span class="kt">u16</span><span class="p">,</span><span class="w"> </span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HashMap</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">codes</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="o">*</span><span class="n">counts</span><span class="p">.</span><span class="n">entry</span><span class="p">(</span><span class="n">code</span><span class="p">).</span><span class="n">or_insert</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{counts:?}"</span><span class="p">);</span><span class="w">                     </span><span class="c1">// run it twice: the order can change</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">sorted</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">_</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">counts</span><span class="p">.</span><span class="n">into_iter</span><span class="p">().</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="n">sorted</span><span class="p">.</span><span class="n">sort</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{sorted:?}"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>Count log entries per status code, and compare the servers a scan covered with the ones it should have:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="c1">// logcount - count status codes per server, and find servers missing from a scan.</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">collections</span><span class="p">::{</span><span class="n">BTreeMap</span><span class="p">,</span><span class="w"> </span><span class="n">HashMap</span><span class="p">,</span><span class="w"> </span><span class="n">HashSet</span><span class="p">};</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// server, status code: as if read from a log</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">entries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">(</span><span class="s">"LAB-WEB01"</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s">"LAB-WEB01"</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s">"LAB-WEB01"</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">),</span>
+<span class="w">        </span><span class="p">(</span><span class="s">"LAB-WEB02"</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s">"LAB-WEB02"</span><span class="p">,</span><span class="w"> </span><span class="mi">404</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s">"LAB-WEB02"</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s">"LAB-WEB02"</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">),</span>
+<span class="w">        </span><span class="p">(</span><span class="s">"LAB-SQL01"</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">),</span>
+<span class="w">    </span><span class="p">];</span>
+
+<span class="w">    </span><span class="c1">// status code -&gt; count, kept in code order by BTreeMap</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">per_code</span><span class="p">:</span><span class="w"> </span><span class="nc">BTreeMap</span><span class="o">&lt;</span><span class="kt">u16</span><span class="p">,</span><span class="w"> </span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BTreeMap</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="c1">// server -&gt; its error count</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">errors</span><span class="p">:</span><span class="w"> </span><span class="nc">HashMap</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HashMap</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">entries</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="o">*</span><span class="n">per_code</span><span class="p">.</span><span class="n">entry</span><span class="p">(</span><span class="n">code</span><span class="p">).</span><span class="n">or_insert</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">500</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="o">*</span><span class="n">errors</span><span class="p">.</span><span class="n">entry</span><span class="p">(</span><span class="n">server</span><span class="p">).</span><span class="n">or_insert</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Entries per status code:"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">&amp;</span><span class="n">per_code</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  {code}: {n}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">worst</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="p">(</span><span class="o">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">errors</span><span class="p">.</span><span class="n">into_iter</span><span class="p">().</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="n">worst</span><span class="p">.</span><span class="n">sort_by</span><span class="p">(</span><span class="o">|</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">|</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="mf">1.</span><span class="n">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">a</span><span class="p">.</span><span class="mi">1</span><span class="p">).</span><span class="n">then</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="mf">0.</span><span class="n">cmp</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="mi">0</span><span class="p">)));</span><span class="w">     </span><span class="c1">// most errors first, then by name</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Server errors:"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">&amp;</span><span class="n">worst</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  {server}: {n}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">expected</span><span class="p">:</span><span class="w"> </span><span class="nc">HashSet</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">"LAB-WEB01"</span><span class="p">,</span><span class="w"> </span><span class="s">"LAB-WEB02"</span><span class="p">,</span><span class="w"> </span><span class="s">"LAB-SQL01"</span><span class="p">,</span><span class="w"> </span><span class="s">"LAB-FS01"</span><span class="p">].</span><span class="n">into_iter</span><span class="p">().</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">scanned</span><span class="p">:</span><span class="w"> </span><span class="nc">HashSet</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entries</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="o">*</span><span class="n">server</span><span class="p">).</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">missing</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;&amp;&amp;</span><span class="kt">str</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">expected</span><span class="p">.</span><span class="n">difference</span><span class="p">(</span><span class="o">&amp;</span><span class="n">scanned</span><span class="p">).</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="n">missing</span><span class="p">.</span><span class="n">sort</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">missing</span><span class="p">.</span><span class="n">is_empty</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Every expected server is in the log."</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Missing from the log: {missing:?}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>sort_by</code> takes a <strong>closure</strong> (a small inline function, <code>|a, b| ...</code>) that compares two items; tomorrow covers closures properly. <code>b.1.cmp(&amp;a.1)</code> compares the counts backwards, for "most first".</li>
+<li><code>entries.iter().map(...).collect()</code> builds the set from the log; Day 12 explains that line too.</li>
+</ul>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Run the example. Which server has the most errors, and which is missing from the log?</li>
+<li>Add three more entries, one of them for a server that isn't on the expected list. Print the servers that are in the log but not expected.</li>
+<li>Change <code>per_code</code> to a <code>HashMap</code> and run it several times. What changes in the output?</li>
+<li>Make a <code>HashMap&lt;&amp;str, Vec&lt;u16&gt;&gt;</code> that keeps every status code each server returned, using <code>entry(server).or_insert_with(Vec::new).push(code)</code>, and print it sorted by server.</li>
+<li>Use <code>HashSet::insert</code>'s return value to print any server name that appears twice in a list of names.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between <code>v[3]</code> and <code>v.get(3)</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>v[3]</code> panics if there's no item 3; <code>v.get(3)</code> returns <code>Some(&amp;item)</code> or <code>None</code>.</p>
+</details>
+</li>
+<li>
+<p>What does <code>*counts.entry(key).or_insert(0) += 1</code> do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Finds the key's count, starting it at 0 if the key is new, and adds 1 to it.</p>
+</details>
+</li>
+<li>
+<p>Why might a <code>HashMap</code> print in a different order each time?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It keeps no order. Sort the pairs into a <code>Vec</code>, or use a <code>BTreeMap</code>, for a fixed order.</p>
+</details>
+</li>
+<li>
+<p>Which collection would you use to find servers missing from a scan?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Two <code>HashSet</code>s and <code>difference</code>.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/rust/day-11-logcount.rs" download="logcount.rs">Download this lesson&rsquo;s example script (logcount.rs)</a></p>
+<div class="lesson-done" data-progress="rust/day-11" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-10.html"><small>&larr; Previous</small>Day 10: Error handling</a><a class="next" href="day-12.html"><small>Next &rarr;</small>Day 12: Iterators and closures</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

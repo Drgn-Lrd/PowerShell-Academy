@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 17: Traits and generics · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 17: Traits and generics">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Rust course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="rust/day-01"><span class="day">1</span>Why Rust, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="rust/day-02"><span class="day">2</span>Cargo and your first program</a></li><li><a href="day-03.html" data-progress="rust/day-03"><span class="day">3</span>Variables and types</a></li><li><a href="day-04.html" data-progress="rust/day-04"><span class="day">4</span>Control flow</a></li><li><a href="day-05.html" data-progress="rust/day-05"><span class="day">5</span>Functions</a></li><li><a href="day-06.html" data-progress="rust/day-06"><span class="day">6</span>Ownership</a></li><li><a href="day-07.html" data-progress="rust/day-07"><span class="day">7</span>Borrowing</a></li><li><a href="day-08.html" data-progress="rust/day-08"><span class="day">8</span>Structs and methods</a></li><li><a href="day-09.html" data-progress="rust/day-09"><span class="day">9</span>Enums and match</a></li><li><a href="day-10.html" data-progress="rust/day-10"><span class="day">10</span>Error handling</a></li><li><a href="day-11.html" data-progress="rust/day-11"><span class="day">11</span>Collections</a></li><li><a href="day-12.html" data-progress="rust/day-12"><span class="day">12</span>Iterators and closures</a></li><li><a href="day-13.html" data-progress="rust/day-13"><span class="day">13</span>Files and paths</a></li><li><a href="day-14.html" data-progress="rust/day-14"><span class="day">14</span>Command-line arguments</a></li><li><a href="day-15.html" data-progress="rust/day-15"><span class="day">15</span>Crates and dependencies</a></li><li><a href="day-16.html" data-progress="rust/day-16"><span class="day">16</span>Modules and project structure</a></li><li><a href="day-17.html" data-progress="rust/day-17" class="current" aria-current="page"><span class="day">17</span>Traits and generics</a></li><li><a href="day-18.html" data-progress="rust/day-18"><span class="day">18</span>Testing</a></li><li><a href="day-19.html" data-progress="rust/day-19"><span class="day">19</span>Processes and the network</a></li><li><a href="day-20.html" data-progress="rust/day-20"><span class="day">20</span>Capstone: a log summary tool</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Rust</a> &rsaquo; Day 17</div>
+<h1 id="day-17-traits-and-generics">Day 17: Traits and generics</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> understand traits as shared behavior, implement <code>Display</code> for your own types, derive the common traits, write generic functions with trait bounds, and use <code>impl Trait</code> and <code>dyn Trait</code>.</p>
+<p><strong>Time:</strong> about 25 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="what-a-trait-is">What a trait is</h3>
+<p>A <strong>trait</strong> names something a type can do. <code>Display</code> means "can be shown to a person"; <code>Clone</code> means "can be copied"; <code>Iterator</code> means "hands out items one at a time". A type <strong>implements</strong> a trait by providing its methods, and from then on any code that asks for "something that can do this" accepts it.</p>
+<p>You've been using traits all along: <code>{}</code> in <code>println!</code> works for types that implement <code>Display</code>, <code>{:?}</code> for <code>Debug</code>, and <code>.lines()</code> came from the <code>BufRead</code> trait (which is why you had to <code>use</code> it).</p>
+<h3 id="implementing-display">Implementing Display</h3>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">fmt</span><span class="p">;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Disk</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">drive</span><span class="p">:</span><span class="w"> </span><span class="kt">char</span><span class="p">,</span>
+<span class="w">    </span><span class="n">size_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="n">free_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">fmt</span><span class="p">::</span><span class="n">Display</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Disk</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">fmt</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">fmt</span><span class="p">::</span><span class="n">Formatter</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">fmt</span><span class="p">::</span><span class="nb">Result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">write!</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="s">"{}: {:.1} of {:.0} GB free"</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">drive</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">free_gb</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">size_gb</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Disk</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">drive</span><span class="p">:</span><span class="w"> </span><span class="o">'</span><span class="na">D</span><span class="o">'</span><span class="p">,</span><span class="w"> </span><span class="n">size_gb</span><span class="p">:</span><span class="w"> </span><span class="mf">500.0</span><span class="p">,</span><span class="w"> </span><span class="n">free_gb</span><span class="p">:</span><span class="w"> </span><span class="mf">42.0</span><span class="w"> </span><span class="p">};</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{d}"</span><span class="p">);</span><span class="w">                    </span><span class="c1">// D: 42.0 of 500 GB free</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">to_string</span><span class="p">();</span><span class="w">          </span><span class="c1">// Display also gives you to_string()</span>
+</code></pre></div>
+<p><code>write!</code> is <code>println!</code> for a formatter. Implement <code>Display</code> for what a person should read, and derive <code>Debug</code> for what a developer needs.</p>
+<h3 id="deriving-traits">Deriving traits</h3>
+<p>Many traits can be written for you with <code>#[derive(...)]</code>:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="cp">#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]</span>
+<span class="k">enum</span><span class="w"> </span><span class="nc">Status</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Warning</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Critical</span><span class="p">,</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Trait</th>
+<th>Gives you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Debug</code></td>
+<td><code>{:?}</code> printing</td>
+</tr>
+<tr>
+<td><code>Clone</code></td>
+<td><code>.clone()</code></td>
+</tr>
+<tr>
+<td><code>Copy</code></td>
+<td>copies instead of moves, for small types (Day 6)</td>
+</tr>
+<tr>
+<td><code>PartialEq</code>, <code>Eq</code></td>
+<td><code>==</code> and <code>!=</code></td>
+</tr>
+<tr>
+<td><code>PartialOrd</code>, <code>Ord</code></td>
+<td><code>&lt;</code>, <code>&gt;</code>, <code>sort()</code>, <code>max()</code>: an enum's variants compare in the order they're written, so <code>Critical</code> is the greatest here</td>
+</tr>
+<tr>
+<td><code>Hash</code></td>
+<td>use as a <code>HashMap</code> key or in a <code>HashSet</code></td>
+</tr>
+<tr>
+<td><code>Default</code></td>
+<td><code>Status::default()</code>, with <code>#[default]</code> on one variant</td>
+</tr>
+</tbody>
+</table>
+<h3 id="generic-functions">Generic functions</h3>
+<p>A <strong>generic</strong> function works for many types. A <strong>trait bound</strong> says what those types must be able to do:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">print_all</span><span class="o">&lt;</span><span class="n">T</span><span class="p">:</span><span class="w"> </span><span class="nc">fmt</span><span class="p">::</span><span class="n">Display</span><span class="o">&gt;</span><span class="p">(</span><span class="n">title</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">items</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="n">T</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{title}:"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">items</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  {item}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">print_all</span><span class="p">(</span><span class="s">"Disks"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">disks</span><span class="p">);</span><span class="w">       </span><span class="c1">// works for Vec&lt;Disk&gt;</span>
+<span class="n">print_all</span><span class="p">(</span><span class="s">"Ports"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[</span><span class="mi">80</span><span class="p">,</span><span class="w"> </span><span class="mi">443</span><span class="p">]);</span><span class="w">   </span><span class="c1">// and for numbers, which implement Display too</span>
+</code></pre></div>
+<p><code>T</code> is a placeholder for a type, and <code>T: fmt::Display</code> is the bound. Without the bound, <code>{item}</code> wouldn't compile, because Rust can't know every possible <code>T</code> can be shown. Several bounds join with <code>+</code> (<code>T: Display + Clone</code>), and long ones can move into a <code>where</code> clause after the parameters.</p>
+<p>The compiler makes a separate copy of a generic function for each type it's used with, so generics cost nothing at run time.</p>
+<h3 id="impl-trait">impl Trait</h3>
+<p><code>impl Trait</code> is a shorter way to write a bound in a parameter, and the only practical way to return an iterator:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">item</span><span class="p">:</span><span class="w"> </span><span class="nc">impl</span><span class="w"> </span><span class="n">fmt</span><span class="p">::</span><span class="n">Display</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{item}"</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Server</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">low_disks</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">below</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">impl</span><span class="w"> </span><span class="nb">Iterator</span><span class="o">&lt;</span><span class="n">Item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Disk</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">disks</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">filter</span><span class="p">(</span><span class="k">move</span><span class="w"> </span><span class="o">|</span><span class="n">d</span><span class="o">|</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">free_gb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">size_gb</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">below</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>low_disks</code> returns "some iterator of <code>&amp;Disk</code>", without spelling out the long real type of a <code>filter</code> chain. <code>move</code> lets the closure keep its own copy of <code>below</code>.</p>
+<h3 id="your-own-traits-and-dyn">Your own traits, and dyn</h3>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">trait</span><span class="w"> </span><span class="n">Check</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="p">;</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">status</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Status</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Any type can implement <code>Check</code>. To keep <strong>different</strong> types in one list, use a <strong>trait object</strong>, <code>Box&lt;dyn Check&gt;</code>: a pointer to something that implements <code>Check</code>, decided while the program runs:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">checks</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">Box</span><span class="o">&lt;</span><span class="k">dyn</span><span class="w"> </span><span class="n">Check</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="nb">Box</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">disk</span><span class="p">),</span><span class="w"> </span><span class="nb">Box</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">service</span><span class="p">)];</span>
+<span class="k">for</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">&amp;</span><span class="n">checks</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{} {:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">name</span><span class="p">(),</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">status</span><span class="p">());</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Generics (<code>T: Check</code>) are decided when compiling and are slightly faster; <code>dyn Check</code> lets one list hold different types.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p>A trait is like an interface in .NET (<code>IComparable</code>, <code>IDisposable</code>). Implementing <code>Display</code> is like overriding <code>ToString()</code> in a PowerShell class, and deriving <code>PartialOrd</code> is like implementing <code>IComparable</code> so <code>Sort-Object</code> works. PowerShell finds methods while running; Rust checks at compile time that a type has every method a trait needs.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To let a function accept several types you can write a generic with a bound (<code>fn f&lt;T: Check&gt;(x: &amp;T)</code>: fast, one type per call), use <code>impl Check</code> in the parameter (the same thing, shorter), or take <code>&amp;dyn Check</code> (one compiled function, any type at run time). For a list that mixes types, use <code>Box&lt;dyn Check&gt;</code>, or an enum with one variant per type when the set of types is fixed (Day 9).</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p><code>Debug</code> output can include every field of a struct, including a password or key held in one. For a type that holds a secret, write <code>Debug</code> yourself and print <code>"***"</code> for that field, so it never lands in a log through a <code>{:?}</code> someone adds later.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">fmt</span><span class="p">;</span>
+
+<span class="cp">#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]</span>
+<span class="k">enum</span><span class="w"> </span><span class="nc">Status</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">Ok</span><span class="p">,</span><span class="w"> </span><span class="n">Warning</span><span class="p">,</span><span class="w"> </span><span class="n">Critical</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">fmt</span><span class="p">::</span><span class="n">Display</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">fmt</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">fmt</span><span class="p">::</span><span class="n">Formatter</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">fmt</span><span class="p">::</span><span class="nb">Result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="bp">self</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="nb">Ok</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"OK"</span><span class="p">,</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="n">Warning</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Warning"</span><span class="p">,</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="n">Critical</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Critical"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">        </span><span class="fm">write!</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="s">"{text}"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">all</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="n">Status</span><span class="p">::</span><span class="n">Warning</span><span class="p">,</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="nb">Ok</span><span class="p">,</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="n">Critical</span><span class="p">,</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="nb">Ok</span><span class="p">];</span>
+<span class="w">    </span><span class="n">all</span><span class="p">.</span><span class="n">sort</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{all:?}"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Worst: {}"</span><span class="p">,</span><span class="w"> </span><span class="n">all</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">max</span><span class="p">().</span><span class="n">unwrap</span><span class="p">());</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="n">Warning</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="nb">Ok</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>The Day 8 servers, now with <code>Display</code>, derived traits, a generic printer, an iterator-returning method and a trait for checks of different kinds:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="c1">// checks - Display, derived traits, generics, impl Trait and dyn Trait on the server model.</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">fmt</span><span class="p">;</span>
+
+<span class="cp">#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]</span>
+<span class="k">enum</span><span class="w"> </span><span class="nc">Status</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Warning</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Critical</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">fmt</span><span class="p">::</span><span class="n">Display</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">fmt</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">fmt</span><span class="p">::</span><span class="n">Formatter</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">fmt</span><span class="p">::</span><span class="nb">Result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">f</span><span class="p">.</span><span class="n">write_str</span><span class="p">(</span><span class="k">match</span><span class="w"> </span><span class="bp">self</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Status</span><span class="p">::</span><span class="nb">Ok</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"OK"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Status</span><span class="p">::</span><span class="n">Warning</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Warning"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Status</span><span class="p">::</span><span class="n">Critical</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Critical"</span><span class="p">,</span>
+<span class="w">        </span><span class="p">})</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="sd">/// Anything that can be checked and reported.</span>
+<span class="k">trait</span><span class="w"> </span><span class="n">Check</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="p">;</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">status</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Status</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="cp">#[derive(Debug, Clone)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Disk</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">server</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="n">drive</span><span class="p">:</span><span class="w"> </span><span class="kt">char</span><span class="p">,</span>
+<span class="w">    </span><span class="n">size_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="n">free_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Disk</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">percent_free</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">size_gb</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">free_gb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">size_gb</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">fmt</span><span class="p">::</span><span class="n">Display</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Disk</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">fmt</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">fmt</span><span class="p">::</span><span class="n">Formatter</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">fmt</span><span class="p">::</span><span class="nb">Result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">write!</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="s">"{} {}: {:.1}% free ({:.0} of {:.0} GB)"</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">drive</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">percent_free</span><span class="p">(),</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">free_gb</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">size_gb</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Check</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Disk</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">format!</span><span class="p">(</span><span class="s">"{} disk {}:"</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">drive</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">status</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Status</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">match</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">percent_free</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">p</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">10.0</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="n">Critical</span><span class="p">,</span>
+<span class="w">            </span><span class="n">p</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">20.0</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="n">Warning</span><span class="p">,</span>
+<span class="w">            </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="nb">Ok</span><span class="p">,</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Service</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">server</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="n">running</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Check</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Service</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">format!</span><span class="p">(</span><span class="s">"{} service {}"</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">name</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">status</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Status</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">running</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="nb">Ok</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="n">Critical</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Server</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="n">disks</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">Disk</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Server</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">new</span><span class="p">(</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Self</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Server</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="nc">name</span><span class="p">.</span><span class="n">to_uppercase</span><span class="p">(),</span><span class="w"> </span><span class="n">disks</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">add_disk</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">drive</span><span class="p">:</span><span class="w"> </span><span class="kt">char</span><span class="p">,</span><span class="w"> </span><span class="n">size_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">free_gb</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">disks</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">Disk</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">server</span><span class="p">:</span><span class="w"> </span><span class="nc">self</span><span class="p">.</span><span class="n">name</span><span class="p">.</span><span class="n">clone</span><span class="p">(),</span><span class="w"> </span><span class="n">drive</span><span class="p">,</span><span class="w"> </span><span class="n">size_gb</span><span class="p">,</span><span class="w"> </span><span class="n">free_gb</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="sd">/// The disks below `percent` free, without building a new list.</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">low_disks</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">percent</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">impl</span><span class="w"> </span><span class="nb">Iterator</span><span class="o">&lt;</span><span class="n">Item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Disk</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">disks</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">filter</span><span class="p">(</span><span class="k">move</span><span class="w"> </span><span class="o">|</span><span class="n">d</span><span class="o">|</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">percent_free</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">percent</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">fmt</span><span class="p">::</span><span class="n">Display</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Server</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">fmt</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">fmt</span><span class="p">::</span><span class="n">Formatter</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">fmt</span><span class="p">::</span><span class="nb">Result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">write!</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="s">"{} ({} disk{})"</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">disks</span><span class="p">.</span><span class="n">len</span><span class="p">(),</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">disks</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">""</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"s"</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="sd">/// Print any list of things that can be displayed.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">print_all</span><span class="o">&lt;</span><span class="n">T</span><span class="p">:</span><span class="w"> </span><span class="nc">fmt</span><span class="p">::</span><span class="n">Display</span><span class="o">&gt;</span><span class="p">(</span><span class="n">title</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">items</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="n">T</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{title}:"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">items</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  {item}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Server</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="s">"lab-sql01"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">sql</span><span class="p">.</span><span class="n">add_disk</span><span class="p">(</span><span class="sc">'C'</span><span class="p">,</span><span class="w"> </span><span class="mf">120.0</span><span class="p">,</span><span class="w"> </span><span class="mf">60.0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">sql</span><span class="p">.</span><span class="n">add_disk</span><span class="p">(</span><span class="sc">'D'</span><span class="p">,</span><span class="w"> </span><span class="mf">500.0</span><span class="p">,</span><span class="w"> </span><span class="mf">140.0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">sql</span><span class="p">.</span><span class="n">add_disk</span><span class="p">(</span><span class="sc">'L'</span><span class="p">,</span><span class="w"> </span><span class="mf">200.0</span><span class="p">,</span><span class="w"> </span><span class="mf">15.0</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">web</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Server</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="s">"lab-web01"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">web</span><span class="p">.</span><span class="n">add_disk</span><span class="p">(</span><span class="sc">'C'</span><span class="p">,</span><span class="w"> </span><span class="mf">120.0</span><span class="p">,</span><span class="w"> </span><span class="mf">19.5</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">print_all</span><span class="p">(</span><span class="s">"Servers"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[</span><span class="o">&amp;</span><span class="n">sql</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">web</span><span class="p">]);</span>
+<span class="w">    </span><span class="n">print_all</span><span class="p">(</span><span class="s">"Disks on LAB-SQL01"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">sql</span><span class="p">.</span><span class="n">disks</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">sql</span><span class="p">.</span><span class="n">low_disks</span><span class="p">(</span><span class="mf">10.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Low: {d}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">checks</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">Box</span><span class="o">&lt;</span><span class="k">dyn</span><span class="w"> </span><span class="n">Check</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">sql</span><span class="p">.</span><span class="n">disks</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">chain</span><span class="p">(</span><span class="o">&amp;</span><span class="n">web</span><span class="p">.</span><span class="n">disks</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">checks</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="nb">Box</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="n">clone</span><span class="p">()));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">checks</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="nb">Box</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">Service</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">server</span><span class="p">:</span><span class="w"> </span><span class="s">"LAB-WEB01"</span><span class="p">.</span><span class="n">into</span><span class="p">(),</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"W3SVC"</span><span class="p">.</span><span class="n">into</span><span class="p">(),</span><span class="w"> </span><span class="n">running</span><span class="p">:</span><span class="w"> </span><span class="nc">true</span><span class="w"> </span><span class="p">}));</span>
+<span class="w">    </span><span class="n">checks</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="nb">Box</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">Service</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">server</span><span class="p">:</span><span class="w"> </span><span class="s">"LAB-SQL01"</span><span class="p">.</span><span class="n">into</span><span class="p">(),</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"MSSQLSERVER"</span><span class="p">.</span><span class="n">into</span><span class="p">(),</span><span class="w"> </span><span class="n">running</span><span class="p">:</span><span class="w"> </span><span class="nc">false</span><span class="w"> </span><span class="p">}));</span>
+
+<span class="w">    </span><span class="n">checks</span><span class="p">.</span><span class="n">sort_by_key</span><span class="p">(</span><span class="o">|</span><span class="n">c</span><span class="o">|</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">cmp</span><span class="p">::</span><span class="n">Reverse</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="n">status</span><span class="p">()));</span><span class="w">      </span><span class="c1">// worst first</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">&amp;</span><span class="n">checks</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{:&lt;9} {}"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">status</span><span class="p">().</span><span class="n">to_string</span><span class="p">(),</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">name</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">worst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">checks</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">c</span><span class="o">|</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">status</span><span class="p">()).</span><span class="n">max</span><span class="p">().</span><span class="n">unwrap_or</span><span class="p">(</span><span class="n">Status</span><span class="p">::</span><span class="nb">Ok</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Overall: {worst}"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>print_all</code> takes <code>&amp;[&amp;sql, &amp;web]</code> too, because <code>&amp;Server</code> implements <code>Display</code> whenever <code>Server</code> does.</li>
+<li><code>{:&lt;9}</code> pads to 9 characters, but only for types that respect padding, so the status is turned into a <code>String</code> first; <code>f.write_str</code> in <code>Status</code>'s own <code>Display</code> doesn't pad.</li>
+<li><code>std::cmp::Reverse</code> flips an ordering, so <code>sort_by_key</code> puts the greatest (Critical) first.</li>
+</ul>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Run the example. What's the overall status, and which check causes it?</li>
+<li>Use <code>{:&gt;9}</code> on <code>c.status()</code> without <code>.to_string()</code>. What happens to the alignment? Change <code>Status</code>'s <code>fmt</code> to <code>f.pad(...)</code> instead of <code>f.write_str(...)</code> and try again.</li>
+<li>Add a third kind of check, <code>Certificate { server, days_left: i64 }</code>, with Critical under 14 days and Warning under 30, and add one to the list.</li>
+<li>Write a generic <code>fn worst&lt;T: Check&gt;(items: &amp;[T]) -&gt; Option&lt;Status&gt;</code> and call it with <code>&amp;sql.disks</code>. Can you call it with <code>&amp;checks</code>? Why not? (Hint: <code>checks</code> holds <code>Box&lt;dyn Check&gt;</code>, not a type that implements <code>Check</code>.)</li>
+<li>Derive <code>Default</code> on <code>Status</code> with <code>#[default]</code> on <code>Ok</code>, and use <code>Status::default()</code> instead of <code>Status::Ok</code> in <code>unwrap_or</code>.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does implementing <code>Display</code> for a type give you?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>{}</code> formatting in <code>println!</code> and <code>format!</code>, and <code>.to_string()</code>.</p>
+</details>
+</li>
+<li>
+<p>What does <code>T: fmt::Display</code> mean in <code>fn print_all&lt;T: fmt::Display&gt;</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>T</code> can be any type, as long as it implements <code>Display</code>; it's a trait bound.</p>
+</details>
+</li>
+<li>
+<p>When would you return <code>impl Iterator&lt;Item = &amp;Disk&gt;</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>To return an iterator chain without building a list and without writing out its long real type.</p>
+</details>
+</li>
+<li>
+<p>When do you need <code>Box&lt;dyn Check&gt;</code> instead of a generic?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>When one collection must hold different types that all implement the trait.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/rust/day-17-checks.rs" download="checks.rs">Download this lesson&rsquo;s example script (checks.rs)</a></p>
+<div class="lesson-done" data-progress="rust/day-17" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-16.html"><small>&larr; Previous</small>Day 16: Modules and project structure</a><a class="next" href="day-18.html"><small>Next &rarr;</small>Day 18: Testing</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

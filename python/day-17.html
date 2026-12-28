@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 17: Python and Windows · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 17: Python and Windows">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Python course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="python/day-01"><span class="day">1</span>Why Python, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="python/day-02"><span class="day">2</span>Values, variables and printing</a></li><li><a href="day-03.html" data-progress="python/day-03"><span class="day">3</span>Working with text</a></li><li><a href="day-04.html" data-progress="python/day-04"><span class="day">4</span>Lists and loops</a></li><li><a href="day-05.html" data-progress="python/day-05"><span class="day">5</span>Decisions</a></li><li><a href="day-06.html" data-progress="python/day-06"><span class="day">6</span>Dictionaries and sets</a></li><li><a href="day-07.html" data-progress="python/day-07"><span class="day">7</span>Functions</a></li><li><a href="day-08.html" data-progress="python/day-08"><span class="day">8</span>Reading and writing files</a></li><li><a href="day-09.html" data-progress="python/day-09"><span class="day">9</span>Folders and file housekeeping</a></li><li><a href="day-10.html" data-progress="python/day-10"><span class="day">10</span>Errors and exceptions</a></li><li><a href="day-11.html" data-progress="python/day-11"><span class="day">11</span>CSV and JSON</a></li><li><a href="day-12.html" data-progress="python/day-12"><span class="day">12</span>Scripts with arguments</a></li><li><a href="day-13.html" data-progress="python/day-13"><span class="day">13</span>Running other programs</a></li><li><a href="day-14.html" data-progress="python/day-14"><span class="day">14</span>Logs and regular expressions</a></li><li><a href="day-15.html" data-progress="python/day-15"><span class="day">15</span>Packages, pip and virtual environments</a></li><li><a href="day-16.html" data-progress="python/day-16"><span class="day">16</span>Talking to web services</a></li><li><a href="day-17.html" data-progress="python/day-17" class="current" aria-current="page"><span class="day">17</span>Python and Windows</a></li><li><a href="day-18.html" data-progress="python/day-18"><span class="day">18</span>Dates, times and scheduling</a></li><li><a href="day-19.html" data-progress="python/day-19"><span class="day">19</span>Readable, tested code</a></li><li><a href="day-20.html" data-progress="python/day-20"><span class="day">20</span>Capstone: certificate expiry report</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Python</a> &rsaquo; Day 17</div>
+<h1 id="day-17-python-and-windows">Day 17: Python and Windows</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> read environment variables and the registry from Python, get service states and event log entries through Windows' own tools, handle Windows paths and permissions, and decide when PowerShell is the better tool.</p>
+<p><strong>Time:</strong> about 25 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="environment-variables">Environment variables</h3>
+<p><code>os.environ</code> is a dictionary of the process's environment variables:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"COMPUTERNAME"</span><span class="p">])</span>               <span class="c1"># a KeyError if it isn't set</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"USERDOMAIN"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">))</span>     <span class="c1"># a default instead</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"PATH"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">pathsep</span><span class="p">))</span>     <span class="c1"># PATH as a list of folders</span>
+</code></pre></div>
+<p>Names aren't case-sensitive on Windows, as in PowerShell's <code>$env:</code>. Setting <code>os.environ["X"] = "1"</code> changes it for this script and any program it starts, not for Windows as a whole.</p>
+<h3 id="reading-the-registry-with-winreg">Reading the registry with winreg</h3>
+<p><code>winreg</code> comes with Python on Windows. Open a key, read values, close it:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">winreg</span>
+
+<span class="n">path</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"SOFTWARE\Microsoft\Windows NT\CurrentVersion"</span>
+<span class="k">with</span> <span class="n">winreg</span><span class="o">.</span><span class="n">OpenKey</span><span class="p">(</span><span class="n">winreg</span><span class="o">.</span><span class="n">HKEY_LOCAL_MACHINE</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">key</span><span class="p">:</span>
+    <span class="n">product</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">winreg</span><span class="o">.</span><span class="n">QueryValueEx</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">"ProductName"</span><span class="p">)</span>
+    <span class="n">build</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">winreg</span><span class="o">.</span><span class="n">QueryValueEx</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">"CurrentBuild"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">product</span><span class="p">,</span> <span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><code>QueryValueEx</code> returns the value and its type; the <code>_</code> throws the type away.</li>
+<li>A missing value raises <code>FileNotFoundError</code>.</li>
+<li>Opening a key reads it by default. Writing needs <code>winreg.KEY_SET_VALUE</code> and, under <code>HKEY_LOCAL_MACHINE</code>, an elevated window.</li>
+<li><code>ProductName</code> says "Windows 10" even on Windows 11, for compatibility. The build number tells them apart: 22000 and up is Windows 11, and Windows Server 2022 is 20348.</li>
+</ul>
+<h3 id="services-and-event-logs">Services and event logs</h3>
+<p>Python has no built-in module for services or event logs. The <code>pywin32</code> package can reach them, but for reading, asking Windows' own tools (Day 13) is simpler and needs nothing installed:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">powershell_json</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run a PowerShell command that ends in ConvertTo-Json and return the parsed result."""</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"powershell.exe"</span><span class="p">,</span> <span class="s2">"-NoProfile"</span><span class="p">,</span> <span class="s2">"-NonInteractive"</span><span class="p">,</span> <span class="s2">"-Command"</span><span class="p">,</span> <span class="n">command</span><span class="p">],</span>
+                       <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"PowerShell exited with </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">returncode</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">else</span> <span class="p">[]</span>
+
+<span class="n">events</span> <span class="o">=</span> <span class="n">powershell_json</span><span class="p">(</span>
+    <span class="s2">"ConvertTo-Json -Depth 2 -InputObject @(Get-WinEvent -FilterHashtable @{LogName='System'; Level=2} "</span>
+    <span class="s2">"-MaxEvents 5 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, ProviderName, Message)"</span><span class="p">)</span>
+</code></pre></div>
+<p><code>ConvertTo-Json -InputObject @(...)</code> always returns a list, even for one item, so the Python side doesn't need two cases.</p>
+<h3 id="paths-and-permissions">Paths and permissions</h3>
+<ul>
+<li>Use <code>pathlib.Path</code>, and raw strings for Windows paths: <code>Path(r"C:\Lab\Logs")</code>. In a normal string, <code>"C:\new"</code> contains a newline character.</li>
+<li><code>Path.home()</code> is the user's profile folder. <code>os.environ["ProgramData"]</code> and <code>os.environ["TEMP"]</code> find the others without hard-coding drive letters.</li>
+<li><code>PermissionError</code> is what you get for a file you can't read or one another program has locked (Day 10). Python can't change NTFS permissions on its own; <code>icacls</code> (Command Prompt, Day 7) or PowerShell's <code>Get-Acl</code>/<code>Set-Acl</code> can.</li>
+<li>To check whether the script is running elevated: <code>ctypes.windll.shell32.IsUserAnAdmin()</code> returns 1 or 0.</li>
+</ul>
+<h3 id="python-or-powershell">Python or PowerShell?</h3>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Better fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Services, event logs, IIS, Active Directory, certificates in the store, remoting</td>
+<td><strong>PowerShell</strong>: built in, and Windows hands it real objects</td>
+</tr>
+<tr>
+<td>Text, logs, CSV and JSON wrangling, calculations</td>
+<td>Either; Python is often shorter and faster</td>
+</tr>
+<tr>
+<td>Web APIs, data work, anything that also runs on Linux</td>
+<td><strong>Python</strong></td>
+</tr>
+<tr>
+<td>A tool many Windows admins will maintain</td>
+<td><strong>PowerShell</strong>: they already read it</td>
+</tr>
+</tbody>
+</table>
+<p>Mixing them is normal: Python can call PowerShell for the Windows parts, and PowerShell can run a Python script and read its JSON.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>os.environ["X"]</code> is <code>$env:X</code>, <code>winreg.QueryValueEx</code> is <code>Get-ItemPropertyValue</code>, and <code>HKEY_LOCAL_MACHINE</code> is <code>HKLM:</code>. PowerShell treats the registry as a drive you can <code>cd</code> into; Python opens one key at a time.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To read a service's state you can parse <code>sc query</code> (no dependencies, but text in the system's language), call <code>Get-Service</code> through PowerShell and read JSON (reliable, slower to start), or use <code>pywin32</code>'s <code>win32serviceutil.QueryServiceStatus</code> (fast and native, but a package to install and approve). For an occasional check, the PowerShell route is the easiest to read.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Read the registry freely, but write to it only when you mean to, under <code>HKEY_CURRENT_USER</code> where possible, after exporting the key with <code>reg export</code> so you can put it back. A script that changes <code>HKEY_LOCAL_MACHINE</code> affects every user and every service on the machine.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>On your Windows lab machine:</p>
+<div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">winreg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"COMPUTERNAME"</span><span class="p">],</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"USERNAME"</span><span class="p">]</span>
+<span class="go">('LAB-WEB01', 'Test')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">winreg</span><span class="o">.</span><span class="n">OpenKey</span><span class="p">(</span><span class="n">winreg</span><span class="o">.</span><span class="n">HKEY_LOCAL_MACHINE</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"SOFTWARE\Microsoft\Windows NT\CurrentVersion"</span><span class="p">)</span> <span class="k">as</span> <span class="n">k</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">winreg</span><span class="o">.</span><span class="n">QueryValueEx</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"CurrentBuild"</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">('20348', 1)</span>
+</code></pre></div>
+<p>Your names and build will differ. The <code>1</code> is the value's type, <code>REG_SZ</code> (a string).</p>
+<h2 id="example">Example</h2>
+<p>First make a lab value to read, in PowerShell (no elevation needed):</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-Path</span> <span class="s1">'HKCU:\Software\LabAcademy'</span> <span class="n">-Force</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="nb">Set-ItemProperty</span> <span class="n">-Path</span> <span class="s1">'HKCU:\Software\LabAcademy'</span> <span class="n">-Name</span> <span class="s1">'Environment'</span> <span class="n">-Value</span> <span class="s1">'Lab'</span>
+</code></pre></div>
+<p>Then this script gathers facts about the machine: some through Python, some through PowerShell:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># winfacts.py - Windows facts from Python: environment, registry, services and recent errors.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">!=</span> <span class="s2">"win32"</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="s2">"winfacts.py reads the Windows registry and services, so it only runs on Windows."</span><span class="p">)</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ctypes</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">winreg</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">reg_value</span><span class="p">(</span><span class="n">hive</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Read one registry value, or return default if the key or value isn't there."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">winreg</span><span class="o">.</span><span class="n">OpenKey</span><span class="p">(</span><span class="n">hive</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">key</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">winreg</span><span class="o">.</span><span class="n">QueryValueEx</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">name</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">default</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">powershell_json</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run a PowerShell command that ends in ConvertTo-Json and return the parsed result."""</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"powershell.exe"</span><span class="p">,</span> <span class="s2">"-NoProfile"</span><span class="p">,</span> <span class="s2">"-NonInteractive"</span><span class="p">,</span> <span class="s2">"-Command"</span><span class="p">,</span> <span class="n">command</span><span class="p">],</span>
+                       <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"PowerShell exited with </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">returncode</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">else</span> <span class="p">[]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">nt</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"SOFTWARE\Microsoft\Windows NT\CurrentVersion"</span>
+    <span class="n">build</span> <span class="o">=</span> <span class="n">reg_value</span><span class="p">(</span><span class="n">winreg</span><span class="o">.</span><span class="n">HKEY_LOCAL_MACHINE</span><span class="p">,</span> <span class="n">nt</span><span class="p">,</span> <span class="s2">"CurrentBuild"</span><span class="p">,</span> <span class="s2">"?"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Computer:     </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'COMPUTERNAME'</span><span class="p">)</span><span class="si">}</span><span class="s2">  (user </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'USERNAME'</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Windows:      </span><span class="si">{</span><span class="n">reg_value</span><span class="p">(</span><span class="n">winreg</span><span class="o">.</span><span class="n">HKEY_LOCAL_MACHINE</span><span class="p">,</span><span class="w"> </span><span class="n">nt</span><span class="p">,</span><span class="w"> </span><span class="s1">'ProductName'</span><span class="p">)</span><span class="si">}</span><span class="s2">, build </span><span class="si">{</span><span class="n">build</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Elevated:     </span><span class="si">{</span><span class="s1">'yes'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">ctypes</span><span class="o">.</span><span class="n">windll</span><span class="o">.</span><span class="n">shell32</span><span class="o">.</span><span class="n">IsUserAnAdmin</span><span class="p">()</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'no'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">env</span> <span class="o">=</span> <span class="n">reg_value</span><span class="p">(</span><span class="n">winreg</span><span class="o">.</span><span class="n">HKEY_CURRENT_USER</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"Software\LabAcademy"</span><span class="p">,</span> <span class="s2">"Environment"</span><span class="p">,</span> <span class="s2">"not set"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Lab setting:  </span><span class="si">{</span><span class="n">env</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">services</span> <span class="o">=</span> <span class="n">powershell_json</span><span class="p">(</span>
+        <span class="s2">"ConvertTo-Json -InputObject @(Get-Service -Name W3SVC, MSSQLSERVER, Spooler "</span>
+        <span class="s2">"-ErrorAction SilentlyContinue | Select-Object Name, @{n='Status';e={</span><span class="se">\"</span><span class="s2">$($_.Status)</span><span class="se">\"</span><span class="s2">}})"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Services:"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">services</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s1">'Name'</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;12</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s1">'Status'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">errors</span> <span class="o">=</span> <span class="n">powershell_json</span><span class="p">(</span>
+        <span class="s2">"ConvertTo-Json -InputObject @(Get-WinEvent -FilterHashtable @{LogName='System'; Level=2} "</span>
+        <span class="s2">"-MaxEvents 3 -ErrorAction SilentlyContinue | Select-Object @{n='Time';e={$_.TimeCreated.ToString('s')}}, "</span>
+        <span class="s2">"Id, ProviderName)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Latest System errors:"</span> <span class="k">if</span> <span class="n">errors</span> <span class="k">else</span> <span class="s2">"No errors in the System log."</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">errors</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">e</span><span class="p">[</span><span class="s1">'Time'</span><span class="p">]</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">e</span><span class="p">[</span><span class="s1">'Id'</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;5</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">e</span><span class="p">[</span><span class="s1">'ProviderName'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
+<ul>
+<li>A service that doesn't exist is simply left out, because of <code>-ErrorAction SilentlyContinue</code>.</li>
+<li><code>"$($_.Status)"</code> turns the status into text like <code>Running</code>; otherwise Windows PowerShell sends a number.</li>
+<li>The imports of <code>ctypes</code> and <code>winreg</code> come after the Windows check, so the script stops with a clear message on another system instead of an import error.</li>
+</ul>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Make the lab registry value, then run the example. Change the value to <code>Test</code> and run it again.</li>
+<li>Add <code>UBR</code> (the update build revision, the number after the dot in <code>20348.2849</code>) from the same registry key, and print the full build.</li>
+<li>Add <code>Get-Service</code> for one service that doesn't exist on your machine. Is it reported? Change the script so missing services are listed as <code>not installed</code>.</li>
+<li>Write the same report in PowerShell. Count the lines of each. Which parts were easier in which language?</li>
+<li>Delete the lab key when you're done: <code>Remove-Item 'HKCU:\Software\LabAcademy'</code>.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>How do you read an environment variable with a default?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>os.environ.get("NAME", "default")</code>.</p>
+</details>
+</li>
+<li>
+<p>What does <code>winreg.QueryValueEx</code> return?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A tuple of the value and its registry type, like <code>('20348', 1)</code>.</p>
+</details>
+</li>
+<li>
+<p>Why ask PowerShell for service states instead of reading <code>sc query</code> text?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>ConvertTo-Json</code> gives structured data that doesn't change with the system's language or the tool's wording.</p>
+</details>
+</li>
+<li>
+<p>Name one job where PowerShell is the better fit, and one where Python is.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>PowerShell: services, event logs, IIS, Active Directory, the certificate store or remoting. Python: web APIs, heavy text or data work, or something that also has to run on Linux.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/python/day-17-winfacts.py" download="winfacts.py">Download this lesson&rsquo;s example script (winfacts.py)</a></p>
+<div class="lesson-done" data-progress="python/day-17" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-16.html"><small>&larr; Previous</small>Day 16: Talking to web services</a><a class="next" href="day-18.html"><small>Next &rarr;</small>Day 18: Dates, times and scheduling</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

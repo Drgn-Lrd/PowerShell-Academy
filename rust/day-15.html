@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 15: Crates and dependencies · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 15: Crates and dependencies">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Rust course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="rust/day-01"><span class="day">1</span>Why Rust, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="rust/day-02"><span class="day">2</span>Cargo and your first program</a></li><li><a href="day-03.html" data-progress="rust/day-03"><span class="day">3</span>Variables and types</a></li><li><a href="day-04.html" data-progress="rust/day-04"><span class="day">4</span>Control flow</a></li><li><a href="day-05.html" data-progress="rust/day-05"><span class="day">5</span>Functions</a></li><li><a href="day-06.html" data-progress="rust/day-06"><span class="day">6</span>Ownership</a></li><li><a href="day-07.html" data-progress="rust/day-07"><span class="day">7</span>Borrowing</a></li><li><a href="day-08.html" data-progress="rust/day-08"><span class="day">8</span>Structs and methods</a></li><li><a href="day-09.html" data-progress="rust/day-09"><span class="day">9</span>Enums and match</a></li><li><a href="day-10.html" data-progress="rust/day-10"><span class="day">10</span>Error handling</a></li><li><a href="day-11.html" data-progress="rust/day-11"><span class="day">11</span>Collections</a></li><li><a href="day-12.html" data-progress="rust/day-12"><span class="day">12</span>Iterators and closures</a></li><li><a href="day-13.html" data-progress="rust/day-13"><span class="day">13</span>Files and paths</a></li><li><a href="day-14.html" data-progress="rust/day-14"><span class="day">14</span>Command-line arguments</a></li><li><a href="day-15.html" data-progress="rust/day-15" class="current" aria-current="page"><span class="day">15</span>Crates and dependencies</a></li><li><a href="day-16.html" data-progress="rust/day-16"><span class="day">16</span>Modules and project structure</a></li><li><a href="day-17.html" data-progress="rust/day-17"><span class="day">17</span>Traits and generics</a></li><li><a href="day-18.html" data-progress="rust/day-18"><span class="day">18</span>Testing</a></li><li><a href="day-19.html" data-progress="rust/day-19"><span class="day">19</span>Processes and the network</a></li><li><a href="day-20.html" data-progress="rust/day-20"><span class="day">20</span>Capstone: a log summary tool</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Rust</a> &rsaquo; Day 15</div>
+<h1 id="day-15-crates-and-dependencies">Day 15: Crates and dependencies</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> find and add crates, understand versions in <code>Cargo.toml</code> and <code>Cargo.lock</code>, update on purpose, check a crate before you trust it, and vendor everything so a machine without internet access can build your tool.</p>
+<p><strong>Time:</strong> about 25 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="crates-and-cratesio">Crates and crates.io</h3>
+<p>A <strong>crate</strong> is a package of Rust code. Your project is one; <code>clap</code> from yesterday is another. Public crates live on <a href="https://crates.io">crates.io</a>, with their documentation on <a href="https://docs.rs">docs.rs</a>.</p>
+<div class="language-text highlight"><pre><span></span><code>cargo add chrono              add the latest version to Cargo.toml
+cargo add serde --features derive
+cargo add walkdir@2.5         a particular version
+cargo remove chrono
+</code></pre></div>
+<p><code>cargo add</code> edits the <code>[dependencies]</code> section of <code>Cargo.toml</code>:</p>
+<div class="language-toml highlight"><pre><span></span><code><span class="k">[package]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"logscan"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.2.0"</span>
+<span class="n">edition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2024"</span>
+
+<span class="k">[dependencies]</span>
+<span class="n">clap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"4.6"</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"derive"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="n">walkdir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2.5"</span>
+</code></pre></div>
+<p>The next <code>cargo build</code> downloads the crates (and the crates they depend on), compiles them once, and keeps them for later builds.</p>
+<h3 id="versions">Versions</h3>
+<p>Crates use <strong>semantic versioning</strong>: <code>MAJOR.MINOR.PATCH</code>. A patch fixes bugs, a minor version adds things without breaking anything, and a major version may break code that uses it.</p>
+<p><code>walkdir = "2.5"</code> means "2.5.0 or any later 2.x": Cargo takes newer compatible versions, never 3.0. (For crates still at <code>0.x</code>, the second number counts as the major one.) Pin an exact version with <code>"=2.5.0"</code> only when you have a reason.</p>
+<h3 id="cargolock">Cargo.lock</h3>
+<p>The first build writes <code>Cargo.lock</code>: the <strong>exact</strong> version of every crate used, dependencies of dependencies included, with a checksum of each. Later builds use exactly those, so the tool builds the same next month and on another machine.</p>
+<ul>
+<li>Keep <code>Cargo.lock</code> in source control for programs.</li>
+<li><code>cargo update</code> moves every crate to the newest version <code>Cargo.toml</code> allows, and rewrites the lock file. <code>cargo update -p clap</code> updates one.</li>
+<li><code>cargo tree</code> shows every crate and what pulled it in. <code>cargo tree -d</code> shows crates included at two versions.</li>
+<li><code>cargo build --locked</code> fails instead of changing <code>Cargo.lock</code>, which is what you want for a release build.</li>
+</ul>
+<h3 id="checking-a-crate-before-you-trust-it">Checking a crate before you trust it</h3>
+<p>A crate's code runs inside your program with your program's permissions, and a crate with a build script runs code on <strong>your machine</strong> while it compiles. Before adding one:</p>
+<ul>
+<li><strong>Name:</strong> look-alike names (<code>clapp</code>, <code>walk-dir</code>) are a known trick.</li>
+<li><strong>The crates.io page:</strong> downloads, how long it's been around, how recently it was updated, its repository and its owners.</li>
+<li><strong>What it pulls in:</strong> <code>cargo tree -p &lt;crate&gt;</code> after adding it. One small crate can bring dozens.</li>
+<li><strong>Known problems:</strong> <code>cargo audit</code> (install it with <code>cargo install cargo-audit</code>) checks <code>Cargo.lock</code> against the RustSec database of reported vulnerabilities.</li>
+<li><strong>Your organization's rules:</strong> an approved list or an internal mirror comes first.</li>
+</ul>
+<p>The standard library already covers a lot: files, paths, processes, networking, collections and threads. Use it when it does the job.</p>
+<h3 id="vendoring-building-with-no-internet">Vendoring: building with no internet</h3>
+<p>Servers on a closed network can't reach crates.io. <code>cargo vendor</code> copies the source of every crate in <code>Cargo.lock</code> into a <code>vendor</code> folder in the project:</p>
+<div class="language-text highlight"><pre><span></span><code>cargo vendor
+</code></pre></div>
+<p>It prints the setting to add to <code>.cargo/config.toml</code> in the project, so Cargo uses the folder instead of the internet:</p>
+<div class="language-toml highlight"><pre><span></span><code><span class="k">[source.crates-io]</span>
+<span class="n">replace-with</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"vendored-sources"</span>
+
+<span class="k">[source.vendored-sources]</span>
+<span class="n">directory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"vendor"</span>
+</code></pre></div>
+<p>Copy the whole project, <code>vendor</code> included, to the closed network and build with:</p>
+<div class="language-text highlight"><pre><span></span><code>cargo build --release --offline --locked
+</code></pre></div>
+<p><code>--offline</code> refuses to touch the network, and <code>--locked</code> refuses to change <code>Cargo.lock</code>. The closed machine still needs the Rust toolchain itself, installed from the offline installer.</p>
+<p>Often simpler still: build the <code>.exe</code> on a connected machine and copy only that. A Rust release build needs no runtime and no crates on the machine that runs it.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p>crates.io is the PowerShell Gallery, <code>cargo add</code> is <code>Install-Module</code> for one project (not the whole machine), and <code>Cargo.lock</code> is like pinning every module and every module it needs with <code>RequiredVersion</code>. Vendoring is like <code>Save-Module</code> into a folder you carry to a server without internet access.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To get a tool onto a closed network you can copy the built <code>.exe</code> (simplest: nothing else is needed to run it), vendor the crates and build there (when the code must be built on that network), or point Cargo at an internal registry mirror your organization runs. Choose by what your security team approves.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p><code>cargo install</code> and <code>cargo build</code> run build scripts from every crate, so add crates only after checking them, and update them on purpose (with <code>cargo audit</code> afterwards), not by accident. Commit <code>Cargo.lock</code>, build releases with <code>--locked</code>, and review what <code>cargo update</code> changed before you ship it.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>In your Day 14 project:</p>
+<div class="language-text highlight"><pre><span></span><code>cargo tree
+cargo tree -d
+cargo add walkdir
+cargo tree -p walkdir
+cargo remove walkdir
+</code></pre></div>
+<p>How many crates does <code>clap</code> bring in? Does anything appear twice?</p>
+<h2 id="example">Example</h2>
+<p>The finished <code>Cargo.toml</code> for the log tool, with a release profile that makes a small, fast <code>.exe</code>, and the vendoring setting beside it:</p>
+<div class="language-toml highlight"><pre><span></span><code><span class="c1"># Cargo.toml - the log tool's manifest.</span>
+<span class="k">[package]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"logscan"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.2.0"</span>
+<span class="n">edition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2024"</span>
+<span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Copy matching lines from .log files into one report"</span>
+
+<span class="k">[dependencies]</span>
+<span class="n">clap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"4.6"</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"derive"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">[profile.release]</span>
+<span class="n">opt-level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w">          </span><span class="c1"># optimize for speed (the default for release)</span>
+<span class="n">lto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">             </span><span class="c1"># optimize across crates: slower to build, smaller and faster to run</span>
+<span class="n">codegen-units</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="c1"># one unit, for the best optimization</span>
+<span class="n">strip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">           </span><span class="c1"># leave debug symbols out of the .exe</span>
+<span class="n">panic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"abort"</span><span class="w">        </span><span class="c1"># stop at once on a panic, instead of unwinding: smaller .exe</span>
+</code></pre></div>
+<p>And <code>.cargo/config.toml</code>, added after running <code>cargo vendor</code>:</p>
+<div class="language-toml highlight"><pre><span></span><code><span class="c1"># .cargo/config.toml - build from the vendor folder, never from the internet.</span>
+<span class="k">[source.crates-io]</span>
+<span class="n">replace-with</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"vendored-sources"</span>
+
+<span class="k">[source.vendored-sources]</span>
+<span class="n">directory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"vendor"</span>
+</code></pre></div>
+<p>The steps, from connected machine to closed network:</p>
+<div class="language-text highlight"><pre><span></span><code>cargo build --release              # on the connected machine: fills Cargo.lock
+cargo vendor                       # copies every crate's source into .\vendor
+(add .cargo\config.toml as above)
+cargo build --release --offline --locked     # proves it builds with no network
+(copy the whole folder to the closed network, and run the same build there)
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Add the release profile to your Day 14 project, build with <code>cargo build --release</code>, and compare the size of <code>target\release\logscan.exe</code> with and without it.</li>
+<li>Look up <code>clap</code> on crates.io: how many downloads, who owns it, when was the last release, and where is its repository?</li>
+<li>Run <code>cargo vendor</code>, add <code>.cargo\config.toml</code>, then disconnect the network (or set <code>$env:CARGO_NET_OFFLINE = "true"</code>) and build with <code>--offline --locked</code>. Did it build?</li>
+<li>Change <code>clap = "4.6"</code> to <code>"=4.5.0"</code> and build with <code>--locked</code>. What does Cargo say, and why?</li>
+<li>If your machine can install it, run <code>cargo install cargo-audit</code>, then <code>cargo audit</code> in the project. Remove the vendor folder and config when you're done, or keep them if this tool is going to a closed network.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does <code>walkdir = "2.5"</code> allow Cargo to use?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>2.5.0 or any later 2.x version, but not 3.0.</p>
+</details>
+</li>
+<li>
+<p>What does <code>Cargo.lock</code> record, and should a program's be committed?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The exact version and checksum of every crate used; yes, so builds are repeatable.</p>
+</details>
+</li>
+<li>
+<p>What do <code>--offline</code> and <code>--locked</code> do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>--offline</code> refuses to use the network; <code>--locked</code> refuses to change <code>Cargo.lock</code>.</p>
+</details>
+</li>
+<li>
+<p>What's the simplest way to get a Rust tool onto a machine without internet access?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Build the release <code>.exe</code> on a connected machine and copy just that file; it needs no runtime or crates to run.</p>
+</details>
+</li>
+</ol><p class="download">Download this lesson&rsquo;s example files: <a href="../scripts/rust/day-15-Cargo.toml" download="Cargo.toml">Cargo.toml</a>, <a href="../scripts/rust/day-15-config.toml" download="config.toml">config.toml</a></p>
+<div class="lesson-done" data-progress="rust/day-15" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-14.html"><small>&larr; Previous</small>Day 14: Command-line arguments</a><a class="next" href="day-16.html"><small>Next &rarr;</small>Day 16: Modules and project structure</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

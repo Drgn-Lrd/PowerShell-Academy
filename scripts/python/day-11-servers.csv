@@ -1,0 +1,4 @@
+name,role,ip,os
+LAB-WEB01,web,10.10.20.21,Windows Server 2022
+LAB-WEB02,web,10.10.20.22,Windows Server 2022
+LAB-SQL01,sql,10.10.20.31,Windows Server 2022

@@ -1,0 +1,8 @@
+{
+  "generated": "2026-12-28T09:00:00Z",
+  "servers": [
+    {"name": "LAB-WEB01", "status": "up", "app_version": "4.2.1"},
+    {"name": "LAB-WEB02", "status": "up", "app_version": "4.2.0"},
+    {"name": "LAB-SQL01", "status": "degraded", "app_version": "4.2.1"}
+  ]
+}

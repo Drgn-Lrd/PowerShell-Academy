@@ -1,0 +1,6 @@
+# .cargo/config.toml - build from the vendor folder, never from the internet.
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"

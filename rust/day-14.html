@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 14: Command-line arguments · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 14: Command-line arguments">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Rust course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="rust/day-01"><span class="day">1</span>Why Rust, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="rust/day-02"><span class="day">2</span>Cargo and your first program</a></li><li><a href="day-03.html" data-progress="rust/day-03"><span class="day">3</span>Variables and types</a></li><li><a href="day-04.html" data-progress="rust/day-04"><span class="day">4</span>Control flow</a></li><li><a href="day-05.html" data-progress="rust/day-05"><span class="day">5</span>Functions</a></li><li><a href="day-06.html" data-progress="rust/day-06"><span class="day">6</span>Ownership</a></li><li><a href="day-07.html" data-progress="rust/day-07"><span class="day">7</span>Borrowing</a></li><li><a href="day-08.html" data-progress="rust/day-08"><span class="day">8</span>Structs and methods</a></li><li><a href="day-09.html" data-progress="rust/day-09"><span class="day">9</span>Enums and match</a></li><li><a href="day-10.html" data-progress="rust/day-10"><span class="day">10</span>Error handling</a></li><li><a href="day-11.html" data-progress="rust/day-11"><span class="day">11</span>Collections</a></li><li><a href="day-12.html" data-progress="rust/day-12"><span class="day">12</span>Iterators and closures</a></li><li><a href="day-13.html" data-progress="rust/day-13"><span class="day">13</span>Files and paths</a></li><li><a href="day-14.html" data-progress="rust/day-14" class="current" aria-current="page"><span class="day">14</span>Command-line arguments</a></li><li><a href="day-15.html" data-progress="rust/day-15"><span class="day">15</span>Crates and dependencies</a></li><li><a href="day-16.html" data-progress="rust/day-16"><span class="day">16</span>Modules and project structure</a></li><li><a href="day-17.html" data-progress="rust/day-17"><span class="day">17</span>Traits and generics</a></li><li><a href="day-18.html" data-progress="rust/day-18"><span class="day">18</span>Testing</a></li><li><a href="day-19.html" data-progress="rust/day-19"><span class="day">19</span>Processes and the network</a></li><li><a href="day-20.html" data-progress="rust/day-20"><span class="day">20</span>Capstone: a log summary tool</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Rust</a> &rsaquo; Day 14</div>
+<h1 id="day-14-command-line-arguments">Day 14: Command-line arguments</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> read arguments with <code>std::env::args</code>, then build a proper command line with the <code>clap</code> crate: switches, values, defaults, help text and checks, with exit codes a script can act on.</p>
+<p><strong>Time:</strong> about 25 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="stdenvargs">std::env::args</h3>
+<p>Everything typed after the program's name arrives as an iterator of <code>String</code>s:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">args</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">env</span><span class="p">::</span><span class="n">args</span><span class="p">().</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{args:?}"</span><span class="p">);</span><span class="w">       </span><span class="c1">// ["logscan.exe", "--path", "C:\\Lab\\Logs"]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Item 0 is the program itself. With <code>cargo run</code>, put the program's arguments after <code>--</code> so Cargo doesn't take them: <code>cargo run -- --path C:\Lab\Logs</code>.</p>
+<p>That's fine for one positional value, as Day 13 used. For switches, defaults, numbers and help, you'd be writing your own parser. The <code>clap</code> crate does that, and it's what most Rust command-line tools use.</p>
+<h3 id="adding-clap">Adding clap</h3>
+<div class="language-text highlight"><pre><span></span><code>cargo add clap --features derive
+</code></pre></div>
+<p>That adds a line to <code>Cargo.toml</code> and fetches the crate on the next build. Tomorrow covers crates properly, including machines with no internet access.</p>
+<h3 id="describing-the-arguments-as-a-struct">Describing the arguments as a struct</h3>
+<p>With the <code>derive</code> feature, you describe the arguments as a struct, and clap writes the parser:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="k">use</span><span class="w"> </span><span class="n">clap</span><span class="p">::</span><span class="n">Parser</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">path</span><span class="p">::</span><span class="n">PathBuf</span><span class="p">;</span>
+
+<span class="sd">/// Copy matching lines from the .log files under a folder into one report.</span>
+<span class="cp">#[derive(Parser)]</span>
+<span class="cp">#[command(version)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Args</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="sd">/// Folder to scan (subfolders included)</span>
+<span class="w">    </span><span class="cp">#[arg(short, long, default_value = r</span><span class="s">"C:\Lab\Logs"</span><span class="cp">)]</span>
+<span class="w">    </span><span class="n">path</span><span class="p">:</span><span class="w"> </span><span class="nc">PathBuf</span><span class="p">,</span>
+
+<span class="w">    </span><span class="sd">/// Text to look for</span>
+<span class="w">    </span><span class="cp">#[arg(long, default_value = </span><span class="s">"ERROR"</span><span class="cp">)]</span>
+<span class="w">    </span><span class="n">pattern</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+
+<span class="w">    </span><span class="sd">/// Ignore upper and lower case when matching</span>
+<span class="w">    </span><span class="cp">#[arg(short, long)]</span>
+<span class="w">    </span><span class="n">ignore_case</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Args</span><span class="p">::</span><span class="n">parse</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{} {} {}"</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">path</span><span class="p">.</span><span class="n">display</span><span class="p">(),</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">pattern</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">ignore_case</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>The <code>///</code> comments become the help text: the one on the struct describes the program, the others each argument.</li>
+<li><code>#[arg(long)]</code> makes <code>--pattern</code>; <code>short</code> adds <code>-p</code> (the first letter); a field name's <code>_</code> becomes <code>-</code> (<code>--ignore-case</code>).</li>
+<li>A <code>bool</code> field is a switch: <code>true</code> if it's typed.</li>
+<li><code>default_value</code> is used when the argument is left out. A field with no default and no <code>Option</code> is <strong>required</strong>.</li>
+<li>An <code>Option&lt;PathBuf&gt;</code> field is optional with no default: <code>None</code> if it's left out.</li>
+<li>The type does the checking: a <code>u32</code> field refuses <code>--days ten</code>, and a <code>PathBuf</code> field gives you a path.</li>
+<li><code>#[command(version)]</code> adds <code>--version</code>, using the version in <code>Cargo.toml</code>.</li>
+</ul>
+<h3 id="help-for-free">Help for free</h3>
+<div class="language-text highlight"><pre><span></span><code>&gt; logscan --help
+Copy matching lines from the .log files under a folder into one report
+
+Usage: logscan.exe [OPTIONS]
+
+Options:
+  -p, --path &lt;PATH&gt;        Folder to scan (subfolders included) [default: C:\Lab\Logs]
+      --pattern &lt;PATTERN&gt;  Text to look for [default: ERROR]
+  -i, --ignore-case        Ignore upper and lower case when matching
+  -h, --help               Print help
+  -V, --version            Print version
+</code></pre></div>
+<p>A mistake gets a clear message, a hint and exit code 2:</p>
+<div class="language-text highlight"><pre><span></span><code>&gt; logscan --pattrn x
+error: unexpected argument '--pattrn' found
+
+  tip: a similar argument exists: '--pattern'
+
+Usage: logscan.exe --pattern &lt;PATTERN&gt;
+
+For more information, try '--help'.
+</code></pre></div>
+<h3 id="more-checks">More checks</h3>
+<div class="language-rust highlight"><pre><span></span><code><span class="sd">/// Maximum lines to copy (1 to 100000)</span>
+<span class="cp">#[arg(long, default_value_t = 1000, value_parser = clap::value_parser!(u32).range(1..=100_000))]</span>
+<span class="n">max</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+
+<span class="sd">/// Report format</span>
+<span class="cp">#[arg(long, value_enum, default_value_t = Format::Text)]</span>
+<span class="n">format</span><span class="p">:</span><span class="w"> </span><span class="nc">Format</span><span class="p">,</span>
+</code></pre></div>
+<p><code>default_value_t</code> takes a typed value instead of text. <code>value_parser</code> with <code>range</code> refuses numbers outside it. <code>value_enum</code> limits a value to an enum's variants (with <code>#[derive(clap::ValueEnum, Clone)]</code> on the enum). For checks that involve two arguments, check after <code>parse()</code> and exit with a message.</p>
+<h3 id="exit-codes">Exit codes</h3>
+<p>Pick a meaning for each code and say it in the help or a README. A common set: 0 success and nothing found, 1 success and something found (like <code>findstr</code>), 2 the tool couldn't do its job. <code>std::process::exit(code)</code> ends the program with a code; clap itself uses 2 for argument errors.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p>The <code>Args</code> struct is a <code>param()</code> block: a <code>bool</code> field is a <code>[switch]</code>, a field without a default is <code>[Parameter(Mandatory)]</code>, <code>value_enum</code> is <code>[ValidateSet()]</code>, <code>range</code> is <code>[ValidateRange()]</code>, and the <code>///</code> comments are comment-based help. Unlike PowerShell, arguments use two dashes for long names (<code>--path</code>) and one for single letters (<code>-p</code>).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p><code>std::env::args</code> is enough for a tool with one or two positional values and no switches. <code>clap</code> is the standard choice for anything more. Smaller parsers like <code>pico-args</code> or <code>lexopt</code> compile faster and add almost nothing to the program's size, at the cost of writing the help yourself. For a tool others will run, clap's help and suggestions are worth it.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Arguments are visible in the process list and in scheduled task definitions. Never take a password or key as an argument: read it from an environment variable with <code>std::env::var("NAME")</code> or from a protected file. And don't let an output path quietly replace a file: refuse unless a <code>--force</code> switch is given.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>In a new project (<code>cargo new argtry</code>, then <code>cargo add clap --features derive</code>), replace <code>main.rs</code> with the <code>Args</code> example from Read and try:</p>
+<div class="language-text highlight"><pre><span></span><code>cargo run -- --help
+cargo run -- -p D:\Logs --pattern WARN -i
+cargo run -- --pattrn x
+cargo run -- --version
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>Day 13's tool with real arguments: folder, pattern, output file, case, a limit, an overwrite check, and exit codes for each outcome:</p>
+<div class="language-rust highlight"><pre><span></span><code><span class="c1">// logscan (Day 14) - copy matching lines from the .log files under a folder into one report.</span>
+<span class="k">use</span><span class="w"> </span><span class="n">clap</span><span class="p">::</span><span class="n">Parser</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">error</span><span class="p">::</span><span class="n">Error</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">fs</span><span class="p">::{</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">File</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">io</span><span class="p">::{</span><span class="n">BufRead</span><span class="p">,</span><span class="w"> </span><span class="n">BufReader</span><span class="p">,</span><span class="w"> </span><span class="n">BufWriter</span><span class="p">,</span><span class="w"> </span><span class="n">Write</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">path</span><span class="p">::{</span><span class="n">Path</span><span class="p">,</span><span class="w"> </span><span class="n">PathBuf</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">process</span><span class="p">;</span>
+
+<span class="sd">/// Copy matching lines from the .log files under a folder into one report.</span>
+<span class="sd">///</span>
+<span class="sd">/// Exit codes: 0 no matches, 1 matches found, 2 couldn't scan.</span>
+<span class="cp">#[derive(Parser)]</span>
+<span class="cp">#[command(version)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Args</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="sd">/// Folder to scan (subfolders included)</span>
+<span class="w">    </span><span class="cp">#[arg(short, long, default_value = r</span><span class="s">"C:\Lab\Logs"</span><span class="cp">)]</span>
+<span class="w">    </span><span class="n">path</span><span class="p">:</span><span class="w"> </span><span class="nc">PathBuf</span><span class="p">,</span>
+
+<span class="w">    </span><span class="sd">/// Text to look for</span>
+<span class="w">    </span><span class="cp">#[arg(long, default_value = </span><span class="s">"ERROR"</span><span class="cp">)]</span>
+<span class="w">    </span><span class="n">pattern</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+
+<span class="w">    </span><span class="sd">/// Report file to write</span>
+<span class="w">    </span><span class="cp">#[arg(short, long, default_value = </span><span class="s">"errors-report.txt"</span><span class="cp">)]</span>
+<span class="w">    </span><span class="n">out</span><span class="p">:</span><span class="w"> </span><span class="nc">PathBuf</span><span class="p">,</span>
+
+<span class="w">    </span><span class="sd">/// Ignore upper and lower case when matching</span>
+<span class="w">    </span><span class="cp">#[arg(short, long)]</span>
+<span class="w">    </span><span class="n">ignore_case</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span>
+
+<span class="w">    </span><span class="sd">/// Stop after this many matching lines (1 to 100000)</span>
+<span class="w">    </span><span class="cp">#[arg(long, default_value_t = 10_000, value_parser = clap::value_parser!(u32).range(1..=100_000))]</span>
+<span class="w">    </span><span class="n">max</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+
+<span class="w">    </span><span class="sd">/// Replace the report file if it already exists</span>
+<span class="w">    </span><span class="cp">#[arg(long)]</span>
+<span class="w">    </span><span class="n">force</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">log_files</span><span class="p">(</span><span class="n">dir</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Path</span><span class="p">,</span><span class="w"> </span><span class="n">skip</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Path</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">PathBuf</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="nb">Box</span><span class="o">&lt;</span><span class="k">dyn</span><span class="w"> </span><span class="n">Error</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">entries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fs</span><span class="p">::</span><span class="n">read_dir</span><span class="p">(</span><span class="n">dir</span><span class="p">).</span><span class="n">map_err</span><span class="p">(</span><span class="o">|</span><span class="n">e</span><span class="o">|</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"can't list {}: {e}"</span><span class="p">,</span><span class="w"> </span><span class="n">dir</span><span class="p">.</span><span class="n">display</span><span class="p">()))</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">entries</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entry</span><span class="o">?</span><span class="p">.</span><span class="n">path</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">path</span><span class="p">.</span><span class="n">is_dir</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">found</span><span class="p">.</span><span class="n">extend</span><span class="p">(</span><span class="n">log_files</span><span class="p">(</span><span class="o">&amp;</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="n">skip</span><span class="p">)</span><span class="o">?</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">path</span><span class="p">.</span><span class="n">extension</span><span class="p">().</span><span class="n">is_some_and</span><span class="p">(</span><span class="o">|</span><span class="n">e</span><span class="o">|</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">eq_ignore_ascii_case</span><span class="p">(</span><span class="s">"log"</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">skip</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">found</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">path</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">found</span><span class="p">.</span><span class="n">sort</span><span class="p">();</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">found</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">args</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Args</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="nb">Box</span><span class="o">&lt;</span><span class="k">dyn</span><span class="w"> </span><span class="n">Error</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">pattern</span><span class="p">.</span><span class="n">is_empty</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="s">"--pattern can't be empty"</span><span class="p">.</span><span class="n">into</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">out</span><span class="p">.</span><span class="n">exists</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">args</span><span class="p">.</span><span class="n">force</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="fm">format!</span><span class="p">(</span><span class="s">"{} already exists; add --force to replace it"</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">out</span><span class="p">.</span><span class="n">display</span><span class="p">()).</span><span class="n">into</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">needle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">ignore_case</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">pattern</span><span class="p">.</span><span class="n">to_lowercase</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">pattern</span><span class="p">.</span><span class="n">clone</span><span class="p">()</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">log_files</span><span class="p">(</span><span class="o">&amp;</span><span class="n">args</span><span class="p">.</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">args</span><span class="p">.</span><span class="n">out</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BufWriter</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">File</span><span class="p">::</span><span class="n">create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">args</span><span class="p">.</span><span class="n">out</span><span class="p">).</span><span class="n">map_err</span><span class="p">(</span><span class="o">|</span><span class="n">e</span><span class="o">|</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"can't create {}: {e}"</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">out</span><span class="p">.</span><span class="n">display</span><span class="p">()))</span><span class="o">?</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">total</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="o">'</span><span class="na">files</span><span class="p">:</span><span class="w"> </span><span class="nc">for</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">&amp;</span><span class="n">files</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">reader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BufReader</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">File</span><span class="p">::</span><span class="n">open</span><span class="p">(</span><span class="n">file</span><span class="p">).</span><span class="n">map_err</span><span class="p">(</span><span class="o">|</span><span class="n">e</span><span class="o">|</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"can't open {}: {e}"</span><span class="p">,</span><span class="w"> </span><span class="n">file</span><span class="p">.</span><span class="n">display</span><span class="p">()))</span><span class="o">?</span><span class="p">);</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">reader</span><span class="p">.</span><span class="n">lines</span><span class="p">().</span><span class="n">enumerate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="n">map_err</span><span class="p">(</span><span class="o">|</span><span class="n">e</span><span class="o">|</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"{} line {}: {e}"</span><span class="p">,</span><span class="w"> </span><span class="n">file</span><span class="p">.</span><span class="n">display</span><span class="p">(),</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="o">?</span><span class="p">;</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="n">haystack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">ignore_case</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="n">to_lowercase</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="n">clone</span><span class="p">()</span><span class="w"> </span><span class="p">};</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">haystack</span><span class="p">.</span><span class="n">contains</span><span class="p">(</span><span class="o">&amp;</span><span class="n">needle</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="fm">writeln!</span><span class="p">(</span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="s">"{}:{}: {}"</span><span class="p">,</span><span class="w"> </span><span class="n">file</span><span class="p">.</span><span class="n">display</span><span class="p">(),</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="n">trim_end</span><span class="p">())</span><span class="o">?</span><span class="p">;</span>
+<span class="w">                </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">max</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="fm">eprintln!</span><span class="p">(</span><span class="s">"logscan: stopped at --max {} matches"</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">max</span><span class="p">);</span>
+<span class="w">                    </span><span class="k">break</span><span class="w"> </span><span class="nl">'files</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">out</span><span class="p">.</span><span class="n">flush</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{total} matching line(s) in {} file(s). Report: {}"</span><span class="p">,</span><span class="w"> </span><span class="n">files</span><span class="p">.</span><span class="n">len</span><span class="p">(),</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">out</span><span class="p">.</span><span class="n">display</span><span class="p">());</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Args</span><span class="p">::</span><span class="n">parse</span><span class="p">();</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">run</span><span class="p">(</span><span class="o">&amp;</span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">Ok</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">process</span><span class="p">::</span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+<span class="w">        </span><span class="nb">Ok</span><span class="p">(</span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">process</span><span class="p">::</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
+<span class="w">        </span><span class="nb">Err</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">eprintln!</span><span class="p">(</span><span class="s">"logscan: {e}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">process</span><span class="p">::</span><span class="n">exit</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>'files:</code> is a <strong>loop label</strong>: <code>break 'files</code> leaves the outer loop from inside the inner one.</li>
+<li>The report path is passed to <code>log_files</code> so a report named <code>.log</code> is never scanned.</li>
+</ul>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Build the example and run <code>--help</code> and <code>--version</code>. Where do the version and the description come from?</li>
+<li>Run it against your Day 13 lab folder, then again without <code>--force</code>. Read the message and check <code>$LASTEXITCODE</code>.</li>
+<li>Try <code>--max 0</code>, <code>--max lots</code> and <code>--pattrn x</code>. What does clap say each time?</li>
+<li>Add a <code>--days</code> option (a <code>u64</code>, default 0 meaning "all") that skips files not modified within that many days, using <code>fs::metadata(path)?.modified()?</code> and <code>SystemTime::now().duration_since(...)</code>.</li>
+<li>Run the release build from PowerShell in a script that acts on the exit code: <code>0</code> writes "clean", <code>1</code> opens the report with <code>notepad</code>, <code>2</code> writes an error.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why put <code>--</code> after <code>cargo run</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Everything after <code>--</code> goes to your program; before it, Cargo would treat the arguments as its own.</p>
+</details>
+</li>
+<li>
+<p>How does clap decide an argument is required?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A field with no default that isn't an <code>Option</code> (or a <code>bool</code>) is required.</p>
+</details>
+</li>
+<li>
+<p>Where does the text in <code>--help</code> come from?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The <code>///</code> doc comments on the struct and its fields, plus defaults and the version from <code>Cargo.toml</code>.</p>
+</details>
+</li>
+<li>
+<p>What exit code does clap give for a bad argument?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>2, after printing the error and usage.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/rust/day-14-logscan.rs" download="logscan.rs">Download this lesson&rsquo;s example script (logscan.rs)</a></p>
+<div class="lesson-done" data-progress="rust/day-14" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-13.html"><small>&larr; Previous</small>Day 13: Files and paths</a><a class="next" href="day-15.html"><small>Next &rarr;</small>Day 15: Crates and dependencies</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>
