@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 7: Functions · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 7: Functions">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Python course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="python/day-01"><span class="day">1</span>Why Python, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="python/day-02"><span class="day">2</span>Values, variables and printing</a></li><li><a href="day-03.html" data-progress="python/day-03"><span class="day">3</span>Working with text</a></li><li><a href="day-04.html" data-progress="python/day-04"><span class="day">4</span>Lists and loops</a></li><li><a href="day-05.html" data-progress="python/day-05"><span class="day">5</span>Decisions</a></li><li><a href="day-06.html" data-progress="python/day-06"><span class="day">6</span>Dictionaries and sets</a></li><li><a href="day-07.html" data-progress="python/day-07" class="current" aria-current="page"><span class="day">7</span>Functions</a></li><li><a href="day-08.html" data-progress="python/day-08"><span class="day">8</span>Reading and writing files</a></li><li><a href="day-09.html" data-progress="python/day-09"><span class="day">9</span>Folders and file housekeeping</a></li><li><a href="day-10.html" data-progress="python/day-10"><span class="day">10</span>Errors and exceptions</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-11" data-tour-at="11"><span class="day">11</span>CSV and JSON</a></li><li><a href="./#tour-12" data-tour-at="12"><span class="day">12</span>Scripts with arguments</a></li><li><a href="./#tour-13" data-tour-at="13"><span class="day">13</span>Running other programs</a></li><li><a href="./#tour-14" data-tour-at="14"><span class="day">14</span>Logs and regular expressions</a></li><li><a href="./#tour-15" data-tour-at="15"><span class="day">15</span>Packages, pip and virtual environments</a></li><li><a href="./#tour-16" data-tour-at="16"><span class="day">16</span>Talking to web services</a></li><li><a href="./#tour-17" data-tour-at="17"><span class="day">17</span>Python and Windows</a></li><li><a href="./#tour-18" data-tour-at="18"><span class="day">18</span>Dates, times and scheduling</a></li><li><a href="./#tour-19" data-tour-at="19"><span class="day">19</span>Readable, tested code</a></li><li><a href="./#tour-20" data-tour-at="20"><span class="day">20</span>Capstone: certificate expiry report</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Python</a> &rsaquo; Day 7</div>
+<h1 id="day-7-functions">Day 7: Functions</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> write functions with parameters, defaults and return values, document them with docstrings, and split a script into small pieces that each do one job.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="def">def</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">percent_free</span><span class="p">(</span><span class="n">size_gb</span><span class="p">,</span> <span class="n">free_gb</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">free_gb</span> <span class="o">/</span> <span class="n">size_gb</span> <span class="o">*</span> <span class="mi">100</span>
+
+<span class="n">p</span> <span class="o">=</span> <span class="n">percent_free</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">42</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>        <span class="c1"># 8.4%</span>
+</code></pre></div>
+<ul>
+<li><code>def</code> starts a function; the indented lines under it are its body.</li>
+<li>The names in brackets are its <strong>parameters</strong>. When you call it, the values you pass are its <strong>arguments</strong>.</li>
+<li><code>return</code> sends a value back and ends the function. A function with no <code>return</code> gives back <code>None</code>.</li>
+</ul>
+<p>Define a function before the line that calls it runs, which in a script usually means near the top.</p>
+<h3 id="defaults-and-keyword-arguments">Defaults and keyword arguments</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">status_for</span><span class="p">(</span><span class="n">percent</span><span class="p">,</span> <span class="n">warn_at</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">critical_at</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">percent</span> <span class="o">&lt;</span> <span class="n">critical_at</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Critical"</span>
+    <span class="k">if</span> <span class="n">percent</span> <span class="o">&lt;</span> <span class="n">warn_at</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Warning"</span>
+    <span class="k">return</span> <span class="s2">"OK"</span>
+
+<span class="n">status_for</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>                      <span class="c1"># 'Warning'</span>
+<span class="n">status_for</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="n">warn_at</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>          <span class="c1"># 'OK'</span>
+<span class="n">status_for</span><span class="p">(</span><span class="n">percent</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">critical_at</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span> <span class="c1"># 'Warning'</span>
+</code></pre></div>
+<ul>
+<li><code>warn_at=20</code> gives a parameter a <strong>default</strong>, used when the caller leaves it out.</li>
+<li>Naming arguments when you call (<code>warn_at=12</code>) makes the call readable and lets you skip the ones in between.</li>
+<li>Never use a list or dictionary as a default (<code>def f(items=[])</code>): Python makes it once and every call shares the same one. Use <code>None</code> and create the list inside.</li>
+</ul>
+<h3 id="returning-more-than-one-value">Returning more than one value</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">used_and_percent</span><span class="p">(</span><span class="n">size_gb</span><span class="p">,</span> <span class="n">free_gb</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">size_gb</span> <span class="o">-</span> <span class="n">free_gb</span><span class="p">,</span> <span class="n">free_gb</span> <span class="o">/</span> <span class="n">size_gb</span> <span class="o">*</span> <span class="mi">100</span>
+
+<span class="n">used</span><span class="p">,</span> <span class="n">percent</span> <span class="o">=</span> <span class="n">used_and_percent</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">42</span><span class="p">)</span>
+</code></pre></div>
+<p>The function returns a tuple; the caller unpacks it, as with <code>for server, drive in ...</code> on Day 5.</p>
+<h3 id="docstrings">Docstrings</h3>
+<p>A string on the first line of a function is its <strong>docstring</strong>: what it does, what it takes and what it returns. <code>help(status_for)</code> prints it, and editors show it when you hover.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">status_for</span><span class="p">(</span><span class="n">percent</span><span class="p">,</span> <span class="n">warn_at</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">critical_at</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return 'Critical', 'Warning' or 'OK' for a disk's percent free.</span>
+
+<span class="sd">    Below critical_at is Critical, below warn_at is Warning, anything else is OK.</span>
+<span class="sd">    """</span>
+</code></pre></div>
+<h3 id="scope">Scope</h3>
+<p>Variables made inside a function exist only inside it. A function can <strong>read</strong> a variable from the main script, but if it assigns to that name, it makes a new local one instead. Pass what a function needs as arguments, and return what it produces: it's easier to test and reuse than one that reaches out for variables.</p>
+<h3 id="the-main-block">The main block</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="o">...</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
+<p>The last two lines run <code>main()</code> only when you run the file itself, not when another script imports it to use its functions (Day 19 tests do exactly that). It's a habit worth starting now.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>def name(a, b=2):</code> is <code>function Name { param($A, $B = 2) }</code>, and calling it is <code>name(1, b=3)</code> instead of <code>Name -A 1 -B 3</code>. The big difference: PowerShell functions return everything written to the pipeline, while a Python function returns only what follows <code>return</code>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>For a tiny calculation used once, a <strong>lambda</strong> is a nameless one-line function: <code>sorted(disks, key=lambda d: d[3])</code> sorts disks by their fourth value. Use <code>def</code> for anything with a name, a docstring or more than one line.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Check inputs at the top of a function and refuse bad ones, rather than letting them cause damage halfway through. A function that deletes files older than <code>days</code> should refuse <code>days=0</code>, not delete everything.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">double</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">double</span><span class="p">(</span><span class="mi">21</span><span class="p">)</span>
+<span class="go">42</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">greeting</span><span class="o">=</span><span class="s2">"Hello"</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">greeting</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">greet</span><span class="p">(</span><span class="s2">"Test"</span><span class="p">),</span> <span class="n">greet</span><span class="p">(</span><span class="s2">"Test"</span><span class="p">,</span> <span class="n">greeting</span><span class="o">=</span><span class="s2">"Hi"</span><span class="p">)</span>
+<span class="go">('Hello, Test', 'Hi, Test')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">double</span><span class="p">)</span>
+<span class="go">&lt;function double at 0x...&gt;</span>
+</code></pre></div>
+<p>The last line shows the function itself, because there are no brackets: forgetting <code>()</code> is a common slip.</p>
+<h2 id="example">Example</h2>
+<p>Day 5's disk check, split into functions, each doing one job:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># diskreport.py - the disk check as small, documented functions.</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">percent_free</span><span class="p">(</span><span class="n">size_gb</span><span class="p">,</span> <span class="n">free_gb</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the percent of a disk that's free, or 0.0 for a disk with no size."""</span>
+    <span class="k">if</span> <span class="n">size_gb</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">return</span> <span class="n">free_gb</span> <span class="o">/</span> <span class="n">size_gb</span> <span class="o">*</span> <span class="mi">100</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">status_for</span><span class="p">(</span><span class="n">percent</span><span class="p">,</span> <span class="n">warn_at</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">critical_at</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return 'Critical', 'Warning' or 'OK' for a percent free."""</span>
+    <span class="k">if</span> <span class="n">percent</span> <span class="o">&lt;</span> <span class="n">critical_at</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Critical"</span>
+    <span class="k">if</span> <span class="n">percent</span> <span class="o">&lt;</span> <span class="n">warn_at</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Warning"</span>
+    <span class="k">return</span> <span class="s2">"OK"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">report_line</span><span class="p">(</span><span class="n">server</span><span class="p">,</span> <span class="n">drive</span><span class="p">,</span> <span class="n">percent</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return one aligned line of the report."""</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">server</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">drive</span><span class="si">:</span><span class="s2">&lt;3</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">percent</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2">% free  </span><span class="si">{</span><span class="n">status_for</span><span class="p">(</span><span class="n">percent</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">disks</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"LAB-WEB01"</span><span class="p">,</span> <span class="s2">"C:"</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mf">41.0</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"LAB-WEB02"</span><span class="p">,</span> <span class="s2">"C:"</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mf">19.5</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"LAB-SQL01"</span><span class="p">,</span> <span class="s2">"D:"</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mf">140.0</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"LAB-SQL01"</span><span class="p">,</span> <span class="s2">"L:"</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mf">15.0</span><span class="p">),</span>
+    <span class="p">]</span>
+    <span class="n">critical</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">server</span><span class="p">,</span> <span class="n">drive</span><span class="p">,</span> <span class="n">size_gb</span><span class="p">,</span> <span class="n">free_gb</span> <span class="ow">in</span> <span class="n">disks</span><span class="p">:</span>
+        <span class="n">percent</span> <span class="o">=</span> <span class="n">percent_free</span><span class="p">(</span><span class="n">size_gb</span><span class="p">,</span> <span class="n">free_gb</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">status_for</span><span class="p">(</span><span class="n">percent</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Critical"</span><span class="p">:</span>
+            <span class="n">critical</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">report_line</span><span class="p">(</span><span class="n">server</span><span class="p">,</span> <span class="n">drive</span><span class="p">,</span> <span class="n">percent</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">critical</span><span class="si">}</span><span class="s2"> critical disk(s)"</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Run <code>diskreport.py</code>. Which disk is critical, and does the count agree?</li>
+<li>Change the warning level to 25% for the whole report by passing <code>warn_at=25</code> in <code>report_line</code>. Which disks change?</li>
+<li>Run <code>help(status_for)</code> in the REPL after <code>from diskreport import status_for</code> (start the REPL in the script's folder). Does the main report run? Why not?</li>
+<li>Add a disk with a size of 0. What does the report say? Make <code>report_line</code> print "unknown size" instead.</li>
+<li>Write <code>gb_to_mb(gb)</code> with a docstring, and use it to add a free MB column.</li>
+<li>Move the <code>disks</code> list out of <code>main()</code> to the top of the file and have <code>main()</code> take it as a parameter. Why is that easier to test?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What does a function return if it has no <code>return</code> line?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>None</code>.</p>
+</details>
+</li>
+<li>
+<p>Why is <code>def add(item, items=[])</code> a bug?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The default list is created once and shared by every call, so items pile up across calls. Default to <code>None</code> and create the list inside.</p>
+</details>
+</li>
+<li>
+<p>What does <code>if __name__ == "__main__":</code> do?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Runs the code under it only when the file is run directly, not when another script imports it.</p>
+</details>
+</li>
+<li>
+<p>What's a docstring, and how do you read one?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The string on the first line of a function that describes it. <code>help(function)</code> prints it, and editors show it.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/python/day-07-diskreport.py" download>Download this lesson&rsquo;s example script (day-07-diskreport.py)</a></p>
+<div class="lesson-done" data-progress="python/day-07" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-06.html"><small>&larr; Previous</small>Day 6: Dictionaries and sets</a><a class="next" href="day-08.html"><small>Next &rarr;</small>Day 8: Reading and writing files</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

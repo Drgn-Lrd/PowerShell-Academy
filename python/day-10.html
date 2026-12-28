@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 10: Errors and exceptions · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 10: Errors and exceptions">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Python course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="python/day-01"><span class="day">1</span>Why Python, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="python/day-02"><span class="day">2</span>Values, variables and printing</a></li><li><a href="day-03.html" data-progress="python/day-03"><span class="day">3</span>Working with text</a></li><li><a href="day-04.html" data-progress="python/day-04"><span class="day">4</span>Lists and loops</a></li><li><a href="day-05.html" data-progress="python/day-05"><span class="day">5</span>Decisions</a></li><li><a href="day-06.html" data-progress="python/day-06"><span class="day">6</span>Dictionaries and sets</a></li><li><a href="day-07.html" data-progress="python/day-07"><span class="day">7</span>Functions</a></li><li><a href="day-08.html" data-progress="python/day-08"><span class="day">8</span>Reading and writing files</a></li><li><a href="day-09.html" data-progress="python/day-09"><span class="day">9</span>Folders and file housekeeping</a></li><li><a href="day-10.html" data-progress="python/day-10" class="current" aria-current="page"><span class="day">10</span>Errors and exceptions</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-11" data-tour-at="11"><span class="day">11</span>CSV and JSON</a></li><li><a href="./#tour-12" data-tour-at="12"><span class="day">12</span>Scripts with arguments</a></li><li><a href="./#tour-13" data-tour-at="13"><span class="day">13</span>Running other programs</a></li><li><a href="./#tour-14" data-tour-at="14"><span class="day">14</span>Logs and regular expressions</a></li><li><a href="./#tour-15" data-tour-at="15"><span class="day">15</span>Packages, pip and virtual environments</a></li><li><a href="./#tour-16" data-tour-at="16"><span class="day">16</span>Talking to web services</a></li><li><a href="./#tour-17" data-tour-at="17"><span class="day">17</span>Python and Windows</a></li><li><a href="./#tour-18" data-tour-at="18"><span class="day">18</span>Dates, times and scheduling</a></li><li><a href="./#tour-19" data-tour-at="19"><span class="day">19</span>Readable, tested code</a></li><li><a href="./#tour-20" data-tour-at="20"><span class="day">20</span>Capstone: certificate expiry report</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Python</a> &rsaquo; Day 10</div>
+<h1 id="day-10-errors-and-exceptions">Day 10: Errors and exceptions</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> read a traceback, catch the errors you expect with <code>try</code> and <code>except</code>, let the ones you don't expect stop the script, and leave an exit code that says whether the run worked.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="reading-a-traceback">Reading a traceback</h3>
+<p>When something goes wrong, Python stops and prints a <strong>traceback</strong>:</p>
+<div class="language-text highlight"><pre><span></span><code>Traceback (most recent call last):
+  File "C:\Lab\Python\archive_old.py", line 24, in &lt;module&gt;
+    shutil.move(p, target)
+  File "C:\...\shutil.py", line 872, in move
+    os.rename(src, real_dst)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Lab\\Logs\\app.log'
+</code></pre></div>
+<p>Read it <strong>from the bottom up</strong>:</p>
+<ol>
+<li>The last line is the error: its <strong>type</strong> (<code>PermissionError</code>) and the message.</li>
+<li>Above it, the lines of code it passed through, newest last. The last one in <strong>your</strong> file (here, line 24, <code>shutil.move</code>) is usually where to look.</li>
+</ol>
+<h3 id="try-and-except">try and except</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">shutil</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">PermissionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Skipped </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p>If anything in the <code>try</code> block raises a <code>PermissionError</code>, Python jumps to the <code>except</code> block instead of stopping, and the script carries on after it. <code>as e</code> gives you the error to print or log.</p>
+<h3 id="catch-what-you-expect-and-only-that">Catch what you expect, and only that</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Not a number: </span><span class="si">{</span><span class="n">text</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p>Name the exception you expect. A bare <code>except:</code> (or <code>except Exception:</code> around everything) also swallows typos, bugs and Ctrl+C, so the script "works" while doing the wrong thing. If you can't say what you're catching and why, don't catch it.</p>
+<p>Common ones:</p>
+<table>
+<thead>
+<tr>
+<th>Exception</th>
+<th>Usually means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FileNotFoundError</code></td>
+<td>the path doesn't exist</td>
+</tr>
+<tr>
+<td><code>PermissionError</code></td>
+<td>access denied, or the file is open somewhere else</td>
+</tr>
+<tr>
+<td><code>ValueError</code></td>
+<td>the right type but a bad value: <code>int("12a")</code></td>
+</tr>
+<tr>
+<td><code>KeyError</code>, <code>IndexError</code></td>
+<td>a missing dictionary key, a list position past the end</td>
+</tr>
+<tr>
+<td><code>TypeError</code></td>
+<td>the wrong type: <code>"5" + 3</code></td>
+</tr>
+<tr>
+<td><code>OSError</code></td>
+<td>any file or system error, like a full disk or a network path that's gone (<code>FileNotFoundError</code> and <code>PermissionError</code> are kinds of <code>OSError</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="else-and-finally">else and finally</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"No log yet."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">f</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">())</span>    <span class="c1"># runs only if the try block worked</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Checked"</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>     <span class="c1"># runs whatever happened</span>
+</code></pre></div>
+<p><code>else</code> keeps the "it worked" code out of the <code>try</code>, so you don't accidentally catch errors from it. <code>finally</code> is for clean-up that must always happen.</p>
+<h3 id="raising-your-own">Raising your own</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">percent_free</span><span class="p">(</span><span class="n">size_gb</span><span class="p">,</span> <span class="n">free_gb</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">size_gb</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"size_gb must be more than 0, not </span><span class="si">{</span><span class="n">size_gb</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">free_gb</span> <span class="o">/</span> <span class="n">size_gb</span> <span class="o">*</span> <span class="mi">100</span>
+</code></pre></div>
+<p><code>raise</code> stops with a clear message instead of a confusing one later.</p>
+<h3 id="exit-codes">Exit codes</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>                 <span class="c1"># success</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>                 <span class="c1"># failure (any number from 1 to 255)</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="s2">"Can't find the config file."</span><span class="p">)</span>   <span class="c1"># prints the message and exits with code 1</span>
+</code></pre></div>
+<p>An unhandled exception exits with code 1 too. Task Scheduler shows the exit code as the Last Run Result, and PowerShell has it in <code>$LASTEXITCODE</code>, so "0 means everything worked" lets other tools trust your script.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p>Python's <code>try</code>/<code>except</code>/<code>finally</code> is PowerShell's <code>try</code>/<code>catch</code>/<code>finally</code>. One difference helps a lot: in Python every error is "terminating", so there's no <code>-ErrorAction Stop</code> to forget.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To avoid a missing-file error you can check first (<code>if path.exists():</code>) or try it and catch <code>FileNotFoundError</code>. Checking first reads naturally for a simple case; catching is more reliable when another process might delete the file between your check and your open.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Don't hide failures. A script that catches every error and exits with 0 tells Task Scheduler and your monitoring that all is well when it isn't. Log what failed, carry on only when it's safe to, and exit non-zero when anything did.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="nb">int</span><span class="p">(</span><span class="s2">"42"</span><span class="p">)</span>
+<span class="go">42</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">int</span><span class="p">(</span><span class="s2">"4x2"</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="w">  </span><span class="c">...</span>
+<span class="gr">ValueError</span>: <span class="n">invalid literal for int() with base 10: '4x2'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">int</span><span class="p">(</span><span class="s2">"4x2"</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Bad number:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">Bad number: invalid literal for int() with base 10: '4x2'</span>
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>Day 9's archive script, made robust: it carries on past a file it can't move, logs what failed, and exits with code 1 if anything did.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># archive_old.py (Day 10) - move old files to Archive, skipping and logging any that fail.</span>
+<span class="c1"># Preview:  py archive_old.py          Do it:  py archive_old.py --apply</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">FOLDER</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="sa">r</span><span class="s2">"C:\Lab\Logs"</span><span class="p">)</span>
+<span class="n">DAYS</span> <span class="o">=</span> <span class="mi">30</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">old_files</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">days</span><span class="p">,</span> <span class="n">archive</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the files under folder older than days, leaving out the archive itself."""</span>
+    <span class="n">cutoff</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">days</span> <span class="o">*</span> <span class="mi">86400</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">folder</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">"*"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">and</span> <span class="n">archive</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">p</span><span class="o">.</span><span class="n">parents</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_mtime</span> <span class="o">&lt;</span> <span class="n">cutoff</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">FOLDER</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Folder not found: </span><span class="si">{</span><span class="n">FOLDER</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">archive</span> <span class="o">=</span> <span class="n">FOLDER</span> <span class="o">/</span> <span class="s2">"Archive"</span>
+    <span class="n">apply</span> <span class="o">=</span> <span class="s2">"--apply"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span>
+    <span class="n">failed</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="n">files</span> <span class="o">=</span> <span class="n">old_files</span><span class="p">(</span><span class="n">FOLDER</span><span class="p">,</span> <span class="n">DAYS</span><span class="p">,</span> <span class="n">archive</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">)</span><span class="si">}</span><span class="s2"> file(s) older than </span><span class="si">{</span><span class="n">DAYS</span><span class="si">}</span><span class="s2"> days under </span><span class="si">{</span><span class="n">FOLDER</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">archive</span> <span class="o">/</span> <span class="n">p</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">FOLDER</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">apply</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Would move </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">target</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>            <span class="c1"># PermissionError is a kind of OSError</span>
+            <span class="n">failed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"FAILED     </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Moved      </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">failed</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">archive</span> <span class="o">/</span> <span class="s2">"failed.log"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">log</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">failed</span><span class="p">:</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%Y-%m-</span><span class="si">%d</span><span class="s1"> %H:%M:%S'</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">failed</span><span class="p">)</span><span class="si">}</span><span class="s2"> file(s) couldn't be moved. See </span><span class="si">{</span><span class="n">archive</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="s1">'failed.log'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Run <code>int("4x2")</code> in the REPL and read the traceback from the bottom up. What's the type and the message?</li>
+<li>In the REPL, open a file that doesn't exist, and catch the error with the right exception type.</li>
+<li>Save the Example over your Day 9 script, and make two old files (Day 9, step 1). Lock one of them so nothing else can use it: in PowerShell, run <code>$f = [System.IO.File]::Open('C:\Lab\Logs\old1.log', 'Open', 'Read', 'None')</code> and leave that window open. Run the script with <code>--apply</code>. What happens to that file, and to the other one? Run <code>$f.Close()</code> afterwards.</li>
+<li>Check the exit code after each run: <code>$LASTEXITCODE</code> in PowerShell, or <code>echo %ERRORLEVEL%</code> in Command Prompt.</li>
+<li>Change <code>except OSError</code> to a bare <code>except:</code> and make a typo in the <code>mkdir</code> line. What happens now, and why is that worse?</li>
+<li>Make <code>old_files</code> raise a <code>ValueError</code> when <code>days</code> is less than 1, and test it.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Which line of a traceback do you read first?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The last one: the exception type and message. Then the lines above it, looking for the last one in your own file.</p>
+</details>
+</li>
+<li>
+<p>Why is a bare <code>except:</code> a bad idea?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It catches everything, including bugs, typos and Ctrl+C, so the script hides problems instead of stopping on them.</p>
+</details>
+</li>
+<li>
+<p>When does an <code>else</code> block after <code>try</code> run?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Only when the <code>try</code> block finished without an exception.</p>
+</details>
+</li>
+<li>
+<p>What exit code should a script leave when something failed, and why?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A non-zero one, like 1, so Task Scheduler, PowerShell and monitoring can tell it failed.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/python/day-10-archive_old.py" download>Download this lesson&rsquo;s example script (day-10-archive_old.py)</a></p>
+<div class="lesson-done" data-progress="python/day-10" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-09.html"><small>&larr; Previous</small>Day 9: Folders and file housekeeping</a><a class="next" href="./#tour-11"><small>Coming next &rarr;</small>Day 11 is planned: see what&rsquo;s coming</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

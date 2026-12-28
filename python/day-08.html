@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 8: Reading and writing files · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 8: Reading and writing files">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Python course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="python/day-01"><span class="day">1</span>Why Python, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="python/day-02"><span class="day">2</span>Values, variables and printing</a></li><li><a href="day-03.html" data-progress="python/day-03"><span class="day">3</span>Working with text</a></li><li><a href="day-04.html" data-progress="python/day-04"><span class="day">4</span>Lists and loops</a></li><li><a href="day-05.html" data-progress="python/day-05"><span class="day">5</span>Decisions</a></li><li><a href="day-06.html" data-progress="python/day-06"><span class="day">6</span>Dictionaries and sets</a></li><li><a href="day-07.html" data-progress="python/day-07"><span class="day">7</span>Functions</a></li><li><a href="day-08.html" data-progress="python/day-08" class="current" aria-current="page"><span class="day">8</span>Reading and writing files</a></li><li><a href="day-09.html" data-progress="python/day-09"><span class="day">9</span>Folders and file housekeeping</a></li><li><a href="day-10.html" data-progress="python/day-10"><span class="day">10</span>Errors and exceptions</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-11" data-tour-at="11"><span class="day">11</span>CSV and JSON</a></li><li><a href="./#tour-12" data-tour-at="12"><span class="day">12</span>Scripts with arguments</a></li><li><a href="./#tour-13" data-tour-at="13"><span class="day">13</span>Running other programs</a></li><li><a href="./#tour-14" data-tour-at="14"><span class="day">14</span>Logs and regular expressions</a></li><li><a href="./#tour-15" data-tour-at="15"><span class="day">15</span>Packages, pip and virtual environments</a></li><li><a href="./#tour-16" data-tour-at="16"><span class="day">16</span>Talking to web services</a></li><li><a href="./#tour-17" data-tour-at="17"><span class="day">17</span>Python and Windows</a></li><li><a href="./#tour-18" data-tour-at="18"><span class="day">18</span>Dates, times and scheduling</a></li><li><a href="./#tour-19" data-tour-at="19"><span class="day">19</span>Readable, tested code</a></li><li><a href="./#tour-20" data-tour-at="20"><span class="day">20</span>Capstone: certificate expiry report</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Python</a> &rsaquo; Day 8</div>
+<h1 id="day-8-reading-and-writing-files">Day 8: Reading and writing files</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> read and write text files safely with <code>with</code> and an explicit encoding, build paths with <code>pathlib</code>, and make a script find its files from any folder.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="open-and-with">open() and with</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">r</span><span class="s2">"C:\Lab\Logs\app.log"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+</code></pre></div>
+<p><code>with</code> opens the file and <strong>closes it for you</strong> when the block ends, even if something goes wrong inside. Always use it; a file left open can stay locked on Windows.</p>
+<p>The second argument is the <strong>mode</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"r"</code> (the default)</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>"w"</code></td>
+<td>write, <strong>emptying the file first</strong> (or creating it)</td>
+</tr>
+<tr>
+<td><code>"a"</code></td>
+<td>append to the end (or create it)</td>
+</tr>
+<tr>
+<td><code>"x"</code></td>
+<td>create, and fail if it already exists</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reading-lines">Reading lines</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>              <span class="c1"># one line at a time: fine for huge files</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="o">...</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>   <span class="c1"># all the lines in a list, without their newlines</span>
+</code></pre></div>
+<p>Looping over the file reads one line at a time, so even a multi-gigabyte log doesn't fill memory.</p>
+<h3 id="writing">Writing</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">r</span><span class="s2">"C:\Lab\Reports\errors.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">out</span><span class="p">:</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Error report</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"LAB-SQL01 disk D: 9</span><span class="si">% f</span><span class="s2">ree"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">out</span><span class="p">)</span>
+</code></pre></div>
+<p><code>write()</code> adds exactly what you give it, so add <code>"\n"</code> yourself; <code>print(..., file=out)</code> adds the newline for you.</p>
+<h3 id="encodings">Encodings</h3>
+<p>A text file is bytes on disk; the <strong>encoding</strong> says how bytes become letters. Most files today are <strong>UTF-8</strong>. If you leave <code>encoding=</code> out, Python on Windows may use the old Windows code page instead, and a file with accents or symbols comes back garbled or fails with a <code>UnicodeDecodeError</code>. So always say <code>encoding="utf-8"</code>.</p>
+<ul>
+<li>Files written by Windows PowerShell 5.1's <code>Out-File</code> are often <strong>UTF-16</strong>: open them with <code>encoding="utf-16"</code>.</li>
+<li>A UTF-8 file with a byte order mark at the start reads cleanly with <code>encoding="utf-8-sig"</code>.</li>
+<li>For a messy log you only need to search, <code>errors="replace"</code> swaps unreadable bytes for <code>�</code> instead of stopping.</li>
+</ul>
+<h3 id="pathlib-paths-as-objects">pathlib: paths as objects</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">logs</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="sa">r</span><span class="s2">"C:\Lab\Logs"</span><span class="p">)</span>
+<span class="n">app_log</span> <span class="o">=</span> <span class="n">logs</span> <span class="o">/</span> <span class="s2">"app.log"</span>          <span class="c1"># / joins path parts, with the right separator</span>
+<span class="n">app_log</span><span class="o">.</span><span class="n">name</span>                        <span class="c1"># 'app.log'</span>
+<span class="n">app_log</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span> <span class="n">app_log</span><span class="o">.</span><span class="n">suffix</span>        <span class="c1"># ('app', '.log')</span>
+<span class="n">app_log</span><span class="o">.</span><span class="n">parent</span>                      <span class="c1"># C:\Lab\Logs</span>
+<span class="n">app_log</span><span class="o">.</span><span class="n">exists</span><span class="p">(),</span> <span class="n">app_log</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
+<span class="n">app_log</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="p">(</span><span class="n">logs</span> <span class="o">/</span> <span class="s2">"out.txt"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"done</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="n">logs</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<p><code>Path</code> objects work anywhere a file name does, including <code>open()</code>.</p>
+<h3 id="find-files-next-to-the-script">Find files next to the script</h3>
+<p>A script that opens <code>"servers.txt"</code> looks in the <strong>current folder</strong>, which is wherever the terminal was, not where the script is. Build the path from the script's own location instead:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">here</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
+<span class="n">servers_file</span> <span class="o">=</span> <span class="n">here</span> <span class="o">/</span> <span class="s2">"servers.txt"</span>
+</code></pre></div>
+<p>Now it works from Task Scheduler, from another folder, or by double-click.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>Get-Content</code> is <code>open()</code> and a loop, <code>Set-Content</code> is mode <code>"w"</code>, <code>Add-Content</code> is mode <code>"a"</code>, <code>Join-Path</code> is <code>/</code>, and <code>$PSScriptRoot</code> is <code>Path(__file__).resolve().parent</code>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>For a short file, <code>Path(...).read_text()</code> is one line. For a long file, loop over <code>open()</code> so it's read a line at a time. For a file you search with patterns, Day 14's regular expressions work on either.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Mode <code>"w"</code> empties the file the moment it opens, before you write anything. Double-check the path when writing, and never build an output path from text a user or a log gave you without checking it stays inside the folder you meant.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="sa">r</span><span class="s2">"C:\Lab\Logs"</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"app.log"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">name</span>
+<span class="go">('app.log', 'app', '.log', 'Logs')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"  WARN  disk low</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="go">['WARN', 'disk', 'low']</span>
+</code></pre></div>
+<p>(On Linux or a Mac, <code>Path</code> uses <code>/</code>; use <code>PureWindowsPath</code> there to play with Windows paths.)</p>
+<h2 id="example">Example</h2>
+<p>Save as <code>errorlines.py</code> next to a log file <code>app.log</code>. It writes only the error lines to <code>app-errors.txt</code>, next to the script, and works from any folder.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># errorlines.py - copy the ERROR lines from app.log into app-errors.txt, both next to this script.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">here</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
+<span class="n">source</span> <span class="o">=</span> <span class="n">here</span> <span class="o">/</span> <span class="s2">"app.log"</span>
+<span class="n">target</span> <span class="o">=</span> <span class="n">here</span> <span class="o">/</span> <span class="s2">"app-errors.txt"</span>
+
+<span class="n">kept</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">)</span> <span class="k">as</span> <span class="n">log</span><span class="p">,</span> \
+     <span class="nb">open</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">out</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">log</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="s2">" ERROR "</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+            <span class="n">kept</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">kept</span><span class="si">}</span><span class="s2"> error line(s) of </span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2"> written to </span><span class="si">{</span><span class="n">target</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p>A sample <code>app.log</code> to test with:</p>
+<div class="language-text highlight"><pre><span></span><code>2026-12-24 08:00:01 INFO  LAB-WEB01 Service started
+2026-12-24 08:05:12 ERROR LAB-WEB01 Database connection timed out
+2026-12-24 08:05:40 WARN  LAB-WEB02 Slow response 2400 ms
+2026-12-24 08:06:03 ERROR LAB-WEB02 Database connection timed out
+2026-12-24 08:10:00 INFO  LAB-WEB01 Health check OK
+</code></pre></div>
+<p>The <code>\</code> at the end of the <code>with</code> line continues it onto the next, so both files are open in one <code>with</code>.</p>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Save <code>errorlines.py</code> and the sample <code>app.log</code> in <code>C:\Lab\Python</code>, and run it. How many lines were kept?</li>
+<li>Run it from another folder (<code>cd C:\</code> then <code>py C:\Lab\Python\errorlines.py</code>). Does it still find the log? Change <code>here</code> to <code>Path(".")</code> and try again. What breaks?</li>
+<li>Change the output to <strong>append</strong> instead of overwrite, run it twice, and look at the file.</li>
+<li>Also count the WARN lines, and print both counts.</li>
+<li>Save a file from Windows PowerShell 5.1 with <code>"test" | Out-File C:\Lab\Python\ps.txt</code> and read it in Python with <code>encoding="utf-8"</code>, then <code>"utf-16"</code>. What's the difference?</li>
+<li>Write each error line's server name (the fourth word) into a set, and print the servers that had errors.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why open files with <code>with</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It closes the file automatically when the block ends, even after an error, so files aren't left open or locked.</p>
+</details>
+</li>
+<li>
+<p>What does mode <code>"w"</code> do to a file that already exists?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It empties it as soon as it opens, before anything is written.</p>
+</details>
+</li>
+<li>
+<p>Why always give <code>encoding="utf-8"</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Without it, Python on Windows may use the old Windows code page and misread or fail on characters outside plain English.</p>
+</details>
+</li>
+<li>
+<p>How does a script find a file that sits next to it, whatever folder it's run from?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>Path(__file__).resolve().parent / "name.txt"</code>.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/python/day-08-errorlines.py" download>Download this lesson&rsquo;s example script (day-08-errorlines.py)</a></p>
+<div class="lesson-done" data-progress="python/day-08" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-07.html"><small>&larr; Previous</small>Day 7: Functions</a><a class="next" href="day-09.html"><small>Next &rarr;</small>Day 9: Folders and file housekeeping</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

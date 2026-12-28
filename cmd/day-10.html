@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 10: From Command Prompt to PowerShell · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 10: From Command Prompt to PowerShell">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>CMD course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="cmd/day-01"><span class="day">1</span>Command Prompt, and why you&#x27;ll still meet it</a></li><li><a href="day-02.html" data-progress="cmd/day-02"><span class="day">2</span>Finding your way around</a></li><li><a href="day-03.html" data-progress="cmd/day-03"><span class="day">3</span>Files and folders</a></li><li><a href="day-04.html" data-progress="cmd/day-04"><span class="day">4</span>Reading and searching text</a></li><li><a href="day-05.html" data-progress="cmd/day-05"><span class="day">5</span>Network troubleshooting</a></li><li><a href="day-06.html" data-progress="cmd/day-06"><span class="day">6</span>System info, processes and services</a></li><li><a href="day-07.html" data-progress="cmd/day-07"><span class="day">7</span>Users, shares and permissions</a></li><li><a href="day-08.html" data-progress="cmd/day-08"><span class="day">8</span>Batch files, part 1</a></li><li><a href="day-09.html" data-progress="cmd/day-09"><span class="day">9</span>Batch files, part 2</a></li><li><a href="day-10.html" data-progress="cmd/day-10" class="current" aria-current="page"><span class="day">10</span>From Command Prompt to PowerShell</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">CMD</a> &rsaquo; Day 10</div>
+<h1 id="day-10-from-command-prompt-to-powershell">Day 10: From Command Prompt to PowerShell</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> read someone else's batch file line by line, run cmd tools from PowerShell and PowerShell from cmd, schedule a job with <code>schtasks</code>, and rewrite a batch file in PowerShell when it's worth it.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="reading-a-batch-file-you-didnt-write">Reading a batch file you didn't write</h3>
+<p>You'll inherit batch files: logon scripts, vendor tools, jobs written years ago. Before you change or run one:</p>
+<ol>
+<li><strong>Read it top to bottom, without running it.</strong> Open it in Notepad, not by double-clicking.</li>
+<li><strong>Find the inputs:</strong> <code>%1</code> and friends, <code>set /p</code>, files it reads with <code>for /f</code>.</li>
+<li><strong>Find what it changes:</strong> <code>del</code>, <code>rd /s /q</code>, <code>move</code>, <code>robocopy /mir</code>, <code>reg add</code>, <code>sc config</code>, <code>icacls</code>, <code>net user</code>, <code>shutdown</code>. Anything that deletes or overwrites gets a second look.</li>
+<li><strong>Follow the jumps:</strong> every <code>goto</code> and <code>call :label</code>.</li>
+<li><strong>Check the exit code:</strong> how does it say it failed?</li>
+<li><strong>Test a copy</strong> on the lab machine, with <code>echo</code> in front of the dangerous lines first, so it prints what it would do instead of doing it.</li>
+</ol>
+<p><code>robocopy /mir</code> is the classic trap: it makes the destination match the source exactly, <strong>deleting</strong> anything in the destination that isn't in the source. Point it at the wrong folder and it empties it.</p>
+<h3 id="running-cmd-tools-from-powershell">Running cmd tools from PowerShell</h3>
+<p>Most cmd tools are programs, so PowerShell runs them as they are:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">ipconfig</span> <span class="p">/</span><span class="n">all</span>
+<span class="n">robocopy</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Source</span> <span class="n">C</span><span class="p">:\</span><span class="n">Lab</span><span class="p">\</span><span class="n">Backup</span> <span class="p">/</span><span class="n">e</span>
+<span class="nv">$LASTEXITCODE</span>
+</code></pre></div>
+<ul>
+<li><code>$LASTEXITCODE</code> is PowerShell's <code>%ERRORLEVEL%</code>.</li>
+<li>Commands built into <code>cmd.exe</code> itself (<code>dir /s</code>, <code>mklink</code>, <code>copy /b</code>, <code>assoc</code>) aren't programs; run them through cmd: <code>cmd /c dir /s C:\Lab</code>.</li>
+<li>PowerShell reads some characters differently. If arguments get mangled, <code>--%</code> (the "stop parsing" token) passes the rest of the line exactly as typed: <code>icacls --% C:\Lab\Reports /grant "LAB\Web Readers":(OI)(CI)RX</code>.</li>
+</ul>
+<h3 id="running-powershell-from-cmd">Running PowerShell from cmd</h3>
+<div class="language-bat highlight"><pre><span></span><code>powershell -NoProfile -ExecutionPolicy Bypass -File <span class="s2">"C:\Lab\Scripts\pingcheck.ps1"</span>
+powershell -NoProfile -Command <span class="s2">"Get-Service W3SVC | Select-Object Status, StartType"</span>
+<span class="k">echo</span> <span class="nv">%ERRORLEVEL%</span>
+</code></pre></div>
+<ul>
+<li><code>-NoProfile</code> skips the user's profile, so the script runs the same for everyone.</li>
+<li><code>-ExecutionPolicy Bypass</code> applies to that one run only; it doesn't change the machine's policy. Use it only where your organization allows it.</li>
+<li>A script's <code>exit 3</code> comes back as <code>%ERRORLEVEL%</code> 3.</li>
+</ul>
+<h3 id="scheduling-a-job-schtasks">Scheduling a job: schtasks</h3>
+<div class="language-bat highlight"><pre><span></span><code>schtasks /create /tn <span class="s2">"Lab\Ping check"</span> /tr <span class="s2">"\"</span>C:\Lab\Scripts\pingcheck.bat\<span class="s2">""</span> /sc daily /st 06:00 /ru SYSTEM
+schtasks /query /tn <span class="s2">"Lab\Ping check"</span> /v /fo list
+schtasks /run /tn <span class="s2">"Lab\Ping check"</span>
+schtasks /change /tn <span class="s2">"Lab\Ping check"</span> /disable
+schtasks /delete /tn <span class="s2">"Lab\Ping check"</span> /f
+</code></pre></div>
+<ul>
+<li><code>/tn</code> is the task's name; <code>Lab\</code> puts it in a Lab folder in Task Scheduler.</li>
+<li><code>/tr</code> is what to run. Quote the path, escaping the inner quotes with <code>\"</code>.</li>
+<li><code>/sc daily /st 06:00</code> runs every day at 6 AM; <code>/sc weekly /d SUN</code> and <code>/sc onstart</code> are common too.</li>
+<li><code>/ru SYSTEM</code> runs it as the computer's own account, with no password to store. It can do anything on the machine, so the script must be somewhere only administrators can change (Day 8).</li>
+<li><code>/query ... /v</code> shows the <strong>Last Run Result</strong>: the exit code your script left.</li>
+</ul>
+<h3 id="when-cmd-is-still-the-right-tool">When cmd is still the right tool</h3>
+<ul>
+<li>A one-line check at a prompt, on any Windows machine, with nothing to install.</li>
+<li>Recovery and setup environments (WinRE, WinPE) where PowerShell may not exist.</li>
+<li>Tools that are already programs: <code>robocopy</code>, <code>icacls</code>, <code>netstat</code>, <code>nslookup</code>, <code>schtasks</code> work the same from either shell.</li>
+<li>Reading and fixing the batch files you inherit.</li>
+</ul>
+<p>For anything new with loops, decisions, error handling or data to sort, PowerShell is easier to write and much easier to read later. A rewrite is worth it when the batch file keeps breaking, keeps growing, or needs to report what it found.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Don't run a batch file you found, were sent, or downloaded until you've read it. Batch files can delete, change permissions, add users and download other programs, and they run with your rights. If you can't tell what a line does, look it up or ask before running it.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p>The same job in both shells usually comes out shorter and clearer in PowerShell: no delayed expansion, real objects, <code>try</code>/<code>catch</code> for errors, and <code>Export-Csv</code> for the report. <code>Register-ScheduledTask</code> is PowerShell's <code>schtasks</code>, though <code>schtasks</code> is often quicker to type.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To schedule a job you can use the Task Scheduler window (best for seeing every option), <code>schtasks</code> (one line, works anywhere, easy to put in a ticket), or PowerShell's <code>Register-ScheduledTask</code> (best when you build many tasks from data).</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Read-only:</p>
+<div class="language-bat highlight"><pre><span></span><code>schtasks /query /fo table <span class="p">|</span> more
+powershell -NoProfile -Command <span class="s2">"$PSVersionTable.PSVersion"</span>
+</code></pre></div>
+<p>And from a PowerShell window:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">ping</span> <span class="n">-n</span> <span class="n">1</span> <span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span>
+<span class="nv">$LASTEXITCODE</span>
+<span class="n">cmd</span> <span class="p">/</span><span class="n">c</span> <span class="n">ver</span>
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>Day 9's <code>pingcheck.bat</code>, rewritten in PowerShell, side by side in spirit: same list, same log, same exit code, but each server's result is an object you can sort, filter or export.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span class="cm">&lt;#</span>
+<span class="cm">    pingcheck.ps1 - ping every server in servers.txt, log who answered,</span>
+<span class="cm">    and exit with the number that didn't (for Task Scheduler's Last Run Result).</span>
+<span class="cm">#&gt;</span>
+<span class="nv">$list</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$PSScriptRoot</span> <span class="n">-ChildPath</span> <span class="s1">'servers.txt'</span>
+<span class="nv">$log</span>  <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$PSScriptRoot</span> <span class="n">-ChildPath</span> <span class="s1">'pingcheck.log'</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-Path</span> <span class="nv">$list</span><span class="p">))</span> <span class="p">{</span>
+    <span class="nb">Write-Warning</span> <span class="s2">"Can't find $list"</span>
+    <span class="n">exit</span> <span class="n">99</span>
+<span class="p">}</span>
+
+<span class="c"># Skip blank lines and ; comments, the same as the batch file's for /f</span>
+<span class="nv">$servers</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-Path</span> <span class="nv">$list</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-and</span> <span class="nv">$_</span> <span class="o">-notmatch</span> <span class="s1">'^\s*;'</span> <span class="p">}</span>
+
+<span class="nv">$results</span> <span class="p">=</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$server</span> <span class="k">in</span> <span class="nv">$servers</span><span class="p">)</span> <span class="p">{</span>
+    <span class="no">[pscustomobject]</span><span class="p">@{</span>
+        <span class="n">Time</span>     <span class="p">=</span> <span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">'yyyy-MM-dd HH:mm:ss'</span>
+        <span class="n">Server</span>   <span class="p">=</span> <span class="nv">$server</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span>
+        <span class="n">Answered</span> <span class="p">=</span> <span class="nb">Test-Connection</span> <span class="n">-ComputerName</span> <span class="nv">$server</span><span class="p">.</span><span class="n">Trim</span><span class="p">()</span> <span class="n">-Count</span> <span class="n">1</span> <span class="n">-Quiet</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$results</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
+<span class="nv">$results</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="s2">"</span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Time</span><span class="p">)</span><span class="s2"> </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Server</span><span class="p">)</span><span class="s2"> </span><span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Answered</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'answered'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'NO REPLY'</span> <span class="p">})</span><span class="s2">"</span> <span class="p">}</span> <span class="p">|</span>
+    <span class="nb">Add-Content</span> <span class="n">-Path</span> <span class="nv">$log</span>
+
+<span class="nv">$failed</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$results</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="o">-not</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Answered</span> <span class="p">}).</span><span class="n">Count</span>
+<span class="s2">"$failed of </span><span class="p">$(</span><span class="nv">$results</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span><span class="s2"> servers didn't answer."</span>
+<span class="n">exit</span> <span class="nv">$failed</span>
+</code></pre></div>
+<p>Each line gets its own time without any trick, and <code>$results | Export-Csv</code> would turn it into a report.</p>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Read <code>copy-folder.bat</code> from Day 8 as if you'd never seen it, using the six steps in Read. Write one line for what each section does.</li>
+<li>Put <code>echo</code> in front of its <code>robocopy</code> line and run it: it now prints the command instead of running it. Take the <code>echo</code> out again.</li>
+<li>From PowerShell, run <code>robocopy</code> on a lab folder and check <code>$LASTEXITCODE</code>. Run <code>dir /s</code> through <code>cmd /c</code>.</li>
+<li>From cmd, run a one-line PowerShell command with <code>-NoProfile -Command</code>, and a script with <code>-File</code> that ends with <code>exit 3</code>. Check <code>%ERRORLEVEL%</code>.</li>
+<li>Schedule Day 9's <code>pingcheck.bat</code> daily at 6 AM with <code>schtasks</code> (lab machine only). Run it once with <code>/run</code>, read its Last Run Result with <code>/query /v</code>, then delete the task.</li>
+<li>Save the Example as <code>pingcheck.ps1</code> next to <code>servers.txt</code>, run it, and compare it with the batch file: which is easier to read, and which tells you more when something fails?</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why is <code>robocopy /mir</code> dangerous?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>It makes the destination match the source exactly, deleting anything in the destination that isn't in the source. Pointed at the wrong folder, it empties it.</p>
+</details>
+</li>
+<li>
+<p>How do you run a command that's built into <code>cmd.exe</code>, like <code>dir /s</code>, from PowerShell?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Through cmd: <code>cmd /c dir /s C:\Lab</code>. Programs like <code>robocopy</code> run directly.</p>
+</details>
+</li>
+<li>
+<p>Where does Task Scheduler show the exit code a script left?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>In the task's Last Run Result, also shown by <code>schtasks /query /tn ... /v</code>.</p>
+</details>
+</li>
+<li>
+<p>Name two jobs where Command Prompt is still the right tool.</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Any two: a quick one-line check on any machine; recovery or setup environments without PowerShell; running tools that are programs anyway; reading and fixing inherited batch files.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/cmd/day-10-pingcheck.ps1" download>Download this lesson&rsquo;s example script (day-10-pingcheck.ps1)</a></p>
+<div class="lesson-done" data-progress="cmd/day-10" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-09.html"><small>&larr; Previous</small>Day 9: Batch files, part 2</a><a class="next" href="../"><small>Finished &rarr;</small>Back to all courses</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

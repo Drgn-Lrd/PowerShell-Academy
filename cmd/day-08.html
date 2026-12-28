@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 8: Batch files, part 1 · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 8: Batch files, part 1">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>CMD course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="cmd/day-01"><span class="day">1</span>Command Prompt, and why you&#x27;ll still meet it</a></li><li><a href="day-02.html" data-progress="cmd/day-02"><span class="day">2</span>Finding your way around</a></li><li><a href="day-03.html" data-progress="cmd/day-03"><span class="day">3</span>Files and folders</a></li><li><a href="day-04.html" data-progress="cmd/day-04"><span class="day">4</span>Reading and searching text</a></li><li><a href="day-05.html" data-progress="cmd/day-05"><span class="day">5</span>Network troubleshooting</a></li><li><a href="day-06.html" data-progress="cmd/day-06"><span class="day">6</span>System info, processes and services</a></li><li><a href="day-07.html" data-progress="cmd/day-07"><span class="day">7</span>Users, shares and permissions</a></li><li><a href="day-08.html" data-progress="cmd/day-08" class="current" aria-current="page"><span class="day">8</span>Batch files, part 1</a></li><li><a href="day-09.html" data-progress="cmd/day-09"><span class="day">9</span>Batch files, part 2</a></li><li><a href="day-10.html" data-progress="cmd/day-10"><span class="day">10</span>From Command Prompt to PowerShell</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">CMD</a> &rsaquo; Day 8</div>
+<h1 id="day-8-batch-files-part-1">Day 8: Batch files, part 1</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> write a batch file that takes arguments, checks them, makes decisions, and reports success or failure from a program's exit code, without breaking on paths with spaces.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<p>A <strong>batch file</strong> is a text file of cmd commands, saved as <code>.bat</code> or <code>.cmd</code>, that runs top to bottom. You'll meet them everywhere: logon scripts, scheduled jobs, vendor installers. Reading them is a core skill even if you write new scripts in PowerShell.</p>
+<h3 id="the-first-lines">The first lines</h3>
+<div class="language-bat highlight"><pre><span></span><code><span class="p">@</span><span class="k">echo</span> off
+<span class="c1">rem This line is a comment.</span>
+<span class="p">:</span><span class="c1">: So is this one (a label nobody jumps to).</span>
+<span class="k">setlocal</span>
+</code></pre></div>
+<ul>
+<li><code>@echo off</code> stops cmd printing each command before running it. The <code>@</code> hides that line itself.</li>
+<li><code>rem</code> and <code>::</code> are comments. <code>::</code> can break inside brackets <code>( )</code>, so use <code>rem</code> there.</li>
+<li><code>setlocal</code> keeps variables you set inside the file from leaking into the window that ran it.</li>
+</ul>
+<h3 id="variables">Variables</h3>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">set</span> <span class="nv">SERVER</span><span class="p">=</span>LAB-WEB01
+<span class="k">set</span> <span class="s2">"TARGET=C:\Lab\Backup Copy"</span>
+<span class="k">echo</span> Backing up <span class="nv">%SERVER%</span> to <span class="s2">"</span><span class="nv">%TARGET%</span><span class="s2">"</span>
+<span class="k">set</span> <span class="k">/a</span> <span class="nv">COUNT</span><span class="o">=</span><span class="nv">COUNT</span><span class="o">+</span><span class="mi">1</span>
+<span class="k">set</span> <span class="k">/p</span> <span class="nv">ANSWER</span><span class="p">=</span>Continue? (y/n) 
+</code></pre></div>
+<ul>
+<li>No spaces around <code>=</code>: <code>set SERVER = LAB-WEB01</code> makes a variable named <code>SERVER</code> (with a space) holding <code>LAB-WEB01</code>.</li>
+<li><code>set "NAME=value"</code> with the quotes around the whole thing keeps stray spaces at the end of the line out of the value.</li>
+<li><code>set /a</code> does whole-number arithmetic. <code>set /p</code> asks the user (avoid it in scripts that run unattended).</li>
+<li>Built-in variables: <code>%DATE%</code>, <code>%TIME%</code>, <code>%COMPUTERNAME%</code>, <code>%USERNAME%</code>, <code>%TEMP%</code>, <code>%ERRORLEVEL%</code>.</li>
+</ul>
+<h3 id="arguments">Arguments</h3>
+<p>When you run <code>backup.bat "C:\Lab\Web Content" LAB-FS01</code>, the batch file sees:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%0</code></td>
+<td>the batch file itself, as it was typed</td>
+</tr>
+<tr>
+<td><code>%1</code>, <code>%2</code> ... <code>%9</code></td>
+<td>the arguments, quotes included: <code>"C:\Lab\Web Content"</code></td>
+</tr>
+<tr>
+<td><code>%~1</code></td>
+<td>the first argument with its quotes removed</td>
+</tr>
+<tr>
+<td><code>%~dp0</code></td>
+<td>the drive and folder of the batch file, ending in <code>\</code></td>
+</tr>
+<tr>
+<td><code>%*</code></td>
+<td>all the arguments</td>
+</tr>
+</tbody>
+</table>
+<p><code>%~dp0</code> is how a batch file finds files next to itself, wherever it's run from: <code>"%~dp0servers.txt"</code>.</p>
+<h3 id="quotes-and-spaces">Quotes and spaces</h3>
+<p>Most batch file bugs are spaces in paths. The rule: <strong>strip the quotes when you read, add them when you use</strong>.</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">set</span> <span class="s2">"SRC=</span><span class="nv">%~1</span><span class="s2">"</span>
+<span class="k">if</span> <span class="k">not</span> <span class="k">exist</span> <span class="s2">"</span><span class="nv">%SRC%</span><span class="s2">\"</span> <span class="k">echo</span> The folder <span class="s2">"</span><span class="nv">%SRC%</span><span class="s2">"</span> doesn't exist.
+robocopy <span class="s2">"</span><span class="nv">%SRC%</span><span class="s2">"</span> <span class="s2">"</span><span class="nv">%TARGET%</span><span class="s2">"</span> /e
+</code></pre></div>
+<h3 id="if">if</h3>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">if</span> <span class="s2">"</span><span class="nv">%~1</span><span class="s2">"</span><span class="o">==</span><span class="s2">""</span> <span class="k">echo</span> Give a folder name.
+<span class="k">if</span> <span class="k">/i</span> <span class="s2">"</span><span class="nv">%ROLE%</span><span class="s2">"</span><span class="o">==</span><span class="s2">"web"</span> <span class="k">echo</span> It's a web server.
+<span class="k">if</span> <span class="k">exist</span> <span class="s2">"</span><span class="nv">%SRC%</span><span class="s2">\"</span> <span class="k">echo</span> That's a folder.
+<span class="k">if</span> <span class="k">exist</span> <span class="s2">"</span><span class="nv">%SRC%</span><span class="s2">"</span> <span class="k">echo</span> That's a file or a folder.
+<span class="k">if</span> <span class="k">not</span> <span class="k">exist</span> <span class="s2">"C:\Lab\Logs"</span> <span class="k">mkdir</span> <span class="s2">"C:\Lab\Logs"</span>
+<span class="k">if</span> <span class="nv">%COUNT%</span> <span class="ow">GEQ</span> 3 <span class="k">echo</span> Three or more.
+</code></pre></div>
+<ul>
+<li>Put quotes on both sides of <code>==</code>, so an empty value still compares: <code>if ""==""</code> works, <code>if ==</code> is a syntax error.</li>
+<li><code>/i</code> ignores case. The number comparisons are <code>EQU NEQ LSS LEQ GTR GEQ</code>.</li>
+<li>A trailing <code>\</code> in <code>if exist "%SRC%\"</code> tests for a folder specifically.</li>
+</ul>
+<p>A block in brackets runs several lines; <code>else</code> has to sit on the same line as the closing bracket:</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">if</span> <span class="k">exist</span> <span class="s2">"</span><span class="nv">%SRC%</span><span class="s2">\"</span> <span class="p">(</span>
+    <span class="k">echo</span> Found it.
+<span class="p">)</span> <span class="k">else</span> <span class="p">(</span>
+    <span class="k">echo</span> Not found.
+<span class="p">)</span>
+</code></pre></div>
+<h3 id="exit-codes">Exit codes</h3>
+<p>Every program leaves a number in <code>%ERRORLEVEL%</code> when it ends. Usually 0 means success, but not always: <strong>robocopy uses 0 to 7 for success</strong> (0 nothing copied, 1 files copied, 2 extra files found, and so on) and <strong>8 or more for failure</strong>.</p>
+<div class="language-bat highlight"><pre><span></span><code>robocopy <span class="s2">"</span><span class="nv">%SRC%</span><span class="s2">"</span> <span class="s2">"</span><span class="nv">%TARGET%</span><span class="s2">"</span> /e
+<span class="k">if</span> <span class="nv">%ERRORLEVEL%</span> <span class="ow">GEQ</span> 8 <span class="k">echo</span> The copy failed.
+<span class="k">if</span> <span class="k">errorlevel</span> <span class="mi">8</span> <span class="k">echo</span> The copy failed.
+</code></pre></div>
+<p>Both lines test the same thing. <code>if errorlevel 8</code> means "8 <strong>or more</strong>", not "exactly 8", which surprises people.</p>
+<h3 id="goto-call-and-exit">goto, call and exit</h3>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">if</span> <span class="s2">"</span><span class="nv">%~1</span><span class="s2">"</span><span class="o">==</span><span class="s2">""</span> <span class="k">goto</span> <span class="p">:</span><span class="nl">usage</span>
+<span class="k">call</span> <span class="p">:</span><span class="nl">log</span> <span class="s2">"Starting the copy"</span>
+<span class="k">goto</span> <span class="p">:</span><span class="nl">eof</span>
+
+<span class="p">:</span><span class="nl">usage</span>
+<span class="k">echo</span> Usage: <span class="nv">%~nx0</span> folder
+<span class="k">exit</span> /b 1
+
+<span class="p">:</span><span class="nl">log</span>
+<span class="k">echo</span> <span class="nv">%DATE%</span> <span class="nv">%TIME%</span> <span class="nv">%~1</span>
+<span class="k">goto</span> <span class="p">:</span><span class="nl">eof</span>
+</code></pre></div>
+<ul>
+<li><code>goto :label</code> jumps; <code>goto :eof</code> means "go to the end of the file" (or back from a <code>call</code>).</li>
+<li><code>call :label</code> runs a section like a small function and comes back. <code>call other.bat</code> runs another batch file and comes back; without <code>call</code>, control never returns.</li>
+<li><code>exit /b 1</code> ends the batch file with exit code 1, without closing the window. Plain <code>exit</code> closes the whole Command Prompt.</li>
+<li><code>%~nx0</code> is the batch file's own name and extension, handy in usage messages.</li>
+<li><code>pause</code> waits for a key; leave it out of anything that runs unattended, or it waits forever.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A batch file runs with the rights of whoever starts it. Keep scripts that run as administrator, or from Task Scheduler as SYSTEM, in a folder only administrators can change, or anyone who can edit the file can run anything as administrator.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>%1</code> is like <code>$args[0]</code>, <code>if exist</code> like <code>Test-Path</code>, and <code>%ERRORLEVEL%</code> like <code>$LASTEXITCODE</code>. PowerShell's <code>param()</code> block, with types and mandatory parameters, does all of today's argument checking for you.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To stop on a missing argument you can test it with <code>if "%~1"==""</code> and <code>goto :usage</code>, or let the next command fail and check <code>%ERRORLEVEL%</code>. Testing first gives a clear message; letting it fail gives the user a robocopy error to decode. Test first.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Save this as <code>C:\Lab\Scripts\args.bat</code> and run it a few ways: <code>args.bat</code>, <code>args.bat one</code>, <code>args.bat "two words" three</code>.</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="p">@</span><span class="k">echo</span> off
+<span class="k">setlocal</span>
+<span class="k">echo</span> Script folder: <span class="nv">%~dp0</span>
+<span class="k">echo</span> Script name:   <span class="nv">%~nx0</span>
+<span class="k">echo</span> First, as typed:   [<span class="nv">%1</span>]
+<span class="k">echo</span> First, no quotes:  [<span class="nv">%~1</span>]
+<span class="k">echo</span> Second:            [<span class="nv">%2</span>]
+<span class="k">echo</span> All of them:       [<span class="nv">%*</span>]
+<span class="k">if</span> <span class="s2">"</span><span class="nv">%~1</span><span class="s2">"</span><span class="o">==</span><span class="s2">""</span> <span class="p">(</span><span class="k">echo</span> No arguments given.<span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="k">echo</span> The first argument is <span class="nv">%~1</span>.<span class="p">)</span>
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>A copy job that checks its argument, copies with robocopy, logs next to itself and reports success or failure from robocopy's exit code:</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="p">@</span><span class="k">echo</span> off
+<span class="c1">rem copy-folder.bat "C:\Lab\Web Content"  -  copy a folder to the lab backup share and say whether it worked</span>
+<span class="k">setlocal</span>
+<span class="k">set</span> <span class="s2">"SRC=</span><span class="nv">%~1</span><span class="s2">"</span>
+<span class="k">set</span> <span class="s2">"DEST=C:\Lab\Backup\</span><span class="nv">%~n1</span><span class="s2">"</span>
+<span class="k">set</span> <span class="s2">"LOG=</span><span class="nv">%~dp0</span><span class="s2">copy-folder.log"</span>
+
+<span class="k">if</span> <span class="s2">"</span><span class="nv">%SRC%</span><span class="s2">"</span><span class="o">==</span><span class="s2">""</span> <span class="k">goto</span> <span class="p">:</span><span class="nl">usage</span>
+<span class="k">if</span> <span class="k">not</span> <span class="k">exist</span> <span class="s2">"</span><span class="nv">%SRC%</span><span class="s2">\"</span> <span class="p">(</span>
+    <span class="k">echo</span> The folder <span class="s2">"</span><span class="nv">%SRC%</span><span class="s2">"</span> doesn't exist.
+    <span class="k">exit</span> /b 2
+<span class="p">)</span>
+
+<span class="k">echo</span> Copying <span class="s2">"</span><span class="nv">%SRC%</span><span class="s2">"</span> to <span class="s2">"</span><span class="nv">%DEST%</span><span class="s2">"</span> ...
+robocopy <span class="s2">"</span><span class="nv">%SRC%</span><span class="s2">"</span> <span class="s2">"</span><span class="nv">%DEST%</span><span class="s2">"</span> /e /r:2 /w:5 /np /log+:<span class="s2">"</span><span class="nv">%LOG%</span><span class="s2">"</span> <span class="p">&gt;</span>nul
+<span class="k">set</span> <span class="nv">RC</span><span class="p">=</span><span class="nv">%ERRORLEVEL%</span>
+
+<span class="k">if</span> <span class="nv">%RC%</span> <span class="ow">GEQ</span> 8 <span class="p">(</span>
+    <span class="k">echo</span> FAILED: robocopy exit code <span class="nv">%RC%</span>. See <span class="s2">"</span><span class="nv">%LOG%</span><span class="s2">"</span>.
+    <span class="k">exit</span> /b <span class="nv">%RC%</span>
+<span class="p">)</span>
+<span class="k">echo</span> OK: robocopy exit code <span class="nv">%RC%</span> <span class="se">^(</span>0 to 7 means success<span class="se">^)</span>.
+<span class="k">exit</span> /b 0
+
+<span class="p">:</span><span class="nl">usage</span>
+<span class="k">echo</span> Usage: <span class="nv">%~nx0</span> <span class="s2">"folder to copy"</span>
+<span class="k">exit</span> /b 1
+</code></pre></div>
+<ul>
+<li><code>%~n1</code> is the first argument's name without its path, so <code>C:\Lab\Web Content</code> is copied to <code>C:\Lab\Backup\Web Content</code>.</li>
+<li><code>/r:2 /w:5</code> retries a locked file twice, five seconds apart, instead of robocopy's default of a million retries 30 seconds apart.</li>
+<li>The <code>^</code> before each bracket in the OK line stops cmd reading them as the end of a block.</li>
+<li><code>set RC=%ERRORLEVEL%</code> saves the code at once, because the next command overwrites it.</li>
+</ul>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Save and run the Try it file with no arguments, one argument, and a quoted argument with a space. Note what <code>%1</code> and <code>%~1</code> show each time.</li>
+<li>Save the Example as <code>C:\Lab\Scripts\copy-folder.bat</code>. Make a folder <code>C:\Lab\Web Content</code> with a few files, and run it on that folder. What exit code did robocopy give?</li>
+<li>Run it again with nothing changed. Why is the exit code different now?</li>
+<li>Run it on a folder that doesn't exist, and with no argument. Check <code>echo %ERRORLEVEL%</code> after each.</li>
+<li>Break it on purpose: remove the quotes from <code>if not exist "%SRC%\"</code> and run it on <code>C:\Lab\Web Content</code>. What happens? Put them back.</li>
+<li>Add a <code>call :log</code> section that writes each message to the log file with the date and time.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What's the difference between <code>%1</code> and <code>%~1</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>%1</code> is the argument as typed, quotes included; <code>%~1</code> removes the quotes.</p>
+</details>
+</li>
+<li>
+<p>What does <code>%~dp0</code> hold?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The drive and folder of the batch file itself, ending in a backslash.</p>
+</details>
+</li>
+<li>
+<p>Robocopy returned 1. Did it fail?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>No. Robocopy's codes 0 to 7 are success (1 means files were copied); 8 or more means failure.</p>
+</details>
+</li>
+<li>
+<p>What does <code>if errorlevel 8</code> really test?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Whether the exit code is 8 or more, not exactly 8.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>exit</code> and <code>exit /b 1</code> in a batch file?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>exit</code> closes the whole Command Prompt window; <code>exit /b 1</code> ends only the batch file, with exit code 1.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/cmd/day-08-copy-folder.bat" download>Download this lesson&rsquo;s example script (day-08-copy-folder.bat)</a></p>
+<div class="lesson-done" data-progress="cmd/day-08" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-07.html"><small>&larr; Previous</small>Day 7: Users, shares and permissions</a><a class="next" href="day-09.html"><small>Next &rarr;</small>Day 9: Batch files, part 2</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

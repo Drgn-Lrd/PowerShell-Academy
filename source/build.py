@@ -70,7 +70,7 @@ COURSES = [
     dict(slug='powershell-future', title='PowerShell 7 and what\'s next', short='PowerShell 7', status='live', unit='Session', workspace=True,
          meta='Self-paced · 10 sessions', plan='powershell-future.md',
          desc='PowerShell 7 beside Windows PowerShell 5.1, what changes for your scripts, VS Code, and how to move at your own pace.'),
-    dict(slug='cmd', review=True, reviewed=[], title='Command Prompt: the Windows command line', short='CMD', status='wip', lang='cmd',
+    dict(slug='cmd', review=True, reviewed=[], title='Command Prompt: the Windows command line', short='CMD', status='live', lang='cmd',
          meta='Self-paced · 10 lessons', plan='cmd.md',
          desc='Find your way around any Windows machine from cmd.exe: files, robocopy, findstr, network checks, services, permissions and batch files.'),
     dict(slug='python', review=True, reviewed=[], title='Python for Windows admins', short='Python', status='wip', lang='python',

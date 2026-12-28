@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 9: Batch files, part 2 · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 9: Batch files, part 2">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>CMD course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="cmd/day-01"><span class="day">1</span>Command Prompt, and why you&#x27;ll still meet it</a></li><li><a href="day-02.html" data-progress="cmd/day-02"><span class="day">2</span>Finding your way around</a></li><li><a href="day-03.html" data-progress="cmd/day-03"><span class="day">3</span>Files and folders</a></li><li><a href="day-04.html" data-progress="cmd/day-04"><span class="day">4</span>Reading and searching text</a></li><li><a href="day-05.html" data-progress="cmd/day-05"><span class="day">5</span>Network troubleshooting</a></li><li><a href="day-06.html" data-progress="cmd/day-06"><span class="day">6</span>System info, processes and services</a></li><li><a href="day-07.html" data-progress="cmd/day-07"><span class="day">7</span>Users, shares and permissions</a></li><li><a href="day-08.html" data-progress="cmd/day-08"><span class="day">8</span>Batch files, part 1</a></li><li><a href="day-09.html" data-progress="cmd/day-09" class="current" aria-current="page"><span class="day">9</span>Batch files, part 2</a></li><li><a href="day-10.html" data-progress="cmd/day-10"><span class="day">10</span>From Command Prompt to PowerShell</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">CMD</a> &rsaquo; Day 9</div>
+<h1 id="day-9-batch-files-part-2">Day 9: Batch files, part 2</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> loop over files, numbers and the lines of a file or a command's output, count and log inside loops with delayed expansion, and leave an exit code Task Scheduler can act on.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="for-over-files-and-folders">for over files and folders</h3>
+<p>At the prompt the loop variable is <code>%f</code>; <strong>inside a batch file it's <code>%%f</code></strong>. That's the most common batch mistake of all.</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">for</span> <span class="se">%%</span>f <span class="k">in</span> <span class="p">(</span>C:\Lab\Logs\*.log<span class="p">)</span> <span class="k">do</span> <span class="k">echo</span> <span class="se">%%</span>f
+<span class="k">for</span> /d <span class="se">%%</span>d <span class="k">in</span> <span class="p">(</span>C:\Lab\*<span class="p">)</span> <span class="k">do</span> <span class="k">echo</span> Folder: <span class="se">%%</span>d
+<span class="k">for</span> /r C:\Lab\Logs <span class="se">%%</span>f <span class="k">in</span> <span class="p">(</span>*.log<span class="p">)</span> <span class="k">do</span> <span class="k">echo</span> <span class="se">%%</span>~nxf <span class="se">%%</span>~zf bytes
+</code></pre></div>
+<ul>
+<li>A plain <code>for</code> loops over files matching a wildcard.</li>
+<li><code>/d</code> loops over folders instead.</li>
+<li><code>/r</code> goes down through every subfolder.</li>
+<li>The <code>~</code> modifiers work on loop variables too: <code>%%~nxf</code> is the name and extension, <code>%%~zf</code> the size in bytes, <code>%%~tf</code> the date and time, <code>%%~dpf</code> the folder.</li>
+</ul>
+<h3 id="for-l-numbers">for /l: numbers</h3>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">for</span> <span class="k">/l</span> <span class="se">%%</span>i <span class="k">in</span> <span class="p">(</span><span class="mi">1</span>,<span class="mi">1</span>,<span class="mi">5</span><span class="p">)</span> <span class="k">do</span> <span class="k">echo</span> Pass <span class="se">%%</span>i
+<span class="k">for</span> <span class="k">/l</span> <span class="se">%%</span>n <span class="k">in</span> <span class="p">(</span><span class="mi">21</span>,<span class="mi">1</span>,<span class="mi">23</span><span class="p">)</span> <span class="k">do</span> ping -n 1 -w 500 10.10.20.<span class="se">%%</span>n
+</code></pre></div>
+<p><code>(start,step,end)</code>: from 1, in steps of 1, up to 5.</p>
+<h3 id="for-f-lines-of-a-file-or-a-command">for /f: lines of a file or a command</h3>
+<p><code>for /f</code> reads text one line at a time and can split each line into pieces.</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">for</span> <span class="k">/f</span> <span class="se">%%</span>s <span class="k">in</span> <span class="p">(</span>C:\Lab\servers.txt<span class="p">)</span> <span class="k">do</span> <span class="k">echo</span> <span class="se">%%</span>s
+<span class="k">for</span> <span class="k">/f</span> <span class="s2">"tokens=1,2 delims=,"</span> <span class="se">%%</span>a <span class="k">in</span> <span class="p">(</span>C:\Lab\servers.csv<span class="p">)</span> <span class="k">do</span> <span class="k">echo</span> <span class="se">%%</span>a is a <span class="se">%%</span>b server
+<span class="k">for</span> <span class="k">/f</span> <span class="s2">"skip=1 tokens=1,2 delims=,"</span> <span class="se">%%</span>a <span class="k">in</span> <span class="p">(</span>C:\Lab\servers.csv<span class="p">)</span> <span class="k">do</span> <span class="k">echo</span> <span class="se">%%</span>a <span class="se">%%</span>b
+<span class="k">for</span> <span class="k">/f</span> <span class="s2">"tokens=2 delims=:"</span> <span class="se">%%</span>a <span class="k">in</span> <span class="p">(</span><span class="s1">'ipconfig ^| findstr IPv4'</span><span class="p">)</span> <span class="k">do</span> <span class="k">echo</span> Address:<span class="se">%%</span>a
+<span class="k">for</span> <span class="k">/f</span> <span class="s2">"usebackq delims="</span> <span class="se">%%</span>s <span class="k">in</span> <span class="p">(</span><span class="s2">"C:\Lab\My Lists\servers.txt"</span><span class="p">)</span> <span class="k">do</span> <span class="k">echo</span> <span class="se">%%</span>s
+</code></pre></div>
+<ul>
+<li><code>tokens=1,2</code> takes the first and second pieces into <code>%%a</code> and the next letter, <code>%%b</code>. <code>delims=,</code> splits on commas (the default is spaces and tabs).</li>
+<li><code>skip=1</code> skips a header line.</li>
+<li>A command in <strong>single quotes</strong> runs it and reads its output. Inside the quotes, <code>|</code> must be written <code>^|</code>.</li>
+<li><code>usebackq</code> lets you put a file name with spaces in double quotes. <code>delims=</code> with nothing after it keeps each whole line, spaces and all.</li>
+<li>Lines starting with <code>;</code> are skipped by default, so a <code>;</code> in a server list works as a comment.</li>
+</ul>
+<h3 id="delayed-expansion-var">Delayed expansion: !var!</h3>
+<p>cmd reads a whole block in brackets <strong>once</strong>, before running it, and swaps every <code>%VAR%</code> for its value at that moment. So this always prints 0:</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">set</span> <span class="nv">COUNT</span><span class="p">=</span>0
+<span class="k">for</span> <span class="se">%%</span>f <span class="k">in</span> <span class="p">(</span>*.log<span class="p">)</span> <span class="k">do</span> <span class="p">(</span>
+    <span class="k">set</span> <span class="k">/a</span> <span class="nv">COUNT</span><span class="o">+=</span><span class="mi">1</span>
+    <span class="k">echo</span> <span class="nv">%COUNT%</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Turn on <strong>delayed expansion</strong> and use <code>!VAR!</code> for anything that changes inside the loop:</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">setlocal</span> enabledelayedexpansion
+<span class="k">set</span> <span class="nv">COUNT</span><span class="p">=</span>0
+<span class="k">for</span> <span class="se">%%</span>f <span class="k">in</span> <span class="p">(</span>*.log<span class="p">)</span> <span class="k">do</span> <span class="p">(</span>
+    <span class="k">set</span> <span class="k">/a</span> <span class="nv">COUNT</span><span class="o">+=</span><span class="mi">1</span>
+    <span class="k">echo</span> <span class="nv">!COUNT!</span> <span class="se">%%</span>f
+<span class="p">)</span>
+<span class="k">echo</span> <span class="nv">%COUNT%</span> log files
+</code></pre></div>
+<p>After the loop has finished, <code>%COUNT%</code> is fine again. One side effect: with delayed expansion on, a <code>!</code> in a file name or text gets eaten, so turn it on only in scripts that need it.</p>
+<h3 id="did-the-server-answer">Did the server answer?</h3>
+<p><code>ping</code>'s exit code can mislead: when a router replies "Destination host unreachable", ping still returns 0 on IPv4. Check the output for <strong>TTL=</strong>, which only a real reply has:</p>
+<div class="language-bat highlight"><pre><span></span><code>ping -n 1 -w 1000 LAB-WEB01 <span class="p">|</span> findstr /c:<span class="s2">"TTL="</span> <span class="p">&gt;</span>nul
+<span class="k">if</span> <span class="k">errorlevel</span> <span class="mi">1</span> <span class="p">(</span><span class="k">echo</span> No reply<span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="k">echo</span> Answered<span class="p">)</span>
+</code></pre></div>
+<p><code>&gt;nul</code> throws away the output; <code>findstr</code> sets <code>%ERRORLEVEL%</code> to 0 when it found the text and 1 when it didn't.</p>
+<p><code>&amp;&amp;</code> and <code>||</code> are a shorter way: run the next command only if the last one succeeded, or only if it failed.</p>
+<div class="language-bat highlight"><pre><span></span><code>ping -n 1 -w 1000 LAB-WEB01 <span class="p">|</span> findstr /c:<span class="s2">"TTL="</span> <span class="p">&gt;</span>nul <span class="p">&amp;&amp;</span> <span class="k">echo</span> Answered <span class="p">||</span> <span class="k">echo</span> No reply
+</code></pre></div>
+<h3 id="logging-with-a-timestamp">Logging with a timestamp</h3>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">set</span> <span class="s2">"LOG=</span><span class="nv">%~dp0</span><span class="s2">pingcheck.log"</span>
+<span class="p">&gt;&gt;</span><span class="s2">"</span><span class="nv">%LOG%</span><span class="s2">"</span> <span class="k">echo</span> <span class="nv">%DATE%</span> <span class="nv">%TIME%</span> LAB-WEB01 answered
+</code></pre></div>
+<p>Putting the redirection first, <code>&gt;&gt;"%LOG%" echo ...</code>, avoids a nasty surprise: <code>echo Count 1&gt;&gt; file</code> would read <code>1&gt;&gt;</code> as "redirect stream 1", and the 1 would vanish from your log.</p>
+<h3 id="exit-codes-for-task-scheduler">Exit codes for Task Scheduler</h3>
+<p>Task Scheduler records each run's exit code as its <strong>Last Run Result</strong>. End the batch file with a meaningful one, like the number of servers that didn't answer:</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">exit</span> /b <span class="nv">%FAILED%</span>
+</code></pre></div>
+<p>0 then means "all fine", and anything else is worth a look, or an alert from your monitoring.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>A list file that a batch file loops over is input to the script. If the script runs as administrator or SYSTEM, keep the list where only administrators can change it, or someone can add a line that makes the script act on a machine it shouldn't.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>for /f</code> reading lines is <code>Get-Content | ForEach-Object</code>, and splitting with <code>tokens</code> and <code>delims</code> is <code>Import-Csv</code> or <code>-split</code>. PowerShell has no delayed expansion problem: variables always hold their current value.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To read a list of servers you can use <code>for /f</code> on a text file (one name per line), <code>for /f</code> with <code>tokens</code> on a CSV (when you need more columns), or a plain <code>for %%s in (LAB-WEB01 LAB-WEB02 LAB-SQL01)</code> with the names typed in the script. A file is easier to update without touching the script; typed-in names are fine for three servers that never change.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>At the prompt (single <code>%</code>):</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="k">for</span> <span class="k">/l</span> <span class="nv">%i in (1,1,3) do @echo Pass %</span>i
+for %f in (C:\Windows\*.ini<span class="p">)</span> <span class="k">do</span> <span class="p">@</span><span class="k">echo</span> <span class="nv">%~nxf %</span>~zf
+<span class="k">for</span> <span class="k">/f</span> <span class="s2">"tokens=2 delims=:"</span> <span class="nv">%a in ('ipconfig ^| findstr IPv4') do @echo My address is%</span>a
+ping -n 1 127.0.0.1 <span class="p">|</span> findstr /c:<span class="s2">"TTL="</span> <span class="p">&gt;</span>nul <span class="p">&amp;&amp;</span> <span class="k">echo</span> Answered <span class="p">||</span> <span class="k">echo</span> No reply
+</code></pre></div>
+<p>The <code>@</code> before <code>echo</code> hides each command as the loop runs.</p>
+<h2 id="example">Example</h2>
+<p>Save the server list as <code>C:\Lab\Scripts\servers.txt</code>:</p>
+<div class="language-text highlight"><pre><span></span><code>; lab servers to check, one per line
+LAB-WEB01
+LAB-WEB02
+LAB-SQL01
+</code></pre></div>
+<p>And the check as <code>C:\Lab\Scripts\pingcheck.bat</code>:</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="p">@</span><span class="k">echo</span> off
+<span class="c1">rem pingcheck.bat  -  ping every server in servers.txt, log who answered, exit with the number that didn't</span>
+<span class="k">setlocal</span> enabledelayedexpansion
+<span class="k">set</span> <span class="s2">"LIST=</span><span class="nv">%~dp0</span><span class="s2">servers.txt"</span>
+<span class="k">set</span> <span class="s2">"LOG=</span><span class="nv">%~dp0</span><span class="s2">pingcheck.log"</span>
+<span class="k">set</span> <span class="nv">TOTAL</span><span class="p">=</span>0
+<span class="k">set</span> <span class="nv">FAILED</span><span class="p">=</span>0
+
+<span class="k">if</span> <span class="k">not</span> <span class="k">exist</span> <span class="s2">"</span><span class="nv">%LIST%</span><span class="s2">"</span> <span class="p">(</span>
+    <span class="k">echo</span> Can't find <span class="s2">"</span><span class="nv">%LIST%</span><span class="s2">"</span>.
+    <span class="k">exit</span> /b 99
+<span class="p">)</span>
+
+<span class="k">for</span> <span class="k">/f</span> <span class="s2">"usebackq delims="</span> <span class="se">%%</span>s <span class="k">in</span> <span class="p">(</span><span class="s2">"</span><span class="nv">%LIST%</span><span class="s2">"</span><span class="p">)</span> <span class="k">do</span> <span class="p">(</span>
+    <span class="k">set</span> <span class="k">/a</span> <span class="nv">TOTAL</span><span class="o">+=</span><span class="mi">1</span>
+    ping -n 1 -w 1000 <span class="se">%%</span>s <span class="p">|</span> findstr /c:<span class="s2">"TTL="</span> <span class="p">&gt;</span>nul
+    <span class="k">if</span> <span class="k">errorlevel</span> <span class="mi">1</span> <span class="p">(</span>
+        <span class="k">set</span> <span class="k">/a</span> <span class="nv">FAILED</span><span class="o">+=</span><span class="mi">1</span>
+        <span class="k">echo</span> <span class="se">%%</span>s  NO REPLY
+        <span class="p">&gt;&gt;</span><span class="s2">"</span><span class="nv">%LOG%</span><span class="s2">"</span> <span class="k">echo</span> <span class="nv">%DATE%</span> <span class="nv">%TIME%</span> <span class="se">%%</span>s NO REPLY
+    <span class="p">)</span> <span class="k">else</span> <span class="p">(</span>
+        <span class="k">echo</span> <span class="se">%%</span>s  answered
+        <span class="p">&gt;&gt;</span><span class="s2">"</span><span class="nv">%LOG%</span><span class="s2">"</span> <span class="k">echo</span> <span class="nv">%DATE%</span> <span class="nv">%TIME%</span> <span class="se">%%</span>s answered
+    <span class="p">)</span>
+<span class="p">)</span>
+
+<span class="k">echo</span> <span class="nv">!FAILED!</span> of <span class="nv">!TOTAL!</span> servers didn't answer.
+<span class="p">&gt;&gt;</span><span class="s2">"</span><span class="nv">%LOG%</span><span class="s2">"</span> <span class="k">echo</span> <span class="nv">%DATE%</span> <span class="nv">%TIME%</span> done: <span class="nv">!FAILED!</span> of <span class="nv">!TOTAL!</span> didn't answer
+<span class="k">exit</span> /b <span class="nv">%FAILED%</span>
+</code></pre></div>
+<p><code>%DATE%</code> and <code>%TIME%</code> inside the loop show the time the loop <em>started</em>, because the block was read once (delayed expansion would need <code>!TIME!</code>). For a quick check that's fine; change them to <code>!DATE! !TIME!</code> if each line needs its own time.</p>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Run the Try it lines at the prompt. Then put the second one in a batch file, and fix it so it works there.</li>
+<li>Write a batch file that counts the <code>.log</code> files under <code>C:\Lab\Logs</code> and prints the count. First without delayed expansion, to see the problem, then with it.</li>
+<li>Save <code>servers.txt</code> and <code>pingcheck.bat</code>, and run it. Add a name that doesn't exist, run it again, and check <code>echo %ERRORLEVEL%</code>.</li>
+<li>Change the log lines to <code>!DATE! !TIME!</code> and check each line now has its own time.</li>
+<li>Make a <code>servers.csv</code> with a header line and two columns (name and role), and print "LAB-WEB01 is a web server" for each line with <code>for /f "skip=1 tokens=1,2 delims=,"</code>.</li>
+<li>Write the note you'd put in the scheduled task's description: what the script checks, where it logs, and what its exit code means.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>Why does <code>for %f in (*.log) do echo %f</code> work at the prompt but not in a batch file?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>In a batch file the loop variable needs two percent signs: <code>%%f</code>.</p>
+</details>
+</li>
+<li>
+<p>Why does <code>echo %COUNT%</code> inside a loop always show the starting value?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>cmd expands <code>%VAR%</code> once when it reads the whole block. Use <code>setlocal enabledelayedexpansion</code> and <code>!COUNT!</code>.</p>
+</details>
+</li>
+<li>
+<p>Why check ping's output for "TTL=" instead of its exit code?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A "Destination host unreachable" reply from a router still gives exit code 0 on IPv4; only a real reply has TTL=.</p>
+</details>
+</li>
+<li>
+<p>What does <code>tokens=1,2 delims=,</code> do in <code>for /f</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Splits each line on commas and puts the first two pieces in the loop variable and the next letter, like <code>%%a</code> and <code>%%b</code>.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/cmd/day-09-pingcheck.bat" download>Download this lesson&rsquo;s example script (day-09-pingcheck.bat)</a></p>
+<div class="lesson-done" data-progress="cmd/day-09" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-08.html"><small>&larr; Previous</small>Day 8: Batch files, part 1</a><a class="next" href="day-10.html"><small>Next &rarr;</small>Day 10: From Command Prompt to PowerShell</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

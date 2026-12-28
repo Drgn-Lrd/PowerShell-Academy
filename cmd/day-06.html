@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 6: System info, processes and services · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 6: System info, processes and services">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>CMD course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="cmd/day-01"><span class="day">1</span>Command Prompt, and why you&#x27;ll still meet it</a></li><li><a href="day-02.html" data-progress="cmd/day-02"><span class="day">2</span>Finding your way around</a></li><li><a href="day-03.html" data-progress="cmd/day-03"><span class="day">3</span>Files and folders</a></li><li><a href="day-04.html" data-progress="cmd/day-04"><span class="day">4</span>Reading and searching text</a></li><li><a href="day-05.html" data-progress="cmd/day-05"><span class="day">5</span>Network troubleshooting</a></li><li><a href="day-06.html" data-progress="cmd/day-06" class="current" aria-current="page"><span class="day">6</span>System info, processes and services</a></li><li><a href="day-07.html" data-progress="cmd/day-07"><span class="day">7</span>Users, shares and permissions</a></li><li><a href="day-08.html" data-progress="cmd/day-08"><span class="day">8</span>Batch files, part 1</a></li><li><a href="day-09.html" data-progress="cmd/day-09"><span class="day">9</span>Batch files, part 2</a></li><li><a href="day-10.html" data-progress="cmd/day-10"><span class="day">10</span>From Command Prompt to PowerShell</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">CMD</a> &rsaquo; Day 6</div>
+<h1 id="day-6-system-info-processes-and-services">Day 6: System info, processes and services</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> find out what a machine is and who you are on it, see what's running and stop what shouldn't be, and read and change Windows services from the command line.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="who-and-where-am-i">Who and where am I?</h3>
+<div class="language-bat highlight"><pre><span></span><code>hostname
+whoami
+whoami /groups
+whoami /priv
+<span class="k">ver</span>
+systeminfo
+systeminfo <span class="p">|</span> findstr /b /c:<span class="s2">"OS Name"</span> /c:<span class="s2">"OS Version"</span> /c:<span class="s2">"System Boot Time"</span>
+</code></pre></div>
+<ul>
+<li><code>whoami /groups</code> lists your groups; look for <code>BUILTIN\Administrators</code> and the line <strong>Mandatory Label\High Mandatory Level</strong>, which means this window is running as administrator. <strong>Medium</strong> means it isn't, even if your account is an admin.</li>
+<li><code>ver</code> prints the Windows version in one line. <code>systeminfo</code> prints much more: the OS, the last boot time, memory, and the installed updates (hotfixes). It takes a few seconds.</li>
+<li><code>systeminfo /s LAB-WEB01</code> asks another server, if you're an admin there.</li>
+</ul>
+<h3 id="processes-tasklist-and-taskkill">Processes: tasklist and taskkill</h3>
+<div class="language-bat highlight"><pre><span></span><code>tasklist
+tasklist /fi <span class="s2">"imagename eq w3wp.exe"</span>
+tasklist /fi <span class="s2">"memusage gt 200000"</span>
+tasklist /svc /fi <span class="s2">"imagename eq svchost.exe"</span>
+tasklist /s LAB-WEB01
+</code></pre></div>
+<p><code>/fi</code> filters: by name, by PID, by status, or by memory use in <strong>KB</strong> (<code>gt 200000</code> means more than about 200 MB). <code>/svc</code> shows which services run inside each process, which explains the many copies of <code>svchost.exe</code>.</p>
+<div class="language-bat highlight"><pre><span></span><code>taskkill /pid 4321
+taskkill /im notepad.exe
+taskkill /im notepad.exe /f
+taskkill /pid 4321 /t /f
+</code></pre></div>
+<p>Without <code>/f</code>, <code>taskkill</code> asks the program to close, the way clicking the X does. <code>/f</code> forces it, with no chance to save. <code>/t</code> also ends any programs it started.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>On a server, find out what a process is before you kill it: <code>tasklist /svc</code> and <code>tasklist /v</code> show which service and which account it belongs to. Ending the wrong <code>svchost.exe</code> or a database process can take a service down for everyone. If it's part of a service, stop the service instead.</p>
+</div>
+<h3 id="services-sc-and-net">Services: sc and net</h3>
+<p>Two tools manage services. <code>net</code> is short and friendly; <code>sc</code> (Service Control) does everything.</p>
+<div class="language-bat highlight"><pre><span></span><code>net start
+net start W3SVC
+net stop W3SVC
+sc query W3SVC
+sc query state= all <span class="p">|</span> findstr /i <span class="s2">"SERVICE_NAME STATE"</span>
+sc qc W3SVC
+sc \\LAB-WEB02 query RemoteRegistry
+</code></pre></div>
+<ul>
+<li><code>net start</code> with no name lists the running services. With a name, it starts one and waits until it's running.</li>
+<li><code>sc query</code> shows the state; <code>sc qc</code> (query config) shows the startup type, the program and the account it runs as.</li>
+<li><code>sc \\LAB-WEB02 ...</code> asks another server.</li>
+</ul>
+<p>A service has two names: the short <strong>service name</strong> (<code>W3SVC</code>) and the <strong>display name</strong> ("World Wide Web Publishing Service"). <code>sc</code> wants the service name.</p>
+<h3 id="changing-the-startup-type">Changing the startup type</h3>
+<div class="language-bat highlight"><pre><span></span><code>sc config RemoteRegistry start= demand
+sc config RemoteRegistry start= auto
+sc config RemoteRegistry start= disabled
+</code></pre></div>
+<p>The space after <code>start=</code> is <strong>required</strong>: <code>start=auto</code> without it fails with a confusing usage message. <code>demand</code> is Manual, <code>auto</code> is Automatic, and <code>delayed-auto</code> is Automatic (Delayed Start).</p>
+<h3 id="restarting-the-machine">Restarting the machine</h3>
+<div class="language-bat highlight"><pre><span></span><code>shutdown /r /t 300 /c <span class="s2">"Restart for KB5035857, ticket 4821"</span>
+shutdown /a
+shutdown /r /m \\LAB-WEB02 /t 60 /c <span class="s2">"Patch window restart"</span>
+</code></pre></div>
+<p><code>/r</code> restarts, <code>/t 300</code> waits five minutes and warns signed-in users, <code>/c</code> is the message they see, and <code>/a</code> aborts a restart that's still counting down. <code>/m</code> targets another server.</p>
+<h3 id="wmic-is-going-away">wmic is going away</h3>
+<p>Older scripts use <code>wmic</code> (<code>wmic os get caption</code>, <code>wmic process list</code>). Microsoft has deprecated it: on newer versions of Windows it's an optional feature that's turned off, and it's being removed. Use <code>tasklist</code>, <code>sc</code>, <code>systeminfo</code>, or PowerShell's <code>Get-CimInstance</code> instead.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>Get-Process</code> and <code>Stop-Process</code> match <code>tasklist</code> and <code>taskkill</code>; <code>Get-Service</code>, <code>Start-Service</code> and <code>Set-Service -StartupType</code> match <code>sc</code> and <code>net start</code>. PowerShell gives you objects to sort and filter, which is why "the five processes using the most memory" is one line there and awkward here.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>Starting a service: <code>net start W3SVC</code> waits until it's running and tells you; <code>sc start W3SVC</code> sends the request and returns at once with the state "START_PENDING". In a batch file that needs the service up before the next line, <code>net start</code> is the better choice.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>All read-only:</p>
+<div class="language-bat highlight"><pre><span></span><code>whoami /groups <span class="p">|</span> findstr /i <span class="s2">"Mandatory"</span>
+systeminfo <span class="p">|</span> findstr /b /c:<span class="s2">"OS Name"</span> /c:<span class="s2">"System Boot Time"</span>
+tasklist /fi <span class="s2">"memusage gt 100000"</span>
+sc query state= all <span class="p">|</span> findstr /i <span class="s2">"SERVICE_NAME"</span> <span class="p">|</span> find /c <span class="s2">":"</span>
+sc qc Spooler
+</code></pre></div>
+<p>The fourth line counts the services on the machine.</p>
+<h2 id="example">Example</h2>
+<p>A quick "what is this server?" report, saved for a ticket:</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="p">@</span><span class="k">echo</span> off
+<span class="c1">rem server-facts.bat  -  who, what and what's running, saved to a file</span>
+<span class="k">set</span> <span class="nv">OUT</span><span class="p">=</span>C:\Lab\Reports\facts-<span class="nv">%COMPUTERNAME%</span>.txt
+<span class="k">echo</span> Server facts for <span class="nv">%COMPUTERNAME%</span>, taken <span class="nv">%DATE%</span> <span class="nv">%TIME%</span> by <span class="nv">%USERNAME%</span> <span class="p">&gt;</span> <span class="s2">"</span><span class="nv">%OUT%</span><span class="s2">"</span>
+<span class="k">echo</span> --- Windows <span class="p">&gt;&gt;</span> <span class="s2">"</span><span class="nv">%OUT%</span><span class="s2">"</span>
+systeminfo <span class="p">|</span> findstr /b /c:<span class="s2">"OS Name"</span> /c:<span class="s2">"OS Version"</span> /c:<span class="s2">"System Boot Time"</span> <span class="p">&gt;&gt;</span> <span class="s2">"</span><span class="nv">%OUT%</span><span class="s2">"</span>
+<span class="k">echo</span> --- Processes over 200 MB <span class="p">&gt;&gt;</span> <span class="s2">"</span><span class="nv">%OUT%</span><span class="s2">"</span>
+tasklist /fi <span class="s2">"memusage gt 200000"</span> <span class="p">&gt;&gt;</span> <span class="s2">"</span><span class="nv">%OUT%</span><span class="s2">"</span>
+<span class="k">echo</span> --- Web and remote registry services <span class="p">&gt;&gt;</span> <span class="s2">"</span><span class="nv">%OUT%</span><span class="s2">"</span>
+sc query W3SVC <span class="p">&gt;&gt;</span> <span class="s2">"</span><span class="nv">%OUT%</span><span class="s2">"</span> <span class="mi">2</span><span class="p">&gt;&amp;</span><span class="mi">1</span>
+sc qc RemoteRegistry <span class="p">&gt;&gt;</span> <span class="s2">"</span><span class="nv">%OUT%</span><span class="s2">"</span> <span class="mi">2</span><span class="p">&gt;&amp;</span><span class="mi">1</span>
+<span class="k">type</span> <span class="s2">"</span><span class="nv">%OUT%</span><span class="s2">"</span>
+</code></pre></div>
+<p>The quotes around <code>"%OUT%"</code> keep it working if the path ever has a space in it (Day 8).</p>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Check whether your Command Prompt window is running as administrator, from <code>whoami /groups</code>.</li>
+<li>Find the lab machine's last boot time and OS version with <code>systeminfo</code> and <code>findstr</code>.</li>
+<li>List the processes using more than 100 MB. Which uses the most?</li>
+<li>Read the Print Spooler service's settings with <code>sc qc Spooler</code>: startup type, program and account.</li>
+<li>On the lab machine, as administrator, change the Spooler's startup type to Manual (<code>demand</code>), check it with <code>sc qc</code>, then set it back to what it was.</li>
+<li>Start a restart with a 10-minute timer and a message, then abort it with <code>shutdown /a</code>. (Lab machine only.)</li>
+<li>Write the ticket note for step 5: the service, the setting before and after, and the commands you used.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>How do you tell from the command line whether your window is running as administrator?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>whoami /groups</code> shows Mandatory Label\High Mandatory Level for an administrator window, Medium otherwise.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>taskkill /im app.exe</code> and <code>taskkill /im app.exe /f</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Without <code>/f</code> it asks the program to close, as the X button does; <code>/f</code> ends it at once, with no chance to save.</p>
+</details>
+</li>
+<li>
+<p>Why does <code>sc config RemoteRegistry start=auto</code> fail?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>sc</code> needs a space after the equals sign: <code>start= auto</code>.</p>
+</details>
+</li>
+<li>
+<p>Why should you stop using <code>wmic</code> in new scripts?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Microsoft has deprecated it, it's off by default on newer Windows, and it's being removed. Use <code>tasklist</code>, <code>sc</code>, <code>systeminfo</code> or PowerShell's <code>Get-CimInstance</code>.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/cmd/day-06-server-facts.bat" download>Download this lesson&rsquo;s example script (day-06-server-facts.bat)</a></p>
+<div class="lesson-done" data-progress="cmd/day-06" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-05.html"><small>&larr; Previous</small>Day 5: Network troubleshooting</a><a class="next" href="day-07.html"><small>Next &rarr;</small>Day 7: Users, shares and permissions</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

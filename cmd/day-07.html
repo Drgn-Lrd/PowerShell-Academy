@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 7: Users, shares and permissions · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 7: Users, shares and permissions">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>CMD course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="cmd/day-01"><span class="day">1</span>Command Prompt, and why you&#x27;ll still meet it</a></li><li><a href="day-02.html" data-progress="cmd/day-02"><span class="day">2</span>Finding your way around</a></li><li><a href="day-03.html" data-progress="cmd/day-03"><span class="day">3</span>Files and folders</a></li><li><a href="day-04.html" data-progress="cmd/day-04"><span class="day">4</span>Reading and searching text</a></li><li><a href="day-05.html" data-progress="cmd/day-05"><span class="day">5</span>Network troubleshooting</a></li><li><a href="day-06.html" data-progress="cmd/day-06"><span class="day">6</span>System info, processes and services</a></li><li><a href="day-07.html" data-progress="cmd/day-07" class="current" aria-current="page"><span class="day">7</span>Users, shares and permissions</a></li><li><a href="day-08.html" data-progress="cmd/day-08"><span class="day">8</span>Batch files, part 1</a></li><li><a href="day-09.html" data-progress="cmd/day-09"><span class="day">9</span>Batch files, part 2</a></li><li><a href="day-10.html" data-progress="cmd/day-10"><span class="day">10</span>From Command Prompt to PowerShell</a></li></ol>
+
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">CMD</a> &rsaquo; Day 7</div>
+<h1 id="day-7-users-shares-and-permissions">Day 7: Users, shares and permissions</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> look up users and groups, connect to and publish shares, and read, change, save and restore NTFS permissions with <code>icacls</code>.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 30 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="users-and-groups-net-user-and-net-localgroup">Users and groups: net user and net localgroup</h3>
+<div class="language-bat highlight"><pre><span></span><code>net user
+net user Test
+net user Test /domain
+net localgroup
+net localgroup Administrators
+net localgroup <span class="s2">"Remote Desktop Users"</span>
+</code></pre></div>
+<ul>
+<li><code>net user</code> lists local accounts; with a name, it shows that account's details: when the password was last set, when it expires, last logon, and its group memberships.</li>
+<li><code>/domain</code> asks the domain instead of the local machine.</li>
+<li><code>net localgroup Administrators</code> shows who is a local administrator, one of the first things to check on any server.</li>
+</ul>
+<p>Adding someone to a local group (as administrator):</p>
+<div class="language-bat highlight"><pre><span></span><code>net localgroup <span class="s2">"Web Readers"</span> /add
+net localgroup <span class="s2">"Web Readers"</span> LAB\Test /add
+net localgroup <span class="s2">"Web Readers"</span> LAB\Test /delete
+</code></pre></div>
+<h3 id="drive-mappings-and-shares-net-use-and-net-share">Drive mappings and shares: net use and net share</h3>
+<div class="language-bat highlight"><pre><span></span><code>net use
+net use Z: \\LAB-FS01\Reports /persistent:no
+net use Z: /delete
+net use \\LAB-WEB02\C$
+net share
+net share Reports=C:\Lab\Reports /grant:<span class="s2">"LAB\Web Readers"</span>,READ
+net share Reports /delete
+</code></pre></div>
+<ul>
+<li><code>net use</code> lists your connections. With a letter and a path, it maps a drive; <code>/persistent:no</code> drops it at sign-out.</li>
+<li><code>net use \\server\C$</code> connects without a letter, which is enough to test that the admin share works (as a credentialed scan needs).</li>
+<li><code>net share</code> lists this machine's shares (the ones ending in <code>$</code> are hidden). <code>net share Name=path</code> creates one; <code>/grant</code> sets the <strong>share</strong> permission.</li>
+</ul>
+<h3 id="two-layers-of-permissions">Two layers of permissions</h3>
+<p>A file reached over a share is checked twice: by the <strong>share permissions</strong> (set with <code>net share</code> or the Sharing tab) and by the <strong>NTFS permissions</strong> on the folder (the Security tab, or <code>icacls</code>). The stricter of the two wins. A common setup is share permissions wide open to authenticated users and the real control in NTFS, so there's one place to look.</p>
+<h3 id="reading-permissions-icacls">Reading permissions: icacls</h3>
+<div class="language-bat highlight"><pre><span></span><code>icacls C:\Lab\Reports
+</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code>C:\Lab\Reports BUILTIN\Administrators:(OI)(CI)(F)
+               LAB\Web Readers:(OI)(CI)(RX)
+               NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+               BUILTIN\Users:(I)(OI)(CI)(RX)
+</code></pre></div>
+<p>Each line is one entry: who, then what. The letters in brackets:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>F</code>, <code>M</code>, <code>RX</code>, <code>R</code>, <code>W</code></td>
+<td>Full control, Modify, Read and execute, Read, Write</td>
+</tr>
+<tr>
+<td><code>(OI)</code></td>
+<td>Object inherit: files inside get this entry</td>
+</tr>
+<tr>
+<td><code>(CI)</code></td>
+<td>Container inherit: folders inside get this entry</td>
+</tr>
+<tr>
+<td><code>(I)</code></td>
+<td>Inherited from the folder above, not set here</td>
+</tr>
+<tr>
+<td><code>(IO)</code></td>
+<td>Inherit only: applies to what's inside, not this folder itself</td>
+</tr>
+</tbody>
+</table>
+<h3 id="changing-permissions">Changing permissions</h3>
+<div class="language-bat highlight"><pre><span></span><code>icacls C:\Lab\Reports /grant <span class="s2">"LAB\Web Readers"</span>:(OI)(CI)RX
+icacls C:\Lab\Reports /remove <span class="s2">"LAB\Web Readers"</span>
+icacls C:\Lab\Reports /inheritance:d
+icacls C:\Lab\Reports\* /reset /t
+</code></pre></div>
+<ul>
+<li><code>/grant</code> adds an entry; with <code>(OI)(CI)</code> it flows down to everything inside. <code>/grant:r</code> replaces that account's existing entries instead of adding to them.</li>
+<li><code>/remove</code> takes away every entry for that account that was set here (not inherited ones).</li>
+<li><code>/inheritance:d</code> stops inheriting and <strong>copies</strong> the inherited entries, so nothing changes yet; <code>/inheritance:r</code> removes them, which can lock people out.</li>
+<li><code>/reset</code> puts inherited defaults back. With <code>/t</code> it does every file and folder below.</li>
+</ul>
+<h3 id="save-before-you-change-save-and-restore">Save before you change: /save and /restore</h3>
+<div class="language-bat highlight"><pre><span></span><code>icacls C:\Lab\Reports\* /save C:\Lab\Backup\reports-acl.txt /t
+icacls C:\Lab\Reports\ /restore C:\Lab\Backup\reports-acl.txt
+</code></pre></div>
+<p><code>/save</code> writes every entry of every item (with <code>/t</code>, all the way down) to a file. <code>/restore</code> puts them back. The paths in the file are <strong>relative</strong>, so restore onto the same folder you saved from (here, the items in <code>C:\Lab\Reports</code>). Do this before any bulk permission change: it's your undo.</p>
+<h3 id="takeown">takeown</h3>
+<div class="language-bat highlight"><pre><span></span><code>takeown /f C:\Lab\Orphaned /r /d y
+</code></pre></div>
+<p>When even administrators get "Access is denied" (a folder left behind by a deleted account, say), <code>takeown</code> makes the Administrators group or you the owner, and the owner can always change permissions. <code>/r</code> recurses; <code>/d y</code> answers yes to its questions.</p>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p><code>takeown</code> and <code>icacls /reset /t</code> on the wrong folder can break an application or open private files to everyone. Save the permissions first, work on the lab copy, and get a change approved for anything on a real server. Never grant <code>Everyone</code> full control to "make it work".</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p><code>Get-Acl</code> and <code>Set-Acl</code> do the same in PowerShell, but they're wordier; many admins use <code>icacls</code> even from a PowerShell prompt. <code>Get-LocalGroupMember Administrators</code> matches <code>net localgroup Administrators</code>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To change permissions you can use the Security tab in the folder's Properties (best for one folder you can see), <code>icacls</code> (best for scripts, saves and restores), or PowerShell's <code>Set-Acl</code> (best when you're building the entry from data, like a CSV of folders and groups).</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<p>Read-only:</p>
+<div class="language-bat highlight"><pre><span></span><code>whoami
+net user <span class="nv">%USERNAME%</span>
+net localgroup Administrators
+net share
+icacls C:\Windows\Temp
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>A safe permission change on the lab folder, with the undo saved first:</p>
+<div class="language-bat highlight"><pre><span></span><code><span class="p">@</span><span class="k">echo</span> off
+<span class="c1">rem grant-readers.bat  -  give the local Web Readers group read access to C:\Lab\Reports, with an undo file</span>
+<span class="k">set</span> <span class="nv">FOLDER</span><span class="p">=</span>C:\Lab\Reports
+<span class="k">set</span> <span class="nv">BACKUP</span><span class="p">=</span>C:\Lab\Backup\reports-acl.txt
+<span class="k">if</span> <span class="k">not</span> <span class="k">exist</span> C:\Lab\Backup <span class="k">mkdir</span> C:\Lab\Backup
+<span class="k">echo</span> Saving the current permissions to <span class="nv">%BACKUP%</span>
+icacls <span class="nv">%FOLDER%</span>\* /save <span class="nv">%BACKUP%</span> /t /q
+<span class="k">echo</span> Before:
+icacls <span class="nv">%FOLDER%</span>
+icacls <span class="nv">%FOLDER%</span> /grant <span class="s2">"Web Readers"</span>:(OI)(CI)RX
+<span class="k">echo</span> After:
+icacls <span class="nv">%FOLDER%</span>
+<span class="k">echo</span> To undo the folder's own entry:  icacls <span class="nv">%FOLDER%</span> /remove <span class="s2">"Web Readers"</span>
+</code></pre></div>
+<p><code>/q</code> keeps <code>icacls</code> from printing a line for every file it saves. On a domain, you'd grant a domain group like <code>LAB\Web Readers</code> instead of a local one.</p>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>List the local administrators on your lab machine. Is anyone there who shouldn't be?</li>
+<li>Look up your own account with <code>net user</code>. When does your password expire?</li>
+<li>Read the permissions on <code>C:\Lab\Reports</code> (make the folder first if it doesn't exist). Which entries are inherited?</li>
+<li>Make a local group <code>Web Readers</code> and give it read access to the folder, inherited by everything inside.</li>
+<li>Save the folder's permissions to a file, then remove the group's entry, then restore from the file. Is the entry back?</li>
+<li>Share the folder as <code>Reports</code> with read for the group, then remove the share.</li>
+<li>Write the ticket note: the folder, the entries before and after, and where the undo file is.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What do <code>(OI)(CI)</code> on an entry mean?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Object inherit and container inherit: files and folders inside get the entry too.</p>
+</details>
+</li>
+<li>
+<p>A user can read a folder through NTFS but gets "Access is denied" over the share. Why?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>The share permissions are stricter. Both are checked, and the stricter one wins.</p>
+</details>
+</li>
+<li>
+<p>What does <code>icacls ... /save ... /t</code> give you?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A file of every permission entry under the folder, which <code>/restore</code> can put back: an undo for a bulk change.</p>
+</details>
+</li>
+<li>
+<p>What's the difference between <code>/inheritance:d</code> and <code>/inheritance:r</code>?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>d</code> stops inheriting but copies the inherited entries, so access stays the same; <code>r</code> removes them, which can lock people out.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/cmd/day-07-grant-readers.bat" download>Download this lesson&rsquo;s example script (day-07-grant-readers.bat)</a></p>
+<div class="lesson-done" data-progress="cmd/day-07" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-06.html"><small>&larr; Previous</small>Day 6: System info, processes and services</a><a class="next" href="day-08.html"><small>Next &rarr;</small>Day 8: Batch files, part 1</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>

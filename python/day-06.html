@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 6: Dictionaries and sets · PowerShell Academy by Drgn_Lrd</title>
+<meta name="description" content="Day 6: Dictionaries and sets">
+<meta name="claude:search" content="A training website of lunch-sized lessons on PowerShell and Windows server administration, with course cards, lesson pages, callout boxes and a try-it-yourself practice console that simulates a PowerShell window in the browser. Similar to an online tutorial site like a coding school, with an editor on one side and results on the other.">
+<script>try{var t=localStorage.getItem('ps-course-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body data-rel="../">
+<header class="site-header"><div class="inner">
+<a class="brand" href="../"><span class="logo">PS&gt;_</span> <span class="brand-text"><span class="brand-title">PowerShell Academy<span class="brand-by" aria-label="by Drgn_Lrd">&lt;# by Drgn_Lrd #&gt;</span></span><small>PowerShell, Windows server admin and AI in your workflow</small></span></a>
+<nav class="site-nav" aria-label="Main"><a href="../">Home</a><div class="nav-menu active"><button type="button" class="nav-menu-btn" aria-haspopup="true" aria-expanded="false">Courses <span class="caret" aria-hidden="true">&#9662;</span></button><div class="nav-menu-list" role="menu"><a role="menuitem" href="../powershell-1/"><span class="nm-title">PowerShell, Month 1: Beginner</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-2/"><span class="nm-title">PowerShell, Month 2: Intermediate</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../powershell-3/"><span class="nm-title">PowerShell, Month 3: Expert</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../sysadmin/"><span class="nm-title">SysAdmin for Full Stack</span><span class="nm-note nm-testing">Days 1&ndash;20 ready for testing</span></a><a role="menuitem" href="../acas/"><span class="nm-title">ACAS: scanning and compliance</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../iis-admin/"><span class="nm-title">IIS administration</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../sql-troubleshooting/"><span class="nm-title">SQL Server troubleshooting</span><span class="nm-note nm-testing">Days 1&ndash;15 ready for testing</span></a><a role="menuitem" href="../ai-workflow/"><span class="nm-title">AI in your workflow</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a><a role="menuitem" href="../powershell-future/"><span class="nm-title">PowerShell 7 and what&#x27;s next</span><span class="nm-note">Ready</span></a><a role="menuitem" href="../cmd/"><span class="nm-title">Command Prompt: the Windows command line</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../python/"><span class="nm-title">Python for Windows admins</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../rust/"><span class="nm-title">Rust: fast, safe command-line tools</span><span class="nm-note nm-testing">Days 1&ndash;10 ready for testing</span></a><a role="menuitem" href="../extras/"><span class="nm-title">After the course: optional extras</span><span class="nm-note nm-testing">Sessions 1&ndash;7 ready for testing</span></a></div></div><a href="../practice.html">Practice console</a><a href="../appendix.html">Commands and terms</a><a href="../labs/setup.html">Lab setup</a><a href="../editor.html">Note editor</a><a href="../search.html">Search</a></nav>
+<button type="button" class="theme-toggle">Theme: Auto</button>
+</div></header>
+<main class="wrap with-sidebar"><aside class="sidebar"><details open><summary>Lessons</summary>
+<h2>Python course</h2>
+<ol><li><a href="./"><span class="day">&#9776;</span>Overview</a></li>
+
+</ol>
+
+<h2 class="side-testing">Ready for testing</h2><ol class="side-testing"><li><a href="day-01.html" data-progress="python/day-01"><span class="day">1</span>Why Python, and setting it up on Windows</a></li><li><a href="day-02.html" data-progress="python/day-02"><span class="day">2</span>Values, variables and printing</a></li><li><a href="day-03.html" data-progress="python/day-03"><span class="day">3</span>Working with text</a></li><li><a href="day-04.html" data-progress="python/day-04"><span class="day">4</span>Lists and loops</a></li><li><a href="day-05.html" data-progress="python/day-05"><span class="day">5</span>Decisions</a></li><li><a href="day-06.html" data-progress="python/day-06" class="current" aria-current="page"><span class="day">6</span>Dictionaries and sets</a></li><li><a href="day-07.html" data-progress="python/day-07"><span class="day">7</span>Functions</a></li><li><a href="day-08.html" data-progress="python/day-08"><span class="day">8</span>Reading and writing files</a></li><li><a href="day-09.html" data-progress="python/day-09"><span class="day">9</span>Folders and file housekeeping</a></li><li><a href="day-10.html" data-progress="python/day-10"><span class="day">10</span>Errors and exceptions</a></li></ol>
+<h2>Planned</h2><ol class="side-planned"><li><a href="./#tour-11" data-tour-at="11"><span class="day">11</span>CSV and JSON</a></li><li><a href="./#tour-12" data-tour-at="12"><span class="day">12</span>Scripts with arguments</a></li><li><a href="./#tour-13" data-tour-at="13"><span class="day">13</span>Running other programs</a></li><li><a href="./#tour-14" data-tour-at="14"><span class="day">14</span>Logs and regular expressions</a></li><li><a href="./#tour-15" data-tour-at="15"><span class="day">15</span>Packages, pip and virtual environments</a></li><li><a href="./#tour-16" data-tour-at="16"><span class="day">16</span>Talking to web services</a></li><li><a href="./#tour-17" data-tour-at="17"><span class="day">17</span>Python and Windows</a></li><li><a href="./#tour-18" data-tour-at="18"><span class="day">18</span>Dates, times and scheduling</a></li><li><a href="./#tour-19" data-tour-at="19"><span class="day">19</span>Readable, tested code</a></li><li><a href="./#tour-20" data-tour-at="20"><span class="day">20</span>Capstone: certificate expiry report</a></li></ol>
+
+<h2>Also</h2><ol><li><a href="../practice.html"><span class="day">&gt;_</span>Practice console</a></li>
+<li><a href="../appendix.html"><span class="day">A&ndash;Z</span>Commands and terms</a></li>
+</ol>
+</details></aside>
+<article class="lesson"><div class="crumbs"><a href="../">Courses</a> &rsaquo; <a href="./">Python</a> &rsaquo; Day 6</div>
+<h1 id="day-6-dictionaries-and-sets">Day 6: Dictionaries and sets</h1>
+<p class="testing-note"><span class="badge test">Ready for testing</span> <span class="muted">This lesson hasn&rsquo;t been reviewed yet. If anything is wrong or unclear, report it.</span></p>
+<p><strong>Goal:</strong> look things up by name with dictionaries, count with them, and use sets to find what's unique, what's missing and what two lists have in common.</p>
+<p><strong>Time:</strong> about 20 minutes reading, 25 minutes lab.</p>
+<h2 id="read">Read</h2>
+<h3 id="dictionaries-values-by-name">Dictionaries: values by name</h3>
+<p>A <strong>dictionary</strong> (<code>dict</code>) holds pairs: a <strong>key</strong> and its <strong>value</strong>. You look things up by key instead of by position.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">roles</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"LAB-WEB01"</span><span class="p">:</span> <span class="s2">"web"</span><span class="p">,</span> <span class="s2">"LAB-WEB02"</span><span class="p">:</span> <span class="s2">"web"</span><span class="p">,</span> <span class="s2">"LAB-SQL01"</span><span class="p">:</span> <span class="s2">"sql"</span><span class="p">}</span>
+
+<span class="n">roles</span><span class="p">[</span><span class="s2">"LAB-SQL01"</span><span class="p">]</span>            <span class="c1"># 'sql'</span>
+<span class="n">roles</span><span class="p">[</span><span class="s2">"LAB-FS01"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"file"</span>    <span class="c1"># add a new pair (or replace the value if the key exists)</span>
+<span class="k">del</span> <span class="n">roles</span><span class="p">[</span><span class="s2">"LAB-FS01"</span><span class="p">]</span>         <span class="c1"># remove a pair</span>
+<span class="s2">"LAB-WEB01"</span> <span class="ow">in</span> <span class="n">roles</span>          <span class="c1"># True: 'in' checks the keys</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">roles</span><span class="p">)</span>                    <span class="c1"># 3</span>
+</code></pre></div>
+<p>Keys must be unique and unchangeable (strings and numbers are the usual ones). Values can be anything, even lists or other dictionaries.</p>
+<h3 id="missing-keys">Missing keys</h3>
+<p><code>roles["LAB-XX99"]</code> stops the script with a <code>KeyError</code>. When a key might be missing, use <code>get()</code>, which gives <code>None</code> or a default instead:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">roles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"LAB-XX99"</span><span class="p">)</span>               <span class="c1"># None</span>
+<span class="n">roles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"LAB-XX99"</span><span class="p">,</span> <span class="s2">"unknown"</span><span class="p">)</span>    <span class="c1"># 'unknown'</span>
+</code></pre></div>
+<h3 id="looping-over-a-dictionary">Looping over a dictionary</h3>
+<div class="language-python highlight"><pre><span></span><code><span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="n">roles</span><span class="p">:</span>                        <span class="c1"># the keys</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">server</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">server</span><span class="p">,</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">roles</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>          <span class="c1"># key and value together</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">server</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">roles</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>                 <span class="c1"># just the values</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">role</span><span class="p">)</span>
+</code></pre></div>
+<p>Dictionaries keep the order you added things in.</p>
+<h3 id="counting-with-a-dictionary">Counting with a dictionary</h3>
+<p>Counting how often each thing appears is one of the most useful things you'll do with logs:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">codes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"200"</span><span class="p">,</span> <span class="s2">"200"</span><span class="p">,</span> <span class="s2">"404"</span><span class="p">,</span> <span class="s2">"500"</span><span class="p">,</span> <span class="s2">"200"</span><span class="p">,</span> <span class="s2">"404"</span><span class="p">]</span>
+<span class="n">counts</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">code</span> <span class="ow">in</span> <span class="n">codes</span><span class="p">:</span>
+    <span class="n">counts</span><span class="p">[</span><span class="n">code</span><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span>        <span class="c1"># {'200': 3, '404': 2, '500': 1}</span>
+</code></pre></div>
+<p><code>counts.get(code, 0)</code> is 0 the first time a code is seen, so there's no <code>KeyError</code>. Python's <code>collections.Counter</code> does the same in one line: <code>Counter(codes)</code>.</p>
+<h3 id="sets-unique-values-and-comparing-lists">Sets: unique values, and comparing lists</h3>
+<p>A <strong>set</strong> holds each value once, in no particular order:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">seen</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"LAB-WEB01"</span><span class="p">,</span> <span class="s2">"LAB-WEB02"</span><span class="p">,</span> <span class="s2">"LAB-WEB01"</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">seen</span><span class="p">)</span>                              <span class="c1"># {'LAB-WEB01', 'LAB-WEB02'} (order may differ)</span>
+<span class="n">unique</span> <span class="o">=</span> <span class="nb">set</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">])</span>            <span class="c1"># turn a list into a set</span>
+</code></pre></div>
+<p>Sets shine when you compare two lists:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Gives</th>
+<th>Example question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a - b</code></td>
+<td>in <code>a</code> but not <code>b</code></td>
+<td>Which inventory servers weren't scanned?</td>
+</tr>
+<tr>
+<td><code>a &amp; b</code></td>
+<td>in both</td>
+<td>Which servers are in both lists?</td>
+</tr>
+<tr>
+<td><code>a \| b</code></td>
+<td>in either</td>
+<td>Every server in either list</td>
+</tr>
+<tr>
+<td><code>a ^ b</code></td>
+<td>in one but not both</td>
+<td>Where do the two lists disagree?</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span class="n">inventory</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"LAB-WEB01"</span><span class="p">,</span> <span class="s2">"LAB-WEB02"</span><span class="p">,</span> <span class="s2">"LAB-SQL01"</span><span class="p">}</span>
+<span class="n">scanned</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"LAB-WEB01"</span><span class="p">,</span> <span class="s2">"LAB-WEB02"</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">inventory</span> <span class="o">-</span> <span class="n">scanned</span><span class="p">)</span>     <span class="c1"># {'LAB-SQL01'}</span>
+</code></pre></div>
+<p>Sets have no order, so use <code>sorted(...)</code> when you print them for people.</p>
+<div class="admonition tip">
+<p class="admonition-title">Coming from PowerShell</p>
+<p>A dictionary is PowerShell's hashtable, <code>@{ 'LAB-WEB01' = 'web' }</code>, but Python's keys are <strong>case-sensitive</strong>: <code>roles["lab-web01"]</code> won't find <code>"LAB-WEB01"</code>. Normalize names with <code>.upper()</code> before you use them as keys. <code>Compare-Object</code> is the PowerShell way to do what set differences do here.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">More than one way</p>
+<p>To count things you can use a plain dictionary with <code>get()</code> (clear, nothing to import), <code>collections.Counter</code> (shortest, and <code>most_common(3)</code> gives the top three), or <code>dict.setdefault</code>. Use the plain dictionary until the pattern is second nature, then <code>Counter</code>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Security</p>
+<p>Comparing lists is how you find gaps: servers nobody scans, accounts nobody owns. Write the comparison down with its two sources and the time, so someone else can repeat it, and don't drop names you can't explain; investigate them.</p>
+</div>
+<h2 id="try-it">Try it</h2>
+<div class="language-pycon highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">roles</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"LAB-WEB01"</span><span class="p">:</span> <span class="s2">"web"</span><span class="p">,</span> <span class="s2">"LAB-SQL01"</span><span class="p">:</span> <span class="s2">"sql"</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">roles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"LAB-WEB02"</span><span class="p">,</span> <span class="s2">"unknown"</span><span class="p">)</span>
+<span class="go">'unknown'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Counter</span><span class="p">([</span><span class="s2">"200"</span><span class="p">,</span> <span class="s2">"404"</span><span class="p">,</span> <span class="s2">"200"</span><span class="p">])</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">[('200', 2)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">({</span><span class="s2">"LAB-WEB01"</span><span class="p">,</span> <span class="s2">"LAB-WEB02"</span><span class="p">,</span> <span class="s2">"LAB-SQL01"</span><span class="p">}</span> <span class="o">-</span> <span class="p">{</span><span class="s2">"LAB-WEB02"</span><span class="p">})</span>
+<span class="go">['LAB-SQL01', 'LAB-WEB01']</span>
+</code></pre></div>
+<h2 id="example">Example</h2>
+<p>Save as <code>logcount.py</code>. It counts web log lines by status code, and compares the inventory with the servers that appear in a scan list.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># logcount.py - count status codes in web log lines, and find servers missing from a scan.</span>
+<span class="n">log_lines</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"2026-12-24 08:00:01 LAB-WEB01 GET /health 200"</span><span class="p">,</span>
+    <span class="s2">"2026-12-24 08:00:02 LAB-WEB02 GET /health 200"</span><span class="p">,</span>
+    <span class="s2">"2026-12-24 08:00:05 LAB-WEB01 GET /reports 500"</span><span class="p">,</span>
+    <span class="s2">"2026-12-24 08:00:09 LAB-WEB02 GET /missing 404"</span><span class="p">,</span>
+    <span class="s2">"2026-12-24 08:00:11 LAB-WEB01 GET /health 200"</span><span class="p">,</span>
+    <span class="s2">"2026-12-24 08:00:15 LAB-WEB01 GET /reports 500"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">counts</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">log_lines</span><span class="p">:</span>
+    <span class="n">code</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>          <span class="c1"># the status code is the last word</span>
+    <span class="n">counts</span><span class="p">[</span><span class="n">code</span><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Requests by status code:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">code</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">counts</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">counts</span><span class="p">[</span><span class="n">code</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">inventory</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"LAB-WEB01"</span><span class="p">,</span> <span class="s2">"LAB-WEB02"</span><span class="p">,</span> <span class="s2">"LAB-SQL01"</span><span class="p">}</span>
+<span class="n">scanned</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"lab-web01"</span><span class="p">,</span> <span class="s2">"LAB-WEB02"</span><span class="p">}</span>
+<span class="n">scanned</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">scanned</span><span class="p">}</span>   <span class="c1"># normalize before comparing</span>
+
+<span class="n">missing</span> <span class="o">=</span> <span class="n">inventory</span> <span class="o">-</span> <span class="n">scanned</span>
+<span class="n">extra</span> <span class="o">=</span> <span class="n">scanned</span> <span class="o">-</span> <span class="n">inventory</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"In the inventory but not scanned:"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">missing</span><span class="p">))</span> <span class="ow">or</span> <span class="s2">"none"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Scanned but not in the inventory:"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">extra</span><span class="p">))</span> <span class="ow">or</span> <span class="s2">"none"</span><span class="p">)</span>
+</code></pre></div>
+<p><code>{name.upper() for name in scanned}</code> builds a new set from an old one in one line: a <strong>set comprehension</strong>. The same idea for lists, <code>[name.upper() for name in names]</code>, is a list comprehension, and you'll use it often.</p>
+<h2 id="lab">Lab</h2>
+<ol>
+<li>Run <code>logcount.py</code>. Which status code appears most, and which server returned the 500s?</li>
+<li>Change the counting to count by <strong>server</strong> instead of by status code.</li>
+<li>Count with <code>collections.Counter</code>, and print the most common code with <code>most_common(1)</code>.</li>
+<li>Remove the <code>.upper()</code> line and run it again. What goes wrong, and why?</li>
+<li>Add <code>"LAB-FS01"</code> to <code>scanned</code>. What does the "not in the inventory" line say now, and what would you do about it at work?</li>
+<li>Make a dictionary of each server's role, and print every web server by looping over <code>.items()</code>.</li>
+</ol>
+<h2 id="check-yourself">Check yourself</h2>
+<ol>
+<li>
+<p>What happens with <code>roles["LAB-XX99"]</code> when that key isn't there, and how do you avoid it?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>A <code>KeyError</code> stops the script. Use <code>roles.get("LAB-XX99")</code>, or <code>roles.get("LAB-XX99", "unknown")</code> for a default.</p>
+</details>
+</li>
+<li>
+<p>How do you loop over a dictionary's keys and values together?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>for key, value in mydict.items():</code></p>
+</details>
+</li>
+<li>
+<p>Which set operation answers "in the inventory but not scanned"?</p>
+<details class="question">
+<summary>Answer</summary>
+<p><code>inventory - scanned</code>.</p>
+</details>
+</li>
+<li>
+<p>Why normalize case before comparing server names in Python?</p>
+<details class="question">
+<summary>Answer</summary>
+<p>Python's string comparisons, set lookups and dictionary keys are case-sensitive, so <code>lab-web01</code> and <code>LAB-WEB01</code> count as different names.</p>
+</details>
+</li>
+</ol><p class="download"><a href="../scripts/python/day-06-logcount.py" download>Download this lesson&rsquo;s example script (day-06-logcount.py)</a></p>
+<div class="lesson-done" data-progress="python/day-06" data-unit="Day"></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="day-05.html"><small>&larr; Previous</small>Day 5: Decisions</a><a class="next" href="day-07.html"><small>Next &rarr;</small>Day 7: Functions</a></nav>
+</article></main>
+<footer class="site-footer"><div class="inner">
+Free lessons by Drgn_Lrd, for anyone who wants to learn. Every example uses made-up server names like LAB-WEB01. Run labs on a lab machine, never on production.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/learn.js"></script>
+<script src="../assets/psref.js"></script>
+<script src="../assets/pssim.js"></script>
+<script src="../assets/explain.js"></script>
+<script src="../assets/tryit.js"></script>
+</body>
+</html>
